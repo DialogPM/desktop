@@ -39,12 +39,14 @@ function useElapsed(since: number | null): number {
   return since ? Math.max(0, now - since) : 0;
 }
 
-function Tile({ peer, video }: { peer: GroupPeer; video: boolean }) {
+function Tile({ peer }: { peer: GroupPeer }) {
   const { t } = useTranslation();
   const hasVideo = !!peer.stream && peer.stream.getVideoTracks().length > 0;
   // A shared screen is shown whole (not cropped to the tile), also in a voice call.
   const screen = peer.screenOn && hasVideo;
-  const showVideo = screen || (video && peer.cameraOn && hasVideo);
+  // Their camera, also one turned on during a voice call (cameraOn is false there until they
+  // say so).
+  const showVideo = screen || (peer.cameraOn && hasVideo);
   return (
     <div className="gcall-tile" data-speaking={peer.speaking} data-screen={screen || undefined}>
       {showVideo ? (
@@ -151,7 +153,7 @@ export function GroupCallScreen() {
       <div className="gcall-grid" data-count={Math.min(count, 9)}>
         <SelfTile call={call} />
         {peers.map((p) => (
-          <Tile key={p.key} peer={p} video={call.video} />
+          <Tile key={p.key} peer={p} />
         ))}
       </div>
       {call.phase === "active" && peers.length === 0 && <div className="gcall-alone">{t("groupCall.waiting")}</div>}
@@ -169,21 +171,20 @@ export function GroupCallScreen() {
           <span>{call.muted ? t("call.unmute") : t("call.mute")}</span>
         </button>
         <VoiceFxButton effect={call.voiceEffect} denoise={call.denoise} onChange={(c) => void setGroupVoiceEffect(c)} disabled={call.phase !== "active"} />
-        {call.video && (
-          <button
-            type="button"
-            className="call-btn"
-            data-tone="soft"
-            data-on={!call.cameraOn}
-            onClick={toggleGroupCamera}
-            disabled={!hasCamera}
-            aria-pressed={!call.cameraOn}
-            aria-label={call.cameraOn ? t("call.cameraOff") : t("call.cameraOn")}
-          >
-            <Icon name={call.cameraOn ? "video" : "videooff"} size={24} />
-            <span>{call.cameraOn ? t("call.cameraOff") : t("call.cameraOn")}</span>
-          </button>
-        )}
+        {/* In a voice call the first press turns our camera on (store/groupCalls.ts). */}
+        <button
+          type="button"
+          className="call-btn"
+          data-tone="soft"
+          data-on={call.video && !call.cameraOn}
+          onClick={toggleGroupCamera}
+          disabled={call.cameraStarting || (!hasCamera && call.phase !== "active")}
+          aria-pressed={call.cameraOn}
+          aria-label={call.cameraOn ? t("call.cameraOff") : t("call.cameraOn")}
+        >
+          <Icon name={call.cameraOn || !call.video ? "video" : "videooff"} size={24} />
+          <span>{call.cameraOn ? t("call.cameraOff") : t("call.cameraOn")}</span>
+        </button>
         {screenShareSupported() && (
           <button
             type="button"

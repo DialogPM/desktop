@@ -17,3 +17,15 @@ node app/e2e/calls.test.mjs http://localhost:1420 http://127.0.0.1:7001 http://1
 The data directories need a `db.key` (hex) file, like the desktop app's key-file fallback
 (accounts can be created with the demo peer: `DEMO_DATA_DIR=<dir> cargo run -p chat-core
 --example demo_peer -- <server> <number>`). `--relay` forces TURN relay candidates.
+
+## Adding a person to a call
+
+`group-add.test.mjs` needs a third bridge and account: A calls B, adds C, and the call continues
+as a group call (then: the camera in that group voice call, and a move that fails, after which
+the one-to-one call must still be up). A must have B and C in its contacts and they must have A
+in theirs:
+
+```bash
+target/debug/examples/web_bridge 7003 <data dir of account C> &
+node app/e2e/group-add.test.mjs http://localhost:1420 http://127.0.0.1:7001 http://127.0.0.1:7002 http://127.0.0.1:7003 "<B's name>" "<C's name>"
+```

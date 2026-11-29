@@ -51,6 +51,9 @@
   const source = new EventSource(`${BRIDGE}/events`);
   source.onmessage = (m) => {
     const { event, payload } = JSON.parse(m.data);
+    // Test hook: call signals of these kinds are lost on the way (as for an app that does not
+    // know them).
+    if (event === "call_signal" && window.__DROP_CALL_KINDS__?.includes(payload?.kind)) return;
     for (const [id, l] of listeners) {
       if (l.event !== event) continue;
       const cb = callbacks.get(l.handler);

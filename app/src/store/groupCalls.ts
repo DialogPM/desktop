@@ -11,6 +11,15 @@
 // The screen takes the camera's place on that section and the camera comes back when sharing
 // stops; "media" `{screen: bool}` tells the others what the video is. A pair with an app from
 // before this (a voice call it offered has no video section) simply does not get the screen.
+//
+// Camera in a voice call: the same video section carries our camera when we turn it on later
+// (no new offer); "media" `{camera: true}` tells the others, each of whom turns on only its own.
+// Pairs say in their offer / answer whether they show it (`caps`, lib/callCamera.ts): people on
+// an older version keep hearing us and we are told that not everyone sees the camera.
+//
+// A one-to-one call that a person is added to continues here (store/calls.ts `addToCall`): both
+// sides enter the group call while their call is still up (`moving`), and that call ends when
+// their pair here is connected.
 
 import { BRAND_NAME } from "../brand";
 import { notifications } from "@mantine/notifications";
@@ -19,12 +28,13 @@ import i18n from "../i18n";
 import { api } from "../lib/api";
 import { getAppearance } from "../lib/appearance";
 import type { GroupCallInfo, GroupCallPairKind, GroupCallParticipant, GroupCallSignalEvent } from "../lib/backend";
+import { CALL_CAPS, peerSupportsCamera } from "../lib/callCamera";
 import { cleanCandidate, MAX_REMOTE_ICE, validSdp } from "../lib/callChecks";
 import { blockedByCallSettings, callsAllowed, relayCandidate, relayOnly } from "../lib/callSettings";
 import { showNotification } from "../lib/platform";
 import { startRingtone } from "../lib/sounds";
 import { getApp } from "./app";
-import { callsSupported, hasTurn, iceServers, localMedia, screenShareSupported, useCall } from "./calls";
+import { callMovedTo, callMoveLeft, callsSupported, hasTurn, iceServers, localMedia, screenShareSupported, useCall } from "./calls";
 import { audioSenders, CallVoiceFx, useCallAudioPrefs, type VoiceEffect } from "../lib/voiceFx";
 import { prioritizeAudio, tuned } from "../lib/callAudio";
 
@@ -74,6 +84,8 @@ export interface GroupCallUi {
   /** AI noise reduction of our microphone (starts from the setting, lib/voiceFx.ts). */
   denoise: boolean;
   cameraOn: boolean;
+  /** Our camera is being turned on (the system may be asking for permission). */
+  cameraStarting: boolean;
   /** We are sharing our screen (its video replaces the camera's on the wire). */
   screenOn: boolean;
   localStream: MediaStream | null;
@@ -126,6 +138,8 @@ interface Pair {
   /** We make the offer of this pair. */
   offerer: boolean;
   relay: boolean;
+  /** The other side shows a camera turned on during a voice call (its offer / answer said so). */
+  camera: boolean;
 }
 
 interface Session {
@@ -220,7 +234,9 @@ function newPair(accountId: string, deviceId: number, relay: boolean): Pair | nu
   // `openVideoSection`): it receives the others' video and can carry a screen later.
   const video = s.screen?.getVideoTracks()[0] ?? s.stream.getVideoTracks()[0];
   if (video) pc.addTrack(video, s.stream);
-  else if (offerer) pc.addTransceiver("video", { direction: "sendrecv" });
+  // Named after our stream, so that what we send on it later reaches the other side in the
+  // stream of our voice (a phone shows only video that comes in a stream).
+  else if (offerer) pc.addTransceiver("video", { direction: "sendrecv", streams: [s.stream] });
   const audio = new Audio();
   audio.autoplay = true;
   const pair: Pair = {
@@ -239,6 +255,7 @@ function newPair(accountId: string, deviceId: number, relay: boolean): Pair | nu
     lastRestart: 0,
     offerer,
     relay,
+    camera: false,
   };
   pc.onicecandidate = (e) => {
     if (!e.candidate || session !== s || s.pairs.get(key) !== pair) return;
@@ -252,11 +269,15 @@ function newPair(accountId: string, deviceId: number, relay: boolean): Pair | nu
   pc.ontrack = (e) => {
     if (session !== s || s.pairs.get(key) !== pair) return;
     const remote = e.streams[0] ?? new MediaStream([e.track]);
-    if (audio.srcObject !== remote) {
+    // The voice plays through the hidden element. A video section without a stream of its own
+    // (nothing was sent on it at first) must not take the voice's place there.
+    if (audio.srcObject !== remote && remote.getAudioTracks().length > 0) {
       audio.srcObject = remote;
       void audio.play().catch((err: unknown) => console.warn("group call audio playback", err));
     }
-    setPeer(key, { stream: remote });
+    if (e.track.kind === "video" || remote.getVideoTracks().length > 0 || !useGroupCall.getState().call?.peers[key]?.stream) {
+      setPeer(key, { stream: remote });
+    }
   };
   pc.onconnectionstatechange = () => {
     if (session !== s || s.pairs.get(key) !== pair) return;
@@ -268,6 +289,8 @@ function newPair(accountId: string, deviceId: number, relay: boolean): Pair | nu
       pair.restartTimer = 0;
       setPeer(key, { connected: true });
       void prioritizeAudio(pc);
+      // A one-to-one call with this person that is being moved here is over now.
+      callMovedTo(s.conversationId, accountId);
     } else if (state === "disconnected" || state === "failed") {
       // An ICE restart first (the offerer makes it, the other side waits for it); the pair is
       // rebuilt if it is still down after the grace period.
@@ -295,7 +318,7 @@ function newPair(accountId: string, deviceId: number, relay: boolean): Pair | nu
                 name,
                 avatar,
                 stream: null,
-                cameraOn: st.call.peers[key]?.cameraOn ?? true,
+                cameraOn: st.call.peers[key]?.cameraOn ?? st.call.video,
                 screenOn: st.call.peers[key]?.screenOn ?? false,
                 connected: false,
                 speaking: false,
@@ -329,7 +352,7 @@ async function restartPair(pair: Pair) {
     pair.holdIce = true;
     pair.remoteIce = [];
     pair.remoteIceCount = 0;
-    await signal(pair, "offer", { sdp: offer.sdp, video: useGroupCall.getState().call?.video ?? false, restart: true });
+    await signal(pair, "offer", { sdp: offer.sdp, video: useGroupCall.getState().call?.video ?? false, restart: true, caps: CALL_CAPS });
   } catch (e) {
     console.warn("group call: ICE restart failed", e);
   }
@@ -400,7 +423,12 @@ function videoSection(pair: Pair): RTCRtpTransceiver | undefined {
  *  for sending, so that our screen can go out on it later without a new offer. */
 function openVideoSection(pair: Pair) {
   const tx = videoSection(pair);
-  if (tx && !tx.sender.track && (tx.direction === "recvonly" || tx.direction === "inactive")) tx.direction = "sendrecv";
+  if (tx && !tx.sender.track && (tx.direction === "recvonly" || tx.direction === "inactive")) {
+    tx.direction = "sendrecv";
+    // In our stream, as on the offering side (see newPair); older webviews lack setStreams.
+    const stream = session?.stream;
+    if (stream && typeof tx.sender.setStreams === "function") tx.sender.setStreams(stream);
+  }
 }
 
 /** What our video is, for a pair that just came up (the defaults are: camera on in a video
@@ -409,6 +437,8 @@ function announceMedia(pair: Pair) {
   const call = useGroupCall.getState().call;
   if (!call) return;
   if (call.video && !call.cameraOn) void signal(pair, "media", { camera: false });
+  // A camera turned on in a voice call, for someone who joined afterwards.
+  if (!call.video && call.cameraOn) void signal(pair, "media", { camera: true });
   if (call.screenOn) void signal(pair, "media", { screen: true });
 }
 
@@ -417,7 +447,7 @@ async function makeOffer(pair: Pair) {
   const offer = tuned(await pair.pc.createOffer());
   await pair.pc.setLocalDescription(offer);
   if (session !== s || s?.pairs.get(pair.key) !== pair) return;
-  await signal(pair, "offer", { sdp: offer.sdp, video: useGroupCall.getState().call?.video ?? false });
+  await signal(pair, "offer", { sdp: offer.sdp, video: useGroupCall.getState().call?.video ?? false, caps: CALL_CAPS });
   announceMedia(pair);
 }
 
@@ -525,6 +555,7 @@ function uiFor(info: GroupCallInfo, phase: GroupCallUi["phase"]): GroupCallUi {
     voiceEffect: "none",
     denoise: false,
     cameraOn: info.video,
+    cameraStarting: false,
     screenOn: false,
     localStream: null,
     speaking: false,
@@ -616,8 +647,9 @@ async function enter(s: Session, conversationId: string, video: boolean, join: (
 
 // --- public actions ---------------------------------------------------------------------
 
-function canCall(): boolean {
-  if (useCall.getState().call || useGroupCall.getState().call) return false;
+/** `moving`: a one-to-one call in progress is being moved into this group call. */
+function canCall(moving = false): boolean {
+  if ((useCall.getState().call && !moving) || useGroupCall.getState().call) return false;
   if (!callsSupported()) {
     notifications.show({ color: "red", message: i18n.t("call.unsupported") });
     return false;
@@ -626,9 +658,9 @@ function canCall(): boolean {
 }
 
 /** Starts a call in a group conversation (or joins the one in progress). */
-export async function startGroupCall(conversationId: string, opts: { video?: boolean } = {}) {
+export async function startGroupCall(conversationId: string, opts: { video?: boolean; moving?: boolean } = {}) {
   const conv = getApp().conversations[conversationId];
-  if (!conv || conv.kind !== "group" || !canCall()) return;
+  if (!conv || conv.kind !== "group" || !canCall(opts.moving)) return;
   const ongoing = useGroupCall.getState().ongoing[conversationId];
   if (ongoing && !ongoing.ended) return joinGroupCall(conversationId, opts);
   const video = opts.video === true;
@@ -656,7 +688,7 @@ export async function startGroupCall(conversationId: string, opts: { video?: boo
 }
 
 /** Joins the call in progress in a group conversation (from the banner or the ring screen). */
-export async function joinGroupCall(conversationId: string, opts: { video?: boolean } = {}) {
+export async function joinGroupCall(conversationId: string, opts: { video?: boolean; moving?: boolean } = {}) {
   const current = useGroupCall.getState().call;
   const ringing = current?.phase === "incoming" && current.conversationId === conversationId;
   if (ringing && !callsAllowed()) {
@@ -664,7 +696,7 @@ export async function joinGroupCall(conversationId: string, opts: { video?: bool
     blockedByCallSettings();
     return;
   }
-  if (!ringing && !canCall()) return;
+  if (!ringing && !canCall(opts.moving)) return;
   const info = useGroupCall.getState().ongoing[conversationId];
   if (!info || info.ended) {
     if (ringing) cleanup();
@@ -696,6 +728,8 @@ export async function leaveGroupCall() {
     for (const pair of s.pairs.values()) void signal(pair, "hangup", { reason: "left" });
   }
   cleanup();
+  // Left while a one-to-one call was being moved here: that call is hung up too.
+  callMoveLeft(call.conversationId);
   await api.groupCallLeave({ conversation_id: call.conversationId }).catch((e: unknown) => console.warn("group call leave", e));
 }
 
@@ -721,9 +755,51 @@ export async function setGroupVoiceEffect(change: { effect?: VoiceEffect; denois
   }
 }
 
+/** Turns our camera on in a call we entered without one (a voice call): it goes out on the
+ *  video section every pair already has. People on an older version do not see it. */
+async function startGroupCamera() {
+  const s = session;
+  const call = useGroupCall.getState().call;
+  if (!s || !call || s.ended || call.phase !== "active" || call.cameraStarting || !s.stream) return;
+  setCall({ cameraStarting: true });
+  let camera: MediaStream;
+  try {
+    camera = await navigator.mediaDevices.getUserMedia({ video: CAMERA });
+  } catch (e) {
+    console.warn("camera unavailable for group call", e);
+    if (session === s) {
+      setCall({ cameraStarting: false });
+      notifications.show({ color: "orange", message: i18n.t("call.cameraError") });
+    }
+    return;
+  }
+  const track = camera.getVideoTracks()[0];
+  if (session !== s || s.ended || !s.stream || !track || s.stream.getVideoTracks().length > 0) {
+    camera.getTracks().forEach((t) => t.stop());
+    if (session === s) setCall({ cameraStarting: false });
+    return;
+  }
+  // In the call's stream: cleanup stops it, new pairs send it, the screen share hands the wire
+  // back to it.
+  s.stream.addTrack(track);
+  setCall({ cameraStarting: false, cameraOn: true, localStream: s.stream });
+  let missed = 0;
+  for (const pair of [...s.pairs.values()]) {
+    // While our screen is shared it keeps the wire; the camera follows when sharing stops.
+    const sent = s.screen ? !!videoSection(pair) : await sendVideo(pair, track);
+    if (sent) void signal(pair, "media", { camera: true });
+    if (!sent || !pair.camera) missed++;
+  }
+  if (missed > 0 && session === s) notifications.show({ color: "yellow", message: i18n.t("groupCall.cameraNotAll") });
+}
+
 export function toggleGroupCamera() {
   const call = useGroupCall.getState().call;
   const track = session?.stream?.getVideoTracks()[0];
+  if (call && session && !track) {
+    void startGroupCamera();
+    return;
+  }
   if (!call || !track || !session) return;
   const cameraOn = !call.cameraOn;
   track.enabled = cameraOn;
@@ -732,6 +808,7 @@ export function toggleGroupCamera() {
 }
 
 const SCREEN: MediaTrackConstraints = { frameRate: { ideal: 15, max: 30 } };
+const CAMERA: MediaTrackConstraints = { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 }, facingMode: "user" };
 
 /** Puts `track` (our screen, our camera, or nothing) on the video section of a pair. False
  *  when the pair has none (an app from before screen sharing in group calls). */
@@ -894,12 +971,13 @@ export async function handleGroupCallSignal(ev: GroupCallSignalEvent) {
       if (pair) closePair(pair);
       pair = newPair(ev.account_id, ev.device_id, participantRelay(ev)) ?? undefined;
       if (!pair) return;
+      pair.camera = peerSupportsCamera(ev.data);
       await pair.pc.setRemoteDescription({ type: "offer", sdp });
       openVideoSection(pair);
       const answer = tuned(await pair.pc.createAnswer());
       await pair.pc.setLocalDescription(answer);
       if (session !== s || s.pairs.get(key) !== pair) return;
-      await signal(pair, "answer", { sdp: answer.sdp });
+      await signal(pair, "answer", { sdp: answer.sdp, caps: CALL_CAPS });
       announceMedia(pair);
       await applyRemoteIce(pair);
       flushLocalIce(pair);
@@ -918,6 +996,7 @@ export async function handleGroupCallSignal(ev: GroupCallSignalEvent) {
         return;
       }
       pair.holdIce = false;
+      if (ev.data?.caps !== undefined) pair.camera = peerSupportsCamera(ev.data);
       await applyRemoteIce(pair);
       flushLocalIce(pair);
       return;

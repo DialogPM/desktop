@@ -1866,6 +1866,10 @@ export const mockBackend: Backend = {
   },
 
   // --- groups ------------------------------------------------------------------
+  // The mock has no calls to move: a new group every time.
+  async groupForCall(req) {
+    return mockBackend.createGroup({ name: req.name, member_account_ids: req.account_ids });
+  },
   async createGroup(req) {
     await sleep(400);
     const d = data();

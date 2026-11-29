@@ -130,8 +130,8 @@ export const ChatListItem = memo(function ChatListItem({ conv, active }: { conv:
             <span
               className="chat-row-more"
               role="button"
-              aria-label={t("chat.menu")}
-              title={t("chat.menu")}
+              aria-label={t("common.more")}
+              title={t("common.more")}
               aria-haspopup="menu"
               aria-expanded={!!menu}
               onClick={(e) => {

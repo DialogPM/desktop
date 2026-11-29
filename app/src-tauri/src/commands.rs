@@ -128,6 +128,7 @@ forward!(
     search_messages,
     list_media,
     create_group,
+    group_for_call,
     get_group_info,
     update_group,
     add_group_members,

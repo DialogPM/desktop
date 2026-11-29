@@ -187,6 +187,11 @@
   cursor: default;
 }
 
+/* Not available with this peer (it must update): pressing it says why. */
+.call-btn[data-dim="true"] {
+  opacity: 0.55;
+}
+
 /* Second row of the voice call card: screen sharing (smaller buttons). */
 .call-actions-secondary {
   gap: 28px;
@@ -368,4 +373,50 @@
   padding: 40px 16px 22px;
   gap: 36px;
   background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+}
+
+/* "Add a person": the contact picker over the call. */
+.call-add {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.55);
+  /* The app's own colors inside the card (the call screen around it is always dark). */
+  color: var(--ink);
+  text-align: left;
+}
+
+.call-add-card {
+  width: min(420px, 100%);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 18px 14px;
+  border-radius: 16px;
+  background: var(--mantine-color-body);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.call-add-title {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.call-add-hint {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.call-add-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  padding-top: 4px;
 }

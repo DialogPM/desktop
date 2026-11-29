@@ -389,6 +389,8 @@ export const backend = {
 
   // --- groups ---------------------------------------------------------------
   createGroup: (req: CreateGroupRequest) => call<Conversation>("create_group", req),
+  /** The group for a call with exactly these people (found, or created with `name`). */
+  groupForCall: (req: { account_ids: string[]; name: string }) => call<Conversation>("group_for_call", req),
   getGroupInfo: (req: { conversation_id: string }) => call<GroupInfo>("get_group_info", req),
   updateGroup: (req: UpdateGroupRequest) => call<GroupInfo>("update_group", req),
   addGroupMembers: (req: { conversation_id: string; account_ids: string[] }) =>
@@ -498,7 +500,7 @@ export interface IdentityConflictEvent {
 /** "reoffer": ICE restart of the call in progress (caller -> the device it talks to). */
 /** "renegotiate": a new offer from either side of a call in progress (its media changed, e.g. a
  *  screen shared in a voice call); "screen": a request to share the screen, or its refusal. */
-export type CallSignalKind = "offer" | "answer" | "ice" | "ringing" | "hangup" | "busy" | "media" | "reoffer" | "renegotiate" | "screen";
+export type CallSignalKind = "offer" | "answer" | "ice" | "ringing" | "hangup" | "busy" | "media" | "reoffer" | "renegotiate" | "screen" | "move";
 
 export interface CallSignalRequest {
   /** Peer account (ignored with to_own_devices). */

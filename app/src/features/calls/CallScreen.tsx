@@ -1,15 +1,22 @@
 // Full-window call screen: incoming (accept / decline), outgoing, connecting, active.
 // Video calls show the peer's video full-window and our camera picture-in-picture; a shared
 // screen (ours or the peer's) uses the same layout, the peer's screen in place of its camera.
+// A voice call moves to that layout when either side turns its camera on (and back when all
+// video is off). "Add a person" picks contacts and continues the call as a group call
+// (store/calls.ts `addToCall`).
 
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "../../components/Icon";
+import { ContactPicker } from "../chats/ContactPicker";
 import { ConvOfficialBadge } from "../chats/ConvOfficialBadge";
 import { UserAvatar } from "../../components/UserAvatar";
+import { videoLayout } from "../../lib/callCamera";
 import { formatDuration } from "../../lib/format";
 import {
+  ADD_MAX,
   acceptCall,
+  addToCall,
   answerScreenRequest,
   askForScreen,
   declineCall,
@@ -105,6 +112,92 @@ function MuteButton({ call }: { call: CallState }) {
       <Icon name={call.muted ? "micoff" : "mic"} size={24} />
       <span>{call.muted ? t("call.unmute") : t("call.mute")}</span>
     </button>
+  );
+}
+
+/** Our camera: on / off; in a voice call the first press turns it on (store/calls.ts). With a
+ *  peer on an older version the button stays, dimmed: pressing it says the peer must update. */
+function CameraButton({ call }: { call: CallState }) {
+  const { t } = useTranslation();
+  const hasCamera = !!call.localStream && call.localStream.getVideoTracks().length > 0;
+  const inProgress = call.phase === "active" || call.phase === "connecting";
+  const needsUpdate = !hasCamera && inProgress && !call.peerCanCamera;
+  const label = call.cameraOn ? t("call.cameraOff") : t("call.cameraOn");
+  return (
+    <button
+      type="button"
+      className="call-btn"
+      data-tone="soft"
+      data-on={call.video && !call.cameraOn}
+      data-dim={needsUpdate || undefined}
+      onClick={toggleCamera}
+      disabled={call.screenOn || call.cameraStarting || (!hasCamera && !inProgress)}
+      aria-pressed={call.cameraOn}
+      aria-label={label}
+      title={needsUpdate ? t("call.cameraNeedsUpdate", { name: call.peerName }) : undefined}
+    >
+      <Icon name={call.cameraOn || !call.video ? "video" : "videooff"} size={24} />
+      <span>{label}</span>
+    </button>
+  );
+}
+
+/** Adds people to the call, which then continues as a group call. With a peer on an older
+ *  version the button stays, dimmed: pressing it says the peer must update. */
+function AddPersonButton({ call, small }: { call: CallState; small?: boolean }) {
+  const { t } = useTranslation();
+  const [open, setOpen] = useState(false);
+  const [picked, setPicked] = useState<string[]>([]);
+  const needsUpdate = call.phase === "active" && !call.peerCanGroup;
+  const label = call.moving ? t("call.adding") : t("call.addPerson");
+  const close = () => {
+    setOpen(false);
+    setPicked([]);
+  };
+  return (
+    <>
+      <button
+        type="button"
+        className="call-btn"
+        data-tone="soft"
+        data-size={small ? "sm" : undefined}
+        data-dim={needsUpdate || undefined}
+        // An older peer: the action itself says why it cannot be done.
+        onClick={() => (needsUpdate ? void addToCall(["-"]) : setOpen(true))}
+        disabled={call.phase !== "active" || call.moving}
+        aria-label={label}
+        title={needsUpdate ? t("call.addNeedsUpdate", { name: call.peerName }) : undefined}
+      >
+        <Icon name="plus" size={small ? 20 : 24} />
+        <span>{label}</span>
+      </button>
+      {open && (
+        <div className="call-add" role="dialog" aria-modal="true" aria-label={t("call.addTitle")}>
+          <div className="call-add-card">
+            <div className="call-add-title">{t("call.addTitle")}</div>
+            <div className="call-add-hint">{t("call.addHint", { name: call.peerName })}</div>
+            <ContactPicker selected={picked} onChange={(ids) => setPicked(ids.slice(0, ADD_MAX))} exclude={[call.peerAccountId]} height={300} />
+            <div className="call-add-actions">
+              <button type="button" className="link-btn" onClick={close}>
+                {t("common.cancel")}
+              </button>
+              <button
+                type="button"
+                className="btn"
+                disabled={picked.length === 0}
+                onClick={() => {
+                  const ids = picked;
+                  close();
+                  void addToCall(ids);
+                }}
+              >
+                {t("call.addConfirm")}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
 
@@ -219,7 +312,9 @@ function VideoCall({ call, elapsed }: { call: CallState; elapsed: number }) {
           <div className="call-avatar" data-pulse={call.phase !== "active"}>
             <UserAvatar name={call.peerName} path={call.peerAvatar} seed={call.conversationId} size={128} />
           </div>
-          {call.phase === "active" && call.video && !call.remoteCameraOn && <div className="call-status">{t("call.peerCameraOff")}</div>}
+          {call.phase === "active" && (call.video || call.cameraOn) && !call.remoteCameraOn && (
+            <div className="call-status">{t("call.peerCameraOff")}</div>
+          )}
         </div>
       )}
       <div className="call-video-top" data-compact={remoteScreen}>
@@ -243,23 +338,10 @@ function VideoCall({ call, elapsed }: { call: CallState; elapsed: number }) {
       <div className="call-actions call-video-actions">
         <MuteButton call={call} />
         <VoiceFxButton effect={call.voiceEffect} denoise={call.denoise} onChange={(c) => void setVoiceEffect(c)} disabled={call.phase !== "active"} />
-        {call.video && (
-          <button
-            type="button"
-            className="call-btn"
-            data-tone="soft"
-            data-on={!call.cameraOn}
-            onClick={toggleCamera}
-            disabled={!hasCamera || call.screenOn}
-            aria-pressed={!call.cameraOn}
-            aria-label={call.cameraOn ? t("call.cameraOff") : t("call.cameraOn")}
-          >
-            <Icon name={call.cameraOn ? "video" : "videooff"} size={24} />
-            <span>{call.cameraOn ? t("call.cameraOff") : t("call.cameraOn")}</span>
-          </button>
-        )}
+        <CameraButton call={call} />
         <ScreenButton call={call} />
         <AskScreenButton call={call} />
+        <AddPersonButton call={call} />
         <EndButton />
       </div>
     </div>
@@ -273,7 +355,7 @@ export function CallScreen() {
   if (!call) return null;
   const incoming = call.phase === "incoming";
   // A shared screen (either side's) needs the full window too.
-  if ((call.video || call.screenOn || call.remoteScreenOn) && !incoming) return <VideoCall call={call} elapsed={elapsed} />;
+  if (videoLayout(call) && !incoming) return <VideoCall call={call} elapsed={elapsed} />;
 
   return (
     <div className="call-screen" role="dialog" aria-modal="true" aria-label={t(call.video ? "call.videoTitle" : "call.title")}>
@@ -310,6 +392,7 @@ export function CallScreen() {
           ) : (
             <>
               <MuteButton call={call} />
+              <CameraButton call={call} />
               <VoiceFxButton effect={call.voiceEffect} denoise={call.denoise} onChange={(c) => void setVoiceEffect(c)} disabled={call.phase !== "active"} />
               <EndButton />
             </>
@@ -319,6 +402,7 @@ export function CallScreen() {
           <div className="call-actions call-actions-secondary">
             <ScreenButton call={call} small />
             <AskScreenButton call={call} small />
+            <AddPersonButton call={call} small />
           </div>
         )}
       </div>
