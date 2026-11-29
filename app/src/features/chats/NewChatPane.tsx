@@ -16,6 +16,7 @@ import { useSortedContacts } from "../../store/selectors";
 import { accountQueryKind } from "./accountLookup";
 import { AccountLookupRow } from "./AccountLookupRow";
 import { openMyQr } from "./MyQrModal";
+import { openNewConference } from "../conferences/Conferences";
 
 export function ContactRow({ c, onClick, right }: { c: Contact; onClick: () => void; right?: React.ReactNode }) {
   const { t } = useTranslation();
