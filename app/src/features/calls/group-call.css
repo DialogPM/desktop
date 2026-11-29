@@ -123,3 +123,75 @@
   cursor: default;
   opacity: 0.7;
 }
+
+/* Recording (conferences): shown to everyone in the call for as long as anyone records. */
+.gcall-recording {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(220, 38, 38, 0.92);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.gcall-recording .link-btn {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.gcall-rec-time {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.9;
+}
+
+.gcall-rec-dot {
+  flex-shrink: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85);
+  animation: gcall-rec-pulse 1.4s ease-in-out infinite;
+}
+
+.gcall-recording .gcall-rec-dot {
+  background: #fff;
+  box-shadow: none;
+}
+
+.gcall-rec-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  position: relative;
+}
+
+.gcall-rec-icon::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: #ef4444;
+}
+
+.gcall-rec-icon[data-on="true"]::after {
+  border-radius: 2px;
+  inset: 5px;
+}
+
+@keyframes gcall-rec-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gcall-rec-dot {
+    animation: none;
+  }
+}

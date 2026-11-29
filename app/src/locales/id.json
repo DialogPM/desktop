@@ -47,7 +47,12 @@
     "profile_name_required": "Grup ini menampilkan anggota dengan nama profilnya. Atur nama Anda di Pengaturan → Profil terlebih dahulu.",
     "weak_password": "Kata sandi terlalu lemah: minimal 12 karakter, tiga jenis karakter (atau 20+ karakter), bukan kata sandi yang umum.",
     "no_devices": "Orang ini tidak memiliki perangkat yang terhubung saat ini. Pesan akan dikirim saat ia kembali online.",
-    "account_gone": "Akun ini sudah tidak ada."
+    "account_gone": "Akun ini sudah tidak ada.",
+    "conference_full": "Konferensi ini sudah penuh.",
+    "conference_ended": "Konferensi ini sudah berakhir.",
+    "conference_cancelled": "Konferensi ini dibatalkan.",
+    "conference_not_open": "Konferensi ini belum dibuka.",
+    "recording_not_allowed": "Penyelenggara tidak mengizinkan Anda merekam konferensi ini."
   },
   "connection": {
     "connecting": "Menghubungkan…",
@@ -117,7 +122,9 @@
     "disappearingOffYou": "Anda menonaktifkan pesan sementara",
     "botStarted": "Anda memulai bot. Anda dapat menghentikannya kapan saja.",
     "botRestarted": "Anda memulai bot lagi",
-    "botStopped": "Anda menghentikan bot"
+    "botStopped": "Anda menghentikan bot",
+    "conferenceCancelled": "{{actor}} membatalkan konferensi",
+    "conferenceCancelledYou": "Anda membatalkan konferensi"
   },
   "disappearing": {
     "title": "Pesan sementara",
@@ -1540,5 +1547,91 @@
     "notice": "Pesan dengan bot tidak terenkripsi secara end-to-end: program bot dan server dapat membacanya. Bot tidak melihat nomor akun Anda.",
     "openLinkTitle": "Buka tautan ini?",
     "openLink": "Buka"
+  },
+  "conference": {
+    "newTitle": "Konferensi baru",
+    "newSub": "Jadwalkan panggilan dan undang orang dengan tautan",
+    "listTitle": "Konferensi",
+    "titleLabel": "Judul",
+    "titlePlaceholder": "Tentang apa?",
+    "date": "Tanggal",
+    "time": "Waktu",
+    "duration": "Durasi",
+    "minutes": "{{count}} mnt",
+    "hours": "{{count}} jam",
+    "timeZone": "Zona waktu Anda: {{zone}}. Setiap orang melihat waktu di zona waktunya sendiri.",
+    "inPast": "Waktu ini sudah lewat.",
+    "recordingLabel": "Siapa yang boleh merekam",
+    "recordingOption": {
+      "none": "Tidak ada",
+      "creator": "Hanya saya",
+      "all": "Semua orang di konferensi"
+    },
+    "recordingHint": "Rekaman dibuat di komputer perekam sendiri, tidak pernah di server. Semua orang di panggilan melihat saat seseorang merekam. Ponsel belum dapat merekam.",
+    "recordingRule": {
+      "none": "Rekaman: tidak ada yang boleh merekam.",
+      "creator": "Rekaman: hanya penyelenggara yang boleh merekam.",
+      "all": "Rekaman: siapa pun di konferensi boleh merekam."
+    },
+    "recordingShort": {
+      "none": "tanpa rekaman",
+      "creator": "penyelenggara boleh merekam",
+      "all": "siapa pun boleh merekam"
+    },
+    "create": "Buat konferensi",
+    "noLink": "Konferensi ini belum memiliki tautan saat ini.",
+    "linkHint": "Kirim tautan ini ke orang yang Anda undang. Siapa pun yang memiliki tautan dan akun dapat bergabung, hingga {{max}} orang secara total.",
+    "copyInvitation": "Salin undangan",
+    "open": "Buka",
+    "showLink": "Tautan bergabung",
+    "newLinkBody": "Tautan saat ini berhenti berfungsi dan Anda mendapat tautan baru untuk dikirim. Orang yang sudah bergabung tetap berada di konferensi.",
+    "none": "Belum ada konferensi.",
+    "people": "{{count}} dari {{max}} orang",
+    "state": {
+      "upcoming": "Akan datang",
+      "open": "Dibuka",
+      "ended": "Berakhir",
+      "cancelled": "Dibatalkan"
+    },
+    "inProgress": "Sedang berlangsung",
+    "opensNow": "Anda bisa bergabung sekarang",
+    "opensAt": "Dibuka pukul {{time}}",
+    "start": "Gabung",
+    "cancel": "Batalkan konferensi",
+    "cancelTitle": "Batalkan konferensi ini?",
+    "cancelBody": "Tautan berhenti berfungsi dan semua orang yang bergabung akan melihat bahwa konferensi dibatalkan. Obrolan tetap ada.",
+    "reminderSoon": "Konferensi dalam 10 menit",
+    "reminderStart": "Konferensi akan dimulai"
+  },
+  "recording": {
+    "start": "Rekam",
+    "stop": "Hentikan rekaman",
+    "menuTitle": "Rekam konferensi ini",
+    "audio": "Audio saja",
+    "video": "Audio dan video",
+    "sizeHint": "sekitar {{mb}} MB per menit",
+    "byYou": "Anda sedang merekam panggilan ini",
+    "byYouAnd": "Anda dan {{names}} sedang merekam panggilan ini",
+    "by": "{{names}} sedang merekam panggilan ini",
+    "someone": "Seseorang",
+    "tile": "Merekam",
+    "banner": "sedang direkam",
+    "peerStarted": "{{name}} mulai merekam panggilan ini.",
+    "noticeStarted": "⏺ Saya mulai merekam konferensi ini.",
+    "noticeStopped": "⏹ Saya berhenti merekam konferensi ini.",
+    "unsupported": "Komputer ini tidak dapat merekam panggilan.",
+    "failed": "Rekaman tidak dapat dibuat.",
+    "listTitle": "Rekaman",
+    "savedTitle": "Rekaman disimpan",
+    "listHint": "Rekaman disimpan terenkripsi hanya di komputer ini. Anda dapat mengirimnya ke obrolan konferensi (file maksimal 100 MB; rekaman panjang dibagi menjadi beberapa bagian) atau menyimpan salinan.",
+    "none": "Tidak ada rekaman di komputer ini.",
+    "inProgress": "Merekam…",
+    "send": "Kirim ke obrolan",
+    "sent": "Rekaman dikirim ke obrolan konferensi.",
+    "wasSent": "terkirim",
+    "save": "Simpan sebagai file",
+    "saved": "Rekaman disimpan.",
+    "deleteTitle": "Hapus rekaman ini?",
+    "deleteBody": "Rekaman dihapus dari komputer ini. Salinan yang sudah dikirim atau disimpan tidak terpengaruh."
   }
 }

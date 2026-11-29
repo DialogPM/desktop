@@ -47,7 +47,12 @@
     "profile_name_required": "此群组以个人资料名称显示成员。请先在“设置 → 个人资料”中设置你的名称。",
     "weak_password": "密码强度太弱：至少 12 个字符，包含三种字符类型（或 20 个以上字符），且不能是常见密码。",
     "no_devices": "对方目前没有已连接的设备。消息将在对方重新上线后发送。",
-    "account_gone": "此账户已不存在。"
+    "account_gone": "此账户已不存在。",
+    "conference_full": "此会议已满员。",
+    "conference_ended": "此会议已结束。",
+    "conference_cancelled": "此会议已取消。",
+    "conference_not_open": "此会议尚未开放。",
+    "recording_not_allowed": "组织者不允许你录制此会议。"
   },
   "connection": {
     "connecting": "正在连接…",
@@ -117,7 +122,9 @@
     "disappearingOffYou": "你关闭了限时消息",
     "botStarted": "你已启动机器人。你可以随时停止它。",
     "botRestarted": "你已重新启动机器人",
-    "botStopped": "你已停止机器人"
+    "botStopped": "你已停止机器人",
+    "conferenceCancelled": "{{actor}} 取消了会议",
+    "conferenceCancelledYou": "你取消了会议"
   },
   "disappearing": {
     "title": "限时消息",
@@ -1540,5 +1547,91 @@
     "notice": "与机器人的消息未经端到端加密：机器人的程序和服务器可以读取。机器人看不到你的账号。",
     "openLinkTitle": "打开此链接？",
     "openLink": "打开"
+  },
+  "conference": {
+    "newTitle": "新建会议",
+    "newSub": "安排一次通话，并通过链接邀请他人",
+    "listTitle": "会议",
+    "titleLabel": "标题",
+    "titlePlaceholder": "会议主题是什么？",
+    "date": "日期",
+    "time": "时间",
+    "duration": "时长",
+    "minutes": "{{count}} 分钟",
+    "hours": "{{count}} 小时",
+    "timeZone": "你的时区：{{zone}}。每个人看到的是各自时区的时间。",
+    "inPast": "这个时间已经过去。",
+    "recordingLabel": "谁可以录制",
+    "recordingOption": {
+      "none": "任何人都不可以",
+      "creator": "仅我",
+      "all": "会议中的所有人"
+    },
+    "recordingHint": "录制内容保存在录制者自己的电脑上，绝不会保存在服务器上。通话中的所有人都能看到有人在录制。手机暂不支持录制。",
+    "recordingRule": {
+      "none": "录制：任何人都不可以录制。",
+      "creator": "录制：仅组织者可以录制。",
+      "all": "录制：会议中的任何人都可以录制。"
+    },
+    "recordingShort": {
+      "none": "不可录制",
+      "creator": "组织者可录制",
+      "all": "任何人可录制"
+    },
+    "create": "创建会议",
+    "noLink": "此会议目前没有链接。",
+    "linkHint": "将此链接发送给你邀请的人。任何拥有链接和账号的人都可以加入，总共最多 {{max}} 人。",
+    "copyInvitation": "复制邀请",
+    "open": "打开",
+    "showLink": "加入链接",
+    "newLinkBody": "当前链接将失效，你会得到一个新链接用于发送。已加入的人仍留在会议中。",
+    "none": "还没有会议。",
+    "people": "{{count}} / {{max}} 人",
+    "state": {
+      "upcoming": "即将开始",
+      "open": "已开放",
+      "ended": "已结束",
+      "cancelled": "已取消"
+    },
+    "inProgress": "正在进行",
+    "opensNow": "你现在可以加入",
+    "opensAt": "{{time}} 开放",
+    "start": "加入",
+    "cancel": "取消会议",
+    "cancelTitle": "取消此会议？",
+    "cancelBody": "链接将失效，所有已加入的人都会看到会议已取消。聊天记录会保留。",
+    "reminderSoon": "会议将在 10 分钟后开始",
+    "reminderStart": "会议即将开始"
+  },
+  "recording": {
+    "start": "录制",
+    "stop": "停止录制",
+    "menuTitle": "录制此会议",
+    "audio": "仅音频",
+    "video": "音频和视频",
+    "sizeHint": "每分钟约 {{mb}} MB",
+    "byYou": "你正在录制此通话",
+    "byYouAnd": "你和 {{names}} 正在录制此通话",
+    "by": "{{names}} 正在录制此通话",
+    "someone": "有人",
+    "tile": "录制中",
+    "banner": "正在录制",
+    "peerStarted": "{{name}} 开始录制此通话。",
+    "noticeStarted": "⏺ 我开始录制此会议。",
+    "noticeStopped": "⏹ 我停止了录制此会议。",
+    "unsupported": "这台电脑无法录制通话。",
+    "failed": "无法完成录制。",
+    "listTitle": "录制内容",
+    "savedTitle": "录制已保存",
+    "listHint": "录制内容仅以加密形式保存在这台电脑上。你可以将其发送到会议聊天（文件不超过 100 MB；较长的录制会分成多个部分），也可以另存一份副本。",
+    "none": "这台电脑上没有录制内容。",
+    "inProgress": "录制中…",
+    "send": "发送到聊天",
+    "sent": "录制已发送到会议聊天。",
+    "wasSent": "已发送",
+    "save": "另存为文件",
+    "saved": "录制已保存。",
+    "deleteTitle": "删除此录制？",
+    "deleteBody": "它将从这台电脑上移除。已发送或已保存的副本不受影响。"
   }
 }

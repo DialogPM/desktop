@@ -15,10 +15,10 @@ import { previewText } from "../lib/messageText";
 import { getNotifyPrefs } from "../lib/notifyPrefs";
 import { setAppBadge, showNotification } from "../lib/platform";
 import { playInChat, playIncoming } from "../lib/sounds";
-import { openNotices, reloadConversations } from "./actions";
+import { openConversation, openNotices, reloadConversations } from "./actions";
 import { applyNotice, applyNoticesUnread, markNoticesRead, useNotices } from "./notices";
 import { serverName } from "./selectors";
-import type { Notice } from "../lib/types";
+import type { ConferenceReminder, Notice } from "../lib/types";
 import { handleCallSignal } from "./calls";
 import { handleGroupCall, handleGroupCallSignal } from "./groupCalls";
 import {
@@ -117,6 +117,34 @@ function onNotice(n: Notice) {
   void showNotification(title, getAppearance().notifPreview ? text : t("notices.hidden"));
 }
 
+/**
+ * A conference we are in starts in ten minutes, or now. Shown in the app, and as a system
+ * notification when the window is not in front; do not disturb silences the sound and the
+ * system notification, never the line in the app.
+ */
+function onConferenceReminder(r: ConferenceReminder) {
+  const t = i18n.t.bind(i18n);
+  const title = t(r.kind === "start" ? "conference.reminderStart" : "conference.reminderSoon");
+  notifications.show({
+    color: "teal",
+    title,
+    message: r.title,
+    autoClose: r.kind === "start" ? false : 20_000,
+    style: { cursor: "pointer" },
+    onClick: () => {
+      setApp({ sidebar: "chats" });
+      openConversation(r.conversation_id);
+    },
+  });
+  if (dndActive()) return;
+  const prefs = getNotifyPrefs();
+  if (prefs.sound) playIncoming();
+  if (windowFocused() || !prefs.desktop) return;
+  // "Notification preview" off: the OS may show it on the lock screen, so no title.
+  if (getAppearance().notifPreview) void showNotification(title, r.title);
+  else void showNotification(BRAND_NAME, title);
+}
+
 export function startEventBridge(): () => void {
   const subs: Promise<Unlisten>[] = [
     onEvent("conversation_updated", (c) => later(() => upsertConversation(c))),
@@ -192,6 +220,7 @@ export function startEventBridge(): () => void {
     onEvent("call_signal", (p) => void handleCallSignal(p)),
     onEvent("group_call", (p) => handleGroupCall(p)),
     onEvent("group_call_signal", (p) => void handleGroupCallSignal(p)),
+    onEvent("conference_reminder", (p) => later(() => onConferenceReminder(p))),
     onEvent("identity_conflict", (p) => {
       // Shown once per session and account; the conversation keeps a permanent notice.
       if (warnedConflicts.has(p.account_id)) return;

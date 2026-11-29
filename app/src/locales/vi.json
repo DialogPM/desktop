@@ -47,7 +47,12 @@
     "profile_name_required": "Nhóm này hiển thị thành viên theo tên hồ sơ. Trước tiên hãy đặt tên của bạn trong Cài đặt → Hồ sơ.",
     "weak_password": "Mật khẩu quá yếu: cần ít nhất 12 ký tự, ba loại ký tự (hoặc từ 20 ký tự trở lên), không phải mật khẩu phổ biến.",
     "no_devices": "Người này hiện không có thiết bị nào đang kết nối. Tin nhắn sẽ được gửi khi họ trực tuyến trở lại.",
-    "account_gone": "Tài khoản này không còn tồn tại."
+    "account_gone": "Tài khoản này không còn tồn tại.",
+    "conference_full": "Hội nghị này đã đầy.",
+    "conference_ended": "Hội nghị này đã kết thúc.",
+    "conference_cancelled": "Hội nghị này đã bị hủy.",
+    "conference_not_open": "Hội nghị này chưa mở.",
+    "recording_not_allowed": "Người tổ chức không cho phép bạn ghi hình hội nghị này."
   },
   "connection": {
     "connecting": "Đang kết nối…",
@@ -117,7 +122,9 @@
     "disappearingOffYou": "Bạn đã tắt tin nhắn tự hủy",
     "botStarted": "Bạn đã bắt đầu bot. Bạn có thể dừng bot bất cứ lúc nào.",
     "botRestarted": "Bạn đã bắt đầu lại bot",
-    "botStopped": "Bạn đã dừng bot"
+    "botStopped": "Bạn đã dừng bot",
+    "conferenceCancelled": "{{actor}} đã hủy hội nghị",
+    "conferenceCancelledYou": "Bạn đã hủy hội nghị"
   },
   "disappearing": {
     "title": "Tin nhắn tự hủy",
@@ -1540,5 +1547,91 @@
     "notice": "Tin nhắn với bot không được mã hóa đầu cuối: chương trình của bot và máy chủ có thể đọc được. Bot không thấy số tài khoản của bạn.",
     "openLinkTitle": "Mở liên kết này?",
     "openLink": "Mở"
+  },
+  "conference": {
+    "newTitle": "Hội nghị mới",
+    "newSub": "Lên lịch cuộc gọi và mời mọi người bằng liên kết",
+    "listTitle": "Hội nghị",
+    "titleLabel": "Tiêu đề",
+    "titlePlaceholder": "Nội dung là gì?",
+    "date": "Ngày",
+    "time": "Giờ",
+    "duration": "Thời lượng",
+    "minutes": "{{count}} phút",
+    "hours": "{{count}} giờ",
+    "timeZone": "Múi giờ của bạn: {{zone}}. Mỗi người thấy giờ theo múi giờ của mình.",
+    "inPast": "Thời gian này đã qua.",
+    "recordingLabel": "Ai có thể ghi",
+    "recordingOption": {
+      "none": "Không ai",
+      "creator": "Chỉ mình tôi",
+      "all": "Mọi người trong hội nghị"
+    },
+    "recordingHint": "Bản ghi được tạo trên máy tính của người ghi, không bao giờ trên máy chủ. Mọi người trong cuộc gọi đều thấy khi ai đó đang ghi. Điện thoại chưa thể ghi.",
+    "recordingRule": {
+      "none": "Ghi: không ai được ghi.",
+      "creator": "Ghi: chỉ người tổ chức được ghi.",
+      "all": "Ghi: bất kỳ ai trong hội nghị đều được ghi."
+    },
+    "recordingShort": {
+      "none": "không ghi",
+      "creator": "người tổ chức được ghi",
+      "all": "ai cũng được ghi"
+    },
+    "create": "Tạo hội nghị",
+    "noLink": "Hiện hội nghị này chưa có liên kết.",
+    "linkHint": "Gửi liên kết này cho những người bạn mời. Bất kỳ ai có liên kết và tài khoản đều có thể tham gia, tối đa {{max}} người.",
+    "copyInvitation": "Sao chép lời mời",
+    "open": "Mở",
+    "showLink": "Liên kết tham gia",
+    "newLinkBody": "Liên kết hiện tại sẽ ngừng hoạt động và bạn nhận được liên kết mới để gửi. Những người đã tham gia vẫn ở lại hội nghị.",
+    "none": "Chưa có hội nghị nào.",
+    "people": "{{count}}/{{max}} người",
+    "state": {
+      "upcoming": "Sắp diễn ra",
+      "open": "Đang mở",
+      "ended": "Đã kết thúc",
+      "cancelled": "Đã hủy"
+    },
+    "inProgress": "Đang diễn ra",
+    "opensNow": "Bạn có thể tham gia ngay",
+    "opensAt": "Mở lúc {{time}}",
+    "start": "Tham gia",
+    "cancel": "Hủy hội nghị",
+    "cancelTitle": "Hủy hội nghị này?",
+    "cancelBody": "Liên kết sẽ ngừng hoạt động và mọi người đã tham gia sẽ thấy hội nghị đã bị hủy. Cuộc trò chuyện vẫn còn.",
+    "reminderSoon": "Hội nghị bắt đầu sau 10 phút",
+    "reminderStart": "Hội nghị đang bắt đầu"
+  },
+  "recording": {
+    "start": "Ghi",
+    "stop": "Dừng ghi",
+    "menuTitle": "Ghi hội nghị này",
+    "audio": "Chỉ âm thanh",
+    "video": "Âm thanh và video",
+    "sizeHint": "khoảng {{mb}} MB mỗi phút",
+    "byYou": "Bạn đang ghi cuộc gọi này",
+    "byYouAnd": "Bạn và {{names}} đang ghi cuộc gọi này",
+    "by": "{{names}} đang ghi cuộc gọi này",
+    "someone": "Ai đó",
+    "tile": "Đang ghi",
+    "banner": "đang được ghi",
+    "peerStarted": "{{name}} đã bắt đầu ghi cuộc gọi này.",
+    "noticeStarted": "⏺ Tôi đã bắt đầu ghi hội nghị này.",
+    "noticeStopped": "⏹ Tôi đã dừng ghi hội nghị này.",
+    "unsupported": "Máy tính này không thể ghi cuộc gọi.",
+    "failed": "Không thể tạo bản ghi.",
+    "listTitle": "Bản ghi",
+    "savedTitle": "Đã lưu bản ghi",
+    "listHint": "Bản ghi được lưu mã hóa chỉ trên máy tính này. Bạn có thể gửi một bản vào cuộc trò chuyện của hội nghị (tệp tối đa 100 MB; bản ghi dài được chia thành nhiều phần) hoặc lưu một bản sao.",
+    "none": "Không có bản ghi nào trên máy tính này.",
+    "inProgress": "Đang ghi…",
+    "send": "Gửi vào cuộc trò chuyện",
+    "sent": "Đã gửi bản ghi vào cuộc trò chuyện của hội nghị.",
+    "wasSent": "đã gửi",
+    "save": "Lưu thành tệp",
+    "saved": "Đã lưu bản ghi.",
+    "deleteTitle": "Xóa bản ghi này?",
+    "deleteBody": "Bản ghi sẽ bị xóa khỏi máy tính này. Các bản sao đã gửi hoặc đã lưu không bị ảnh hưởng."
   }
 }

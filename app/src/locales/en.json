@@ -47,7 +47,12 @@
     "profile_name_required": "This group shows members by their profile name. Set your name in Settings → Profile first.",
     "weak_password": "The password is too weak: at least 12 characters, three kinds of characters (or 20+ characters), not a common password.",
     "no_devices": "This person has no connected device right now. Messages will be sent when they come back online.",
-    "account_gone": "This account no longer exists."
+    "account_gone": "This account no longer exists.",
+    "conference_full": "This conference is full.",
+    "conference_ended": "This conference is over.",
+    "conference_cancelled": "This conference was cancelled.",
+    "conference_not_open": "This conference has not opened yet.",
+    "recording_not_allowed": "The organiser does not allow you to record this conference."
   },
   "connection": {
     "connecting": "Connecting…",
@@ -119,7 +124,9 @@
     "disappearingOffYou": "You turned off disappearing messages",
     "botStarted": "You started the bot. You can stop it at any time.",
     "botRestarted": "You started the bot again",
-    "botStopped": "You stopped the bot"
+    "botStopped": "You stopped the bot",
+    "conferenceCancelled": "{{actor}} cancelled the conference",
+    "conferenceCancelledYou": "You cancelled the conference"
   },
   "disappearing": {
     "title": "Disappearing messages",
@@ -1560,5 +1567,91 @@
     "notice": "Messages with bots are not end-to-end encrypted: the bot's program and the server can read them. The bot does not see your account number.",
     "openLinkTitle": "Open this link?",
     "openLink": "Open"
+  },
+  "conference": {
+    "newTitle": "New conference",
+    "newSub": "Schedule a call and invite people with a link",
+    "listTitle": "Conferences",
+    "titleLabel": "Title",
+    "titlePlaceholder": "What is it about?",
+    "date": "Date",
+    "time": "Time",
+    "duration": "Duration",
+    "minutes": "{{count}} min",
+    "hours": "{{count}} h",
+    "timeZone": "Your time zone: {{zone}}. Everyone sees the time in their own.",
+    "inPast": "This time has already passed.",
+    "recordingLabel": "Who can record",
+    "recordingOption": {
+      "none": "Nobody",
+      "creator": "Only me",
+      "all": "Everyone in the conference"
+    },
+    "recordingHint": "Recordings are made on the recorder's own computer, never on the server. Everyone in the call sees when someone records. Phones cannot record yet.",
+    "recordingRule": {
+      "none": "Recording: nobody may record.",
+      "creator": "Recording: only the organiser may record.",
+      "all": "Recording: anyone in the conference may record."
+    },
+    "recordingShort": {
+      "none": "no recording",
+      "creator": "organiser may record",
+      "all": "anyone may record"
+    },
+    "create": "Create conference",
+    "noLink": "This conference has no link at the moment.",
+    "linkHint": "Send this link to the people you invite. Anyone who has it and an account can join, up to {{max}} people in total.",
+    "copyInvitation": "Copy invitation",
+    "open": "Open",
+    "showLink": "Join link",
+    "newLinkBody": "The current link stops working and you get a new one to send. People who already joined stay in the conference.",
+    "none": "No conferences yet.",
+    "people": "{{count}} of {{max}} people",
+    "state": {
+      "upcoming": "Upcoming",
+      "open": "Open",
+      "ended": "Ended",
+      "cancelled": "Cancelled"
+    },
+    "inProgress": "Happening now",
+    "opensNow": "You can join now",
+    "opensAt": "Opens at {{time}}",
+    "start": "Join",
+    "cancel": "Cancel conference",
+    "cancelTitle": "Cancel this conference?",
+    "cancelBody": "The link stops working and everyone who joined sees that it was cancelled. The chat stays.",
+    "reminderSoon": "Conference in 10 minutes",
+    "reminderStart": "The conference is starting"
+  },
+  "recording": {
+    "start": "Record",
+    "stop": "Stop recording",
+    "menuTitle": "Record this conference",
+    "audio": "Audio only",
+    "video": "Audio and video",
+    "sizeHint": "about {{mb}} MB per minute",
+    "byYou": "You are recording this call",
+    "byYouAnd": "You and {{names}} are recording this call",
+    "by": "{{names}} is recording this call",
+    "someone": "Someone",
+    "tile": "Recording",
+    "banner": "being recorded",
+    "peerStarted": "{{name}} started recording this call.",
+    "noticeStarted": "⏺ I started recording this conference.",
+    "noticeStopped": "⏹ I stopped recording this conference.",
+    "unsupported": "This computer cannot record calls.",
+    "failed": "The recording could not be made.",
+    "listTitle": "Recordings",
+    "savedTitle": "Recording saved",
+    "listHint": "Recordings are kept encrypted on this computer only. You can send one to the conference's chat (files of at most 100 MB; long recordings are split into parts) or save a copy.",
+    "none": "No recordings on this computer.",
+    "inProgress": "Recording…",
+    "send": "Send to chat",
+    "sent": "Recording sent to the conference's chat.",
+    "wasSent": "sent",
+    "save": "Save as file",
+    "saved": "Recording saved.",
+    "deleteTitle": "Delete this recording?",
+    "deleteBody": "It is removed from this computer. Copies already sent or saved are not affected."
   }
 }

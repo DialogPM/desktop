@@ -2071,6 +2071,39 @@ export const mockBackend: Backend = {
   async groupCallState(req) {
     return mockGroupCall?.conversation_id === req.conversation_id ? clone(mockGroupCall) : null;
   },
+  // Conferences and recording need a real server: not in the demo.
+  async groupCallRecording() {
+    return fail("forbidden", "Recording is not available in the demo");
+  },
+  async createConference() {
+    return fail("forbidden", "Conferences are not available in the demo");
+  },
+  async listConferences() {
+    return [];
+  },
+  async getConference() {
+    return null;
+  },
+  async cancelConference() {
+    return fail("forbidden", "Conferences are not available in the demo");
+  },
+  async recordingBegin() {
+    return fail("forbidden", "Recording is not available in the demo");
+  },
+  async recordingAppend() {
+    return fail("forbidden", "Recording is not available in the demo");
+  },
+  async recordingFinish() {
+    return fail("forbidden", "Recording is not available in the demo");
+  },
+  async recordingsList() {
+    return [];
+  },
+  async recordingDelete() {},
+  async recordingSend() {
+    return fail("forbidden", "Recording is not available in the demo");
+  },
+  async recordingExport() {},
   async groupCallSignal() {
     await latency();
   },

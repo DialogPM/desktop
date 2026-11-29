@@ -47,7 +47,12 @@
     "profile_name_required": "Ta grupa pokazuje członków według nazwy profilu. Najpierw ustaw swoją nazwę w Ustawienia → Profil.",
     "weak_password": "Hasło jest zbyt słabe: co najmniej 12 znaków, trzy rodzaje znaków (lub ponad 20 znaków), nie może być popularnym hasłem.",
     "no_devices": "Ta osoba nie ma teraz żadnego połączonego urządzenia. Wiadomości zostaną wysłane, gdy wróci online.",
-    "account_gone": "To konto już nie istnieje."
+    "account_gone": "To konto już nie istnieje.",
+    "conference_full": "Ta konferencja jest pełna.",
+    "conference_ended": "Ta konferencja się zakończyła.",
+    "conference_cancelled": "Ta konferencja została odwołana.",
+    "conference_not_open": "Ta konferencja nie została jeszcze otwarta.",
+    "recording_not_allowed": "Organizator nie pozwala Ci nagrywać tej konferencji."
   },
   "connection": {
     "connecting": "Łączenie…",
@@ -123,7 +128,9 @@
     "disappearingOffYou": "Wyłączono znikające wiadomości",
     "botStarted": "Uruchomiono bota. Możesz go zatrzymać w każdej chwili.",
     "botRestarted": "Ponownie uruchomiono bota",
-    "botStopped": "Zatrzymano bota"
+    "botStopped": "Zatrzymano bota",
+    "conferenceCancelled": "{{actor}} odwołał(a) konferencję",
+    "conferenceCancelledYou": "Odwołano konferencję"
   },
   "disappearing": {
     "title": "Znikające wiadomości",
@@ -1600,5 +1607,91 @@
     "notice": "Wiadomości z botami nie są szyfrowane metodą end-to-end: program bota i serwer mogą je odczytać. Bot nie widzi twojego numeru konta.",
     "openLinkTitle": "Otworzyć ten link?",
     "openLink": "Otwórz"
+  },
+  "conference": {
+    "newTitle": "Nowa konferencja",
+    "newSub": "Zaplanuj rozmowę i zaproś osoby linkiem",
+    "listTitle": "Konferencje",
+    "titleLabel": "Tytuł",
+    "titlePlaceholder": "O czym jest?",
+    "date": "Data",
+    "time": "Godzina",
+    "duration": "Czas trwania",
+    "minutes": "{{count}} min",
+    "hours": "{{count}} godz.",
+    "timeZone": "Twoja strefa czasowa: {{zone}}. Każdy widzi godzinę w swojej.",
+    "inPast": "Ta godzina już minęła.",
+    "recordingLabel": "Kto może nagrywać",
+    "recordingOption": {
+      "none": "Nikt",
+      "creator": "Tylko ja",
+      "all": "Wszyscy w konferencji"
+    },
+    "recordingHint": "Nagrania powstają na komputerze osoby nagrywającej, nigdy na serwerze. Wszyscy w rozmowie widzą, gdy ktoś nagrywa. Telefony jeszcze nie mogą nagrywać.",
+    "recordingRule": {
+      "none": "Nagrywanie: nikt nie może nagrywać.",
+      "creator": "Nagrywanie: może nagrywać tylko organizator.",
+      "all": "Nagrywanie: każdy w konferencji może nagrywać."
+    },
+    "recordingShort": {
+      "none": "bez nagrywania",
+      "creator": "nagrywa organizator",
+      "all": "każdy może nagrywać"
+    },
+    "create": "Utwórz konferencję",
+    "noLink": "Ta konferencja nie ma w tej chwili linku.",
+    "linkHint": "Wyślij ten link osobom, które zapraszasz. Dołączyć może każdy, kto ma link i konto, łącznie do {{max}} osób.",
+    "copyInvitation": "Kopiuj zaproszenie",
+    "open": "Otwórz",
+    "showLink": "Link do dołączenia",
+    "newLinkBody": "Obecny link przestanie działać, a Ty dostaniesz nowy do wysłania. Osoby, które już dołączyły, zostają w konferencji.",
+    "none": "Brak konferencji.",
+    "people": "{{count}} z {{max}} osób",
+    "state": {
+      "upcoming": "Nadchodząca",
+      "open": "Otwarta",
+      "ended": "Zakończona",
+      "cancelled": "Odwołana"
+    },
+    "inProgress": "Trwa teraz",
+    "opensNow": "Możesz już dołączyć",
+    "opensAt": "Otwarcie o {{time}}",
+    "start": "Dołącz",
+    "cancel": "Odwołaj konferencję",
+    "cancelTitle": "Odwołać tę konferencję?",
+    "cancelBody": "Link przestanie działać, a wszyscy, którzy dołączyli, zobaczą, że konferencja została odwołana. Czat zostaje.",
+    "reminderSoon": "Konferencja za 10 minut",
+    "reminderStart": "Konferencja się zaczyna"
+  },
+  "recording": {
+    "start": "Nagrywaj",
+    "stop": "Zatrzymaj nagrywanie",
+    "menuTitle": "Nagraj tę konferencję",
+    "audio": "Tylko dźwięk",
+    "video": "Dźwięk i obraz",
+    "sizeHint": "około {{mb}} MB na minutę",
+    "byYou": "Nagrywasz tę rozmowę",
+    "byYouAnd": "Ty i {{names}} nagrywacie tę rozmowę",
+    "by": "{{names}} nagrywa tę rozmowę",
+    "someone": "Ktoś",
+    "tile": "Nagrywanie",
+    "banner": "trwa nagrywanie",
+    "peerStarted": "{{name}} zaczął(-ęła) nagrywać tę rozmowę.",
+    "noticeStarted": "⏺ Zacząłem nagrywać tę konferencję.",
+    "noticeStopped": "⏹ Przestałem nagrywać tę konferencję.",
+    "unsupported": "Ten komputer nie może nagrywać rozmów.",
+    "failed": "Nie udało się wykonać nagrania.",
+    "listTitle": "Nagrania",
+    "savedTitle": "Nagranie zapisane",
+    "listHint": "Nagrania są przechowywane w postaci zaszyfrowanej tylko na tym komputerze. Możesz wysłać nagranie na czat konferencji (pliki do 100 MB; długie nagrania są dzielone na części) lub zapisać kopię.",
+    "none": "Brak nagrań na tym komputerze.",
+    "inProgress": "Nagrywanie…",
+    "send": "Wyślij na czat",
+    "sent": "Nagranie wysłano na czat konferencji.",
+    "wasSent": "wysłano",
+    "save": "Zapisz jako plik",
+    "saved": "Nagranie zapisane.",
+    "deleteTitle": "Usunąć to nagranie?",
+    "deleteBody": "Zostanie usunięte z tego komputera. Kopie już wysłane lub zapisane nie zostaną naruszone."
   }
 }

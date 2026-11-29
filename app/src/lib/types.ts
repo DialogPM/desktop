@@ -227,6 +227,7 @@ export type SystemEventType =
   | "contact_joined"
   | "call"
   | "group_call"
+  | "conference_cancelled"
   | "identity_mismatch"
   | "decryption_failed";
 
@@ -349,6 +350,74 @@ export interface GroupInfo {
   invite_approval: boolean;
   /** Pending join requests (admins only). */
   join_requests: number;
+  /** Set when the group is a scheduled conference. */
+  conference?: Conference | null;
+}
+
+/** Who may record a conference's call. */
+export type RecordingRule = "none" | "creator" | "all";
+
+/** A scheduled conference: a group joined with its link, whose group call is the conference
+ *  (crates/chat-core/src/engine/conferences.rs). Times are UTC milliseconds. */
+export interface Conference {
+  conversation_id: string;
+  group_id: string;
+  title: string;
+  starts_at: number;
+  duration_min: number;
+  ends_at: number;
+  /** From when anyone in it can start the call (the creator can at any time). */
+  opens_at: number;
+  recording: RecordingRule;
+  created_by: string;
+  /** We created it. */
+  mine: boolean;
+  cancelled: boolean;
+  state: "upcoming" | "open" | "ended" | "cancelled";
+  /** The join link (admins, while it is on). */
+  link: string | null;
+  member_count: number;
+  max_people: number;
+  /** The recording rule lets us record. */
+  can_record: boolean;
+}
+
+/** What a link says about its conference before joining. */
+export interface ConferencePreview {
+  starts_at: number;
+  duration_min: number;
+  ends_at: number;
+  recording: RecordingRule;
+  cancelled: boolean;
+  /** The link no longer lets people in. */
+  ended: boolean;
+  full: boolean;
+  max_people: number;
+}
+
+export interface ConferenceReminder {
+  conversation_id: string;
+  group_id: string;
+  title: string;
+  starts_at: number;
+  kind: "soon" | "start";
+}
+
+/** A recording of a conference call kept (encrypted) on this device. */
+export interface Recording {
+  id: string;
+  conversation_id: string;
+  title: string;
+  mime: string;
+  video: boolean;
+  started_at: number;
+  duration_ms: number;
+  size: number;
+  state: "recording" | "ready";
+  path: string | null;
+  file_name: string;
+  /** Sent to the conference's chat from this device. */
+  sent: boolean;
 }
 
 export interface InvitePreview {
@@ -363,6 +432,8 @@ export interface InvitePreview {
   /** An admin removed us (or rejected our request): joining by link is refused. */
   banned?: boolean;
   conversation_id: string | null;
+  /** The link leads to a scheduled conference. */
+  conference?: ConferencePreview | null;
 }
 
 export interface JoinResult {

@@ -94,6 +94,7 @@ export function NewChatPane() {
         {!query && (
           <>
             {action(<Icon name="users" size={21} />, t("newGroup.title"), null, () => setApp({ sidebar: "new_group" }))}
+            {action(<Icon name="video" size={21} />, t("conference.newTitle"), t("conference.newSub"), () => openNewConference())}
             {action(<Icon name="plus" size={21} />, t("newChat.byNumber"), t("newChat.byNumberHint"), () => setAddOpen((o) => !o))}
             <Collapse expanded={addOpen}>
               <div style={{ display: "flex", flexDirection: "column", gap: 12, padding: "8px 20px 16px" }}>

@@ -110,6 +110,8 @@ export function systemText(s: SystemEvent, t: TFunction): string {
       return t(you ? "system.joinedLinkYou" : "system.joinedLink", { actor });
     case "group_member_left":
       return t(you ? "system.memberLeftYou" : "system.memberLeft", { actor });
+    case "conference_cancelled":
+      return t(you ? "system.conferenceCancelledYou" : "system.conferenceCancelled", { actor });
     case "group_renamed":
       return t("system.renamed", { actor, name: isolate(s.value ?? "") });
     case "group_avatar_changed":

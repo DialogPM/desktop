@@ -47,7 +47,12 @@
     "profile_name_required": "Acest grup afișează membrii după numele din profil. Setează-ți mai întâi numele în Setări → Profil.",
     "weak_password": "Parola e prea slabă: cel puțin 12 caractere, trei tipuri de caractere (sau 20+ caractere), să nu fie uzuală.",
     "no_devices": "Această persoană nu are niciun dispozitiv conectat acum. Mesajele vor fi trimise când revine online.",
-    "account_gone": "Acest cont nu mai există."
+    "account_gone": "Acest cont nu mai există.",
+    "conference_full": "Conferința este plină.",
+    "conference_ended": "Conferința s-a încheiat.",
+    "conference_cancelled": "Conferința a fost anulată.",
+    "conference_not_open": "Conferința nu s-a deschis încă.",
+    "recording_not_allowed": "Organizatorul nu îți permite să înregistrezi această conferință."
   },
   "connection": {
     "connecting": "Se conectează…",
@@ -121,7 +126,9 @@
     "disappearingOffYou": "Ai dezactivat mesajele temporare",
     "botStarted": "Ai pornit botul. Îl poți opri oricând.",
     "botRestarted": "Ai repornit botul",
-    "botStopped": "Ai oprit botul"
+    "botStopped": "Ai oprit botul",
+    "conferenceCancelled": "{{actor}} a anulat conferința",
+    "conferenceCancelledYou": "Ai anulat conferința"
   },
   "disappearing": {
     "title": "Mesaje temporare",
@@ -1580,5 +1587,91 @@
     "notice": "Mesajele cu boții nu sunt criptate integral: programul botului și serverul le pot citi. Botul nu vede numărul tău de cont.",
     "openLinkTitle": "Deschizi acest link?",
     "openLink": "Deschide"
+  },
+  "conference": {
+    "newTitle": "Conferință nouă",
+    "newSub": "Programează un apel și invită oameni cu un link",
+    "listTitle": "Conferințe",
+    "titleLabel": "Titlu",
+    "titlePlaceholder": "Despre ce este?",
+    "date": "Data",
+    "time": "Ora",
+    "duration": "Durata",
+    "minutes": "{{count}} min",
+    "hours": "{{count}} h",
+    "timeZone": "Fusul tău orar: {{zone}}. Fiecare vede ora în fusul lui.",
+    "inPast": "Ora aceasta a trecut deja.",
+    "recordingLabel": "Cine poate înregistra",
+    "recordingOption": {
+      "none": "Nimeni",
+      "creator": "Doar eu",
+      "all": "Toți cei din conferință"
+    },
+    "recordingHint": "Înregistrările se fac pe calculatorul celui care înregistrează, niciodată pe server. Toți cei din apel văd când cineva înregistrează. Telefoanele nu pot înregistra deocamdată.",
+    "recordingRule": {
+      "none": "Înregistrare: nimeni nu are voie să înregistreze.",
+      "creator": "Înregistrare: doar organizatorul are voie să înregistreze.",
+      "all": "Înregistrare: oricine din conferință are voie să înregistreze."
+    },
+    "recordingShort": {
+      "none": "fără înregistrare",
+      "creator": "organizatorul poate înregistra",
+      "all": "oricine poate înregistra"
+    },
+    "create": "Creează conferința",
+    "noLink": "Conferința nu are link în acest moment.",
+    "linkHint": "Trimite acest link celor pe care îi inviți. Oricine îl are și are cont poate intra, cel mult {{max}} persoane în total.",
+    "copyInvitation": "Copiază invitația",
+    "open": "Deschide",
+    "showLink": "Linkul de intrare",
+    "newLinkBody": "Linkul actual nu va mai funcționa și primești unul nou de trimis. Cei care au intrat deja rămân în conferință.",
+    "none": "Nicio conferință încă.",
+    "people": "{{count}} din {{max}} persoane",
+    "state": {
+      "upcoming": "Urmează",
+      "open": "Deschisă",
+      "ended": "Încheiată",
+      "cancelled": "Anulată"
+    },
+    "inProgress": "Are loc acum",
+    "opensNow": "Poți intra acum",
+    "opensAt": "Se deschide la {{time}}",
+    "start": "Intră",
+    "cancel": "Anulează conferința",
+    "cancelTitle": "Anulezi această conferință?",
+    "cancelBody": "Linkul nu va mai funcționa și toți cei care au intrat văd că a fost anulată. Conversația rămâne.",
+    "reminderSoon": "Conferință în 10 minute",
+    "reminderStart": "Conferința începe"
+  },
+  "recording": {
+    "start": "Înregistrează",
+    "stop": "Oprește înregistrarea",
+    "menuTitle": "Înregistrează conferința",
+    "audio": "Doar sunet",
+    "video": "Sunet și imagine",
+    "sizeHint": "circa {{mb}} MB pe minut",
+    "byYou": "Înregistrezi acest apel",
+    "byYouAnd": "Tu și {{names}} înregistrați acest apel",
+    "by": "{{names}} înregistrează acest apel",
+    "someone": "Cineva",
+    "tile": "Înregistrează",
+    "banner": "se înregistrează",
+    "peerStarted": "{{name}} a început să înregistreze apelul.",
+    "noticeStarted": "⏺ Am început să înregistrez această conferință.",
+    "noticeStopped": "⏹ Am oprit înregistrarea conferinței.",
+    "unsupported": "Acest calculator nu poate înregistra apeluri.",
+    "failed": "Înregistrarea nu a putut fi făcută.",
+    "listTitle": "Înregistrări",
+    "savedTitle": "Înregistrare salvată",
+    "listHint": "Înregistrările sunt păstrate criptat doar pe acest calculator. Poți trimite una în conversația conferinței (fișiere de cel mult 100 MB; înregistrările lungi sunt împărțite în părți) sau poți salva o copie.",
+    "none": "Nicio înregistrare pe acest calculator.",
+    "inProgress": "Se înregistrează…",
+    "send": "Trimite în conversație",
+    "sent": "Înregistrarea a fost trimisă în conversația conferinței.",
+    "wasSent": "trimisă",
+    "save": "Salvează ca fișier",
+    "saved": "Înregistrarea a fost salvată.",
+    "deleteTitle": "Ștergi această înregistrare?",
+    "deleteBody": "Este ștearsă de pe acest calculator. Copiile deja trimise sau salvate nu sunt afectate."
   }
 }

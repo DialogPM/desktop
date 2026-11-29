@@ -47,7 +47,12 @@
     "profile_name_required": "In dieser Gruppe werden Mitglieder mit ihrem Profilnamen angezeigt. Lege zuerst unter Einstellungen → Profil deinen Namen fest.",
     "weak_password": "Das Passwort ist zu schwach: mindestens 12 Zeichen, drei Zeichenarten (oder 20+ Zeichen), kein gängiges Passwort.",
     "no_devices": "Diese Person hat gerade kein verbundenes Gerät. Nachrichten werden gesendet, sobald sie wieder online ist.",
-    "account_gone": "Dieses Konto existiert nicht mehr."
+    "account_gone": "Dieses Konto existiert nicht mehr.",
+    "conference_full": "Diese Konferenz ist voll.",
+    "conference_ended": "Diese Konferenz ist beendet.",
+    "conference_cancelled": "Diese Konferenz wurde abgesagt.",
+    "conference_not_open": "Diese Konferenz ist noch nicht geöffnet.",
+    "recording_not_allowed": "Der Organisator erlaubt dir nicht, diese Konferenz aufzuzeichnen."
   },
   "connection": {
     "connecting": "Verbinden…",
@@ -119,7 +124,9 @@
     "disappearingOffYou": "Du hast selbstlöschende Nachrichten deaktiviert",
     "botStarted": "Du hast den Bot gestartet. Du kannst ihn jederzeit stoppen.",
     "botRestarted": "Du hast den Bot wieder gestartet",
-    "botStopped": "Du hast den Bot gestoppt"
+    "botStopped": "Du hast den Bot gestoppt",
+    "conferenceCancelled": "{{actor}} hat die Konferenz abgesagt",
+    "conferenceCancelledYou": "Du hast die Konferenz abgesagt"
   },
   "disappearing": {
     "title": "Selbstlöschende Nachrichten",
@@ -1560,5 +1567,91 @@
     "notice": "Nachrichten mit Bots sind nicht Ende-zu-Ende-verschlüsselt: Das Programm des Bots und der Server können sie lesen. Der Bot sieht deine Kontonummer nicht.",
     "openLinkTitle": "Diesen Link öffnen?",
     "openLink": "Öffnen"
+  },
+  "conference": {
+    "newTitle": "Neue Konferenz",
+    "newSub": "Plane einen Anruf und lade Leute per Link ein",
+    "listTitle": "Konferenzen",
+    "titleLabel": "Titel",
+    "titlePlaceholder": "Worum geht es?",
+    "date": "Datum",
+    "time": "Uhrzeit",
+    "duration": "Dauer",
+    "minutes": "{{count}} Min.",
+    "hours": "{{count}} Std.",
+    "timeZone": "Deine Zeitzone: {{zone}}. Jeder sieht die Zeit in seiner eigenen.",
+    "inPast": "Dieser Zeitpunkt liegt bereits in der Vergangenheit.",
+    "recordingLabel": "Wer darf aufzeichnen",
+    "recordingOption": {
+      "none": "Niemand",
+      "creator": "Nur ich",
+      "all": "Alle in der Konferenz"
+    },
+    "recordingHint": "Aufzeichnungen werden auf dem Computer der aufzeichnenden Person gespeichert, nie auf dem Server. Alle im Anruf sehen, wenn jemand aufzeichnet. Auf Smartphones ist Aufzeichnen noch nicht möglich.",
+    "recordingRule": {
+      "none": "Aufzeichnung: Niemand darf aufzeichnen.",
+      "creator": "Aufzeichnung: Nur der Organisator darf aufzeichnen.",
+      "all": "Aufzeichnung: Alle in der Konferenz dürfen aufzeichnen."
+    },
+    "recordingShort": {
+      "none": "keine Aufzeichnung",
+      "creator": "Organisator darf aufzeichnen",
+      "all": "alle dürfen aufzeichnen"
+    },
+    "create": "Konferenz erstellen",
+    "noLink": "Diese Konferenz hat derzeit keinen Link.",
+    "linkHint": "Sende diesen Link an die Personen, die du einlädst. Jeder mit dem Link und einem Konto kann beitreten, insgesamt bis zu {{max}} Personen.",
+    "copyInvitation": "Einladung kopieren",
+    "open": "Öffnen",
+    "showLink": "Beitrittslink",
+    "newLinkBody": "Der aktuelle Link funktioniert nicht mehr, und du erhältst einen neuen zum Versenden. Wer bereits beigetreten ist, bleibt in der Konferenz.",
+    "none": "Noch keine Konferenzen.",
+    "people": "{{count}} von {{max}} Personen",
+    "state": {
+      "upcoming": "Bevorstehend",
+      "open": "Geöffnet",
+      "ended": "Beendet",
+      "cancelled": "Abgesagt"
+    },
+    "inProgress": "Läuft gerade",
+    "opensNow": "Du kannst jetzt beitreten",
+    "opensAt": "Öffnet um {{time}}",
+    "start": "Beitreten",
+    "cancel": "Konferenz absagen",
+    "cancelTitle": "Diese Konferenz absagen?",
+    "cancelBody": "Der Link funktioniert nicht mehr, und alle, die beigetreten sind, sehen, dass sie abgesagt wurde. Der Chat bleibt erhalten.",
+    "reminderSoon": "Konferenz in 10 Minuten",
+    "reminderStart": "Die Konferenz beginnt"
+  },
+  "recording": {
+    "start": "Aufzeichnen",
+    "stop": "Aufzeichnung beenden",
+    "menuTitle": "Diese Konferenz aufzeichnen",
+    "audio": "Nur Audio",
+    "video": "Audio und Video",
+    "sizeHint": "etwa {{mb}} MB pro Minute",
+    "byYou": "Du zeichnest diesen Anruf auf",
+    "byYouAnd": "Du und {{names}} zeichnet diesen Anruf auf",
+    "by": "{{names}} zeichnet diesen Anruf auf",
+    "someone": "Jemand",
+    "tile": "Aufzeichnung",
+    "banner": "wird aufgezeichnet",
+    "peerStarted": "{{name}} hat die Aufzeichnung dieses Anrufs gestartet.",
+    "noticeStarted": "⏺ Ich habe die Aufzeichnung dieser Konferenz gestartet.",
+    "noticeStopped": "⏹ Ich habe die Aufzeichnung dieser Konferenz beendet.",
+    "unsupported": "Dieser Computer kann keine Anrufe aufzeichnen.",
+    "failed": "Die Aufzeichnung konnte nicht erstellt werden.",
+    "listTitle": "Aufzeichnungen",
+    "savedTitle": "Aufzeichnung gespeichert",
+    "listHint": "Aufzeichnungen werden nur auf diesem Computer verschlüsselt aufbewahrt. Du kannst eine in den Chat der Konferenz senden (Dateien bis 100 MB; lange Aufzeichnungen werden in Teile aufgeteilt) oder eine Kopie speichern.",
+    "none": "Keine Aufzeichnungen auf diesem Computer.",
+    "inProgress": "Aufzeichnung läuft …",
+    "send": "An Chat senden",
+    "sent": "Aufzeichnung an den Chat der Konferenz gesendet.",
+    "wasSent": "gesendet",
+    "save": "Als Datei speichern",
+    "saved": "Aufzeichnung gespeichert.",
+    "deleteTitle": "Diese Aufzeichnung löschen?",
+    "deleteBody": "Sie wird von diesem Computer entfernt. Bereits gesendete oder gespeicherte Kopien bleiben unberührt."
   }
 }

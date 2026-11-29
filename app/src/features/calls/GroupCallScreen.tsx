@@ -3,10 +3,12 @@
 // shares gets a large tile of its own row. Plus the "call in progress" banner shown in the
 // group conversation.
 
-import { useEffect, useState } from "react";
+import { Menu } from "@mantine/core";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "../../components/Icon";
 import { UserAvatar } from "../../components/UserAvatar";
+import { megabytesPerMinute, recordingSupport } from "../../lib/callRecorder";
 import { useCallSettings } from "../../lib/callSettings";
 import { formatDuration } from "../../lib/format";
 import { useApp } from "../../store/app";
@@ -17,7 +19,9 @@ import {
   leaveGroupCall,
   refreshGroupCall,
   setGroupVoiceEffect,
+  startGroupRecording,
   startGroupScreenShare,
+  stopGroupRecording,
   stopGroupScreenShare,
   toggleGroupCamera,
   toggleGroupMute,
@@ -39,7 +43,78 @@ function useElapsed(since: number | null): number {
   return since ? Math.max(0, now - since) : 0;
 }
 
-function Tile({ peer }: { peer: GroupPeer }) {
+/** Shown for as long as anyone records, to everyone in the call. */
+function RecordingBar({ call }: { call: GroupCallUi }) {
+  const { t } = useTranslation();
+  const elapsed = useElapsed(call.recording?.startedAt ?? null);
+  if (call.recorders.length === 0 && !call.recording) return null;
+  const others = call.recorders.filter((r) => !r.me);
+  const mine = !!call.recording || call.recorders.some((r) => r.me);
+  // People, not devices: someone recording on two devices is named once.
+  const names = [...new Set(others.map((r) => r.name || t("recording.someone")))];
+  let text: string;
+  if (mine && names.length === 0) text = t("recording.byYou");
+  else if (mine) text = t("recording.byYouAnd", { names: names.join(", ") });
+  else text = t("recording.by", { names: names.join(", ") });
+  return (
+    <div className="gcall-recording" role="status" aria-live="polite" data-testid="recording-bar">
+      <span className="gcall-rec-dot" aria-hidden />
+      <span>{text}</span>
+      {call.recording && <span className="gcall-rec-time">{formatDuration(elapsed)}</span>}
+      {call.recording && (
+        <button type="button" className="link-btn" onClick={() => void stopGroupRecording()} data-testid="recording-stop">
+          {t("recording.stop")}
+        </button>
+      )}
+    </div>
+  );
+}
+
+/** "Record" for whoever the conference's rule allows: audio only, or audio and video. */
+function RecordButton({ call }: { call: GroupCallUi }) {
+  const { t } = useTranslation();
+  const support = useMemo(() => recordingSupport(), []);
+  if (!call.canRecord) return null;
+  const on = !!call.recording;
+  const button = (
+    <button
+      type="button"
+      className="call-btn"
+      data-tone="soft"
+      data-on={on}
+      data-testid="record-btn"
+      disabled={call.phase !== "active" || call.recordingBusy || !support.audio}
+      title={support.audio ? undefined : t("recording.unsupported")}
+      aria-pressed={on}
+      aria-label={on ? t("recording.stop") : t("recording.start")}
+      onClick={on ? () => void stopGroupRecording() : undefined}
+    >
+      <span className="gcall-rec-icon" data-on={on} aria-hidden />
+      <span>{on ? t("recording.stop") : t("recording.start")}</span>
+    </button>
+  );
+  if (on || !support.audio) return button;
+  const perMin = (mode: "audio" | "video") => t("recording.sizeHint", { mb: megabytesPerMinute(mode).toFixed(1) });
+  return (
+    // Above the call screen (z-index 400).
+    <Menu position="top" withinPortal zIndex={1000} shadow="md">
+      <Menu.Target>{button}</Menu.Target>
+      <Menu.Dropdown>
+        <Menu.Label>{t("recording.menuTitle")}</Menu.Label>
+        <Menu.Item leftSection={<Icon name="mic" size={18} />} data-testid="record-audio" onClick={() => void startGroupRecording("audio")}>
+          {t("recording.audio")} · {perMin("audio")}
+        </Menu.Item>
+        {support.video && (
+          <Menu.Item leftSection={<Icon name="video" size={18} />} data-testid="record-video" onClick={() => void startGroupRecording("video")}>
+            {t("recording.video")} · {perMin("video")}
+          </Menu.Item>
+        )}
+      </Menu.Dropdown>
+    </Menu>
+  );
+}
+
+function Tile({ peer, recording }: { peer: GroupPeer; recording: boolean }) {
   const { t } = useTranslation();
   const hasVideo = !!peer.stream && peer.stream.getVideoTracks().length > 0;
   // A shared screen is shown whole (not cropped to the tile), also in a voice call.
@@ -55,6 +130,7 @@ function Tile({ peer }: { peer: GroupPeer }) {
         <UserAvatar name={peer.name} path={peer.avatar} seed={peer.accountId} size={72} />
       )}
       <div className="gcall-tile-name">
+        {recording && <span className="gcall-rec-dot" title={t("recording.tile")} aria-label={t("recording.tile")} />}
         {screen && <Icon name="screen" size={13} />}
         <span>{screen ? t("call.peerScreen", { name: peer.name }) : peer.name}</span>
         {!peer.connected && <span className="gcall-tile-state">{t("call.connecting")}</span>}
@@ -140,6 +216,7 @@ export function GroupCallScreen() {
             ? `${formatDuration(elapsed)} · ${t("groupCall.participants", { count, max: call.maxParticipants })}`
             : t("call.connecting")}
         </div>
+        <RecordingBar call={call} />
         {call.screenOn && (
           <div className="call-sharing" role="status">
             <Icon name="screen" size={14} />
@@ -153,7 +230,7 @@ export function GroupCallScreen() {
       <div className="gcall-grid" data-count={Math.min(count, 9)}>
         <SelfTile call={call} />
         {peers.map((p) => (
-          <Tile key={p.key} peer={p} />
+          <Tile key={p.key} peer={p} recording={call.recorders.some((r) => r.key === p.key)} />
         ))}
       </div>
       {call.phase === "active" && peers.length === 0 && <div className="gcall-alone">{t("groupCall.waiting")}</div>}
@@ -200,6 +277,7 @@ export function GroupCallScreen() {
             <span>{call.screenOn ? t("call.stopSharing") : t("call.shareScreen")}</span>
           </button>
         )}
+        <RecordButton call={call} />
         <button type="button" className="call-btn" data-tone="danger" onClick={() => void leaveGroupCall()} aria-label={t("groupCall.leave")}>
           <Icon name="phone" size={26} style={{ transform: "rotate(135deg)" }} />
           <span>{t("groupCall.leave")}</span>
@@ -222,6 +300,8 @@ export function GroupCallBanner({ conversationId }: { conversationId: string }) 
   if (!info || info.ended || info.joined || here) return null;
   const count = info.participants.length;
   const full = count >= info.max_participants;
+  // Known before joining: someone in there records.
+  const recorded = info.participants.some((p) => p.recording);
   return (
     <button
       type="button"
@@ -232,6 +312,7 @@ export function GroupCallBanner({ conversationId }: { conversationId: string }) 
       <Icon name={info.video ? "video" : "phone"} size={17} />
       <span className="flex1">
         {t(full ? "groupCall.bannerFull" : "groupCall.banner", { count })}
+        {recorded && ` · ${t("recording.banner")}`}
         {!allowed && ` · ${t("call.callsOffBanner")}`}
       </span>
       {!full && allowed && <span className="link-btn">{t("groupCall.join")}</span>}

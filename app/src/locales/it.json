@@ -47,7 +47,12 @@
     "profile_name_required": "Questo gruppo mostra i membri con il nome del profilo. Imposta prima il tuo nome in Impostazioni → Profilo.",
     "weak_password": "La password è troppo debole: almeno 12 caratteri, tre tipi di caratteri (o 20+ caratteri), non comune.",
     "no_devices": "Questa persona non ha nessun dispositivo connesso in questo momento. I messaggi verranno inviati quando tornerà online.",
-    "account_gone": "Questo account non esiste più."
+    "account_gone": "Questo account non esiste più.",
+    "conference_full": "Questa conferenza è al completo.",
+    "conference_ended": "Questa conferenza è terminata.",
+    "conference_cancelled": "Questa conferenza è stata annullata.",
+    "conference_not_open": "Questa conferenza non è ancora aperta.",
+    "recording_not_allowed": "L’organizzatore non ti consente di registrare questa conferenza."
   },
   "connection": {
     "connecting": "Connessione in corso…",
@@ -121,7 +126,9 @@
     "disappearingOffYou": "Hai disattivato i messaggi effimeri",
     "botStarted": "Hai avviato il bot. Puoi fermarlo in qualsiasi momento.",
     "botRestarted": "Hai riavviato il bot",
-    "botStopped": "Hai fermato il bot"
+    "botStopped": "Hai fermato il bot",
+    "conferenceCancelled": "{{actor}} ha annullato la conferenza",
+    "conferenceCancelledYou": "Hai annullato la conferenza"
   },
   "disappearing": {
     "title": "Messaggi effimeri",
@@ -1572,5 +1579,91 @@
     "notice": "I messaggi con i bot non sono crittografati end-to-end: il programma del bot e il server possono leggerli. Il bot non vede il tuo numero di account.",
     "openLinkTitle": "Aprire questo link?",
     "openLink": "Apri"
+  },
+  "conference": {
+    "newTitle": "Nuova conferenza",
+    "newSub": "Pianifica una chiamata e invita le persone con un link",
+    "listTitle": "Conferenze",
+    "titleLabel": "Titolo",
+    "titlePlaceholder": "Di cosa si tratta?",
+    "date": "Data",
+    "time": "Ora",
+    "duration": "Durata",
+    "minutes": "{{count}} min",
+    "hours": "{{count}} h",
+    "timeZone": "Il tuo fuso orario: {{zone}}. Ognuno vede l’ora nel proprio.",
+    "inPast": "Questo orario è già passato.",
+    "recordingLabel": "Chi può registrare",
+    "recordingOption": {
+      "none": "Nessuno",
+      "creator": "Solo io",
+      "all": "Tutti nella conferenza"
+    },
+    "recordingHint": "Le registrazioni vengono fatte sul computer di chi registra, mai sul server. Tutti nella chiamata vedono quando qualcuno registra. I telefoni non possono ancora registrare.",
+    "recordingRule": {
+      "none": "Registrazione: nessuno può registrare.",
+      "creator": "Registrazione: solo l’organizzatore può registrare.",
+      "all": "Registrazione: chiunque nella conferenza può registrare."
+    },
+    "recordingShort": {
+      "none": "nessuna registrazione",
+      "creator": "l’organizzatore può registrare",
+      "all": "chiunque può registrare"
+    },
+    "create": "Crea conferenza",
+    "noLink": "Al momento questa conferenza non ha un link.",
+    "linkHint": "Invia questo link alle persone che inviti. Chiunque lo abbia e abbia un account può partecipare, fino a {{max}} persone in totale.",
+    "copyInvitation": "Copia invito",
+    "open": "Apri",
+    "showLink": "Link per partecipare",
+    "newLinkBody": "Il link attuale smette di funzionare e ne ottieni uno nuovo da inviare. Chi è già entrato resta nella conferenza.",
+    "none": "Ancora nessuna conferenza.",
+    "people": "{{count}} di {{max}} persone",
+    "state": {
+      "upcoming": "In programma",
+      "open": "Aperta",
+      "ended": "Terminata",
+      "cancelled": "Annullata"
+    },
+    "inProgress": "In corso adesso",
+    "opensNow": "Puoi partecipare ora",
+    "opensAt": "Apre alle {{time}}",
+    "start": "Partecipa",
+    "cancel": "Annulla conferenza",
+    "cancelTitle": "Annullare questa conferenza?",
+    "cancelBody": "Il link smette di funzionare e tutti quelli che sono entrati vedono che è stata annullata. La chat resta.",
+    "reminderSoon": "Conferenza tra 10 minuti",
+    "reminderStart": "La conferenza sta per iniziare"
+  },
+  "recording": {
+    "start": "Registra",
+    "stop": "Interrompi registrazione",
+    "menuTitle": "Registra questa conferenza",
+    "audio": "Solo audio",
+    "video": "Audio e video",
+    "sizeHint": "circa {{mb}} MB al minuto",
+    "byYou": "Stai registrando questa chiamata",
+    "byYouAnd": "Tu e {{names}} state registrando questa chiamata",
+    "by": "{{names}} sta registrando questa chiamata",
+    "someone": "Qualcuno",
+    "tile": "Registrazione",
+    "banner": "in registrazione",
+    "peerStarted": "{{name}} ha iniziato a registrare questa chiamata.",
+    "noticeStarted": "⏺ Ho iniziato a registrare questa conferenza.",
+    "noticeStopped": "⏹ Ho interrotto la registrazione di questa conferenza.",
+    "unsupported": "Questo computer non può registrare le chiamate.",
+    "failed": "Non è stato possibile fare la registrazione.",
+    "listTitle": "Registrazioni",
+    "savedTitle": "Registrazione salvata",
+    "listHint": "Le registrazioni sono conservate cifrate solo su questo computer. Puoi inviarne una nella chat della conferenza (file di massimo 100 MB; le registrazioni lunghe vengono divise in parti) o salvarne una copia.",
+    "none": "Nessuna registrazione su questo computer.",
+    "inProgress": "Registrazione…",
+    "send": "Invia in chat",
+    "sent": "Registrazione inviata nella chat della conferenza.",
+    "wasSent": "inviata",
+    "save": "Salva come file",
+    "saved": "Registrazione salvata.",
+    "deleteTitle": "Eliminare questa registrazione?",
+    "deleteBody": "Viene rimossa da questo computer. Le copie già inviate o salvate non sono interessate."
   }
 }

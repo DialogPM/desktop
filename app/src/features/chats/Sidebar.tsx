@@ -25,6 +25,7 @@ import { StarredPane } from "./StarredPane";
 import { NoticesPane } from "../notices/NoticesPane";
 import { useNotices } from "../../store/notices";
 import { openJoinLink } from "../groups/InviteDialogs";
+import { openConferences, openNewConference } from "../conferences/Conferences";
 import { isRequest } from "../conversation/requestActions";
 import { dndUntilText, useDnd } from "../../lib/dnd";
 import { toggleDnd } from "../settings/dndDialog";
@@ -128,6 +129,8 @@ function ChatsPane() {
               { key: "group", label: t("newGroup.title"), icon: <Icon name="users" size={18} />, onClick: () => setApp({ sidebar: "new_group" }) },
               { key: "qr", label: t("qr.myCode"), icon: <Icon name="qr" size={18} />, onClick: () => openMyQr() },
               { key: "scan", label: t("qr.scan"), icon: <Icon name="scan" size={18} />, onClick: () => openMyQr("scan") },
+              { key: "conference", label: t("conference.newTitle"), icon: <Icon name="video" size={18} />, onClick: () => openNewConference() },
+              { key: "conferences", label: t("conference.listTitle"), icon: <Icon name="clock" size={18} />, onClick: () => openConferences() },
               { key: "join", label: t("invite.joinTitle"), icon: <IconLink size={18} />, onClick: () => openJoinLink() },
               {
                 key: "dnd",

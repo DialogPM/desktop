@@ -47,7 +47,12 @@
     "profile_name_required": "Bu grup üyeleri profil adlarıyla gösteriyor. Önce Ayarlar → Profil bölümünden adınızı belirleyin.",
     "weak_password": "Parola çok zayıf: en az 12 karakter, üç tür karakter (veya 20+ karakter) içermeli ve yaygın bir parola olmamalı.",
     "no_devices": "Bu kişinin şu anda bağlı bir cihazı yok. Mesajlar tekrar çevrimiçi olduğunda gönderilecek.",
-    "account_gone": "Bu hesap artık mevcut değil."
+    "account_gone": "Bu hesap artık mevcut değil.",
+    "conference_full": "Bu konferans dolu.",
+    "conference_ended": "Bu konferans sona erdi.",
+    "conference_cancelled": "Bu konferans iptal edildi.",
+    "conference_not_open": "Bu konferans henüz açılmadı.",
+    "recording_not_allowed": "Organizatör bu konferansı kaydetmene izin vermiyor."
   },
   "connection": {
     "connecting": "Bağlanıyor…",
@@ -119,7 +124,9 @@
     "disappearingOffYou": "Süreli mesajları kapattınız",
     "botStarted": "Botu başlattınız. İstediğiniz zaman durdurabilirsiniz.",
     "botRestarted": "Botu yeniden başlattınız",
-    "botStopped": "Botu durdurdunuz"
+    "botStopped": "Botu durdurdunuz",
+    "conferenceCancelled": "{{actor}} konferansı iptal etti",
+    "conferenceCancelledYou": "Konferansı iptal ettin"
   },
   "disappearing": {
     "title": "Süreli mesajlar",
@@ -1560,5 +1567,91 @@
     "notice": "Botlarla mesajlar uçtan uca şifreli değildir: botun programı ve sunucu bunları okuyabilir. Bot hesap numaranızı görmez.",
     "openLinkTitle": "Bu bağlantı açılsın mı?",
     "openLink": "Aç"
+  },
+  "conference": {
+    "newTitle": "Yeni konferans",
+    "newSub": "Bir görüşme planla ve insanları bağlantıyla davet et",
+    "listTitle": "Konferanslar",
+    "titleLabel": "Başlık",
+    "titlePlaceholder": "Konu nedir?",
+    "date": "Tarih",
+    "time": "Saat",
+    "duration": "Süre",
+    "minutes": "{{count}} dk",
+    "hours": "{{count}} sa",
+    "timeZone": "Saat diliminiz: {{zone}}. Herkes saati kendi diliminde görür.",
+    "inPast": "Bu saat zaten geçti.",
+    "recordingLabel": "Kimler kaydedebilir",
+    "recordingOption": {
+      "none": "Hiç kimse",
+      "creator": "Yalnızca ben",
+      "all": "Konferanstaki herkes"
+    },
+    "recordingHint": "Kayıtlar kaydeden kişinin kendi bilgisayarında yapılır, asla sunucuda değil. Görüşmedeki herkes birinin kayıt yaptığını görür. Telefonlar henüz kayıt yapamaz.",
+    "recordingRule": {
+      "none": "Kayıt: kimse kayıt yapamaz.",
+      "creator": "Kayıt: yalnızca organizatör kayıt yapabilir.",
+      "all": "Kayıt: konferanstaki herkes kayıt yapabilir."
+    },
+    "recordingShort": {
+      "none": "kayıt yok",
+      "creator": "organizatör kaydedebilir",
+      "all": "herkes kaydedebilir"
+    },
+    "create": "Konferans oluştur",
+    "noLink": "Bu konferansın şu anda bağlantısı yok.",
+    "linkHint": "Bu bağlantıyı davet ettiğin kişilere gönder. Bağlantıya ve hesaba sahip herkes katılabilir, toplamda en fazla {{max}} kişi.",
+    "copyInvitation": "Daveti kopyala",
+    "open": "Aç",
+    "showLink": "Katılma bağlantısı",
+    "newLinkBody": "Mevcut bağlantı çalışmaz hale gelir ve göndermek için yeni bir bağlantı alırsın. Zaten katılmış olanlar konferansta kalır.",
+    "none": "Henüz konferans yok.",
+    "people": "{{count}} / {{max}} kişi",
+    "state": {
+      "upcoming": "Yaklaşan",
+      "open": "Açık",
+      "ended": "Sona erdi",
+      "cancelled": "İptal edildi"
+    },
+    "inProgress": "Şu anda devam ediyor",
+    "opensNow": "Şimdi katılabilirsin",
+    "opensAt": "{{time}} saatinde açılır",
+    "start": "Katıl",
+    "cancel": "Konferansı iptal et",
+    "cancelTitle": "Bu konferans iptal edilsin mi?",
+    "cancelBody": "Bağlantı çalışmaz hale gelir ve katılan herkes konferansın iptal edildiğini görür. Sohbet kalır.",
+    "reminderSoon": "Konferansa 10 dakika var",
+    "reminderStart": "Konferans başlıyor"
+  },
+  "recording": {
+    "start": "Kaydet",
+    "stop": "Kaydı durdur",
+    "menuTitle": "Bu konferansı kaydet",
+    "audio": "Yalnızca ses",
+    "video": "Ses ve video",
+    "sizeHint": "dakikada yaklaşık {{mb}} MB",
+    "byYou": "Bu görüşmeyi kaydediyorsun",
+    "byYouAnd": "Sen ve {{names}} bu görüşmeyi kaydediyorsunuz",
+    "by": "{{names}} bu görüşmeyi kaydediyor",
+    "someone": "Birisi",
+    "tile": "Kayıt",
+    "banner": "kaydediliyor",
+    "peerStarted": "{{name}} bu görüşmeyi kaydetmeye başladı.",
+    "noticeStarted": "⏺ Bu konferansı kaydetmeye başladım.",
+    "noticeStopped": "⏹ Bu konferansı kaydetmeyi durdurdum.",
+    "unsupported": "Bu bilgisayar görüşmeleri kaydedemez.",
+    "failed": "Kayıt yapılamadı.",
+    "listTitle": "Kayıtlar",
+    "savedTitle": "Kayıt kaydedildi",
+    "listHint": "Kayıtlar yalnızca bu bilgisayarda şifreli olarak saklanır. Birini konferansın sohbetine gönderebilir (en fazla 100 MB dosyalar; uzun kayıtlar parçalara bölünür) veya bir kopyasını kaydedebilirsin.",
+    "none": "Bu bilgisayarda kayıt yok.",
+    "inProgress": "Kaydediliyor…",
+    "send": "Sohbete gönder",
+    "sent": "Kayıt konferansın sohbetine gönderildi.",
+    "wasSent": "gönderildi",
+    "save": "Dosya olarak kaydet",
+    "saved": "Kayıt kaydedildi.",
+    "deleteTitle": "Bu kayıt silinsin mi?",
+    "deleteBody": "Bu bilgisayardan kaldırılır. Daha önce gönderilen veya kaydedilen kopyalar etkilenmez."
   }
 }

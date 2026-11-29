@@ -20,18 +20,25 @@
 // A one-to-one call that a person is added to continues here (store/calls.ts `addToCall`): both
 // sides enter the group call while their call is still up (`moving`), and that call ends when
 // their pair here is connected.
+//
+// Recording (conferences only): whoever the conference's rule allows records on their own
+// computer (lib/callRecorder.ts mixes the call, the core stores it encrypted). The core tells
+// everyone in the call who records, for as long as they do (`participants[].recording`), also
+// people who join later: `recorders` below, shown the whole time on the call screen.
 
 import { BRAND_NAME } from "../brand";
 import { notifications } from "@mantine/notifications";
 import { create } from "zustand";
 import i18n from "../i18n";
-import { api } from "../lib/api";
+import { api, parseError } from "../lib/api";
 import { getAppearance } from "../lib/appearance";
 import type { GroupCallInfo, GroupCallPairKind, GroupCallParticipant, GroupCallSignalEvent } from "../lib/backend";
 import { CALL_CAPS, peerSupportsCamera } from "../lib/callCamera";
 import { cleanCandidate, MAX_REMOTE_ICE, validSdp } from "../lib/callChecks";
 import { blockedByCallSettings, callsAllowed, relayCandidate, relayOnly } from "../lib/callSettings";
-import { showNotification } from "../lib/platform";
+import { blobToBase64, showNotification } from "../lib/platform";
+import { CallMix, PartWriter, recorderMime, type RecordingMode, type RecordingSink, type RecordingSource } from "../lib/callRecorder";
+import type { RecordingRule } from "../lib/types";
 import { startRingtone } from "../lib/sounds";
 import { getApp } from "./app";
 import { callMovedTo, callMoveLeft, callsSupported, hasTurn, iceServers, localMedia, screenShareSupported, useCall } from "./calls";
@@ -93,6 +100,16 @@ export interface GroupCallUi {
   peers: Record<string, GroupPeer>;
   joinedAt: number | null;
   maxParticipants: number;
+  /** Devices in the call that say they record it (ours included). */
+  recorders: { key: string; accountId: string; name: string; me: boolean }[];
+  /** The conference's rule (null: an ordinary group call, nobody records). */
+  recordingRule: RecordingRule | null;
+  /** The rule lets us record. */
+  canRecord: boolean;
+  /** Our own recording in progress. */
+  recording: { mode: RecordingMode; startedAt: number } | null;
+  /** Our recording is starting or being saved. */
+  recordingBusy: boolean;
 }
 
 interface GroupCallStore {
@@ -157,6 +174,8 @@ interface Session {
   stopSound: (() => void) | null;
   ended: boolean;
   fx: CallVoiceFx;
+  /** Our recording of this call, while it runs. */
+  rec: { mix: CallMix; writer: PartWriter; conversationId: string } | null;
 }
 
 let session: Session | null = null;
@@ -504,6 +523,12 @@ function cleanup() {
   if (!s) return;
   s.ended = true;
   stopSound();
+  // A recording in progress is closed and kept (its last piece is taken before the tracks stop).
+  if (s.rec) {
+    const rec = s.rec;
+    s.rec = null;
+    void finishRecording(rec, false);
+  }
   window.clearInterval(s.heartbeat);
   window.clearInterval(s.stats);
   for (const pair of [...s.pairs.values()]) closePair(pair);
@@ -532,6 +557,7 @@ function newSession(conversationId: string, callId: string): Session {
     stats: 0,
     stopSound: null,
     ended: false,
+    rec: null,
     fx: new CallVoiceFx(
       () => s.stream?.getAudioTracks()[0],
       () => [...s.pairs.values()].flatMap((p) => audioSenders(p.pc)),
@@ -562,7 +588,38 @@ function uiFor(info: GroupCallInfo, phase: GroupCallUi["phase"]): GroupCallUi {
     peers: {},
     joinedAt: null,
     maxParticipants: info.max_participants,
+    recorders: recordersOf(info),
+    recordingRule: info.recording_rule ?? null,
+    canRecord: info.can_record ?? false,
+    recording: null,
+    recordingBusy: false,
   };
+}
+
+/** Who says they record, from the core's participant list. */
+export function recordersOf(info: GroupCallInfo): GroupCallUi["recorders"] {
+  return info.participants
+    .filter((p) => p.recording)
+    .map((p) => ({ key: keyOf(p.account_id, p.device_id), accountId: p.account_id, me: p.me, name: peerName(p.account_id, info.conversation_id).name }));
+}
+
+/** Keeps "who records" current and says once when someone else starts. */
+function applyRecorders(info: GroupCallInfo) {
+  const call = useGroupCall.getState().call;
+  if (!call) return;
+  const next = recordersOf(info);
+  const before = new Set(call.recorders.map((r) => r.key));
+  const same = next.length === call.recorders.length && next.every((r) => before.has(r.key));
+  const canRecord = info.can_record ?? false;
+  const recordingRule = info.recording_rule ?? null;
+  if (same && canRecord === call.canRecord && recordingRule === call.recordingRule) return;
+  setCall({ recorders: next, canRecord, recordingRule });
+  if (call.phase !== "active") return;
+  for (const r of next) {
+    if (!r.me && !before.has(r.key)) {
+      notifications.show({ color: "red", autoClose: 8000, message: i18n.t("recording.peerStarted", { name: r.name }) });
+    }
+  }
 }
 
 /** Audio levels from the stats: who is speaking right now. */
@@ -627,7 +684,10 @@ async function enter(s: Session, conversationId: string, video: boolean, join: (
     info = await join();
   } catch (e) {
     console.warn("group call join failed", e);
-    notifications.show({ color: "red", message: i18n.t("groupCall.joinFailed") });
+    // A conference that is not open yet (or was cancelled) says so.
+    const code = parseError(e).code;
+    const known = code === "conference_not_open" || code === "conference_cancelled";
+    notifications.show({ color: "red", message: i18n.t(known ? `errors.${code}` : "groupCall.joinFailed") });
     cleanup();
     return;
   }
@@ -636,7 +696,16 @@ async function enter(s: Session, conversationId: string, video: boolean, join: (
     return;
   }
   s.callId = info.call_id;
-  setCall({ callId: info.call_id, phase: "active", joinedAt: Date.now(), startedBy: info.started_by });
+  setCall({
+    callId: info.call_id,
+    phase: "active",
+    joinedAt: Date.now(),
+    startedBy: info.started_by,
+    // Someone may be recording already: shown from the first moment.
+    recorders: recordersOf(info),
+    recordingRule: info.recording_rule ?? null,
+    canRecord: info.can_record ?? false,
+  });
   useGroupCall.setState((st) => ({ ongoing: { ...st.ongoing, [conversationId]: info } }));
   s.heartbeat = window.setInterval(() => {
     void api.groupCallHeartbeat({ conversation_id: conversationId }).catch(() => undefined);
@@ -885,6 +954,141 @@ export async function stopGroupScreenShare() {
   }
 }
 
+// --- recording (conferences) ------------------------------------------------------------------
+
+/** Everyone in the call as the recording sees them. */
+function recordingSources(s: Session): RecordingSource[] {
+  const call = useGroupCall.getState().call;
+  if (!call || !s.stream) return [];
+  const mic = s.stream.getAudioTracks()[0];
+  const ownVideo = call.screenOn && s.screen ? s.screen : call.cameraOn && s.stream.getVideoTracks().length > 0 ? s.stream : null;
+  const out: RecordingSource[] = [
+    {
+      key: "me",
+      name: getApp().profile?.name || i18n.t("common.you"),
+      // What the others hear: with a voice effect on, the recording has the changed voice too.
+      audio: mic ? s.fx.outgoing(mic) : null,
+      video: ownVideo,
+      screen: call.screenOn,
+    },
+  ];
+  for (const p of Object.values(call.peers)) {
+    const voice = s.pairs.get(p.key)?.audio.srcObject;
+    const hasVideo = !!p.stream && p.stream.getVideoTracks().length > 0 && (p.cameraOn || p.screenOn);
+    out.push({
+      key: p.key,
+      name: p.name,
+      audio: voice instanceof MediaStream ? (voice.getAudioTracks()[0] ?? null) : null,
+      video: hasVideo ? p.stream : null,
+      screen: p.screenOn,
+    });
+  }
+  return out;
+}
+
+// The mix follows the call: people joining or leaving, cameras, screens, a voice effect.
+useGroupCall.subscribe(() => {
+  const s = session;
+  if (s?.rec) s.rec.mix.sync(recordingSources(s));
+});
+
+async function finishRecording(rec: NonNullable<Session["rec"]>, announce: boolean) {
+  let parts: string[] = [];
+  try {
+    parts = await rec.writer.stop();
+  } catch (e) {
+    console.warn("recording: stop", e);
+  }
+  rec.mix.close();
+  if (announce) {
+    await api
+      .groupCallRecording({ conversation_id: rec.conversationId, on: false, notice: i18n.t("recording.noticeStopped") })
+      .catch((e: unknown) => console.warn("recording: stop announcement", e));
+  }
+  if (parts.length === 0) return;
+  // What to do with it: send it to the conference's chat, save it, delete it.
+  void import("../features/conferences/Recordings").then((m) => m.openRecordings(rec.conversationId, parts));
+}
+
+/**
+ * Records the call on this computer. Everyone in the call is told first (the core refuses when
+ * the conference's rule does not let us); nothing is recorded if that fails.
+ */
+export async function startGroupRecording(mode: RecordingMode) {
+  const s = session;
+  const call = useGroupCall.getState().call;
+  if (!s || !call || s.ended || call.phase !== "active" || s.rec || call.recordingBusy) return;
+  const mime = recorderMime(mode);
+  if (!mime) {
+    notifications.show({ color: "red", message: i18n.t("recording.unsupported") });
+    return;
+  }
+  setCall({ recordingBusy: true });
+  const conversationId = s.conversationId;
+  try {
+    await api.groupCallRecording({ conversation_id: conversationId, on: true, notice: i18n.t("recording.noticeStarted") });
+  } catch (e) {
+    console.warn("recording refused", e);
+    const code = parseError(e).code;
+    notifications.show({ color: "red", message: i18n.t(code === "recording_not_allowed" ? "errors.recording_not_allowed" : "recording.failed") });
+    if (session === s) setCall({ recordingBusy: false });
+    return;
+  }
+  const unannounce = () =>
+    api.groupCallRecording({ conversation_id: conversationId, on: false }).catch((e: unknown) => console.warn("recording: unannounce", e));
+  if (session !== s || s.ended) {
+    void unannounce();
+    return;
+  }
+  let mix: CallMix | null = null;
+  try {
+    mix = new CallMix(mode, call.title);
+    mix.sync(recordingSources(s));
+    const made = mix;
+    const sink: RecordingSink = {
+      begin: async (m, video) => (await api.recordingBegin({ conversation_id: conversationId, mime: m, video })).id,
+      append: async (id, data) => {
+        // Without the blob's type: "video/webm;codecs=vp8,opus" has a comma, which the data
+        // URL that carries the base64 is split at.
+        await api.recordingAppend({ id, data_base64: await blobToBase64(new Blob([data])) });
+      },
+      finish: async (id, duration_ms) => {
+        await api.recordingFinish({ id, duration_ms });
+      },
+    };
+    const writer = new PartWriter(sink, () => made.encoder(mime), mime, mode === "video", (e) => {
+      console.warn("recording failed", e);
+      notifications.show({ color: "red", autoClose: false, message: i18n.t("recording.failed") });
+      void stopGroupRecording();
+    });
+    await writer.start();
+    if (session !== s || s.ended) {
+      await writer.stop().catch(() => undefined);
+      made.close();
+      return;
+    }
+    s.rec = { mix: made, writer, conversationId };
+    setCall({ recording: { mode, startedAt: Date.now() }, recordingBusy: false });
+  } catch (e) {
+    console.warn("recording could not start", e);
+    mix?.close();
+    void unannounce();
+    notifications.show({ color: "red", message: i18n.t("recording.failed") });
+    if (session === s) setCall({ recordingBusy: false });
+  }
+}
+
+/** Stops our recording: the others see the mark go away, the file is kept on this computer. */
+export async function stopGroupRecording() {
+  const s = session;
+  if (!s?.rec) return;
+  const rec = s.rec;
+  s.rec = null;
+  setCall({ recording: null, recordingBusy: true });
+  await finishRecording(rec, !s.ended);
+  if (session === s) setCall({ recordingBusy: false });
+}
+
 /** Loads the call in progress of a conversation (for the banner when it is opened). */
 export async function refreshGroupCall(conversationId: string) {
   try {
@@ -924,6 +1128,7 @@ export function handleGroupCall(info: GroupCallInfo) {
       return;
     }
     if (call.phase === "active") syncParticipants(info);
+    applyRecorders(info);
     return;
   }
   if (!info.ringing || info.ended || call || useCall.getState().call || !callsSupported() || !callsAllowed()) return;

@@ -47,7 +47,12 @@
     "profile_name_required": "이 그룹은 멤버를 프로필 이름으로 표시합니다. 먼저 설정 → 프로필에서 이름을 설정해 주세요.",
     "weak_password": "비밀번호가 너무 약합니다. 12자 이상, 세 종류 이상의 문자(또는 20자 이상)를 사용하고 흔한 비밀번호는 피해 주세요.",
     "no_devices": "상대방에게 현재 연결된 기기가 없습니다. 상대방이 다시 온라인 상태가 되면 메시지가 전송됩니다.",
-    "account_gone": "이 계정은 더 이상 존재하지 않습니다."
+    "account_gone": "이 계정은 더 이상 존재하지 않습니다.",
+    "conference_full": "이 회의는 정원이 가득 찼습니다.",
+    "conference_ended": "이 회의는 종료되었습니다.",
+    "conference_cancelled": "이 회의는 취소되었습니다.",
+    "conference_not_open": "이 회의는 아직 열리지 않았습니다.",
+    "recording_not_allowed": "주최자가 이 회의의 녹화를 허용하지 않습니다."
   },
   "connection": {
     "connecting": "연결 중…",
@@ -117,7 +122,9 @@
     "disappearingOffYou": "사라지는 메시지를 껐습니다",
     "botStarted": "봇을 시작했습니다. 언제든지 중지할 수 있습니다.",
     "botRestarted": "봇을 다시 시작했습니다",
-    "botStopped": "봇을 중지했습니다"
+    "botStopped": "봇을 중지했습니다",
+    "conferenceCancelled": "{{actor}} 님이 회의를 취소했습니다",
+    "conferenceCancelledYou": "내가 회의를 취소했습니다"
   },
   "disappearing": {
     "title": "사라지는 메시지",
@@ -1540,5 +1547,91 @@
     "notice": "봇과의 메시지는 종단간 암호화되지 않습니다. 봇의 프로그램과 서버가 메시지를 읽을 수 있습니다. 봇은 내 계정 번호를 볼 수 없습니다.",
     "openLinkTitle": "이 링크를 열까요?",
     "openLink": "열기"
+  },
+  "conference": {
+    "newTitle": "새 회의",
+    "newSub": "통화를 예약하고 링크로 사람들을 초대하세요",
+    "listTitle": "회의",
+    "titleLabel": "제목",
+    "titlePlaceholder": "어떤 내용인가요?",
+    "date": "날짜",
+    "time": "시간",
+    "duration": "소요 시간",
+    "minutes": "{{count}}분",
+    "hours": "{{count}}시간",
+    "timeZone": "내 시간대: {{zone}}. 모든 사람에게 각자의 시간대로 표시됩니다.",
+    "inPast": "이미 지난 시간입니다.",
+    "recordingLabel": "녹화할 수 있는 사람",
+    "recordingOption": {
+      "none": "아무도 없음",
+      "creator": "나만",
+      "all": "회의의 모든 사람"
+    },
+    "recordingHint": "녹화는 녹화하는 사람의 컴퓨터에만 저장되며 서버에는 저장되지 않습니다. 누군가 녹화하면 통화 중인 모든 사람에게 표시됩니다. 휴대폰에서는 아직 녹화할 수 없습니다.",
+    "recordingRule": {
+      "none": "녹화: 아무도 녹화할 수 없습니다.",
+      "creator": "녹화: 주최자만 녹화할 수 있습니다.",
+      "all": "녹화: 회의의 누구나 녹화할 수 있습니다."
+    },
+    "recordingShort": {
+      "none": "녹화 불가",
+      "creator": "주최자만 녹화 가능",
+      "all": "누구나 녹화 가능"
+    },
+    "create": "회의 만들기",
+    "noLink": "이 회의에는 현재 링크가 없습니다.",
+    "linkHint": "초대하는 사람들에게 이 링크를 보내세요. 링크와 계정이 있는 사람은 누구나 참여할 수 있으며, 최대 {{max}}명까지입니다.",
+    "copyInvitation": "초대 복사",
+    "open": "열기",
+    "showLink": "참여 링크",
+    "newLinkBody": "현재 링크는 더 이상 작동하지 않으며, 보낼 새 링크가 생성됩니다. 이미 참여한 사람들은 회의에 그대로 남습니다.",
+    "none": "아직 회의가 없습니다.",
+    "people": "{{count}}/{{max}}명",
+    "state": {
+      "upcoming": "예정",
+      "open": "열림",
+      "ended": "종료됨",
+      "cancelled": "취소됨"
+    },
+    "inProgress": "진행 중",
+    "opensNow": "지금 참여할 수 있습니다",
+    "opensAt": "{{time}}에 열림",
+    "start": "참여",
+    "cancel": "회의 취소",
+    "cancelTitle": "이 회의를 취소할까요?",
+    "cancelBody": "링크가 더 이상 작동하지 않으며, 참여한 모든 사람에게 취소되었다고 표시됩니다. 채팅은 유지됩니다.",
+    "reminderSoon": "10분 후 회의",
+    "reminderStart": "회의가 시작됩니다"
+  },
+  "recording": {
+    "start": "녹화",
+    "stop": "녹화 중지",
+    "menuTitle": "이 회의 녹화",
+    "audio": "오디오만",
+    "video": "오디오 및 비디오",
+    "sizeHint": "분당 약 {{mb}} MB",
+    "byYou": "내가 이 통화를 녹화하고 있습니다",
+    "byYouAnd": "나와 {{names}} 님이 이 통화를 녹화하고 있습니다",
+    "by": "{{names}} 님이 이 통화를 녹화하고 있습니다",
+    "someone": "누군가",
+    "tile": "녹화 중",
+    "banner": "녹화 중",
+    "peerStarted": "{{name}} 님이 이 통화 녹화를 시작했습니다.",
+    "noticeStarted": "⏺ 이 회의 녹화를 시작했습니다.",
+    "noticeStopped": "⏹ 이 회의 녹화를 중지했습니다.",
+    "unsupported": "이 컴퓨터에서는 통화를 녹화할 수 없습니다.",
+    "failed": "녹화를 만들 수 없었습니다.",
+    "listTitle": "녹화",
+    "savedTitle": "녹화 저장됨",
+    "listHint": "녹화는 암호화되어 이 컴퓨터에만 보관됩니다. 회의 채팅으로 보내거나(최대 100 MB 파일, 긴 녹화는 여러 부분으로 나뉩니다) 사본을 저장할 수 있습니다.",
+    "none": "이 컴퓨터에 녹화가 없습니다.",
+    "inProgress": "녹화 중…",
+    "send": "채팅으로 보내기",
+    "sent": "녹화를 회의 채팅으로 보냈습니다.",
+    "wasSent": "전송됨",
+    "save": "파일로 저장",
+    "saved": "녹화가 저장되었습니다.",
+    "deleteTitle": "이 녹화를 삭제할까요?",
+    "deleteBody": "이 컴퓨터에서 삭제됩니다. 이미 보내거나 저장한 사본에는 영향이 없습니다."
   }
 }

@@ -32,6 +32,10 @@ import type {
   UsernameLink,
   GroupBan,
   GroupInfo,
+  Conference,
+  ConferenceReminder,
+  Recording,
+  RecordingRule,
   InvitePreview,
   JoinRequest,
   JoinResult,
@@ -350,6 +354,36 @@ export const backend = {
   groupCallState: (req: { conversation_id: string }) => call<GroupCallInfo | null>("group_call_state", req),
   /** WebRTC signaling to one participant (offers only to larger (account, device) pairs). */
   groupCallSignal: (req: GroupCallSignalRequest) => call<void>("group_call_signal", req),
+  /**
+   * This device starts / stops recording the call it is in: everyone in the call is told and
+   * keeps seeing it. Error "recording_not_allowed" when the conference's rule does not let us.
+   * `notice`: a line for the conference's chat (what a client from before recording sees).
+   */
+  groupCallRecording: (req: { conversation_id: string; on: boolean; notice?: string }) =>
+    call<GroupCallInfo>("group_call_recording", req),
+
+  // --- scheduled conferences (crates/chat-core/src/engine/conferences.rs) ---
+  /** Creates the conference's group (only us in it) and its join link. */
+  createConference: (req: { title: string; starts_at: number; duration_min: number; recording: RecordingRule }) =>
+    call<Conference>("create_conference", req),
+  /** The conferences we are in, soonest first. */
+  listConferences: () => call<Conference[]>("list_conferences"),
+  getConference: (req: { conversation_id: string }) => call<Conference | null>("get_conference", req),
+  /** Admins: the link stops working and everyone in it sees the conference cancelled. */
+  cancelConference: (req: { conversation_id: string }) => call<Conference>("cancel_conference", req),
+
+  // --- recordings of conference calls, kept encrypted on this device (engine/recordings.rs) ---
+  /** Only while this device is in the call and has announced that it records. */
+  recordingBegin: (req: { conversation_id: string; mime: string; video: boolean }) => call<Recording>("recording_begin", req),
+  /** The next piece (written encrypted at once). "payload_too_large": this part is full. */
+  recordingAppend: (req: { id: string; data_base64: string }) => call<Recording>("recording_append", req),
+  recordingFinish: (req: { id: string; duration_ms: number }) => call<Recording>("recording_finish", req),
+  recordingsList: (req: { conversation_id?: string }) => call<Recording[]>("recordings_list", req),
+  recordingDelete: (req: { id: string }) => call<void>("recording_delete", req),
+  /** Sends the recording to its conference's chat as an attachment (at most 100 MB). */
+  recordingSend: (req: { id: string }) => call<Message>("recording_send", req),
+  /** Writes a decrypted copy to a path the user chose. */
+  recordingExport: (req: { id: string; dest_path: string }) => call<void>("recording_export", req),
   retryMessage: (req: { message_id: string }) => call<Message>("retry_message", req),
   getMessageInfo: (req: { message_id: string }) => call<MessageInfo>("get_message_info", req),
   /** Every version of an edited message, oldest first (empty if it was never edited). */
@@ -458,6 +492,8 @@ export interface EventPayloads {
   /** State of a group call (also its end: `ended`). */
   group_call: GroupCallInfo;
   group_call_signal: GroupCallSignalEvent;
+  /** A conference we are in starts within ten minutes ("soon") or now ("start"). */
+  conference_reminder: ConferenceReminder;
   identity_conflict: IdentityConflictEvent;
   /** The conversation list was replaced wholesale (temporary mode toggled). */
   conversations_reset: null;
@@ -533,6 +569,8 @@ export interface GroupCallParticipant {
   me: boolean;
   /** Not a contact, or our relay-only setting: the pair goes through the TURN relay only. */
   relay: boolean;
+  /** This device says it is recording the call. */
+  recording?: boolean;
 }
 
 export interface GroupCallInfo {
@@ -550,6 +588,10 @@ export interface GroupCallInfo {
   /** The call is over. */
   ended: boolean;
   max_participants: number;
+  /** Who may record: a conference's rule; null in an ordinary group call (nobody records). */
+  recording_rule?: RecordingRule | null;
+  /** The rule lets this account record. */
+  can_record?: boolean;
 }
 
 export type GroupCallPairKind = "offer" | "answer" | "ice" | "hangup" | "media";

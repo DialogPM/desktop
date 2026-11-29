@@ -47,7 +47,12 @@
     "profile_name_required": "Este grupo mostra os membros pelo nome de perfil. Defina seu nome em Configurações → Perfil primeiro.",
     "weak_password": "A senha é fraca demais: pelo menos 12 caracteres, três tipos de caracteres (ou 20+ caracteres), e não pode ser uma senha comum.",
     "no_devices": "Esta pessoa não tem nenhum dispositivo conectado agora. As mensagens serão enviadas quando ela voltar a ficar online.",
-    "account_gone": "Esta conta não existe mais."
+    "account_gone": "Esta conta não existe mais.",
+    "conference_full": "Esta conferência está lotada.",
+    "conference_ended": "Esta conferência terminou.",
+    "conference_cancelled": "Esta conferência foi cancelada.",
+    "conference_not_open": "Esta conferência ainda não foi aberta.",
+    "recording_not_allowed": "O organizador não permite que você grave esta conferência."
   },
   "connection": {
     "connecting": "Conectando…",
@@ -119,7 +124,9 @@
     "disappearingOffYou": "Você desativou as mensagens temporárias",
     "botStarted": "Você iniciou o bot. Você pode pará-lo a qualquer momento.",
     "botRestarted": "Você iniciou o bot novamente",
-    "botStopped": "Você parou o bot"
+    "botStopped": "Você parou o bot",
+    "conferenceCancelled": "{{actor}} cancelou a conferência",
+    "conferenceCancelledYou": "Você cancelou a conferência"
   },
   "disappearing": {
     "title": "Mensagens temporárias",
@@ -1560,5 +1567,91 @@
     "notice": "As mensagens com bots não são protegidas com criptografia de ponta a ponta: o programa do bot e o servidor podem lê-las. O bot não vê seu número de conta.",
     "openLinkTitle": "Abrir este link?",
     "openLink": "Abrir"
+  },
+  "conference": {
+    "newTitle": "Nova conferência",
+    "newSub": "Agende uma chamada e convide pessoas com um link",
+    "listTitle": "Conferências",
+    "titleLabel": "Título",
+    "titlePlaceholder": "Sobre o que é?",
+    "date": "Data",
+    "time": "Hora",
+    "duration": "Duração",
+    "minutes": "{{count}} min",
+    "hours": "{{count}} h",
+    "timeZone": "Seu fuso horário: {{zone}}. Cada pessoa vê o horário no seu.",
+    "inPast": "Este horário já passou.",
+    "recordingLabel": "Quem pode gravar",
+    "recordingOption": {
+      "none": "Ninguém",
+      "creator": "Somente eu",
+      "all": "Todos na conferência"
+    },
+    "recordingHint": "As gravações são feitas no computador de quem grava, nunca no servidor. Todos na chamada veem quando alguém grava. Celulares ainda não podem gravar.",
+    "recordingRule": {
+      "none": "Gravação: ninguém pode gravar.",
+      "creator": "Gravação: somente o organizador pode gravar.",
+      "all": "Gravação: qualquer pessoa na conferência pode gravar."
+    },
+    "recordingShort": {
+      "none": "sem gravação",
+      "creator": "organizador pode gravar",
+      "all": "todos podem gravar"
+    },
+    "create": "Criar conferência",
+    "noLink": "Esta conferência não tem link no momento.",
+    "linkHint": "Envie este link para as pessoas que você convidar. Qualquer pessoa que tenha o link e uma conta pode entrar, até {{max}} pessoas no total.",
+    "copyInvitation": "Copiar convite",
+    "open": "Abrir",
+    "showLink": "Link de acesso",
+    "newLinkBody": "O link atual deixa de funcionar e você recebe um novo para enviar. Quem já entrou continua na conferência.",
+    "none": "Nenhuma conferência ainda.",
+    "people": "{{count}} de {{max}} pessoas",
+    "state": {
+      "upcoming": "Próxima",
+      "open": "Aberta",
+      "ended": "Encerrada",
+      "cancelled": "Cancelada"
+    },
+    "inProgress": "Acontecendo agora",
+    "opensNow": "Você já pode entrar",
+    "opensAt": "Abre às {{time}}",
+    "start": "Entrar",
+    "cancel": "Cancelar conferência",
+    "cancelTitle": "Cancelar esta conferência?",
+    "cancelBody": "O link deixa de funcionar e todos que entraram verão que ela foi cancelada. A conversa continua.",
+    "reminderSoon": "Conferência em 10 minutos",
+    "reminderStart": "A conferência está começando"
+  },
+  "recording": {
+    "start": "Gravar",
+    "stop": "Parar gravação",
+    "menuTitle": "Gravar esta conferência",
+    "audio": "Somente áudio",
+    "video": "Áudio e vídeo",
+    "sizeHint": "cerca de {{mb}} MB por minuto",
+    "byYou": "Você está gravando esta chamada",
+    "byYouAnd": "Você e {{names}} estão gravando esta chamada",
+    "by": "{{names}} está gravando esta chamada",
+    "someone": "Alguém",
+    "tile": "Gravando",
+    "banner": "sendo gravada",
+    "peerStarted": "{{name}} começou a gravar esta chamada.",
+    "noticeStarted": "⏺ Comecei a gravar esta conferência.",
+    "noticeStopped": "⏹ Parei de gravar esta conferência.",
+    "unsupported": "Este computador não pode gravar chamadas.",
+    "failed": "Não foi possível fazer a gravação.",
+    "listTitle": "Gravações",
+    "savedTitle": "Gravação salva",
+    "listHint": "As gravações ficam criptografadas somente neste computador. Você pode enviar uma para a conversa da conferência (arquivos de até 100 MB; gravações longas são divididas em partes) ou salvar uma cópia.",
+    "none": "Nenhuma gravação neste computador.",
+    "inProgress": "Gravando…",
+    "send": "Enviar para a conversa",
+    "sent": "Gravação enviada para a conversa da conferência.",
+    "wasSent": "enviada",
+    "save": "Salvar como arquivo",
+    "saved": "Gravação salva.",
+    "deleteTitle": "Excluir esta gravação?",
+    "deleteBody": "Ela é removida deste computador. Cópias já enviadas ou salvas não são afetadas."
   }
 }

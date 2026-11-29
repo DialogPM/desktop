@@ -9,6 +9,7 @@ import { Icon } from "../../components/Icon";
 import { UserAvatar } from "../../components/UserAvatar";
 import i18n from "../../i18n";
 import { api, parseError } from "../../lib/api";
+import { formatConferenceTime, timeZoneLabel } from "../../lib/conference";
 import { formatListTime } from "../../lib/format";
 import { useLocale } from "../../lib/hooks";
 import { copyText } from "../../lib/platform";
@@ -272,6 +273,7 @@ export function JoinRequestsBanner({ conversationId }: { conversationId: string 
 
 function JoinLinkForm({ initial }: { initial: string }) {
   const { t } = useTranslation();
+  const locale = useLocale();
   const [text, setText] = useState(initial);
   const [preview, setPreview] = useState<InvitePreview | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -333,6 +335,9 @@ function JoinLinkForm({ initial }: { initial: string }) {
   };
 
   const shown = link ? preview : null;
+  const pc = shown?.conference;
+  // Why the link does not let us in now, if so (the core refuses the same way).
+  const conferenceBlock = !pc ? null : pc.cancelled ? "conference_cancelled" : pc.ended ? "conference_ended" : pc.full ? "conference_full" : null;
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
       <TextField
@@ -353,6 +358,20 @@ function JoinLinkForm({ initial }: { initial: string }) {
           <div className="invite-preview-name">{shown.name}</div>
           <div className="hint">{t("group.subtitle", { count: shown.member_count })}</div>
           {shown.description && <div className="invite-preview-desc">{shown.description}</div>}
+          {shown.conference && (
+            <div className="invite-preview-conf" data-testid="invite-conference">
+              <div style={{ fontWeight: 600 }}>
+                {formatConferenceTime(shown.conference.starts_at, locale)} · {t("conference.minutes", { count: shown.conference.duration_min })}
+              </div>
+              <div className="hint">{t("conference.timeZone", { zone: timeZoneLabel(shown.conference.starts_at) })}</div>
+              <div className="hint">{t(`conference.recordingRule.${shown.conference.recording}`)}</div>
+              {!shown.is_member && conferenceBlock && (
+                <div className="hint" style={{ color: "var(--danger)" }} data-testid="invite-conference-blocked">
+                  {t(`errors.${conferenceBlock}`)}
+                </div>
+              )}
+            </div>
+          )}
           {shown.approval && !shown.is_member && <div className="hint">{t("invite.needsApproval")}</div>}
           {shown.banned && !shown.is_member && (
             <div className="hint" style={{ color: "var(--danger)" }} data-testid="invite-banned">
@@ -379,8 +398,8 @@ function JoinLinkForm({ initial }: { initial: string }) {
             </button>
           </>
         ) : (
-          <button type="button" className="btn btn-primary" disabled={!shown || busy || !!shown.banned} onClick={() => void join()}>
-            {shown?.approval ? t("invite.askToJoin") : t("invite.join")}
+          <button type="button" className="btn btn-primary" disabled={!shown || busy || !!shown.banned || !!conferenceBlock} onClick={() => void join()}>
+            {shown?.approval ? t("invite.askToJoin") : shown?.conference ? t("conference.start") : t("invite.join")}
           </button>
         )}
       </div>

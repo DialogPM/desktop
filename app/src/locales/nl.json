@@ -47,7 +47,12 @@
     "profile_name_required": "Deze groep toont leden met hun profielnaam. Stel eerst je naam in via Instellingen → Profiel.",
     "weak_password": "Het wachtwoord is te zwak: minstens 12 tekens, drie soorten tekens (of 20+ tekens), geen veelgebruikt wachtwoord.",
     "no_devices": "Deze persoon heeft momenteel geen verbonden apparaat. Berichten worden verzonden zodra die weer online is.",
-    "account_gone": "Dit account bestaat niet meer."
+    "account_gone": "Dit account bestaat niet meer.",
+    "conference_full": "Deze conferentie is vol.",
+    "conference_ended": "Deze conferentie is afgelopen.",
+    "conference_cancelled": "Deze conferentie is geannuleerd.",
+    "conference_not_open": "Deze conferentie is nog niet geopend.",
+    "recording_not_allowed": "De organisator staat niet toe dat je deze conferentie opneemt."
   },
   "connection": {
     "connecting": "Verbinden…",
@@ -119,7 +124,9 @@
     "disappearingOffYou": "Je hebt verdwijnende berichten uitgeschakeld",
     "botStarted": "Je hebt de bot gestart. Je kunt hem op elk moment stoppen.",
     "botRestarted": "Je hebt de bot opnieuw gestart",
-    "botStopped": "Je hebt de bot gestopt"
+    "botStopped": "Je hebt de bot gestopt",
+    "conferenceCancelled": "{{actor}} heeft de conferentie geannuleerd",
+    "conferenceCancelledYou": "Je hebt de conferentie geannuleerd"
   },
   "disappearing": {
     "title": "Verdwijnende berichten",
@@ -1560,5 +1567,91 @@
     "notice": "Berichten met bots zijn niet end-to-end versleuteld: het programma van de bot en de server kunnen ze lezen. De bot ziet je accountnummer niet.",
     "openLinkTitle": "Deze link openen?",
     "openLink": "Openen"
+  },
+  "conference": {
+    "newTitle": "Nieuwe conferentie",
+    "newSub": "Plan een gesprek en nodig mensen uit met een link",
+    "listTitle": "Conferenties",
+    "titleLabel": "Titel",
+    "titlePlaceholder": "Waar gaat het over?",
+    "date": "Datum",
+    "time": "Tijd",
+    "duration": "Duur",
+    "minutes": "{{count}} min",
+    "hours": "{{count}} u",
+    "timeZone": "Jouw tijdzone: {{zone}}. Iedereen ziet de tijd in zijn eigen tijdzone.",
+    "inPast": "Dit tijdstip is al voorbij.",
+    "recordingLabel": "Wie mag opnemen",
+    "recordingOption": {
+      "none": "Niemand",
+      "creator": "Alleen ik",
+      "all": "Iedereen in de conferentie"
+    },
+    "recordingHint": "Opnames worden gemaakt op de eigen computer van de opnemer, nooit op de server. Iedereen in het gesprek ziet wanneer iemand opneemt. Telefoons kunnen nog niet opnemen.",
+    "recordingRule": {
+      "none": "Opnemen: niemand mag opnemen.",
+      "creator": "Opnemen: alleen de organisator mag opnemen.",
+      "all": "Opnemen: iedereen in de conferentie mag opnemen."
+    },
+    "recordingShort": {
+      "none": "geen opname",
+      "creator": "organisator mag opnemen",
+      "all": "iedereen mag opnemen"
+    },
+    "create": "Conferentie maken",
+    "noLink": "Deze conferentie heeft op dit moment geen link.",
+    "linkHint": "Stuur deze link naar de mensen die je uitnodigt. Iedereen die de link en een account heeft, kan meedoen, tot {{max}} personen in totaal.",
+    "copyInvitation": "Uitnodiging kopiëren",
+    "open": "Openen",
+    "showLink": "Deelnamelink",
+    "newLinkBody": "De huidige link werkt niet meer en je krijgt een nieuwe om te versturen. Mensen die al zijn toegetreden blijven in de conferentie.",
+    "none": "Nog geen conferenties.",
+    "people": "{{count}} van {{max}} personen",
+    "state": {
+      "upcoming": "Gepland",
+      "open": "Open",
+      "ended": "Afgelopen",
+      "cancelled": "Geannuleerd"
+    },
+    "inProgress": "Bezig",
+    "opensNow": "Je kunt nu meedoen",
+    "opensAt": "Opent om {{time}}",
+    "start": "Deelnemen",
+    "cancel": "Conferentie annuleren",
+    "cancelTitle": "Deze conferentie annuleren?",
+    "cancelBody": "De link werkt niet meer en iedereen die is toegetreden ziet dat de conferentie is geannuleerd. De chat blijft bestaan.",
+    "reminderSoon": "Conferentie over 10 minuten",
+    "reminderStart": "De conferentie begint"
+  },
+  "recording": {
+    "start": "Opnemen",
+    "stop": "Opname stoppen",
+    "menuTitle": "Deze conferentie opnemen",
+    "audio": "Alleen audio",
+    "video": "Audio en video",
+    "sizeHint": "ongeveer {{mb}} MB per minuut",
+    "byYou": "Je neemt dit gesprek op",
+    "byYouAnd": "Jij en {{names}} nemen dit gesprek op",
+    "by": "{{names}} neemt dit gesprek op",
+    "someone": "Iemand",
+    "tile": "Opname",
+    "banner": "wordt opgenomen",
+    "peerStarted": "{{name}} is dit gesprek gaan opnemen.",
+    "noticeStarted": "⏺ Ik ben deze conferentie gaan opnemen.",
+    "noticeStopped": "⏹ Ik ben gestopt met het opnemen van deze conferentie.",
+    "unsupported": "Deze computer kan geen gesprekken opnemen.",
+    "failed": "De opname kon niet worden gemaakt.",
+    "listTitle": "Opnames",
+    "savedTitle": "Opname opgeslagen",
+    "listHint": "Opnames worden alleen op deze computer versleuteld bewaard. Je kunt er een naar de chat van de conferentie sturen (bestanden tot 100 MB; lange opnames worden in delen gesplitst) of een kopie opslaan.",
+    "none": "Geen opnames op deze computer.",
+    "inProgress": "Opnemen…",
+    "send": "Naar chat sturen",
+    "sent": "Opname naar de chat van de conferentie gestuurd.",
+    "wasSent": "verstuurd",
+    "save": "Opslaan als bestand",
+    "saved": "Opname opgeslagen.",
+    "deleteTitle": "Deze opname verwijderen?",
+    "deleteBody": "Ze wordt van deze computer verwijderd. Kopieën die al zijn verstuurd of opgeslagen blijven ongewijzigd."
   }
 }
