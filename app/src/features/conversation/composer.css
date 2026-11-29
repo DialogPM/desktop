@@ -64,6 +64,9 @@
   resize: none;
   max-height: 154px;
   display: block;
+  /* Lines wrap: never a horizontal bar. The vertical one is set in Composer.tsx. */
+  overflow-x: hidden;
+  overflow-y: hidden;
 }
 
 .composer-emoji {

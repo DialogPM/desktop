@@ -92,6 +92,9 @@ export function Composer({ conv }: { conv: Conversation }) {
     if (!el) return;
     el.style.height = "auto";
     el.style.height = `${el.scrollHeight}px`;
+    // A scrollbar only once the text is taller than the field can grow. With the app zoomed,
+    // heights round by a pixel and the field would otherwise show bars while empty.
+    el.style.overflowY = el.scrollHeight > el.clientHeight + 2 ? "auto" : "hidden";
     if (pendingSel.current) {
       el.focus();
       el.setSelectionRange(...pendingSel.current);
