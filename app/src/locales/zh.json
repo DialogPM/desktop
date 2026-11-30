@@ -596,7 +596,8 @@
     "renameHint": "为此联系人设置一个仅你可见的名称。它会在应用各处取代对方的账号或个人资料名称。",
     "numberOnly": "此联系人没有个人资料名称，因此显示其账号 {{number}}。",
     "removeName": "移除名称",
-    "addName": "添加名称"
+    "addName": "添加名称",
+    "viaAlias": "通过 @{{alias}} 找到你"
   },
   "group": {
     "info": "群组信息",
@@ -898,6 +899,20 @@
       "linkReset": "重置链接",
       "linkResetConfirm": "重置你的用户名链接？当前的链接和二维码将失效。",
       "linkResetDone": "已创建新的用户名链接"
+    },
+    "aliases": {
+      "title": "别名",
+      "hint": "指向同一账号的额外名称。在每个应用或场合放一个不同的别名，就能看出对方是通过哪个找到你的。",
+      "sameAccount": "别名不是独立的身份：它们都指向这个账号，账号号码和安全密钥相同。",
+      "add": "添加别名",
+      "label": "别名",
+      "count": "{{count}} / {{limit}}",
+      "limit": "已达到 {{limit}} 个别名的上限。",
+      "taken": "该名称已被占用",
+      "added": "已添加别名 @{{alias}}",
+      "removed": "已删除别名 @{{alias}}",
+      "removeTitle": "删除 @{{alias}}？",
+      "removeBody": "拥有此别名的人将无法再通过它找到你。该名称会为你保留 30 天。"
     },
     "calls": {
       "title": "通话",

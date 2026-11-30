@@ -5,6 +5,8 @@ import { BRAND_NAME } from "../../brand";
 import type { Backend, EventName, Unlisten } from "../api";
 import type { EventPayloads, GroupCallInfo } from "../backend";
 import type {
+  Alias,
+  AliasList,
   AccountInfo,
   Attachment,
   BotInfo,
@@ -204,6 +206,10 @@ function contactOf(id: string): Contact {
 }
 
 const USERNAME_RE = /^[a-z][a-z0-9_.]{2,31}$/;
+/** Username aliases of the mock account (the demo message request came through the first). */
+const MOCK_ALIAS_LIMIT = 3;
+let myAliases: Alias[] = [{ alias: "dialog_app", created_at: Date.now() - 30 * 86_400_000 }];
+const aliasList = (): AliasList => ({ aliases: clone(myAliases), limit: MOCK_ALIAS_LIMIT });
 
 /** Mock username links: handle -> username (the real core encrypts the name, see username_link.rs). */
 const usernameLinks = new Map<string, string>();
@@ -230,7 +236,7 @@ function lookup(query: string): DirectoryEntry | null {
   }
   const u = q.replace(/^@/, "").toLowerCase();
   if (!USERNAME_RE.test(u)) return null;
-  if (d.details.username === u) {
+  if (d.details.username === u || myAliases.some((a) => a.alias === u)) {
     return { account_id: ME_ID, number: account().number, username: u, profile_name: d.profile.name, avatar_path: d.profile.avatar_path };
   }
   return d.directory.find((e) => e.username === u) ?? null;
@@ -987,7 +993,7 @@ export const mockBackend: Backend = {
     if (!USERNAME_RE.test(u)) fail("invalid_input", "Invalid username");
     if (!discriminatorValid(u)) fail("invalid_input", "Invalid username number");
     // "admin" and "support" are reserved, directory names belong to other accounts.
-    if (["admin", "support", "chatapp"].includes(u) || d.directory.some((e) => e.username === u && e.account_id !== ME_ID)) {
+    if (["admin", "support", "chatapp"].includes(u) || myAliases.some((a) => a.alias === u) || d.directory.some((e) => e.username === u && e.account_id !== ME_ID)) {
       fail("conflict", "This username is already taken");
     }
     d.details.username = u;
@@ -1337,6 +1343,34 @@ export const mockBackend: Backend = {
     if (!u || u !== data().details.username) return fail("not_found", "This username link is no longer valid");
     const found = await mockBackend.findAccount({ query: u });
     return found ?? fail("not_found", "This username link is no longer valid");
+  },
+  async listAliases() {
+    await latency();
+    return aliasList();
+  },
+  async addAlias(req) {
+    await sleep(300);
+    const d = data();
+    const a = req.alias.trim().replace(/^@/, "").toLowerCase();
+    if (!USERNAME_RE.test(a) || !discriminatorValid(a)) fail("invalid_input", "Invalid alias");
+    if (myAliases.some((x) => x.alias === a)) return aliasList();
+    if (["admin", "support", "chatapp"].includes(a) || a === d.details.username || d.directory.some((e) => e.username === a)) {
+      fail("conflict", "This username is taken");
+    }
+    if (myAliases.length >= MOCK_ALIAS_LIMIT) fail("alias_limit", `An account can have at most ${MOCK_ALIAS_LIMIT} aliases`);
+    myAliases = [...myAliases, { alias: a, created_at: Date.now() }];
+    return aliasList();
+  },
+  async removeAlias(req) {
+    await latency();
+    if (!myAliases.some((x) => x.alias === req.alias)) fail("not_found", "Unknown alias");
+    myAliases = myAliases.filter((x) => x.alias !== req.alias);
+    return aliasList();
+  },
+  async getAliasLink(req) {
+    await latency();
+    if (!myAliases.some((x) => x.alias === req.alias)) fail("not_found", "Unknown alias");
+    return { link: usernameLinkUrl(`alias-${req.alias}`), username: req.alias };
   },
   async getSafetyNumber(req) {
     await latency();

@@ -7,6 +7,7 @@ import { reportIfMissingCommand } from "./staleBinary";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import type { UpdateStatus } from "./updater";
 import type {
+  AliasList,
   AccountDetails,
   AccountInfo,
   AppState,
@@ -284,6 +285,14 @@ export const backend = {
   resetUsernameLink: () => call<UsernameLink | null>("reset_username_link"),
   /** Looks up the account a username link leads to (without adding it). */
   resolveUsernameLink: (req: { link: string }) => call<FoundAccount>("resolve_username_link", req),
+  /** Username aliases: more names that lead to this account (core engine/aliases.rs). */
+  listAliases: () => call<AliasList>("list_aliases"),
+  /** Errors: "conflict" (name taken), "invalid_input", "alias_limit". Returns the new list. */
+  addAlias: (req: { alias: string }) => call<AliasList>("add_alias", req),
+  /** The server keeps a removed alias reserved for this account for a while. */
+  removeAlias: (req: { alias: string }) => call<AliasList>("remove_alias", req),
+  /** The alias' own link / QR, in the format of username links. */
+  getAliasLink: (req: { alias: string }) => call<UsernameLink>("get_alias_link", req),
   getSafetyNumber: (req: { account_id: string }) => call<SafetyNumber>("get_safety_number", req),
   setVerified: (req: { account_id: string; verified: boolean }) =>
     call<Contact>("set_verified", req),

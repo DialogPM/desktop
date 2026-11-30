@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { Icon } from "../../components/Icon";
 import { OfficialBadge } from "../../components/OfficialBadge";
 import { OfficialLine } from "../../components/OfficialLine";
+import { ViaAliasLine } from "../../components/ViaAliasLine";
 import { UserAvatar } from "../../components/UserAvatar";
 import { api } from "../../lib/api";
 import { formatAccountNumber } from "../../lib/format";
@@ -114,6 +115,7 @@ export function ContactInfo({ conv, onView }: { conv: Conversation; onView: (v: 
             {t("contact.addName")}
           </button>
         )}
+        <ViaAliasLine alias={contact?.via_alias ?? conv.via_alias} />
         {official && (
           <div className="info-official">
             <OfficialLine label={official} explain />

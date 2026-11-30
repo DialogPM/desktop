@@ -36,3 +36,14 @@ export function withRandomDiscriminator(name: string): string {
   const nick = nicknameOf(name).slice(0, 29);
   return `${nick}.${randomDiscriminator()}`;
 }
+
+/** Validation message key for a username (without "@"), or null when valid. */
+export function usernameProblem(u: string): string | null {
+  if (!u) return null;
+  if (!/^[a-z0-9_.]*$/.test(u)) return "settings.username.errChars";
+  if (!/^[a-z]/.test(u)) return "settings.username.errStart";
+  if (u.length < 3) return "settings.username.errShort";
+  if (u.length > 32) return "settings.username.errLong";
+  if (!discriminatorValid(u)) return "settings.username.errNumber";
+  return null;
+}

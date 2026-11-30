@@ -605,7 +605,8 @@
     "renameHint": "Bu kişiye yalnızca sizin göreceğiniz bir ad verin. Uygulamanın her yerinde numarasının veya profil adının yerine geçer.",
     "numberOnly": "Bu kişinin profil adı yok, bu yüzden numarası {{number}} gösteriliyor.",
     "removeName": "Adı kaldır",
-    "addName": "Ad ekle"
+    "addName": "Ad ekle",
+    "viaAlias": "Sizi @{{alias}} üzerinden buldu"
   },
   "group": {
     "info": "Grup bilgisi",
@@ -913,6 +914,20 @@
       "linkReset": "Bağlantıyı sıfırla",
       "linkResetConfirm": "Kullanıcı adı bağlantınız sıfırlansın mı? Mevcut bağlantı ve QR kodu çalışmayı durduracak.",
       "linkResetDone": "Yeni kullanıcı adı bağlantısı oluşturuldu"
+    },
+    "aliases": {
+      "title": "Takma adlar",
+      "hint": "Aynı hesaba götüren ek adlar. Her uygulamaya veya yere farklı bir tane koyun; sizi hangisiyle bulduklarını görürsünüz.",
+      "sameAccount": "Takma adlar ayrı kimlikler değildir: hepsi aynı hesap numarası ve aynı güvenlik anahtarıyla bu hesaba götürür.",
+      "add": "Takma ad ekle",
+      "label": "Takma ad",
+      "count": "{{count}} / {{limit}}",
+      "limit": "{{limit}} takma ad sınırına ulaştınız.",
+      "taken": "Bu ad zaten kullanılıyor",
+      "added": "@{{alias}} takma adı eklendi",
+      "removed": "@{{alias}} takma adı kaldırıldı",
+      "removeTitle": "@{{alias}} kaldırılsın mı?",
+      "removeBody": "Bu takma adı bilenler artık sizi onunla bulamaz. Ad 30 gün boyunca size ayrılmış kalır."
     },
     "calls": {
       "title": "Aramalar",

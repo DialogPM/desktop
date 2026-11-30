@@ -85,6 +85,12 @@ export interface Contact {
    * with an older core. Not the same as `verified` (keys compared by the user).
    */
   official?: string | null;
+  /**
+   * The alias of ours through which this person found us, as their first messages said (the
+   * core checked that it is one of our aliases). null when they reached us some other way;
+   * absent with an older core.
+   */
+  via_alias?: string | null;
 }
 
 export type ConversationKind = "direct" | "group";
@@ -149,6 +155,8 @@ export interface Conversation {
   peer_is_contact: boolean;
   /** Direct chats: the peer's verified official badge label (see Contact.official); null for groups. */
   official?: string | null;
+  /** Direct chats: the alias of ours through which the peer found us (see Contact.via_alias). */
+  via_alias?: string | null;
   /** Direct chats whose peer is a bot; null or absent otherwise. */
   bot?: BotInfo | null;
 }
@@ -682,6 +690,18 @@ export interface UsernameLink {
   username: string;
 }
 
+/** One username alias of the account (see backend.listAliases). */
+export interface Alias {
+  alias: string;
+  created_at: number;
+}
+
+/** The account's aliases and how many it may have (null: any number, an official account). */
+export interface AliasList {
+  aliases: Alias[];
+  limit: number | null;
+}
+
 /** An account found in the directory by account number or username. */
 export interface FoundAccount {
   account_id: string;
@@ -692,6 +712,8 @@ export interface FoundAccount {
   is_me: boolean;
   /** Verified official badge label (see Contact.official). */
   official?: string | null;
+  /** The name looked up is an alias of the account (`username` is then that alias). */
+  via_alias?: string | null;
 }
 
 /**

@@ -605,7 +605,8 @@
     "renameHint": "Gib diesem Kontakt einen Namen, den nur du siehst. Er ersetzt überall in der App die Nummer oder den Profilnamen.",
     "numberOnly": "Dieser Kontakt hat keinen Profilnamen, daher wird die Nummer {{number}} angezeigt.",
     "removeName": "Namen entfernen",
-    "addName": "Namen hinzufügen"
+    "addName": "Namen hinzufügen",
+    "viaAlias": "Hat dich über @{{alias}} gefunden"
   },
   "group": {
     "info": "Gruppeninfo",
@@ -913,6 +914,20 @@
       "linkReset": "Link zurücksetzen",
       "linkResetConfirm": "Benutzername-Link zurücksetzen? Der aktuelle Link und QR-Code funktionieren dann nicht mehr.",
       "linkResetDone": "Neuer Benutzername-Link erstellt"
+    },
+    "aliases": {
+      "title": "Aliasse",
+      "hint": "Zusätzliche Namen, die zu diesem Konto führen. Verwende in jeder App oder an jedem Ort einen anderen und du siehst, über welchen dich jemand gefunden hat.",
+      "sameAccount": "Aliasse sind keine getrennten Identitäten: Sie führen alle zu diesem Konto, mit derselben Kontonummer und demselben Sicherheitsschlüssel.",
+      "add": "Alias hinzufügen",
+      "label": "Alias",
+      "count": "{{count}} von {{limit}}",
+      "limit": "Du hast das Limit von {{limit}} Aliassen erreicht.",
+      "taken": "Dieser Name ist bereits vergeben",
+      "added": "Alias @{{alias}} hinzugefügt",
+      "removed": "Alias @{{alias}} entfernt",
+      "removeTitle": "@{{alias}} entfernen?",
+      "removeBody": "Wer diesen Alias hat, findet dich darüber nicht mehr. Der Name bleibt 30 Tage für dich reserviert."
     },
     "calls": {
       "title": "Anrufe",

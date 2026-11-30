@@ -17,6 +17,7 @@ import { attempt, errorText, notifyOk, refreshDetails, signedOut } from "../../s
 import { useApp } from "../../store/app";
 import { openMyQr } from "../chats/MyQrModal";
 import { TwoStepCard } from "./TwoStepCard";
+import { AliasesCard } from "./AliasesCard";
 import { UsernameCard } from "./UsernameCard";
 
 export function AccountSection() {
@@ -65,6 +66,8 @@ export function AccountSection() {
       <ThisComputerCard />
 
       <UsernameCard />
+
+      <AliasesCard />
 
       <TwoStepCard />
 

@@ -614,7 +614,8 @@
     "renameHint": "Dă acestui contact un nume pe care doar tu îl vezi. Înlocuiește numărul sau numele din profil peste tot în aplicație.",
     "numberOnly": "Acest contact nu are un nume în profil, așa că se afișează numărul {{number}}.",
     "removeName": "Elimină numele",
-    "addName": "Adaugă un nume"
+    "addName": "Adaugă un nume",
+    "viaAlias": "Te-a găsit prin @{{alias}}"
   },
   "group": {
     "info": "Informații grup",
@@ -928,6 +929,20 @@
       "linkReset": "Resetează linkul",
       "linkResetConfirm": "Resetezi linkul numelui de utilizator? Linkul și codul QR actuale nu vor mai funcționa.",
       "linkResetDone": "A fost creat un link nou"
+    },
+    "aliases": {
+      "title": "Aliasuri",
+      "hint": "Nume suplimentare care duc la același cont. Pune câte unul în fiecare aplicație sau loc și vei vedea prin care te-a găsit cineva.",
+      "sameAccount": "Aliasurile nu sunt identități separate: duc toate la acest cont, cu același număr de cont și aceeași cheie de securitate.",
+      "add": "Adaugă un alias",
+      "label": "Alias",
+      "count": "{{count}} din {{limit}}",
+      "limit": "Ai atins limita de {{limit}} aliasuri.",
+      "taken": "Acest nume e deja folosit",
+      "added": "Aliasul @{{alias}} a fost adăugat",
+      "removed": "Aliasul @{{alias}} a fost șters",
+      "removeTitle": "Ștergi @{{alias}}?",
+      "removeBody": "Cine are acest alias nu te mai găsește prin el. Numele rămâne rezervat pentru tine 30 de zile."
     },
     "calls": {
       "title": "Apeluri",

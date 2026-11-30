@@ -605,7 +605,8 @@
     "renameHint": "Ponle a este contacto un nombre que solo verás tú. Sustituye a su número o nombre de perfil en toda la app.",
     "numberOnly": "Este contacto no tiene nombre de perfil, así que se muestra su número {{number}}.",
     "removeName": "Quitar el nombre",
-    "addName": "Añadir un nombre"
+    "addName": "Añadir un nombre",
+    "viaAlias": "Te encontró mediante @{{alias}}"
   },
   "group": {
     "info": "Info. del grupo",
@@ -913,6 +914,20 @@
       "linkReset": "Restablecer enlace",
       "linkResetConfirm": "¿Restablecer el enlace de tu nombre de usuario? El enlace y el código QR actuales dejarán de funcionar.",
       "linkResetDone": "Se creó un nuevo enlace de nombre de usuario"
+    },
+    "aliases": {
+      "title": "Alias",
+      "hint": "Nombres adicionales que llevan a esta misma cuenta. Pon uno distinto en cada aplicación o lugar y verás con cuál te ha encontrado cada persona.",
+      "sameAccount": "Los alias no son identidades separadas: todos llevan a esta cuenta, con el mismo número de cuenta y la misma clave de seguridad.",
+      "add": "Añadir un alias",
+      "label": "Alias",
+      "count": "{{count}} de {{limit}}",
+      "limit": "Has alcanzado el límite de {{limit}} alias.",
+      "taken": "Este nombre ya está en uso",
+      "added": "Alias @{{alias}} añadido",
+      "removed": "Alias @{{alias}} eliminado",
+      "removeTitle": "¿Eliminar @{{alias}}?",
+      "removeBody": "Quien tenga este alias ya no te encontrará con él. El nombre queda reservado para ti durante 30 días."
     },
     "calls": {
       "title": "Llamadas",

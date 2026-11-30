@@ -8,6 +8,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { api } from "../../lib/api";
 import { OfficialLine } from "../../components/OfficialLine";
+import { ViaAliasLine } from "../../components/ViaAliasLine";
 import type { Conversation } from "../../lib/types";
 import { attempt, loadMessages, setBlocked } from "../../store/actions";
 import { usePeerOfficial } from "../../store/selectors";
@@ -61,6 +62,7 @@ export function RequestBar({ conv }: { conv: Conversation }) {
       <div className="request-bar-text">
         <strong>{t(group ? "request.groupTitle" : "request.title", { name: conv.title })}</strong>
         <OfficialLine label={official} explain />
+        {!group && <ViaAliasLine alias={conv.via_alias} />}
         <span>{t(group ? "request.groupBody" : "request.body")}</span>
       </div>
       <div className="request-bar-actions">

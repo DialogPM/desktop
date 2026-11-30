@@ -244,6 +244,14 @@
   justify-content: center;
 }
 
+/* Which alias of ours the stranger found (ViaAliasLine), centered like the rest. */
+.request-bar-text .via-alias {
+  align-self: center;
+  margin: 0;
+  font-size: 13px;
+  color: var(--accent-text);
+}
+
 .request-bar-actions {
   display: flex;
   flex-wrap: wrap;

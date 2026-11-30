@@ -623,7 +623,8 @@
     "renameHint": "Nadaj temu kontaktowi nazwę widoczną tylko dla ciebie. Zastąpi ona jego numer lub nazwę profilu w całej aplikacji.",
     "numberOnly": "Ten kontakt nie ma nazwy profilu, więc wyświetlany jest jego numer {{number}}.",
     "removeName": "Usuń nazwę",
-    "addName": "Dodaj nazwę"
+    "addName": "Dodaj nazwę",
+    "viaAlias": "Znaleziono Cię przez @{{alias}}"
   },
   "group": {
     "info": "Informacje o grupie",
@@ -943,6 +944,20 @@
       "linkReset": "Zresetuj link",
       "linkResetConfirm": "Zresetować link do nazwy użytkownika? Obecny link i kod QR przestaną działać.",
       "linkResetDone": "Utworzono nowy link do nazwy użytkownika"
+    },
+    "aliases": {
+      "title": "Aliasy",
+      "hint": "Dodatkowe nazwy prowadzące do tego samego konta. Użyj innej w każdej aplikacji lub miejscu, a zobaczysz, przez którą ktoś Cię znalazł.",
+      "sameAccount": "Aliasy nie są osobnymi tożsamościami: wszystkie prowadzą do tego konta, z tym samym numerem konta i tym samym kluczem bezpieczeństwa.",
+      "add": "Dodaj alias",
+      "label": "Alias",
+      "count": "{{count}} z {{limit}}",
+      "limit": "Osiągnięto limit {{limit}} aliasów.",
+      "taken": "Ta nazwa jest już zajęta",
+      "added": "Dodano alias @{{alias}}",
+      "removed": "Usunięto alias @{{alias}}",
+      "removeTitle": "Usunąć @{{alias}}?",
+      "removeBody": "Osoby, które mają ten alias, nie znajdą Cię już przez niego. Nazwa pozostaje zarezerwowana dla Ciebie przez 30 dni."
     },
     "calls": {
       "title": "Połączenia",

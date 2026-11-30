@@ -500,7 +500,8 @@ export function buildDb(): MockDb {
 
   // --- unnamed account (only a number) ------------------------------------------
   // A message request: a stranger wrote first.
-  const cUnnamed = direct(unnamed, { accepted: false, peer_is_contact: false });
+  // They found us through an alias (mock/index.ts: "dialog_app").
+  const cUnnamed = direct(unnamed, { accepted: false, peer_is_contact: false, via_alias: "dialog_app" });
   push(cUnnamed, { from: unnamed, at: now - 4 * DAY, text: `Hi! We met at the conference, this is my ${BRAND_NAME}.` });
 
   // --- official support account: a message request from an official account ------

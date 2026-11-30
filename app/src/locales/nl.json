@@ -605,7 +605,8 @@
     "renameHint": "Geef dit contact een naam die alleen jij ziet. Die vervangt overal in de app het nummer of de profielnaam.",
     "numberOnly": "Dit contact heeft geen profielnaam, dus wordt het nummer {{number}} getoond.",
     "removeName": "Naam verwijderen",
-    "addName": "Naam toevoegen"
+    "addName": "Naam toevoegen",
+    "viaAlias": "Vond je via @{{alias}}"
   },
   "group": {
     "info": "Groepsinfo",
@@ -913,6 +914,20 @@
       "linkReset": "Link resetten",
       "linkResetConfirm": "Je gebruikersnaamlink resetten? De huidige link en QR-code werken dan niet meer.",
       "linkResetDone": "Nieuwe gebruikersnaamlink aangemaakt"
+    },
+    "aliases": {
+      "title": "Aliassen",
+      "hint": "Extra namen die naar ditzelfde account leiden. Gebruik in elke app of op elke plek een andere en je ziet via welke iemand je heeft gevonden.",
+      "sameAccount": "Aliassen zijn geen aparte identiteiten: ze leiden allemaal naar dit account, met hetzelfde accountnummer en dezelfde beveiligingssleutel.",
+      "add": "Alias toevoegen",
+      "label": "Alias",
+      "count": "{{count}} van {{limit}}",
+      "limit": "Je hebt de limiet van {{limit}} aliassen bereikt.",
+      "taken": "Deze naam is al in gebruik",
+      "added": "Alias @{{alias}} toegevoegd",
+      "removed": "Alias @{{alias}} verwijderd",
+      "removeTitle": "@{{alias}} verwijderen?",
+      "removeBody": "Wie deze alias heeft, vindt je er niet meer mee. De naam blijft 30 dagen voor jou gereserveerd."
     },
     "calls": {
       "title": "Oproepen",

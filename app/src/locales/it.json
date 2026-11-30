@@ -614,7 +614,8 @@
     "renameHint": "Dai a questo contatto un nome che vedi solo tu. Sostituisce il numero o il nome del profilo in tutta l'app.",
     "numberOnly": "Questo contatto non ha un nome nel profilo, quindi viene mostrato il numero {{number}}.",
     "removeName": "Rimuovi il nome",
-    "addName": "Aggiungi un nome"
+    "addName": "Aggiungi un nome",
+    "viaAlias": "Ti ha trovato tramite @{{alias}}"
   },
   "group": {
     "info": "Info gruppo",
@@ -925,6 +926,20 @@
       "linkReset": "Reimposta link",
       "linkResetConfirm": "Reimpostare il link del nome utente? Il link e il codice QR attuali smetteranno di funzionare.",
       "linkResetDone": "Nuovo link creato"
+    },
+    "aliases": {
+      "title": "Alias",
+      "hint": "Nomi aggiuntivi che portano a questo stesso account. Mettine uno diverso in ogni app o posto e vedrai con quale ti ha trovato ciascuno.",
+      "sameAccount": "Gli alias non sono identità separate: portano tutti a questo account, con lo stesso numero di account e la stessa chiave di sicurezza.",
+      "add": "Aggiungi un alias",
+      "label": "Alias",
+      "count": "{{count}} di {{limit}}",
+      "limit": "Hai raggiunto il limite di {{limit}} alias.",
+      "taken": "Questo nome è già in uso",
+      "added": "Alias @{{alias}} aggiunto",
+      "removed": "Alias @{{alias}} rimosso",
+      "removeTitle": "Rimuovere @{{alias}}?",
+      "removeBody": "Chi ha questo alias non ti troverà più con questo nome. Resta riservato a te per 30 giorni."
     },
     "calls": {
       "title": "Chiamate",

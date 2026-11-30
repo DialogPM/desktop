@@ -10,20 +10,9 @@ import { api, parseError } from "../../lib/api";
 import { shareQr } from "../../lib/share";
 import { USER_LINK_HOST, userLink, userLinksAvailable } from "../../lib/userLinkParse";
 import type { UsernameLink } from "../../lib/types";
-import { discriminatorOf, discriminatorValid, nicknameOf, withRandomDiscriminator } from "../../lib/username";
+import { discriminatorOf, nicknameOf, usernameProblem, withRandomDiscriminator } from "../../lib/username";
 import { errorText, notifyOk } from "../../store/actions";
 import { setApp, useApp } from "../../store/app";
-
-/** Validation message key for a username (without "@"), or null when valid. */
-function usernameProblem(u: string): string | null {
-  if (!u) return null;
-  if (!/^[a-z0-9_.]*$/.test(u)) return "settings.username.errChars";
-  if (!/^[a-z]/.test(u)) return "settings.username.errStart";
-  if (u.length < 3) return "settings.username.errShort";
-  if (u.length > 32) return "settings.username.errLong";
-  if (!discriminatorValid(u)) return "settings.username.errNumber";
-  return null;
-}
 
 /** "@nickname" with the trailing ".01" discriminator shown dimmed. */
 function UsernameText({ username }: { username: string }) {

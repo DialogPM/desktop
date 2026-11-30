@@ -596,7 +596,8 @@
     "renameHint": "Beri kontak ini nama yang hanya terlihat oleh Anda. Nama ini menggantikan nomor atau nama profilnya di seluruh aplikasi.",
     "numberOnly": "Kontak ini tidak memiliki nama profil, sehingga nomornya {{number}} yang ditampilkan.",
     "removeName": "Hapus nama",
-    "addName": "Tambahkan nama"
+    "addName": "Tambahkan nama",
+    "viaAlias": "Menemukan Anda lewat @{{alias}}"
   },
   "group": {
     "info": "Info grup",
@@ -898,6 +899,20 @@
       "linkReset": "Reset tautan",
       "linkResetConfirm": "Reset tautan nama pengguna Anda? Tautan dan kode QR saat ini tidak akan berfungsi lagi.",
       "linkResetDone": "Tautan nama pengguna baru dibuat"
+    },
+    "aliases": {
+      "title": "Alias",
+      "hint": "Nama tambahan yang mengarah ke akun yang sama ini. Pasang yang berbeda di tiap aplikasi atau tempat, dan Anda akan tahu lewat mana seseorang menemukan Anda.",
+      "sameAccount": "Alias bukan identitas terpisah: semuanya mengarah ke akun ini, dengan nomor akun dan kunci keamanan yang sama.",
+      "add": "Tambah alias",
+      "label": "Alias",
+      "count": "{{count}} dari {{limit}}",
+      "limit": "Anda telah mencapai batas {{limit}} alias.",
+      "taken": "Nama ini sudah dipakai",
+      "added": "Alias @{{alias}} ditambahkan",
+      "removed": "Alias @{{alias}} dihapus",
+      "removeTitle": "Hapus @{{alias}}?",
+      "removeBody": "Orang yang memiliki alias ini tidak lagi dapat menemukan Anda dengannya. Nama ini tetap dicadangkan untuk Anda selama 30 hari."
     },
     "calls": {
       "title": "Panggilan",
