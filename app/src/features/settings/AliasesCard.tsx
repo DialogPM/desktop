@@ -51,6 +51,58 @@ function AliasQr({ alias }: { alias: string }) {
   );
 }
 
+/** The display name of one alias: set, change or (empty) remove it. */
+function AliasNameForm({ alias, name, onSaved }: { alias: string; name: string; onSaved: (next: AliasList) => void }) {
+  const { t } = useTranslation();
+  const [value, setValue] = useState(name);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  return (
+    <form
+      style={{ display: "flex", flexDirection: "column", gap: 12 }}
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (busy) return;
+        setBusy(true);
+        api
+          .setAliasName({ alias, name: value.trim() || null })
+          .then((next) => {
+            onSaved(next);
+            notifyOk(t("settings.aliases.nameSaved"));
+            modals.closeAll();
+          })
+          .catch((e) => {
+            setError(errorText(e));
+            setBusy(false);
+          });
+      }}
+    >
+      <TextField
+        label={t("settings.aliases.nameLabel")}
+        value={value}
+        maxLength={ALIAS_NAME_MAX}
+        autoFocus
+        autoComplete="off"
+        data-autofocus
+        onChange={(e) => setValue(e.currentTarget.value)}
+        error={error}
+        description={t("settings.aliases.nameHint")}
+      />
+      <div style={{ display: "flex", gap: 8, justifyContent: "flex-end" }}>
+        <button type="button" className="btn btn-secondary" data-size="sm" onClick={() => modals.closeAll()}>
+          {t("common.cancel")}
+        </button>
+        <button type="submit" className="btn btn-primary" data-size="sm" disabled={busy}>
+          {t("common.save")}
+        </button>
+      </div>
+    </form>
+  );
+}
+
+/** Longest display name of an alias (the server's limit). */
+const ALIAS_NAME_MAX = 64;
+
 /**
  * Settings → Account: username aliases. More names that lead to this account, one for each
  * app or place the user is reachable from; the conversation of whoever writes after finding
@@ -62,6 +114,7 @@ export function AliasesCard() {
   const [list, setList] = useState<AliasList | null>(null);
   const [adding, setAdding] = useState(false);
   const [value, setValue] = useState("");
+  const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const alive = useRef(true);
@@ -86,12 +139,13 @@ export function AliasesCard() {
     setBusy(true);
     setError(null);
     try {
-      const next = await api.addAlias({ alias: value });
+      const next = await api.addAlias({ alias: value, name: name.trim() || null });
       if (!alive.current) return;
       setList(next);
       setAdding(false);
       notifyOk(t("settings.aliases.added", { alias: value }));
       setValue("");
+      setName("");
     } catch (e) {
       const { code } = parseError(e);
       setError(
@@ -126,6 +180,14 @@ export function AliasesCard() {
       },
     });
 
+  const editName = (alias: string, current: string) =>
+    modals.open({
+      title: `@${alias}`,
+      centered: true,
+      size: 440,
+      children: <AliasNameForm alias={alias} name={current} onSaved={(next) => alive.current && setList(next)} />,
+    });
+
   const showQr = (alias: string) => modals.open({ title: `@${alias}`, centered: true, children: <AliasQr alias={alias} /> });
 
   return (
@@ -147,9 +209,12 @@ export function AliasesCard() {
         </div>
       </div>
       <div className="list-card-body" style={{ borderBottom: 0, display: "flex", flexDirection: "column", gap: 8 }}>
-        {aliases.map(({ alias }) => (
+        {aliases.map(({ alias, name: aliasName }) => (
           <div key={alias} className="alias-row" data-alias={alias}>
-            <span className="username-value truncate">@{alias}</span>
+            <span className="alias-names">
+              {aliasName && <bdi className="alias-name truncate">{aliasName}</bdi>}
+              <span className="username-value truncate">@{alias}</span>
+            </span>
             {/* Like the username: on the official server "copy" gives the public link. */}
             <CopyButton value={webLinks ? userLink(alias) : `@${alias}`}>
               {({ copied, copy }) =>
@@ -167,6 +232,15 @@ export function AliasesCard() {
             </CopyButton>
             <button type="button" className="icon-btn" onClick={() => showQr(alias)} aria-label={t("settings.username.linkShow")} title={t("settings.username.linkShow")}>
               <IconQrcode size={16} />
+            </button>
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={() => editName(alias, aliasName ?? "")}
+              aria-label={t("settings.aliases.editName")}
+              title={t("settings.aliases.editName")}
+            >
+              <Icon name="edit" size={15} />
             </button>
             <span style={{ flex: 1 }} />
             <button type="button" className="chip-btn" data-tone="danger" onClick={() => remove(alias)}>
@@ -204,6 +278,14 @@ export function AliasesCard() {
               error={problem ? t(problem) : error}
               description={t("settings.username.rules")}
             />
+            <TextField
+              label={t("settings.aliases.nameLabel")}
+              value={name}
+              maxLength={ALIAS_NAME_MAX}
+              autoComplete="off"
+              onChange={(e) => setName(e.currentTarget.value)}
+              description={t("settings.aliases.nameHint")}
+            />
             <div style={{ display: "flex", gap: 8, justifyContent: "flex-end" }}>
               <button type="button" className="btn btn-secondary" data-size="sm" onClick={() => setAdding(false)}>
                 {t("common.cancel")}
@@ -223,6 +305,7 @@ export function AliasesCard() {
               style={{ alignSelf: "flex-start" }}
               onClick={() => {
                 setValue("");
+                setName("");
                 setError(null);
                 setAdding(true);
               }}

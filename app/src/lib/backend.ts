@@ -67,6 +67,18 @@ import type {
   SetProfileRequest,
   TypingEvent,
   UpdateGroupRequest,
+  Assistant,
+  AssistantConvState,
+  AssistantSettings,
+  AssistantSource,
+  AssistantStatus,
+  AssistantTestMessage,
+  Connector,
+  ConnectorSession,
+  ProviderConnection,
+  ProviderKind,
+  ProviderModel,
+  ToolPermission,
 } from "./types";
 
 /** `quiet`: an optional feature the UI hides when the native side lacks it (no "outdated" warning). */
@@ -288,7 +300,9 @@ export const backend = {
   /** Username aliases: more names that lead to this account (core engine/aliases.rs). */
   listAliases: () => call<AliasList>("list_aliases"),
   /** Errors: "conflict" (name taken), "invalid_input", "alias_limit". Returns the new list. */
-  addAlias: (req: { alias: string }) => call<AliasList>("add_alias", req),
+  addAlias: (req: { alias: string; name?: string | null }) => call<AliasList>("add_alias", req),
+  /** The display name of an alias (public like the alias); null or "" removes it. */
+  setAliasName: (req: { alias: string; name: string | null }) => call<AliasList>("set_alias_name", req),
   /** The server keeps a removed alias reserved for this account for a while. */
   removeAlias: (req: { alias: string }) => call<AliasList>("remove_alias", req),
   /** The alias' own link / QR, in the format of username links. */
@@ -463,6 +477,46 @@ export const backend = {
   starMessage: (req: { message_id: string; starred: boolean }) => call<Message>("star_message", req),
   pinnedMessages: (req: { conversation_id: string }) => call<Message[]>("pinned_messages", req),
   starredMessages: () => call<Message[]>("starred_messages"),
+
+  // --- virtual assistant (this computer only; features/assistant) -----------
+  assistantGetSettings: () => call<AssistantSettings>("assistant_get_settings"),
+  /** Replaces the whole object; the core validates and clamps it. */
+  assistantSetSettings: (req: AssistantSettings) => call<AssistantSettings>("assistant_set_settings", req),
+  assistantStatus: () => call<AssistantStatus>("assistant_status"),
+  assistantSourcesList: () => call<AssistantSource[]>("assistant_sources_list"),
+  assistantSourceSave: (req: { id?: string; name: string; text: string }) => call<AssistantSource>("assistant_source_save", req),
+  assistantSourceDelete: (req: { id: string }) => call<null>("assistant_source_delete", req),
+  assistantList: () => call<Assistant[]>("assistant_list"),
+  /** `id` "" creates one. */
+  assistantSave: (req: Assistant) => call<Assistant>("assistant_save", req),
+  assistantDelete: (req: { id: string }) => call<null>("assistant_delete", req),
+  /** Runs an (unsaved) assistant without tools and without sending anything. */
+  assistantTest: (req: { assistant: Assistant; messages: AssistantTestMessage[] }) => call<{ text: string }>("assistant_test", req),
+  assistantProvidersList: () => call<ProviderConnection[]>("assistant_providers_list"),
+  /** Really lists the provider's models. Errors: assistant_key_rejected, assistant_unreachable, assistant_bad_url. */
+  assistantProviderTest: (req: { kind: ProviderKind; base_url?: string | null; api_key: string }) =>
+    call<{ models: ProviderModel[] }>("assistant_provider_test", req),
+  assistantProviderAdd: (req: { kind: ProviderKind; label: string; base_url?: string | null; api_key: string; enabled_models: string[] }) =>
+    call<ProviderConnection>("assistant_provider_add", req),
+  assistantProviderSetModels: (req: { id: string; enabled_models: string[] }) => call<ProviderConnection>("assistant_provider_set_models", req),
+  assistantProviderRemove: (req: { id: string }) => call<null>("assistant_provider_remove", req),
+  assistantConnectorsList: () => call<Connector[]>("assistant_connectors_list"),
+  /** Errors: assistant_bad_url; not_supported until the core's MCP support lands. */
+  assistantConnectorBegin: (req: { url: string; name?: string; client_id?: string; client_secret?: string }) =>
+    call<ConnectorSession>("assistant_connector_begin", req),
+  assistantConnectorStatus: (req: { session_id: string }) => call<ConnectorSession>("assistant_connector_status", req),
+  assistantConnectorSave: (req: { session_id: string; name?: string }) => call<Connector>("assistant_connector_save", req),
+  assistantConnectorCancel: (req: { session_id: string }) => call<null>("assistant_connector_cancel", req),
+  assistantConnectorSetPermission: (req: { id: string; tool: string; permission: ToolPermission }) =>
+    call<Connector>("assistant_connector_set_permission", req),
+  assistantConnectorRemove: (req: { id: string }) => call<null>("assistant_connector_remove", req),
+  assistantConversationState: (req: { conversation_id: string }) => call<AssistantConvState>("assistant_conversation_state", req),
+  assistantTakeOver: (req: { conversation_id: string }) => call<AssistantConvState>("assistant_take_over", req),
+  assistantHandBack: (req: { conversation_id: string }) => call<AssistantConvState>("assistant_hand_back", req),
+  /** Sends the suggestion as an ordinary message of ours (no label); the mode becomes "human". */
+  assistantSendSuggestion: (req: { conversation_id: string }) => call<AssistantConvState>("assistant_send_suggestion", req),
+  assistantApprove: (req: { conversation_id: string; approval_id: string; approve: boolean }) =>
+    call<AssistantConvState>("assistant_approve", req),
 };
 
 /** Event names emitted by the Rust core. */
@@ -532,6 +586,12 @@ export interface EventPayloads {
   notice: Notice;
   /** The number of unread notices changed (read or deleted here or on another device). */
   notices_changed: { unread: number };
+  /** Virtual assistant: its settings changed. */
+  assistant_settings: AssistantSettings;
+  /** Virtual assistant: a conversation's state changed (mode, reason, suggestion, approval). */
+  assistant_state: AssistantConvState;
+  /** Virtual assistant: a connector being added changed state. */
+  assistant_connector: ConnectorSession;
 }
 
 /** A device with a security key that does not belong to the account was refused. */

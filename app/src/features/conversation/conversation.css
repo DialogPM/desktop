@@ -61,6 +61,11 @@
   color: var(--accent-text);
 }
 
+/* The alias note in the status line (ChatHeader): never in the accent of "online". */
+.chat-head-alias {
+  color: var(--muted);
+}
+
 .chat-head-actions {
   display: flex;
   gap: 2px;

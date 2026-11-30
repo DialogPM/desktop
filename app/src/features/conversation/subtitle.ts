@@ -15,7 +15,7 @@ export function useSubtitle(conv: Conversation): { text: string; accent: boolean
   const names = typing ? Object.values(typing).map((x) => x.name) : [];
 
   if (names.length) {
-    if (conv.kind === "direct") return { text: t("presence.typing"), accent: true };
+    if (conv.kind === "direct") return { text: conv.peer_assistant ? t("assistant.peer.typing") : t("presence.typing"), accent: true };
     if (names.length === 1) return { text: t("presence.typingName", { name: names[0] }), accent: true };
     return { text: t("presence.typingMany", { count: names.length }), accent: true };
   }
@@ -33,6 +33,8 @@ export function useSubtitle(conv: Conversation): { text: string; accent: boolean
     return { text: t("group.members", { count: conv.member_count ?? 0 }), accent: false };
   }
   if (conv.blocked) return { text: t("chat.block.blocked"), accent: false };
+  // The other person's virtual assistant answers us (design, screen 2).
+  if (conv.peer_assistant) return { text: t("assistant.peer.status"), accent: false };
   if (presence?.online) return { text: t("presence.online"), accent: true };
   if (presence?.last_seen) return { text: formatLastSeen(presence.last_seen, locale, t), accent: false };
   return { text: t("chat.tapForInfo"), accent: false };

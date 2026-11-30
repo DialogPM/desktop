@@ -21,6 +21,7 @@ const SECTIONS: { key: MenuSection; icon: IconName }[] = [
   { key: "devices", icon: "devices" },
   { key: "chats", icon: "chat" },
   { key: "bots", icon: "bot" },
+  { key: "assistant", icon: "spark" },
   { key: "appearance", icon: "palette" },
   { key: "language", icon: "lang" },
   { key: "about", icon: "info" },

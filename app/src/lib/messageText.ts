@@ -140,6 +140,15 @@ export function systemText(s: SystemEvent, t: TFunction): string {
       return t("system.identityMismatch", { actor });
     case "decryption_failed":
       return t("system.decryptionFailed", { actor });
+    // Virtual assistant (our side only).
+    case "assistant_started":
+      return t(s.value === "always" ? "system.assistantStartedAlways" : s.value === "late" ? "system.assistantStartedLate" : "system.assistantStartedOffHours");
+    case "assistant_escalated":
+      return s.value ? t("system.assistantEscalated", { reason: s.value }) : t("system.assistantEscalatedNoReason");
+    case "assistant_taken_over":
+      return t("system.assistantTakenOver");
+    case "assistant_handed_back":
+      return t("system.assistantHandedBack");
     default:
       return "";
   }

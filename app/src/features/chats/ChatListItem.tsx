@@ -13,16 +13,18 @@ import type { Conversation } from "../../lib/types";
 import { openConversation } from "../../store/actions";
 import { useApp } from "../../store/app";
 import { usePeerOfficial } from "../../store/selectors";
+import { viaAliasText } from "../../components/ViaAliasLine";
 import { listActions } from "./dialogs";
 import { isRequest } from "../conversation/requestActions";
 import { disappearingLabel } from "../../lib/messageText";
+import { AssistantListPill } from "../assistant/ConversationAssistant";
 
 function useTypingText(conv: Conversation): string | null {
   const { t } = useTranslation();
   const typing = useApp((s) => s.typing[conv.id]);
   const names = typing ? Object.values(typing).map((x) => x.name) : [];
   if (!names.length) return null;
-  if (conv.kind === "direct") return t("presence.typing");
+  if (conv.kind === "direct") return conv.peer_assistant ? t("assistant.peer.typing") : t("presence.typing");
   if (names.length === 1) return t("presence.typingName", { name: names[0] });
   return t("presence.typingMany", { count: names.length });
 }
@@ -39,6 +41,11 @@ export const ChatListItem = memo(function ChatListItem({ conv, active }: { conv:
   const last = conv.last_message;
   // View-once state: from the preview when the core sends it, else from the loaded message.
   const lastViewOnce = useApp((s) => !!last && (last.view_once === true || !!s.messages[last.id]?.view_once));
+  // Our virtual assistant's reply: "Assistant: " before the text (from the preview, else the loaded message).
+  const lastByAssistant = useApp((s) => !!last && last.outgoing && (last.assistant === "reply" || s.messages[last.id]?.assistant === "reply"));
+  // The assistant's opening notice: a short line instead of the long text (both sides).
+  const lastIsNotice = useApp((s) => !!last && (last.assistant === "notice" || s.messages[last.id]?.assistant === "notice"));
+  const assistantMode = conv.kind === "direct" ? (conv.assistant_mode ?? null) : null;
   const unread = conv.unread_count;
 
   let preview: React.ReactNode = null;
@@ -58,11 +65,17 @@ export const ChatListItem = memo(function ChatListItem({ conv, active }: { conv:
         : t("message.deleted")
       : last.kind === "system"
         ? (last.system && systemText(last.system, t)) || t("message.groupEvent")
-        : previewText(last.kind, last.text, t, lastViewOnce ? "view_once" : last.media_expired ? "expired" : null);
+        : lastIsNotice
+          ? last.outgoing
+            ? t("assistant.list.notice")
+            : t("assistant.label")
+          : previewText(last.kind, last.text, t, lastViewOnce ? "view_once" : last.media_expired ? "expired" : null);
     const prefix =
       conv.kind === "group" && !last.deleted && last.kind !== "system" && !last.outgoing && last.sender_name
         ? `${last.sender_name.split(" ")[0]}: `
-        : "";
+        : lastByAssistant && !last.deleted
+          ? `${t("assistant.list.prefix")}: `
+          : "";
     if (last.outgoing && !last.deleted && last.kind !== "system") {
       if (last.status === "failed") {
         lead = (
@@ -92,6 +105,7 @@ export const ChatListItem = memo(function ChatListItem({ conv, active }: { conv:
         type="button"
         className="chat-row"
         data-active={active}
+        data-assistant={assistantMode ?? undefined}
         data-menu-open={!!menu}
         onClick={() => {
           if (long.consumeClick()) return;
@@ -114,6 +128,14 @@ export const ChatListItem = memo(function ChatListItem({ conv, active }: { conv:
         <div className="chat-row-body">
           <div className="chat-row-top">
             <span className="chat-row-name">{conv.title}</span>
+            {/* Aliases (direct chats): the alias of ours they found us by, else theirs we found them by. */}
+            {conv.kind === "direct" && conv.via_alias ? (
+              <bdi className="chat-row-alias" title={viaAliasText(t, conv.via_alias, conv.via_alias_name)}>
+                {t("contact.viaAliasShort", { alias: conv.via_alias })}
+              </bdi>
+            ) : (
+              conv.kind === "direct" && conv.found_alias && conv.title !== `@${conv.found_alias}` && <bdi className="chat-row-alias">@{conv.found_alias}</bdi>
+            )}
             {conv.bot && <BotBadge small />}
             <OfficialBadge label={official} size={15} />
             {verified && (
@@ -175,6 +197,11 @@ export const ChatListItem = memo(function ChatListItem({ conv, active }: { conv:
               </span>
             )}
           </div>
+          {assistantMode && (
+            <div className="chat-row-assistant">
+              <AssistantListPill mode={assistantMode} />
+            </div>
+          )}
         </div>
       </button>
       {menu && <ContextMenu position={menu} onClose={() => setMenu(null)} actions={listActions(conv, t)} title={conv.title} />}

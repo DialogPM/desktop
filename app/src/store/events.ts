@@ -21,6 +21,7 @@ import { serverName } from "./selectors";
 import type { ConferenceReminder, Notice } from "../lib/types";
 import { handleCallSignal } from "./calls";
 import { handleGroupCall, handleGroupCallSignal } from "./groupCalls";
+import { applyAssistantSettings, applyAssistantState } from "../features/assistant/store";
 import {
   getApp,
   removeConversation,
@@ -252,6 +253,8 @@ export function startEventBridge(): () => void {
     }),
     onEvent("notice", (n) => later(() => onNotice(n))),
     onEvent("notices_changed", (p) => later(() => applyNoticesUnread(p.unread))),
+    onEvent("assistant_state", (p) => later(() => applyAssistantState(p))),
+    onEvent("assistant_settings", (p) => later(() => applyAssistantSettings(p))),
     onEvent("logged_out", (p) => {
       resetSession();
       setApp((s) => ({

@@ -37,6 +37,9 @@ function buildRows(ids: string[], messages: Record<string, Message>, complete: b
       prev.kind === "system" ||
       prev.sender_account_id !== m.sender_account_id ||
       prev.outgoing !== m.outgoing ||
+      // A virtual assistant's replies form their own run (labelled above the first one).
+      (prev.assistant === "reply") !== (m.assistant === "reply") ||
+      prev.assistant === "notice" ||
       m.sent_at - prev.sent_at > GROUP_GAP_MS;
     rows.push({ type: "msg", key: m.id, first });
     prev = m;
@@ -48,14 +51,18 @@ function TypingFooter({ conversationId }: { conversationId: string }) {
   const { t } = useTranslation();
   const typing = useApp((s) => s.typing[conversationId]);
   const kind = useApp((s) => s.conversations[conversationId]?.kind);
+  // The other person's virtual assistant answers us (design, screen 2).
+  const peerAssistant = useApp((s) => !!s.conversations[conversationId]?.peer_assistant);
   const names = typing ? Object.values(typing).map((x) => x.name) : [];
   let text = t("presence.typing");
+  if (kind === "direct" && peerAssistant) text = t("assistant.peer.typing");
   if (kind === "group" && names.length === 1) text = t("presence.typingName", { name: names[0] });
   else if (kind === "group" && names.length > 1) text = t("presence.typingMany", { count: names.length });
   return (
     <div className="msg-lane" style={{ paddingBottom: 22 }}>
       {names.length > 0 && (
-        <div className="typing-bubble" aria-live="polite">
+        <div className="typing-bubble" aria-live="polite" data-ai={kind === "direct" && peerAssistant}>
+          {kind === "direct" && peerAssistant && <Icon name="spark" size={13} />}
           {text}
         </div>
       )}

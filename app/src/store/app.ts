@@ -34,6 +34,8 @@ export type SettingsSection =
   | "about"
   /** The bots this account created (features/bots). */
   | "bots"
+  /** The virtual assistant that answers in our name on this computer (features/assistant). */
+  | "assistant"
   /** Blocked contacts, a sub-page of "privacy". */
   | "blocked";
 

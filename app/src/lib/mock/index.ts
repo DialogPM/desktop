@@ -28,6 +28,7 @@ import type {
 import { buildDb, DEFAULT_SERVER, formatNumber, ME_ID, MY_NUMBER, newId, preview, type DirectoryEntry, type MockDb } from "./data";
 import { photo, WORDS } from "./media";
 import { discriminatorValid } from "../username";
+import { createAssistantMock } from "./assistant";
 
 const SESSION_KEY = "chatapp.mock.session";
 
@@ -167,7 +168,7 @@ function startSession() {
   });
   const loop = () => {
     later(75_000 + Math.random() * 60_000, () => {
-      const pool = ["conv-hiking", "conv-maria", "conv-luca", "conv-family"];
+      const pool = ["conv-hiking", "conv-maria", "conv-luca", "conv-family", "conv-ioana"];
       const lines = ["👍", "Ok!", "Call you later", "Look at this 😄", "Where are you?", "Great idea!"];
       simulateIncoming(pool[Math.floor(Math.random() * pool.length)], lines[Math.floor(Math.random() * lines.length)]);
       loop();
@@ -208,7 +209,9 @@ function contactOf(id: string): Contact {
 const USERNAME_RE = /^[a-z][a-z0-9_.]{2,31}$/;
 /** Username aliases of the mock account (the demo message request came through the first). */
 const MOCK_ALIAS_LIMIT = 3;
-let myAliases: Alias[] = [{ alias: "dialog_app", created_at: Date.now() - 30 * 86_400_000 }];
+let myAliases: Alias[] = [{ alias: "dialog_app", name: "Dialog app support", created_at: Date.now() - 30 * 86_400_000 }];
+/** A display name as the core cleans it: one space between words, at most 64 characters. */
+const aliasName = (name?: string | null) => name?.trim().replace(/\s+/g, " ").slice(0, 64) || null;
 const aliasList = (): AliasList => ({ aliases: clone(myAliases), limit: MOCK_ALIAS_LIMIT });
 
 /** Mock username links: handle -> username (the real core encrypts the name, see username_link.rs). */
@@ -524,7 +527,9 @@ function simulateIncoming(convId: string, text: string) {
   typing(convId, who, true);
   later(2500, () => {
     typing(convId, who, false);
-    addMessage(incoming(convId, who, text), true);
+    const m = incoming(convId, who, text);
+    addMessage(m, true);
+    assistantMock.onIncoming(m);
   });
 }
 
@@ -667,7 +672,25 @@ function mockAnnouncedVersions(): { client_latest: string | null; client_min: st
   }
 }
 
+/** The virtual assistant (mock/assistant.ts). */
+const assistantMock = createAssistantMock({
+  emit,
+  conv,
+  list,
+  addMessage,
+  incoming,
+  contactOf,
+  typing,
+  later,
+  latency,
+  sleep,
+  fail,
+  meId: ME_ID,
+  profileName: () => data().profile.name || "Alex",
+});
+
 export const mockBackend: Backend = {
+  ...assistantMock.api,
   async getState() {
     await latency();
     return {
@@ -1353,12 +1376,21 @@ export const mockBackend: Backend = {
     const d = data();
     const a = req.alias.trim().replace(/^@/, "").toLowerCase();
     if (!USERNAME_RE.test(a) || !discriminatorValid(a)) fail("invalid_input", "Invalid alias");
-    if (myAliases.some((x) => x.alias === a)) return aliasList();
+    if (myAliases.some((x) => x.alias === a)) {
+      if (req.name != null) myAliases = myAliases.map((x) => (x.alias === a ? { ...x, name: aliasName(req.name) } : x));
+      return aliasList();
+    }
     if (["admin", "support", "chatapp"].includes(a) || a === d.details.username || d.directory.some((e) => e.username === a)) {
       fail("conflict", "This username is taken");
     }
     if (myAliases.length >= MOCK_ALIAS_LIMIT) fail("alias_limit", `An account can have at most ${MOCK_ALIAS_LIMIT} aliases`);
-    myAliases = [...myAliases, { alias: a, created_at: Date.now() }];
+    myAliases = [...myAliases, { alias: a, name: aliasName(req.name), created_at: Date.now() }];
+    return aliasList();
+  },
+  async setAliasName(req) {
+    await sleep(250);
+    if (!myAliases.some((x) => x.alias === req.alias)) fail("not_found", "Unknown alias");
+    myAliases = myAliases.map((x) => (x.alias === req.alias ? { ...x, name: aliasName(req.name) } : x));
     return aliasList();
   },
   async removeAlias(req) {
@@ -1613,6 +1645,7 @@ export const mockBackend: Backend = {
       mentions_me: false,
       pinned_until: null,
       starred: false,
+      ...(req.wants_human ? { wants_human: true } : {}),
     };
     if (req.view_once) {
       // The sender keeps no viewable copy.
@@ -1634,6 +1667,7 @@ export const mockBackend: Backend = {
     }
     addMessage(m);
     simulateDelivery(m);
+    assistantMock.onOwnSend(m);
     if (m.view_once) {
       later(6000, () => {
         if (m.status !== "read" || m.deleted) return;

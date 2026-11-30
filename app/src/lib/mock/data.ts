@@ -96,6 +96,7 @@ export function preview(m: Message): Conversation["last_message"] {
     sent_at: m.sent_at,
     deleted: m.deleted,
     view_once: !!m.view_once,
+    assistant: m.assistant ?? null,
   };
 }
 
@@ -316,6 +317,9 @@ export function buildDb(): MockDb {
     forwarded?: boolean;
     system?: SystemEvent;
     expires?: number;
+    /** Virtual assistant label (ours when from "me", the peer's otherwise). */
+    assistant?: "reply" | "notice";
+    meta?: { tools: string[]; sources: string[] };
   }
   const quote = (m: Message): QuotedMessage => ({
     id: m.id,
@@ -361,6 +365,7 @@ export function buildDb(): MockDb {
       mentions_me: false,
       pinned_until: null,
       starred: false,
+      ...(p.assistant ? { assistant: p.assistant, assistant_meta: p.meta ?? (outgoing && p.assistant === "reply" ? { tools: [], sources: [] } : null) } : {}),
     };
     messages.get(conv.id)!.push(m);
     return m;
@@ -443,7 +448,9 @@ export function buildDb(): MockDb {
   cHike.unread_count = 5;
 
   // --- Luca ------------------------------------------------------------------
-  const cLuca = direct(luca);
+  // An accepted conversation whose peer came back through our alias (the label shows in the
+  // header and in the list, not only on message requests).
+  const cLuca = direct(luca, { via_alias: "dialog_app", via_alias_name: "Dialog app support" });
   push(cLuca, { from: luca, at: now - 6 * DAY, text: "Ciao! I sent you the itinerary." });
   push(cLuca, { from: luca, at: now - 6 * DAY + MIN, kind: "file", attachments: [file("Itinerario_Dolomiti.pdf", "application/pdf", 2_457_600, false)] });
   push(cLuca, { from: "me", at: now - 6 * DAY + 30 * MIN, text: "Grazie! Looks amazing." });
@@ -469,7 +476,8 @@ export function buildDb(): MockDb {
   cAurora.unread_count = 1;
 
   // --- Sarah: failed message ---------------------------------------------------
-  const cSarah = direct(sarah);
+  // Someone we found through an alias of theirs.
+  const cSarah = direct(sarah, { found_alias: "sarah_design" });
   push(cSarah, { from: sarah, at: now - 26 * HOUR, text: "Can you review my PR when you have a minute?" });
   push(cSarah, { from: "me", at: now - 90 * MIN, text: "Done, left a few comments", status: "failed" });
 
@@ -501,7 +509,7 @@ export function buildDb(): MockDb {
   // --- unnamed account (only a number) ------------------------------------------
   // A message request: a stranger wrote first.
   // They found us through an alias (mock/index.ts: "dialog_app").
-  const cUnnamed = direct(unnamed, { accepted: false, peer_is_contact: false, via_alias: "dialog_app" });
+  const cUnnamed = direct(unnamed, { accepted: false, peer_is_contact: false, via_alias: "dialog_app", via_alias_name: "Dialog app support" });
   push(cUnnamed, { from: unnamed, at: now - 4 * DAY, text: `Hi! We met at the conference, this is my ${BRAND_NAME}.` });
 
   // --- official support account: a message request from an official account ------
@@ -511,6 +519,71 @@ export function buildDb(): MockDb {
     at: now - 2 * HOUR,
     text: "Hello! We received your report about the username @alex. It was reviewed and you can choose a new one in Settings → Account.",
   });
+
+  // --- virtual assistant (mock/assistant.ts holds the per-conversation states) ----------
+  const NOTICE = "You are talking to Alex Morgan's virtual assistant. Your messages are processed by an AI service. You can ask to talk to a person at any time.";
+  const ABOUT = "About me and my schedule";
+  const started = (c: Conversation, at: number) => sys(c, at, { type: "assistant_started", actor_name: null, target_names: [], value: "off_hours" });
+  const ioana = contact("acc-ioana", "5521004387712290", "Ioana Dumitrescu", { avatar_path: avatarPic(6) });
+  const mihai = contact("acc-mihai", "6610288345501917", "Mihai Stan");
+  const corina = contact("acc-corina", "3398102274465518", "Corina Matei");
+  const radu = contact("acc-radu", "7120039945821164", "Radu Enache");
+  const victor = contact("acc-victor", "4409917735562280", "Victor Lazăr", { about: "Selling a few things" });
+  [ioana, mihai, corina, radu, victor].forEach(add);
+
+  // The assistant answers (mode "ai"): notice, labelled replies with the tools and sources used.
+  const cIoana = direct(ioana, { assistant_mode: "ai" });
+  const n1 = now - 9 * HOUR;
+  push(cIoana, { from: ioana, at: n1, text: "Hi Alex! Are you free for a call tomorrow morning?" });
+  started(cIoana, n1 + 20_000);
+  push(cIoana, { from: "me", at: n1 + 30_000, text: NOTICE, assistant: "notice" });
+  push(cIoana, {
+    from: "me",
+    at: n1 + 40_000,
+    text: "Hi Ioana! Alex is away right now. Tomorrow morning he is free between 9:00 and 11:00. Shall I note a call at 9:30?",
+    assistant: "reply",
+    meta: { tools: ["search_notes"], sources: [ABOUT] },
+  });
+  push(cIoana, { from: ioana, at: n1 + 3 * MIN, text: "Yes, 9:30 works 👍" });
+  push(cIoana, { from: "me", at: n1 + 3 * MIN + 30_000, text: "Great, noted for 9:30. Alex will confirm when he is back.", assistant: "reply", meta: { tools: [], sources: [ABOUT] } });
+
+  // It asked for help, with a suggested reply (mode "escalated").
+  const cMihai = direct(mihai, { assistant_mode: "escalated" });
+  const n2 = now - 7 * HOUR;
+  push(cMihai, { from: mihai, at: n2, text: "Hey! Could I borrow your projector this weekend? I'm happy to pay for it." });
+  started(cMihai, n2 + 15_000);
+  push(cMihai, { from: "me", at: n2 + 20_000, text: NOTICE, assistant: "notice" });
+  push(cMihai, { from: "me", at: n2 + 30_000, text: "Hi Mihai! I asked Alex about the payment part; he will answer you here himself.", assistant: "reply", meta: { tools: [], sources: [ABOUT] } });
+  sys(cMihai, n2 + 31_000, { type: "assistant_escalated", actor_name: null, target_names: [], value: "Offers to pay for the projector" });
+  push(cMihai, { from: mihai, at: now - 40 * MIN, text: "Any news? 🙂" });
+  cMihai.unread_count = 1;
+
+  // It waits for approval of an action (create_note "asks").
+  const cCorina = direct(corina, { assistant_mode: "escalated" });
+  const n3 = now - 5 * HOUR;
+  push(cCorina, { from: corina, at: n3, text: "Hi, I moved! Can you note my new address: Str. Florilor 12, Cluj-Napoca?" });
+  started(cCorina, n3 + 10_000);
+  push(cCorina, { from: "me", at: n3 + 15_000, text: NOTICE, assistant: "notice" });
+  push(cCorina, { from: "me", at: n3 + 25_000, text: "Hi Corina! I'll save it for Alex as soon as he confirms.", assistant: "reply" });
+  sys(cCorina, n3 + 26_000, { type: "assistant_escalated", actor_name: null, target_names: [], value: "Wants to save a note with her new address" });
+
+  // We took over (mode "human").
+  const cRadu = direct(radu, { assistant_mode: "human" });
+  const n4 = now - 26 * HOUR;
+  push(cRadu, { from: radu, at: n4, text: "Do you still have the climbing shoes, size 42?" });
+  started(cRadu, n4 + 12_000);
+  push(cRadu, { from: "me", at: n4 + 18_000, text: NOTICE, assistant: "notice" });
+  push(cRadu, { from: "me", at: n4 + 25_000, text: "Hi Radu! I'll check with Alex; he'll get back to you in the morning.", assistant: "reply", meta: { tools: ["search_notes"], sources: [] } });
+  sys(cRadu, n4 + 10 * HOUR, { type: "assistant_taken_over", actor_name: null, target_names: [], value: null });
+  push(cRadu, { from: "me", at: n4 + 10 * HOUR + MIN, text: "Hey Radu, it's Alex. Yes, I still have them, want them on Saturday?" });
+
+  // The other person's assistant answers us (the recipient side, design screen 2).
+  const cVictor = direct(victor, { peer_assistant: true });
+  const n5 = now - 3 * HOUR;
+  push(cVictor, { from: "me", at: n5, text: "Hi Victor, is the bike still for sale?" });
+  push(cVictor, { from: victor, at: n5 + 20_000, text: "You are talking to Victor Lazăr's virtual assistant.", assistant: "notice" });
+  push(cVictor, { from: victor, at: n5 + 30_000, text: "Hi! Yes, the bike is still available. Victor asks 900 lei for it.", assistant: "reply" });
+  push(cVictor, { from: victor, at: n5 + 40_000, text: "You can see it on Saturday between 10:00 and 13:00. Shall I tell him you're coming?", assistant: "reply" });
 
   // finalize previews
   for (const conv of conversations.values()) {

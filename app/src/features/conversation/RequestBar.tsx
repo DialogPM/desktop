@@ -62,7 +62,7 @@ export function RequestBar({ conv }: { conv: Conversation }) {
       <div className="request-bar-text">
         <strong>{t(group ? "request.groupTitle" : "request.title", { name: conv.title })}</strong>
         <OfficialLine label={official} explain />
-        {!group && <ViaAliasLine alias={conv.via_alias} />}
+        {!group && <ViaAliasLine alias={conv.via_alias} name={conv.via_alias_name} />}
         <span>{t(group ? "request.groupBody" : "request.body")}</span>
       </div>
       <div className="request-bar-actions">

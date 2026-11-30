@@ -273,6 +273,13 @@ html[data-direction][data-theme] {
   --code-bg: #1e1d1a;
   --code-fg: #e9e4d8;
   --warn-ink: #9a4a0e;
+  /* Virtual assistant (features/assistant, design "ChatApp Asistent AI"): its messages, labels
+     and the "needs you" state. */
+  --ai: oklch(0.955 0.022 290);
+  --ai-soft: oklch(0.945 0.028 290);
+  --ai-ink: oklch(0.45 0.13 290);
+  --warn: #c25e14;
+  --warn-soft: #f8e6d3;
 }
 
 html[data-theme="dark"] {
@@ -280,4 +287,9 @@ html[data-theme="dark"] {
   --bot-ink: oklch(0.83 0.09 245);
   --code-bg: #0a0a09;
   --warn-ink: #f0a36a;
+  --ai: oklch(0.27 0.04 290);
+  --ai-soft: oklch(0.28 0.045 290);
+  --ai-ink: oklch(0.82 0.1 290);
+  --warn: #e07b32;
+  --warn-soft: #3a2716;
 }

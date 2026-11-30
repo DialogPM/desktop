@@ -91,6 +91,14 @@ export interface Contact {
    * absent with an older core.
    */
   via_alias?: string | null;
+  /** The display name we gave that alias, if it has one. */
+  via_alias_name?: string | null;
+  /**
+   * The other direction: the alias of theirs through which we found them, and the display
+   * name they gave it (`display_name` prefers it over their profile name).
+   */
+  found_alias?: string | null;
+  found_alias_name?: string | null;
 }
 
 export type ConversationKind = "direct" | "group";
@@ -116,6 +124,11 @@ export interface MessagePreview {
   view_once?: boolean;
   /** The media was erased by the retention period (the chat list shows a placeholder). */
   media_expired?: boolean;
+  /**
+   * The message's virtual assistant label (see Message.assistant), for the "Assistant: " prefix
+   * of the chat list. Optional: without it the list looks the label up in loaded messages.
+   */
+  assistant?: AssistantLabel | null;
 }
 
 export interface Conversation {
@@ -157,8 +170,18 @@ export interface Conversation {
   official?: string | null;
   /** Direct chats: the alias of ours through which the peer found us (see Contact.via_alias). */
   via_alias?: string | null;
+  via_alias_name?: string | null;
+  /** Direct chats: the alias of the peer through which we found them (see Contact.found_alias). */
+  found_alias?: string | null;
   /** Direct chats whose peer is a bot; null or absent otherwise. */
   bot?: BotInfo | null;
+  /**
+   * Our virtual assistant's state in this direct chat (features/assistant): null when it never
+   * engaged here or is turned off. Absent with an older core.
+   */
+  assistant_mode?: AssistantMode | null;
+  /** The latest incoming message carries `assistant`: the peer's assistant is answering us. */
+  peer_assistant?: boolean;
 }
 
 /** "expired": erased by the media retention (only kind, type, size and, for documents, the name remain). */
@@ -237,7 +260,13 @@ export type SystemEventType =
   | "group_call"
   | "conference_cancelled"
   | "identity_mismatch"
-  | "decryption_failed";
+  | "decryption_failed"
+  /** Virtual assistant, our side only (never sent). value: "off_hours" | "always" | "late". */
+  | "assistant_started"
+  /** value: the reason text. */
+  | "assistant_escalated"
+  | "assistant_taken_over"
+  | "assistant_handed_back";
 
 export interface SystemEvent {
   type: SystemEventType;
@@ -290,6 +319,15 @@ export interface Message {
   view_once?: ViewOnceState | null;
   /** A bot's message: the rows of buttons under it. Absent for everything else. */
   buttons?: BotButton[][];
+  /**
+   * Written by a virtual assistant (ours: outgoing; the peer's: incoming). "notice": the
+   * mandatory "you are talking to a virtual assistant" message. Absent/null for people.
+   */
+  assistant?: AssistantLabel | null;
+  /** The sender pressed "I want to talk to a human". */
+  wants_human?: boolean;
+  /** Our own assistant's replies only (local, never sent): tools used and sources given. */
+  assistant_meta?: AssistantMeta | null;
 }
 
 export type ViewOnceState = "unopened" | "opened" | "expired";
@@ -647,6 +685,8 @@ export interface SendMessageRequest {
   contact_ids?: string[];
   /** View-once media: exactly one image or video attachment, no text/location/contacts. */
   view_once?: boolean;
+  /** "I want to talk to a human" (a peer's virtual assistant answers this chat). */
+  wants_human?: boolean;
 }
 
 export interface ConversationSettingsPatch {
@@ -693,6 +733,8 @@ export interface UsernameLink {
 /** One username alias of the account (see backend.listAliases). */
 export interface Alias {
   alias: string;
+  /** The display name shown to whoever finds the account through this alias (public). */
+  name?: string | null;
   created_at: number;
 }
 
@@ -714,6 +756,8 @@ export interface FoundAccount {
   official?: string | null;
   /** The name looked up is an alias of the account (`username` is then that alias). */
   via_alias?: string | null;
+  /** The display name the account gave that alias (`display_name` is then this name). */
+  alias_name?: string | null;
 }
 
 /**
@@ -879,4 +923,153 @@ export interface BotSubscriber {
 export interface BotCreated {
   bot: OwnedBot;
   token: string;
+}
+
+// ---------------------------------------------------------------------------
+// Virtual assistant (chat-core engine/assistant, features/assistant). Runs only on the desktop
+// where it was configured; nothing here is synced or sent to the server.
+// ---------------------------------------------------------------------------
+
+export type AssistantLabel = "reply" | "notice";
+export type AssistantMode = "ai" | "escalated" | "human";
+
+export interface AssistantMeta {
+  tools: string[];
+  sources: string[];
+}
+
+export interface AssistantSchedule {
+  /** 7 values, Monday first. */
+  days: boolean[];
+  /** "08:00" */
+  start: string;
+  end: string;
+}
+
+export interface AssistantSettings {
+  enabled: boolean;
+  when: "always" | "off_hours" | "late";
+  late_minutes: number;
+  /** The user's WORKING hours (device local time). */
+  schedule: AssistantSchedule;
+  tone: "friendly" | "formal" | "short";
+  escalate: { ask: boolean; pay: boolean; complaint: boolean; unsure: boolean };
+  answer_unknown: boolean;
+  /** 0 = never. */
+  handback_minutes: number;
+  limit_per_hour: number;
+  limit_per_conversation_hour: number;
+  notice_text: string;
+  /**
+   * The short line the assistant sends (labelled) to the other person when they ask for a
+   * human and the conversation escalates. Set by the UI in the user's language, with notice_text.
+   * An older core/store may omit it: read it as "".
+   */
+  handoff_text: string;
+}
+
+export interface AssistantStatus {
+  active: boolean;
+  conversations_24h: number;
+  needs_you: number;
+}
+
+export interface AssistantSource {
+  id: string;
+  name: string;
+  text: string;
+  updated_at: number;
+}
+
+export type AssistantStyle = "precise" | "balanced" | "creative";
+export type AssistantScope = "all" | "only" | "except";
+
+export interface Assistant {
+  /** "" for a new one (assistant_save assigns it). */
+  id: string;
+  name: string;
+  active: boolean;
+  connection_id: string | null;
+  model_id: string | null;
+  prompt: string;
+  style: AssistantStyle;
+  scope: AssistantScope;
+  scope_account_ids: string[];
+  source_ids: string[];
+  connector_ids: string[];
+  created_at: number;
+}
+
+export interface AssistantTestMessage {
+  role: "user" | "assistant";
+  text: string;
+}
+
+export type ProviderKind = "anthropic" | "deepseek" | "google" | "mistral" | "openai" | "openai_compatible";
+
+export interface ProviderModel {
+  id: string;
+  /** Context window in tokens, when the provider says. */
+  context: number | null;
+}
+
+export interface ProviderConnection {
+  id: string;
+  kind: ProviderKind;
+  label: string;
+  base_url: string | null;
+  /** "sk-proj…bQ0a": the key itself never comes back to the UI. */
+  key_masked: string;
+  created_at: number;
+  models: ProviderModel[];
+  enabled_models: string[];
+}
+
+export type ToolPermission = "allow" | "ask" | "block";
+
+export interface ConnectorTool {
+  name: string;
+  description: string;
+  read_only: boolean;
+  destructive: boolean;
+  permission: ToolPermission;
+}
+
+export interface Connector {
+  id: string;
+  name: string;
+  url: string;
+  host: string;
+  auth: "oauth" | "none";
+  tools: ConnectorTool[];
+  created_at: number;
+}
+
+export interface ConnectorSession {
+  session_id: string;
+  state: "waiting" | "connecting" | "ok" | "denied" | "error";
+  /** Open in the system browser while "waiting". */
+  authorize_url: string | null;
+  error: string | null;
+  name: string;
+  host: string;
+  /** With their default permissions, once "ok". */
+  tools: ConnectorTool[];
+}
+
+export interface AssistantApproval {
+  id: string;
+  connector_name: string;
+  tool: string;
+  /** JSON text. */
+  arguments: string;
+}
+
+export interface AssistantConvState {
+  conversation_id: string;
+  mode: AssistantMode | null;
+  reason_code: "asked_human" | "model" | "approval" | "limit" | "error" | null;
+  reason: string | null;
+  suggestion: string | null;
+  approval: AssistantApproval | null;
 }

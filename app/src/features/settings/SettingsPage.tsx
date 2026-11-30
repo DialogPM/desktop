@@ -29,6 +29,7 @@ import { openCameraCapture } from "./cameraDialog";
 import { ChatsSection } from "./ChatsSection";
 import { DevicesSection } from "./DevicesSection";
 import { BotsSection } from "../bots/BotsSection";
+import { AssistantSection } from "../assistant/AssistantSection";
 import { useNotifyPrefs } from "../../lib/notifyPrefs";
 import { ensureNotificationPermission, notificationPermission, showNotification } from "../../lib/platform";
 import { playIncoming } from "../../lib/sounds";
@@ -82,6 +83,9 @@ export function SettingsPage({ section }: { section: SettingsSection }) {
     case "bots":
       // Its own two-column layout (list + detail), not the narrow settings column.
       return <BotsSection />;
+    case "assistant":
+      // Also two columns (rules / assistants / models / connectors + detail).
+      return <AssistantSection />;
   }
   // The blocked list is a sub-page of Privacy: its back arrow returns there (also on desktop).
   const onBack = section === "blocked" ? () => openSettings("privacy") : mobile ? goBack : undefined;

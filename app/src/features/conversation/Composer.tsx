@@ -21,6 +21,7 @@ import { ShareContactsDialog } from "./ShareContactsDialog";
 import { QuoteBlock } from "./MessageBubble";
 import { useComposerImages, useSendMedia } from "./uiStore";
 import { VoiceRecorder } from "./VoiceRecorder";
+import { HandBackButton } from "../assistant/ConversationAssistant";
 
 const TYPING_REFRESH_MS = 3000;
 const TYPING_IDLE_MS = 4000;
@@ -441,6 +442,7 @@ export function Composer({ conv }: { conv: Conversation }) {
                 </Popover.Dropdown>
               </Popover>
             </div>
+            {conv.assistant_mode === "human" && !editing && <HandBackButton conversationId={conv.id} />}
             {text.trim() || editing || images.length ? (
               <Tooltip label={editing ? t("common.save") : t("composer.send")}>
                 <button type="button" className="composer-send" onClick={send} disabled={!text.trim() && (!!editing || !images.length)} aria-label={editing ? t("common.save") : t("composer.send")}>

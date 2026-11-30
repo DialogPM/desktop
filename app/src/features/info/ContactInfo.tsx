@@ -115,7 +115,9 @@ export function ContactInfo({ conv, onView }: { conv: Conversation; onView: (v: 
             {t("contact.addName")}
           </button>
         )}
-        <ViaAliasLine alias={contact?.via_alias ?? conv.via_alias} />
+        {/* The alias of theirs we found them by (their name here is the alias' name). */}
+        {(contact?.found_alias ?? conv.found_alias) && <div className="hint mono-num" data-found-alias>@{contact?.found_alias ?? conv.found_alias}</div>}
+        <ViaAliasLine {...(contact?.via_alias ? { alias: contact.via_alias, name: contact.via_alias_name } : { alias: conv.via_alias, name: conv.via_alias_name })} />
         {official && (
           <div className="info-official">
             <OfficialLine label={official} explain />

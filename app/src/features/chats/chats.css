@@ -128,6 +128,17 @@
   text-overflow: ellipsis;
 }
 
+/* The alias next to the name (ChatListItem): gives way to the name, never pushes the time. */
+.chat-row-alias {
+  flex: 0 100 auto;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .chat-row-time {
   margin-left: auto;
   font-size: 12px;

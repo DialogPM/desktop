@@ -18,6 +18,7 @@ import { ConferenceBanner } from "../conferences/Conferences";
 import { SelectionBar } from "./SelectionBar";
 import { isImageFile, isVideoFile } from "./outgoingMedia";
 import { useComposerImages, useSendMedia } from "./uiStore";
+import { AssistantZone, HumanChip } from "../assistant/ConversationAssistant";
 
 /** Why the composer is replaced by a notice, or null when the user can write. */
 function useWriteBlock(conv: Conversation | undefined): "blocked" | "left" | "admins" | null {
@@ -42,6 +43,9 @@ export function ConversationView({ conversationId }: { conversationId: string })
   if (!conv) return null;
   // Message request / group invite from a stranger: accept (or not) before writing.
   const request = !block && isRequest(conv);
+  // Our virtual assistant answers here (ai) or asked for help (escalated): its zone replaces
+  // the composer until we take over (features/assistant).
+  const assistant = conv.kind === "direct" && !conv.bot && !block ? (conv.assistant_mode ?? null) : null;
 
   return (
     <div className="conversation">
@@ -67,9 +71,17 @@ export function ConversationView({ conversationId }: { conversationId: string })
           )}
         </div>
       ) : request ? (
-        <RequestBar conv={conv} />
+        <>
+          {(assistant === "ai" || assistant === "escalated") && <AssistantZone conv={conv} mode={assistant} />}
+          <RequestBar conv={conv} />
+        </>
+      ) : assistant === "ai" || assistant === "escalated" ? (
+        <AssistantZone conv={conv} mode={assistant} />
       ) : (
-        <Composer key={conv.id} conv={conv} />
+        <>
+          {conv.kind === "direct" && conv.peer_assistant && <HumanChip conversationId={conv.id} />}
+          <Composer key={conv.id} conv={conv} />
+        </>
       )}
       {!block && !request && !conv.bot && (
         <Dropzone.FullScreen

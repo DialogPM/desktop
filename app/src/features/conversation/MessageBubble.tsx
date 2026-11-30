@@ -30,6 +30,8 @@ import { isExpiredAttachment, isImage, isVideo } from "./uiStore";
 import { VoicePlayer } from "./VoicePlayer";
 import { ViewOnceBody } from "./ViewOnceBubble";
 import { openJoinLink } from "../groups/InviteDialogs";
+import { AssistantChips, AssistantLabel, AssistantNotice, AssistantSystemRow } from "../assistant/ConversationAssistant";
+import { isAssistantSystem } from "../assistant/logic";
 
 const LocationMap = lazy(() => import("./maps"));
 
@@ -339,6 +341,8 @@ export const MessageRow = memo(function MessageRow({ id, first, group, selecting
   if (!m) return null;
 
   if (m.kind === "system" && m.system) {
+    // Virtual assistant history (our side): coloured like the design, with the time.
+    if (isAssistantSystem(m.system.type)) return <AssistantSystemRow m={m} />;
     if (m.system.type === "group_call") {
       // Group call history: tap to call the group.
       const missed = !/"joined":true/.test(m.system.value ?? "");
@@ -380,7 +384,12 @@ export const MessageRow = memo(function MessageRow({ id, first, group, selecting
     );
   }
 
+  // The "you are talking to a virtual assistant" message: a centered note, not a bubble.
+  if (m.assistant === "notice" && !m.deleted && m.kind === "text") return <AssistantNotice m={m} />;
+
   const out = m.outgoing;
+  // A virtual assistant's reply (ours or the peer's): purple bubble, labelled above the first of a run.
+  const ai = m.assistant === "reply" && !m.deleted;
   // Media erased by the retention period: one placeholder, no media and no actions.
   const expired = m.attachments.filter(isExpiredAttachment);
   const live = m.attachments.filter((a) => !isExpiredAttachment(a));
@@ -485,7 +494,8 @@ export const MessageRow = memo(function MessageRow({ id, first, group, selecting
         </span>
       )}
       <div className="bubble-wrap">
-        <div className="bubble" data-out={out} data-media={media} data-emoji={emojiOnly}>
+        {ai && first && <AssistantLabel />}
+        <div className="bubble" data-out={out} data-media={media} data-emoji={emojiOnly} data-ai={ai}>
           {showName && (
             <div className="bubble-sender name-color bpad" style={{ ["--h" as string]: hueFor(m.sender_account_id) }}>
               {m.sender_name}
@@ -524,6 +534,7 @@ export const MessageRow = memo(function MessageRow({ id, first, group, selecting
             </div>
           )}
         </div>
+        {ai && out && m.assistant_meta && <AssistantChips meta={m.assistant_meta} />}
         {out && <StatusReason m={m} />}
         {m.status === "failed" && out && m.status_reason !== "account_gone" && (
           <button

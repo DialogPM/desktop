@@ -102,6 +102,14 @@ const ICONS = {
   file: ["M14 3H6v18h12V7z", "M14 3v4h4"],
   alert: ["M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18z", "M12 7.5v5", "*M12 16h0"],
   share: ["M12 3v13", "M7 8l5-5 5 5", "M5 14v7h14v-7"],
+  // Virtual assistant (features/assistant).
+  spark: ["M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z", "M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"],
+  book: ["M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4z", "M20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"],
+  hand: [
+    "M8 13V5.5a1.5 1.5 0 0 1 3 0V12",
+    "M11 11V4.5a1.5 1.5 0 0 1 3 0V11",
+    "M14 11V6.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-.5a6 6 0 0 1-4.6-2.2L3 16a1.5 1.5 0 0 1 2.3-2L8 16",
+  ],
 } as const;
 
 export type IconName = keyof typeof ICONS;

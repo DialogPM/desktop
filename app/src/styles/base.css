@@ -330,6 +330,19 @@ button {
   color: var(--muted);
 }
 
+/* The display name of an alias over the alias itself (AliasesCard). */
+.alias-names {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.alias-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
 .alias-row {
   display: flex;
   align-items: center;

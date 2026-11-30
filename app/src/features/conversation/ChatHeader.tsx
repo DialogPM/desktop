@@ -20,7 +20,9 @@ import { setApp, useApp } from "../../store/app";
 import { usePeerOfficial } from "../../store/selectors";
 import { Highlighted } from "../chats/Sidebar";
 import { headerActions } from "../chats/dialogs";
+import { viaAliasText } from "../../components/ViaAliasLine";
 import { useSubtitle } from "./subtitle";
+import { AssistantHeaderPill } from "../assistant/ConversationAssistant";
 import { useChatSearch } from "./uiStore";
 
 /** Search field that replaces the title while searching inside the conversation. */
@@ -115,6 +117,11 @@ export function ChatHeader({ conv }: { conv: Conversation }) {
   const bigGroup = (conv.member_count ?? 0) > VIDEO_SUGGESTED_MAX;
   const setSearch = useChatSearch((s) => s.setSearch);
   const setSearching = (on: boolean) => setSearch(on ? conv.id : null);
+  // Aliases (direct chats): which alias of ours they found us by, else the alias of theirs
+  // we found them by. It stands where "tap for info" would, and before the presence; while
+  // they type, only that shows.
+  const aliasNote = conv.kind !== "direct" ? null : conv.via_alias ? viaAliasText(t, conv.via_alias, conv.via_alias_name) : conv.found_alias ? `@${conv.found_alias}` : null;
+  const filler = sub.text === t("chat.tapForInfo");
 
   return (
     <div className="chat-head">
@@ -154,7 +161,16 @@ export function ChatHeader({ conv }: { conv: Conversation }) {
               <div className="chat-head-status bot-handle">@{conv.bot.username}</div>
             ) : (
               <div className="chat-head-status" data-accent={sub.accent}>
-                {sub.text}
+                {aliasNote && !(sub.accent && !filler && sub.text === t("presence.typing")) ? (
+                  <>
+                    <bdi className="chat-head-alias" data-via={!!conv.via_alias}>
+                      {aliasNote}
+                    </bdi>
+                    {!filler && ` · ${sub.text}`}
+                  </>
+                ) : (
+                  sub.text
+                )}
               </div>
             )}
           </div>
@@ -169,6 +185,7 @@ export function ChatHeader({ conv }: { conv: Conversation }) {
           )
         ) : (
           <>
+            {conv.kind === "direct" && conv.assistant_mode && <AssistantHeaderPill mode={conv.assistant_mode} />}
             {conv.kind === "direct" && conv.peer_account_id && !conv.blocked && !conv.bot && (
               <Tooltip label={callLabel(t("call.start"))}>
                 <button
