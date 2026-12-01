@@ -1987,5 +1987,57 @@
       "foundHint": "Lesen ist standardmäßig erlaubt, Änderungen erfordern eine Freigabe. Du kannst das nach dem Speichern ändern.",
       "other": "Anderer Konnektor"
     }
+  },
+  "prompt": {
+    "label": "Anfrage",
+    "approve": "Genehmigen",
+    "deny": "Ablehnen",
+    "send": "Antwort senden",
+    "textPlaceholder": "Antwort schreiben…",
+    "notePlaceholder": "Notiz hinzufügen (optional)",
+    "final": "Die Antwort kann nicht geändert werden.",
+    "expires": "Läuft ab: {{when}}",
+    "state": {
+      "answered": "Beantwortet",
+      "youAnswered": "Du hast geantwortet",
+      "cancelled": "Zurückgezogen",
+      "expired": "Abgelaufen",
+      "waiting": "Warten auf Antwort"
+    },
+    "always": "Immer genehmigen"
+  },
+  "sessions": {
+    "enable": "Sitzungen einschalten",
+    "disable": "Sitzungen ausschalten",
+    "title": "Sitzungen",
+    "count": "Sitzungen · {{count}}",
+    "new": "Neue Sitzung",
+    "newShort": "Neu",
+    "search": "Sitzungen durchsuchen",
+    "none": "Keine Sitzungen gefunden",
+    "rename": "Umbenennen",
+    "renamePlaceholder": "Titel der Sitzung",
+    "pin": "Anheften",
+    "unpin": "Lösen",
+    "untitled": "Neue Sitzung",
+    "legacy": "Früheres Gespräch",
+    "emptyBody": "Eine neue Sitzung ist ein sauberer Neustart für den Agenten. Der Titel wird aus deiner ersten Nachricht gebildet.",
+    "mobileEmpty": "Neue Sitzung.\nSchreibe die erste Nachricht.",
+    "firstPlaceholder": "Die erste Nachricht wird zum Titel der Sitzung",
+    "showPanel": "Sitzungen anzeigen",
+    "hidePanel": "Sitzungen ausblenden",
+    "gPinned": "Angeheftet",
+    "gToday": "Heute",
+    "gYesterday": "Gestern",
+    "gWeek": "Diese Woche",
+    "gMonth": "Diesen Monat",
+    "gOlder": "Älter",
+    "delete": "Sitzung löschen",
+    "deleteTitle": "Diese Sitzung löschen?",
+    "deleteBody": "Ihre Nachrichten werden von deinen Geräten gelöscht. Die andere Seite behält ihre Kopie."
+  },
+  "agent": {
+    "stop": "Stoppen",
+    "working": "Arbeitet…"
   }
 }

@@ -12,6 +12,7 @@ import type {
   BotInfo,
   BotSubscriber,
   OwnedBot,
+  Prompt,
   CallSettings,
   MediaRetention,
   DefaultDisappearing,
@@ -29,6 +30,7 @@ import { buildDb, DEFAULT_SERVER, formatNumber, ME_ID, MY_NUMBER, newId, preview
 import { photo, WORDS } from "./media";
 import { discriminatorValid } from "../username";
 import { createAssistantMock } from "./assistant";
+import { createSessionsMock } from "./sessions";
 
 const SESSION_KEY = "chatapp.mock.session";
 
@@ -405,6 +407,176 @@ function seedBotChat() {
   botSays(b, "*Cod galben de vânt*\nValabil azi, 14:00 – 22:00.", true, { ...botPhoto(3), buttons: [[{ text: "Am văzut", data: "ok" }, { text: "Detalii", url: "https://example.org/avertizari" }]] });
 }
 
+/** The preview starts with an agent that asked a few structured questions (features/prompts). */
+let agentChatSeeding: Promise<void> | null = null;
+const AGENT_ID = "acc-agent";
+/**
+ * Every caller waits for the same seeding: two list requests at once (start of the session and
+ * the reload after the history sync) used to get a list without the agent from the second one,
+ * which then overwrote the first and the row came back only with the next update.
+ */
+function seedAgentChat(): Promise<void> {
+  return (agentChatSeeding ??= seedAgentChatOnce());
+}
+async function seedAgentChatOnce() {
+  const agent = ensureContact({ account_id: AGENT_ID, number: "7300118245509316", username: "plati_agent", profile_name: "Agent plăți", avatar_path: null });
+  const c = await mockBackend.openDirectConversation({ account_id: AGENT_ID });
+  seedAgentSessions(c, agent);
+  // The agent announced its "/" commands (features/agent).
+  conv(c.id).commands = AGENT_COMMANDS;
+  const ask = (minutesAgo: number, p: Omit<Prompt, "state" | "answer" | "allow_text" | "expires_at"> & Partial<Prompt>, isNew = false) => {
+    const prompt: Prompt = { allow_text: false, expires_at: null, state: "open", answer: null, ...p };
+    const at = Date.now() - minutesAgo * 60_000;
+    addMessage({ ...incoming(c.id, agent, prompt.text), sent_at: at, received_at: at, prompt }, isNew);
+  };
+  ask(190, { kind: "confirm", text: "Trimit raportul lunar către contabilitate?", options: [{ id: "approve", label: "" }, { id: "deny", label: "" }], state: "answered", answer: { options: ["approve"], text: null, at: Date.now() - 185 * 60_000 } });
+  ask(120, { kind: "confirm", text: "Repornesc serverul de facturare acum?", options: [{ id: "approve", label: "" }, { id: "deny", label: "" }], state: "expired", expires_at: Date.now() - 110 * 60_000 });
+  ask(60, { kind: "single", text: "Din ce cont plătesc chiria?", options: [{ id: "ron", label: "Cont curent RON" }, { id: "eur", label: "Cont EUR" }, { id: "card", label: "Card de credit" }], state: "cancelled" });
+  ask(12, { kind: "multi", text: "Ce facturi plătesc azi?", options: [{ id: "f1", label: "Electrica · 312,40 lei" }, { id: "f2", label: "Digi · 89,00 lei" }, { id: "f3", label: "Apa Nova · 147,15 lei" }], allow_text: true });
+  ask(1, { kind: "confirm", text: "Aprobi plata facturii 1042 către Studio Lumen?\n200,00 lei din contul curent.", options: [{ id: "approve", label: "Plătește" }, { id: "deny", label: "Nu plăti" }], expires_at: Date.now() + 14 * 60_000 }, true);
+}
+
+/**
+ * The agent's conversation has sessions on (features/sessions): an earlier conversation from
+ * before sessions, then sessions spread over the last weeks (one pinned, one with an unread
+ * answer); the structured requests above land in today's session, the current one.
+ */
+function seedAgentSessions(c: Conversation, agent: Contact) {
+  const DAY = 86_400_000;
+  const at = (daysAgo: number, hour: number, minute = 0) => {
+    const d = new Date(Date.now() - daysAgo * DAY);
+    d.setHours(hour, minute, 0, 0);
+    return d.getTime();
+  };
+  const say = (outgoing: boolean, text: string, when: number, sessionId: string | null, isNew = false) => {
+    const m: Message = { ...incoming(c.id, agent, text), sent_at: when, received_at: when, session_id: sessionId };
+    if (outgoing) Object.assign(m, { outgoing: true, sender_account_id: ME_ID, sender_name: "You", status: "read" });
+    addMessage(m, isNew);
+  };
+  // Before sessions: one continuous chat.
+  say(true, "Salut! Poți să-mi urmărești facturile lunare?", at(44, 10, 12), null);
+  say(false, "Sigur. Îți scriu aici când apare o factură nouă și îți cer aprobarea înainte să plătesc ceva.", at(44, 10, 13), null);
+  // `c` is a copy (openDirectConversation returns clones): the stored conversation is changed.
+  sessionsMock.seedEnable(conv(c.id), at(40, 9));
+  const session = (title: string, daysAgo: number, hour: number, lines: [boolean, string][], opts: { pinned?: boolean; unreadLast?: boolean } = {}) => {
+    const id = sessionsMock.seed(c.id, { title, title_source: "auto", pinned: !!opts.pinned, created_at: at(daysAgo, hour) });
+    lines.forEach(([out, text], i) => say(out, text, at(daysAgo, hour, i * 2), id, !!opts.unreadLast && i === lines.length - 1 && !out));
+    return id;
+  };
+  session("Declarația unică 2025", 36, 18, [
+    [true, "Ce termen are declarația unică anul acesta?"],
+    [false, "25 mai. Pot pregăti formularul cu veniturile din chirie și ți-l trimit să-l verifici."],
+  ]);
+  session("Buget vacanță Grecia", 12, 21, [
+    [true, "Cât am cheltuit pe cazare în vacanța din Grecia?"],
+    [false, "1.840 lei pe cazare, din cardul de credit, în trei plăți."],
+  ]);
+  session("Abonamente de anulat", 4, 17, [
+    [true, "Ce abonamente plătesc lunar și nu le-am mai folosit?"],
+    [false, "Trei: HBO Max (40 lei), revista Dilema (25 lei) și sala de la birou (180 lei)."],
+    [true, "Anulează-le pe primele două."],
+    [false, "Gata, le-am anulat. Sala rămâne activă."],
+  ], { pinned: true });
+  session("Raport lunar contabilitate", 1, 16, [
+    [true, "Pregătește raportul lunar pentru contabilitate."],
+    [false, "Gata: 14 facturi, 6.312,40 lei în total. Ți-l trimit spre aprobare mâine dimineață."],
+  ], { unreadLast: true });
+  // Today's session, current: the structured requests (seedAgentChat) are added to it.
+  const today = sessionsMock.seed(c.id, { title: "Plăți facturi luna aceasta", title_source: "auto", created_at: Date.now() - 200 * 60_000 });
+  say(true, "Plătește facturile de utilități de luna aceasta.", Date.now() - 200 * 60_000, today);
+}
+
+/** The demo agent's "/" commands (features/agent). */
+const AGENT_COMMANDS = [
+  { command: "stop", description: "Oprește ce face agentul acum" },
+  { command: "status", description: "Ce face agentul și în ce sesiune" },
+  { command: "new", description: "Despre sesiunile noi: încep fără memoria celorlalte" },
+];
+
+/** A task the demo agent is working on: its timers, so Stop can cancel them. */
+interface AgentRun {
+  timers: number[];
+  sessionId: string | null;
+  status: string;
+}
+const agentRuns = new Map<string, AgentRun>();
+let agentRunCount = 0;
+
+function agentSays(convId: string, text: string, sessionId: string | null, extra: Partial<Message> = {}) {
+  const agent = data().contacts.get(AGENT_ID);
+  if (!agent) return;
+  addMessage({ ...incoming(convId, agent, text), session_id: sessionId, ...extra }, true);
+}
+
+/** Ends the running task (Stop, /stop): typing off, "Oprit." in the session it worked in. */
+function agentStopRun(convId: string, answer = true): boolean {
+  const run = agentRuns.get(convId);
+  const agent = data().contacts.get(AGENT_ID);
+  if (!run || !agent) return false;
+  run.timers.forEach((id) => window.clearTimeout(id));
+  agentRuns.delete(convId);
+  typing(convId, agent, false);
+  if (answer) agentSays(convId, "Oprit.", run.sessionId);
+  return true;
+}
+
+/**
+ * The demo agent works like a real one: its status changes a few times while it "works"
+ * (typing with a status), then it answers, every other time after asking for a permission with
+ * "Always approve". Everything lands in the session the user wrote in.
+ */
+function agentReply(m: Message) {
+  if (m.kind !== "text" || !m.text?.trim()) return;
+  const agent = data().contacts.get(AGENT_ID);
+  if (!agent) return;
+  const convId = m.conversation_id;
+  const sessionId = m.session_id ?? null;
+  const cmd = /^\/([a-z0-9_]+)\s*$/.exec(m.text.trim())?.[1];
+  if (cmd === "stop") {
+    if (!agentStopRun(convId)) later(400, () => agentSays(convId, "Nu lucram la nimic.", sessionId));
+    return;
+  }
+  if (cmd === "status") {
+    const run = agentRuns.get(convId);
+    later(400, () => agentSays(convId, run ? `Lucrez: ${run.status}` : "Nu lucrez la nimic acum. Scrie-mi ce să fac.", sessionId));
+    return;
+  }
+  if (cmd === "new") {
+    later(400, () => agentSays(convId, "O sesiune nouă începe curat: nu știu nimic din celelalte sesiuni.", sessionId));
+    return;
+  }
+  // A new task while one runs: the old one is dropped (a real agent would queue it).
+  agentStopRun(convId, false);
+  const run: AgentRun = { timers: [], sessionId, status: "" };
+  agentRuns.set(convId, run);
+  const at = (ms: number, fn: () => void) => run.timers.push(window.setTimeout(fn, ms));
+  const work = (status: string) => {
+    run.status = status;
+    typing(convId, agent, true, status);
+  };
+  const steps = ["Citesc facturile…", "Bash: verific soldul", "Bash: verific soldul", "Edit: raport-plati.md"];
+  steps.forEach((st, i) => at(600 + i * 1800, () => work(st)));
+  const ask = agentRunCount++ % 2 === 0;
+  at(600 + steps.length * 1800, () => {
+    agentRuns.delete(convId);
+    typing(convId, agent, false);
+    if (ask) {
+      const prompt: Prompt = {
+        kind: "confirm",
+        text: "Bash: plătesc factura Digi (89,00 lei) din contul curent?",
+        options: [{ id: "approve", label: "" }, { id: "always", label: "" }, { id: "deny", label: "" }],
+        allow_text: false,
+        expires_at: Date.now() + 15 * 60_000,
+        state: "open",
+        answer: null,
+      };
+      agentSays(convId, prompt.text, sessionId, { prompt });
+    } else {
+      agentSays(convId, "Gata: soldul e 4.212,90 lei, iar raportul de plăți e actualizat.", sessionId);
+    }
+  });
+}
+
 function botAnswer(b: MockBot, text: string) {
   const cmd = /^\/([a-z0-9_]+)/.exec(text.trim())?.[1];
   const answer = cmd ? (BOT_ANSWERS[cmd] ?? `Nu cunosc comanda /${cmd}.`) : b.bot.commands.length ? `Am notat: „${text.trim()}”.` : null;
@@ -448,6 +620,7 @@ function refreshConversation(c: Conversation) {
   const last = msgs[msgs.length - 1];
   c.last_message = last ? preview(last) : null;
   if (last) c.updated_at = Math.max(c.updated_at, last.sent_at);
+  sessionsMock.sync(c);
   emit("conversation_updated", clone(c));
 }
 
@@ -456,6 +629,7 @@ function emitMessage(m: Message, isNew = false) {
 }
 
 function addMessage(m: Message, isNew = false) {
+  sessionsMock.assign(m, isNew);
   const msgs = list(m.conversation_id);
   msgs.push(m);
   msgs.sort((a, b) => a.sent_at - b.sent_at);
@@ -464,6 +638,7 @@ function addMessage(m: Message, isNew = false) {
   if (isNew) c.unread_count += 1;
   if (c.archived && isNew && !(c.muted_until !== null)) c.archived = false;
   refreshConversation(c);
+  sessionsMock.touched(c.id);
 }
 
 function setStatus(m: Message, status: MessageStatus) {
@@ -476,8 +651,8 @@ function setStatus(m: Message, status: MessageStatus) {
   if (c.last_message?.id === m.id) refreshConversation(c);
 }
 
-function typing(convId: string, who: Contact, on: boolean) {
-  emit("typing", { conversation_id: convId, account_id: who.account_id, sender_name: who.display_name, typing: on });
+function typing(convId: string, who: Contact, on: boolean, status?: string) {
+  emit("typing", { conversation_id: convId, account_id: who.account_id, sender_name: who.display_name, typing: on, ...(status !== undefined ? { status } : {}) });
 }
 
 function incoming(convId: string, from: Contact, text: string): Message {
@@ -553,7 +728,7 @@ function simulateDelivery(m: Message) {
       later(3400, () => typing(c.id, who, true));
       later(6200, () => {
         typing(c.id, who, false);
-        addMessage(incoming(c.id, who, REPLIES[Math.floor(Math.random() * REPLIES.length)]), true);
+        addMessage({ ...incoming(c.id, who, REPLIES[Math.floor(Math.random() * REPLIES.length)]), session_id: m.session_id ?? null }, true);
       });
     }
   }
@@ -672,6 +847,9 @@ function mockAnnouncedVersions(): { client_latest: string | null; client_min: st
   }
 }
 
+/** Sessions in direct conversations (mock/sessions.ts). */
+const sessionsMock = createSessionsMock({ conv, list, emit, fail, latency, refresh: refreshConversation });
+
 /** The virtual assistant (mock/assistant.ts). */
 const assistantMock = createAssistantMock({
   emit,
@@ -691,6 +869,7 @@ const assistantMock = createAssistantMock({
 
 export const mockBackend: Backend = {
   ...assistantMock.api,
+  ...sessionsMock.api,
   async getState() {
     await latency();
     return {
@@ -1252,6 +1431,31 @@ export const mockBackend: Backend = {
     const city = { "oras:bucuresti": "București", "oras:cluj": "Cluj" }[req.data];
     later(500, () => botSays(b, city ? `Am setat orașul: *${city}*.` : "Trimite-mi numele orașului."));
   },
+  async promptAnswer(req) {
+    await latency();
+    const m = findMessage(req.message_id);
+    const p = m.prompt;
+    if (!p) {
+      fail("invalid_input", "this message is not a request");
+      return clone(m);
+    }
+    if (m.outgoing) fail("invalid_input", "only the recipient answers a request");
+    if (p.state !== "open") fail("invalid_input", "this request is closed");
+    if (p.expires_at != null && p.expires_at <= Date.now()) fail("invalid_input", "this request has expired");
+    const options = p.options.map((o) => o.id).filter((id) => req.options.includes(id));
+    const text = p.allow_text ? req.text?.trim() || null : null;
+    if ((p.kind !== "multi" && options.length > 1) || (options.length === 0 && !text)) fail("invalid_input", "this is not an answer to the request");
+    p.state = "answered";
+    p.answer = { options, text, at: Date.now() };
+    emitMessage(m);
+    refreshConversation(conv(m.conversation_id));
+    if (m.sender_account_id === AGENT_ID) {
+      const from = data().contacts.get(AGENT_ID)!;
+      const answer = options.includes("deny") ? "Am înțeles, nu fac nimic." : options.includes("always") ? "Plătit. Nu te mai întreb pentru plăți în sesiunea aceasta." : "Mulțumesc, mă ocup acum.";
+      later(900, () => addMessage({ ...incoming(m.conversation_id, from, answer), session_id: m.session_id ?? null }, true));
+    }
+    return clone(m);
+  },
   async botsList() {
     await latency();
     return clone([...mockBots.values()].filter((b) => b.mine && !b.deleted).map((b) => b.bot));
@@ -1438,6 +1642,7 @@ export const mockBackend: Backend = {
   async listConversations() {
     await latency();
     seedBotChat();
+    await seedAgentChat();
     return clone([...data().conversations.values()]);
   },
   async getConversation(req) {
@@ -1563,13 +1768,14 @@ export const mockBackend: Backend = {
     data().messages.set(c.id, []);
     c.unread_count = 0;
     refreshConversation(c);
+    sessionsMock.touched(c.id);
   },
 
   // --- messages ----------------------------------------------------------------
   async getMessages(req) {
     await latency();
     const limit = req.limit ?? 50;
-    const all = list(req.conversation_id);
+    const all = req.session_id ? sessionsMock.filter(req.conversation_id, req.session_id, list(req.conversation_id)) : list(req.conversation_id);
     const older = req.before === undefined ? all : all.filter((m) => m.sent_at < req.before!);
     return clone(older.slice(-limit).reverse());
   },
@@ -1668,6 +1874,7 @@ export const mockBackend: Backend = {
     addMessage(m);
     simulateDelivery(m);
     assistantMock.onOwnSend(m);
+    if (c.peer_account_id === AGENT_ID) agentReply(m);
     if (m.view_once) {
       later(6000, () => {
         if (m.status !== "read" || m.deleted) return;
@@ -1708,6 +1915,7 @@ export const mockBackend: Backend = {
       emit("message_deleted", { conversation_id: m.conversation_id, message_id: m.id });
     }
     refreshConversation(conv(m.conversation_id));
+    sessionsMock.touched(m.conversation_id);
   },
   async setGroupInvite(req) {
     await latency();
@@ -1804,6 +2012,7 @@ export const mockBackend: Backend = {
     }
   },
   async markRead(req) {
+    if (data().conversations.has(req.conversation_id)) sessionsMock.markRead(req.conversation_id);
     const c = data().conversations.get(req.conversation_id);
     if (c && c.unread_count > 0) {
       c.unread_count = 0;
@@ -1812,6 +2021,14 @@ export const mockBackend: Backend = {
   },
   async sendTyping() {
     /* nothing to simulate */
+  },
+  async agentStop(req) {
+    await latency();
+    const c = conv(req.conversation_id);
+    if (c.kind !== "direct") fail("invalid_input", "only a direct conversation has an agent to stop");
+    // Like the real agent: it stops after a moment and says so.
+    if (c.peer_account_id === AGENT_ID) later(700, () => agentStopRun(c.id));
+    return null;
   },
   async retryMessage(req) {
     await latency();

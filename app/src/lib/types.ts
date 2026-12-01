@@ -129,6 +129,8 @@ export interface MessagePreview {
    * of the chat list. Optional: without it the list looks the label up in loaded messages.
    */
   assistant?: AssistantLabel | null;
+  /** A structured request: its state; `text` is then the question alone. */
+  prompt?: PromptState | null;
 }
 
 export interface Conversation {
@@ -182,6 +184,40 @@ export interface Conversation {
   assistant_mode?: AssistantMode | null;
   /** The latest incoming message carries `assistant`: the peer's assistant is answering us. */
   peer_assistant?: boolean;
+  /**
+   * Sessions (features/sessions): direct chats with an ordinary account only. Absent with an
+   * older core, which reads as off.
+   */
+  sessions_enabled?: boolean;
+  /** The current session while sessions are on; null otherwise. */
+  session?: Session | null;
+  /**
+   * Direct chats: the "/" commands the peer (an AI agent) announced; empty when none. Bot API
+   * bots keep theirs in `bot.commands`. Absent with an older core.
+   */
+  commands?: BotCommand[];
+}
+
+export type SessionTitleSource = "auto" | "agent" | "user";
+
+/** One session of a direct conversation with sessions on (features/sessions). */
+export interface Session {
+  id: string;
+  conversation_id: string;
+  /** "" = not titled yet: the UI shows sessions.untitled (sessions.legacy for the legacy one). */
+  title: string;
+  title_source: SessionTitleSource;
+  pinned: boolean;
+  /** "Earlier conversation": the messages from before sessions were turned on. */
+  legacy: boolean;
+  created_at: number;
+  /** Time of its latest message (ms). */
+  updated_at: number;
+  message_count: number;
+  unread_count: number;
+  /** First line of the latest message; with a search query, the text around the match (null when the title matched). */
+  snippet: string | null;
+  current: boolean;
 }
 
 /** "expired": erased by the media retention (only kind, type, size and, for documents, the name remain). */
@@ -328,6 +364,38 @@ export interface Message {
   wants_human?: boolean;
   /** Our own assistant's replies only (local, never sent): tools used and sources given. */
   assistant_meta?: AssistantMeta | null;
+  /**
+   * A structured request (features/prompts): the message is shown as a card with the question
+   * and its options; `text` holds the same as plain text. Absent for everything else.
+   */
+  prompt?: Prompt | null;
+  /**
+   * The session the message belongs to (features/sessions). null: none; with sessions on,
+   * such messages belong to the legacy session. Absent with an older core.
+   */
+  session_id?: string | null;
+}
+
+export type PromptKind = "confirm" | "single" | "multi" | "text";
+export type PromptState = "open" | "answered" | "cancelled" | "expired";
+
+export interface PromptOption {
+  id: string;
+  /** Empty for an unlabeled "approve" / "deny": the app shows its own words. */
+  label: string;
+}
+
+/** A question with options, sent by a program (the agent SDK) and answered here. */
+export interface Prompt {
+  kind: PromptKind;
+  /** The question. */
+  text: string;
+  options: PromptOption[];
+  /** The answer may carry free text next to (or instead of) the options. */
+  allow_text: boolean;
+  expires_at: number | null;
+  state: PromptState;
+  answer: { options: string[]; text: string | null; at: number } | null;
 }
 
 export type ViewOnceState = "unopened" | "opened" | "expired";
@@ -803,6 +871,11 @@ export interface TypingEvent {
   account_id: string;
   sender_name: string;
   typing: boolean;
+  /**
+   * What an AI agent is doing right now ("Running npm test"): set by programs with the agent
+   * SDK, shown above the composer with a Stop button. null / absent for people (and older cores).
+   */
+  status?: string | null;
 }
 
 /** An account saved on this computer, as listed on the start screen (app/src-tauri/src/profiles.rs). */

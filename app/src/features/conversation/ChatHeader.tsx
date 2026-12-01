@@ -24,6 +24,8 @@ import { viaAliasText } from "../../components/ViaAliasLine";
 import { useSubtitle } from "./subtitle";
 import { AssistantHeaderPill } from "../assistant/ConversationAssistant";
 import { useChatSearch } from "./uiStore";
+import { sessionsOn } from "../sessions/sessionLogic";
+import { SessionActions, SessionsToggle, SessionTitle } from "../sessions/SessionHeader";
 
 /** Search field that replaces the title while searching inside the conversation. */
 function ChatSearch({ conv, onClose }: { conv: Conversation; onClose: () => void }) {
@@ -122,6 +124,8 @@ export function ChatHeader({ conv }: { conv: Conversation }) {
   // they type, only that shows.
   const aliasNote = conv.kind !== "direct" ? null : conv.via_alias ? viaAliasText(t, conv.via_alias, conv.via_alias_name) : conv.found_alias ? `@${conv.found_alias}` : null;
   const filler = sub.text === t("chat.tapForInfo");
+  // Sessions on (features/sessions): the header carries the current session's title.
+  const sessions = sessionsOn(conv);
 
   return (
     <div className="chat-head">
@@ -130,8 +134,31 @@ export function ChatHeader({ conv }: { conv: Conversation }) {
           <Icon name="back" size={21} />
         </button>
       )}
+      {sessions && !searching && <SessionsToggle />}
       {searching ? (
         <ChatSearch conv={conv} onClose={() => setSearching(false)} />
+      ) : sessions ? (
+        <div className="chat-head-main session-head-main">
+          <button type="button" className="session-head-avatar" onClick={() => setApp({ infoOpen: true })} aria-label={t("contact.info")}>
+            <UserAvatar name={conv.title} path={conv.avatar_path} seed={conv.id} size={40} />
+          </button>
+          <div className="session-head-text">
+            <button type="button" className="session-head-peer" onClick={() => setApp({ infoOpen: true })} aria-label={t("contact.info")}>
+              <span className="session-head-peer-name">{conv.title}</span>
+              {!filler && (
+                <>
+                  <span className="session-head-dot" aria-hidden>
+                    ·
+                  </span>
+                  <span className="session-head-peer-status" data-accent={sub.accent}>
+                    {sub.text}
+                  </span>
+                </>
+              )}
+            </button>
+            <SessionTitle key={conv.session!.id} conv={conv} />
+          </div>
+        </div>
       ) : (
         <button
           type="button"
@@ -185,6 +212,7 @@ export function ChatHeader({ conv }: { conv: Conversation }) {
           )
         ) : (
           <>
+            {sessions && <SessionActions conv={conv} />}
             {conv.kind === "direct" && conv.assistant_mode && <AssistantHeaderPill mode={conv.assistant_mode} />}
             {conv.kind === "direct" && conv.peer_account_id && !conv.blocked && !conv.bot && (
               <Tooltip label={callLabel(t("call.start"))}>
@@ -252,7 +280,7 @@ export function ChatHeader({ conv }: { conv: Conversation }) {
             )}
             {!mobile && (
               <Tooltip label={t("chat.searchIn")}>
-                <button type="button" className="icon-btn" data-size="40" data-tone="muted" onClick={() => setSearching(true)} aria-label={t("chat.searchIn")}>
+                <button type="button" className="icon-btn chat-head-search-btn" data-size="40" data-tone="muted" onClick={() => setSearching(true)} aria-label={t("chat.searchIn")}>
                   <Icon name="search" size={19} />
                 </button>
               </Tooltip>
@@ -261,7 +289,7 @@ export function ChatHeader({ conv }: { conv: Conversation }) {
               <Tooltip label={conv.kind === "group" ? t("group.info") : t("contact.info")}>
                 <button
                   type="button"
-                  className="icon-btn"
+                  className="icon-btn chat-head-info-btn"
                   data-size="40"
                   data-tone="muted"
                   data-active={infoOpen}
@@ -280,7 +308,8 @@ export function ChatHeader({ conv }: { conv: Conversation }) {
                 </button>
               }
               actions={[
-                ...(mobile
+                // With sessions on, a narrow header hides its search button (sessions.css): the menu has it.
+                ...(mobile || sessions
                   ? [{ key: "search", label: t("chat.searchIn"), icon: <Icon name="search" size={18} />, onClick: () => setSearching(true) }]
                   : []),
                 ...headerActions(conv, t, blocked),

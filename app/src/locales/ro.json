@@ -2016,5 +2016,57 @@
       "foundHint": "Citirile sunt permise implicit, modificările cer aprobare. Le poți schimba după salvare.",
       "other": "Alt conector"
     }
+  },
+  "prompt": {
+    "label": "Cerere",
+    "approve": "Aprobă",
+    "deny": "Refuză",
+    "send": "Trimite răspunsul",
+    "textPlaceholder": "Scrie răspunsul…",
+    "notePlaceholder": "Adaugă o notă (opțional)",
+    "final": "Răspunsul nu se mai poate schimba.",
+    "expires": "Expiră {{when}}",
+    "state": {
+      "answered": "Răspuns primit",
+      "youAnswered": "Ai răspuns",
+      "cancelled": "Anulată",
+      "expired": "Expirată",
+      "waiting": "Se așteaptă răspunsul"
+    },
+    "always": "Aprobă mereu"
+  },
+  "sessions": {
+    "enable": "Activează sesiunile",
+    "disable": "Dezactivează sesiunile",
+    "title": "Sesiuni",
+    "count": "Sesiuni · {{count}}",
+    "new": "Sesiune nouă",
+    "newShort": "Nouă",
+    "search": "Caută în sesiuni",
+    "none": "Nicio sesiune găsită",
+    "rename": "Redenumește",
+    "renamePlaceholder": "Titlul sesiunii",
+    "pin": "Fixează",
+    "unpin": "Anulează fixarea",
+    "untitled": "Sesiune nouă",
+    "legacy": "Conversația anterioară",
+    "emptyBody": "O sesiune nouă e un început curat pentru agent. Titlul se pune automat după primul mesaj.",
+    "mobileEmpty": "Sesiune nouă.\nScrie primul mesaj.",
+    "firstPlaceholder": "Primul mesaj devine titlul sesiunii",
+    "showPanel": "Arată sesiunile",
+    "hidePanel": "Ascunde sesiunile",
+    "gPinned": "Fixate",
+    "gToday": "Astăzi",
+    "gYesterday": "Ieri",
+    "gWeek": "Săptămâna aceasta",
+    "gMonth": "Luna aceasta",
+    "gOlder": "Mai vechi",
+    "delete": "Șterge sesiunea",
+    "deleteTitle": "Ștergi această sesiune?",
+    "deleteBody": "Mesajele ei se șterg de pe dispozitivele tale. Celălalt capăt își păstrează copia."
+  },
+  "agent": {
+    "stop": "Oprește",
+    "working": "Lucrează…"
   }
 }

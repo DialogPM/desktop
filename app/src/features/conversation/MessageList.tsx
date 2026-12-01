@@ -11,6 +11,8 @@ import type { Message } from "../../lib/types";
 import { loadOlder } from "../../store/actions";
 import { getApp, setApp, useApp } from "../../store/app";
 import { MessageRow } from "./MessageBubble";
+import { AgentWorkingRow } from "../agent/AgentWorkingRow";
+import { useWorkingStatus } from "../agent/useWorkingStatus";
 
 type Row =
   | { type: "e2e"; key: string }
@@ -53,11 +55,21 @@ function TypingFooter({ conversationId }: { conversationId: string }) {
   const kind = useApp((s) => s.conversations[conversationId]?.kind);
   // The other person's virtual assistant answers us (design, screen 2).
   const peerAssistant = useApp((s) => !!s.conversations[conversationId]?.peer_assistant);
-  const names = typing ? Object.values(typing).map((x) => x.name) : [];
+  // An agent's working status shows in the bar above the composer instead (features/agent).
+  const names = typing ? Object.values(typing).filter((x) => x.status == null).map((x) => x.name) : [];
+  // An AI agent working: its status in place of the typing bubble (features/agent).
+  const status = useWorkingStatus(conversationId);
   let text = t("presence.typing");
   if (kind === "direct" && peerAssistant) text = t("assistant.peer.typing");
   if (kind === "group" && names.length === 1) text = t("presence.typingName", { name: names[0] });
   else if (kind === "group" && names.length > 1) text = t("presence.typingMany", { count: names.length });
+  if (status !== null) {
+    return (
+      <div className="msg-lane" style={{ paddingBottom: 22 }}>
+        <AgentWorkingRow conversationId={conversationId} status={status} />
+      </div>
+    );
+  }
   return (
     <div className="msg-lane" style={{ paddingBottom: 22 }}>
       {names.length > 0 && (
@@ -99,6 +111,18 @@ export function MessageList({ conversationId, group }: { conversationId: string;
     stickRef.current = true;
   }, [conversationId]);
   const [flash, setFlash] = useState<string | null>(null);
+
+  // The footer (typing bubble, an agent's working row) appearing or going away changes the
+  // list's height without a new row: keep the list at the bottom when it was there.
+  const working = useWorkingStatus(conversationId) !== null;
+  const typingCount = useApp((s) => Object.keys(s.typing[conversationId] ?? {}).length);
+  useEffect(() => {
+    if (!scroller || !stickRef.current) return;
+    const frame = window.requestAnimationFrame(() => {
+      scroller.scrollTop = scroller.scrollHeight;
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [scroller, working, typingCount]);
 
   const ids = cm?.ids;
   const complete = !!cm?.loaded && !cm.hasMore;

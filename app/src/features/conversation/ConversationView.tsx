@@ -1,4 +1,5 @@
 import { Dropzone } from "@mantine/dropzone";
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "../../components/Icon";
 import { pickedFromFile } from "../../lib/platform";
@@ -19,6 +20,12 @@ import { SelectionBar } from "./SelectionBar";
 import { isImageFile, isVideoFile } from "./outgoingMedia";
 import { useComposerImages, useSendMedia } from "./uiStore";
 import { AssistantZone, HumanChip } from "../assistant/ConversationAssistant";
+import { loadMessages } from "../../store/actions";
+import { getApp } from "../../store/app";
+import { sessionsOn, viewKey } from "../sessions/sessionLogic";
+import { SessionEmpty } from "../sessions/SessionEmpty";
+import { SessionsPanel } from "../sessions/SessionsPanel";
+import { usePanel, useSessionsUi } from "../sessions/store";
 
 /** Why the composer is replaced by a notice, or null when the user can write. */
 function useWriteBlock(conv: Conversation | undefined): "blocked" | "left" | "admins" | null {
@@ -39,6 +46,21 @@ export function ConversationView({ conversationId }: { conversationId: string })
   const selecting = useApp((s) => s.selection?.conversationId === conversationId);
   const openSendMedia = useSendMedia((s) => s.open);
   const block = useWriteBlock(conv);
+  // Sessions (features/sessions): the list shows the current session only; switching sessions
+  // (or turning them on or off) drops the loaded messages, and they are loaded again here.
+  const view = viewKey(conv);
+  const sessions = sessionsOn(conv);
+  const panelOpen = usePanel().open;
+  const sessionEmpty = useApp((s) => {
+    const cm = s.convMessages[conversationId];
+    return sessions && !!cm?.loaded && cm.ids.length === 0;
+  });
+  // On a narrow window the panel covers the chat: each chat opens with it closed.
+  useEffect(() => useSessionsUi.setState({ overlayOpen: false }), [conversationId]);
+  useEffect(() => {
+    const cm = getApp().convMessages[conversationId];
+    if (!cm?.loaded && !cm?.loading) void loadMessages(conversationId);
+  }, [conversationId, view]);
 
   if (!conv) return null;
   // Message request / group invite from a stranger: accept (or not) before writing.
@@ -47,7 +69,7 @@ export function ConversationView({ conversationId }: { conversationId: string })
   // the composer until we take over (features/assistant).
   const assistant = conv.kind === "direct" && !conv.bot && !block ? (conv.assistant_mode ?? null) : null;
 
-  return (
+  const body = (
     <div className="conversation">
       {selecting ? <SelectionBar conversationId={conv.id} /> : <ChatHeader conv={conv} />}
       <PinnedBar conv={conv} />
@@ -56,8 +78,10 @@ export function ConversationView({ conversationId }: { conversationId: string })
       {conv.kind === "group" && !conv.left && <JoinRequestsBanner conversationId={conv.id} />}
       {conv.bot && conv.bot.state === "none" && !conv.bot.deleted ? (
         <BotLanding conv={conv} bot={conv.bot} />
+      ) : sessionEmpty ? (
+        <SessionEmpty conv={conv} />
       ) : (
-        <MessageList conversationId={conv.id} group={conv.kind === "group"} />
+        <MessageList key={view} conversationId={conv.id} group={conv.kind === "group"} />
       )}
       {conv.bot && !block ? (
         <BotFooter conv={conv} bot={conv.bot} />
@@ -106,6 +130,13 @@ export function ConversationView({ conversationId }: { conversationId: string })
           </div>
         </Dropzone.FullScreen>
       )}
+    </div>
+  );
+  if (!sessions) return body;
+  return (
+    <div className="sessions-shell">
+      {panelOpen && <SessionsPanel conv={conv} />}
+      {body}
     </div>
   );
 }

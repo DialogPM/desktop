@@ -1987,5 +1987,57 @@
       "foundHint": "La lectura está permitida por defecto y los cambios piden aprobación. Puedes cambiarlo después de guardar.",
       "other": "Otro conector"
     }
+  },
+  "prompt": {
+    "label": "Solicitud",
+    "approve": "Aprobar",
+    "deny": "Rechazar",
+    "send": "Enviar respuesta",
+    "textPlaceholder": "Escribe tu respuesta…",
+    "notePlaceholder": "Añadir una nota (opcional)",
+    "final": "La respuesta no se puede cambiar.",
+    "expires": "Caduca {{when}}",
+    "state": {
+      "answered": "Respondida",
+      "youAnswered": "Has respondido",
+      "cancelled": "Cancelada",
+      "expired": "Caducada",
+      "waiting": "Esperando respuesta"
+    },
+    "always": "Aprobar siempre"
+  },
+  "sessions": {
+    "enable": "Activar sesiones",
+    "disable": "Desactivar sesiones",
+    "title": "Sesiones",
+    "count": "Sesiones · {{count}}",
+    "new": "Nueva sesión",
+    "newShort": "Nueva",
+    "search": "Buscar en sesiones",
+    "none": "No se encontraron sesiones",
+    "rename": "Renombrar",
+    "renamePlaceholder": "Título de la sesión",
+    "pin": "Fijar",
+    "unpin": "Desfijar",
+    "untitled": "Nueva sesión",
+    "legacy": "Conversación anterior",
+    "emptyBody": "Una sesión nueva es un comienzo limpio para el agente. El título se pone con tu primer mensaje.",
+    "mobileEmpty": "Nueva sesión.\nEscribe el primer mensaje.",
+    "firstPlaceholder": "El primer mensaje será el título de la sesión",
+    "showPanel": "Mostrar sesiones",
+    "hidePanel": "Ocultar sesiones",
+    "gPinned": "Fijadas",
+    "gToday": "Hoy",
+    "gYesterday": "Ayer",
+    "gWeek": "Esta semana",
+    "gMonth": "Este mes",
+    "gOlder": "Más antiguas",
+    "delete": "Eliminar sesión",
+    "deleteTitle": "¿Eliminar esta sesión?",
+    "deleteBody": "Sus mensajes se eliminan de tus dispositivos. La otra parte conserva su copia."
+  },
+  "agent": {
+    "stop": "Detener",
+    "working": "Trabajando…"
   }
 }

@@ -5,6 +5,7 @@ import { useAppLock } from "../lib/appLock";
 import { applyCallSettings, DEFAULT_CALL_SETTINGS } from "../lib/callSettings";
 import { applyDnd } from "../lib/dnd";
 import { resetNotices } from "./notices";
+import { messageInView, viewKey } from "../features/sessions/sessionLogic";
 import type {
   AccountDetails,
   AppState,
@@ -50,6 +51,8 @@ export interface ConversationMessages {
 export interface TypingEntry {
   name: string;
   at: number;
+  /** What an AI agent says it is doing (features/agent); null for ordinary typing. */
+  status?: string | null;
 }
 
 export interface Composing {
@@ -133,7 +136,15 @@ export const setApp = useApp.setState;
 // ---------------------------------------------------------------------------
 
 export function upsertConversation(c: Conversation) {
-  setApp((s) => ({ conversations: { ...s.conversations, [c.id]: c } }));
+  setApp((s) => {
+    const conversations = { ...s.conversations, [c.id]: c };
+    // Sessions turned on or off, or another session opened: the loaded messages belong to the
+    // previous view. They are dropped, and the open conversation loads its new view.
+    if (viewKey(s.conversations[c.id]) === viewKey(c) || !s.convMessages[c.id]) return { conversations };
+    const convMessages = { ...s.convMessages };
+    delete convMessages[c.id];
+    return { conversations, convMessages };
+  });
 }
 
 export function removeConversation(id: string) {
@@ -167,6 +178,9 @@ export function upsertMessage(m: Message) {
     const messages = { ...s.messages, [m.id]: m };
     const cm = s.convMessages[m.conversation_id];
     if (!cm?.loaded) return { messages };
+    // With sessions on, a message of another session is not shown here (it counts as unread
+    // in its own session).
+    if (!cm.ids.includes(m.id) && !messageInView(m, s.conversations[m.conversation_id])) return { messages };
     return {
       messages,
       convMessages: { ...s.convMessages, [m.conversation_id]: { ...cm, ids: insertSorted(cm.ids, m, messages) } },
@@ -218,10 +232,10 @@ export function upsertContact(c: Contact) {
   setApp((s) => ({ contacts: { ...s.contacts, [c.account_id]: c } }));
 }
 
-export function setTyping(conversationId: string, accountId: string, name: string, typing: boolean) {
+export function setTyping(conversationId: string, accountId: string, name: string, typing: boolean, status: string | null = null) {
   setApp((s) => {
     const cur = { ...(s.typing[conversationId] ?? {}) };
-    if (typing) cur[accountId] = { name, at: Date.now() };
+    if (typing) cur[accountId] = { name, at: Date.now(), status };
     else delete cur[accountId];
     return { typing: { ...s.typing, [conversationId]: cur } };
   });

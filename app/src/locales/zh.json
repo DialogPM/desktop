@@ -1958,5 +1958,57 @@
       "foundHint": "默认允许读取，更改需要批准。保存后可以修改。",
       "other": "其他连接器"
     }
+  },
+  "prompt": {
+    "label": "请求",
+    "approve": "批准",
+    "deny": "拒绝",
+    "send": "发送答复",
+    "textPlaceholder": "输入你的答复…",
+    "notePlaceholder": "添加备注(可选)",
+    "final": "答复后无法更改。",
+    "expires": "到期时间:{{when}}",
+    "state": {
+      "answered": "已答复",
+      "youAnswered": "你已答复",
+      "cancelled": "已取消",
+      "expired": "已过期",
+      "waiting": "等待答复"
+    },
+    "always": "始终批准"
+  },
+  "sessions": {
+    "enable": "开启会话",
+    "disable": "关闭会话",
+    "title": "会话",
+    "count": "会话 · {{count}}",
+    "new": "新会话",
+    "newShort": "新建",
+    "search": "搜索会话",
+    "none": "未找到会话",
+    "rename": "重命名",
+    "renamePlaceholder": "会话标题",
+    "pin": "置顶",
+    "unpin": "取消置顶",
+    "untitled": "新会话",
+    "legacy": "之前的对话",
+    "emptyBody": "新会话是智能体的全新开始。标题取自你的第一条消息。",
+    "mobileEmpty": "新会话。\n写下第一条消息。",
+    "firstPlaceholder": "第一条消息将成为会话标题",
+    "showPanel": "显示会话",
+    "hidePanel": "隐藏会话",
+    "gPinned": "已置顶",
+    "gToday": "今天",
+    "gYesterday": "昨天",
+    "gWeek": "本周",
+    "gMonth": "本月",
+    "gOlder": "更早",
+    "delete": "删除会话",
+    "deleteTitle": "删除此会话?",
+    "deleteBody": "其中的消息将从你的设备上删除。对方仍保留自己的副本。"
+  },
+  "agent": {
+    "stop": "停止",
+    "working": "正在处理…"
   }
 }

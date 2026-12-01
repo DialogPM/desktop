@@ -1,4 +1,5 @@
 import { BotButtons } from "../bots/BotButtons";
+import { PromptCard } from "../prompts/PromptCard";
 import { startCall } from "../../store/calls";
 import { startGroupCall } from "../../store/groupCalls";
 import { ContactCards } from "./ContactCards";
@@ -453,7 +454,9 @@ export const MessageRow = memo(function MessageRow({ id, first, group, selecting
         ))}
         {m.kind === "location" && m.location && <LocationBody m={m} />}
         {m.contacts.length > 0 && <ContactCards contacts={m.contacts} />}
-        {m.text && (
+        {m.prompt ? (
+          <PromptCard message={m} disabled={selecting} />
+        ) : m.text && (
           <div className={`bubble-text bpad${emojiOnly ? " bubble-text-emoji" : ""}`}>
             <RichText text={m.text} mentions={m.mentions} />
           </div>

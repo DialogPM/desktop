@@ -27,6 +27,7 @@ import { useNotices } from "../../store/notices";
 import { openJoinLink } from "../groups/InviteDialogs";
 import { openConferences, openNewConference } from "../conferences/Conferences";
 import { isRequest } from "../conversation/requestActions";
+import { isEmptyChat } from "./emptyChat";
 import { dndUntilText, useDnd } from "../../lib/dnd";
 import { toggleDnd } from "../settings/dndDialog";
 
@@ -61,17 +62,25 @@ function ChatsPane() {
   const [query, setQuery] = useState("");
   const q = query.trim().toLowerCase();
 
+  // A direct chat with nothing in it (opened and never written to, emptied by its timer or by
+  // a delete from the other side) is not listed until it has a message; the open one stays.
+  const shown = useMemo(
+    () => Object.values(conversations).filter((c) => c.id === activeId || !isEmptyChat(c)),
+    [conversations, activeId],
+  );
+
   const counts = useMemo(() => {
-    const all = Object.values(conversations);
+    const all = shown;
     return {
       archived: all.filter((c) => c.archived).length,
       unread: all.filter((c) => !c.archived && c.unread_count > 0).length,
       requests: all.filter(isRequest).length,
     };
-  }, [conversations]);
+  }, [shown]);
 
   const list = useMemo(() => {
-    const all = Object.values(conversations);
+    // A search still finds them.
+    const all = q ? Object.values(conversations) : shown;
     let out: Conversation[];
     const digits = /^[\d\s-]+$/.test(q) ? q.replace(/\D/g, "") : "";
     if (q) out = all.filter((c) => c.title.toLowerCase().includes(q) || (!!digits && !!c.peer_number?.includes(digits)));
@@ -81,7 +90,7 @@ function ChatsPane() {
     else if (filter === "requests") out = all.filter(isRequest);
     else out = all.filter((c) => !c.archived);
     return sortConversations(out);
-  }, [conversations, filter, q]);
+  }, [conversations, shown, filter, q]);
 
   const filters: { key: ChatFilter; count?: number }[] = [
     { key: "all" },

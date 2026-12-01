@@ -18,6 +18,21 @@ import { getApp, setApp, upsertContact } from "../../store/app";
 import { openExportChat } from "./exportDialog";
 import { RenameContactForm } from "./RenameContactForm";
 import { DISAPPEARING_OPTIONS } from "../../lib/messageText";
+import { sessionsAllowed, sessionsOn } from "../sessions/sessionLogic";
+import { setSessionsEnabled } from "../sessions/store";
+import { confirmDeleteSession } from "../sessions/deleteSession";
+
+/** "Turn on sessions" / "Turn off sessions": direct chats with an ordinary account (features/sessions). */
+function sessionsAction(conv: Conversation, t: TFunction): MenuAction {
+  const on = !!conv.sessions_enabled;
+  return {
+    key: "sessions",
+    label: t(on ? "sessions.disable" : "sessions.enable"),
+    icon: <Icon name="panel" size={18} style={{ transform: "scaleX(-1)" }} />,
+    hidden: !sessionsAllowed(conv),
+    onClick: () => void setSessionsEnabled(conv, !on),
+  };
+}
 
 const HOUR = 3_600_000;
 
@@ -248,6 +263,7 @@ export function listActions(conv: Conversation, t: TFunction): MenuAction[] {
       icon: muted ? <Icon name="bell" size={18} /> : <Icon name="mute" size={18} />,
       onClick: () => (muted ? void patchConversation(conv.id, { muted_until: null }) : openMuteDialog(conv)),
     },
+    sessionsAction(conv, t),
     {
       key: "read",
       label: t("chat.markRead"),
@@ -312,6 +328,7 @@ export function headerActions(conv: Conversation, t: TFunction, blocked: boolean
       hidden: !canRename(conv),
       onClick: () => void openRenameContact(conv.peer_account_id!),
     },
+    sessionsAction(conv, t),
     {
       key: "select",
       label: t("chat.selectMessages"),
@@ -349,6 +366,15 @@ export function headerActions(conv: Conversation, t: TFunction, blocked: boolean
       icon: <IconFileExport size={18} />,
       dividerBefore: true,
       onClick: () => openExportChat(conv),
+    },
+    {
+      // The current session, while sessions are on (features/sessions).
+      key: "deleteSession",
+      label: t("sessions.delete"),
+      icon: <Icon name="trash" size={18} />,
+      color: "red",
+      hidden: !sessionsOn(conv),
+      onClick: () => confirmDeleteSession(conv.id, conv.session!.id),
     },
     {
       key: "clear",

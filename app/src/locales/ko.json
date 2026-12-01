@@ -1958,5 +1958,57 @@
       "foundHint": "읽기는 기본적으로 허용되고, 변경은 승인이 필요합니다. 저장한 후 바꿀 수 있습니다.",
       "other": "다른 커넥터"
     }
+  },
+  "prompt": {
+    "label": "요청",
+    "approve": "승인",
+    "deny": "거부",
+    "send": "답변 보내기",
+    "textPlaceholder": "답변을 입력하세요…",
+    "notePlaceholder": "메모 추가(선택)",
+    "final": "답변은 변경할 수 없습니다.",
+    "expires": "만료: {{when}}",
+    "state": {
+      "answered": "답변 받음",
+      "youAnswered": "답변했습니다",
+      "cancelled": "취소됨",
+      "expired": "만료됨",
+      "waiting": "답변 대기 중"
+    },
+    "always": "항상 승인"
+  },
+  "sessions": {
+    "enable": "세션 켜기",
+    "disable": "세션 끄기",
+    "title": "세션",
+    "count": "세션 · {{count}}",
+    "new": "새 세션",
+    "newShort": "새로 만들기",
+    "search": "세션 검색",
+    "none": "세션을 찾을 수 없습니다",
+    "rename": "이름 바꾸기",
+    "renamePlaceholder": "세션 제목",
+    "pin": "고정",
+    "unpin": "고정 해제",
+    "untitled": "새 세션",
+    "legacy": "이전 대화",
+    "emptyBody": "새 세션은 에이전트에게 깨끗한 새 출발입니다. 제목은 첫 메시지로 정해집니다.",
+    "mobileEmpty": "새 세션.\n첫 메시지를 작성하세요.",
+    "firstPlaceholder": "첫 메시지가 세션 제목이 됩니다",
+    "showPanel": "세션 표시",
+    "hidePanel": "세션 숨기기",
+    "gPinned": "고정됨",
+    "gToday": "오늘",
+    "gYesterday": "어제",
+    "gWeek": "이번 주",
+    "gMonth": "이번 달",
+    "gOlder": "이전",
+    "delete": "세션 삭제",
+    "deleteTitle": "이 세션을 삭제할까요?",
+    "deleteBody": "이 세션의 메시지가 내 기기에서 삭제됩니다. 상대방의 사본은 그대로 남습니다."
+  },
+  "agent": {
+    "stop": "중지",
+    "working": "작업 중…"
   }
 }

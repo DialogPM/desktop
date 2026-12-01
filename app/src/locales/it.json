@@ -2008,5 +2008,57 @@
       "foundHint": "La lettura è consentita per impostazione predefinita, le modifiche chiedono approvazione. Puoi cambiarlo dopo aver salvato.",
       "other": "Altro connettore"
     }
+  },
+  "prompt": {
+    "label": "Richiesta",
+    "approve": "Approva",
+    "deny": "Rifiuta",
+    "send": "Invia risposta",
+    "textPlaceholder": "Scrivi la risposta…",
+    "notePlaceholder": "Aggiungi una nota (facoltativo)",
+    "final": "La risposta non può essere modificata.",
+    "expires": "Scade {{when}}",
+    "state": {
+      "answered": "Risposta ricevuta",
+      "youAnswered": "Hai risposto",
+      "cancelled": "Annullata",
+      "expired": "Scaduta",
+      "waiting": "In attesa di risposta"
+    },
+    "always": "Approva sempre"
+  },
+  "sessions": {
+    "enable": "Attiva le sessioni",
+    "disable": "Disattiva le sessioni",
+    "title": "Sessioni",
+    "count": "Sessioni · {{count}}",
+    "new": "Nuova sessione",
+    "newShort": "Nuova",
+    "search": "Cerca nelle sessioni",
+    "none": "Nessuna sessione trovata",
+    "rename": "Rinomina",
+    "renamePlaceholder": "Titolo della sessione",
+    "pin": "Fissa",
+    "unpin": "Rimuovi",
+    "untitled": "Nuova sessione",
+    "legacy": "Conversazione precedente",
+    "emptyBody": "Una nuova sessione è un inizio pulito per l'agente. Il titolo viene impostato dal primo messaggio.",
+    "mobileEmpty": "Nuova sessione.\nScrivi il primo messaggio.",
+    "firstPlaceholder": "Il primo messaggio diventa il titolo della sessione",
+    "showPanel": "Mostra sessioni",
+    "hidePanel": "Nascondi sessioni",
+    "gPinned": "Fissate",
+    "gToday": "Oggi",
+    "gYesterday": "Ieri",
+    "gWeek": "Questa settimana",
+    "gMonth": "Questo mese",
+    "gOlder": "Meno recenti",
+    "delete": "Elimina sessione",
+    "deleteTitle": "Eliminare questa sessione?",
+    "deleteBody": "I suoi messaggi vengono eliminati dai tuoi dispositivi. L'altra parte conserva la sua copia."
+  },
+  "agent": {
+    "stop": "Ferma",
+    "working": "Al lavoro…"
   }
 }

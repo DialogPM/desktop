@@ -1987,5 +1987,57 @@
       "foundHint": "Lezen is standaard toegestaan, wijzigingen vragen om goedkeuring. Je kunt dit na het opslaan aanpassen.",
       "other": "Andere connector"
     }
+  },
+  "prompt": {
+    "label": "Verzoek",
+    "approve": "Goedkeuren",
+    "deny": "Weigeren",
+    "send": "Antwoord versturen",
+    "textPlaceholder": "Schrijf je antwoord…",
+    "notePlaceholder": "Notitie toevoegen (optioneel)",
+    "final": "Het antwoord kan niet worden gewijzigd.",
+    "expires": "Verloopt {{when}}",
+    "state": {
+      "answered": "Beantwoord",
+      "youAnswered": "Je hebt geantwoord",
+      "cancelled": "Geannuleerd",
+      "expired": "Verlopen",
+      "waiting": "Wachten op antwoord"
+    },
+    "always": "Altijd goedkeuren"
+  },
+  "sessions": {
+    "enable": "Sessies inschakelen",
+    "disable": "Sessies uitschakelen",
+    "title": "Sessies",
+    "count": "Sessies · {{count}}",
+    "new": "Nieuwe sessie",
+    "newShort": "Nieuw",
+    "search": "Zoeken in sessies",
+    "none": "Geen sessies gevonden",
+    "rename": "Naam wijzigen",
+    "renamePlaceholder": "Titel van de sessie",
+    "pin": "Vastmaken",
+    "unpin": "Losmaken",
+    "untitled": "Nieuwe sessie",
+    "legacy": "Eerder gesprek",
+    "emptyBody": "Een nieuwe sessie is een schone start voor de agent. De titel komt uit je eerste bericht.",
+    "mobileEmpty": "Nieuwe sessie.\nSchrijf het eerste bericht.",
+    "firstPlaceholder": "Het eerste bericht wordt de titel van de sessie",
+    "showPanel": "Sessies tonen",
+    "hidePanel": "Sessies verbergen",
+    "gPinned": "Vastgemaakt",
+    "gToday": "Vandaag",
+    "gYesterday": "Gisteren",
+    "gWeek": "Deze week",
+    "gMonth": "Deze maand",
+    "gOlder": "Ouder",
+    "delete": "Sessie verwijderen",
+    "deleteTitle": "Deze sessie verwijderen?",
+    "deleteBody": "De berichten worden van je apparaten verwijderd. De andere kant houdt de eigen kopie."
+  },
+  "agent": {
+    "stop": "Stoppen",
+    "working": "Bezig…"
   }
 }

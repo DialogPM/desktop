@@ -2045,5 +2045,57 @@
       "foundHint": "Odczyt jest domyślnie dozwolony, a zmiany wymagają zgody. Możesz to zmienić po zapisaniu.",
       "other": "Inny konektor"
     }
+  },
+  "prompt": {
+    "label": "Prośba",
+    "approve": "Zatwierdź",
+    "deny": "Odrzuć",
+    "send": "Wyślij odpowiedź",
+    "textPlaceholder": "Napisz odpowiedź…",
+    "notePlaceholder": "Dodaj notatkę (opcjonalnie)",
+    "final": "Odpowiedzi nie można zmienić.",
+    "expires": "Wygasa {{when}}",
+    "state": {
+      "answered": "Odpowiedziano",
+      "youAnswered": "Odpowiedziano przez Ciebie",
+      "cancelled": "Anulowana",
+      "expired": "Wygasła",
+      "waiting": "Oczekiwanie na odpowiedź"
+    },
+    "always": "Zawsze zatwierdzaj"
+  },
+  "sessions": {
+    "enable": "Włącz sesje",
+    "disable": "Wyłącz sesje",
+    "title": "Sesje",
+    "count": "Sesje · {{count}}",
+    "new": "Nowa sesja",
+    "newShort": "Nowa",
+    "search": "Szukaj w sesjach",
+    "none": "Nie znaleziono sesji",
+    "rename": "Zmień nazwę",
+    "renamePlaceholder": "Tytuł sesji",
+    "pin": "Przypnij",
+    "unpin": "Odepnij",
+    "untitled": "Nowa sesja",
+    "legacy": "Wcześniejsza rozmowa",
+    "emptyBody": "Nowa sesja to czysty start dla agenta. Tytuł powstaje z pierwszej wiadomości.",
+    "mobileEmpty": "Nowa sesja.\nNapisz pierwszą wiadomość.",
+    "firstPlaceholder": "Pierwsza wiadomość stanie się tytułem sesji",
+    "showPanel": "Pokaż sesje",
+    "hidePanel": "Ukryj sesje",
+    "gPinned": "Przypięte",
+    "gToday": "Dzisiaj",
+    "gYesterday": "Wczoraj",
+    "gWeek": "W tym tygodniu",
+    "gMonth": "W tym miesiącu",
+    "gOlder": "Starsze",
+    "delete": "Usuń sesję",
+    "deleteTitle": "Usunąć tę sesję?",
+    "deleteBody": "Jej wiadomości zostaną usunięte z Twoich urządzeń. Druga strona zachowa swoją kopię."
+  },
+  "agent": {
+    "stop": "Zatrzymaj",
+    "working": "Pracuje…"
   }
 }

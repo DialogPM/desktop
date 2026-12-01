@@ -1,0 +1,472 @@
+/* Sessions in direct conversations (features/sessions): the panel beside the chat, the
+   session parts of the chat header, the empty state of a new session.
+   Sizes and spacing follow the design "ChatApp Boti Sesiuni" (desktop screen). */
+
+/* ------------------------------------------------------------------- layout */
+
+/* The conversation with the panel at its left (ConversationView). */
+.sessions-shell {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  position: relative;
+}
+
+@media (max-width: 767px) {
+  .sessions-shell {
+    --sessions-top: calc(66px + var(--safe-top));
+  }
+}
+
+.sessions-shell > .conversation {
+  flex: 1;
+  min-width: 0;
+}
+
+/* -------------------------------------------------------------------- panel */
+
+.sessions-panel {
+  width: 300px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid var(--line);
+  background: var(--sunk);
+  color: var(--ink);
+}
+
+/* Narrow windows: over the chat, at its left, under the chat header (whose button closes it). */
+.sessions-panel[data-overlay="true"] {
+  position: absolute;
+  top: var(--sessions-top, 66px);
+  bottom: 0;
+  left: 0;
+  z-index: 40;
+  width: min(300px, 86%);
+  box-shadow: 12px 0 32px rgba(0, 0, 0, 0.16);
+}
+
+.sessions-backdrop {
+  position: absolute;
+  inset: var(--sessions-top, 66px) 0 0 0;
+  z-index: 39;
+  background: rgba(20, 16, 8, 0.18);
+}
+
+.sessions-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 12px 10px 16px;
+}
+
+.sessions-panel-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sessions-new-btn {
+  height: 34px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.sessions-new-btn:hover {
+  background: var(--accent-hover);
+}
+
+.sessions-search-wrap {
+  padding: 0 12px 10px;
+}
+
+.sessions-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 8px 0 12px;
+  border-radius: 10px;
+  background: var(--pane);
+  box-shadow: 0 0 0 1px var(--line);
+  color: var(--muted);
+}
+
+.sessions-search:focus-within {
+  box-shadow: 0 0 0 1.5px var(--accent);
+}
+
+.sessions-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  outline: none;
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.sessions-search input::placeholder {
+  color: var(--faint);
+}
+
+.sessions-search-clear {
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0;
+}
+
+.sessions-search-clear:hover {
+  background: var(--hover);
+}
+
+.sessions-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 8px 12px;
+}
+
+.sessions-group-label {
+  padding: 12px 10px 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.sessions-item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  font: inherit;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.sessions-item:hover {
+  background: var(--pane);
+}
+
+.sessions-item[data-current="true"] {
+  background: var(--pane);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.sessions-item-top,
+.sessions-item-bottom {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.sessions-item-pin {
+  display: flex;
+  color: var(--faint);
+  flex-shrink: 0;
+}
+
+.sessions-item-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sessions-item[data-current="true"] .sessions-item-title {
+  font-weight: 700;
+}
+
+.sessions-item-time {
+  font-size: 11.5px;
+  color: var(--faint);
+  flex-shrink: 0;
+}
+
+.sessions-item-time[data-unread="true"] {
+  color: var(--accent-text);
+  font-weight: 650;
+}
+
+.sessions-item-snippet {
+  flex: 1;
+  min-width: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.4;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+}
+
+.sessions-item-bottom .unread-badge {
+  min-width: 19px;
+  height: 19px;
+  font-size: 11px;
+  align-self: flex-start;
+}
+
+.sessions-none {
+  padding: 30px 12px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ------------------------------------------------------------------- header */
+
+/* The panel sits at the left: the icon is mirrored so its bar is on that side. */
+.session-toggle svg {
+  transform: scaleX(-1);
+}
+
+.session-head-main {
+  cursor: default;
+}
+
+.session-head-avatar {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.session-head-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+}
+
+.session-head-peer {
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.session-head-peer-name {
+  font-weight: 650;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-shrink: 0;
+  max-width: 60%;
+}
+
+.session-head-peer-status {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.session-head-peer-status[data-accent="true"] {
+  color: var(--accent-text);
+}
+
+.session-title-btn {
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: text;
+  min-width: 0;
+}
+
+.session-title-edit {
+  display: flex;
+  color: var(--faint);
+  flex-shrink: 0;
+}
+
+.session-title-input {
+  width: 100%;
+  max-width: 420px;
+  height: 28px;
+  padding: 0 6px;
+  margin-left: -6px;
+  border: 1.5px solid var(--accent);
+  border-radius: 7px;
+  background: var(--pane);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  outline: none;
+}
+
+.session-pin-btn {
+  color: var(--muted);
+}
+
+.session-pin-btn[data-on="true"] {
+  color: var(--accent-text);
+}
+
+.session-new-btn {
+  height: 38px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--sunk);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 650;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  margin-right: 4px;
+}
+
+.session-new-btn:hover {
+  background: var(--hover);
+}
+
+/* A narrow chat header: "New session" keeps only its icon, so the title keeps its room. */
+.chat-head:has(.session-head-main) {
+  container-type: inline-size;
+}
+
+/* Narrower still: the avatar, the search button (it is in the menu) and the info button (the
+   name opens the info) make room for the session title. */
+@container (max-width: 619px) {
+  .session-head-avatar,
+  .chat-head-search-btn,
+  .chat-head-info-btn {
+    display: none;
+  }
+}
+
+/* Phone-sized: only the name above the title, and tighter spacing. */
+@container (max-width: 479px) {
+  .session-head-peer-status,
+  .session-head-dot {
+    display: none;
+  }
+
+  .session-head-main {
+    gap: 6px;
+  }
+}
+
+@container (max-width: 759px) {
+  .session-new-btn {
+    width: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .session-new-label {
+    display: none;
+  }
+}
+
+/* -------------------------------------------------------------- empty state */
+
+.session-empty-wrap {
+  overflow-y: auto;
+}
+
+.session-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 80px 20px 20px;
+  text-align: center;
+  color: var(--ink);
+}
+
+.session-empty-title {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.session-empty-body {
+  font-size: 13.5px;
+  color: var(--muted);
+  max-width: 360px;
+  line-height: 1.5;
+}
+
+/* Renaming a session in its row (right click → Rename, or double click). */
+.sessions-item[data-renaming] {
+  cursor: default;
+}
+
+.sessions-item-rename {
+  width: 100%;
+  height: 28px;
+  padding: 0 6px;
+  border: 1.5px solid var(--accent);
+  border-radius: 7px;
+  background: var(--pane);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  outline: none;
+}

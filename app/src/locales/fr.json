@@ -1987,5 +1987,57 @@
       "foundHint": "La lecture est autorisée par défaut, les modifications demandent un accord. Tu pourras changer cela après l'enregistrement.",
       "other": "Autre connecteur"
     }
+  },
+  "prompt": {
+    "label": "Demande",
+    "approve": "Approuver",
+    "deny": "Refuser",
+    "send": "Envoyer la réponse",
+    "textPlaceholder": "Écrivez votre réponse…",
+    "notePlaceholder": "Ajouter une note (facultatif)",
+    "final": "La réponse ne peut pas être modifiée.",
+    "expires": "Expire {{when}}",
+    "state": {
+      "answered": "Réponse reçue",
+      "youAnswered": "Vous avez répondu",
+      "cancelled": "Annulée",
+      "expired": "Expirée",
+      "waiting": "En attente de réponse"
+    },
+    "always": "Toujours approuver"
+  },
+  "sessions": {
+    "enable": "Activer les sessions",
+    "disable": "Désactiver les sessions",
+    "title": "Sessions",
+    "count": "Sessions · {{count}}",
+    "new": "Nouvelle session",
+    "newShort": "Nouvelle",
+    "search": "Rechercher dans les sessions",
+    "none": "Aucune session trouvée",
+    "rename": "Renommer",
+    "renamePlaceholder": "Titre de la session",
+    "pin": "Épingler",
+    "unpin": "Désépingler",
+    "untitled": "Nouvelle session",
+    "legacy": "Conversation précédente",
+    "emptyBody": "Une nouvelle session est un nouveau départ pour l'agent. Le titre est défini à partir de votre premier message.",
+    "mobileEmpty": "Nouvelle session.\nÉcrivez le premier message.",
+    "firstPlaceholder": "Le premier message devient le titre de la session",
+    "showPanel": "Afficher les sessions",
+    "hidePanel": "Masquer les sessions",
+    "gPinned": "Épinglées",
+    "gToday": "Aujourd'hui",
+    "gYesterday": "Hier",
+    "gWeek": "Cette semaine",
+    "gMonth": "Ce mois-ci",
+    "gOlder": "Plus anciennes",
+    "delete": "Supprimer la session",
+    "deleteTitle": "Supprimer cette session ?",
+    "deleteBody": "Ses messages sont supprimés de vos appareils. L'autre partie conserve sa copie."
+  },
+  "agent": {
+    "stop": "Arrêter",
+    "working": "Au travail…"
   }
 }

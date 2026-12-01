@@ -12,6 +12,7 @@ import { loadDefaultTimer } from "../lib/defaultTimer";
 import { loadDnd } from "../lib/dnd";
 import { loadNotices } from "./notices";
 import { ensureNotificationPermission } from "../lib/platform";
+import { viewKey } from "../features/sessions/sessionLogic";
 import type { Conversation, ConversationSettingsPatch, LoggedOutEvent, Mention, Message } from "../lib/types";
 import {
   addMessagePage,
@@ -165,12 +166,26 @@ export async function openDirect(accountId: string) {
 // messages
 // ---------------------------------------------------------------------------
 
+/** The current session's id when the conversation shows one session (features/sessions). */
+function sessionFilter(conversationId: string): { session_id?: string } {
+  const key = viewKey(getApp().conversations[conversationId]);
+  return key ? { session_id: key } : {};
+}
+
+/** The view changed while a page was loading (another session opened): the page is stale. */
+function staleView(conversationId: string, key: string): boolean {
+  return viewKey(getApp().conversations[conversationId]) !== key;
+}
+
 export async function loadMessages(conversationId: string) {
+  const key = viewKey(getApp().conversations[conversationId]);
   setConvLoading(conversationId, true);
   try {
-    const page = await api.getMessages({ conversation_id: conversationId, limit: PAGE });
+    const page = await api.getMessages({ conversation_id: conversationId, limit: PAGE, ...sessionFilter(conversationId) });
+    if (staleView(conversationId, key)) return;
     addMessagePage(conversationId, page, page.length >= PAGE, true);
   } catch (e) {
+    if (staleView(conversationId, key)) return;
     setConvLoading(conversationId, false);
     notifyError(e);
   }
@@ -182,12 +197,15 @@ export async function loadOlder(conversationId: string): Promise<number> {
   if (!cm || cm.loading || !cm.hasMore) return 0;
   // The core pages by received_at (arrival order), the same order the list is shown in.
   const oldest = cm.ids.length ? s.messages[cm.ids[0]]?.received_at : undefined;
+  const key = viewKey(s.conversations[conversationId]);
   setConvLoading(conversationId, true);
   try {
-    const page = await api.getMessages({ conversation_id: conversationId, before: oldest, limit: PAGE });
+    const page = await api.getMessages({ conversation_id: conversationId, before: oldest, limit: PAGE, ...sessionFilter(conversationId) });
+    if (staleView(conversationId, key)) return 0;
     addMessagePage(conversationId, page, page.length >= PAGE);
     return page.length;
   } catch (e) {
+    if (staleView(conversationId, key)) return 0;
     setConvLoading(conversationId, false);
     notifyError(e);
     return 0;

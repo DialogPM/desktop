@@ -1,0 +1,59 @@
+/* An AI agent at work (features/agent): a quiet last row of the message list with a small
+   spinner, its status and Stop. No bubble, no background; a fixed height so a changing status
+   never moves the list. */
+
+.agent-row {
+  height: 28px;
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.agent-row-spin {
+  flex-shrink: 0;
+}
+
+.agent-row-text {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.agent-row-stop {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--faint);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.agent-row-stop:hover:not(:disabled) {
+  color: var(--danger);
+  background: var(--hover);
+}
+
+.agent-row-stop:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* A small filled square: the usual "stop" glyph. */
+.agent-row-stop-glyph {
+  width: 8px;
+  height: 8px;
+  border-radius: 1.5px;
+  background: currentColor;
+}

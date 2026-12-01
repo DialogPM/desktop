@@ -1958,5 +1958,57 @@
       "foundHint": "読み取りは既定で許可され、変更には承認が必要です。保存後に変更できます。",
       "other": "その他のコネクタ"
     }
+  },
+  "prompt": {
+    "label": "リクエスト",
+    "approve": "承認",
+    "deny": "拒否",
+    "send": "回答を送信",
+    "textPlaceholder": "回答を入力…",
+    "notePlaceholder": "メモを追加(任意)",
+    "final": "回答は変更できません。",
+    "expires": "期限: {{when}}",
+    "state": {
+      "answered": "回答済み",
+      "youAnswered": "回答しました",
+      "cancelled": "キャンセル済み",
+      "expired": "期限切れ",
+      "waiting": "回答待ち"
+    },
+    "always": "常に承認"
+  },
+  "sessions": {
+    "enable": "セッションをオンにする",
+    "disable": "セッションをオフにする",
+    "title": "セッション",
+    "count": "セッション · {{count}}",
+    "new": "新しいセッション",
+    "newShort": "新規",
+    "search": "セッションを検索",
+    "none": "セッションが見つかりません",
+    "rename": "名前を変更",
+    "renamePlaceholder": "セッションのタイトル",
+    "pin": "固定",
+    "unpin": "固定を解除",
+    "untitled": "新しいセッション",
+    "legacy": "以前の会話",
+    "emptyBody": "新しいセッションはエージェントにとってまっさらな開始です。タイトルは最初のメッセージから付けられます。",
+    "mobileEmpty": "新しいセッション。\n最初のメッセージを書いてください。",
+    "firstPlaceholder": "最初のメッセージがセッションのタイトルになります",
+    "showPanel": "セッションを表示",
+    "hidePanel": "セッションを隠す",
+    "gPinned": "固定済み",
+    "gToday": "今日",
+    "gYesterday": "昨日",
+    "gWeek": "今週",
+    "gMonth": "今月",
+    "gOlder": "それ以前",
+    "delete": "セッションを削除",
+    "deleteTitle": "このセッションを削除しますか?",
+    "deleteBody": "このセッションのメッセージはあなたのデバイスから削除されます。相手側のコピーは残ります。"
+  },
+  "agent": {
+    "stop": "停止",
+    "working": "作業中…"
   }
 }

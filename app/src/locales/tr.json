@@ -1987,5 +1987,57 @@
       "foundHint": "Okuma varsayılan olarak izinlidir, değişiklikler onay ister. Kaydettikten sonra bunu değiştirebilirsin.",
       "other": "Diğer bağlayıcı"
     }
+  },
+  "prompt": {
+    "label": "İstek",
+    "approve": "Onayla",
+    "deny": "Reddet",
+    "send": "Yanıtı gönder",
+    "textPlaceholder": "Yanıtınızı yazın…",
+    "notePlaceholder": "Not ekle (isteğe bağlı)",
+    "final": "Yanıt değiştirilemez.",
+    "expires": "Bitiş: {{when}}",
+    "state": {
+      "answered": "Yanıtlandı",
+      "youAnswered": "Yanıtladınız",
+      "cancelled": "İptal edildi",
+      "expired": "Süresi doldu",
+      "waiting": "Yanıt bekleniyor"
+    },
+    "always": "Her zaman onayla"
+  },
+  "sessions": {
+    "enable": "Oturumları aç",
+    "disable": "Oturumları kapat",
+    "title": "Oturumlar",
+    "count": "Oturumlar · {{count}}",
+    "new": "Yeni oturum",
+    "newShort": "Yeni",
+    "search": "Oturumlarda ara",
+    "none": "Oturum bulunamadı",
+    "rename": "Yeniden adlandır",
+    "renamePlaceholder": "Oturum başlığı",
+    "pin": "Sabitle",
+    "unpin": "Sabitlemeyi kaldır",
+    "untitled": "Yeni oturum",
+    "legacy": "Önceki sohbet",
+    "emptyBody": "Yeni oturum, ajan için temiz bir başlangıçtır. Başlık ilk mesajınızdan oluşturulur.",
+    "mobileEmpty": "Yeni oturum.\nİlk mesajı yazın.",
+    "firstPlaceholder": "İlk mesaj oturumun başlığı olur",
+    "showPanel": "Oturumları göster",
+    "hidePanel": "Oturumları gizle",
+    "gPinned": "Sabitlenenler",
+    "gToday": "Bugün",
+    "gYesterday": "Dün",
+    "gWeek": "Bu hafta",
+    "gMonth": "Bu ay",
+    "gOlder": "Daha eski",
+    "delete": "Oturumu sil",
+    "deleteTitle": "Bu oturum silinsin mi?",
+    "deleteBody": "Mesajları cihazlarınızdan silinir. Karşı taraf kendi kopyasını saklar."
+  },
+  "agent": {
+    "stop": "Durdur",
+    "working": "Çalışıyor…"
   }
 }

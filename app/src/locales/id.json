@@ -1958,5 +1958,57 @@
       "foundHint": "Membaca diizinkan secara default, perubahan memerlukan persetujuan. Anda bisa mengubahnya setelah menyimpan.",
       "other": "Konektor lain"
     }
+  },
+  "prompt": {
+    "label": "Permintaan",
+    "approve": "Setujui",
+    "deny": "Tolak",
+    "send": "Kirim jawaban",
+    "textPlaceholder": "Tulis jawaban Anda…",
+    "notePlaceholder": "Tambahkan catatan (opsional)",
+    "final": "Jawaban tidak dapat diubah.",
+    "expires": "Berakhir {{when}}",
+    "state": {
+      "answered": "Sudah dijawab",
+      "youAnswered": "Anda sudah menjawab",
+      "cancelled": "Dibatalkan",
+      "expired": "Kedaluwarsa",
+      "waiting": "Menunggu jawaban"
+    },
+    "always": "Selalu setujui"
+  },
+  "sessions": {
+    "enable": "Aktifkan sesi",
+    "disable": "Nonaktifkan sesi",
+    "title": "Sesi",
+    "count": "Sesi · {{count}}",
+    "new": "Sesi baru",
+    "newShort": "Baru",
+    "search": "Cari di sesi",
+    "none": "Sesi tidak ditemukan",
+    "rename": "Ganti nama",
+    "renamePlaceholder": "Judul sesi",
+    "pin": "Sematkan",
+    "unpin": "Lepas sematan",
+    "untitled": "Sesi baru",
+    "legacy": "Percakapan sebelumnya",
+    "emptyBody": "Sesi baru adalah awal yang bersih bagi agen. Judul diambil dari pesan pertama Anda.",
+    "mobileEmpty": "Sesi baru.\nTulis pesan pertama.",
+    "firstPlaceholder": "Pesan pertama menjadi judul sesi",
+    "showPanel": "Tampilkan sesi",
+    "hidePanel": "Sembunyikan sesi",
+    "gPinned": "Disematkan",
+    "gToday": "Hari ini",
+    "gYesterday": "Kemarin",
+    "gWeek": "Minggu ini",
+    "gMonth": "Bulan ini",
+    "gOlder": "Lebih lama",
+    "delete": "Hapus sesi",
+    "deleteTitle": "Hapus sesi ini?",
+    "deleteBody": "Pesannya dihapus dari perangkat Anda. Pihak lain tetap menyimpan salinannya."
+  },
+  "agent": {
+    "stop": "Hentikan",
+    "working": "Sedang bekerja…"
   }
 }

@@ -1,0 +1,265 @@
+/* Structured requests: a question with options inside a message bubble (PromptCard.tsx). */
+
+.prompt-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 10px 4px;
+  min-width: 240px;
+  max-width: 380px;
+}
+
+.prompt-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.msg-row[data-out="true"] .prompt-head {
+  color: inherit;
+  opacity: 0.85;
+}
+
+.prompt-status {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.prompt-status[data-state="expired"],
+.prompt-status[data-state="cancelled"] {
+  background: var(--sunk);
+  color: var(--muted);
+}
+
+.prompt-question {
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 600;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.prompt-card[data-state="expired"] .prompt-question,
+.prompt-card[data-state="cancelled"] .prompt-question {
+  opacity: 0.7;
+}
+
+.prompt-confirm {
+  display: flex;
+  gap: 8px;
+}
+
+/* Three buttons (approve, always, deny): one row when the bubble is wide enough, else they wrap
+   (two and one, or stacked) and never overflow. */
+.prompt-confirm[data-count="3"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(144px, 1fr));
+}
+
+.prompt-confirm[data-count="3"] .prompt-btn {
+  padding: 0 10px;
+}
+
+/* Room for the three on one row when the chat is wide (a set width: the bubble otherwise
+   shrinks to the question and the grid falls back to two columns). */
+.prompt-card:has(.prompt-confirm[data-count="3"]) {
+  width: 480px;
+  max-width: 100%;
+}
+
+.prompt-btn {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.prompt-btn[data-tone="approve"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* "Always approve": approving, but softer than the one-time approve beside it. */
+.prompt-btn[data-tone="always"] {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.prompt-btn[data-tone="deny"] {
+  background: var(--sunk);
+  color: var(--danger);
+}
+
+.prompt-btn:hover:not(:disabled):not([data-static]) {
+  filter: brightness(0.96);
+}
+
+.prompt-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.prompt-btn[data-static] {
+  cursor: default;
+  background: var(--sunk);
+  color: var(--ink);
+}
+
+.prompt-btn[data-static][data-chosen="true"][data-tone="approve"],
+.prompt-btn[data-static][data-chosen="true"][data-tone="always"] {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.prompt-btn[data-static][data-chosen="true"][data-tone="deny"] {
+  color: var(--danger);
+}
+
+.prompt-btn[data-dim="true"],
+.prompt-option[data-dim="true"] {
+  opacity: 0.45;
+}
+
+.prompt-options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.prompt-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 7px 10px;
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  background: var(--sunk);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  text-align: start;
+  cursor: pointer;
+}
+
+.prompt-option:disabled {
+  cursor: default;
+}
+
+.prompt-option:hover:not(:disabled) {
+  background: var(--hover);
+}
+
+.prompt-option[data-on="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.prompt-mark {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--faint);
+  color: var(--on-accent);
+}
+
+.prompt-mark[data-shape="dot"] {
+  border-radius: 50%;
+}
+
+.prompt-mark[data-shape="box"] {
+  border-radius: 5px;
+}
+
+.prompt-option[data-on="true"] .prompt-mark {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.prompt-option-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.prompt-note {
+  width: 100%;
+  resize: vertical;
+  min-height: 40px;
+  max-height: 160px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--pane);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.prompt-note:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.prompt-send {
+  height: 38px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.prompt-send:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.prompt-answer-text {
+  padding: 8px 10px;
+  border-inline-start: 3px solid var(--accent);
+  border-radius: 4px 10px 10px 4px;
+  background: var(--sunk);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.prompt-hint {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.msg-row[data-out="true"] .prompt-hint {
+  color: inherit;
+  opacity: 0.75;
+}

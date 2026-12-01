@@ -64,6 +64,7 @@ import type {
   SafetyNumber,
   SendMessageRequest,
   ServerInfo,
+  Session,
   SetProfileRequest,
   TypingEvent,
   UpdateGroupRequest,
@@ -276,6 +277,8 @@ export const backend = {
   botStart: (req: { bot_id: string }) => call<Conversation>("bot_start", req),
   botStop: (req: { bot_id: string }) => call<Conversation>("bot_stop", req),
   botPress: (req: { message_id: string; data: string }) => call<void>("bot_press", req),
+  /** Answers a structured request we received (features/prompts). Final. */
+  promptAnswer: (req: { message_id: string; options: string[]; text: string | null }) => call<Message>("prompt_answer", req),
   botsList: () => call<OwnedBot[]>("bots_list"),
   botCreate: (req: { username: string; name: string; about: string }) => call<BotCreated>("bot_create", req),
   botUpdate: (req: { bot_id: string; name?: string; about?: string; commands?: BotCommand[] }) => call<OwnedBot>("bot_update", req),
@@ -346,7 +349,8 @@ export const backend = {
 
   // --- messages -------------------------------------------------------------
   /** Newest first when `before` is omitted; returns up to `limit` messages older than `before`. */
-  getMessages: (req: { conversation_id: string; before?: number; limit?: number }) =>
+  /** With `session_id`: only that session's messages (the legacy session also gets those with no session). */
+  getMessages: (req: { conversation_id: string; before?: number; limit?: number; session_id?: string }) =>
     call<Message[]>("get_messages", req),
   sendMessage: (req: SendMessageRequest) => call<Message>("send_message", req),
   editMessage: (req: { message_id: string; text: string; mentions?: Mention[] }) => call<Message>("edit_message", req),
@@ -356,7 +360,26 @@ export const backend = {
   forwardMessages: (req: { message_ids: string[]; conversation_ids: string[] }) =>
     call<void>("forward_messages", req),
   markRead: (req: { conversation_id: string }) => call<void>("mark_read", req),
+
+  // --- sessions in direct conversations (features/sessions) -------------------
+  /** First enable creates the legacy session ("Earlier conversation") or one empty session. */
+  sessionsSetEnabled: (req: { conversation_id: string; enabled: boolean }) => call<Conversation>("sessions_set_enabled", req),
+  /** Pinned first, then by updated_at descending; `query` filters by title or message text. */
+  sessionsList: (req: { conversation_id: string; query?: string }) => call<Session[]>("sessions_list", req),
+  /** A new empty session becomes current (nothing is created when the current one is empty). */
+  sessionNew: (req: { conversation_id: string }) => call<Conversation>("session_new", req),
+  sessionOpen: (req: { conversation_id: string; session_id: string }) => call<Conversation>("session_open", req),
+  /** 1-80 characters after trimming; the title then counts as typed by us. */
+  sessionRename: (req: { session_id: string; title: string }) => call<Session>("session_rename", req),
+  sessionPin: (req: { session_id: string; pinned: boolean }) => call<Session>("session_pin", req),
+  /**
+   * Deletes a session and its messages on our devices (the other side keeps its copy). When it
+   * was the current one, the conversation returned carries the new current session.
+   */
+  sessionDelete: (req: { session_id: string }) => call<Conversation>("session_delete", req),
   sendTyping: (req: { conversation_id: string; typing: boolean }) => call<void>("send_typing", req),
+  /** Asks the AI agent at the other end of a direct chat to stop what it is doing (never stored or shown). */
+  agentStop: (req: { conversation_id: string }) => call<null>("agent_stop", req),
 
   // --- voice calls (signaling only; media is WebRTC in the UI) ---
   callSignal: (req: CallSignalRequest) => call<void>("call_signal", req),
@@ -562,6 +585,8 @@ export interface EventPayloads {
   conversations_reset: null;
   /** The pinned messages of a conversation changed (pinned, unpinned, expired, deleted). */
   pins_changed: { conversation_id: string };
+  /** Sessions of a conversation changed (list, a title, a pin, the current one): reload sessions_list. */
+  sessions_changed: { conversation_id: string };
   /** Current list of new-device alerts (empty after dismissing). */
   device_alerts: NewDeviceAlert[];
   /** Current list of logins waiting for approval. */

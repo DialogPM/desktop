@@ -12,6 +12,7 @@ import { applyMediaCheck, applyMediaRetention } from "../lib/mediaRetention";
 import { applyDefaultTimer } from "../lib/defaultTimer";
 import { isMuted } from "../lib/format";
 import { previewText } from "../lib/messageText";
+import { promptPreview } from "../features/prompts/promptText";
 import { getNotifyPrefs } from "../lib/notifyPrefs";
 import { setAppBadge, showNotification } from "../lib/platform";
 import { playInChat, playIncoming } from "../lib/sounds";
@@ -22,6 +23,8 @@ import type { ConferenceReminder, Notice } from "../lib/types";
 import { handleCallSignal } from "./calls";
 import { handleGroupCall, handleGroupCallSignal } from "./groupCalls";
 import { applyAssistantSettings, applyAssistantState } from "../features/assistant/store";
+import { messageInView } from "../features/sessions/sessionLogic";
+import { sessionsChanged } from "../features/sessions/store";
 import {
   getApp,
   removeConversation,
@@ -159,7 +162,9 @@ export function startEventBridge(): () => void {
       // Muted chats still notify when we are @mentioned (like WhatsApp).
       // Do not disturb silences everything (the message still arrives and counts as unread).
       const muted = dndActive() || (!!conv && isMuted(conv) && !ev.message.mentions_me);
-      const active = s.activeId === ev.conversation_id;
+      // With sessions on, a message of another session than the one open is announced like one
+      // of another chat and stays unread (features/sessions).
+      const active = s.activeId === ev.conversation_id && messageInView(ev.message, conv);
       if (active && windowFocused()) {
         void api.markRead({ conversation_id: ev.conversation_id }).catch(() => undefined);
         if (!muted && prefs.soundInChat) playInChat();
@@ -176,7 +181,7 @@ export function startEventBridge(): () => void {
         void showNotification(BRAND_NAME, t("notifications.hidden"));
         return;
       }
-      const body = m.deleted ? t("message.deleted") : previewText(m.kind, m.text, t, m.view_once);
+      const body = m.deleted ? t("message.deleted") : m.prompt ? promptPreview(m.prompt.text, t) : previewText(m.kind, m.text, t, m.view_once);
       const title = conv?.kind === "group" ? `${m.sender_name} @ ${conv.title}` : (conv?.title ?? m.sender_name);
       void showNotification(title, body);
     })),
@@ -184,7 +189,7 @@ export function startEventBridge(): () => void {
     onEvent("typing", (p) => {
       const key = `${p.conversation_id}/${p.account_id}`;
       window.clearTimeout(typingTimers.get(key));
-      setTyping(p.conversation_id, p.account_id, p.sender_name, p.typing);
+      setTyping(p.conversation_id, p.account_id, p.sender_name, p.typing, p.status ?? null);
       if (p.typing) {
         // Safety net in case the "stopped typing" event never arrives.
         typingTimers.set(key, window.setTimeout(() => setTyping(p.conversation_id, p.account_id, "", false), 8000));
@@ -204,6 +209,7 @@ export function startEventBridge(): () => void {
     onEvent("default_disappearing_changed", applyDefaultTimer),
     onEvent("devices_changed", () => setApp((s) => ({ devicesVersion: s.devicesVersion + 1 }))),
     onEvent("pins_changed", () => setApp((s) => ({ pinsVersion: s.pinsVersion + 1 }))),
+    onEvent("sessions_changed", (p) => later(() => sessionsChanged(p.conversation_id))),
     onEvent("group_updated", (g) => setApp((s) => ({ groups: { ...s.groups, [g.conversation_id]: g } }))),
     onEvent("history_sync", (p) => {
       setApp({ historySync: p });

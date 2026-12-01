@@ -1987,5 +1987,57 @@
       "foundHint": "Reading is allowed by default, changes ask for approval. You can change this after saving.",
       "other": "Other connector"
     }
+  },
+  "prompt": {
+    "label": "Request",
+    "approve": "Approve",
+    "deny": "Deny",
+    "send": "Send answer",
+    "textPlaceholder": "Write your answer…",
+    "notePlaceholder": "Add a note (optional)",
+    "final": "The answer can't be changed.",
+    "expires": "Expires {{when}}",
+    "state": {
+      "answered": "Answered",
+      "youAnswered": "You answered",
+      "cancelled": "Cancelled",
+      "expired": "Expired",
+      "waiting": "Waiting for an answer"
+    },
+    "always": "Always approve"
+  },
+  "sessions": {
+    "enable": "Turn on sessions",
+    "disable": "Turn off sessions",
+    "title": "Sessions",
+    "count": "Sessions · {{count}}",
+    "new": "New session",
+    "newShort": "New",
+    "search": "Search sessions",
+    "none": "No sessions found",
+    "rename": "Rename",
+    "renamePlaceholder": "Session title",
+    "pin": "Pin",
+    "unpin": "Unpin",
+    "untitled": "New session",
+    "legacy": "Earlier conversation",
+    "emptyBody": "A new session is a clean start for the agent. The title is set from your first message.",
+    "mobileEmpty": "New session.\nWrite the first message.",
+    "firstPlaceholder": "The first message becomes the session title",
+    "showPanel": "Show sessions",
+    "hidePanel": "Hide sessions",
+    "gPinned": "Pinned",
+    "gToday": "Today",
+    "gYesterday": "Yesterday",
+    "gWeek": "This week",
+    "gMonth": "This month",
+    "gOlder": "Older",
+    "delete": "Delete session",
+    "deleteTitle": "Delete this session?",
+    "deleteBody": "Its messages are deleted from your devices. The other side keeps their copy."
+  },
+  "agent": {
+    "stop": "Stop",
+    "working": "Working…"
   }
 }

@@ -89,7 +89,9 @@ export function preview(m: Message): Conversation["last_message"] {
     text:
       m.kind === "system"
         ? null
-        : (m.text ?? (m.kind === "file" ? (m.attachments[0]?.file_name ?? null) : m.location?.name ?? null)),
+        : m.prompt
+          ? m.prompt.text
+          : (m.text ?? (m.kind === "file" ? (m.attachments[0]?.file_name ?? null) : m.location?.name ?? null)),
     sender_name: m.outgoing ? null : m.sender_name,
     outgoing: m.outgoing,
     status: m.status,
@@ -97,6 +99,7 @@ export function preview(m: Message): Conversation["last_message"] {
     deleted: m.deleted,
     view_once: !!m.view_once,
     assistant: m.assistant ?? null,
+    prompt: m.prompt ? (m.prompt.state === "open" && m.prompt.expires_at != null && m.prompt.expires_at <= Date.now() ? "expired" : m.prompt.state) : null,
   };
 }
 

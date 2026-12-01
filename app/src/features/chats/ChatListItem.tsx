@@ -9,6 +9,7 @@ import { UserAvatar } from "../../components/UserAvatar";
 import { formatListTime, isMuted } from "../../lib/format";
 import { useLocale, useLongPress } from "../../lib/hooks";
 import { previewText, systemText } from "../../lib/messageText";
+import { promptPreview } from "../prompts/promptText";
 import type { Conversation } from "../../lib/types";
 import { openConversation } from "../../store/actions";
 import { useApp } from "../../store/app";
@@ -69,7 +70,9 @@ export const ChatListItem = memo(function ChatListItem({ conv, active }: { conv:
           ? last.outgoing
             ? t("assistant.list.notice")
             : t("assistant.label")
-          : previewText(last.kind, last.text, t, lastViewOnce ? "view_once" : last.media_expired ? "expired" : null);
+          : last.prompt
+            ? promptPreview(last.text, t)
+            : previewText(last.kind, last.text, t, lastViewOnce ? "view_once" : last.media_expired ? "expired" : null);
     const prefix =
       conv.kind === "group" && !last.deleted && last.kind !== "system" && !last.outgoing && last.sender_name
         ? `${last.sender_name.split(" ")[0]}: `

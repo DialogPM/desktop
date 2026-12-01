@@ -1958,5 +1958,57 @@
       "foundHint": "Mặc định cho phép đọc, còn thay đổi thì cần phê duyệt. Bạn có thể đổi lại sau khi lưu.",
       "other": "Trình kết nối khác"
     }
+  },
+  "prompt": {
+    "label": "Yêu cầu",
+    "approve": "Chấp thuận",
+    "deny": "Từ chối",
+    "send": "Gửi câu trả lời",
+    "textPlaceholder": "Viết câu trả lời…",
+    "notePlaceholder": "Thêm ghi chú (không bắt buộc)",
+    "final": "Không thể thay đổi câu trả lời.",
+    "expires": "Hết hạn {{when}}",
+    "state": {
+      "answered": "Đã trả lời",
+      "youAnswered": "Bạn đã trả lời",
+      "cancelled": "Đã hủy",
+      "expired": "Đã hết hạn",
+      "waiting": "Đang chờ trả lời"
+    },
+    "always": "Luôn chấp thuận"
+  },
+  "sessions": {
+    "enable": "Bật phiên",
+    "disable": "Tắt phiên",
+    "title": "Phiên",
+    "count": "Phiên · {{count}}",
+    "new": "Phiên mới",
+    "newShort": "Mới",
+    "search": "Tìm trong các phiên",
+    "none": "Không tìm thấy phiên nào",
+    "rename": "Đổi tên",
+    "renamePlaceholder": "Tiêu đề phiên",
+    "pin": "Ghim",
+    "unpin": "Bỏ ghim",
+    "untitled": "Phiên mới",
+    "legacy": "Cuộc trò chuyện trước",
+    "emptyBody": "Phiên mới là một khởi đầu sạch cho tác nhân. Tiêu đề được lấy từ tin nhắn đầu tiên của bạn.",
+    "mobileEmpty": "Phiên mới.\nHãy viết tin nhắn đầu tiên.",
+    "firstPlaceholder": "Tin nhắn đầu tiên sẽ thành tiêu đề phiên",
+    "showPanel": "Hiện các phiên",
+    "hidePanel": "Ẩn các phiên",
+    "gPinned": "Đã ghim",
+    "gToday": "Hôm nay",
+    "gYesterday": "Hôm qua",
+    "gWeek": "Tuần này",
+    "gMonth": "Tháng này",
+    "gOlder": "Cũ hơn",
+    "delete": "Xóa phiên",
+    "deleteTitle": "Xóa phiên này?",
+    "deleteBody": "Tin nhắn của phiên sẽ bị xóa khỏi các thiết bị của bạn. Bên kia vẫn giữ bản của họ."
+  },
+  "agent": {
+    "stop": "Dừng",
+    "working": "Đang làm việc…"
   }
 }

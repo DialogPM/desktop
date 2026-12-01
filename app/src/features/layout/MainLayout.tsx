@@ -60,6 +60,8 @@ function useBackNavigation(mobile: boolean) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape" || e.defaultPrevented || overlayOpen()) return;
+      // A field that handles Escape itself (cancel a rename, clear a search) keeps it.
+      if (e.target instanceof Element && e.target.closest("[data-own-escape]")) return;
       goBack();
     };
     // Capture phase: runs before Mantine closes (and unmounts) the overlay for this same key press.

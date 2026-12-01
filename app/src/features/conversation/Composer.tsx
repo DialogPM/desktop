@@ -22,6 +22,8 @@ import { QuoteBlock } from "./MessageBubble";
 import { useComposerImages, useSendMedia } from "./uiStore";
 import { VoiceRecorder } from "./VoiceRecorder";
 import { HandBackButton } from "../assistant/ConversationAssistant";
+import { sessionsOn } from "../sessions/sessionLogic";
+import { commandQuery, matchingCommands } from "../bots/botText";
 
 const TYPING_REFRESH_MS = 3000;
 const TYPING_IDLE_MS = 4000;
@@ -74,11 +76,25 @@ export function Composer({ conv }: { conv: Conversation }) {
     }
   }
   const mention = useMentionSuggestions(conv, inputRef);
+  // The "/" commands an AI agent announced in a direct chat (features/agent), offered while the
+  // text is a command being typed; like a bot's, a chosen command is sent as text.
+  const agentCommands = conv.kind === "direct" && !conv.bot ? conv.commands : undefined;
+  const [cmdActive, setCmdActive] = useState(0);
+  const [cmdClosed, setCmdClosed] = useState(false);
+  const cmdItems = useMemo(
+    () => (agentCommands?.length && !cmdClosed && !editing ? matchingCommands(agentCommands, commandQuery(text)) : []),
+    [agentCommands, cmdClosed, editing, text],
+  );
+  const cmdCurrent = Math.min(cmdActive, Math.max(cmdItems.length - 1, 0));
   const replyTo = comp?.replyTo ?? null;
+  // Sessions on and the current session is still empty: its first message becomes its title.
+  const firstInSession = useApp((st) => sessionsOn(conv) && !!st.convMessages[conv.id]?.loaded && st.convMessages[conv.id].ids.length === 0);
   // Disappearing messages on: say so where the user types.
-  const placeholder = conv.disappearing_seconds > 0
-    ? t("composer.placeholderTimed", { duration: disappearingLabel(conv.disappearing_seconds, t) })
-    : t("composer.placeholder");
+  const placeholder = firstInSession
+    ? t("sessions.firstPlaceholder")
+    : conv.disappearing_seconds > 0
+      ? t("composer.placeholderTimed", { duration: disappearingLabel(conv.disappearing_seconds, t) })
+      : t("composer.placeholder");
 
   useEffect(() => {
     latestText.current = text;
@@ -101,7 +117,8 @@ export function Composer({ conv }: { conv: Conversation }) {
       el.setSelectionRange(...pendingSel.current);
       pendingSel.current = null;
     }
-  }, [text, recording]);
+    // The placeholder counts too: the longer one of an empty session can wrap in a narrow window.
+  }, [text, recording, placeholder]);
 
   useEffect(() => {
     if (replyTo || editing) inputRef.current?.focus();
@@ -135,6 +152,8 @@ export function Composer({ conv }: { conv: Conversation }) {
 
   const onChange = (value: string) => {
     setText(value);
+    setCmdClosed(false);
+    setCmdActive(0);
     if (!editing) {
       window.clearTimeout(draftTimer.current);
       draftTimer.current = window.setTimeout(() => {
@@ -231,6 +250,15 @@ export function Composer({ conv }: { conv: Conversation }) {
       multiple: true,
     });
     if (files.length) openSendMedia(conv.id, files, kind);
+  };
+
+  const sendCommand = (command: string) => {
+    stopTyping();
+    window.clearTimeout(draftTimer.current);
+    setText("");
+    void sendText(conv.id, `/${command}`);
+    void api.setDraft({ conversation_id: conv.id, draft: null }).catch(() => undefined);
+    inputRef.current?.focus();
   };
 
   const pickMention = (c: MentionPick) => {
@@ -335,6 +363,26 @@ export function Composer({ conv }: { conv: Conversation }) {
               ]}
             />
             <div className="composer-field">
+              {cmdItems.length > 0 && (
+                <div className="mention-popup" role="listbox" aria-label={t("bots.commands")}>
+                  {cmdItems.map((c, i) => (
+                    <button
+                      key={c.command}
+                      type="button"
+                      role="option"
+                      aria-selected={i === cmdCurrent}
+                      className="bot-cmd"
+                      data-active={i === cmdCurrent}
+                      onMouseDown={(e) => e.preventDefault()}
+                      onMouseEnter={() => setCmdActive(i)}
+                      onClick={() => sendCommand(c.command)}
+                    >
+                      <span className="bot-cmd-name">/{c.command}</span>
+                      <span className="bot-cmd-desc">{c.description}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
               {mention.items.length > 0 && (
                 <div className="mention-popup" role="listbox" aria-label={t("mention.suggestions")}>
                   {mention.items.map((c, i) => (
@@ -358,6 +406,8 @@ export function Composer({ conv }: { conv: Conversation }) {
               <textarea
                 ref={inputRef}
                 rows={1}
+                // Escape closes the "/" menu, not the conversation (MainLayout's back navigation).
+                data-own-escape={cmdItems.length > 0 || undefined}
                 placeholder={placeholder}
                 value={text}
                 aria-label={placeholder}
@@ -366,8 +416,37 @@ export function Composer({ conv }: { conv: Conversation }) {
                   mention.refresh();
                 }}
                 onSelect={mention.refresh}
-                onBlur={() => window.setTimeout(mention.close, 150)}
+                onBlur={() =>
+                  window.setTimeout(() => {
+                    mention.close();
+                    setCmdClosed(true);
+                  }, 150)
+                }
+                onFocus={() => setCmdClosed(false)}
                 onKeyDown={(e) => {
+                  if (cmdItems.length && !e.nativeEvent.isComposing) {
+                    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                      e.preventDefault();
+                      setCmdActive((cmdCurrent + (e.key === "ArrowDown" ? 1 : cmdItems.length - 1)) % cmdItems.length);
+                      return;
+                    }
+                    if (e.key === "Tab") {
+                      e.preventDefault();
+                      onChange(`/${cmdItems[cmdCurrent].command} `);
+                      return;
+                    }
+                    if (e.key === "Enter" && !e.shiftKey) {
+                      e.preventDefault();
+                      sendCommand(cmdItems[cmdCurrent].command);
+                      return;
+                    }
+                    if (e.key === "Escape") {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      setCmdClosed(true);
+                      return;
+                    }
+                  }
                   if (mention.items.length && !e.nativeEvent.isComposing) {
                     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
                       e.preventDefault();
