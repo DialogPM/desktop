@@ -638,7 +638,8 @@
     "addName": "Dodaj nazwę",
     "viaAlias": "Znaleziono Cię przez @{{alias}}",
     "viaAliasNamed": "Znaleziono Cię przez {{name}} (@{{alias}})",
-    "viaAliasShort": "przez @{{alias}}"
+    "viaAliasShort": "przez @{{alias}}",
+    "add": "Dodaj do kontaktów"
   },
   "group": {
     "info": "Informacje o grupie",
@@ -886,7 +887,10 @@
         "vi": "Wietnamski",
         "zh": "Chiński (uproszczony)",
         "ja": "Japoński",
-        "ko": "Koreański"
+        "ko": "Koreański",
+        "bn": "Bengalski",
+        "bg": "Bułgarski",
+        "fi": "Fiński"
       }
     },
     "about": {
@@ -1084,6 +1088,8 @@
     "accept": "Odbierz",
     "decline": "Odrzuć",
     "end": "Zakończ",
+    "chat": "Czat",
+    "backToCall": "Wróć do rozmowy",
     "mute": "Wycisz",
     "unmute": "Wyłącz wyciszenie",
     "start": "Połączenie głosowe",

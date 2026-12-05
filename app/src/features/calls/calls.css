@@ -10,7 +10,11 @@
   z-index: 400;
   display: grid;
   place-items: center;
+  /* One column as wide as the window, never as wide as its content: the card shrinks with it. */
+  grid-template-columns: minmax(0, 1fr);
   padding: 16px;
+  /* A window shorter than the card scrolls (the card's auto margins keep its top reachable). */
+  overflow-y: auto;
   background: color-mix(in oklab, #000 55%, transparent);
   backdrop-filter: blur(6px);
   animation: call-fade 0.18s ease-out;
@@ -22,9 +26,13 @@
   }
 }
 
+/* Wide enough for a row of four buttons with their labels; narrower windows shrink it and the
+   buttons with it (see .call-actions), so nothing ever stands outside the card. */
 .call-card {
-  width: 360px;
+  width: 440px;
   max-width: 100%;
+  min-width: 0;
+  margin: auto;
   padding: 26px 24px 30px;
   border-radius: 28px;
   background: linear-gradient(170deg, color-mix(in oklab, var(--accent) 34%, #0d1714), #0b1210 70%);
@@ -93,11 +101,21 @@
   opacity: 0.9;
 }
 
+/* A row of call buttons. Every button has the same width and may shrink; a row that still does
+   not fit wraps, so the buttons stay inside whatever holds them at any window width. */
 .call-actions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 44px;
+  align-items: flex-start;
+  gap: 18px 8px;
+  width: 100%;
   margin-top: 40px;
+}
+
+/* In the card a row never has more than four buttons: they shrink instead of wrapping. */
+.call-card .call-actions {
+  flex-wrap: nowrap;
 }
 
 /* "Weak connection" notice (CallScreen QualityNotice). */
@@ -148,7 +166,24 @@
   color: inherit;
   font: inherit;
   font-size: 12.5px;
+  line-height: 1.25;
   cursor: pointer;
+  flex: 0 1 92px;
+  min-width: 0;
+  padding: 0;
+}
+
+/* Labels wrap inside the button's width, long words included ("Bildschirm", "Condividi"). */
+.call-btn > span {
+  max-width: 100%;
+  text-align: center;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.call-btn > svg,
+.call-btn > .gcall-rec-icon {
+  flex-shrink: 0;
 }
 
 .call-btn > svg {
@@ -194,7 +229,6 @@
 
 /* Second row of the voice call card: screen sharing (smaller buttons). */
 .call-actions-secondary {
-  gap: 28px;
   margin-top: 22px;
 }
 
@@ -371,8 +405,172 @@
   bottom: 0;
   margin: 0;
   padding: 40px 16px 22px;
-  gap: 36px;
+  width: auto;
   background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+}
+
+/* Narrow windows: the video call's buttons take two rows; our camera and the label of the
+   peer's screen move up, above them. */
+@media (max-width: 860px) {
+  .call-video .call-local,
+  .call-video .call-screen-label {
+    bottom: 236px;
+  }
+}
+
+/* Very narrow windows: smaller buttons and card padding, so four still fit in a row. */
+@media (max-width: 420px) {
+  .call-screen {
+    padding: 10px;
+  }
+
+  .call-card {
+    padding: 22px 12px 24px;
+  }
+
+  .call-actions {
+    gap: 16px 4px;
+  }
+
+  .call-btn {
+    font-size: 11.5px;
+  }
+
+  .call-btn > svg {
+    padding: 14px;
+  }
+
+  .call-btn[data-size="sm"] > svg {
+    padding: 11px;
+  }
+}
+
+/* The call while the user is in a chat (CallBar.tsx): a bar above the panes. */
+.call-bar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 14px;
+}
+
+.call-bar-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 6px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.call-bar-main > svg {
+  flex-shrink: 0;
+}
+
+.call-bar-name {
+  min-width: 0;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.call-bar-status {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
+
+.call-bar-back {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding-left: 8px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.call-bar-main:hover .call-bar-back {
+  text-decoration-thickness: 2px;
+}
+
+.call-bar-btn {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--on-accent) 18%, transparent);
+  color: inherit;
+  cursor: pointer;
+}
+
+.call-bar-btn:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.call-bar-btn[data-on="true"] {
+  background: var(--on-accent);
+  color: var(--accent);
+}
+
+.call-bar-btn[data-tone="danger"] {
+  background: #e5484d;
+  color: #fff;
+}
+
+.call-bar-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.call-bar-main:focus-visible,
+.call-bar-btn:focus-visible {
+  outline: 2px solid var(--on-accent);
+  outline-offset: 1px;
+}
+
+/* Too narrow for the words: the bar itself still brings the call back. */
+@media (max-width: 520px) {
+  .call-bar-back {
+    display: none;
+  }
+}
+
+/* The peer's camera or screen while the call is in the bar: pressing it brings the call back. */
+.call-pip {
+  position: fixed;
+  top: 112px;
+  right: 22px;
+  z-index: 300;
+  width: min(240px, 34vw);
+  aspect-ratio: 16 / 10;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  background: #000;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+
+.call-pip-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 /* "Add a person": the contact picker over the call. */

@@ -620,7 +620,8 @@
     "addName": "Naam toevoegen",
     "viaAlias": "Vond je via @{{alias}}",
     "viaAliasNamed": "Heeft je gevonden via {{name}} (@{{alias}})",
-    "viaAliasShort": "via @{{alias}}"
+    "viaAliasShort": "via @{{alias}}",
+    "add": "Toevoegen aan contacten"
   },
   "group": {
     "info": "Groepsinfo",
@@ -858,7 +859,10 @@
         "vi": "Vietnamees",
         "zh": "Chinees (vereenvoudigd)",
         "ja": "Japans",
-        "ko": "Koreaans"
+        "ko": "Koreaans",
+        "bn": "Bengaals",
+        "bg": "Bulgaars",
+        "fi": "Fins"
       }
     },
     "about": {
@@ -1054,6 +1058,8 @@
     "accept": "Accepteren",
     "decline": "Weigeren",
     "end": "Beëindigen",
+    "chat": "Chat",
+    "backToCall": "Terug naar gesprek",
     "mute": "Dempen",
     "unmute": "Dempen opheffen",
     "start": "Spraakoproep",

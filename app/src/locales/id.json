@@ -611,7 +611,8 @@
     "addName": "Tambahkan nama",
     "viaAlias": "Menemukan Anda lewat @{{alias}}",
     "viaAliasNamed": "Menemukan Anda melalui {{name}} (@{{alias}})",
-    "viaAliasShort": "lewat @{{alias}}"
+    "viaAliasShort": "lewat @{{alias}}",
+    "add": "Tambahkan ke kontak"
   },
   "group": {
     "info": "Info grup",
@@ -844,7 +845,10 @@
         "vi": "Vietnam",
         "zh": "Tionghoa (Sederhana)",
         "ja": "Jepang",
-        "ko": "Korea"
+        "ko": "Korea",
+        "bn": "Bengali",
+        "bg": "Bulgaria",
+        "fi": "Finlandia"
       }
     },
     "about": {
@@ -1039,6 +1043,8 @@
     "accept": "Terima",
     "decline": "Tolak",
     "end": "Akhiri",
+    "chat": "Chat",
+    "backToCall": "Kembali ke panggilan",
     "mute": "Bisukan",
     "unmute": "Bunyikan",
     "start": "Panggilan suara",

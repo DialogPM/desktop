@@ -1,4 +1,5 @@
 import { BRAND_NAME } from "../../brand";
+import { CallBar } from "../calls/CallBar";
 import { CallScreen } from "../calls/CallScreen";
 import { GroupCallScreen } from "../calls/GroupCallScreen";
 import { StaleDeviceNudge } from "../settings/StaleDeviceNudge";
@@ -155,6 +156,7 @@ export function MainLayout() {
       <KtAlertBanner />
       <NewDeviceBanner />
       <UpdateBanner />
+      <CallBar />
       <div className="shell" style={mobile ? undefined : { ["--list-w" as string]: `${listWidth}px` }}>
         {content}
       </div>

@@ -1,6 +1,8 @@
 // Call quality on bad networks (1:1 and group calls):
 // - tuneAudioSdp: Opus in-band FEC on, and RED (RFC 2198, every packet also carries the previous
-//   one) preferred when both sides support it, so lost packets do not cut the voice;
+//   one) preferred when both sides support it, so lost packets do not cut the voice; Opus DTX
+//   asked for, so the other side stops sending full-rate packets while it is silent or muted
+//   (a phone's radio rests in the pauses; the listener hears comfort noise);
 // - prioritizeAudio: the voice gets the bandwidth first, video degrades before it;
 // - QualityMeter: packet loss / round trip from getStats, for the "weak connection" notice and
 //   the automatic camera stop of video calls.
@@ -36,14 +38,15 @@ function tuneAudioSection(section: string[]): string[] {
   const opus = payloadType(section, /^opus$/i);
   if (!opus) return section;
   const lines = [...section];
-  // Opus in-band forward error correction.
+  // Opus in-band forward error correction, and discontinuous transmission (what we ask the
+  // other side to send us: almost nothing while it is silent).
   const fmtp = lines.findIndex((l) => l.startsWith(`a=fmtp:${opus} `));
   if (fmtp >= 0) {
-    const params = lines[fmtp].slice(`a=fmtp:${opus} `.length).split(";").filter((p) => p && !/^useinbandfec=/i.test(p.trim()));
-    lines[fmtp] = `a=fmtp:${opus} ${[...params, "useinbandfec=1"].join(";")}`;
+    const params = lines[fmtp].slice(`a=fmtp:${opus} `.length).split(";").filter((p) => p && !/^(useinbandfec|usedtx)=/i.test(p.trim()));
+    lines[fmtp] = `a=fmtp:${opus} ${[...params, "useinbandfec=1", "usedtx=1"].join(";")}`;
   } else {
     const rtpmap = lines.findIndex((l) => l.startsWith(`a=rtpmap:${opus} `));
-    lines.splice(rtpmap + 1, 0, `a=fmtp:${opus} minptime=10;useinbandfec=1`);
+    lines.splice(rtpmap + 1, 0, `a=fmtp:${opus} minptime=10;useinbandfec=1;usedtx=1`);
   }
   // RED first in the codec list: the other side then sends redundant audio to us.
   const red = payloadType(lines, /^red$/i);

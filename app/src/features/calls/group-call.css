@@ -116,7 +116,7 @@
 .gcall-actions {
   margin: 0;
   padding: 16px 16px 22px;
-  gap: 36px;
+  width: auto;
 }
 
 .join-banner:disabled {

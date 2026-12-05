@@ -24,7 +24,7 @@ describe("tuneAudioSdp", () => {
   it("prefers RED and turns on Opus FEC in audio only", () => {
     const out = tuneAudioSdp(CHROME);
     expect(out).toContain("m=audio 9 UDP/TLS/RTP/SAVPF 63 111 9 0 8 13 110 126\r\n");
-    expect(out).toContain("a=fmtp:111 minptime=10;useinbandfec=1\r\n");
+    expect(out).toContain("a=fmtp:111 minptime=10;useinbandfec=1;usedtx=1\r\n");
     expect(out).toContain("m=video 9 UDP/TLS/RTP/SAVPF 96 97\r\n");
     expect(out.endsWith("\r\n")).toBe(true);
   });
@@ -33,7 +33,7 @@ describe("tuneAudioSdp", () => {
     const sdp = "v=0\nm=audio 9 RTP/SAVPF 111 63\na=rtpmap:111 opus/48000/2\na=rtpmap:63 red/48000/2\n";
     const out = tuneAudioSdp(sdp);
     expect(out).toContain("m=audio 9 RTP/SAVPF 63 111\n");
-    expect(out).toContain("a=rtpmap:111 opus/48000/2\na=fmtp:111 minptime=10;useinbandfec=1\n");
+    expect(out).toContain("a=rtpmap:111 opus/48000/2\na=fmtp:111 minptime=10;useinbandfec=1;usedtx=1\n");
     expect(out).toContain("a=rtpmap:63 red/48000/2\na=fmtp:63 111/111\n");
     const noOpus = "v=0\nm=audio 9 RTP/SAVPF 0\na=rtpmap:0 PCMU/8000\n";
     expect(tuneAudioSdp(noOpus)).toBe(noOpus);

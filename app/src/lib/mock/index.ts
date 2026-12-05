@@ -1381,10 +1381,13 @@ export const mockBackend: Backend = {
     const c = contactOf(req.account_id);
     c.local_name = req.name?.trim() || null;
     c.display_name = c.local_name ?? c.profile_name ?? c.number;
+    data().contacts.set(c.account_id, c);
     emit("contact_updated", clone(c));
     for (const cv of data().conversations.values()) {
       if (cv.peer_account_id === c.account_id) {
         cv.title = c.display_name;
+        // Naming someone (or saving them without a name) makes them a contact, as in the engine.
+        cv.peer_is_contact = true;
         refreshConversation(cv);
       }
     }

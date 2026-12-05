@@ -611,7 +611,8 @@
     "addName": "名前を追加",
     "viaAlias": "@{{alias}} 経由であなたを見つけました",
     "viaAliasNamed": "{{name}}（@{{alias}}）であなたを見つけました",
-    "viaAliasShort": "@{{alias}} 経由"
+    "viaAliasShort": "@{{alias}} 経由",
+    "add": "連絡先に追加"
   },
   "group": {
     "info": "グループ情報",
@@ -844,7 +845,10 @@
         "vi": "ベトナム語",
         "zh": "中国語（簡体字）",
         "ja": "日本語",
-        "ko": "韓国語"
+        "ko": "韓国語",
+        "bn": "ベンガル語",
+        "bg": "ブルガリア語",
+        "fi": "フィンランド語"
       }
     },
     "about": {
@@ -1039,6 +1043,8 @@
     "accept": "応答",
     "decline": "拒否",
     "end": "終了",
+    "chat": "チャット",
+    "backToCall": "通話に戻る",
     "mute": "ミュート",
     "unmute": "ミュート解除",
     "start": "音声通話",

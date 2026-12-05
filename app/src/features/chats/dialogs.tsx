@@ -14,7 +14,7 @@ import { api } from "../../lib/api";
 import { isMuted } from "../../lib/format";
 import type { Conversation } from "../../lib/types";
 import { attempt, loadMessages, notifyOk, openConversation, patchConversation, setBlocked } from "../../store/actions";
-import { getApp, setApp, upsertContact } from "../../store/app";
+import { getApp, setApp, upsertContact, upsertConversation } from "../../store/app";
 import { openExportChat } from "./exportDialog";
 import { RenameContactForm } from "./RenameContactForm";
 import { DISAPPEARING_OPTIONS } from "../../lib/messageText";
@@ -42,6 +42,33 @@ export async function openRenameContact(accountId: string) {
   if (!contact) return;
   upsertContact(contact);
   modals.open({ title: i18n.t("contact.rename"), children: <RenameContactForm contact={contact} />, size: 440 });
+}
+
+/**
+ * "Add to contacts": someone who wrote to us (or whom we found) is not a contact until we save
+ * them, and only contacts are offered when starting a new chat. Saving keeps their profile
+ * name; "Edit name" can give them our own name afterwards.
+ */
+async function addToContacts(conv: Conversation) {
+  const id = conv.peer_account_id;
+  if (!id) return;
+  const c = await attempt(() => api.renameContact({ account_id: id, name: null }));
+  if (!c) return;
+  upsertContact(c);
+  // The conversation says whether its peer is a contact (this menu item goes away).
+  const fresh = await api.getConversation({ conversation_id: conv.id }).catch(() => null);
+  upsertConversation(fresh ?? { ...conv, peer_is_contact: true });
+  notifyOk(i18n.t("contactCard.added"));
+}
+
+function addContactAction(conv: Conversation, t: TFunction): MenuAction {
+  return {
+    key: "addContact",
+    label: t("contact.add"),
+    icon: <Icon name="user" size={18} />,
+    hidden: !canRename(conv) || !!conv.bot || conv.peer_is_contact !== false,
+    onClick: () => void addToContacts(conv),
+  };
 }
 
 /** True when the conversation is a direct chat with someone else (a contact that can be renamed). */
@@ -236,6 +263,7 @@ export function listActions(conv: Conversation, t: TFunction): MenuAction[] {
   const muted = isMuted(conv);
   const group = conv.kind === "group";
   return [
+    addContactAction(conv, t),
     {
       key: "rename",
       label: t("contact.renameShort"),
@@ -321,6 +349,7 @@ export function headerActions(conv: Conversation, t: TFunction, blocked: boolean
       icon: <Icon name="info" size={18} />,
       onClick: () => setApp({ infoOpen: true }),
     },
+    addContactAction(conv, t),
     {
       key: "rename",
       label: t("contact.renameShort"),

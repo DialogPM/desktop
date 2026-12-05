@@ -620,7 +620,8 @@
     "addName": "Añadir un nombre",
     "viaAlias": "Te encontró mediante @{{alias}}",
     "viaAliasNamed": "Te encontró mediante {{name}} (@{{alias}})",
-    "viaAliasShort": "vía @{{alias}}"
+    "viaAliasShort": "vía @{{alias}}",
+    "add": "Añadir a contactos"
   },
   "group": {
     "info": "Info. del grupo",
@@ -858,7 +859,10 @@
         "vi": "Vietnamita",
         "zh": "Chino (simplificado)",
         "ja": "Japonés",
-        "ko": "Coreano"
+        "ko": "Coreano",
+        "bn": "Bengalí",
+        "bg": "Búlgaro",
+        "fi": "Finés"
       }
     },
     "about": {
@@ -1054,6 +1058,8 @@
     "accept": "Aceptar",
     "decline": "Rechazar",
     "end": "Colgar",
+    "chat": "Chat",
+    "backToCall": "Volver a la llamada",
     "mute": "Silenciar",
     "unmute": "Activar micrófono",
     "start": "Llamada de voz",

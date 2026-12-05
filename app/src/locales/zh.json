@@ -611,7 +611,8 @@
     "addName": "添加名称",
     "viaAlias": "通过 @{{alias}} 找到你",
     "viaAliasNamed": "通过 {{name}}（@{{alias}}）找到了你",
-    "viaAliasShort": "通过 @{{alias}}"
+    "viaAliasShort": "通过 @{{alias}}",
+    "add": "添加到联系人"
   },
   "group": {
     "info": "群组信息",
@@ -844,7 +845,10 @@
         "vi": "越南语",
         "zh": "简体中文",
         "ja": "日语",
-        "ko": "韩语"
+        "ko": "韩语",
+        "bn": "孟加拉语",
+        "bg": "保加利亚语",
+        "fi": "芬兰语"
       }
     },
     "about": {
@@ -1039,6 +1043,8 @@
     "accept": "接听",
     "decline": "拒绝",
     "end": "挂断",
+    "chat": "聊天",
+    "backToCall": "返回通话",
     "mute": "静音",
     "unmute": "取消静音",
     "start": "语音通话",

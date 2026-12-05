@@ -629,7 +629,8 @@
     "addName": "Adaugă un nume",
     "viaAlias": "Te-a găsit prin @{{alias}}",
     "viaAliasNamed": "Te-a găsit prin {{name}} (@{{alias}})",
-    "viaAliasShort": "prin @{{alias}}"
+    "viaAliasShort": "prin @{{alias}}",
+    "add": "Adaugă la contacte"
   },
   "group": {
     "info": "Informații grup",
@@ -872,7 +873,10 @@
         "vi": "Vietnameză",
         "zh": "Chineză (simplificată)",
         "ja": "Japoneză",
-        "ko": "Coreeană"
+        "ko": "Coreeană",
+        "bn": "Bengaleză",
+        "bg": "Bulgară",
+        "fi": "Finlandeză"
       }
     },
     "about": {
@@ -1069,6 +1073,8 @@
     "accept": "Răspunde",
     "decline": "Respinge",
     "end": "Închide",
+    "chat": "Chat",
+    "backToCall": "Înapoi la apel",
     "mute": "Fără sunet",
     "unmute": "Pornește microfonul",
     "start": "Apel vocal",

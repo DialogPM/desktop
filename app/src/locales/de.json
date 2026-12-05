@@ -620,7 +620,8 @@
     "addName": "Namen hinzufügen",
     "viaAlias": "Hat dich über @{{alias}} gefunden",
     "viaAliasNamed": "Hat dich über {{name}} (@{{alias}}) gefunden",
-    "viaAliasShort": "über @{{alias}}"
+    "viaAliasShort": "über @{{alias}}",
+    "add": "Zu Kontakten hinzufügen"
   },
   "group": {
     "info": "Gruppeninfo",
@@ -858,7 +859,10 @@
         "vi": "Vietnamesisch",
         "zh": "Chinesisch (vereinfacht)",
         "ja": "Japanisch",
-        "ko": "Koreanisch"
+        "ko": "Koreanisch",
+        "bn": "Bengalisch",
+        "bg": "Bulgarisch",
+        "fi": "Finnisch"
       }
     },
     "about": {
@@ -1054,6 +1058,8 @@
     "accept": "Annehmen",
     "decline": "Ablehnen",
     "end": "Beenden",
+    "chat": "Chat",
+    "backToCall": "Zurück zum Anruf",
     "mute": "Stummschalten",
     "unmute": "Stumm aus",
     "start": "Sprachanruf",

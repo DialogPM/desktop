@@ -611,7 +611,8 @@
     "addName": "Thêm tên",
     "viaAlias": "Đã tìm thấy bạn qua @{{alias}}",
     "viaAliasNamed": "Đã tìm thấy bạn qua {{name}} (@{{alias}})",
-    "viaAliasShort": "qua @{{alias}}"
+    "viaAliasShort": "qua @{{alias}}",
+    "add": "Thêm vào danh bạ"
   },
   "group": {
     "info": "Thông tin nhóm",
@@ -844,7 +845,10 @@
         "vi": "Tiếng Việt",
         "zh": "Tiếng Trung (Giản thể)",
         "ja": "Tiếng Nhật",
-        "ko": "Tiếng Hàn"
+        "ko": "Tiếng Hàn",
+        "bn": "Tiếng Bengal",
+        "bg": "Tiếng Bulgaria",
+        "fi": "Tiếng Phần Lan"
       }
     },
     "about": {
@@ -1039,6 +1043,8 @@
     "accept": "Chấp nhận",
     "decline": "Từ chối",
     "end": "Kết thúc",
+    "chat": "Trò chuyện",
+    "backToCall": "Quay lại cuộc gọi",
     "mute": "Tắt tiếng",
     "unmute": "Bật tiếng",
     "start": "Gọi thoại",

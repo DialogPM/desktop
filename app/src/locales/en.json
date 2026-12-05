@@ -620,7 +620,8 @@
     "addName": "Add a name",
     "viaAlias": "Found you through @{{alias}}",
     "viaAliasNamed": "Found you through {{name}} (@{{alias}})",
-    "viaAliasShort": "via @{{alias}}"
+    "viaAliasShort": "via @{{alias}}",
+    "add": "Add to contacts"
   },
   "group": {
     "info": "Group info",
@@ -858,7 +859,10 @@
         "vi": "Vietnamese",
         "zh": "Chinese (Simplified)",
         "ja": "Japanese",
-        "ko": "Korean"
+        "ko": "Korean",
+        "bn": "Bengali",
+        "bg": "Bulgarian",
+        "fi": "Finnish"
       }
     },
     "about": {
@@ -1054,6 +1058,8 @@
     "accept": "Accept",
     "decline": "Decline",
     "end": "End",
+    "chat": "Chat",
+    "backToCall": "Return to call",
     "mute": "Mute",
     "unmute": "Unmute",
     "start": "Voice call",

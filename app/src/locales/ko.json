@@ -611,7 +611,8 @@
     "addName": "이름 추가",
     "viaAlias": "@{{alias}}(으)로 나를 찾았습니다",
     "viaAliasNamed": "{{name}}(@{{alias}})을(를) 통해 나를 찾았습니다",
-    "viaAliasShort": "@{{alias}} 경유"
+    "viaAliasShort": "@{{alias}} 경유",
+    "add": "연락처에 추가"
   },
   "group": {
     "info": "그룹 정보",
@@ -844,7 +845,10 @@
         "vi": "베트남어",
         "zh": "중국어(간체)",
         "ja": "일본어",
-        "ko": "한국어"
+        "ko": "한국어",
+        "bn": "벵골어",
+        "bg": "불가리아어",
+        "fi": "핀란드어"
       }
     },
     "about": {
@@ -1039,6 +1043,8 @@
     "accept": "수락",
     "decline": "거절",
     "end": "종료",
+    "chat": "채팅",
+    "backToCall": "통화로 돌아가기",
     "mute": "음소거",
     "unmute": "음소거 해제",
     "start": "음성 통화",

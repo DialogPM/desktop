@@ -4,7 +4,7 @@
 // group conversation.
 
 import { Menu } from "@mantine/core";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "../../components/Icon";
 import { UserAvatar } from "../../components/UserAvatar";
@@ -30,18 +30,10 @@ import {
   type GroupCallUi,
   type GroupPeer,
 } from "../../store/groupCalls";
+import { openCallChat, useCallView } from "../../store/callView";
 import { StreamVideo } from "./CallScreen";
+import { useElapsed } from "./callStatus";
 import { VoiceFxButton } from "./VoiceFxButton";
-
-function useElapsed(since: number | null): number {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    if (!since) return;
-    const timer = window.setInterval(() => setNow(Date.now()), 500);
-    return () => window.clearInterval(timer);
-  }, [since]);
-  return since ? Math.max(0, now - since) : 0;
-}
 
 /** Shown for as long as anyone records, to everyone in the call. */
 function RecordingBar({ call }: { call: GroupCallUi }) {
@@ -197,8 +189,11 @@ export function GroupCallScreen() {
   const { t } = useTranslation();
   const call = useGroupCall((s) => s.call);
   const elapsed = useElapsed(call?.joinedAt ?? null);
+  const minimized = useCallView((s) => s.minimized);
   if (!call) return null;
   if (call.phase === "incoming") return <Incoming call={call} />;
+  // The user is in the group's chat: the call bar stands for this screen (CallBar.tsx).
+  if (minimized) return null;
   // Shared screens first: they take a row of their own.
   const peers = Object.values(call.peers).sort((a, b) => Number(b.screenOn) - Number(a.screenOn));
   const hasCamera = !!call.localStream && call.localStream.getVideoTracks().length > 0;
@@ -278,6 +273,10 @@ export function GroupCallScreen() {
           </button>
         )}
         <RecordButton call={call} />
+        <button type="button" className="call-btn" data-tone="soft" data-testid="call-chat" onClick={() => openCallChat(call.conversationId)} aria-label={t("call.chat")}>
+          <Icon name="chat" size={24} />
+          <span>{t("call.chat")}</span>
+        </button>
         <button type="button" className="call-btn" data-tone="danger" onClick={() => void leaveGroupCall()} aria-label={t("groupCall.leave")}>
           <Icon name="phone" size={26} style={{ transform: "rotate(135deg)" }} />
           <span>{t("groupCall.leave")}</span>

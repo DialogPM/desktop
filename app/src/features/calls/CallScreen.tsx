@@ -12,7 +12,6 @@ import { ContactPicker } from "../chats/ContactPicker";
 import { ConvOfficialBadge } from "../chats/ConvOfficialBadge";
 import { UserAvatar } from "../../components/UserAvatar";
 import { videoLayout } from "../../lib/callCamera";
-import { formatDuration } from "../../lib/format";
 import {
   ADD_MAX,
   acceptCall,
@@ -30,30 +29,9 @@ import {
   useCall,
   type CallState,
 } from "../../store/calls";
+import { openCallChat, useCallView } from "../../store/callView";
+import { statusText, useElapsed } from "./callStatus";
 import { VoiceFxButton } from "./VoiceFxButton";
-
-function useElapsed(since: number | null): number {
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    if (!since) return;
-    const timer = window.setInterval(() => setNow(Date.now()), 500);
-    return () => window.clearInterval(timer);
-  }, [since]);
-  return since ? Math.max(0, now - since) : 0;
-}
-
-function statusText(call: CallState, elapsed: number, t: (k: string) => string): string {
-  switch (call.phase) {
-    case "incoming":
-      return t(call.video ? "call.incomingVideo" : "call.incoming");
-    case "outgoing":
-      return call.ringing ? t("call.ringing") : t("call.calling");
-    case "connecting":
-      return t("call.connecting");
-    case "active":
-      return formatDuration(elapsed);
-  }
-}
 
 /** "Weak connection" notice of an active call (lib/callAudio.ts), and why our camera stopped. */
 function QualityNotice({ call }: { call: CallState }) {
@@ -223,6 +201,25 @@ function ScreenButton({ call, small }: { call: CallState; small?: boolean }) {
   );
 }
 
+/** Opens the conversation with the peer; the call goes on in the call bar (CallBar.tsx). */
+function ChatButton({ call, small }: { call: CallState; small?: boolean }) {
+  const { t } = useTranslation();
+  return (
+    <button
+      type="button"
+      className="call-btn"
+      data-tone="soft"
+      data-size={small ? "sm" : undefined}
+      data-testid="call-chat"
+      onClick={() => openCallChat(call.conversationId)}
+      aria-label={t("call.chat")}
+    >
+      <Icon name="chat" size={small ? 20 : 24} />
+      <span>{t("call.chat")}</span>
+    </button>
+  );
+}
+
 /** Asks the peer to share its screen. */
 function AskScreenButton({ call, small }: { call: CallState; small?: boolean }) {
   const { t } = useTranslation();
@@ -342,6 +339,7 @@ function VideoCall({ call, elapsed }: { call: CallState; elapsed: number }) {
         <ScreenButton call={call} />
         <AskScreenButton call={call} />
         <AddPersonButton call={call} />
+        <ChatButton call={call} />
         <EndButton />
       </div>
     </div>
@@ -352,8 +350,11 @@ export function CallScreen() {
   const { t } = useTranslation();
   const call = useCall((s) => s.call);
   const elapsed = useElapsed(call?.connectedAt ?? null);
+  const minimized = useCallView((s) => s.minimized);
   if (!call) return null;
   const incoming = call.phase === "incoming";
+  // The user is in the chat: the call bar stands for this screen (an incoming call always rings here).
+  if (minimized && !incoming) return null;
   // A shared screen (either side's) needs the full window too.
   if (videoLayout(call) && !incoming) return <VideoCall call={call} elapsed={elapsed} />;
 
@@ -400,6 +401,7 @@ export function CallScreen() {
         </div>
         {!incoming && (
           <div className="call-actions call-actions-secondary">
+            <ChatButton call={call} small />
             <ScreenButton call={call} small />
             <AskScreenButton call={call} small />
             <AddPersonButton call={call} small />

@@ -26,6 +26,9 @@ export const LANGUAGES = [
   { code: "zh", label: "简体中文" },
   { code: "ja", label: "日本語" },
   { code: "ko", label: "한국어" },
+  { code: "bn", label: "বাংলা" },
+  { code: "bg", label: "Български" },
+  { code: "fi", label: "Suomi" },
 ] as const;
 
 /** Languages written right to left: the whole window is mirrored (`dir` on <html>). */

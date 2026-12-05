@@ -483,6 +483,9 @@ export const MessageRow = memo(function MessageRow({ id, first, group, selecting
       data-selected={selected}
       data-highlight={highlighted}
       data-message-id={m.id}
+      // The reaction bar opens in a portal above the row: on the way to it the pointer leaves
+      // the row, and the buttons it hangs from must not go away with the hover.
+      data-actions-open={reactOpen || undefined}
       onClick={onRowClick}
       onContextMenu={(e) => {
         if (selecting) return;

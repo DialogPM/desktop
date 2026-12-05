@@ -7,7 +7,7 @@ folder holds the UI, which talks to the core only through
 `src/lib/backend.ts`.
 
 - **Stack:** React 19, TypeScript (strict), Vite, Mantine 9 (core, hooks, modals, notifications, dropzone), Zustand, i18next, react-virtuoso, react-leaflet, jsQR, qrcode.react, @tabler/icons-react (only for glyphs the design icon set lacks). Fonts are bundled with Fontsource (Plus Jakarta Sans, Figtree, JetBrains Mono) because the CSP only allows local fonts.
-- **Languages:** English, Română, Italiano. The default is the system language when it is one of these, otherwise English. The choice is saved in `localStorage`.
+- **Languages:** 23 — English, Română, Italiano, Deutsch, Español, Français, Português, Nederlands, Polski, Türkçe, Русский, Українська, العربية, فارسی, हिन्दी, Bahasa Indonesia, Tiếng Việt, 简体中文, 日本語, 한국어, বাংলা, Български, Suomi (`LANGUAGES` in `src/i18n.ts`, one `src/locales/<code>.json` each). The default is the system language when it is one of these, otherwise English. The choice is saved in `localStorage`.
 - **Appearance:** two visual styles from `docs/design/ChatApp-Premium.dc.html` (A "classic warm" and B "floating panels"), each light, dark or automatic. Saved in `localStorage` (`lib/appearance.ts`) and applied as `data-direction` / `data-theme` on `<html>`; the design tokens live in `src/styles/tokens.css`.
 - **Layouts:** desktop split view (chat list | conversation | info panel). Below 768 px it switches to a single pane with back navigation, bottom action sheets, long-press menus and safe-area insets.
 

@@ -620,7 +620,8 @@
     "addName": "Ad ekle",
     "viaAlias": "Sizi @{{alias}} üzerinden buldu",
     "viaAliasNamed": "Sizi {{name}} (@{{alias}}) üzerinden buldu",
-    "viaAliasShort": "@{{alias}} üzerinden"
+    "viaAliasShort": "@{{alias}} üzerinden",
+    "add": "Kişilere ekle"
   },
   "group": {
     "info": "Grup bilgisi",
@@ -858,7 +859,10 @@
         "vi": "Vietnamca",
         "zh": "Çince (Basitleştirilmiş)",
         "ja": "Japonca",
-        "ko": "Korece"
+        "ko": "Korece",
+        "bn": "Bengalce",
+        "bg": "Bulgarca",
+        "fi": "Fince"
       }
     },
     "about": {
@@ -1054,6 +1058,8 @@
     "accept": "Kabul et",
     "decline": "Reddet",
     "end": "Bitir",
+    "chat": "Sohbet",
+    "backToCall": "Aramaya dön",
     "mute": "Sessize al",
     "unmute": "Sesi aç",
     "start": "Sesli arama",

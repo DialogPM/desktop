@@ -447,6 +447,12 @@ mark {
   }
 }
 
+/* While the reaction bar is open the buttons stay, whether or not the row is still hovered:
+   hidden, the bar would lose its anchor and close before the pointer reaches it. */
+.msg-row[data-actions-open] .bubble-actions {
+  display: flex;
+}
+
 .bubble-actions .icon-btn {
   width: 28px;
   height: 28px;
