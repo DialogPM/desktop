@@ -151,3 +151,56 @@ html[data-direction="B"] .lookup {
   width: 18px;
   text-align: center;
 }
+
+/* Key transparency alert: what happened and what to do (KeyTransparency.tsx). */
+
+.kt-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  /* The banner it opens from centers and colors its text. */
+  text-align: start;
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.kt-h {
+  margin: 6px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.kt-p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.kt-kind::first-letter {
+  text-transform: uppercase;
+}
+
+.kt-kind {
+  display: inline-block;
+}
+
+.kt-dialog .list-card-sub {
+  display: block;
+}
+
+.kt-dialog button.list-card-row:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.kt-foot {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.kt-foot > .hint {
+  flex: 1;
+  font-size: 12.5px;
+}

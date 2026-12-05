@@ -5,6 +5,7 @@ import { BRAND_NAME } from "../../brand";
 import type { Backend, EventName, Unlisten } from "../api";
 import type { EventPayloads, GroupCallInfo } from "../backend";
 import type {
+  KtAlert,
   Alias,
   AliasList,
   AccountInfo,
@@ -75,6 +76,36 @@ let timers: number[] = [];
 let mockTemporary = false;
 /** Earlier versions of edited messages (see getEditHistory). */
 const editHistory: Record<string, { text: string; at: number }[]> = {};
+
+/** Key transparency alerts of the preview: "?kt=<kind>" (see KtAlert), or "?kt=false-fork". */
+let ktAlerts: KtAlert[] | null = null;
+
+function ktScenario(): string | null {
+  try {
+    return new URLSearchParams(window.location.search).get("kt");
+  } catch {
+    return null;
+  }
+}
+
+function mockKtAlerts(): KtAlert[] {
+  if (ktAlerts) return ktAlerts;
+  const scenario = ktScenario();
+  if (!scenario) return (ktAlerts = []);
+  const kind = (scenario === "false-fork" ? "fork" : scenario) as KtAlert["kind"];
+  const named = kind === "split_view" || kind === "key_mismatch";
+  const head = (tree_size: number) => ({ tree_size, root_hash: "", timestamp: 0, signature: "" });
+  ktAlerts = [
+    {
+      kind,
+      account_id: named ? ([...data().contacts.keys()][0] ?? null) : null,
+      detail: "",
+      at: Date.now() - 3 * 3600_000,
+      evidence: kind === "fork" || kind === "split_view" ? { ours: head(127), theirs: head(132) } : undefined,
+    },
+  ];
+  return ktAlerts;
+}
 
 function readSession(): boolean {
   try {
@@ -1260,7 +1291,7 @@ export const mockBackend: Backend = {
   },
   async ktStatus() {
     await latency();
-    return { enabled: true, tree_size: 42, checked_at: Date.now(), own_status: "verified", monitored: 42, alerts: [] };
+    return { enabled: true, tree_size: 132, checked_at: Date.now(), own_status: "verified", monitored: 132, alerts: mockKtAlerts() };
   },
   async ktContactStatus(req) {
     await latency();
@@ -1268,10 +1299,16 @@ export const mockBackend: Backend = {
   },
   async ktCheckNow() {
     await latency();
+    // "?kt=false-fork": the server proves the two heads consistent and the alert is withdrawn.
+    if (ktScenario() === "false-fork" && ktAlerts?.length) {
+      ktAlerts = [];
+      emit("kt_alerts", []);
+    }
     return mockBackend.ktStatus();
   },
   async ktDismissAlerts() {
     await latency();
+    ktAlerts = [];
     emit("kt_alerts", []);
   },
 
