@@ -57,7 +57,8 @@
     "assistant_unreachable": "Tekoälypalvelu ei vastannut.",
     "assistant_bad_url": "Anna kelvollinen osoite, joka alkaa https://",
     "not_supported": "Tämä ei ole vielä käytettävissä tässä versiossa.",
-    "invalid": "Tarkista syöttämäsi tiedot ja yritä uudelleen."
+    "invalid": "Tarkista syöttämäsi tiedot ja yritä uudelleen.",
+    "keystore_unavailable": "Salasanaa ei voi muistaa: tässä järjestelmässä ei ole avainsäilöpalvelua, jossa avain pysyisi turvassa. Mitään ei tallennettu."
   },
   "connection": {
     "connecting": "Yhdistetään…",
@@ -724,7 +725,7 @@
       "server": "Palvelin",
       "phone": "Puhelinnumero",
       "phoneHint": "Antaa ihmisten, joiden osoitekirjassa numerosi on, löytää sinut. Numeroasi ei koskaan näytetä muille.",
-      "phoneUnsupported": "Tämä palvelin ei tue löytämistä puhelinnumerolla.",
+      "phoneUnsupported": "Vahvistus tekstiviestillä ei ole tällä hetkellä käytettävissä.",
       "phoneNumber": "Puhelinnumero",
       "sendCode": "Lähetä koodi",
       "code": "Vahvistuskoodi",
@@ -1266,12 +1267,13 @@
     "remember": "Muista salasana tällä laitteella",
     "rememberHint": "Avaa tämän tilin käynnistyksessä kysymättä salasanaa.",
     "warnTitle": "Muistetaanko salasana tällä laitteella?",
-    "warnBody": "Keskustelujesi avain tallennetaan tälle laitteelle salaamattomana. Kuka tahansa, jolla on pääsy tämän laitteen tiedostoihin, voi lukea viestisi ilman salasanaa. Tämä ei korvaa 24 sanan palautuslausettasi: pidä se tallessa, se on ainoa tapa saada tili takaisin, jos unohdat salasanan.",
+    "warnBody": "Keskustelujesi avain tallennetaan tämän laitteen järjestelmän avainsäilöön. Kuka tahansa, joka voi käyttää tätä laitetta sen ollessa lukitsematta, tai käyttäjätililläsi toimiva ohjelma voi silloin lukea viestisi ilman salasanaa. Tämä ei korvaa 24 sanan palautuslausetta: säilytä se turvassa, se on ainoa tapa saada tili takaisin, jos unohdat salasanan.",
     "warnConfirm": "Ymmärrän, muista se",
     "enableLead": "Ota tämä käyttöön vahvistamalla tilisi salasana.",
     "enabled": "Salasana muistetaan tällä laitteella",
     "disabled": "Salasanaa kysytään taas käynnistyksessä",
-    "hintOn": "Tämä tili avautuu käynnistyksessä ilman salasanaa. Kuka tahansa, jolla on tämän laitteen tiedostot, voi lukea viestisi.",
+    "hintOn": "Tämä tili avautuu käynnistettäessä ilman salasanaa. Avain säilytetään järjestelmän avainsäilössä; kuka tahansa, joka voi käyttää tätä laitetta sen ollessa lukitsematta, voi lukea viestisi.",
+    "hintLegacy": "Tämä tili avautuu käynnistettäessä ilman salasanaa. Avain on yhä tallennettuna tiedostoon suojaamattomana, koska tässä järjestelmässä ei ole avainsäilöpalvelua. Se siirretään järjestelmän avainsäilöön heti, kun sellainen on käytettävissä.",
     "hintOff": "Pois: salasana kysytään joka kerta, kun sovellus käynnistyy (suositus)."
   },
   "dataLock": {

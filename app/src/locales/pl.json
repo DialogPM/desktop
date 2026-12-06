@@ -57,7 +57,8 @@
     "assistant_unreachable": "Dostawca AI nie odpowiedział.",
     "assistant_bad_url": "Wpisz poprawny adres zaczynający się od https://",
     "not_supported": "Ta funkcja nie jest jeszcze dostępna w tej wersji.",
-    "invalid": "Sprawdź wprowadzone dane i spróbuj ponownie."
+    "invalid": "Sprawdź wprowadzone dane i spróbuj ponownie.",
+    "keystore_unavailable": "Nie można zapamiętać hasła: ten system nie ma usługi magazynu kluczy, w której klucz byłby bezpieczny. Nic nie zostało zapisane."
   },
   "connection": {
     "connecting": "Łączenie…",
@@ -746,7 +747,7 @@
       "server": "Serwer",
       "phone": "Numer telefonu",
       "phoneHint": "Pozwala osobom, które mają twój numer w książce adresowej, cię znaleźć. Twój numer nigdy nie jest pokazywany innym.",
-      "phoneUnsupported": "Ten serwer nie obsługuje wyszukiwania po numerze telefonu.",
+      "phoneUnsupported": "Weryfikacja przez SMS jest obecnie niedostępna.",
       "phoneNumber": "Numer telefonu",
       "sendCode": "Wyślij kod",
       "code": "Kod weryfikacyjny",
@@ -1296,12 +1297,13 @@
     "remember": "Zapamiętaj hasło na tym urządzeniu",
     "rememberHint": "Otwiera to konto przy uruchomieniu bez pytania o hasło.",
     "warnTitle": "Zapamiętać hasło na tym urządzeniu?",
-    "warnBody": "Klucz twoich czatów zostanie zapisany na tym urządzeniu w postaci jawnej. Każdy z dostępem do plików tego urządzenia może przeczytać twoje wiadomości bez hasła. Nie zastępuje to 24-wyrazowej frazy odzyskiwania: przechowuj ją bezpiecznie, to jedyny sposób na odzyskanie konta, jeśli zapomnisz hasła.",
+    "warnBody": "Klucz Twoich rozmów zostanie zapisany w systemowym magazynie kluczy na tym urządzeniu. Każdy, kto może korzystać z tego urządzenia, gdy jest odblokowane, albo program działający na Twoim koncie użytkownika, będzie mógł czytać Twoje wiadomości bez hasła. To nie zastępuje 24-wyrazowej frazy odzyskiwania: przechowuj ją bezpiecznie, to jedyny sposób na odzyskanie konta, jeśli zapomnisz hasła.",
     "warnConfirm": "Rozumiem, zapamiętaj",
     "enableLead": "Potwierdź hasło do konta, aby to włączyć.",
     "enabled": "Hasło jest zapamiętane na tym urządzeniu",
     "disabled": "Hasło będzie ponownie wymagane przy uruchomieniu",
-    "hintOn": "To konto otwiera się przy uruchomieniu bez hasła. Każdy z dostępem do plików tego urządzenia może przeczytać twoje wiadomości.",
+    "hintOn": "To konto otwiera się przy starcie bez hasła. Klucz jest przechowywany w systemowym magazynie kluczy; każdy, kto może korzystać z tego urządzenia, gdy jest odblokowane, może czytać Twoje wiadomości.",
+    "hintLegacy": "To konto otwiera się przy starcie bez hasła. Klucz nadal jest zapisany w pliku, bez ochrony, ponieważ ten system nie ma usługi magazynu kluczy. Zostanie przeniesiony do systemowego magazynu kluczy, gdy tylko będzie dostępny.",
     "hintOff": "Wył.: hasło jest wymagane przy każdym uruchomieniu aplikacji (zalecane)."
   },
   "dataLock": {

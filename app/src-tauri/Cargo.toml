@@ -4,6 +4,7 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 description = "Dialog — end-to-end encrypted messenger"
+publish = false
 
 [lib]
 name = "chatapp_lib"
@@ -37,12 +38,18 @@ mime_guess = "2"
 rodio = { version = "0.22", default-features = false, features = ["playback"] }
 sentry = { version = "0.49.3", default-features = false, features = ["backtrace", "contexts", "panic", "reqwest", "rustls"] }
 rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+# The system keyring as the core's secret store (src/keystore.rs): only the database key of an
+# account with "remember the password on this computer" on goes there.
+async-trait = "0.1"
+tokio = { version = "1", features = ["sync"] }
 
 [features]
 # Serve the bundled frontend (set automatically by `tauri build`).
 custom-protocol = ["tauri/custom-protocol"]
 
 [target.'cfg(target_os = "linux")'.dependencies]
+# Secret Service over D-Bus in pure Rust (zbus): no libdbus needed to build or run.
+keyring = { version = "3", default-features = false, features = ["async-secret-service", "tokio", "crypto-rust"] }
 # Same version Tauri/wry use: enables microphone/camera capture in WebKitGTK.
 webkit2gtk = "2.0"
 
@@ -52,11 +59,15 @@ user-idle = "0.6"
 
 # Native notifications and the Dock badge permission (src/mac_notify.rs).
 [target.'cfg(target_os = "macos")'.dependencies]
+keyring = { version = "3", default-features = false, features = ["apple-native"] }
 objc2 = "0.6"
 block2 = "0.6"
-tokio = { version = "1", features = ["sync"] }
 objc2-foundation = { version = "0.3", features = ["NSString", "NSUUID", "NSBundle"] }
 objc2-user-notifications = { version = "0.3", default-features = false, features = ["std", "bitflags", "block2", "UNNotification", "UNNotificationContent", "UNNotificationRequest", "UNNotificationSettings", "UNNotificationTrigger", "UNUserNotificationCenter", "UNNotificationResponse"] }
 
+[target.'cfg(target_os = "windows")'.dependencies]
+keyring = { version = "3", default-features = false, features = ["windows-native"] }
+
 [dev-dependencies]
 tempfile = "3.27.0"
+tokio = { version = "1", features = ["rt", "sync"] }

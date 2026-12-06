@@ -57,7 +57,8 @@
     "assistant_unreachable": "Der KI-Anbieter hat nicht geantwortet.",
     "assistant_bad_url": "Gib eine gültige Adresse ein, die mit https:// beginnt",
     "not_supported": "Das ist in dieser Version noch nicht verfügbar.",
-    "invalid": "Überprüfe deine Eingaben und versuche es erneut."
+    "invalid": "Überprüfe deine Eingaben und versuche es erneut.",
+    "keystore_unavailable": "Das Passwort kann nicht gemerkt werden: Dieses System hat keinen Schlüsselspeicherdienst, in dem der Schlüssel sicher aufbewahrt werden kann. Es wurde nichts gespeichert."
   },
   "connection": {
     "connecting": "Verbinden…",
@@ -724,7 +725,7 @@
       "server": "Server",
       "phone": "Telefonnummer",
       "phoneHint": "Ermöglicht es Personen, die deine Nummer in ihrem Adressbuch haben, dich zu finden. Deine Nummer wird anderen nie angezeigt.",
-      "phoneUnsupported": "Dieser Server unterstützt keine Suche über Telefonnummern.",
+      "phoneUnsupported": "Die Bestätigung per SMS ist derzeit nicht verfügbar.",
       "phoneNumber": "Telefonnummer",
       "sendCode": "Code senden",
       "code": "Bestätigungscode",
@@ -1266,12 +1267,13 @@
     "remember": "Passwort auf diesem Gerät merken",
     "rememberHint": "Öffnet dieses Konto beim Start, ohne nach dem Passwort zu fragen.",
     "warnTitle": "Passwort auf diesem Gerät merken?",
-    "warnBody": "Der Schlüssel deiner Chats wird unverschlüsselt auf diesem Gerät gespeichert. Jeder mit Zugriff auf die Dateien dieses Geräts kann deine Nachrichten ohne Passwort lesen. Das ersetzt nicht deine 24-Wörter-Wiederherstellungsphrase: Bewahre sie sicher auf, sie ist der einzige Weg, das Konto zurückzubekommen, wenn du das Passwort vergisst.",
+    "warnBody": "Der Schlüssel deiner Chats wird im Schlüsselspeicher des Systems auf diesem Gerät gespeichert. Jeder, der dieses Gerät im entsperrten Zustand benutzen kann, oder ein Programm, das unter deinem Benutzerkonto läuft, kann dann deine Nachrichten ohne Passwort lesen. Das ersetzt nicht deine Wiederherstellungsphrase aus 24 Wörtern: Bewahre sie sicher auf, sie ist der einzige Weg, das Konto zurückzubekommen, wenn du das Passwort vergisst.",
     "warnConfirm": "Verstanden, merken",
     "enableLead": "Bestätige dein Kontopasswort, um dies zu aktivieren.",
     "enabled": "Das Passwort ist auf diesem Gerät gespeichert",
     "disabled": "Das Passwort wird beim Start wieder abgefragt",
-    "hintOn": "Dieses Konto öffnet sich beim Start ohne Passwort. Jeder mit Zugriff auf die Dateien dieses Geräts kann deine Nachrichten lesen.",
+    "hintOn": "Dieses Konto öffnet sich beim Start ohne Passwort. Der Schlüssel liegt im Schlüsselspeicher des Systems; jeder, der dieses Gerät im entsperrten Zustand benutzen kann, kann deine Nachrichten lesen.",
+    "hintLegacy": "Dieses Konto öffnet sich beim Start ohne Passwort. Der Schlüssel liegt noch ungeschützt in einer Datei, weil dieses System keinen Schlüsselspeicherdienst hat. Er wird in den Schlüsselspeicher des Systems verschoben, sobald einer verfügbar ist.",
     "hintOff": "Aus: Das Passwort wird bei jedem Start der App abgefragt (empfohlen)."
   },
   "dataLock": {

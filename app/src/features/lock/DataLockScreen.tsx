@@ -8,7 +8,7 @@ import i18n from "../../i18n";
 import { api } from "../../lib/api";
 import { parseError } from "../../lib/backend";
 import { initAppLock } from "../../lib/appLock";
-import { errorText, loadSession } from "../../store/actions";
+import { errorText, loadSession, notifyError } from "../../store/actions";
 import { setApp } from "../../store/app";
 import { confirmLogout } from "../settings/logoutDialog";
 import { RememberPasswordCheck } from "./RememberPassword";
@@ -33,7 +33,8 @@ export function DataLockScreen({ mode }: { mode: "unlock" | "protect" }) {
       if (mode === "unlock") await api.unlock({ password });
       else await api.protectLocalData({ password });
       // "Remember the password on this computer": the password just entered is the proof.
-      if (remember) await api.setAutoUnlock({ enabled: true, password }).catch((e) => console.error("auto unlock", e));
+      // The data is open either way; a failed save (no system keyring) is said, not hidden.
+      if (remember) await api.setAutoUnlock({ enabled: true, password }).catch(notifyError);
       const appState = await api.getState();
       // The password was just entered: the app lock must not ask for it again now.
       initAppLock(appState.account?.account_id, false);

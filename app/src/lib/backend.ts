@@ -135,7 +135,8 @@ export const backend = {
   protectLocalData: (req: { password: string }) => call<void>("protect_local_data", req),
   /**
    * "Remember the password on this device" (opt-in, per profile): on, the database key is kept
-   * on disk and the account opens at startup without the password (proof: the password).
+   * in the system keyring and the account opens at startup without the password (proof: the
+   * password). "keystore_unavailable" when the system has none: nothing is saved.
    */
   setAutoUnlock: (req: { enabled: boolean; password?: string }) => call<void>("set_auto_unlock", req),
   /**

@@ -57,7 +57,8 @@
     "assistant_unreachable": "O provedor de IA não respondeu.",
     "assistant_bad_url": "Insira um endereço válido que comece com https://",
     "not_supported": "Ainda não está disponível nesta versão.",
-    "invalid": "Confira o que você preencheu e tente novamente."
+    "invalid": "Confira o que você preencheu e tente novamente.",
+    "keystore_unavailable": "Não é possível memorizar a palavra-passe: este sistema não tem um serviço de armazenamento de chaves para guardar a chave em segurança. Nada foi guardado."
   },
   "connection": {
     "connecting": "Conectando…",
@@ -724,7 +725,7 @@
       "server": "Servidor",
       "phone": "Número de telefone",
       "phoneHint": "Permite que pessoas que têm seu número na agenda encontrem você. Seu número nunca é mostrado a outras pessoas.",
-      "phoneUnsupported": "Este servidor não permite encontrar contas por número de telefone.",
+      "phoneUnsupported": "A verificação por SMS não está disponível de momento.",
       "phoneNumber": "Número de telefone",
       "sendCode": "Enviar código",
       "code": "Código de verificação",
@@ -1266,12 +1267,13 @@
     "remember": "Lembrar a senha neste dispositivo",
     "rememberHint": "Abre esta conta ao iniciar sem pedir a senha.",
     "warnTitle": "Lembrar a senha neste dispositivo?",
-    "warnBody": "A chave das suas conversas será armazenada neste dispositivo sem proteção. Qualquer pessoa com acesso aos arquivos deste dispositivo pode ler suas mensagens, sem senha. Isso não substitui sua frase de recuperação de 24 palavras: guarde-a em segurança, ela é a única forma de recuperar a conta se você esquecer a senha.",
+    "warnBody": "A chave das suas conversas será guardada no armazenamento de chaves do sistema deste dispositivo. Qualquer pessoa que possa usar este dispositivo enquanto estiver desbloqueado, ou um programa em execução na sua conta de utilizador, poderá ler as suas mensagens sem a palavra-passe. Isto não substitui a sua frase de recuperação de 24 palavras: guarde-a em segurança, é a única forma de recuperar a conta se esquecer a palavra-passe.",
     "warnConfirm": "Entendi, lembrar",
     "enableLead": "Confirme a senha da sua conta para ativar isto.",
     "enabled": "A senha está salva neste dispositivo",
     "disabled": "A senha será pedida novamente ao iniciar",
-    "hintOn": "Esta conta abre ao iniciar sem a senha. Qualquer pessoa com os arquivos deste dispositivo pode ler suas mensagens.",
+    "hintOn": "Esta conta abre ao iniciar sem a palavra-passe. A chave fica no armazenamento de chaves do sistema; qualquer pessoa que possa usar este dispositivo enquanto estiver desbloqueado pode ler as suas mensagens.",
+    "hintLegacy": "Esta conta abre ao iniciar sem a palavra-passe. A chave ainda está guardada num ficheiro, sem proteção, porque este sistema não tem um serviço de armazenamento de chaves. Será movida para o armazenamento de chaves do sistema assim que houver um disponível.",
     "hintOff": "Desativado: a senha é pedida sempre que o app é iniciado (recomendado)."
   },
   "dataLock": {

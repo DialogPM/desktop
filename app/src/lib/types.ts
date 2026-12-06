@@ -40,6 +40,8 @@ export interface AppState {
   local_protected: boolean;
   /** "Remember the password on this device" is on: the data opens at startup without it. */
   auto_unlock?: boolean;
+  /** Its saved key is still the file of an older version, in clear (no system keyring took it over yet). */
+  auto_unlock_plain?: boolean;
 }
 
 export interface RegisterResult {

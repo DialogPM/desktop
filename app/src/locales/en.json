@@ -57,7 +57,8 @@
     "assistant_unreachable": "The AI provider did not answer.",
     "assistant_bad_url": "Enter a valid address that starts with https://",
     "not_supported": "This is not available in this version yet.",
-    "invalid": "Check what you entered and try again."
+    "invalid": "Check what you entered and try again.",
+    "keystore_unavailable": "The password can't be remembered: this system has no keystore service to keep the key safely. Nothing was saved."
   },
   "connection": {
     "connecting": "Connecting…",
@@ -724,7 +725,7 @@
       "server": "Server",
       "phone": "Phone number",
       "phoneHint": "Lets people who have your number in their address book find you. Your number is never shown to others.",
-      "phoneUnsupported": "This server does not support phone number discovery.",
+      "phoneUnsupported": "Verification by SMS is not available at the moment.",
       "phoneNumber": "Phone number",
       "sendCode": "Send code",
       "code": "Verification code",
@@ -1266,12 +1267,13 @@
     "remember": "Remember the password on this device",
     "rememberHint": "Opens this account at startup without asking for the password.",
     "warnTitle": "Remember the password on this device?",
-    "warnBody": "The key of your chats will be stored on this device in clear. Anyone with access to this device's files can read your messages, without a password. This does not replace your 24-word recovery phrase: keep it safe, it is the only way to get the account back if you forget the password.",
+    "warnBody": "The key of your chats will be saved in this device's system keystore. Anyone who can use this device while it is unlocked, or a program running under your user account, can then read your messages without the password. This does not replace your 24-word recovery phrase: keep it safe, it is the only way to get the account back if you forget the password.",
     "warnConfirm": "I understand, remember it",
     "enableLead": "Confirm your account password to turn this on.",
     "enabled": "The password is remembered on this device",
     "disabled": "The password will be asked again at startup",
-    "hintOn": "This account opens at startup without the password. Anyone with this device's files can read your messages.",
+    "hintOn": "This account opens at startup without the password. The key is kept in the system keystore; anyone who can use this device while it is unlocked can read your messages.",
+    "hintLegacy": "This account opens at startup without the password. The key is still stored in a file, unprotected, because this system has no keystore service. It moves to the system keystore as soon as one is available.",
     "hintOff": "Off: the password is asked every time the app starts (recommended)."
   },
   "dataLock": {

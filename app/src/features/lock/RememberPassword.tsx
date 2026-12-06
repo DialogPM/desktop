@@ -1,6 +1,6 @@
 // "Remember the password on this computer": opt-in, per account (chat-core local_lock.rs). On,
-// the key of the local data is kept on disk and the account opens at startup without the
-// password. Turning it on shows the warning once and needs the password as proof.
+// the key of the local data is kept in the system keyring (Keychain, Credential Manager, Secret
+// Service; src-tauri/src/keystore.rs) and the account opens at startup without the password. Turning it on shows the warning once and needs the password as proof.
 
 import { Text } from "@mantine/core";
 import { modals } from "@mantine/modals";
@@ -12,7 +12,7 @@ import { api, parseError } from "../../lib/api";
 import { errorText, notifyOk } from "../../store/actions";
 import { setApp } from "../../store/app";
 
-/** The warning (anyone with the files can read the messages; not a replacement for the 24 words). */
+/** The warning (whoever uses this unlocked computer can read the messages; not a replacement for the 24 words). */
 export function confirmRememberPassword(zIndex?: number): Promise<boolean> {
   const t = i18n.t.bind(i18n);
   return new Promise((resolve) => {
