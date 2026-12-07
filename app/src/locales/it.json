@@ -57,7 +57,8 @@
     "assistant_unreachable": "Il fornitore IA non ha risposto.",
     "assistant_bad_url": "Inserisci un indirizzo valido che inizi con https://",
     "not_supported": "Non è ancora disponibile in questa versione.",
-    "invalid": "Controlla i dati inseriti e riprova."
+    "invalid": "Controlla i dati inseriti e riprova.",
+    "keystore_unavailable": "Impossibile ricordare la password: questo sistema non ha un servizio di archiviazione delle chiavi in cui conservare la chiave in sicurezza. Non è stato salvato nulla."
   },
   "connection": {
     "connecting": "Connessione in corso…",
@@ -735,7 +736,7 @@
       "server": "Server",
       "phone": "Numero di telefono",
       "phoneHint": "Permette a chi ha il tuo numero in rubrica di trovarti. Il tuo numero non viene mai mostrato agli altri.",
-      "phoneUnsupported": "Questo server non supporta la ricerca tramite numero di telefono.",
+      "phoneUnsupported": "La verifica tramite SMS non è disponibile al momento.",
       "phoneNumber": "Numero di telefono",
       "sendCode": "Invia codice",
       "code": "Codice di verifica",
@@ -1278,12 +1279,13 @@
     "remember": "Ricorda la password su questo dispositivo",
     "rememberHint": "L'account si apre all'avvio senza chiedere la password.",
     "warnTitle": "Ricordare la password su questo dispositivo?",
-    "warnBody": "La chiave delle tue chat verrà salvata in chiaro su questo dispositivo. Chiunque abbia accesso ai file del dispositivo può leggere i tuoi messaggi, senza password. Questa opzione non sostituisce la frase di recupero di 24 parole: conservala al sicuro, è l'unico modo per recuperare l'account se dimentichi la password.",
+    "warnBody": "La chiave delle tue chat verrà salvata nell'archivio chiavi di sistema di questo dispositivo. Chiunque possa usare il dispositivo mentre è sbloccato, o un programma in esecuzione con il tuo account utente, potrà leggere i tuoi messaggi senza password. Questo non sostituisce la frase di recupero di 24 parole: conservala al sicuro, è l'unico modo per recuperare l'account se dimentichi la password.",
     "warnConfirm": "Ho capito, ricordala",
     "enableLead": "Conferma la password dell'account per attivare l'opzione.",
     "enabled": "La password è ricordata su questo dispositivo",
     "disabled": "La password verrà chiesta di nuovo all'avvio",
-    "hintOn": "L'account si apre all'avvio senza password. Chiunque abbia i file del dispositivo può leggere i tuoi messaggi.",
+    "hintOn": "Questo account si apre all'avvio senza password. La chiave è conservata nell'archivio chiavi di sistema; chiunque possa usare il dispositivo mentre è sbloccato può leggere i tuoi messaggi.",
+    "hintLegacy": "Questo account si apre all'avvio senza password. La chiave è ancora salvata in un file, non protetta, perché questo sistema non ha un servizio di archiviazione delle chiavi. Verrà spostata nell'archivio chiavi di sistema appena ce ne sarà uno disponibile.",
     "hintOff": "Spento: la password viene chiesta a ogni avvio dell'app (consigliato)."
   },
   "dataLock": {

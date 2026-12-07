@@ -3,6 +3,8 @@
 mod attention;
 mod badge;
 mod idle;
+#[cfg(any(target_os = "macos", target_os = "windows", target_os = "linux"))]
+mod keystore;
 mod links;
 #[cfg(target_os = "macos")]
 mod mac_notify;
@@ -315,11 +317,19 @@ pub fn run() {
             }
             // Starts on the start screen (a blank profile); the accounts on this computer are
             // opened from there with their password (profiles.rs).
-            let profiles = profiles::Profiles::start(
+            // The system keyring holds one thing: the key of an account whose "remember the
+            // password on this computer" is on (keystore.rs). Mobile builds of this shell have
+            // none (the mobile app is the Flutter one).
+            #[cfg(any(target_os = "macos", target_os = "windows", target_os = "linux"))]
+            let secrets: chat_core::secrets::Secrets = Some(Arc::new(keystore::SystemKeyring::new(app.config().identifier.clone())));
+            #[cfg(not(any(target_os = "macos", target_os = "windows", target_os = "linux")))]
+            let secrets: chat_core::secrets::Secrets = None;
+            let profiles = profiles::Profiles::start_with_secrets(
                 data_dir,
                 default_server_url(),
                 platform().to_string(),
                 Arc::new(TauriEvents(app.handle().clone())),
+                secrets,
             )?;
             app.manage(profiles);
             idle::spawn(app.handle().clone());

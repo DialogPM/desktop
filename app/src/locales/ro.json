@@ -57,7 +57,8 @@
     "assistant_unreachable": "Furnizorul AI nu a răspuns.",
     "assistant_bad_url": "Introdu o adresă validă, care începe cu https://",
     "not_supported": "Încă nu e disponibil în această versiune.",
-    "invalid": "Verifică ce ai completat și încearcă din nou."
+    "invalid": "Verifică ce ai completat și încearcă din nou.",
+    "keystore_unavailable": "Parola nu poate fi reținută: acest sistem nu are un serviciu de păstrare a cheilor în care cheia să stea în siguranță. Nu s-a salvat nimic."
   },
   "connection": {
     "connecting": "Se conectează…",
@@ -735,7 +736,7 @@
       "server": "Server",
       "phone": "Număr de telefon",
       "phoneHint": "Permite persoanelor care au numărul tău în agendă să te găsească. Numărul tău nu este afișat niciodată altora.",
-      "phoneUnsupported": "Acest server nu permite găsirea după numărul de telefon.",
+      "phoneUnsupported": "Verificarea prin SMS nu este disponibilă momentan.",
       "phoneNumber": "Număr de telefon",
       "sendCode": "Trimite codul",
       "code": "Cod de verificare",
@@ -1281,12 +1282,13 @@
     "remember": "Reține parola pe acest dispozitiv",
     "rememberHint": "Contul se deschide la pornire fără să ceară parola.",
     "warnTitle": "Reții parola pe acest dispozitiv?",
-    "warnBody": "Cheia conversațiilor tale va fi salvată în clar pe acest dispozitiv. Oricine are acces la fișierele dispozitivului îți poate citi mesajele, fără parolă. Opțiunea nu înlocuiește fraza de recuperare de 24 de cuvinte: păstreaz-o în siguranță, e singura cale de a recupera contul dacă uiți parola.",
+    "warnBody": "Cheia conversațiilor tale va fi salvată în depozitul de chei al sistemului de pe acest dispozitiv. Oricine poate folosi dispozitivul cât timp e deblocat, sau un program care rulează sub contul tău de utilizator, îți poate citi apoi mesajele fără parolă. Opțiunea nu înlocuiește fraza de recuperare de 24 de cuvinte: păstreaz-o în siguranță, e singura cale de a recupera contul dacă uiți parola.",
     "warnConfirm": "Am înțeles, reține parola",
     "enableLead": "Confirmă parola contului pentru a activa opțiunea.",
     "enabled": "Parola este reținută pe acest dispozitiv",
     "disabled": "Parola va fi cerută din nou la pornire",
-    "hintOn": "Contul se deschide la pornire fără parolă. Oricine are fișierele dispozitivului îți poate citi mesajele.",
+    "hintOn": "Contul se deschide la pornire fără parolă. Cheia e păstrată în depozitul de chei al sistemului; oricine poate folosi dispozitivul cât timp e deblocat îți poate citi mesajele.",
+    "hintLegacy": "Contul se deschide la pornire fără parolă. Cheia e încă păstrată într-un fișier, neprotejată, pentru că acest sistem nu are un serviciu de păstrare a cheilor. Se mută în depozitul de chei al sistemului imediat ce unul devine disponibil.",
     "hintOff": "Oprit: parola e cerută la fiecare pornire a aplicației (recomandat)."
   },
   "dataLock": {

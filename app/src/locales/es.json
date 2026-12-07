@@ -57,7 +57,8 @@
     "assistant_unreachable": "El proveedor de IA no respondió.",
     "assistant_bad_url": "Introduce una dirección válida que empiece por https://",
     "not_supported": "Todavía no está disponible en esta versión.",
-    "invalid": "Revisa lo que has introducido e inténtalo de nuevo."
+    "invalid": "Revisa lo que has introducido e inténtalo de nuevo.",
+    "keystore_unavailable": "No se puede recordar la contraseña: este sistema no tiene un servicio de almacén de claves donde guardar la clave de forma segura. No se ha guardado nada."
   },
   "connection": {
     "connecting": "Conectando…",
@@ -724,7 +725,7 @@
       "server": "Servidor",
       "phone": "Número de teléfono",
       "phoneHint": "Permite que te encuentren las personas que tienen tu número en su libreta de direcciones. Tu número nunca se muestra a otros.",
-      "phoneUnsupported": "Este servidor no admite la búsqueda por número de teléfono.",
+      "phoneUnsupported": "La verificación por SMS no está disponible por el momento.",
       "phoneNumber": "Número de teléfono",
       "sendCode": "Enviar código",
       "code": "Código de verificación",
@@ -1266,12 +1267,13 @@
     "remember": "Recordar la contraseña en este dispositivo",
     "rememberHint": "Abre esta cuenta al iniciar sin pedir la contraseña.",
     "warnTitle": "¿Recordar la contraseña en este dispositivo?",
-    "warnBody": "La clave de tus chats se guardará en este dispositivo sin cifrar. Cualquiera con acceso a los archivos de este dispositivo podrá leer tus mensajes, sin contraseña. Esto no sustituye a tu frase de recuperación de 24 palabras: guárdala bien, es la única forma de recuperar la cuenta si olvidas la contraseña.",
+    "warnBody": "La clave de tus chats se guardará en el almacén de claves del sistema de este dispositivo. Cualquiera que pueda usar este dispositivo mientras está desbloqueado, o un programa que se ejecute con tu cuenta de usuario, podrá leer tus mensajes sin la contraseña. Esto no sustituye a tu frase de recuperación de 24 palabras: guárdala en un lugar seguro, es la única forma de recuperar la cuenta si olvidas la contraseña.",
     "warnConfirm": "Entiendo, recordarla",
     "enableLead": "Confirma la contraseña de tu cuenta para activar esta opción.",
     "enabled": "La contraseña se recuerda en este dispositivo",
     "disabled": "Se volverá a pedir la contraseña al iniciar",
-    "hintOn": "Esta cuenta se abre al iniciar sin contraseña. Cualquiera con los archivos de este dispositivo puede leer tus mensajes.",
+    "hintOn": "Esta cuenta se abre al iniciar sin la contraseña. La clave se guarda en el almacén de claves del sistema; cualquiera que pueda usar este dispositivo mientras está desbloqueado puede leer tus mensajes.",
+    "hintLegacy": "Esta cuenta se abre al iniciar sin la contraseña. La clave sigue guardada en un archivo, sin protección, porque este sistema no tiene un servicio de almacén de claves. Pasará al almacén de claves del sistema en cuanto haya uno disponible.",
     "hintOff": "Desactivado: la contraseña se pide cada vez que se inicia la app (recomendado)."
   },
   "dataLock": {

@@ -57,7 +57,8 @@
     "assistant_unreachable": "Penyedia AI tidak merespons.",
     "assistant_bad_url": "Masukkan alamat valid yang diawali dengan https://",
     "not_supported": "Fitur ini belum tersedia di versi ini.",
-    "invalid": "Periksa isian Anda dan coba lagi."
+    "invalid": "Periksa isian Anda dan coba lagi.",
+    "keystore_unavailable": "Kata sandi tidak dapat diingat: sistem ini tidak memiliki layanan penyimpanan kunci untuk menyimpan kunci dengan aman. Tidak ada yang disimpan."
   },
   "connection": {
     "connecting": "Menghubungkan…",
@@ -713,7 +714,7 @@
       "server": "Server",
       "phone": "Nomor telepon",
       "phoneHint": "Memungkinkan orang yang menyimpan nomor Anda di buku alamatnya menemukan Anda. Nomor Anda tidak pernah ditampilkan kepada orang lain.",
-      "phoneUnsupported": "Server ini tidak mendukung pencarian dengan nomor telepon.",
+      "phoneUnsupported": "Verifikasi melalui SMS saat ini tidak tersedia.",
       "phoneNumber": "Nomor telepon",
       "sendCode": "Kirim kode",
       "code": "Kode verifikasi",
@@ -1251,12 +1252,13 @@
     "remember": "Ingat kata sandi di perangkat ini",
     "rememberHint": "Membuka akun ini saat aplikasi dimulai tanpa meminta kata sandi.",
     "warnTitle": "Ingat kata sandi di perangkat ini?",
-    "warnBody": "Kunci chat Anda akan disimpan di perangkat ini tanpa enkripsi. Siapa pun yang dapat mengakses file perangkat ini dapat membaca pesan Anda, tanpa kata sandi. Ini tidak menggantikan frasa pemulihan 24 kata Anda: simpan baik-baik, karena itulah satu-satunya cara mendapatkan kembali akun jika Anda lupa kata sandi.",
+    "warnBody": "Kunci obrolan Anda akan disimpan di penyimpanan kunci sistem pada perangkat ini. Siapa pun yang dapat menggunakan perangkat ini saat tidak terkunci, atau program yang berjalan dengan akun pengguna Anda, dapat membaca pesan Anda tanpa kata sandi. Ini tidak menggantikan frasa pemulihan 24 kata Anda: simpan dengan aman, itu satu-satunya cara mendapatkan kembali akun jika Anda lupa kata sandi.",
     "warnConfirm": "Saya mengerti, ingat saja",
     "enableLead": "Konfirmasi kata sandi akun Anda untuk mengaktifkannya.",
     "enabled": "Kata sandi diingat di perangkat ini",
     "disabled": "Kata sandi akan diminta lagi saat aplikasi dimulai",
-    "hintOn": "Akun ini terbuka saat aplikasi dimulai tanpa kata sandi. Siapa pun yang memiliki file perangkat ini dapat membaca pesan Anda.",
+    "hintOn": "Akun ini terbuka saat aplikasi dimulai tanpa kata sandi. Kunci disimpan di penyimpanan kunci sistem; siapa pun yang dapat menggunakan perangkat ini saat tidak terkunci dapat membaca pesan Anda.",
+    "hintLegacy": "Akun ini terbuka saat aplikasi dimulai tanpa kata sandi. Kunci masih disimpan dalam sebuah berkas tanpa perlindungan karena sistem ini tidak memiliki layanan penyimpanan kunci. Kunci akan dipindahkan ke penyimpanan kunci sistem segera setelah layanan tersedia.",
     "hintOff": "Mati: kata sandi diminta setiap kali aplikasi dimulai (disarankan)."
   },
   "dataLock": {

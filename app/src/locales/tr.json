@@ -57,7 +57,8 @@
     "assistant_unreachable": "Yapay zekâ sağlayıcısı yanıt vermedi.",
     "assistant_bad_url": "https:// ile başlayan geçerli bir adres gir",
     "not_supported": "Bu özellik bu sürümde henüz kullanılamıyor.",
-    "invalid": "Girdiklerini kontrol edip tekrar dene."
+    "invalid": "Girdiklerini kontrol edip tekrar dene.",
+    "keystore_unavailable": "Parola hatırlanamıyor: bu sistemde anahtarı güvenle saklayacak bir anahtar deposu hizmeti yok. Hiçbir şey kaydedilmedi."
   },
   "connection": {
     "connecting": "Bağlanıyor…",
@@ -724,7 +725,7 @@
       "server": "Sunucu",
       "phone": "Telefon numarası",
       "phoneHint": "Rehberinde numaranız kayıtlı olan kişilerin sizi bulmasını sağlar. Numaranız asla başkalarına gösterilmez.",
-      "phoneUnsupported": "Bu sunucu telefon numarasıyla bulmayı desteklemiyor.",
+      "phoneUnsupported": "SMS ile doğrulama şu anda kullanılamıyor.",
       "phoneNumber": "Telefon numarası",
       "sendCode": "Kod gönder",
       "code": "Doğrulama kodu",
@@ -1266,12 +1267,13 @@
     "remember": "Parolayı bu cihazda hatırla",
     "rememberHint": "Bu hesabı başlangıçta parola sormadan açar.",
     "warnTitle": "Parola bu cihazda hatırlansın mı?",
-    "warnBody": "Sohbetlerinizin anahtarı bu cihazda açık olarak saklanacak. Bu cihazın dosyalarına erişimi olan herkes mesajlarınızı parola olmadan okuyabilir. Bu, 24 kelimelik kurtarma ifadenizin yerini tutmaz: onu güvende tutun, parolayı unutursanız hesabı geri almanın tek yolu odur.",
+    "warnBody": "Sohbetlerinizin anahtarı bu cihazın sistem anahtar deposuna kaydedilecek. Bu cihazı kilidi açıkken kullanabilen herkes veya kullanıcı hesabınız altında çalışan bir program, mesajlarınızı parola olmadan okuyabilir. Bu, 24 kelimelik kurtarma ifadenizin yerini tutmaz: onu güvende tutun, parolayı unutursanız hesabı geri almanın tek yolu odur.",
     "warnConfirm": "Anlıyorum, hatırla",
     "enableLead": "Bunu açmak için hesap parolanızı onaylayın.",
     "enabled": "Parola bu cihazda hatırlanıyor",
     "disabled": "Parola başlangıçta yeniden sorulacak",
-    "hintOn": "Bu hesap başlangıçta parolasız açılır. Bu cihazın dosyalarına erişen herkes mesajlarınızı okuyabilir.",
+    "hintOn": "Bu hesap başlangıçta parola olmadan açılır. Anahtar sistem anahtar deposunda tutulur; bu cihazı kilidi açıkken kullanabilen herkes mesajlarınızı okuyabilir.",
+    "hintLegacy": "Bu hesap başlangıçta parola olmadan açılır. Bu sistemde anahtar deposu hizmeti olmadığı için anahtar hâlâ korumasız olarak bir dosyada duruyor. Bir hizmet kullanılabilir olur olmaz sistem anahtar deposuna taşınacak.",
     "hintOff": "Kapalı: uygulama her başladığında parola sorulur (önerilir)."
   },
   "dataLock": {

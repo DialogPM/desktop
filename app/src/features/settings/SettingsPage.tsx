@@ -253,6 +253,7 @@ function PrivacySection() {
   const accountId = useApp((s) => s.details?.account.account_id);
   const localProtected = useApp((s) => s.appState?.local_protected ?? false);
   const autoUnlock = useApp((s) => s.appState?.auto_unlock ?? false);
+  const autoUnlockPlain = useApp((s) => s.appState?.auto_unlock_plain ?? false);
   const notifPreview = useAppearance((s) => s.notifPreview);
   const setNotifPreview = useAppearance((s) => s.setNotifPreview);
   const lockEnabled = useAppLock((s) => s.enabled);
@@ -337,7 +338,7 @@ function PrivacySection() {
         {localProtected && (
           <PrivacyRow
             label={t("autoUnlock.remember")}
-            sub={autoUnlock ? t("autoUnlock.hintOn") : t("autoUnlock.hintOff")}
+            sub={!autoUnlock ? t("autoUnlock.hintOff") : autoUnlockPlain ? t("autoUnlock.hintLegacy") : t("autoUnlock.hintOn")}
             on={autoUnlock}
             onToggle={() => void (autoUnlock ? disableAutoUnlock() : enableAutoUnlock())}
           />

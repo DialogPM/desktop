@@ -57,6 +57,10 @@ apps:
       - audio-record
       - camera
       - opengl
+      # The Secret Service (GNOME Keyring, KWallet): only "Remember the password on this
+      # device" uses it. Not connected by default: `snap connect dialog-pm:password-manager-service`
+      # (or an auto-connect request to the store); without it the option cannot be turned on.
+      - password-manager-service
     environment:
       ALSA_CONFIG_PATH: $SNAP/etc/asound.conf
 

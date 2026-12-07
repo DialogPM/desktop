@@ -57,7 +57,8 @@
     "assistant_unreachable": "Nhà cung cấp AI không phản hồi.",
     "assistant_bad_url": "Nhập địa chỉ hợp lệ bắt đầu bằng https://",
     "not_supported": "Tính năng này chưa có trong phiên bản này.",
-    "invalid": "Kiểm tra thông tin đã nhập và thử lại."
+    "invalid": "Kiểm tra thông tin đã nhập và thử lại.",
+    "keystore_unavailable": "Không thể ghi nhớ mật khẩu: hệ thống này không có dịch vụ kho khóa để giữ khóa an toàn. Chưa lưu gì cả."
   },
   "connection": {
     "connecting": "Đang kết nối…",
@@ -713,7 +714,7 @@
       "server": "Máy chủ",
       "phone": "Số điện thoại",
       "phoneHint": "Giúp những người có số của bạn trong danh bạ tìm thấy bạn. Số của bạn không bao giờ hiển thị với người khác.",
-      "phoneUnsupported": "Máy chủ này không hỗ trợ tìm kiếm bằng số điện thoại.",
+      "phoneUnsupported": "Xác minh qua SMS hiện chưa khả dụng.",
       "phoneNumber": "Số điện thoại",
       "sendCode": "Gửi mã",
       "code": "Mã xác minh",
@@ -1251,12 +1252,13 @@
     "remember": "Ghi nhớ mật khẩu trên thiết bị này",
     "rememberHint": "Mở tài khoản này khi khởi động mà không hỏi mật khẩu.",
     "warnTitle": "Ghi nhớ mật khẩu trên thiết bị này?",
-    "warnBody": "Khóa của các cuộc trò chuyện sẽ được lưu trên thiết bị này ở dạng không mã hóa. Bất kỳ ai truy cập được các tệp của thiết bị này đều có thể đọc tin nhắn của bạn mà không cần mật khẩu. Việc này không thay thế cụm từ khôi phục 24 từ: hãy cất giữ cẩn thận, đó là cách duy nhất để lấy lại tài khoản nếu bạn quên mật khẩu.",
+    "warnBody": "Khóa của các cuộc trò chuyện sẽ được lưu trong kho khóa hệ thống của thiết bị này. Bất kỳ ai dùng được thiết bị này khi nó đang mở khóa, hoặc một chương trình chạy dưới tài khoản người dùng của bạn, đều có thể đọc tin nhắn của bạn mà không cần mật khẩu. Điều này không thay thế cụm từ khôi phục 24 từ: hãy giữ nó an toàn, đó là cách duy nhất để lấy lại tài khoản nếu bạn quên mật khẩu.",
     "warnConfirm": "Tôi hiểu, hãy ghi nhớ",
     "enableLead": "Xác nhận mật khẩu tài khoản để bật tính năng này.",
     "enabled": "Mật khẩu đã được ghi nhớ trên thiết bị này",
     "disabled": "Mật khẩu sẽ lại được hỏi khi khởi động",
-    "hintOn": "Tài khoản này mở khi khởi động mà không cần mật khẩu. Bất kỳ ai có các tệp của thiết bị này đều có thể đọc tin nhắn của bạn.",
+    "hintOn": "Tài khoản này mở khi khởi động mà không cần mật khẩu. Khóa được giữ trong kho khóa hệ thống; bất kỳ ai dùng được thiết bị này khi nó đang mở khóa đều có thể đọc tin nhắn của bạn.",
+    "hintLegacy": "Tài khoản này mở khi khởi động mà không cần mật khẩu. Khóa vẫn đang được lưu trong một tệp, không được bảo vệ, vì hệ thống này không có dịch vụ kho khóa. Khóa sẽ được chuyển vào kho khóa hệ thống ngay khi có dịch vụ.",
     "hintOff": "Tắt: mật khẩu được hỏi mỗi lần ứng dụng khởi động (khuyên dùng)."
   },
   "dataLock": {

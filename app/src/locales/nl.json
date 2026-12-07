@@ -57,7 +57,8 @@
     "assistant_unreachable": "De AI-aanbieder reageerde niet.",
     "assistant_bad_url": "Voer een geldig adres in dat begint met https://",
     "not_supported": "Dit is nog niet beschikbaar in deze versie.",
-    "invalid": "Controleer wat je hebt ingevuld en probeer het opnieuw."
+    "invalid": "Controleer wat je hebt ingevuld en probeer het opnieuw.",
+    "keystore_unavailable": "Het wachtwoord kan niet worden onthouden: dit systeem heeft geen sleutelopslagdienst om de sleutel veilig te bewaren. Er is niets opgeslagen."
   },
   "connection": {
     "connecting": "Verbinden…",
@@ -724,7 +725,7 @@
       "server": "Server",
       "phone": "Telefoonnummer",
       "phoneHint": "Hiermee kunnen mensen die je nummer in hun adresboek hebben je vinden. Je nummer wordt nooit aan anderen getoond.",
-      "phoneUnsupported": "Deze server ondersteunt het vinden via telefoonnummer niet.",
+      "phoneUnsupported": "Verificatie via sms is momenteel niet beschikbaar.",
       "phoneNumber": "Telefoonnummer",
       "sendCode": "Code verzenden",
       "code": "Verificatiecode",
@@ -1266,12 +1267,13 @@
     "remember": "Wachtwoord onthouden op dit apparaat",
     "rememberHint": "Opent dit account bij het opstarten zonder om het wachtwoord te vragen.",
     "warnTitle": "Wachtwoord onthouden op dit apparaat?",
-    "warnBody": "De sleutel van je chats wordt onversleuteld op dit apparaat opgeslagen. Iedereen met toegang tot de bestanden op dit apparaat kan je berichten lezen, zonder wachtwoord. Dit vervangt je herstelzin van 24 woorden niet: bewaar hem veilig, het is de enige manier om het account terug te krijgen als je het wachtwoord vergeet.",
+    "warnBody": "De sleutel van je chats wordt opgeslagen in de sleutelopslag van het systeem op dit apparaat. Iedereen die dit apparaat kan gebruiken terwijl het ontgrendeld is, of een programma dat onder je gebruikersaccount draait, kan dan je berichten lezen zonder wachtwoord. Dit vervangt je herstelzin van 24 woorden niet: bewaar die veilig, het is de enige manier om het account terug te krijgen als je het wachtwoord vergeet.",
     "warnConfirm": "Ik begrijp het, onthouden",
     "enableLead": "Bevestig je accountwachtwoord om dit in te schakelen.",
     "enabled": "Het wachtwoord wordt op dit apparaat onthouden",
     "disabled": "Het wachtwoord wordt bij het opstarten weer gevraagd",
-    "hintOn": "Dit account opent bij het opstarten zonder wachtwoord. Iedereen met de bestanden van dit apparaat kan je berichten lezen.",
+    "hintOn": "Dit account opent bij het opstarten zonder wachtwoord. De sleutel staat in de sleutelopslag van het systeem; iedereen die dit apparaat kan gebruiken terwijl het ontgrendeld is, kan je berichten lezen.",
+    "hintLegacy": "Dit account opent bij het opstarten zonder wachtwoord. De sleutel staat nog onbeschermd in een bestand, omdat dit systeem geen sleutelopslagdienst heeft. Hij wordt naar de sleutelopslag van het systeem verplaatst zodra er een beschikbaar is.",
     "hintOff": "Uit: het wachtwoord wordt elke keer gevraagd wanneer de app start (aanbevolen)."
   },
   "dataLock": {

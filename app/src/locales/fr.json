@@ -57,7 +57,8 @@
     "assistant_unreachable": "Le fournisseur d'IA n'a pas répondu.",
     "assistant_bad_url": "Saisis une adresse valide commençant par https://",
     "not_supported": "Ce n'est pas encore disponible dans cette version.",
-    "invalid": "Vérifie ta saisie et réessaie."
+    "invalid": "Vérifie ta saisie et réessaie.",
+    "keystore_unavailable": "Impossible de mémoriser le mot de passe : ce système n'a pas de service de trousseau pour conserver la clé en sécurité. Rien n'a été enregistré."
   },
   "connection": {
     "connecting": "Connexion…",
@@ -724,7 +725,7 @@
       "server": "Serveur",
       "phone": "Numéro de téléphone",
       "phoneHint": "Permet aux personnes qui ont votre numéro dans leur carnet d'adresses de vous trouver. Votre numéro n'est jamais montré aux autres.",
-      "phoneUnsupported": "Ce serveur ne prend pas en charge la recherche par numéro de téléphone.",
+      "phoneUnsupported": "La vérification par SMS n’est pas disponible pour le moment.",
       "phoneNumber": "Numéro de téléphone",
       "sendCode": "Envoyer le code",
       "code": "Code de vérification",
@@ -1266,12 +1267,13 @@
     "remember": "Mémoriser le mot de passe sur cet appareil",
     "rememberHint": "Ouvre ce compte au démarrage sans demander le mot de passe.",
     "warnTitle": "Mémoriser le mot de passe sur cet appareil ?",
-    "warnBody": "La clé de vos discussions sera stockée en clair sur cet appareil. Toute personne ayant accès aux fichiers de cet appareil pourra lire vos messages, sans mot de passe. Cela ne remplace pas votre phrase de récupération de 24 mots : conservez-la en lieu sûr, c'est le seul moyen de récupérer le compte si vous oubliez le mot de passe.",
+    "warnBody": "La clé de vos conversations sera enregistrée dans le trousseau du système de cet appareil. Toute personne pouvant utiliser cet appareil lorsqu'il est déverrouillé, ou un programme exécuté sous votre compte utilisateur, pourra alors lire vos messages sans le mot de passe. Cela ne remplace pas votre phrase de récupération de 24 mots : conservez-la en lieu sûr, c'est le seul moyen de récupérer le compte si vous oubliez le mot de passe.",
     "warnConfirm": "Je comprends, le mémoriser",
     "enableLead": "Confirmez le mot de passe de votre compte pour activer cette option.",
     "enabled": "Le mot de passe est mémorisé sur cet appareil",
     "disabled": "Le mot de passe sera de nouveau demandé au démarrage",
-    "hintOn": "Ce compte s'ouvre au démarrage sans mot de passe. Toute personne ayant accès aux fichiers de cet appareil peut lire vos messages.",
+    "hintOn": "Ce compte s'ouvre au démarrage sans le mot de passe. La clé est conservée dans le trousseau du système ; toute personne pouvant utiliser cet appareil lorsqu'il est déverrouillé peut lire vos messages.",
+    "hintLegacy": "Ce compte s'ouvre au démarrage sans le mot de passe. La clé est encore enregistrée dans un fichier, sans protection, car ce système n'a pas de service de trousseau. Elle sera déplacée dans le trousseau du système dès qu'un service sera disponible.",
     "hintOff": "Désactivé : le mot de passe est demandé à chaque démarrage de l'application (recommandé)."
   },
   "dataLock": {
