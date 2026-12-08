@@ -4,6 +4,11 @@ import { Box, Drawer, Menu } from "@mantine/core";
 import { cloneElement, useState, type ReactElement, type ReactNode } from "react";
 import { useIsMobile } from "../lib/hooks";
 
+/** Keeps a menu inside the window: it moves up when there is no room below, and scrolls when
+ *  the window is shorter than the menu. */
+const KEEP_IN_VIEW = { flip: true, shift: { crossAxis: true, padding: 8 } };
+const MENU_FIT = { maxHeight: "calc(100dvh - 16px)", overflowY: "auto" } as const;
+
 export interface MenuAction {
   key: string;
   label: string;
@@ -98,9 +103,9 @@ export function AdaptiveMenu({ target, actions, title, position = "bottom-end" }
     );
   }
   return (
-    <Menu position={position} shadow="md" width={240} withinPortal>
+    <Menu position={position} shadow="md" width={240} withinPortal middlewares={KEEP_IN_VIEW}>
       <Menu.Target>{target}</Menu.Target>
-      <Menu.Dropdown onClick={(e) => e.stopPropagation()}>
+      <Menu.Dropdown style={MENU_FIT} onClick={(e) => e.stopPropagation()}>
         <MenuItems actions={actions} />
       </Menu.Dropdown>
     </Menu>
@@ -130,6 +135,7 @@ export function ContextMenu({ position, onClose, actions, header, title }: Conte
       width={250}
       withinPortal
       closeOnItemClick
+      middlewares={KEEP_IN_VIEW}
     >
       <Menu.Target>
         <div
@@ -143,7 +149,7 @@ export function ContextMenu({ position, onClose, actions, header, title }: Conte
           }}
         />
       </Menu.Target>
-      <Menu.Dropdown>
+      <Menu.Dropdown style={MENU_FIT}>
         {header && <Box p={4}>{header}</Box>}
         {header && <Menu.Divider />}
         <MenuItems actions={actions} />
