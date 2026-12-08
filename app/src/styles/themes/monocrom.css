@@ -69,6 +69,8 @@ html[data-style="monocrom"][data-direction][data-theme="light"] {
 }
 
 html[data-style="monocrom"][data-direction][data-theme="dark"] {
+  /* The board has white bubbles for sent messages here; on a dark screen they glared, so they
+     are a dark grey with light text (the owner asked). */
   --canvas: #0a0a0a;
   --pane: #0a0a0a;
   --sunk: #171717;
@@ -86,13 +88,13 @@ html[data-style="monocrom"][data-direction][data-theme="dark"] {
   --chat-bg: #050505;
   --bubble-in: #171717;
   --bubble-in-fg: #fafafa;
-  --bubble-out: #fafafa;
-  --bubble-out-fg: #0a0a0a;
-  --out-meta: rgba(10, 10, 10, 0.78);
+  --bubble-out: #333333;
+  --bubble-out-fg: #f2f2f2;
+  --out-meta: rgba(242, 242, 242, 0.7);
   --in-meta: rgba(250, 250, 250, 0.7);
-  --tick: #0a0a0a;
+  --tick: #f2f2f2;
   --reply-in: #252525;
-  --reply-out: rgba(0, 0, 0, 0.07);
+  --reply-out: rgba(255, 255, 255, 0.1);
   --sys-bg: #171717;
   --sys-fg: #b3b3b3;
   --brand-panel: #080808;
@@ -102,12 +104,12 @@ html[data-style="monocrom"][data-direction][data-theme="dark"] {
   --wall: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
   --map-base: #2e2e2e;
   --pane-shadow: none;
-  --reply-bar-out: rgba(10, 10, 10, 0.92);
-  --link-out: #0a0a0a;
-  --play-bg-out: #0a0a0a;
-  --play-fg-out: #fafafa;
-  --wave-on-out: #0a0a0a;
-  --wave-off-out: rgba(10, 10, 10, 0.42);
+  --reply-bar-out: rgba(242, 242, 242, 0.92);
+  --link-out: #f2f2f2;
+  --play-bg-out: #f2f2f2;
+  --play-fg-out: #333333;
+  --wave-on-out: #f2f2f2;
+  --wave-off-out: rgba(242, 242, 242, 0.42);
   --bubble-shadow: none;
 }
 

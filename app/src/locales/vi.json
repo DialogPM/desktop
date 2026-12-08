@@ -1087,6 +1087,7 @@
     "addFailed": "Không thể thêm người. Cuộc gọi vẫn tiếp tục.",
     "movedToGroup": "{{name}} đã thêm một người: cuộc gọi tiếp tục dưới dạng cuộc gọi nhóm",
     "callsDisabledBy": "{{name}} không nhận cuộc gọi",
+    "needPermissionBy": "{{name}} cần chấp nhận cuộc trò chuyện của bạn trước. Hãy gửi tin nhắn.",
     "callsOffHint": "Bật cuộc gọi trong Cài đặt → Quyền riêng tư",
     "callsOffBanner": "Cuộc gọi đang tắt trong Cài đặt",
     "relayUnavailable": "Cuộc gọi chuyển tiếp không khả dụng trên máy chủ này",
@@ -1107,6 +1108,25 @@
       "mine": "Kết nối của bạn yếu: giọng nói của bạn có thể bị ngắt quãng",
       "peer": "Kết nối của {{name}} có vẻ yếu",
       "cameraStopped": "Camera của bạn đã tự động tắt để giữ giọng nói rõ ràng (kết nối yếu). Bạn có thể bật lại."
+    },
+    "feedback": {
+      "title": "Đánh giá chất lượng cuộc gọi",
+      "notNow": "Để sau",
+      "send": "Gửi",
+      "whatWrong": "Điều gì chưa ổn?",
+      "privacy": "Đánh giá này ẩn danh: chúng tôi chỉ gửi số sao và những mục bạn đã chọn, không gửi thông tin bạn đã nói chuyện với ai.",
+      "rating": "{{n}} trên 5",
+      "issues": {
+        "cut": "Âm thanh bị ngắt quãng",
+        "echo": "Tiếng vọng",
+        "silent": "Hai bên không nghe thấy nhau",
+        "delay": "Âm thanh bị trễ",
+        "noise": "Tiếng ồn xung quanh",
+        "frozen": "Hình ảnh bị đứng",
+        "blurry": "Hình ảnh không rõ",
+        "dropped": "Cuộc gọi tự kết thúc",
+        "slow": "Kết nối chậm"
+      }
     }
   },
   "kt": {

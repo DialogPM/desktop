@@ -1102,6 +1102,7 @@
     "addFailed": "La personne n’a pas pu être ajoutée. L’appel continue.",
     "movedToGroup": "{{name}} a ajouté une personne : l’appel se poursuit en appel de groupe",
     "callsDisabledBy": "{{name}} n'accepte pas les appels",
+    "needPermissionBy": "{{name}} doit d’abord accepter votre conversation. Envoyez plutôt un message.",
     "callsOffHint": "Activez les appels dans Paramètres → Confidentialité",
     "callsOffBanner": "Les appels sont désactivés dans les Paramètres",
     "relayUnavailable": "Les appels relayés ne sont pas disponibles sur ce serveur",
@@ -1122,6 +1123,25 @@
       "mine": "Votre connexion est faible : votre voix peut être hachée",
       "peer": "La connexion de {{name}} semble faible",
       "cameraStopped": "Votre caméra s'est arrêtée automatiquement pour que la voix reste claire (connexion faible). Vous pouvez la réactiver."
+    },
+    "feedback": {
+      "title": "Évaluez la qualité de l'appel",
+      "notNow": "Pas maintenant",
+      "send": "Envoyer",
+      "whatWrong": "Qu'est-ce qui n'a pas fonctionné ?",
+      "privacy": "L'évaluation est anonyme : nous envoyons seulement les étoiles et ce que vous avez coché, pas avec qui vous avez parlé.",
+      "rating": "{{n}} sur 5",
+      "issues": {
+        "cut": "Le son se coupait",
+        "echo": "Écho",
+        "silent": "On ne s'entendait pas",
+        "delay": "Le son arrivait en retard",
+        "noise": "Bruit de fond",
+        "frozen": "L'image s'est figée",
+        "blurry": "L'image était floue",
+        "dropped": "L'appel s'est coupé tout seul",
+        "slow": "La connexion a été longue"
+      }
     }
   },
   "kt": {

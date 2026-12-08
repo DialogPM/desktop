@@ -1102,6 +1102,7 @@
     "addFailed": "No se pudo añadir a la persona. La llamada continúa.",
     "movedToGroup": "{{name}} ha añadido a una persona: la llamada continúa como llamada grupal",
     "callsDisabledBy": "{{name}} no acepta llamadas",
+    "needPermissionBy": "{{name}} tiene que aceptar primero tu conversación. Envíale un mensaje.",
     "callsOffHint": "Activa las llamadas en Ajustes → Privacidad",
     "callsOffBanner": "Las llamadas están desactivadas en Ajustes",
     "relayUnavailable": "Las llamadas retransmitidas no están disponibles en este servidor",
@@ -1122,6 +1123,25 @@
       "mine": "Tu conexión es débil: tu voz podría entrecortarse",
       "peer": "La conexión de {{name}} parece débil",
       "cameraStopped": "Tu cámara se detuvo automáticamente para que la voz se oiga con claridad (conexión débil). Puedes volver a activarla."
+    },
+    "feedback": {
+      "title": "Valora la calidad de la llamada",
+      "notNow": "Ahora no",
+      "send": "Enviar",
+      "whatWrong": "¿Qué ha ido mal?",
+      "privacy": "La valoración es anónima: solo enviamos las estrellas y lo que has marcado, no con quién has hablado.",
+      "rating": "{{n}} de 5",
+      "issues": {
+        "cut": "El sonido se cortaba",
+        "echo": "Eco",
+        "silent": "No nos oíamos",
+        "delay": "El sonido llegaba con retraso",
+        "noise": "Ruido de fondo",
+        "frozen": "La imagen se congeló",
+        "blurry": "La imagen se veía borrosa",
+        "dropped": "La llamada se cortó sola",
+        "slow": "Tardó en conectarse"
+      }
     }
   },
   "kt": {

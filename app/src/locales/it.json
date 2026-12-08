@@ -1114,6 +1114,7 @@
     "addFailed": "Non è stato possibile aggiungere la persona. La chiamata continua.",
     "movedToGroup": "{{name}} ha aggiunto una persona: la chiamata continua come chiamata di gruppo",
     "callsDisabledBy": "{{name}} non accetta chiamate",
+    "needPermissionBy": "{{name}} deve prima accettare la tua conversazione. Invia un messaggio.",
     "callsOffHint": "Attiva le chiamate in Impostazioni → Privacy",
     "callsOffBanner": "Le chiamate sono disattivate nelle Impostazioni",
     "relayUnavailable": "Le chiamate tramite relay non sono disponibili su questo server",
@@ -1134,6 +1135,25 @@
       "mine": "La tua connessione è debole: la tua voce potrebbe interrompersi",
       "peer": "La connessione di {{name}} sembra debole",
       "cameraStopped": "La fotocamera si è fermata automaticamente per mantenere la voce chiara (connessione debole). Puoi riattivarla."
+    },
+    "feedback": {
+      "title": "Valuta la qualità della chiamata",
+      "notNow": "Non ora",
+      "send": "Invia",
+      "whatWrong": "Cosa non ha funzionato?",
+      "privacy": "La valutazione è anonima: inviamo solo le stelle e ciò che hai selezionato, non con chi hai parlato.",
+      "rating": "{{n}} su 5",
+      "issues": {
+        "cut": "L'audio si interrompeva",
+        "echo": "Eco",
+        "silent": "Non ci sentivamo",
+        "delay": "L'audio arrivava in ritardo",
+        "noise": "Rumore di fondo",
+        "frozen": "L'immagine si è bloccata",
+        "blurry": "L'immagine era poco nitida",
+        "dropped": "La chiamata si è chiusa da sola",
+        "slow": "Ci ha messo molto a connettersi"
+      }
     }
   },
   "kt": {

@@ -1132,6 +1132,7 @@
     "addFailed": "Nie udało się dodać osoby. Połączenie trwa.",
     "movedToGroup": "{{name}} dodaje osobę: połączenie trwa jako połączenie grupowe",
     "callsDisabledBy": "{{name}} nie przyjmuje połączeń",
+    "needPermissionBy": "{{name}} musi najpierw zaakceptować Twoją rozmowę. Wyślij wiadomość.",
     "callsOffHint": "Włącz połączenia w Ustawienia → Prywatność",
     "callsOffBanner": "Połączenia są wyłączone w Ustawieniach",
     "relayUnavailable": "Połączenia przekazywane są niedostępne na tym serwerze",
@@ -1152,6 +1153,25 @@
       "mine": "Twoje połączenie jest słabe: głos może się przerywać",
       "peer": "Połączenie {{name}} wydaje się słabe",
       "cameraStopped": "Twoja kamera wyłączyła się automatycznie, aby głos pozostał wyraźny (słabe połączenie). Możesz ją włączyć ponownie."
+    },
+    "feedback": {
+      "title": "Oceń jakość połączenia",
+      "notNow": "Nie teraz",
+      "send": "Wyślij",
+      "whatWrong": "Co poszło nie tak?",
+      "privacy": "Ocena jest anonimowa: wysyłamy tylko gwiazdki i zaznaczone pozycje, a nie to, z kim rozmawiałeś.",
+      "rating": "{{n}} z 5",
+      "issues": {
+        "cut": "Dźwięk się urywał",
+        "echo": "Echo",
+        "silent": "Nie słyszeliśmy się",
+        "delay": "Dźwięk był opóźniony",
+        "noise": "Szum w tle",
+        "frozen": "Obraz się zawiesił",
+        "blurry": "Obraz był niewyraźny",
+        "dropped": "Połączenie samo się zakończyło",
+        "slow": "Długo się łączyło"
+      }
     }
   },
   "kt": {

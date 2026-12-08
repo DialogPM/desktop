@@ -1102,6 +1102,7 @@
     "addFailed": "Henkilöä ei voitu lisätä. Puhelu jatkuu.",
     "movedToGroup": "{{name}} lisäsi henkilön: puhelu jatkuu ryhmäpuheluna",
     "callsDisabledBy": "{{name}} ei ota vastaan puheluita",
+    "needPermissionBy": "{{name}} täytyy ensin hyväksyä keskustelusi. Lähetä sen sijaan viesti.",
     "callsOffHint": "Ota puhelut käyttöön kohdassa Asetukset → Yksityisyys",
     "callsOffBanner": "Puhelut on poistettu käytöstä asetuksissa",
     "relayUnavailable": "Välitetyt puhelut eivät ole käytettävissä tällä palvelimella",
@@ -1122,6 +1123,25 @@
       "mine": "Yhteytesi on heikko: äänesi voi katkeilla",
       "peer": "Käyttäjän {{name}} yhteys vaikuttaa heikolta",
       "cameraStopped": "Kamerasi pysähtyi automaattisesti, jotta ääni pysyy selkeänä (heikko yhteys). Voit kytkeä sen takaisin päälle."
+    },
+    "feedback": {
+      "title": "Arvioi puhelun laatu",
+      "notNow": "Ei nyt",
+      "send": "Lähetä",
+      "whatWrong": "Mikä meni vikaan?",
+      "privacy": "Arvio on nimetön: lähetämme vain tähdet ja valitsemasi kohdat, emme sitä, kenen kanssa puhuit.",
+      "rating": "{{n}} / 5",
+      "issues": {
+        "cut": "Ääni pätki",
+        "echo": "Kaiku",
+        "silent": "Emme kuulleet toisiamme",
+        "delay": "Ääni tuli viiveellä",
+        "noise": "Taustamelu",
+        "frozen": "Kuva jähmettyi",
+        "blurry": "Kuva oli epäselvä",
+        "dropped": "Puhelu katkesi itsestään",
+        "slow": "Yhdistäminen kesti kauan"
+      }
     }
   },
   "kt": {

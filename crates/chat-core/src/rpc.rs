@@ -218,7 +218,7 @@ pub struct AccountIdsReq {
 pub struct ConvReq {
     conversation_id: String,
 }
-/// Destructive conversation actions: the account password confirms them.
+/// Clearing a group for every member: the account password confirms it.
 #[derive(Deserialize)]
 pub struct ConvPasswordReq {
     conversation_id: String,
@@ -575,10 +575,9 @@ rpc_table! {
         i.require_password(&req.password).await?;
         i.clear_group_for_everyone(&req.conversation_id)
     };
-    delete_conversation_for_everyone(req: ConvPasswordReq) -> () => |i| {
-        i.require_password(&req.password).await?;
-        i.delete_conversation_for_everyone(&req.conversation_id)
-    };
+    // No password: the app's own "delete for both?" question confirms it (asking for the
+    // password at every deleted chat was too much). An older app that still sends one is fine.
+    delete_conversation_for_everyone(req: ConvReq) -> () => |i| i.delete_conversation_for_everyone(&req.conversation_id);
     wipe_all_conversations(req: PasswordReq) -> () => |i| {
         i.require_password(&req.password).await?;
         i.wipe_all_conversations()
@@ -625,6 +624,7 @@ rpc_table! {
     call_signal(req: crate::engine::CallSignalRequest) -> () => |i| i.call_signal(req).await;
     record_call(req: crate::engine::RecordCallRequest) -> () => |i| i.record_call(req);
     get_ice_servers() -> Value => |i| i.get_ice_servers().await;
+    call_feedback(req: crate::engine::CallFeedbackRequest) -> () => |i| i.send_call_feedback(req).await;
     // Group calls (engine/group_calls.rs).
     group_call_start(req: crate::engine::GroupCallStartRequest) -> crate::engine::GroupCallInfo => |i| i.group_call_start(req).await;
     group_call_join(req: crate::engine::GroupCallJoinRequest) -> crate::engine::GroupCallInfo => |i| i.group_call_join(req).await;

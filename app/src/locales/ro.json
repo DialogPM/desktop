@@ -1117,6 +1117,7 @@
     "addFailed": "Persoana nu a putut fi adăugată. Apelul continuă.",
     "movedToGroup": "{{name}} a adăugat o persoană: apelul continuă ca apel de grup",
     "callsDisabledBy": "{{name}} nu acceptă apeluri",
+    "needPermissionBy": "{{name}} trebuie să-ți accepte mai întâi conversația. Scrie-i un mesaj.",
     "callsOffHint": "Activează apelurile din Setări → Confidențialitate",
     "callsOffBanner": "Apelurile sunt dezactivate din Setări",
     "relayUnavailable": "Apelurile prin releu nu sunt disponibile pe acest server",
@@ -1137,6 +1138,25 @@
       "mine": "Conexiunea ta e slabă: vocea ta poate ajunge cu întreruperi",
       "peer": "Conexiunea lui {{name}} pare slabă",
       "cameraStopped": "Camera s-a oprit automat ca vocea să rămână clară (conexiune slabă). O poți porni din nou."
+    },
+    "feedback": {
+      "title": "Evaluează calitatea apelului",
+      "notNow": "Nu acum",
+      "send": "Trimite",
+      "whatWrong": "Ce nu a mers bine?",
+      "privacy": "Evaluarea este anonimă: trimitem doar nota și ce ai bifat, nu cu cine ai vorbit.",
+      "rating": "{{n}} din 5",
+      "issues": {
+        "cut": "Sunet întrerupt",
+        "echo": "Ecou",
+        "silent": "Nu ne auzeam",
+        "delay": "Sunet cu întârziere",
+        "noise": "Zgomot de fond",
+        "frozen": "Imagine blocată",
+        "blurry": "Imagine neclară",
+        "dropped": "Apelul s-a închis singur",
+        "slow": "S-a conectat greu"
+      }
     }
   },
   "kt": {

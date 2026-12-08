@@ -45,6 +45,7 @@ import { startRingback, startRingtone } from "../lib/sounds";
 import { audioSenders, CallVoiceFx, useCallAudioPrefs, type VoiceEffect } from "../lib/voiceFx";
 import { prioritizeAudio, QualityMeter, tuned, VIDEO_MIN_BITRATE, type Quality } from "../lib/callAudio";
 import { getApp, upsertConversation } from "./app";
+import { callFinished } from "./callFeedback";
 import { inGroupCall, joinGroupCall, leaveGroupCall, refreshGroupCall, startGroupCall, useGroupCall } from "./groupCalls";
 
 /** Unanswered calls stop ringing after this long. */
@@ -520,6 +521,13 @@ async function endCall(status: CallRecordStatus, notifyPeer: boolean, reason?: s
   const duration = call.connectedAt ? Date.now() - call.connectedAt : 0;
   const finalStatus: CallRecordStatus = call.connectedAt ? "answered" : status;
   cleanup();
+  // Every connected call ends here, whoever hung up: the one place that may ask how it was.
+  // A call that goes on as a group call (a person was added) is not over for the user.
+  callFinished({
+    video: call.video || call.cameraOn || call.remoteCameraOn,
+    connectedMs: duration,
+    busy: call.moving || reason === "moved" || inGroupCall(),
+  });
   await api
     .recordCall({
       conversation_id: call.conversationId,
@@ -1324,6 +1332,11 @@ export async function handleCallSignal(ev: CallSignalEvent) {
         if (!document.hasFocus()) void showNotification(i18n.t("call.title"), i18n.t("call.callsDisabledBy", { name: current.peerName }));
         await endCall("unavailable", false);
         return;
+      }
+      if (current.direction === "out" && current.phase === "outgoing" && reason === "need_permission") {
+        // The callee has not accepted our conversation and our first calls are used up: the
+        // call did not ring there. Say why, or it looks like nobody answered.
+        notifications.show({ color: "orange", message: i18n.t("call.needPermissionBy", { name: current.peerName }) });
       }
       const status: CallRecordStatus =
         current.direction === "out" ? (reason === "declined" ? "declined" : "missed") : current.phase === "incoming" ? "missed" : "answered";

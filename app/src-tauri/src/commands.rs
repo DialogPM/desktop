@@ -157,6 +157,7 @@ forward!(
     call_signal,
     record_call,
     get_ice_servers,
+    call_feedback,
     group_call_start,
     group_call_join,
     group_call_leave,

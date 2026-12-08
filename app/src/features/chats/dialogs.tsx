@@ -120,13 +120,9 @@ export function confirmDeleteChat(conv: Conversation) {
   if (group && !conv.left) return confirmClearChat(conv);
   const self = conv.kind === "direct" && conv.peer_account_id === getApp().details?.account.account_id;
   const remove = async (everyone: boolean) => {
-    // Deleting on the other side too cannot be undone: the account password confirms it.
-    const password = everyone
-      ? await askPassword({ title: t("chat.delete.title", { name: conv.title }), confirmLabel: t("chat.delete.confirm") })
-      : null;
-    if (everyone && password === null) return;
+    // The choice in the dialog below is the confirmation, for the other side too: no password.
     await attempt(async () => {
-      if (password !== null) await api.deleteConversationForEveryone({ conversation_id: conv.id, password });
+      if (everyone) await api.deleteConversationForEveryone({ conversation_id: conv.id });
       else await api.deleteConversation({ conversation_id: conv.id });
       if (getApp().activeId === conv.id) setApp({ activeId: null, infoOpen: false });
     });

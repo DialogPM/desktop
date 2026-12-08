@@ -337,9 +337,9 @@ export const backend = {
   clearGroupForEveryone: (req: { conversation_id: string; password: string }) => call<void>("clear_group_for_everyone", req),
   /**
    * Direct chat: deleted on both sides (the peer applies it when online). Group: our messages for everyone.
-   * Destructive "for everyone" actions require the account password (checked by the core).
+   * Confirmed by the app's own question, without the password.
    */
-  deleteConversationForEveryone: (req: { conversation_id: string; password: string }) =>
+  deleteConversationForEveryone: (req: { conversation_id: string }) =>
     call<void>("delete_conversation_for_everyone", req),
   /** Every conversation, here and for the other side of each one; local data compacted (password required). */
   wipeAllConversations: (req: { password: string }) => call<void>("wipe_all_conversations", req),
@@ -386,6 +386,13 @@ export const backend = {
   callSignal: (req: CallSignalRequest) => call<void>("call_signal", req),
   recordCall: (req: RecordCallRequest) => call<void>("record_call", req),
   getIceServers: () => call<{ ice_servers: RTCIceServer[]; ttl: number }>("get_ice_servers"),
+  /**
+   * How a call was (store/callFeedback.ts): 1-5 stars and, for a low rating, what went wrong
+   * (cut, echo, silent, delay, noise, frozen, blurry, dropped, slow). Anonymous: nothing about
+   * the call or the peer is sent.
+   */
+  callFeedback: (req: { stars: number; video: boolean; issues: string[]; version?: string }) =>
+    call<void>("call_feedback", req, true),
 
   // --- group calls (full mesh; signaling only, see crates/chat-core/src/engine/group_calls.rs) ---
   /** Starts a call in a group conversation and rings the members (joins the running call if there is one). */

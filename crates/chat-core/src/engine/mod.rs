@@ -74,7 +74,7 @@ use crate::model::AccountInfo;
 use crate::store::SignalStore;
 
 pub use call_settings::{CallSettings, CallSettingsPatch};
-pub use calls::{CallSignalRequest, RecordCallRequest};
+pub use calls::{CallFeedbackRequest, CallSignalRequest, RecordCallRequest};
 pub use default_timer::DefaultDisappearing;
 pub use dnd::{DndState, DND_FOREVER};
 pub use group_calls::{GroupCallInfo, GroupCallJoinRequest, GroupCallRecordingRequest, GroupCallSignalRequest, GroupCallStartRequest, MAX_PARTICIPANTS as MAX_GROUP_CALL_PARTICIPANTS};

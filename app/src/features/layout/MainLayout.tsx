@@ -1,5 +1,6 @@
 import { BRAND_NAME } from "../../brand";
 import { CallBar } from "../calls/CallBar";
+import { CallFeedbackPrompt } from "../calls/CallFeedbackPrompt";
 import { CallScreen } from "../calls/CallScreen";
 import { GroupCallScreen } from "../calls/GroupCallScreen";
 import { StaleDeviceNudge } from "../settings/StaleDeviceNudge";
@@ -165,6 +166,7 @@ export function MainLayout() {
       <ViewOnceViewer />
       <CallScreen />
       <GroupCallScreen />
+      <CallFeedbackPrompt />
       <TwoStepNudge />
       <StaleDeviceNudge />
       <UpdatePrompt />

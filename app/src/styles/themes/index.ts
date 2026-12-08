@@ -33,7 +33,7 @@ export const STYLE_SETS: StyleSet[] = ["original", "pro", "modern"];
 // prettier-ignore
 export const STYLES: StyleDef[] = [
   { id: "noapte-neon", name: "Noapte neon", set: "original", base: "A", preview: { light: { bg: "#f1f9f7", in: "#ffffff", out: "linear-gradient(135deg,#0F766E 0%,#2563EB 100%)", accent: "#00806f" }, dark: { bg: "#0b1124", in: "#18213f", out: "linear-gradient(135deg,#0F766E 0%,#2563EB 100%)", accent: "#2dd4bf" } } },
-  { id: "monocrom", name: "Monocrom", set: "original", base: "A", preview: { light: { bg: "#fafafa", in: "#ffffff", out: "#0a0a0a", accent: "#0a0a0a" }, dark: { bg: "#050505", in: "#171717", out: "#fafafa", accent: "#fafafa" } } },
+  { id: "monocrom", name: "Monocrom", set: "original", base: "A", preview: { light: { bg: "#fafafa", in: "#ffffff", out: "#0a0a0a", accent: "#0a0a0a" }, dark: { bg: "#050505", in: "#171717", out: "#333333", accent: "#fafafa" } } },
   { id: "pastel", name: "Pastel", set: "original", base: "A", preview: { light: { bg: "#fcfaff", in: "#ffffff", out: "#ffe3d3", accent: "#7c5cdb" }, dark: { bg: "#0e0d13", in: "#201f28", out: "#5a3a2c", accent: "#a78eff" } } },
   { id: "editorial", name: "Editorial", set: "original", base: "A", preview: { light: { bg: "#f6f1e8", in: "#ffffff", out: "#eadcc4", accent: "#a8432a" }, dark: { bg: "#130d0b", in: "#281e1b", out: "#53261b", accent: "#ee8267" } } },
   { id: "dev-dark", name: "Dev Dark", set: "original", base: "A", preview: { light: { bg: "#f4f8f4", in: "#ffffff", out: "#cbeccc", accent: "#008516" }, dark: { bg: "#010409", in: "#161b22", out: "#1a3326", accent: "#3fb950" } } },

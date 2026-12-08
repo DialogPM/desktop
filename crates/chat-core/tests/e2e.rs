@@ -1723,8 +1723,8 @@ fn saw_call(c: &Client, call_id: &str, kind: &str) -> bool {
 }
 
 /// Message requests (engine/requests.rs): what a stranger sends is stored and shown, but
-/// nothing is downloaded, acknowledged or rung until the user accepts, and strangers cannot
-/// watch anyone's presence.
+/// nothing is downloaded or acknowledged until the user accepts, only the stranger's first
+/// three calls ring, and strangers cannot watch anyone's presence.
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 async fn message_requests() {
     if server().is_empty() {
@@ -1776,7 +1776,38 @@ async fn message_requests() {
     let watched = |c: &Client, who: &str| c.events.0.lock().unwrap().iter().any(|(n, v)| n == "presence" && v["account_id"] == who);
     assert!(!watched(&eve, &b), "a stranger must not see Bob's presence");
 
-    // Her call does not ring: a missed call for Bob, "need_permission" for her.
+    // Her first three calls ring, relayed, so that someone new can reach Bob by calling.
+    for i in 1..=5 {
+        call_offer(&eve, &b, &format!("req-ring-{i}")).await;
+    }
+    for i in 1..=3 {
+        let id = format!("req-ring-{i}");
+        let offer = bob.wait_event(&format!("stranger call {i}"), move |n, v| n == "call_signal" && v["call_id"] == id.as_str() && v["kind"] == "offer").await;
+        assert_eq!(offer["relay"], true, "a stranger's call goes through the relay");
+    }
+    // A flood is cut short all the same: more than 3 calls a minute leave no trace.
+    tokio::time::sleep(Duration::from_secs(2)).await;
+    for i in 4..=5 {
+        let id = format!("req-ring-{i}");
+        assert!(!saw_call(&bob, &id, "offer") && !saw_call(&eve, &id, "hangup"), "stranger offer {i} must be dropped");
+    }
+    let call_entries = |ms: &[Message]| ms.iter().filter(|m| m.system.as_ref().is_some_and(|s| s.kind == "call")).count();
+    assert_eq!(call_entries(&messages(&bob, &bc).await), 0, "rung calls are recorded by the UI, dropped ones not at all");
+    // The signals of a call that rang reach Bob (she hangs up), those of any other do not.
+    for id in ["req-ring-1", "req-unknown"] {
+        let (bb, id) = (b.clone(), id.to_string());
+        let req: chat_core::engine::CallSignalRequest =
+            serde_json::from_value(serde_json::json!({ "account_id": bb, "call_id": id, "kind": "hangup", "data": { "reason": "cancelled" } })).unwrap();
+        eve.core.run(move |i| async move { i.call_signal(req).await }).await.unwrap();
+    }
+    bob.wait_event("stranger hangs up", |n, v| n == "call_signal" && v["call_id"] == "req-ring-1" && v["kind"] == "hangup").await;
+    tokio::time::sleep(Duration::from_secs(1)).await;
+    assert!(!saw_call(&bob, "req-unknown", "hangup"));
+
+    // After the three, later (the minute of the flood limit over), her call does not ring any
+    // more: a missed call for Bob, "need_permission" for her. Restarting the app does not
+    // give her three more: the count is kept.
+    bob.core.run(|i| async move { i.call_offers.borrow_mut().clear(); Ok(()) }).await.unwrap();
     call_offer(&eve, &b, "req-call-1").await;
     let hangup = eve.wait_event("need_permission", |n, v| n == "call_signal" && v["call_id"] == "req-call-1" && v["kind"] == "hangup").await;
     assert_eq!(hangup["data"]["reason"], "need_permission");
@@ -1785,19 +1816,8 @@ async fn message_requests() {
         n == "message" && v["conversation_id"].as_str() == Some(c.as_str()) && v["message"]["system"]["type"] == "call"
     })
     .await;
-    assert!(!saw_call(&bob, "req-call-1", "offer"), "a stranger's call must not reach the UI");
-
-    // A stranger's flood is cut short: 3 calls a minute, the rest leave no trace.
-    for i in 2..=5 {
-        call_offer(&eve, &b, &format!("req-flood-{i}")).await;
-    }
-    eve.wait_event("third stranger call", |n, v| n == "call_signal" && v["call_id"] == "req-flood-3" && v["kind"] == "hangup").await;
-    tokio::time::sleep(Duration::from_secs(2)).await;
-    for i in 4..=5 {
-        assert!(!saw_call(&eve, &format!("req-flood-{i}"), "hangup"), "stranger offer {i} must be dropped");
-    }
-    let call_entries = |ms: &[Message]| ms.iter().filter(|m| m.system.as_ref().is_some_and(|s| s.kind == "call")).count();
-    assert_eq!(call_entries(&messages(&bob, &bc).await), 3, "dropped offers leave no history");
+    assert!(!saw_call(&bob, "req-call-1", "offer"), "the fourth call of a stranger must not reach the UI");
+    assert_eq!(call_entries(&messages(&bob, &bc).await), 1);
 
     // Accepting: the held receipt goes out, the picture downloads, Eve gets Bob's profile key
     // (and with it his presence).
@@ -1824,7 +1844,7 @@ async fn message_requests() {
         let id = format!("req-call-{i}");
         bob.wait_event(&format!("accepted call {i}"), move |n, v| n == "call_signal" && v["call_id"] == id.as_str() && v["kind"] == "offer").await;
     }
-    assert_eq!(call_entries(&messages(&bob, &bc).await), 3, "rung calls are recorded by the UI, not the core");
+    assert_eq!(call_entries(&messages(&bob, &bc).await), 1, "rung calls are recorded by the UI, not the core");
 
     // A contact's call rings directly (no relay needed).
     let an = acc[2].number.clone();

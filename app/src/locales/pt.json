@@ -1102,6 +1102,7 @@
     "addFailed": "Não foi possível adicionar a pessoa. A chamada continua.",
     "movedToGroup": "{{name}} adicionou uma pessoa: a chamada continua como chamada de grupo",
     "callsDisabledBy": "{{name}} não aceita chamadas",
+    "needPermissionBy": "{{name}} tem de aceitar primeiro a sua conversa. Envie uma mensagem.",
     "callsOffHint": "Ative as chamadas em Configurações → Privacidade",
     "callsOffBanner": "As chamadas estão desativadas nas Configurações",
     "relayUnavailable": "Chamadas retransmitidas não estão disponíveis neste servidor",
@@ -1122,6 +1123,25 @@
       "mine": "Sua conexão está fraca: sua voz pode falhar",
       "peer": "A conexão de {{name}} parece fraca",
       "cameraStopped": "Sua câmera foi desligada automaticamente para manter a voz clara (conexão fraca). Você pode ligá-la de novo."
+    },
+    "feedback": {
+      "title": "Avalie a qualidade da chamada",
+      "notNow": "Agora não",
+      "send": "Enviar",
+      "whatWrong": "O que correu mal?",
+      "privacy": "A avaliação é anónima: enviamos apenas as estrelas e o que assinalou, não com quem falou.",
+      "rating": "{{n}} de 5",
+      "issues": {
+        "cut": "O som cortava",
+        "echo": "Eco",
+        "silent": "Não nos ouvíamos",
+        "delay": "O som chegava com atraso",
+        "noise": "Ruído de fundo",
+        "frozen": "A imagem congelou",
+        "blurry": "A imagem estava pouco nítida",
+        "dropped": "A chamada terminou sozinha",
+        "slow": "Demorou a ligar"
+      }
     }
   },
   "kt": {

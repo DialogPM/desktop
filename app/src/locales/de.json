@@ -1102,6 +1102,7 @@
     "addFailed": "Die Person konnte nicht hinzugefügt werden. Der Anruf läuft weiter.",
     "movedToGroup": "{{name}} hat eine Person hinzugefügt: Der Anruf läuft als Gruppenanruf weiter",
     "callsDisabledBy": "{{name}} nimmt keine Anrufe an",
+    "needPermissionBy": "{{name}} muss deine Unterhaltung zuerst annehmen. Schreib stattdessen eine Nachricht.",
     "callsOffHint": "Aktiviere Anrufe unter Einstellungen → Datenschutz",
     "callsOffBanner": "Anrufe sind in den Einstellungen deaktiviert",
     "relayUnavailable": "Weitergeleitete Anrufe sind auf diesem Server nicht verfügbar",
@@ -1122,6 +1123,25 @@
       "mine": "Deine Verbindung ist schwach: Deine Stimme kann abbrechen",
       "peer": "Die Verbindung von {{name}} scheint schwach zu sein",
       "cameraStopped": "Deine Kamera wurde automatisch angehalten, damit die Stimme klar bleibt (schwache Verbindung). Du kannst sie wieder einschalten."
+    },
+    "feedback": {
+      "title": "Anrufqualität bewerten",
+      "notNow": "Nicht jetzt",
+      "send": "Senden",
+      "whatWrong": "Was lief nicht gut?",
+      "privacy": "Die Bewertung ist anonym: Wir senden nur die Sterne und deine Auswahl, nicht, mit wem du gesprochen hast.",
+      "rating": "{{n}} von 5",
+      "issues": {
+        "cut": "Ton setzte aus",
+        "echo": "Echo",
+        "silent": "Wir konnten uns nicht hören",
+        "delay": "Ton kam verzögert",
+        "noise": "Hintergrundgeräusche",
+        "frozen": "Bild blieb stehen",
+        "blurry": "Bild war unscharf",
+        "dropped": "Anruf endete von selbst",
+        "slow": "Verbindungsaufbau dauerte lange"
+      }
     }
   },
   "kt": {

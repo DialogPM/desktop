@@ -1769,7 +1769,6 @@ export const mockBackend: Backend = {
     emit("conversation_removed", { conversation_id: req.conversation_id });
   },
   async deleteConversationForEveryone(req) {
-    if (!(await this.verifyPassword({ password: req.password }))) fail("invalid_password", "Wrong password");
     await this.deleteConversation(req);
   },
   async unlock() {
@@ -2347,6 +2346,10 @@ export const mockBackend: Backend = {
   },
   async getIceServers() {
     return { ice_servers: [], ttl: 0 };
+  },
+  // Call ratings go nowhere in the mock.
+  async callFeedback() {
+    await latency();
   },
   // Group calls: the mock has no other participants; joining shows a call with only us.
   async groupCallStart(req) {

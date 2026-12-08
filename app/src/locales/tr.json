@@ -1102,6 +1102,7 @@
     "addFailed": "Kişi eklenemedi. Arama devam ediyor.",
     "movedToGroup": "{{name}} bir kişi ekledi: arama grup araması olarak devam ediyor",
     "callsDisabledBy": "{{name}} arama kabul etmiyor",
+    "needPermissionBy": "{{name}} önce sohbetinizi kabul etmeli. Bunun yerine mesaj gönderin.",
     "callsOffHint": "Aramaları Ayarlar → Gizlilik bölümünden açın",
     "callsOffBanner": "Aramalar Ayarlar'da kapalı",
     "relayUnavailable": "Bu sunucuda aktarmalı aramalar kullanılamıyor",
@@ -1122,6 +1123,25 @@
       "mine": "Bağlantınız zayıf: sesiniz kesilebilir",
       "peer": "{{name}} kişisinin bağlantısı zayıf görünüyor",
       "cameraStopped": "Sesin net kalması için kameranız otomatik olarak durduruldu (zayıf bağlantı). Tekrar açabilirsiniz."
+    },
+    "feedback": {
+      "title": "Arama kalitesini değerlendirin",
+      "notNow": "Şimdi değil",
+      "send": "Gönder",
+      "whatWrong": "Ne ters gitti?",
+      "privacy": "Değerlendirme anonimdir: yalnızca yıldızları ve işaretlediklerinizi göndeririz, kiminle konuştuğunuzu değil.",
+      "rating": "5 üzerinden {{n}}",
+      "issues": {
+        "cut": "Ses kesiliyordu",
+        "echo": "Yankı",
+        "silent": "Birbirimizi duyamadık",
+        "delay": "Ses gecikmeli geliyordu",
+        "noise": "Arka plan gürültüsü",
+        "frozen": "Görüntü dondu",
+        "blurry": "Görüntü net değildi",
+        "dropped": "Arama kendiliğinden kapandı",
+        "slow": "Bağlanması uzun sürdü"
+      }
     }
   },
   "kt": {

@@ -1087,6 +1087,7 @@
     "addFailed": "Orang tersebut tidak dapat ditambahkan. Panggilan berlanjut.",
     "movedToGroup": "{{name}} menambahkan orang: panggilan berlanjut sebagai panggilan grup",
     "callsDisabledBy": "{{name}} tidak menerima panggilan",
+    "needPermissionBy": "{{name}} harus menerima percakapan Anda terlebih dahulu. Kirim pesan saja.",
     "callsOffHint": "Aktifkan panggilan di Pengaturan → Privasi",
     "callsOffBanner": "Panggilan dimatikan di Pengaturan",
     "relayUnavailable": "Panggilan melalui relai tidak tersedia di server ini",
@@ -1107,6 +1108,25 @@
       "mine": "Koneksi Anda lemah: suara Anda mungkin terputus-putus",
       "peer": "Koneksi {{name}} tampaknya lemah",
       "cameraStopped": "Kamera Anda dihentikan otomatis agar suara tetap jernih (koneksi lemah). Anda dapat menyalakannya lagi."
+    },
+    "feedback": {
+      "title": "Nilai kualitas panggilan",
+      "notNow": "Jangan sekarang",
+      "send": "Kirim",
+      "whatWrong": "Apa yang bermasalah?",
+      "privacy": "Penilaian ini anonim: kami hanya mengirim jumlah bintang dan hal yang Anda centang, bukan dengan siapa Anda berbicara.",
+      "rating": "{{n}} dari 5",
+      "issues": {
+        "cut": "Suara terputus-putus",
+        "echo": "Gema",
+        "silent": "Kami tidak bisa saling mendengar",
+        "delay": "Suara terlambat",
+        "noise": "Suara bising di latar",
+        "frozen": "Gambar membeku",
+        "blurry": "Gambar tidak jelas",
+        "dropped": "Panggilan berakhir sendiri",
+        "slow": "Lama tersambung"
+      }
     }
   },
   "kt": {

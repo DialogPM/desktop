@@ -1087,6 +1087,7 @@
     "addFailed": "无法添加该成员。通话继续。",
     "movedToGroup": "{{name}} 添加了成员：通话已转为群组通话",
     "callsDisabledBy": "{{name}} 不接受通话",
+    "needPermissionBy": "{{name}}需要先接受你的对话。请先发送消息。",
     "callsOffHint": "请在“设置 → 隐私”中开启通话",
     "callsOffBanner": "通话已在“设置”中关闭",
     "relayUnavailable": "此服务器不支持中继通话",
@@ -1107,6 +1108,25 @@
       "mine": "你的网络连接较差：你的声音可能会断断续续",
       "peer": "{{name}} 的网络连接似乎较差",
       "cameraStopped": "为保持语音清晰，你的摄像头已自动关闭（网络连接较差）。你可以重新开启。"
+    },
+    "feedback": {
+      "title": "为通话质量评分",
+      "notNow": "暂不",
+      "send": "发送",
+      "whatWrong": "哪里出了问题？",
+      "privacy": "评分是匿名的：我们只发送星级和你勾选的内容，不会发送你与谁通话。",
+      "rating": "{{n}} 星（满分 5 星）",
+      "issues": {
+        "cut": "声音断断续续",
+        "echo": "有回声",
+        "silent": "双方听不到对方",
+        "delay": "声音有延迟",
+        "noise": "背景噪音",
+        "frozen": "画面卡住",
+        "blurry": "画面不清晰",
+        "dropped": "通话自行中断",
+        "slow": "连接很慢"
+      }
     }
   },
   "kt": {

@@ -1102,6 +1102,7 @@
     "addFailed": "The person could not be added. The call continues.",
     "movedToGroup": "{{name}} added a person: the call continues as a group call",
     "callsDisabledBy": "{{name}} doesn't accept calls",
+    "needPermissionBy": "{{name}} has to accept your conversation first. Send a message instead.",
     "callsOffHint": "Turn on calls in Settings → Privacy",
     "callsOffBanner": "Calls are turned off in Settings",
     "relayUnavailable": "Relay calls are not available on this server",
@@ -1122,6 +1123,25 @@
       "mine": "Your connection is weak: your voice may break up",
       "peer": "{{name}}'s connection seems weak",
       "cameraStopped": "Your camera stopped automatically so the voice stays clear (weak connection). You can turn it back on."
+    },
+    "feedback": {
+      "title": "Rate the call quality",
+      "notNow": "Not now",
+      "send": "Send",
+      "whatWrong": "What went wrong?",
+      "privacy": "The rating is anonymous: we send only the stars and what you ticked, not who you talked to.",
+      "rating": "{{n}} out of 5",
+      "issues": {
+        "cut": "Sound cut out",
+        "echo": "Echo",
+        "silent": "We couldn't hear each other",
+        "delay": "Sound was delayed",
+        "noise": "Background noise",
+        "frozen": "Picture froze",
+        "blurry": "Picture was unclear",
+        "dropped": "The call ended by itself",
+        "slow": "Slow to connect"
+      }
     }
   },
   "kt": {

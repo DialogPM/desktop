@@ -618,3 +618,112 @@
   gap: 16px;
   padding-top: 4px;
 }
+
+/* "Rate the call quality" dialog (CallFeedbackPrompt.tsx) */
+
+.call-fb {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.call-fb-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--ink);
+}
+
+.call-fb-stars {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+
+.call-fb-star {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-chip);
+  background: none;
+  color: var(--faint);
+  cursor: pointer;
+  transition: color 0.12s;
+}
+
+.call-fb-star path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.call-fb-star:hover {
+  color: var(--muted);
+}
+
+.call-fb-star[data-on="true"] {
+  color: var(--accent);
+}
+
+.call-fb-star[data-on="true"] path {
+  fill: currentColor;
+}
+
+.call-fb-star:focus-visible,
+.call-fb-chip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.call-fb-issues {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.call-fb-question {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.call-fb-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.call-fb-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: var(--r-chip);
+  background: var(--sunk);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+}
+
+.call-fb-chip:hover {
+  background: var(--hover);
+}
+
+.call-fb-chip[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.call-fb-privacy {
+  margin: 0;
+  text-align: center;
+}

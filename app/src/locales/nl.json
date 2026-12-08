@@ -1102,6 +1102,7 @@
     "addFailed": "De persoon kon niet worden toegevoegd. Het gesprek gaat door.",
     "movedToGroup": "{{name}} heeft iemand toegevoegd: het gesprek gaat verder als groepsgesprek",
     "callsDisabledBy": "{{name}} accepteert geen oproepen",
+    "needPermissionBy": "{{name}} moet je gesprek eerst accepteren. Stuur in plaats daarvan een bericht.",
     "callsOffHint": "Schakel oproepen in via Instellingen → Privacy",
     "callsOffBanner": "Oproepen zijn uitgeschakeld in Instellingen",
     "relayUnavailable": "Doorgestuurde oproepen zijn niet beschikbaar op deze server",
@@ -1122,6 +1123,25 @@
       "mine": "Je verbinding is zwak: je stem kan haperen",
       "peer": "De verbinding van {{name}} lijkt zwak",
       "cameraStopped": "Je camera is automatisch gestopt zodat het geluid helder blijft (zwakke verbinding). Je kunt hem weer aanzetten."
+    },
+    "feedback": {
+      "title": "Beoordeel de gesprekskwaliteit",
+      "notNow": "Niet nu",
+      "send": "Versturen",
+      "whatWrong": "Wat ging er mis?",
+      "privacy": "De beoordeling is anoniem: we versturen alleen de sterren en wat je hebt aangevinkt, niet met wie je hebt gesproken.",
+      "rating": "{{n}} van 5",
+      "issues": {
+        "cut": "Geluid viel weg",
+        "echo": "Echo",
+        "silent": "We konden elkaar niet horen",
+        "delay": "Geluid kwam vertraagd door",
+        "noise": "Achtergrondgeluid",
+        "frozen": "Beeld bleef hangen",
+        "blurry": "Beeld was onscherp",
+        "dropped": "Gesprek werd vanzelf beëindigd",
+        "slow": "Verbinden duurde lang"
+      }
     }
   },
   "kt": {
