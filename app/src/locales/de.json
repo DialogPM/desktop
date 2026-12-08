@@ -832,6 +832,12 @@
       "dirB": "B · Schwebende Panels",
       "dirBHint": "Abgerundete Karten auf kühlem Hintergrund, Verlaufsblasen, Figtree.",
       "style": "Visueller Stil",
+      "styleSets": {
+        "original": "Originale, neu gemacht",
+        "pro": "Professionell",
+        "modern": "Modern 2026"
+      },
+      "stylesHint": "Stile zum Ausprobieren: Wähle einen, um ihn sofort zu sehen. Die, die bleiben, kommen auch in die Handy-App.",
       "toggle": "Design wechseln",
       "textSize": "Textgröße",
       "textSizeHint": "Skaliert die gesamte Oberfläche auf diesem Gerät."

@@ -818,6 +818,12 @@
       "dirB": "B · Bảng nổi",
       "dirBHint": "Thẻ bo tròn trên nền màu lạnh, bong bóng chuyển màu, Figtree.",
       "style": "Phong cách hiển thị",
+      "styleSets": {
+        "original": "Bản gốc, làm lại",
+        "pro": "Chuyên nghiệp",
+        "modern": "Hiện đại 2026"
+      },
+      "stylesHint": "Kiểu dùng thử: chọn một kiểu để xem ngay. Những kiểu được giữ lại cũng sẽ có trên ứng dụng điện thoại.",
       "toggle": "Chuyển chủ đề",
       "textSize": "Cỡ chữ",
       "textSizeHint": "Thu phóng toàn bộ giao diện trên thiết bị này."

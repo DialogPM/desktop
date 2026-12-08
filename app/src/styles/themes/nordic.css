@@ -1,0 +1,133 @@
+/* Style "Nordic" (board 7 of the Claude Design set "ChatApp · 30 stiluri": Nordic.dc.html (light) and its pair Nordic-Dark.dc.html (dark)).
+   Both themes are read from those two boards; derived values are only the ones no board shows
+   (hover, accent-hover, reply-out, outgoing voice and reply-bar colors, brand panel, map base).
+   Self-contained: to remove this style delete this file and its entry in styles/themes/index.ts.
+   Layout base: direction A (flush panes). Board font: Manrope. */
+
+html[data-style="nordic"][data-direction] {
+  --font: "Manrope", "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, sans-serif;
+  --shell-pad: 0px;
+  --pane-gap: 0px;
+  --r-pane: 0px;
+  --divider: 1px solid var(--line);
+  --r-bubble: 16px;
+  --r-card: 14px;
+  --r-input: 999px;
+  --r-chip: 999px;
+  --row-radius: 0px;
+  --row-mx: 0px;
+  --row-px: 20px;
+  --sect-mx: 0px;
+  --sect-r: 0px;
+  --sect-bg: var(--pane);
+  --sect-sep: 8px solid var(--sunk);
+  --rail-bg: var(--pane);
+  --r-modal: 18px;
+}
+
+html[data-style="nordic"][data-direction][data-theme="light"] {
+  --canvas: #e9eef3;
+  --pane: #ffffff;
+  --sunk: #f2f5f8;
+  --hover: #f2f3f3;
+  --active: #efeff0;
+  --line: #dce3ea;
+  --ink: #17212b;
+  --muted: #4f5d6a;
+  --faint: #62707d;
+  --accent: #2f6fde;
+  --accent-hover: #2962c3;
+  --on-accent: #ffffff;
+  --accent-soft: #e0eafb;
+  --accent-text: #1d52b0;
+  --chat-bg: #f5f8fb;
+  --bubble-in: #ffffff;
+  --bubble-in-fg: #17212b;
+  --bubble-out: #d7e5fb;
+  --bubble-out-fg: #10233f;
+  --out-meta: rgba(16, 35, 63, 0.78);
+  --in-meta: rgba(23, 33, 43, 0.7);
+  --tick: #10233f;
+  --reply-in: #f1f2f2;
+  --reply-out: rgba(0, 0, 0, 0.07);
+  --sys-bg: #f2f5f8;
+  --sys-fg: #4f5d6a;
+  --brand-panel: #0b0e13;
+  --brand-ink: #ebeff4;
+  --brand-muted: #a4abb8;
+  --danger: #b3261e;
+  --wall: radial-gradient(rgba(47,111,222,.07) 1px, transparent 1.3px);
+  --map-base: #dee8f5;
+  --pane-shadow: none;
+  --reply-bar-out: rgba(16, 35, 63, 0.92);
+  --link-out: #10233f;
+  --play-bg-out: #10233f;
+  --play-fg-out: #d7e5fb;
+  --wave-on-out: #10233f;
+  --wave-off-out: rgba(16, 35, 63, 0.42);
+  --bubble-shadow: 0 1px 1.5px rgba(40,30,10,.08);
+}
+
+html[data-style="nordic"][data-direction][data-theme="dark"] {
+  --canvas: #070a0f;
+  --pane: #0f1319;
+  --sunk: #181c23;
+  --hover: #21252b;
+  --active: #25292f;
+  --line: #272c33;
+  --ink: #ebeff4;
+  --muted: #a4abb8;
+  --faint: #8c939e;
+  --accent: #64a2ff;
+  --accent-hover: #7aafff;
+  --on-accent: #0b1628;
+  --accent-soft: #162a4e;
+  --accent-text: #97c5ff;
+  --chat-bg: #0b0e14;
+  --bubble-in: #1c2128;
+  --bubble-in-fg: #ebeff4;
+  --bubble-out: #203559;
+  --bubble-out-fg: #eaf2ff;
+  --out-meta: rgba(234, 242, 255, 0.78);
+  --in-meta: rgba(235, 239, 244, 0.7);
+  --tick: #eaf2ff;
+  --reply-in: #282d34;
+  --reply-out: rgba(255, 255, 255, 0.17);
+  --sys-bg: #181c23;
+  --sys-fg: #a4abb8;
+  --brand-panel: #0b0e13;
+  --brand-ink: #ebeff4;
+  --brand-muted: #a4abb8;
+  --danger: #f07167;
+  --wall: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1.3px);
+  --map-base: #202939;
+  --pane-shadow: none;
+  --reply-bar-out: rgba(234, 242, 255, 0.92);
+  --link-out: #eaf2ff;
+  --play-bg-out: #eaf2ff;
+  --play-fg-out: #203559;
+  --wave-on-out: #eaf2ff;
+  --wave-off-out: rgba(234, 242, 255, 0.42);
+  --bubble-shadow: none;
+}
+
+/* Decorations of this style. */
+
+html[data-style="nordic"] .message-list {
+  background-size: 20px 20px;
+}
+
+html[data-style="nordic"] .chat-row {
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+
+/* Phones: panes are flush, as in styles/tokens.css. */
+@media (max-width: 767px) {
+  html[data-style="nordic"][data-direction][data-theme] {
+    --shell-pad: 0px;
+    --pane-gap: 0px;
+    --r-pane: 0px;
+    --divider: none;
+    --pane-shadow: none;
+  }
+}

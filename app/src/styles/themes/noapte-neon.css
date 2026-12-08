@@ -1,0 +1,148 @@
+/* Style "Noapte neon" (board 1 of the Claude Design set "ChatApp · 30 stiluri": Main.dc.html (dark) and its pair Main-Light.dc.html (light)).
+   Both themes are read from those two boards; derived values are only the ones no board shows
+   (hover, accent-hover, reply-out, outgoing voice and reply-bar colors, brand panel, map base).
+   Self-contained: to remove this style delete this file and its entry in styles/themes/index.ts.
+   Layout base: direction A (flush panes; the board shows floating panels, made flush at the owner’s request). Board font: Inter / titles Space Grotesk. */
+
+html[data-style="noapte-neon"][data-direction] {
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --shell-pad: 0px;
+  --pane-gap: 0px;
+  --r-pane: 0px;
+  --divider: 1px solid var(--line);
+  --r-bubble: 24px;
+  --r-card: 18px;
+  --r-input: 999px;
+  --r-chip: 999px;
+  --row-radius: 0px;
+  --row-mx: 0px;
+  --row-px: 20px;
+  --sect-mx: 0px;
+  --sect-r: 0px;
+  --sect-bg: var(--pane);
+  --sect-sep: 8px solid var(--sunk);
+  --rail-bg: var(--pane);
+  --r-modal: 28px;
+}
+
+html[data-style="noapte-neon"][data-direction][data-theme="light"] {
+  --canvas: #e9f2f0;
+  --pane: #fafefd;
+  --sunk: #eef5f4;
+  --hover: #edf2f0;
+  --active: #cdf7ef;
+  --line: #d8e2e0;
+  --ink: #0d1b19;
+  --muted: #5a6e6a;
+  --faint: #647672;
+  --accent: #00806f;
+  --accent-hover: #007162;
+  --on-accent: #ffffff;
+  --accent-soft: #cdf7ef;
+  --accent-text: #006b5b;
+  --chat-bg: #f1f9f7;
+  --bubble-in: #ffffff;
+  --bubble-in-fg: #0d1b19;
+  --bubble-out: linear-gradient(135deg,#0F766E 0%,#2563EB 100%);
+  --bubble-out-fg: #ffffff;
+  --out-meta: rgba(255, 255, 255, 0.78);
+  --in-meta: #5a6e6a;
+  --tick: #ffffff;
+  --reply-in: #eef5f4;
+  --reply-out: rgba(255, 255, 255, 0.17);
+  --sys-bg: #fbeec9;
+  --sys-fg: #64470e;
+  --brand-panel: #0a0f1e;
+  --brand-ink: #e8ecff;
+  --brand-muted: #a3accf;
+  --danger: #b3261e;
+  --wall: radial-gradient(rgba(0,0,0,.055) 1px, transparent 1.3px);
+  --map-base: #d6e9e7;
+  --pane-shadow: none;
+  --reply-bar-out: rgba(255, 255, 255, 0.92);
+  --link-out: #ffffff;
+  --play-bg-out: #ffffff;
+  --play-fg-out: #0f766e;
+  --wave-on-out: #ffffff;
+  --wave-off-out: rgba(255, 255, 255, 0.42);
+  --bubble-shadow: none;
+}
+
+html[data-style="noapte-neon"][data-direction][data-theme="dark"] {
+  --canvas: #070b18;
+  --pane: #0e1428;
+  --sunk: #161e38;
+  --hover: #1f2539;
+  --active: #123044;
+  --line: #222b4d;
+  --ink: #e8ecff;
+  --muted: #a3accf;
+  --faint: #7f89b0;
+  --accent: #2dd4bf;
+  --accent-hover: #4adac8;
+  --on-accent: #04201c;
+  --accent-soft: #123044;
+  --accent-text: #6ee9d8;
+  --chat-bg: #0b1124;
+  --bubble-in: #18213f;
+  --bubble-in-fg: #e8ecff;
+  --bubble-out: linear-gradient(135deg,#0F766E 0%,#2563EB 100%);
+  --bubble-out-fg: #ffffff;
+  --out-meta: rgba(255, 255, 255, 0.78);
+  --in-meta: #a3accf;
+  --tick: #ffffff;
+  --reply-in: #161e38;
+  --reply-out: rgba(255, 255, 255, 0.17);
+  --sys-bg: #1b2340;
+  --sys-fg: #c8cfea;
+  --brand-panel: #0a0f1e;
+  --brand-ink: #e8ecff;
+  --brand-muted: #a3accf;
+  --danger: #f07167;
+  --wall: radial-gradient(rgba(45,212,191,.09) 1px, transparent 1.3px);
+  --map-base: #183046;
+  --pane-shadow: none;
+  --reply-bar-out: rgba(255, 255, 255, 0.92);
+  --link-out: #ffffff;
+  --play-bg-out: #ffffff;
+  --play-fg-out: #0f766e;
+  --wave-on-out: #ffffff;
+  --wave-off-out: rgba(255, 255, 255, 0.42);
+  --bubble-shadow: none;
+}
+
+/* Decorations of this style. */
+
+html[data-style="noapte-neon"] .message-list {
+  background-size: 20px 20px;
+}
+
+html[data-style="noapte-neon"] .list-title,
+html[data-style="noapte-neon"] .chat-head-name {
+  font-family: "Space Grotesk", "Figtree Variable", "Figtree", system-ui, sans-serif;
+}
+
+html[data-style="noapte-neon"] .bubble,
+html[data-style="noapte-neon"] .typing-bubble {
+  border-radius: 24px 24px 24px 6px;
+}
+html[data-style="noapte-neon"] .bubble[data-out="true"] {
+  border-radius: 24px 24px 6px 24px;
+}
+
+html[data-style="noapte-neon"] .composer-send,
+html[data-style="noapte-neon"] .composer-send:hover:not(:disabled) {
+  background: var(--bubble-out);
+  color: var(--bubble-out-fg);
+}
+
+/* Phones: panes are flush, as in styles/tokens.css. */
+@media (max-width: 767px) {
+  html[data-style="noapte-neon"][data-direction][data-theme] {
+    --shell-pad: 0px;
+    --pane-gap: 0px;
+    --r-pane: 0px;
+    --divider: none;
+    --pane-shadow: none;
+  }
+}

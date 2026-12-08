@@ -832,6 +832,12 @@
       "dirB": "B · Zwevende panelen",
       "dirBHint": "Afgeronde kaarten op een koele achtergrond, ballonnen met kleurverloop, Figtree.",
       "style": "Visuele stijl",
+      "styleSets": {
+        "original": "Originelen, opnieuw gemaakt",
+        "pro": "Professioneel",
+        "modern": "Modern 2026"
+      },
+      "stylesHint": "Stijlen op proef: kies er een om hem meteen te zien. De stijlen die blijven komen ook in de telefoon-app.",
       "toggle": "Thema wisselen",
       "textSize": "Tekstgrootte",
       "textSizeHint": "Schaalt de hele interface op dit apparaat."

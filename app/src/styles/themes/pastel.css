@@ -1,0 +1,138 @@
+/* Style "Pastel" (board 3 of the Claude Design set "ChatApp · 30 stiluri": Pastel.dc.html (light) and its pair Pastel-Dark.dc.html (dark)).
+   Both themes are read from those two boards; derived values are only the ones no board shows
+   (hover, accent-hover, reply-out, outgoing voice and reply-bar colors, brand panel, map base).
+   Self-contained: to remove this style delete this file and its entry in styles/themes/index.ts.
+   Layout base: direction A (flush panes; the board shows floating panels, made flush at the owner’s request). Board font: Nunito. */
+
+html[data-style="pastel"][data-direction] {
+  --font: "Nunito", ui-rounded, "SF Pro Rounded", "Figtree Variable", "Figtree", system-ui, sans-serif;
+  --shell-pad: 0px;
+  --pane-gap: 0px;
+  --r-pane: 0px;
+  --divider: 1px solid var(--line);
+  --r-bubble: 26px;
+  --r-card: 18px;
+  --r-input: 999px;
+  --r-chip: 999px;
+  --row-radius: 0px;
+  --row-mx: 0px;
+  --row-px: 20px;
+  --sect-mx: 0px;
+  --sect-r: 0px;
+  --sect-bg: var(--pane);
+  --sect-sep: 8px solid var(--sunk);
+  --rail-bg: var(--pane);
+  --r-modal: 28px;
+}
+
+html[data-style="pastel"][data-direction][data-theme="light"] {
+  --canvas: #f3eefb;
+  --pane: #ffffff;
+  --sunk: #f6f1ff;
+  --hover: #f3f3f4;
+  --active: #efe8ff;
+  --line: #ece3f7;
+  --ink: #2b2340;
+  --muted: #62587a;
+  --faint: #756b8c;
+  --accent: #7c5cdb;
+  --accent-hover: #6d51c1;
+  --on-accent: #ffffff;
+  --accent-soft: #efe8ff;
+  --accent-text: #5235b8;
+  --chat-bg: #fcfaff;
+  --bubble-in: #ffffff;
+  --bubble-in-fg: #2b2340;
+  --bubble-out: #ffe3d3;
+  --bubble-out-fg: #3a2418;
+  --out-meta: rgba(58, 36, 24, 0.62);
+  --in-meta: #62587a;
+  --tick: #7c5cdb;
+  --reply-in: #f6f1ff;
+  --reply-out: rgba(0, 0, 0, 0.07);
+  --sys-bg: #fff1d6;
+  --sys-fg: #6b4e12;
+  --brand-panel: #0e0e12;
+  --brand-ink: #eeeef4;
+  --brand-muted: #aaa9b7;
+  --danger: #b3261e;
+  --wall: radial-gradient(circle at 50% 50%, transparent 3px, rgba(124,92,219,.10) 3.2px, rgba(124,92,219,.10) 4.3px, transparent 4.5px), radial-gradient(rgba(124,92,219,.10) 1.2px, transparent 1.5px), radial-gradient(ellipse 4px 1px at 50% 50%, rgba(124,92,219,.10) 92%, transparent 100%);
+  --map-base: #eae2fb;
+  --pane-shadow: none;
+  --reply-bar-out: rgba(58, 36, 24, 0.92);
+  --link-out: #3a2418;
+  --play-bg-out: #3a2418;
+  --play-fg-out: #ffe3d3;
+  --wave-on-out: #3a2418;
+  --wave-off-out: rgba(58, 36, 24, 0.42);
+  --bubble-shadow: 0 1px 1.5px rgba(40,30,10,.08);
+}
+
+html[data-style="pastel"][data-direction][data-theme="dark"] {
+  --canvas: #0a090f;
+  --pane: #131218;
+  --sunk: #1c1b22;
+  --hover: #25242a;
+  --active: #2c244b;
+  --line: #2b2a33;
+  --ink: #eeeef4;
+  --muted: #aaa9b7;
+  --faint: #92909d;
+  --accent: #a78eff;
+  --accent-hover: #b39eff;
+  --on-accent: #161227;
+  --accent-soft: #2c244b;
+  --accent-text: #c4b6ff;
+  --chat-bg: #0e0d13;
+  --bubble-in: #201f28;
+  --bubble-in-fg: #eeeef4;
+  --bubble-out: #5a3a2c;
+  --bubble-out-fg: #ffe9dc;
+  --out-meta: rgba(255, 233, 220, 0.62);
+  --in-meta: #aaa9b7;
+  --tick: #c4b6ff;
+  --reply-in: #1c1b22;
+  --reply-out: rgba(255, 255, 255, 0.17);
+  --sys-bg: #322710;
+  --sys-fg: #ead5ab;
+  --brand-panel: #0e0e12;
+  --brand-ink: #eeeef4;
+  --brand-muted: #aaa9b7;
+  --danger: #f07167;
+  --wall: radial-gradient(circle at 50% 50%, transparent 3px, rgba(255,255,255,.05) 3.2px, rgba(255,255,255,.05) 4.3px, transparent 4.5px), radial-gradient(rgba(255,255,255,.05) 1.2px, transparent 1.5px), radial-gradient(ellipse 4px 1px at 50% 50%, rgba(255,255,255,.05) 92%, transparent 100%);
+  --map-base: #2a2638;
+  --pane-shadow: none;
+  --reply-bar-out: rgba(255, 233, 220, 0.92);
+  --link-out: #ffe9dc;
+  --play-bg-out: #ffe9dc;
+  --play-fg-out: #5a3a2c;
+  --wave-on-out: #ffe9dc;
+  --wave-off-out: rgba(255, 233, 220, 0.42);
+  --bubble-shadow: none;
+}
+
+/* Decorations of this style. */
+
+html[data-style="pastel"] .message-list {
+  background-size: 54px 54px, 18px 18px, 54px 54px;
+  background-position: 0 0, 9px 9px, 27px 27px;
+}
+
+html[data-style="pastel"] .bubble,
+html[data-style="pastel"] .typing-bubble {
+  border-radius: 26px 26px 26px 6px;
+}
+html[data-style="pastel"] .bubble[data-out="true"] {
+  border-radius: 26px 26px 6px 26px;
+}
+
+/* Phones: panes are flush, as in styles/tokens.css. */
+@media (max-width: 767px) {
+  html[data-style="pastel"][data-direction][data-theme] {
+    --shell-pad: 0px;
+    --pane-gap: 0px;
+    --r-pane: 0px;
+    --divider: none;
+    --pane-shadow: none;
+  }
+}

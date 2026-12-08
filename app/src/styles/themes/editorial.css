@@ -1,0 +1,140 @@
+/* Style "Editorial" (board 4 of the Claude Design set "ChatApp · 30 stiluri": Editorial.dc.html (light) and its pair Editorial-Dark.dc.html (dark)).
+   Both themes are read from those two boards; derived values are only the ones no board shows
+   (hover, accent-hover, reply-out, outgoing voice and reply-bar colors, brand panel, map base).
+   Self-contained: to remove this style delete this file and its entry in styles/themes/index.ts.
+   Layout base: direction A (flush panes). Board font: Geist / titles Instrument Serif. */
+
+html[data-style="editorial"][data-direction] {
+  --font: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --shell-pad: 0px;
+  --pane-gap: 0px;
+  --r-pane: 0px;
+  --divider: 1px solid var(--line);
+  --r-bubble: 6px;
+  --r-card: 8px;
+  --r-input: 12px;
+  --r-chip: 8px;
+  --row-radius: 0px;
+  --row-mx: 0px;
+  --row-px: 20px;
+  --sect-mx: 0px;
+  --sect-r: 0px;
+  --sect-bg: var(--pane);
+  --sect-sep: 8px solid var(--sunk);
+  --rail-bg: var(--pane);
+  --r-modal: 12px;
+}
+
+html[data-style="editorial"][data-direction][data-theme="light"] {
+  --canvas: #f4efe6;
+  --pane: #fbf8f2;
+  --sunk: #f1ebdf;
+  --hover: #efece6;
+  --active: #f1ebdf;
+  --line: #e2d8c6;
+  --ink: #1f1a14;
+  --muted: #5c5244;
+  --faint: #6e6353;
+  --accent: #a8432a;
+  --accent-hover: #943b25;
+  --on-accent: #ffffff;
+  --accent-soft: #f3e1d8;
+  --accent-text: #86321c;
+  --chat-bg: #f6f1e8;
+  --bubble-in: #ffffff;
+  --bubble-in-fg: #1f1a14;
+  --bubble-out: #eadcc4;
+  --bubble-out-fg: #1f1a14;
+  --out-meta: rgba(31, 26, 20, 0.62);
+  --in-meta: #5c5244;
+  --tick: #a8432a;
+  --reply-in: #f1ebdf;
+  --reply-out: rgba(0, 0, 0, 0.07);
+  --sys-bg: #f1ebdf;
+  --sys-fg: #5c5244;
+  --brand-panel: #120d0b;
+  --brand-ink: #f4edeb;
+  --brand-muted: #b7a7a2;
+  --danger: #b3261e;
+  --wall: repeating-linear-gradient(180deg, transparent 0 31px, rgba(90,65,30,.07) 31px 32px);
+  --map-base: #eadacd;
+  --pane-shadow: none;
+  --reply-bar-out: rgba(31, 26, 20, 0.92);
+  --link-out: #1f1a14;
+  --play-bg-out: #1f1a14;
+  --play-fg-out: #eadcc4;
+  --wave-on-out: #1f1a14;
+  --wave-off-out: rgba(31, 26, 20, 0.42);
+  --bubble-shadow: 0 1px 1.5px rgba(40,30,10,.08);
+}
+
+html[data-style="editorial"][data-direction][data-theme="dark"] {
+  --canvas: #0f0807;
+  --pane: #18110f;
+  --sunk: #221917;
+  --hover: #2a2321;
+  --active: #221917;
+  --line: #332926;
+  --ink: #f4edeb;
+  --muted: #b7a7a2;
+  --faint: #9d8f8b;
+  --accent: #ee8267;
+  --accent-hover: #f0947c;
+  --on-accent: #250f09;
+  --accent-soft: #481c11;
+  --accent-text: #ffa78f;
+  --chat-bg: #130d0b;
+  --bubble-in: #281e1b;
+  --bubble-in-fg: #f4edeb;
+  --bubble-out: #53261b;
+  --bubble-out-fg: #ffede9;
+  --out-meta: rgba(255, 237, 233, 0.62);
+  --in-meta: #b7a7a2;
+  --tick: #ffa78f;
+  --reply-in: #221917;
+  --reply-out: rgba(255, 255, 255, 0.17);
+  --sys-bg: #221917;
+  --sys-fg: #b7a7a2;
+  --brand-panel: #120d0b;
+  --brand-ink: #f4edeb;
+  --brand-muted: #b7a7a2;
+  --danger: #f07167;
+  --wall: repeating-linear-gradient(180deg, transparent 0 31px, rgba(255,255,255,.05) 31px 32px);
+  --map-base: #36241f;
+  --pane-shadow: none;
+  --reply-bar-out: rgba(255, 237, 233, 0.92);
+  --link-out: #ffede9;
+  --play-bg-out: #ffede9;
+  --play-fg-out: #53261b;
+  --wave-on-out: #ffede9;
+  --wave-off-out: rgba(255, 237, 233, 0.42);
+  --bubble-shadow: none;
+}
+
+/* Decorations of this style. */
+
+html[data-style="editorial"] .message-list {
+  background-size: auto;
+}
+
+html[data-style="editorial"] .list-title,
+html[data-style="editorial"] .chat-head-name {
+  font-family: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+html[data-style="editorial"] .chat-row[data-active="true"] {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+/* Phones: panes are flush, as in styles/tokens.css. */
+@media (max-width: 767px) {
+  html[data-style="editorial"][data-direction][data-theme] {
+    --shell-pad: 0px;
+    --pane-gap: 0px;
+    --r-pane: 0px;
+    --divider: none;
+    --pane-shadow: none;
+  }
+}

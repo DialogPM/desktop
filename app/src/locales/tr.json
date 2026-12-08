@@ -832,6 +832,12 @@
       "dirB": "B · Yüzen paneller",
       "dirBHint": "Soğuk bir zemin üzerinde yuvarlak kartlar, gradyan baloncuklar, Figtree.",
       "style": "Görsel stil",
+      "styleSets": {
+        "original": "Yenilenen özgün stiller",
+        "pro": "Profesyonel",
+        "modern": "Modern 2026"
+      },
+      "stylesHint": "Deneme stilleri: hemen görmek için birini seç. Kalanlar telefon uygulamasına da gelecek.",
       "toggle": "Temayı değiştir",
       "textSize": "Metin boyutu",
       "textSizeHint": "Bu cihazda tüm arayüzü ölçeklendirir."

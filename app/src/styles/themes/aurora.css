@@ -1,0 +1,164 @@
+/* Style "Aurora" (board 28 of the Claude Design set "ChatApp · 30 stiluri": M26-Aurora.dc.html (dark) and its pair M26-Aurora-Light.dc.html (light)).
+   Both themes are read from those two boards; derived values are only the ones no board shows
+   (hover, accent-hover, reply-out, outgoing voice and reply-bar colors, brand panel, map base).
+   Self-contained: to remove this style delete this file and its entry in styles/themes/index.ts.
+   Layout base: direction A (flush panes; the board shows floating panels, made flush at the owner’s request). Board font: Inter. */
+
+html[data-style="aurora"][data-direction] {
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --shell-pad: 0px;
+  --pane-gap: 0px;
+  --r-pane: 0px;
+  --divider: 1px solid var(--line);
+  --r-bubble: 24px;
+  --r-card: 18px;
+  --r-input: 999px;
+  --r-chip: 999px;
+  --row-radius: 0px;
+  --row-mx: 0px;
+  --row-px: 20px;
+  --sect-mx: 0px;
+  --sect-r: 0px;
+  --sect-bg: var(--pane);
+  --sect-sep: 8px solid var(--sunk);
+  --rail-bg: var(--pane);
+  --r-modal: 28px;
+}
+
+html[data-style="aurora"][data-direction][data-theme="light"] {
+  --canvas: #f4f6fb;
+  --pane: #fdfefe;
+  --sunk: #f3f5f6;
+  --hover: #f0f1f2;
+  --active: #e4eff5;
+  --line: #e8e9eb;
+  --ink: #0b1220;
+  --muted: #465068;
+  --faint: #566079;
+  --accent: #0369a1;
+  --accent-hover: #035c8e;
+  --on-accent: #ffffff;
+  --accent-soft: #e4eff5;
+  --accent-text: #075985;
+  --chat-bg: #fbfbfd;
+  --bubble-in: #ffffff;
+  --bubble-in-fg: #0b1220;
+  --bubble-out: linear-gradient(135deg,#0369A1 0%,#6D28D9 100%);
+  --bubble-out-fg: #ffffff;
+  --out-meta: rgba(255, 255, 255, 0.78);
+  --in-meta: #465068;
+  --tick: #ffffff;
+  --reply-in: #f5f6f6;
+  --reply-out: rgba(255, 255, 255, 0.17);
+  --sys-bg: #f3f5f6;
+  --sys-fg: #465068;
+  --brand-panel: #0a0c14;
+  --brand-ink: #eef0fa;
+  --brand-muted: #aab0c6;
+  --danger: #b3261e;
+  --wall: radial-gradient(ellipse 4px 1px at 50% 50%, rgba(15,23,42,.05) 92%, transparent 100%), radial-gradient(ellipse 1px 4px at 50% 50%, rgba(15,23,42,.05) 92%, transparent 100%);
+  --map-base: #dbe7ee;
+  --pane-shadow: none;
+  --reply-bar-out: rgba(255, 255, 255, 0.92);
+  --link-out: #ffffff;
+  --play-bg-out: #ffffff;
+  --play-fg-out: #0369a1;
+  --wave-on-out: #ffffff;
+  --wave-off-out: rgba(255, 255, 255, 0.42);
+  --bubble-shadow: none;
+}
+
+html[data-style="aurora"][data-direction][data-theme="dark"] {
+  --canvas: #05060b;
+  --pane: #0e101a;
+  --sunk: #1a1c25;
+  --hover: #20222c;
+  --active: #142839;
+  --line: #21232c;
+  --ink: #eef0fa;
+  --muted: #aab0c6;
+  --faint: #959bb3;
+  --accent: #38bdf8;
+  --accent-hover: #54c6f9;
+  --on-accent: #04131d;
+  --accent-soft: #142839;
+  --accent-text: #8ad8fb;
+  --chat-bg: #080a11;
+  --bubble-in: #191b22;
+  --bubble-in-fg: #eef0fa;
+  --bubble-out: linear-gradient(135deg,#0369A1 0%,#6D28D9 100%);
+  --bubble-out-fg: #ffffff;
+  --out-meta: rgba(255, 255, 255, 0.78);
+  --in-meta: #aab0c6;
+  --tick: #ffffff;
+  --reply-in: #24262d;
+  --reply-out: rgba(255, 255, 255, 0.17);
+  --sys-bg: #1a1c25;
+  --sys-fg: #aab0c6;
+  --brand-panel: #0a0c14;
+  --brand-ink: #eef0fa;
+  --brand-muted: #aab0c6;
+  --danger: #f07167;
+  --wall: radial-gradient(ellipse 4px 1px at 50% 50%, rgba(255,255,255,.05) 92%, transparent 100%), radial-gradient(ellipse 1px 4px at 50% 50%, rgba(255,255,255,.05) 92%, transparent 100%);
+  --map-base: #1d2c3a;
+  --pane-shadow: none;
+  --reply-bar-out: rgba(255, 255, 255, 0.92);
+  --link-out: #ffffff;
+  --play-bg-out: #ffffff;
+  --play-fg-out: #0369a1;
+  --wave-on-out: #ffffff;
+  --wave-off-out: rgba(255, 255, 255, 0.42);
+  --bubble-shadow: none;
+}
+
+/* Decorations of this style. */
+
+html[data-style="aurora"] .message-list {
+  background-size: 26px 26px, 26px 26px;
+  background-position: 0 0, 0 0;
+}
+
+html[data-style="aurora"] .bubble,
+html[data-style="aurora"] .typing-bubble {
+  border-radius: 24px 24px 24px 6px;
+}
+html[data-style="aurora"] .bubble[data-out="true"] {
+  border-radius: 24px 24px 6px 24px;
+}
+
+html[data-style="aurora"] .composer-send,
+html[data-style="aurora"] .composer-send:hover:not(:disabled) {
+  background: var(--bubble-out);
+  color: var(--bubble-out-fg);
+}
+
+html[data-style="aurora"][data-theme="light"] .shell {
+  background-image: radial-gradient(60% 40% at 30% 0%, rgba(56,189,248,.28) 0%, transparent 70%), radial-gradient(50% 40% at 80% 0%, rgba(167,139,250,.30) 0%, transparent 70%);
+}
+html[data-style="aurora"][data-theme="light"] .pane {
+  background: rgba(255,255,255,.85);
+}
+
+html[data-style="aurora"][data-theme="dark"] .shell {
+  background-image: radial-gradient(60% 40% at 30% 0%, rgba(56,189,248,.22) 0%, transparent 70%), radial-gradient(50% 40% at 80% 0%, rgba(167,139,250,.24) 0%, transparent 70%);
+}
+html[data-style="aurora"][data-theme="dark"] .pane {
+  background: rgba(15,17,28,.88);
+}
+
+html[data-style="aurora"] .conversation,
+html[data-style="aurora"] .chat-head,
+html[data-style="aurora"] .composer {
+  background: transparent;
+}
+
+/* Phones: panes are flush, as in styles/tokens.css. */
+@media (max-width: 767px) {
+  html[data-style="aurora"][data-direction][data-theme] {
+    --shell-pad: 0px;
+    --pane-gap: 0px;
+    --r-pane: 0px;
+    --divider: none;
+    --pane-shadow: none;
+  }
+}

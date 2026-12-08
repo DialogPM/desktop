@@ -832,6 +832,12 @@
       "dirB": "B · Paneles flotantes",
       "dirBHint": "Tarjetas redondeadas sobre un fondo frío, burbujas con degradado, Figtree.",
       "style": "Estilo visual",
+      "styleSets": {
+        "original": "Originales rehechos",
+        "pro": "Profesionales",
+        "modern": "Modernos 2026"
+      },
+      "stylesHint": "Estilos de prueba: elige uno para verlo al instante. Los que se queden llegarán también a la app del teléfono.",
       "toggle": "Cambiar tema",
       "textSize": "Tamaño del texto",
       "textSizeHint": "Escala toda la interfaz en este dispositivo."

@@ -1,0 +1,144 @@
+/* Style "Ocean" (board 14 of the Claude Design set "ChatApp · 30 stiluri": Pro-Ocean.dc.html (light) and its pair Pro-Ocean-Dark.dc.html (dark)).
+   Both themes are read from those two boards; derived values are only the ones no board shows
+   (hover, accent-hover, reply-out, outgoing voice and reply-bar colors, brand panel, map base).
+   Self-contained: to remove this style delete this file and its entry in styles/themes/index.ts.
+   Layout base: direction A (flush panes; the board shows floating panels, made flush at the owner’s request). Board font: Figtree. */
+
+html[data-style="ocean"][data-direction] {
+  --font: "Figtree Variable", "Figtree", system-ui, sans-serif;
+  --shell-pad: 0px;
+  --pane-gap: 0px;
+  --r-pane: 0px;
+  --divider: 1px solid var(--line);
+  --r-bubble: 24px;
+  --r-card: 18px;
+  --r-input: 999px;
+  --r-chip: 999px;
+  --row-radius: 0px;
+  --row-mx: 0px;
+  --row-px: 20px;
+  --sect-mx: 0px;
+  --sect-r: 0px;
+  --sect-bg: var(--pane);
+  --sect-sep: 8px solid var(--sunk);
+  --rail-bg: var(--pane);
+  --r-modal: 28px;
+}
+
+html[data-style="ocean"][data-direction][data-theme="light"] {
+  --canvas: #e7eef6;
+  --pane: #ffffff;
+  --sunk: #f1f5fa;
+  --hover: #f2f2f3;
+  --active: #eeeff0;
+  --line: #e2e8f0;
+  --ink: #0f1b2d;
+  --muted: #516078;
+  --faint: #5f6e85;
+  --accent: #1f6feb;
+  --accent-hover: #1b62cf;
+  --on-accent: #ffffff;
+  --accent-soft: #e6f0fe;
+  --accent-text: #1454b8;
+  --chat-bg: #f6f9fc;
+  --bubble-in: #ffffff;
+  --bubble-in-fg: #0f1b2d;
+  --bubble-out: linear-gradient(135deg,#1F63D6 0%,#0B7C9A 100%);
+  --bubble-out-fg: #ffffff;
+  --out-meta: rgba(255, 255, 255, 0.78);
+  --in-meta: rgba(15, 27, 45, 0.7);
+  --tick: #ffffff;
+  --reply-in: #f1f1f2;
+  --reply-out: rgba(255, 255, 255, 0.17);
+  --sys-bg: #fff4d1;
+  --sys-fg: #5e4710;
+  --brand-panel: #0b0e13;
+  --brand-ink: #ebeff4;
+  --brand-muted: #a4abb8;
+  --danger: #b3261e;
+  --wall: radial-gradient(ellipse 4.5px 1.1px at 50% 50%, rgba(31,111,235,.10) 92%, transparent 100%), radial-gradient(ellipse 1.1px 4.5px at 50% 50%, rgba(31,111,235,.10) 92%, transparent 100%);
+  --map-base: #dce8f8;
+  --pane-shadow: none;
+  --reply-bar-out: rgba(255, 255, 255, 0.92);
+  --link-out: #ffffff;
+  --play-bg-out: #ffffff;
+  --play-fg-out: #1f63d6;
+  --wave-on-out: #ffffff;
+  --wave-off-out: rgba(255, 255, 255, 0.42);
+  --bubble-shadow: none;
+}
+
+html[data-style="ocean"][data-direction][data-theme="dark"] {
+  --canvas: #070a0f;
+  --pane: #0f1319;
+  --sunk: #181c23;
+  --hover: #21252b;
+  --active: #25292f;
+  --line: #272c33;
+  --ink: #ebeff4;
+  --muted: #a4abb8;
+  --faint: #8c939e;
+  --accent: #61a3ff;
+  --accent-hover: #77b0ff;
+  --on-accent: #0b1628;
+  --accent-soft: #152b4e;
+  --accent-text: #96c5ff;
+  --chat-bg: #0b0e14;
+  --bubble-in: #1c2128;
+  --bubble-in-fg: #ebeff4;
+  --bubble-out: linear-gradient(135deg,#1F63D6 0%,#0B7C9A 100%);
+  --bubble-out-fg: #ffffff;
+  --out-meta: rgba(255, 255, 255, 0.78);
+  --in-meta: rgba(235, 239, 244, 0.7);
+  --tick: #ffffff;
+  --reply-in: #282d34;
+  --reply-out: rgba(255, 255, 255, 0.17);
+  --sys-bg: #322710;
+  --sys-fg: #ead5ab;
+  --brand-panel: #0b0e13;
+  --brand-ink: #ebeff4;
+  --brand-muted: #a4abb8;
+  --danger: #f07167;
+  --wall: radial-gradient(ellipse 4.5px 1.1px at 50% 50%, rgba(255,255,255,.05) 92%, transparent 100%), radial-gradient(ellipse 1.1px 4.5px at 50% 50%, rgba(255,255,255,.05) 92%, transparent 100%);
+  --map-base: #1f2a39;
+  --pane-shadow: none;
+  --reply-bar-out: rgba(255, 255, 255, 0.92);
+  --link-out: #ffffff;
+  --play-bg-out: #ffffff;
+  --play-fg-out: #1f63d6;
+  --wave-on-out: #ffffff;
+  --wave-off-out: rgba(255, 255, 255, 0.42);
+  --bubble-shadow: none;
+}
+
+/* Decorations of this style. */
+
+html[data-style="ocean"] .message-list {
+  background-size: 28px 28px, 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+html[data-style="ocean"] .bubble,
+html[data-style="ocean"] .typing-bubble {
+  border-radius: 24px 24px 24px 6px;
+}
+html[data-style="ocean"] .bubble[data-out="true"] {
+  border-radius: 24px 24px 6px 24px;
+}
+
+html[data-style="ocean"] .composer-send,
+html[data-style="ocean"] .composer-send:hover:not(:disabled) {
+  background: var(--bubble-out);
+  color: var(--bubble-out-fg);
+}
+
+/* Phones: panes are flush, as in styles/tokens.css. */
+@media (max-width: 767px) {
+  html[data-style="ocean"][data-direction][data-theme] {
+    --shell-pad: 0px;
+    --pane-gap: 0px;
+    --r-pane: 0px;
+    --divider: none;
+    --pane-shadow: none;
+  }
+}

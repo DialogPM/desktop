@@ -3,7 +3,7 @@ import { Menu, Text } from "@mantine/core";
 import { IconMoonStars } from "@tabler/icons-react";
 import { modals } from "@mantine/modals";
 import { notifications } from "@mantine/notifications";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { PasswordField, RadioDot, TextField, ToggleRow } from "../../components/Field";
 import { Icon } from "../../components/Icon";
@@ -13,6 +13,7 @@ import { UserAvatar } from "../../components/UserAvatar";
 import i18n, { LANGUAGES, setLanguage, type LanguageCode } from "../../i18n";
 import { api } from "../../lib/api";
 import { TEXT_SCALES, useAppearance, type Direction, type ThemePref } from "../../lib/appearance";
+import { findStyle, STYLE_SETS, STYLES, type StyleDef } from "../../styles/themes";
 import { RELOCK_CHOICES_MS, setLockEnabled, setRelockAfterMs, useAppLock } from "../../lib/appLock";
 import { OptionsDialog } from "../../components/OptionsDialog";
 import { useIsMobile } from "../../lib/hooks";
@@ -731,16 +732,20 @@ const PREVIEW: Record<Direction, Record<"light" | "dark", { bg: string; in: stri
   },
 };
 
-/** Theme, style and text size (Settings → Appearance, and the first-run setup). */
-export function AppearanceSection() {
+/** Theme, style and text size (Settings → Appearance, and the first-run setup, which leaves
+ * out the long list of extra styles). */
+export function AppearanceSection({ extraStyles = true }: { extraStyles?: boolean }) {
   const { t } = useTranslation();
   const direction = useAppearance((s) => s.direction);
   const theme = useAppearance((s) => s.theme);
   const setTheme = useAppearance((s) => s.setTheme);
   const setDirection = useAppearance((s) => s.setDirection);
+  const styleId = useAppearance((s) => s.style);
+  const setStyle = useAppearance((s) => s.setStyle);
+  const scheme = useAppearance((s) => s.scheme);
   const textScale = useAppearance((s) => s.textScale);
   const setTextScale = useAppearance((s) => s.setTextScale);
-  const p = PREVIEW[direction];
+  const p = findStyle(styleId)?.preview ?? PREVIEW[direction];
 
   const themeCard = (value: ThemePref, label: string) => {
     const light = p.light;
@@ -759,11 +764,26 @@ export function AppearanceSection() {
   };
 
   const dirCard = (value: Direction, label: string, sub: string) => (
-    <button type="button" key={value} className="choice-card" data-kind="dir" data-on={direction === value} onClick={() => setDirection(value)} aria-pressed={direction === value}>
+    <button type="button" key={value} className="choice-card" data-kind="dir" data-on={!styleId && direction === value} onClick={() => setDirection(value)} aria-pressed={!styleId && direction === value}>
       <div className="choice-label">{label}</div>
       <div className="choice-sub">{sub}</div>
     </button>
   );
+
+  // One of the extra styles (styles/themes): a small swatch in its own colors and its name.
+  const styleCard = (s: StyleDef) => {
+    const c = s.preview[scheme];
+    return (
+      <button type="button" key={s.id} className="choice-card" data-kind="style" data-on={styleId === s.id} onClick={() => setStyle(s.id)} aria-pressed={styleId === s.id}>
+        <div className="style-swatch" style={{ background: c.bg }} aria-hidden>
+          <i style={{ alignSelf: "flex-start", background: c.in }} />
+          <i style={{ alignSelf: "flex-end", background: c.out }} />
+          <b style={{ background: c.accent }} />
+        </div>
+        <div className="choice-label">{s.name}</div>
+      </button>
+    );
+  };
 
   return (
     <>
@@ -780,6 +800,17 @@ export function AppearanceSection() {
         {dirCard("A", t("settings.appearance.dirA"), t("settings.appearance.dirAHint"))}
         {dirCard("B", t("settings.appearance.dirB"), t("settings.appearance.dirBHint"))}
       </div>
+      {STYLE_SETS.map((set) => {
+        const list = extraStyles ? STYLES.filter((s) => s.set === set) : [];
+        if (list.length === 0) return null;
+        return (
+          <Fragment key={set}>
+            <div className="sub-label style-set-label">{t(`settings.appearance.styleSets.${set}`)}</div>
+            <div className="card-grid style-grid">{list.map(styleCard)}</div>
+          </Fragment>
+        );
+      })}
+      {extraStyles && STYLES.length > 0 && <div className="hint">{t("settings.appearance.stylesHint")}</div>}
       <div className="sub-label" style={{ marginTop: 8 }}>
         {t("settings.appearance.textSize")}
       </div>

@@ -1,0 +1,141 @@
+/* Style "Arctic" (board 18 of the Claude Design set "ChatApp · 30 stiluri": Pro-Arctic.dc.html (light) and its pair Pro-Arctic-Dark.dc.html (dark)).
+   Both themes are read from those two boards; derived values are only the ones no board shows
+   (hover, accent-hover, reply-out, outgoing voice and reply-bar colors, brand panel, map base).
+   Self-contained: to remove this style delete this file and its entry in styles/themes/index.ts.
+   Layout base: direction A (flush panes). Board font: Manrope. */
+
+html[data-style="arctic"][data-direction] {
+  --font: "Manrope", "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, sans-serif;
+  --shell-pad: 0px;
+  --pane-gap: 0px;
+  --r-pane: 0px;
+  --divider: 1px solid var(--line);
+  --r-bubble: 18px;
+  --r-card: 14px;
+  --r-input: 999px;
+  --r-chip: 999px;
+  --row-radius: 0px;
+  --row-mx: 0px;
+  --row-px: 20px;
+  --sect-mx: 0px;
+  --sect-r: 0px;
+  --sect-bg: var(--pane);
+  --sect-sep: 8px solid var(--sunk);
+  --rail-bg: var(--pane);
+  --r-modal: 18px;
+}
+
+html[data-style="arctic"][data-direction][data-theme="light"] {
+  --canvas: #ffffff;
+  --pane: #ffffff;
+  --sunk: #f3f6f8;
+  --hover: #f2f2f3;
+  --active: #f3f6f8;
+  --line: #e9eef2;
+  --ink: #0d1520;
+  --muted: #5a6573;
+  --faint: #687382;
+  --accent: #0a7aa2;
+  --accent-hover: #096b8f;
+  --on-accent: #ffffff;
+  --accent-soft: #e7f5fa;
+  --accent-text: #08688a;
+  --chat-bg: #ffffff;
+  --bubble-in: #f1f4f7;
+  --bubble-in-fg: #0d1520;
+  --bubble-out: #0a7aa2;
+  --bubble-out-fg: #ffffff;
+  --out-meta: rgba(255, 255, 255, 0.78);
+  --in-meta: #5a6573;
+  --tick: #ffffff;
+  --reply-in: #f3f6f8;
+  --reply-out: rgba(255, 255, 255, 0.17);
+  --sys-bg: #f3f6f8;
+  --sys-fg: #5a6573;
+  --brand-panel: #0a0f11;
+  --brand-ink: #e9f0f3;
+  --brand-muted: #9fadb5;
+  --danger: #b3261e;
+  --wall: none;
+  --map-base: #dceaef;
+  --pane-shadow: none;
+  --reply-bar-out: rgba(255, 255, 255, 0.92);
+  --link-out: #ffffff;
+  --play-bg-out: #ffffff;
+  --play-fg-out: #0a7aa2;
+  --wave-on-out: #ffffff;
+  --wave-off-out: rgba(255, 255, 255, 0.42);
+  --bubble-shadow: 0 1px 1.5px rgba(40,30,10,.08);
+}
+
+html[data-style="arctic"][data-direction][data-theme="dark"] {
+  --canvas: #060b0e;
+  --pane: #0d1417;
+  --sunk: #151d22;
+  --hover: #1f2629;
+  --active: #151d22;
+  --line: #232d32;
+  --ink: #e9f0f3;
+  --muted: #9fadb5;
+  --faint: #88949b;
+  --accent: #54b1db;
+  --accent-hover: #6cbce0;
+  --on-accent: #001925;
+  --accent-soft: #003147;
+  --accent-text: #76d1fc;
+  --chat-bg: #090f13;
+  --bubble-in: #192227;
+  --bubble-in-fg: #e9f0f3;
+  --bubble-out: #54b1db;
+  --bubble-out-fg: #001925;
+  --out-meta: rgba(0, 25, 37, 0.78);
+  --in-meta: #9fadb5;
+  --tick: #001925;
+  --reply-in: #151d22;
+  --reply-out: rgba(0, 0, 0, 0.07);
+  --sys-bg: #151d22;
+  --sys-fg: #9fadb5;
+  --brand-panel: #0a0f11;
+  --brand-ink: #e9f0f3;
+  --brand-muted: #9fadb5;
+  --danger: #f07167;
+  --wall: none;
+  --map-base: #1b2c34;
+  --pane-shadow: none;
+  --reply-bar-out: rgba(0, 25, 37, 0.92);
+  --link-out: #001925;
+  --play-bg-out: #001925;
+  --play-fg-out: #54b1db;
+  --wave-on-out: #001925;
+  --wave-off-out: rgba(0, 25, 37, 0.42);
+  --bubble-shadow: none;
+}
+
+/* Decorations of this style. */
+
+html[data-style="arctic"] .message-list {
+  background-size: auto;
+}
+
+html[data-style="arctic"] .chat-row {
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+
+html[data-style="arctic"] .chat-row[data-active="true"] {
+  box-shadow: inset 0 -1px 0 var(--line), inset 3px 0 0 var(--accent);
+}
+
+html[data-style="arctic"] .chat-head {
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+/* Phones: panes are flush, as in styles/tokens.css. */
+@media (max-width: 767px) {
+  html[data-style="arctic"][data-direction][data-theme] {
+    --shell-pad: 0px;
+    --pane-gap: 0px;
+    --r-pane: 0px;
+    --divider: none;
+    --pane-shadow: none;
+  }
+}

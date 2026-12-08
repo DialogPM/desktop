@@ -818,6 +818,12 @@
       "dirB": "B · Panel mengambang",
       "dirBHint": "Kartu membulat di atas kanvas sejuk, gelembung bergradasi, Figtree.",
       "style": "Gaya visual",
+      "styleSets": {
+        "original": "Asli, dibuat ulang",
+        "pro": "Profesional",
+        "modern": "Modern 2026"
+      },
+      "stylesHint": "Gaya percobaan: pilih satu untuk langsung melihatnya. Gaya yang dipertahankan juga akan hadir di aplikasi ponsel.",
       "toggle": "Ganti tema",
       "textSize": "Ukuran teks",
       "textSizeHint": "Menskalakan seluruh antarmuka di perangkat ini."

@@ -832,6 +832,12 @@
       "dirB": "B · Kelluvat paneelit",
       "dirBHint": "Pyöristetyt kortit viileällä pohjalla, liukuvärikuplat, Figtree.",
       "style": "Visuaalinen tyyli",
+      "styleSets": {
+        "original": "Alkuperäiset, uudistetut",
+        "pro": "Ammattimaiset",
+        "modern": "Modernit 2026"
+      },
+      "stylesHint": "Kokeiltavat tyylit: valitse yksi, niin näet sen heti. Säilytettävät tyylit tulevat myös puhelinsovellukseen.",
       "toggle": "Vaihda teemaa",
       "textSize": "Tekstin koko",
       "textSizeHint": "Skaalaa koko käyttöliittymää tällä laitteella."

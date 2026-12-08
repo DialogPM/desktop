@@ -1,0 +1,133 @@
+/* Style "Electric Blue" (board 26 of the Claude Design set "ChatApp · 30 stiluri": M26-Klein.dc.html (light) and its pair M26-Klein-Dark.dc.html (dark)).
+   Both themes are read from those two boards; derived values are only the ones no board shows
+   (hover, accent-hover, reply-out, outgoing voice and reply-bar colors, brand panel, map base).
+   Self-contained: to remove this style delete this file and its entry in styles/themes/index.ts.
+   Layout base: direction A (flush panes). Board font: Geist. */
+
+html[data-style="electric-blue"][data-direction] {
+  --font: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --shell-pad: 0px;
+  --pane-gap: 0px;
+  --r-pane: 0px;
+  --divider: 1px solid var(--line);
+  --r-bubble: 18px;
+  --r-card: 14px;
+  --r-input: 999px;
+  --r-chip: 999px;
+  --row-radius: 0px;
+  --row-mx: 0px;
+  --row-px: 20px;
+  --sect-mx: 0px;
+  --sect-r: 0px;
+  --sect-bg: var(--pane);
+  --sect-sep: 8px solid var(--sunk);
+  --rail-bg: var(--pane);
+  --r-modal: 18px;
+}
+
+html[data-style="electric-blue"][data-direction][data-theme="light"] {
+  --canvas: #f1f3fa;
+  --pane: #ffffff;
+  --sunk: #f4f5fa;
+  --hover: #f2f2f2;
+  --active: #f4f5fa;
+  --line: #e8eaf0;
+  --ink: #0a0b14;
+  --muted: #555a6b;
+  --faint: #626878;
+  --accent: #2e3bff;
+  --accent-hover: #2834e0;
+  --on-accent: #ffffff;
+  --accent-soft: #eceeff;
+  --accent-text: #2430d6;
+  --chat-bg: #f7f8fc;
+  --bubble-in: #ffffff;
+  --bubble-in-fg: #0a0b14;
+  --bubble-out: #2e3bff;
+  --bubble-out-fg: #ffffff;
+  --out-meta: rgba(255, 255, 255, 0.78);
+  --in-meta: #555a6b;
+  --tick: #ffffff;
+  --reply-in: #f4f5fa;
+  --reply-out: rgba(255, 255, 255, 0.17);
+  --sys-bg: #fff5d6;
+  --sys-fg: #5c4510;
+  --brand-panel: #0c0e13;
+  --brand-ink: #eceef4;
+  --brand-muted: #a5abb8;
+  --danger: #b3261e;
+  --wall: radial-gradient(rgba(46,59,255,.07) 1px, transparent 1.3px);
+  --map-base: #e0e2fa;
+  --pane-shadow: none;
+  --reply-bar-out: rgba(255, 255, 255, 0.92);
+  --link-out: #ffffff;
+  --play-bg-out: #ffffff;
+  --play-fg-out: #2e3bff;
+  --wave-on-out: #ffffff;
+  --wave-off-out: rgba(255, 255, 255, 0.42);
+  --bubble-shadow: 0 1px 1.5px rgba(40,30,10,.08);
+}
+
+html[data-style="electric-blue"][data-direction][data-theme="dark"] {
+  --canvas: #080a0f;
+  --pane: #101319;
+  --sunk: #191c23;
+  --hover: #22252b;
+  --active: #191c23;
+  --line: #282b34;
+  --ink: #eceef4;
+  --muted: #a5abb8;
+  --faint: #8d929e;
+  --accent: #789dff;
+  --accent-hover: #8babff;
+  --on-accent: #0e1528;
+  --accent-soft: #1d294e;
+  --accent-text: #a4c1ff;
+  --chat-bg: #0c0e14;
+  --bubble-in: #1d2028;
+  --bubble-in-fg: #eceef4;
+  --bubble-out: #789dff;
+  --bubble-out-fg: #0e1528;
+  --out-meta: rgba(14, 21, 40, 0.78);
+  --in-meta: #a5abb8;
+  --tick: #0e1528;
+  --reply-in: #191c23;
+  --reply-out: rgba(0, 0, 0, 0.07);
+  --sys-bg: #322710;
+  --sys-fg: #ead5ab;
+  --brand-panel: #0c0e13;
+  --brand-ink: #eceef4;
+  --brand-muted: #a5abb8;
+  --danger: #f07167;
+  --wall: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1.3px);
+  --map-base: #222939;
+  --pane-shadow: none;
+  --reply-bar-out: rgba(14, 21, 40, 0.92);
+  --link-out: #0e1528;
+  --play-bg-out: #0e1528;
+  --play-fg-out: #789dff;
+  --wave-on-out: #0e1528;
+  --wave-off-out: rgba(14, 21, 40, 0.42);
+  --bubble-shadow: none;
+}
+
+/* Decorations of this style. */
+
+html[data-style="electric-blue"] .message-list {
+  background-size: 20px 20px;
+}
+
+html[data-style="electric-blue"] .chat-row[data-active="true"] {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+/* Phones: panes are flush, as in styles/tokens.css. */
+@media (max-width: 767px) {
+  html[data-style="electric-blue"][data-direction][data-theme] {
+    --shell-pad: 0px;
+    --pane-gap: 0px;
+    --r-pane: 0px;
+    --divider: none;
+    --pane-shadow: none;
+  }
+}

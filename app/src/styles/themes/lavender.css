@@ -1,0 +1,144 @@
+/* Style "Lavender" (board 20 of the Claude Design set "ChatApp · 30 stiluri": Pro-Lavender.dc.html (light) and its pair Pro-Lavender-Dark.dc.html (dark)).
+   Both themes are read from those two boards; derived values are only the ones no board shows
+   (hover, accent-hover, reply-out, outgoing voice and reply-bar colors, brand panel, map base).
+   Self-contained: to remove this style delete this file and its entry in styles/themes/index.ts.
+   Layout base: direction A (flush panes; the board shows floating panels, made flush at the owner’s request). Board font: Plus Jakarta Sans. */
+
+html[data-style="lavender"][data-direction] {
+  --font: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, sans-serif;
+  --shell-pad: 0px;
+  --pane-gap: 0px;
+  --r-pane: 0px;
+  --divider: 1px solid var(--line);
+  --r-bubble: 24px;
+  --r-card: 18px;
+  --r-input: 999px;
+  --r-chip: 999px;
+  --row-radius: 0px;
+  --row-mx: 0px;
+  --row-px: 20px;
+  --sect-mx: 0px;
+  --sect-r: 0px;
+  --sect-bg: var(--pane);
+  --sect-sep: 8px solid var(--sunk);
+  --rail-bg: var(--pane);
+  --r-modal: 28px;
+}
+
+html[data-style="lavender"][data-direction][data-theme="light"] {
+  --canvas: #eeecf8;
+  --pane: #ffffff;
+  --sunk: #f5f3fc;
+  --hover: #f3f2f4;
+  --active: #eee9fd;
+  --line: #e6e3f3;
+  --ink: #1c1830;
+  --muted: #5d5875;
+  --faint: #6b6683;
+  --accent: #6d4fd8;
+  --accent-hover: #6046be;
+  --on-accent: #ffffff;
+  --accent-soft: #eee9fd;
+  --accent-text: #4c32ae;
+  --chat-bg: #faf9fe;
+  --bubble-in: #ffffff;
+  --bubble-in-fg: #1c1830;
+  --bubble-out: linear-gradient(135deg,#6D4FD8 0%,#4F46E5 100%);
+  --bubble-out-fg: #ffffff;
+  --out-meta: rgba(255, 255, 255, 0.78);
+  --in-meta: #5d5875;
+  --tick: #ffffff;
+  --reply-in: #f5f3fc;
+  --reply-out: rgba(255, 255, 255, 0.17);
+  --sys-bg: #f5f3fc;
+  --sys-fg: #5d5875;
+  --brand-panel: #0e0e12;
+  --brand-ink: #eeeef4;
+  --brand-muted: #aaa9b7;
+  --danger: #b3261e;
+  --wall: radial-gradient(ellipse 4px 1px at 50% 50%, rgba(109,79,216,.09) 92%, transparent 100%), radial-gradient(ellipse 1px 4px at 50% 50%, rgba(109,79,216,.09) 92%, transparent 100%);
+  --map-base: #e7e3f8;
+  --pane-shadow: none;
+  --reply-bar-out: rgba(255, 255, 255, 0.92);
+  --link-out: #ffffff;
+  --play-bg-out: #ffffff;
+  --play-fg-out: #6d4fd8;
+  --wave-on-out: #ffffff;
+  --wave-off-out: rgba(255, 255, 255, 0.42);
+  --bubble-shadow: none;
+}
+
+html[data-style="lavender"][data-direction][data-theme="dark"] {
+  --canvas: #0a090f;
+  --pane: #121218;
+  --sunk: #1b1b23;
+  --hover: #24242a;
+  --active: #2a244c;
+  --line: #2b2a33;
+  --ink: #eeeef4;
+  --muted: #aaa9b7;
+  --faint: #91919d;
+  --accent: #a190ff;
+  --accent-hover: #aea0ff;
+  --on-accent: #151327;
+  --accent-soft: #2a244c;
+  --accent-text: #c0b8ff;
+  --chat-bg: #0e0e13;
+  --bubble-in: #201f28;
+  --bubble-in-fg: #eeeef4;
+  --bubble-out: linear-gradient(135deg,#6D4FD8 0%,#4F46E5 100%);
+  --bubble-out-fg: #ffffff;
+  --out-meta: rgba(255, 255, 255, 0.78);
+  --in-meta: #aaa9b7;
+  --tick: #ffffff;
+  --reply-in: #1b1b23;
+  --reply-out: rgba(255, 255, 255, 0.17);
+  --sys-bg: #1b1b23;
+  --sys-fg: #aaa9b7;
+  --brand-panel: #0e0e12;
+  --brand-ink: #eeeef4;
+  --brand-muted: #aaa9b7;
+  --danger: #f07167;
+  --wall: radial-gradient(ellipse 4px 1px at 50% 50%, rgba(255,255,255,.05) 92%, transparent 100%), radial-gradient(ellipse 1px 4px at 50% 50%, rgba(255,255,255,.05) 92%, transparent 100%);
+  --map-base: #282739;
+  --pane-shadow: none;
+  --reply-bar-out: rgba(255, 255, 255, 0.92);
+  --link-out: #ffffff;
+  --play-bg-out: #ffffff;
+  --play-fg-out: #6d4fd8;
+  --wave-on-out: #ffffff;
+  --wave-off-out: rgba(255, 255, 255, 0.42);
+  --bubble-shadow: none;
+}
+
+/* Decorations of this style. */
+
+html[data-style="lavender"] .message-list {
+  background-size: 26px 26px, 26px 26px;
+  background-position: 0 0, 0 0;
+}
+
+html[data-style="lavender"] .bubble,
+html[data-style="lavender"] .typing-bubble {
+  border-radius: 24px 24px 24px 6px;
+}
+html[data-style="lavender"] .bubble[data-out="true"] {
+  border-radius: 24px 24px 6px 24px;
+}
+
+html[data-style="lavender"] .composer-send,
+html[data-style="lavender"] .composer-send:hover:not(:disabled) {
+  background: var(--bubble-out);
+  color: var(--bubble-out-fg);
+}
+
+/* Phones: panes are flush, as in styles/tokens.css. */
+@media (max-width: 767px) {
+  html[data-style="lavender"][data-direction][data-theme] {
+    --shell-pad: 0px;
+    --pane-gap: 0px;
+    --r-pane: 0px;
+    --divider: none;
+    --pane-shadow: none;
+  }
+}

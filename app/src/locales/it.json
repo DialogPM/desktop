@@ -844,6 +844,12 @@
       "dirB": "B · Pannelli fluttuanti",
       "dirBHint": "Schede arrotondate su sfondo freddo, bolle sfumate, Figtree.",
       "style": "Stile visivo",
+      "styleSets": {
+        "original": "Originali rifatti",
+        "pro": "Professionali",
+        "modern": "Moderni 2026"
+      },
+      "stylesHint": "Stili in prova: scegline uno per vederlo subito. Quelli che restano arriveranno anche nell'app per telefono.",
       "toggle": "Cambia tema",
       "textSize": "Dimensione del testo",
       "textSizeHint": "Ridimensiona l'intera interfaccia su questo dispositivo."

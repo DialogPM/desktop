@@ -1,0 +1,160 @@
+/* Style "Contrast ridicat" (board 9 of the Claude Design set "ChatApp · 30 stiluri": Contrast-Ridicat.dc.html (dark) and its pair Contrast-Ridicat-Light.dc.html (light)).
+   Both themes are read from those two boards; derived values are only the ones no board shows
+   (hover, accent-hover, reply-out, outgoing voice and reply-bar colors, brand panel, map base).
+   Self-contained: to remove this style delete this file and its entry in styles/themes/index.ts.
+   Layout base: direction A (flush panes). Board font: Atkinson Hyperlegible. */
+
+html[data-style="contrast-ridicat"][data-direction] {
+  --font: "Atkinson Hyperlegible", Verdana, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --shell-pad: 0px;
+  --pane-gap: 0px;
+  --r-pane: 0px;
+  --divider: 2px solid var(--line);
+  --r-bubble: 12px;
+  --r-card: 14px;
+  --r-input: 12px;
+  --r-chip: 8px;
+  --row-radius: 0px;
+  --row-mx: 0px;
+  --row-px: 20px;
+  --sect-mx: 0px;
+  --sect-r: 0px;
+  --sect-bg: var(--pane);
+  --sect-sep: 8px solid var(--sunk);
+  --rail-bg: var(--pane);
+  --r-modal: 18px;
+}
+
+html[data-style="contrast-ridicat"][data-direction][data-theme="light"] {
+  --canvas: #ffffff;
+  --pane: #ffffff;
+  --sunk: #f2f2f2;
+  --hover: #f1f1f1;
+  --active: #f2f2f2;
+  --line: #000000;
+  --ink: #000000;
+  --muted: #1a1a1a;
+  --faint: #333333;
+  --accent: #0033cc;
+  --accent-hover: #002db4;
+  --on-accent: #ffffff;
+  --accent-soft: #fff59e;
+  --accent-text: #000000;
+  --chat-bg: #ffffff;
+  --bubble-in: #f2f2f2;
+  --bubble-in-fg: #000000;
+  --bubble-out: #ffe500;
+  --bubble-out-fg: #000000;
+  --out-meta: rgba(0, 0, 0, 0.78);
+  --in-meta: #1a1a1a;
+  --tick: #000000;
+  --reply-in: #f2f2f2;
+  --reply-out: rgba(0, 0, 0, 0.07);
+  --sys-bg: #fff59e;
+  --sys-fg: #000000;
+  --brand-panel: #000000;
+  --brand-ink: #ffffff;
+  --brand-muted: #e6e6e6;
+  --danger: #b3261e;
+  --wall: none;
+  --map-base: #dadfee;
+  --pane-shadow: none;
+  --reply-bar-out: rgba(0, 0, 0, 0.92);
+  --link-out: #000000;
+  --play-bg-out: #000000;
+  --play-fg-out: #ffe500;
+  --wave-on-out: #000000;
+  --wave-off-out: rgba(0, 0, 0, 0.42);
+  --bubble-shadow: 0 0 0 2px #000000;
+}
+
+html[data-style="contrast-ridicat"][data-direction][data-theme="dark"] {
+  --canvas: #000000;
+  --pane: #000000;
+  --sunk: #141414;
+  --hover: #141414;
+  --active: #141414;
+  --line: #ffffff;
+  --ink: #ffffff;
+  --muted: #e6e6e6;
+  --faint: #d4d4d4;
+  --accent: #ffe500;
+  --accent-hover: #ffe924;
+  --on-accent: #000000;
+  --accent-soft: #2a2600;
+  --accent-text: #ffe500;
+  --chat-bg: #000000;
+  --bubble-in: #141414;
+  --bubble-in-fg: #ffffff;
+  --bubble-out: #ffe500;
+  --bubble-out-fg: #000000;
+  --out-meta: rgba(0, 0, 0, 0.78);
+  --in-meta: #e6e6e6;
+  --tick: #000000;
+  --reply-in: #141414;
+  --reply-out: rgba(0, 0, 0, 0.07);
+  --sys-bg: #1f1f1f;
+  --sys-fg: #ffffff;
+  --brand-panel: #000000;
+  --brand-ink: #ffffff;
+  --brand-muted: #e6e6e6;
+  --danger: #f07167;
+  --wall: none;
+  --map-base: #2c2912;
+  --pane-shadow: none;
+  --reply-bar-out: rgba(0, 0, 0, 0.92);
+  --link-out: #000000;
+  --play-bg-out: #000000;
+  --play-fg-out: #ffe500;
+  --wave-on-out: #000000;
+  --wave-off-out: rgba(0, 0, 0, 0.42);
+  --bubble-shadow: 0 0 0 2px #FFFFFF;
+}
+
+/* Decorations of this style. */
+
+html[data-style="contrast-ridicat"] .message-list {
+  background-size: auto;
+}
+
+html[data-style="contrast-ridicat"] .chat-row {
+  box-shadow: inset 0 -2px 0 var(--line);
+}
+
+html[data-style="contrast-ridicat"] .chat-row[data-active="true"] {
+  box-shadow: inset 0 -2px 0 var(--line), inset 3px 0 0 var(--accent);
+}
+
+html[data-style="contrast-ridicat"] .chat-head {
+  border-bottom-width: 2px;
+}
+html[data-style="contrast-ridicat"] .composer {
+  border-top-width: 2px;
+}
+
+html[data-style="contrast-ridicat"] .chip,
+html[data-style="contrast-ridicat"] .search-box,
+html[data-style="contrast-ridicat"] .composer-field,
+html[data-style="contrast-ridicat"] .rail-btn[data-active="true"],
+html[data-style="contrast-ridicat"] .sys-note,
+html[data-style="contrast-ridicat"] .choice-card {
+  box-shadow: 0 0 0 2px var(--ink);
+}
+html[data-style="contrast-ridicat"] .day-pill,
+html[data-style="contrast-ridicat"] .reactions-pill {
+  box-shadow: 0 0 0 2px var(--ink);
+}
+html[data-style="contrast-ridicat"] .choice-card[data-on="true"] {
+  box-shadow: 0 0 0 2px var(--ink), 0 0 0 5px var(--accent);
+}
+
+/* Phones: panes are flush, as in styles/tokens.css. */
+@media (max-width: 767px) {
+  html[data-style="contrast-ridicat"][data-direction][data-theme] {
+    --shell-pad: 0px;
+    --pane-gap: 0px;
+    --r-pane: 0px;
+    --divider: none;
+    --pane-shadow: none;
+  }
+}

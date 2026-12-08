@@ -1,0 +1,144 @@
+/* Style "Tangerine" (board 27 of the Claude Design set "ChatApp · 30 stiluri": M26-Tangerine.dc.html (light) and its pair M26-Tangerine-Dark.dc.html (dark)).
+   Both themes are read from those two boards; derived values are only the ones no board shows
+   (hover, accent-hover, reply-out, outgoing voice and reply-bar colors, brand panel, map base).
+   Self-contained: to remove this style delete this file and its entry in styles/themes/index.ts.
+   Layout base: direction A (flush panes; the board shows floating panels, made flush at the owner’s request). Board font: Plus Jakarta Sans. */
+
+html[data-style="tangerine"][data-direction] {
+  --font: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, sans-serif;
+  --shell-pad: 0px;
+  --pane-gap: 0px;
+  --r-pane: 0px;
+  --divider: 1px solid var(--line);
+  --r-bubble: 26px;
+  --r-card: 18px;
+  --r-input: 999px;
+  --r-chip: 999px;
+  --row-radius: 0px;
+  --row-mx: 0px;
+  --row-px: 20px;
+  --sect-mx: 0px;
+  --sect-r: 0px;
+  --sect-bg: var(--pane);
+  --sect-sep: 8px solid var(--sunk);
+  --rail-bg: var(--pane);
+  --r-modal: 28px;
+}
+
+html[data-style="tangerine"][data-direction][data-theme="light"] {
+  --canvas: #f6f1ec;
+  --pane: #ffffff;
+  --sunk: #fff6ef;
+  --hover: #f3f2f2;
+  --active: #efeeee;
+  --line: #efe6dd;
+  --ink: #1c120b;
+  --muted: #665a50;
+  --faint: #73665b;
+  --accent: #c9440d;
+  --accent-hover: #b13c0b;
+  --on-accent: #ffffff;
+  --accent-soft: #ffebe0;
+  --accent-text: #b23a08;
+  --chat-bg: #fffaf6;
+  --bubble-in: #ffffff;
+  --bubble-in-fg: #1c120b;
+  --bubble-out: linear-gradient(135deg,#C2410C 0%,#A3360A 100%);
+  --bubble-out-fg: #ffffff;
+  --out-meta: rgba(255, 255, 255, 0.78);
+  --in-meta: rgba(28, 18, 11, 0.7);
+  --tick: #ffffff;
+  --reply-in: #f1f1f0;
+  --reply-out: rgba(255, 255, 255, 0.17);
+  --sys-bg: #fff1cf;
+  --sys-fg: #5e4410;
+  --brand-panel: #120d0a;
+  --brand-ink: #f4edeb;
+  --brand-muted: #b7a7a2;
+  --danger: #b3261e;
+  --wall: radial-gradient(ellipse 4.5px 1.1px at 50% 50%, rgba(201,68,13,.08) 92%, transparent 100%), radial-gradient(ellipse 1.1px 4.5px at 50% 50%, rgba(201,68,13,.08) 92%, transparent 100%);
+  --map-base: #fae4d8;
+  --pane-shadow: none;
+  --reply-bar-out: rgba(255, 255, 255, 0.92);
+  --link-out: #ffffff;
+  --play-bg-out: #ffffff;
+  --play-fg-out: #c2410c;
+  --wave-on-out: #ffffff;
+  --wave-off-out: rgba(255, 255, 255, 0.42);
+  --bubble-shadow: none;
+}
+
+html[data-style="tangerine"][data-direction][data-theme="dark"] {
+  --canvas: #0f0807;
+  --pane: #18110e;
+  --sunk: #221917;
+  --hover: #2a2320;
+  --active: #2e2724;
+  --line: #332926;
+  --ink: #f4edeb;
+  --muted: #b7a7a2;
+  --faint: #9d8f8a;
+  --accent: #fb794e;
+  --accent-hover: #fc8c67;
+  --on-accent: #250f08;
+  --accent-soft: #481d0f;
+  --accent-text: #ffa88a;
+  --chat-bg: #130d0b;
+  --bubble-in: #271e1b;
+  --bubble-in-fg: #f4edeb;
+  --bubble-out: linear-gradient(135deg,#C2410C 0%,#A3360A 100%);
+  --bubble-out-fg: #ffffff;
+  --out-meta: rgba(255, 255, 255, 0.78);
+  --in-meta: rgba(244, 237, 235, 0.7);
+  --tick: #ffffff;
+  --reply-in: #332a27;
+  --reply-out: rgba(255, 255, 255, 0.17);
+  --sys-bg: #322710;
+  --sys-fg: #ead5ab;
+  --brand-panel: #120d0a;
+  --brand-ink: #f4edeb;
+  --brand-muted: #b7a7a2;
+  --danger: #f07167;
+  --wall: radial-gradient(ellipse 4.5px 1.1px at 50% 50%, rgba(255,255,255,.05) 92%, transparent 100%), radial-gradient(ellipse 1.1px 4.5px at 50% 50%, rgba(255,255,255,.05) 92%, transparent 100%);
+  --map-base: #38231c;
+  --pane-shadow: none;
+  --reply-bar-out: rgba(255, 255, 255, 0.92);
+  --link-out: #ffffff;
+  --play-bg-out: #ffffff;
+  --play-fg-out: #c2410c;
+  --wave-on-out: #ffffff;
+  --wave-off-out: rgba(255, 255, 255, 0.42);
+  --bubble-shadow: none;
+}
+
+/* Decorations of this style. */
+
+html[data-style="tangerine"] .message-list {
+  background-size: 28px 28px, 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+html[data-style="tangerine"] .bubble,
+html[data-style="tangerine"] .typing-bubble {
+  border-radius: 26px 26px 26px 6px;
+}
+html[data-style="tangerine"] .bubble[data-out="true"] {
+  border-radius: 26px 26px 6px 26px;
+}
+
+html[data-style="tangerine"] .composer-send,
+html[data-style="tangerine"] .composer-send:hover:not(:disabled) {
+  background: var(--bubble-out);
+  color: var(--bubble-out-fg);
+}
+
+/* Phones: panes are flush, as in styles/tokens.css. */
+@media (max-width: 767px) {
+  html[data-style="tangerine"][data-direction][data-theme] {
+    --shell-pad: 0px;
+    --pane-gap: 0px;
+    --r-pane: 0px;
+    --divider: none;
+    --pane-shadow: none;
+  }
+}

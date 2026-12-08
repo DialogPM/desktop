@@ -846,6 +846,12 @@
       "dirB": "B · Panouri flotante",
       "dirBHint": "Carduri rotunjite pe fundal rece, bule în degrade, Figtree.",
       "style": "Stil vizual",
+      "styleSets": {
+        "original": "Originale refăcute",
+        "pro": "Profesionale",
+        "modern": "Moderne 2026"
+      },
+      "stylesHint": "Stiluri de probă: alege unul ca să îl vezi pe loc. Cele care rămân vor ajunge și în aplicația de telefon.",
       "toggle": "Schimbă tema",
       "textSize": "Mărimea textului",
       "textSizeHint": "Scalează întreaga interfață pe acest dispozitiv."

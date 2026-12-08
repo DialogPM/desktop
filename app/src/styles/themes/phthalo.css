@@ -1,0 +1,137 @@
+/* Style "Phthalo" (board 24 of the Claude Design set "ChatApp · 30 stiluri": M26-Phthalo.dc.html (dark) and its pair M26-Phthalo-Light.dc.html (light)).
+   Both themes are read from those two boards; derived values are only the ones no board shows
+   (hover, accent-hover, reply-out, outgoing voice and reply-bar colors, brand panel, map base).
+   Self-contained: to remove this style delete this file and its entry in styles/themes/index.ts.
+   Layout base: direction A (flush panes; the board shows floating panels, made flush at the owner’s request). Board font: Geist. */
+
+html[data-style="phthalo"][data-direction] {
+  --font: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --shell-pad: 0px;
+  --pane-gap: 0px;
+  --r-pane: 0px;
+  --divider: 1px solid var(--line);
+  --r-bubble: 24px;
+  --r-card: 18px;
+  --r-input: 999px;
+  --r-chip: 999px;
+  --row-radius: 0px;
+  --row-mx: 0px;
+  --row-px: 20px;
+  --sect-mx: 0px;
+  --sect-r: 0px;
+  --sect-bg: var(--pane);
+  --sect-sep: 8px solid var(--sunk);
+  --rail-bg: var(--pane);
+  --r-modal: 28px;
+}
+
+html[data-style="phthalo"][data-direction][data-theme="light"] {
+  --canvas: #eaf2ef;
+  --pane: #fafefc;
+  --sunk: #eff5f2;
+  --hover: #edf2ef;
+  --active: #eaeeec;
+  --line: #d9e2de;
+  --ink: #0f1b16;
+  --muted: #5c6e66;
+  --faint: #66766f;
+  --accent: #00845a;
+  --accent-hover: #00744f;
+  --on-accent: #ffffff;
+  --accent-soft: #d1f7e6;
+  --accent-text: #006c44;
+  --chat-bg: #f2f9f6;
+  --bubble-in: #ffffff;
+  --bubble-in-fg: #0f1b16;
+  --bubble-out: #00845a;
+  --bubble-out-fg: #ffffff;
+  --out-meta: rgba(255, 255, 255, 0.78);
+  --in-meta: rgba(15, 27, 22, 0.7);
+  --tick: #ffffff;
+  --reply-in: #f1f1f1;
+  --reply-out: rgba(255, 255, 255, 0.17);
+  --sys-bg: #fbeec9;
+  --sys-fg: #64470e;
+  --brand-panel: #081511;
+  --brand-ink: #e6f4ef;
+  --brand-muted: #9dc0b4;
+  --danger: #b3261e;
+  --wall: repeating-linear-gradient(135deg, transparent 0 15px, rgba(0,0,0,.055) 15px 16px);
+  --map-base: #d7eae3;
+  --pane-shadow: none;
+  --reply-bar-out: rgba(255, 255, 255, 0.92);
+  --link-out: #ffffff;
+  --play-bg-out: #ffffff;
+  --play-fg-out: #00845a;
+  --wave-on-out: #ffffff;
+  --wave-off-out: rgba(255, 255, 255, 0.42);
+  --bubble-shadow: 0 1px 1.5px rgba(40,30,10,.08);
+}
+
+html[data-style="phthalo"][data-direction][data-theme="dark"] {
+  --canvas: #05120e;
+  --pane: #0a1c17;
+  --sunk: #10261f;
+  --hover: #1c2d28;
+  --active: #20322d;
+  --line: #173a30;
+  --ink: #e6f4ef;
+  --muted: #9dc0b4;
+  --faint: #86aa9e;
+  --accent: #00b386;
+  --accent-hover: #24be97;
+  --on-accent: #00140e;
+  --accent-soft: #0e3a2e;
+  --accent-text: #5ee6bd;
+  --chat-bg: #081713;
+  --bubble-in: #11261f;
+  --bubble-in-fg: #e6f4ef;
+  --bubble-out: #00b386;
+  --bubble-out-fg: #00140e;
+  --out-meta: rgba(0, 20, 14, 0.78);
+  --in-meta: rgba(230, 244, 239, 0.7);
+  --tick: #00140e;
+  --reply-in: #1e322b;
+  --reply-out: rgba(0, 0, 0, 0.07);
+  --sys-bg: #13302a;
+  --sys-fg: #bfe3d6;
+  --brand-panel: #081511;
+  --brand-ink: #e6f4ef;
+  --brand-muted: #9dc0b4;
+  --danger: #f07167;
+  --wall: repeating-linear-gradient(135deg, transparent 0 15px, rgba(0,179,134,.07) 15px 16px);
+  --map-base: #0e3429;
+  --pane-shadow: none;
+  --reply-bar-out: rgba(0, 20, 14, 0.92);
+  --link-out: #00140e;
+  --play-bg-out: #00140e;
+  --play-fg-out: #00b386;
+  --wave-on-out: #00140e;
+  --wave-off-out: rgba(0, 20, 14, 0.42);
+  --bubble-shadow: none;
+}
+
+/* Decorations of this style. */
+
+html[data-style="phthalo"] .message-list {
+  background-size: auto;
+}
+
+html[data-style="phthalo"] .bubble,
+html[data-style="phthalo"] .typing-bubble {
+  border-radius: 24px 24px 24px 6px;
+}
+html[data-style="phthalo"] .bubble[data-out="true"] {
+  border-radius: 24px 24px 6px 24px;
+}
+
+/* Phones: panes are flush, as in styles/tokens.css. */
+@media (max-width: 767px) {
+  html[data-style="phthalo"][data-direction][data-theme] {
+    --shell-pad: 0px;
+    --pane-gap: 0px;
+    --r-pane: 0px;
+    --divider: none;
+    --pane-shadow: none;
+  }
+}

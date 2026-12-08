@@ -1,0 +1,161 @@
+/* Style "Electric Lime" (board 25 of the Claude Design set "ChatApp · 30 stiluri": M26-Lime.dc.html (dark) and its pair M26-Lime-Light.dc.html (light)).
+   Both themes are read from those two boards; derived values are only the ones no board shows
+   (hover, accent-hover, reply-out, outgoing voice and reply-bar colors, brand panel, map base).
+   Self-contained: to remove this style delete this file and its entry in styles/themes/index.ts.
+   Layout base: direction A (flush panes). Board font: Space Grotesk. */
+
+html[data-style="electric-lime"][data-direction] {
+  --font: "Space Grotesk", "Figtree Variable", "Figtree", system-ui, sans-serif;
+  --shell-pad: 0px;
+  --pane-gap: 0px;
+  --r-pane: 0px;
+  --divider: 1px solid var(--line);
+  --r-bubble: 12px;
+  --r-card: 14px;
+  --r-input: 12px;
+  --r-chip: 8px;
+  --row-radius: 0px;
+  --row-mx: 0px;
+  --row-px: 20px;
+  --sect-mx: 0px;
+  --sect-r: 0px;
+  --sect-bg: var(--pane);
+  --sect-sep: 8px solid var(--sunk);
+  --rail-bg: var(--pane);
+  --r-modal: 18px;
+}
+
+html[data-style="electric-lime"][data-direction][data-theme="light"] {
+  --canvas: #eff1ea;
+  --pane: #fcfdfa;
+  --sunk: #f2f4ef;
+  --hover: #eff1ed;
+  --active: #f2f4ef;
+  --line: #dee1d8;
+  --ink: #161a10;
+  --muted: #666c5c;
+  --faint: #6f7466;
+  --accent: #5b7d00;
+  --accent-hover: #506e00;
+  --on-accent: #ffffff;
+  --accent-soft: #eef8cc;
+  --accent-text: #3f5500;
+  --chat-bg: #f6f8f2;
+  --bubble-in: #ffffff;
+  --bubble-in-fg: #161a10;
+  --bubble-out: #c6f432;
+  --bubble-out-fg: #0a0a0a;
+  --out-meta: rgba(10, 10, 10, 0.78);
+  --in-meta: #666c5c;
+  --tick: #0a0a0a;
+  --reply-in: #f2f4ef;
+  --reply-out: rgba(0, 0, 0, 0.07);
+  --sys-bg: #f2f4ef;
+  --sys-fg: #666c5c;
+  --brand-panel: #0f0f0f;
+  --brand-ink: #f5f5f2;
+  --brand-muted: #adada6;
+  --danger: #b3261e;
+  --wall: linear-gradient(rgba(0,0,0,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,.055) 1px, transparent 1px);
+  --map-base: #e3e8d7;
+  --pane-shadow: none;
+  --reply-bar-out: rgba(10, 10, 10, 0.92);
+  --link-out: #0a0a0a;
+  --play-bg-out: #0a0a0a;
+  --play-fg-out: #c6f432;
+  --wave-on-out: #0a0a0a;
+  --wave-off-out: rgba(10, 10, 10, 0.42);
+  --bubble-shadow: 0 1px 1.5px rgba(40,30,10,.08);
+}
+
+html[data-style="electric-lime"][data-direction][data-theme="dark"] {
+  --canvas: #0a0a0a;
+  --pane: #141414;
+  --sunk: #1d1d1d;
+  --hover: #262626;
+  --active: #1d1d1d;
+  --line: #262626;
+  --ink: #f5f5f2;
+  --muted: #adada6;
+  --faint: #93938c;
+  --accent: #c6f432;
+  --accent-hover: #cef64f;
+  --on-accent: #0a0a0a;
+  --accent-soft: #24290f;
+  --accent-text: #d8fb6e;
+  --chat-bg: #101010;
+  --bubble-in: #1d1d1d;
+  --bubble-in-fg: #f5f5f2;
+  --bubble-out: #c6f432;
+  --bubble-out-fg: #0a0a0a;
+  --out-meta: rgba(10, 10, 10, 0.78);
+  --in-meta: #adada6;
+  --tick: #0a0a0a;
+  --reply-in: #1d1d1d;
+  --reply-out: rgba(0, 0, 0, 0.07);
+  --sys-bg: #1d1d1d;
+  --sys-fg: #adada6;
+  --brand-panel: #0f0f0f;
+  --brand-ink: #f5f5f2;
+  --brand-muted: #adada6;
+  --danger: #f07167;
+  --wall: linear-gradient(rgba(198,244,50,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(198,244,50,.06) 1px, transparent 1px);
+  --map-base: #2e321f;
+  --pane-shadow: none;
+  --reply-bar-out: rgba(10, 10, 10, 0.92);
+  --link-out: #0a0a0a;
+  --play-bg-out: #0a0a0a;
+  --play-fg-out: #c6f432;
+  --wave-on-out: #0a0a0a;
+  --wave-off-out: rgba(10, 10, 10, 0.42);
+  --bubble-shadow: none;
+}
+
+/* Decorations of this style. */
+
+html[data-style="electric-lime"] .message-list {
+  background-size: 28px 28px, 28px 28px;
+  background-position: -1px -1px, -1px -1px;
+}
+
+html[data-style="electric-lime"] .chat-row[data-active="true"] {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+html[data-style="electric-lime"] .bubble,
+html[data-style="electric-lime"] .typing-bubble {
+  border-radius: 0 12px 12px 12px;
+}
+html[data-style="electric-lime"] .bubble[data-out="true"] {
+  border-radius: 12px 0 12px 12px;
+}
+html[data-style="electric-lime"] .msg-row[data-cont="true"] .bubble {
+  border-radius: 12px;
+}
+html[data-style="electric-lime"] .msg-row:not([data-cont="true"]) .bubble:not([data-emoji="true"])::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -7px;
+  width: 8px;
+  height: 11px;
+  background: var(--bubble-in);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+html[data-style="electric-lime"] .msg-row:not([data-cont="true"]) .bubble[data-out="true"]:not([data-emoji="true"])::before {
+  left: auto;
+  right: -7px;
+  background: var(--bubble-out);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+/* Phones: panes are flush, as in styles/tokens.css. */
+@media (max-width: 767px) {
+  html[data-style="electric-lime"][data-direction][data-theme] {
+    --shell-pad: 0px;
+    --pane-gap: 0px;
+    --r-pane: 0px;
+    --divider: none;
+    --pane-shadow: none;
+  }
+}

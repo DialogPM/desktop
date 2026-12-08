@@ -130,7 +130,7 @@ export function SetupScreen({ accountId }: { accountId: string }) {
 
             {kind === "look" && (
               <div className="setup-look">
-                <AppearanceSection />
+                <AppearanceSection extraStyles={false} />
               </div>
             )}
 

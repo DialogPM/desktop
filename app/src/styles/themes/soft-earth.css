@@ -1,0 +1,161 @@
+/* Style "Soft Earth" (board 29 of the Claude Design set "ChatApp · 30 stiluri": M26-Mocha-Mint.dc.html (light) and its pair M26-Mocha-Mint-Dark.dc.html (dark)).
+   Both themes are read from those two boards; derived values are only the ones no board shows
+   (hover, accent-hover, reply-out, outgoing voice and reply-bar colors, brand panel, map base).
+   Self-contained: to remove this style delete this file and its entry in styles/themes/index.ts.
+   Layout base: direction A (flush panes). Board font: Manrope. */
+
+html[data-style="soft-earth"][data-direction] {
+  --font: "Manrope", "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, sans-serif;
+  --shell-pad: 0px;
+  --pane-gap: 0px;
+  --r-pane: 0px;
+  --divider: 1px solid var(--line);
+  --r-bubble: 14px;
+  --r-card: 14px;
+  --r-input: 12px;
+  --r-chip: 8px;
+  --row-radius: 0px;
+  --row-mx: 0px;
+  --row-px: 20px;
+  --sect-mx: 0px;
+  --sect-r: 0px;
+  --sect-bg: var(--pane);
+  --sect-sep: 8px solid var(--sunk);
+  --rail-bg: var(--pane);
+  --r-modal: 18px;
+}
+
+html[data-style="soft-earth"][data-direction][data-theme="light"] {
+  --canvas: #e9e2da;
+  --pane: #f7f3ee;
+  --sunk: #efe9e1;
+  --hover: #ebe7e2;
+  --active: #e8e4df;
+  --line: #e3dad0;
+  --ink: #231c16;
+  --muted: #64584d;
+  --faint: #706458;
+  --accent: #2f7d66;
+  --accent-hover: #296e5a;
+  --on-accent: #ffffff;
+  --accent-soft: #e1eee8;
+  --accent-text: #21624f;
+  --chat-bg: #fbf8f4;
+  --bubble-in: #ffffff;
+  --bubble-in-fg: #231c16;
+  --bubble-out: #ddede5;
+  --bubble-out-fg: #13302a;
+  --out-meta: rgba(19, 48, 42, 0.78);
+  --in-meta: rgba(35, 28, 22, 0.7);
+  --tick: #13302a;
+  --reply-in: #f2f1f1;
+  --reply-out: rgba(0, 0, 0, 0.07);
+  --sys-bg: #f2e6c8;
+  --sys-fg: #58451a;
+  --brand-panel: #0a100e;
+  --brand-ink: #e9f0ee;
+  --brand-muted: #9fafa9;
+  --danger: #b3261e;
+  --wall: radial-gradient(circle at 50% 50%, transparent 3px, rgba(60,40,20,.07) 3.2px, rgba(60,40,20,.07) 4.3px, transparent 4.5px), radial-gradient(rgba(60,40,20,.07) 1.2px, transparent 1.5px), radial-gradient(ellipse 4px 1px at 50% 50%, rgba(60,40,20,.07) 92%, transparent 100%);
+  --map-base: #dcded5;
+  --pane-shadow: none;
+  --reply-bar-out: rgba(19, 48, 42, 0.92);
+  --link-out: #13302a;
+  --play-bg-out: #13302a;
+  --play-fg-out: #ddede5;
+  --wave-on-out: #13302a;
+  --wave-off-out: rgba(19, 48, 42, 0.42);
+  --bubble-shadow: 0 1px 1.5px rgba(40,30,10,.08);
+}
+
+html[data-style="soft-earth"][data-direction][data-theme="dark"] {
+  --canvas: #060c09;
+  --pane: #0d1512;
+  --sunk: #151e1b;
+  --hover: #1f2724;
+  --active: #232b28;
+  --line: #242e2a;
+  --ink: #e9f0ee;
+  --muted: #9fafa9;
+  --faint: #889690;
+  --accent: #6ab69d;
+  --accent-hover: #7fc0ab;
+  --on-accent: #001c13;
+  --accent-soft: #003626;
+  --accent-text: #8ad6bc;
+  --chat-bg: #09100e;
+  --bubble-in: #19231f;
+  --bubble-in-fg: #e9f0ee;
+  --bubble-out: #004130;
+  --bubble-out-fg: #e5f6f0;
+  --out-meta: rgba(229, 246, 240, 0.78);
+  --in-meta: rgba(233, 240, 238, 0.7);
+  --tick: #e5f6f0;
+  --reply-in: #252f2b;
+  --reply-out: rgba(255, 255, 255, 0.17);
+  --sys-bg: #322710;
+  --sys-fg: #ead5ab;
+  --brand-panel: #0a100e;
+  --brand-ink: #e9f0ee;
+  --brand-muted: #9fafa9;
+  --danger: #f07167;
+  --wall: radial-gradient(circle at 50% 50%, transparent 3px, rgba(255,255,255,.05) 3.2px, rgba(255,255,255,.05) 4.3px, transparent 4.5px), radial-gradient(rgba(255,255,255,.05) 1.2px, transparent 1.5px), radial-gradient(ellipse 4px 1px at 50% 50%, rgba(255,255,255,.05) 92%, transparent 100%);
+  --map-base: #1e2d28;
+  --pane-shadow: none;
+  --reply-bar-out: rgba(229, 246, 240, 0.92);
+  --link-out: #e5f6f0;
+  --play-bg-out: #e5f6f0;
+  --play-fg-out: #004130;
+  --wave-on-out: #e5f6f0;
+  --wave-off-out: rgba(229, 246, 240, 0.42);
+  --bubble-shadow: none;
+}
+
+/* Decorations of this style. */
+
+html[data-style="soft-earth"] .message-list {
+  background-size: 54px 54px, 18px 18px, 54px 54px;
+  background-position: 0 0, 9px 9px, 27px 27px;
+}
+
+html[data-style="soft-earth"] .chat-row {
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+
+html[data-style="soft-earth"] .bubble,
+html[data-style="soft-earth"] .typing-bubble {
+  border-radius: 0 14px 14px 14px;
+}
+html[data-style="soft-earth"] .bubble[data-out="true"] {
+  border-radius: 14px 0 14px 14px;
+}
+html[data-style="soft-earth"] .msg-row[data-cont="true"] .bubble {
+  border-radius: 14px;
+}
+html[data-style="soft-earth"] .msg-row:not([data-cont="true"]) .bubble:not([data-emoji="true"])::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -7px;
+  width: 8px;
+  height: 11px;
+  background: var(--bubble-in);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+html[data-style="soft-earth"] .msg-row:not([data-cont="true"]) .bubble[data-out="true"]:not([data-emoji="true"])::before {
+  left: auto;
+  right: -7px;
+  background: var(--bubble-out);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+/* Phones: panes are flush, as in styles/tokens.css. */
+@media (max-width: 767px) {
+  html[data-style="soft-earth"][data-direction][data-theme] {
+    --shell-pad: 0px;
+    --pane-gap: 0px;
+    --r-pane: 0px;
+    --divider: none;
+    --pane-shadow: none;
+  }
+}

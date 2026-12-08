@@ -1,0 +1,153 @@
+/* Style "Ultraviolet AI" (board 30 of the Claude Design set "ChatApp · 30 stiluri": M26-Ultraviolet.dc.html (dark) and its pair M26-Ultraviolet-Light.dc.html (light)).
+   Both themes are read from those two boards; derived values are only the ones no board shows
+   (hover, accent-hover, reply-out, outgoing voice and reply-bar colors, brand panel, map base).
+   Self-contained: to remove this style delete this file and its entry in styles/themes/index.ts.
+   Layout base: direction A (flush panes). Board font: Geist. */
+
+html[data-style="ultraviolet-ai"][data-direction] {
+  --font: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --shell-pad: 0px;
+  --pane-gap: 0px;
+  --r-pane: 0px;
+  --divider: 1px solid var(--line);
+  --r-bubble: 16px;
+  --r-card: 14px;
+  --r-input: 999px;
+  --r-chip: 999px;
+  --row-radius: 0px;
+  --row-mx: 0px;
+  --row-px: 20px;
+  --sect-mx: 0px;
+  --sect-r: 0px;
+  --sect-bg: var(--pane);
+  --sect-sep: 8px solid var(--sunk);
+  --rail-bg: var(--pane);
+  --r-modal: 18px;
+}
+
+html[data-style="ultraviolet-ai"][data-direction][data-theme="light"] {
+  --canvas: #f0eff7;
+  --pane: #fdfcff;
+  --sunk: #f3f3f9;
+  --hover: #f0eff3;
+  --active: #f3f3f9;
+  --line: #dfdee7;
+  --ink: #181721;
+  --muted: #696777;
+  --faint: #71707e;
+  --accent: #7856d8;
+  --accent-hover: #6a4cbe;
+  --on-accent: #ffffff;
+  --accent-soft: #ece8ff;
+  --accent-text: #58429c;
+  --chat-bg: #f6f6fc;
+  --bubble-in: #ffffff;
+  --bubble-in-fg: #181721;
+  --bubble-out: #7856d8;
+  --bubble-out-fg: #ffffff;
+  --out-meta: rgba(255, 255, 255, 0.78);
+  --in-meta: #696777;
+  --tick: #ffffff;
+  --reply-in: #f3f3f9;
+  --reply-out: rgba(255, 255, 255, 0.17);
+  --sys-bg: #f3f3f9;
+  --sys-fg: #696777;
+  --brand-panel: #0e0d12;
+  --brand-ink: #f1eff8;
+  --brand-muted: #ada9be;
+  --danger: #b3261e;
+  --wall: radial-gradient(rgba(0,0,0,.055) 1px, transparent 1.3px);
+  --map-base: #e7e3f6;
+  --pane-shadow: none;
+  --reply-bar-out: rgba(255, 255, 255, 0.92);
+  --link-out: #ffffff;
+  --play-bg-out: #ffffff;
+  --play-fg-out: #7856d8;
+  --wave-on-out: #ffffff;
+  --wave-off-out: rgba(255, 255, 255, 0.42);
+  --bubble-shadow: 0 1px 1.5px rgba(40,30,10,.08);
+}
+
+html[data-style="ultraviolet-ai"][data-direction][data-theme="dark"] {
+  --canvas: #0c0b10;
+  --pane: #121118;
+  --sunk: #1a1922;
+  --hover: #24232a;
+  --active: #1a1922;
+  --line: #24222e;
+  --ink: #f1eff8;
+  --muted: #ada9be;
+  --faint: #9792a8;
+  --accent: #7a4bea;
+  --accent-hover: #8d64ed;
+  --on-accent: #ffffff;
+  --accent-soft: #251d3d;
+  --accent-text: #c8b3ff;
+  --chat-bg: #0e0d13;
+  --bubble-in: #1b1925;
+  --bubble-in-fg: #f1eff8;
+  --bubble-out: #7a4bea;
+  --bubble-out-fg: #ffffff;
+  --out-meta: rgba(255, 255, 255, 0.78);
+  --in-meta: #ada9be;
+  --tick: #ffffff;
+  --reply-in: #1a1922;
+  --reply-out: rgba(255, 255, 255, 0.17);
+  --sys-bg: #1a1922;
+  --sys-fg: #ada9be;
+  --brand-panel: #0e0d12;
+  --brand-ink: #f1eff8;
+  --brand-muted: #ada9be;
+  --danger: #f07167;
+  --wall: radial-gradient(rgba(139,92,246,.08) 1px, transparent 1.3px);
+  --map-base: #241e36;
+  --pane-shadow: none;
+  --reply-bar-out: rgba(255, 255, 255, 0.92);
+  --link-out: #ffffff;
+  --play-bg-out: #ffffff;
+  --play-fg-out: #7a4bea;
+  --wave-on-out: #ffffff;
+  --wave-off-out: rgba(255, 255, 255, 0.42);
+  --bubble-shadow: none;
+}
+
+/* Decorations of this style. */
+
+html[data-style="ultraviolet-ai"] .message-list {
+  background-size: 20px 20px;
+}
+
+html[data-style="ultraviolet-ai"] .chat-row[data-active="true"] {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+html[data-style="ultraviolet-ai"][data-theme="light"] .shell {
+  background-image: radial-gradient(45% 35% at 100% 0%, rgba(139,92,246,.12) 0%, transparent 70%);
+}
+html[data-style="ultraviolet-ai"][data-theme="light"] .pane {
+  background: #FDFCFF;
+}
+
+html[data-style="ultraviolet-ai"][data-theme="dark"] .shell {
+  background-image: radial-gradient(45% 35% at 100% 0%, rgba(139,92,246,.16) 0%, transparent 70%);
+}
+html[data-style="ultraviolet-ai"][data-theme="dark"] .pane {
+  background: #121118;
+}
+
+html[data-style="ultraviolet-ai"] .conversation,
+html[data-style="ultraviolet-ai"] .chat-head,
+html[data-style="ultraviolet-ai"] .composer {
+  background: transparent;
+}
+
+/* Phones: panes are flush, as in styles/tokens.css. */
+@media (max-width: 767px) {
+  html[data-style="ultraviolet-ai"][data-direction][data-theme] {
+    --shell-pad: 0px;
+    --pane-gap: 0px;
+    --r-pane: 0px;
+    --divider: none;
+    --pane-shadow: none;
+  }
+}

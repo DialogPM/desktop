@@ -1,0 +1,160 @@
+/* Style "Midnight Teal" (board 16 of the Claude Design set "ChatApp · 30 stiluri": Pro-Midnight.dc.html (dark) and its pair Pro-Midnight-Light.dc.html (light)).
+   Both themes are read from those two boards; derived values are only the ones no board shows
+   (hover, accent-hover, reply-out, outgoing voice and reply-bar colors, brand panel, map base).
+   Self-contained: to remove this style delete this file and its entry in styles/themes/index.ts.
+   Layout base: direction A (flush panes). Board font: Manrope. */
+
+html[data-style="midnight-teal"][data-direction] {
+  --font: "Manrope", "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, sans-serif;
+  --shell-pad: 0px;
+  --pane-gap: 0px;
+  --r-pane: 0px;
+  --divider: 1px solid var(--line);
+  --r-bubble: 12px;
+  --r-card: 14px;
+  --r-input: 12px;
+  --r-chip: 8px;
+  --row-radius: 0px;
+  --row-mx: 0px;
+  --row-px: 20px;
+  --sect-mx: 0px;
+  --sect-r: 0px;
+  --sect-bg: var(--pane);
+  --sect-sep: 8px solid var(--sunk);
+  --rail-bg: var(--pane);
+  --r-modal: 18px;
+}
+
+html[data-style="midnight-teal"][data-direction][data-theme="light"] {
+  --canvas: #eaf2ef;
+  --pane: #fafefc;
+  --sunk: #eff5f2;
+  --hover: #edf2ef;
+  --active: #eaeeec;
+  --line: #d8e2de;
+  --ink: #0f1b17;
+  --muted: #5b6e66;
+  --faint: #66766f;
+  --accent: #00825a;
+  --accent-hover: #00724f;
+  --on-accent: #ffffff;
+  --accent-soft: #d1f7e8;
+  --accent-text: #006c47;
+  --chat-bg: #f2f9f6;
+  --bubble-in: #ffffff;
+  --bubble-in-fg: #0f1b17;
+  --bubble-out: #beeedb;
+  --bubble-out-fg: #032017;
+  --out-meta: rgba(3, 32, 23, 0.78);
+  --in-meta: rgba(15, 27, 23, 0.7);
+  --tick: #032017;
+  --reply-in: #f1f1f1;
+  --reply-out: rgba(0, 0, 0, 0.07);
+  --sys-bg: #fbeec9;
+  --sys-fg: #64470e;
+  --brand-panel: #0b1516;
+  --brand-ink: #e4f0ee;
+  --brand-muted: #9db6b2;
+  --danger: #b3261e;
+  --wall: radial-gradient(rgba(0,0,0,.055) 1px, transparent 1.3px);
+  --map-base: #d7eae3;
+  --pane-shadow: none;
+  --reply-bar-out: rgba(3, 32, 23, 0.92);
+  --link-out: #032017;
+  --play-bg-out: #032017;
+  --play-fg-out: #beeedb;
+  --wave-on-out: #032017;
+  --wave-off-out: rgba(3, 32, 23, 0.42);
+  --bubble-shadow: 0 1px 1.5px rgba(40,30,10,.08);
+}
+
+html[data-style="midnight-teal"][data-direction][data-theme="dark"] {
+  --canvas: #081112;
+  --pane: #0f1c1e;
+  --sunk: #142527;
+  --hover: #202d2f;
+  --active: #243133;
+  --line: #1e3033;
+  --ink: #e4f0ee;
+  --muted: #9db6b2;
+  --faint: #86a09c;
+  --accent: #34d3a6;
+  --accent-hover: #50d9b2;
+  --on-accent: #04231a;
+  --accent-soft: #123a33;
+  --accent-text: #7be8c8;
+  --chat-bg: #0b1617;
+  --bubble-in: #15262a;
+  --bubble-in-fg: #e4f0ee;
+  --bubble-out: #14453a;
+  --bubble-out-fg: #e2fff6;
+  --out-meta: rgba(226, 255, 246, 0.78);
+  --in-meta: rgba(228, 240, 238, 0.7);
+  --tick: #e2fff6;
+  --reply-in: #213236;
+  --reply-out: rgba(255, 255, 255, 0.17);
+  --sys-bg: #1e2e24;
+  --sys-fg: #cfe3c6;
+  --brand-panel: #0b1516;
+  --brand-ink: #e4f0ee;
+  --brand-muted: #9db6b2;
+  --danger: #f07167;
+  --wall: radial-gradient(rgba(52,211,166,.07) 1px, transparent 1.3px);
+  --map-base: #173634;
+  --pane-shadow: none;
+  --reply-bar-out: rgba(226, 255, 246, 0.92);
+  --link-out: #e2fff6;
+  --play-bg-out: #e2fff6;
+  --play-fg-out: #14453a;
+  --wave-on-out: #e2fff6;
+  --wave-off-out: rgba(226, 255, 246, 0.42);
+  --bubble-shadow: none;
+}
+
+/* Decorations of this style. */
+
+html[data-style="midnight-teal"] .message-list {
+  background-size: 20px 20px;
+}
+
+html[data-style="midnight-teal"] .chat-row {
+  box-shadow: inset 0 -1px 0 var(--line);
+}
+
+html[data-style="midnight-teal"] .bubble,
+html[data-style="midnight-teal"] .typing-bubble {
+  border-radius: 0 12px 12px 12px;
+}
+html[data-style="midnight-teal"] .bubble[data-out="true"] {
+  border-radius: 12px 0 12px 12px;
+}
+html[data-style="midnight-teal"] .msg-row[data-cont="true"] .bubble {
+  border-radius: 12px;
+}
+html[data-style="midnight-teal"] .msg-row:not([data-cont="true"]) .bubble:not([data-emoji="true"])::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -7px;
+  width: 8px;
+  height: 11px;
+  background: var(--bubble-in);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+html[data-style="midnight-teal"] .msg-row:not([data-cont="true"]) .bubble[data-out="true"]:not([data-emoji="true"])::before {
+  left: auto;
+  right: -7px;
+  background: var(--bubble-out);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+/* Phones: panes are flush, as in styles/tokens.css. */
+@media (max-width: 767px) {
+  html[data-style="midnight-teal"][data-direction][data-theme] {
+    --shell-pad: 0px;
+    --pane-gap: 0px;
+    --r-pane: 0px;
+    --divider: none;
+    --pane-shadow: none;
+  }
+}

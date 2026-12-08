@@ -1,0 +1,162 @@
+/* Style "Liquid Glass" (board 21 of the Claude Design set "ChatApp · 30 stiluri": M26-Glass-Light.dc.html (light) and its pair M26-Glass-Light-Dark.dc.html (dark)).
+   Both themes are read from those two boards; derived values are only the ones no board shows
+   (hover, accent-hover, reply-out, outgoing voice and reply-bar colors, brand panel, map base).
+   Self-contained: to remove this style delete this file and its entry in styles/themes/index.ts.
+   Layout base: direction A (flush panes; the board shows floating panels, made flush at the owner’s request). Board font: Inter. */
+
+html[data-style="liquid-glass"][data-direction] {
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --shell-pad: 0px;
+  --pane-gap: 0px;
+  --r-pane: 0px;
+  --divider: 1px solid var(--line);
+  --r-bubble: 26px;
+  --r-card: 18px;
+  --r-input: 999px;
+  --r-chip: 999px;
+  --row-radius: 0px;
+  --row-mx: 0px;
+  --row-px: 20px;
+  --sect-mx: 0px;
+  --sect-r: 0px;
+  --sect-bg: var(--pane);
+  --sect-sep: 8px solid var(--sunk);
+  --rail-bg: var(--pane);
+  --r-modal: 28px;
+}
+
+html[data-style="liquid-glass"][data-direction][data-theme="light"] {
+  --canvas: #eef1f8;
+  --pane: #f9fafc;
+  --sunk: #fcfdfe;
+  --hover: #ecedf0;
+  --active: #dce9fc;
+  --line: #fefefe;
+  --ink: #0b1220;
+  --muted: #3e4757;
+  --faint: #4b5465;
+  --accent: #0a6cff;
+  --accent-hover: #095fe0;
+  --on-accent: #ffffff;
+  --accent-soft: #dce9fc;
+  --accent-text: #0050c8;
+  --chat-bg: #f4f6fb;
+  --bubble-in: #fefeff;
+  --bubble-in-fg: #0b1220;
+  --bubble-out: #0a6cff;
+  --bubble-out-fg: #ffffff;
+  --out-meta: rgba(255, 255, 255, 0.78);
+  --in-meta: #3e4757;
+  --tick: #ffffff;
+  --reply-in: #ffffff;
+  --reply-out: rgba(255, 255, 255, 0.17);
+  --sys-bg: #fdf4d3;
+  --sys-fg: #5c4510;
+  --brand-panel: #0c0c12;
+  --brand-ink: #f2f3f8;
+  --brand-muted: #b4b8c7;
+  --danger: #b3261e;
+  --wall: radial-gradient(rgba(11,18,32,.05) 1px, transparent 1.3px);
+  --map-base: #e4effe;
+  --pane-shadow: none;
+  --reply-bar-out: rgba(255, 255, 255, 0.92);
+  --link-out: #ffffff;
+  --play-bg-out: #ffffff;
+  --play-fg-out: #0a6cff;
+  --wave-on-out: #ffffff;
+  --wave-off-out: rgba(255, 255, 255, 0.42);
+  --bubble-shadow: 0 1px 1.5px rgba(40,30,10,.08);
+}
+
+html[data-style="liquid-glass"][data-direction][data-theme="dark"] {
+  --canvas: #07070c;
+  --pane: #101018;
+  --sunk: #1e1e26;
+  --hover: #22222a;
+  --active: #1e2b41;
+  --line: #28282f;
+  --ink: #f2f3f8;
+  --muted: #b4b8c7;
+  --faint: #9da2b3;
+  --accent: #60a5fa;
+  --accent-hover: #76b2fb;
+  --on-accent: #04111f;
+  --accent-soft: #1e2b41;
+  --accent-text: #a5cdfd;
+  --chat-bg: #0a0a10;
+  --bubble-in: #222228;
+  --bubble-in-fg: #f2f3f8;
+  --bubble-out: #60a5fa;
+  --bubble-out-fg: #04111f;
+  --out-meta: rgba(4, 17, 31, 0.78);
+  --in-meta: #b4b8c7;
+  --tick: #04111f;
+  --reply-in: #2f2f35;
+  --reply-out: rgba(0, 0, 0, 0.07);
+  --sys-bg: #1e1e23;
+  --sys-fg: #d5d7e2;
+  --brand-panel: #0c0c12;
+  --brand-ink: #f2f3f8;
+  --brand-muted: #b4b8c7;
+  --danger: #f07167;
+  --wall: radial-gradient(rgba(255,255,255,.05) 1px, transparent 1.3px);
+  --map-base: #252c3b;
+  --pane-shadow: none;
+  --reply-bar-out: rgba(4, 17, 31, 0.92);
+  --link-out: #04111f;
+  --play-bg-out: #04111f;
+  --play-fg-out: #60a5fa;
+  --wave-on-out: #04111f;
+  --wave-off-out: rgba(4, 17, 31, 0.42);
+  --bubble-shadow: none;
+}
+
+/* Decorations of this style. */
+
+html[data-style="liquid-glass"] .message-list {
+  background-size: 20px 20px;
+}
+
+html[data-style="liquid-glass"] .bubble,
+html[data-style="liquid-glass"] .typing-bubble {
+  border-radius: 26px 26px 26px 6px;
+}
+html[data-style="liquid-glass"] .bubble[data-out="true"] {
+  border-radius: 26px 26px 6px 26px;
+}
+
+html[data-style="liquid-glass"][data-theme="light"] .shell {
+  background-image: radial-gradient(40% 50% at 12% 18%, #A8C8FF 0%, transparent 70%), radial-gradient(38% 45% at 88% 12%, #FFC2DA 0%, transparent 70%), radial-gradient(45% 55% at 70% 92%, #B8F0D8 0%, transparent 70%), radial-gradient(35% 40% at 30% 85%, #E2D0FF 0%, transparent 70%);
+}
+html[data-style="liquid-glass"][data-theme="light"] .pane {
+  background: rgba(255,255,255,.62);
+}
+
+html[data-style="liquid-glass"][data-theme="dark"] .shell {
+  background-image: radial-gradient(40% 50% at 12% 18%, #1E3A8A 0%, transparent 70%), radial-gradient(38% 45% at 88% 12%, #831843 0%, transparent 70%), radial-gradient(45% 55% at 70% 92%, #065F46 0%, transparent 70%), radial-gradient(35% 40% at 30% 85%, #4C1D95 0%, transparent 70%);
+}
+html[data-style="liquid-glass"][data-theme="dark"] .pane {
+  background: rgba(22,22,32,.6);
+}
+
+html[data-style="liquid-glass"] .conversation,
+html[data-style="liquid-glass"] .chat-head,
+html[data-style="liquid-glass"] .composer {
+  background: transparent;
+}
+
+html[data-style="liquid-glass"] .pane {
+  -webkit-backdrop-filter: blur(28px) saturate(1.7);
+  backdrop-filter: blur(28px) saturate(1.7);
+}
+
+/* Phones: panes are flush, as in styles/tokens.css. */
+@media (max-width: 767px) {
+  html[data-style="liquid-glass"][data-direction][data-theme] {
+    --shell-pad: 0px;
+    --pane-gap: 0px;
+    --r-pane: 0px;
+    --divider: none;
+    --pane-shadow: none;
+  }
+}

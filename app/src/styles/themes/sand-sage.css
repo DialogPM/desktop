@@ -1,0 +1,140 @@
+/* Style "Sand & Sage" (board 15 of the Claude Design set "ChatApp · 30 stiluri": Pro-Sand.dc.html (light) and its pair Pro-Sand-Dark.dc.html (dark)).
+   Both themes are read from those two boards; derived values are only the ones no board shows
+   (hover, accent-hover, reply-out, outgoing voice and reply-bar colors, brand panel, map base).
+   Self-contained: to remove this style delete this file and its entry in styles/themes/index.ts.
+   Layout base: direction A (flush panes). Board font: Plus Jakarta Sans / titles Fraunces. */
+
+html[data-style="sand-sage"][data-direction] {
+  --font: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, sans-serif;
+  --shell-pad: 0px;
+  --pane-gap: 0px;
+  --r-pane: 0px;
+  --divider: 1px solid var(--line);
+  --r-bubble: 14px;
+  --r-card: 14px;
+  --r-input: 12px;
+  --r-chip: 8px;
+  --row-radius: 0px;
+  --row-mx: 0px;
+  --row-px: 20px;
+  --sect-mx: 0px;
+  --sect-r: 0px;
+  --sect-bg: var(--pane);
+  --sect-sep: 8px solid var(--sunk);
+  --rail-bg: var(--pane);
+  --r-modal: 18px;
+}
+
+html[data-style="sand-sage"][data-direction][data-theme="light"] {
+  --canvas: #ece6db;
+  --pane: #fbf8f3;
+  --sunk: #f3ede3;
+  --hover: #efece7;
+  --active: #f3ede3;
+  --line: #e3dacb;
+  --ink: #26231e;
+  --muted: #625b4f;
+  --faint: #6f675a;
+  --accent: #5e7a5a;
+  --accent-hover: #536b4f;
+  --on-accent: #ffffff;
+  --accent-soft: #e5ebdf;
+  --accent-text: #3f5a3c;
+  --chat-bg: #f5f0e7;
+  --bubble-in: #ffffff;
+  --bubble-in-fg: #26231e;
+  --bubble-out: #e1e8d9;
+  --bubble-out-fg: #1f2a1d;
+  --out-meta: rgba(31, 42, 29, 0.62);
+  --in-meta: #625b4f;
+  --tick: #5e7a5a;
+  --reply-in: #f3ede3;
+  --reply-out: rgba(0, 0, 0, 0.07);
+  --sys-bg: #f3ede3;
+  --sys-fg: #625b4f;
+  --brand-panel: #0c0f0b;
+  --brand-ink: #ecf0eb;
+  --brand-muted: #a4aea3;
+  --danger: #b3261e;
+  --wall: repeating-linear-gradient(135deg, transparent 0 15px, rgba(94,122,90,.07) 15px 16px);
+  --map-base: #e4e2d5;
+  --pane-shadow: none;
+  --reply-bar-out: rgba(31, 42, 29, 0.92);
+  --link-out: #1f2a1d;
+  --play-bg-out: #1f2a1d;
+  --play-fg-out: #e1e8d9;
+  --wave-on-out: #1f2a1d;
+  --wave-off-out: rgba(31, 42, 29, 0.42);
+  --bubble-shadow: 0 1px 1.5px rgba(40,30,10,.08);
+}
+
+html[data-style="sand-sage"][data-direction][data-theme="dark"] {
+  --canvas: #080b07;
+  --pane: #10140f;
+  --sunk: #181e17;
+  --hover: #222621;
+  --active: #181e17;
+  --line: #272d26;
+  --ink: #ecf0eb;
+  --muted: #a4aea3;
+  --faint: #8c958b;
+  --accent: #91ae8c;
+  --accent-hover: #a0b99c;
+  --on-accent: #0b1a09;
+  --accent-soft: #193216;
+  --accent-text: #b0ceab;
+  --chat-bg: #0b100b;
+  --bubble-in: #1c221b;
+  --bubble-in-fg: #ecf0eb;
+  --bubble-out: #233d20;
+  --bubble-out-fg: #ebf5e9;
+  --out-meta: rgba(235, 245, 233, 0.62);
+  --in-meta: #a4aea3;
+  --tick: #b0ceab;
+  --reply-in: #181e17;
+  --reply-out: rgba(255, 255, 255, 0.17);
+  --sys-bg: #181e17;
+  --sys-fg: #a4aea3;
+  --brand-panel: #0c0f0b;
+  --brand-ink: #ecf0eb;
+  --brand-muted: #a4aea3;
+  --danger: #f07167;
+  --wall: repeating-linear-gradient(135deg, transparent 0 15px, rgba(255,255,255,.05) 15px 16px);
+  --map-base: #242c23;
+  --pane-shadow: none;
+  --reply-bar-out: rgba(235, 245, 233, 0.92);
+  --link-out: #ebf5e9;
+  --play-bg-out: #ebf5e9;
+  --play-fg-out: #233d20;
+  --wave-on-out: #ebf5e9;
+  --wave-off-out: rgba(235, 245, 233, 0.42);
+  --bubble-shadow: none;
+}
+
+/* Decorations of this style. */
+
+html[data-style="sand-sage"] .message-list {
+  background-size: auto;
+}
+
+html[data-style="sand-sage"] .list-title,
+html[data-style="sand-sage"] .chat-head-name {
+  font-family: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+html[data-style="sand-sage"] .chat-row[data-active="true"] {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+/* Phones: panes are flush, as in styles/tokens.css. */
+@media (max-width: 767px) {
+  html[data-style="sand-sage"][data-direction][data-theme] {
+    --shell-pad: 0px;
+    --pane-gap: 0px;
+    --r-pane: 0px;
+    --divider: none;
+    --pane-shadow: none;
+  }
+}

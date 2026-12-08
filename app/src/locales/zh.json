@@ -818,6 +818,12 @@
       "dirB": "B · 悬浮面板",
       "dirBHint": "冷色背景上的圆角卡片、渐变气泡、Figtree 字体。",
       "style": "视觉风格",
+      "styleSets": {
+        "original": "原版重制",
+        "pro": "专业",
+        "modern": "现代 2026"
+      },
+      "stylesHint": "试用样式:选择一个即可立即查看。保留下来的样式也会出现在手机应用中。",
       "toggle": "切换主题",
       "textSize": "文字大小",
       "textSizeHint": "缩放此设备上的整个界面。"

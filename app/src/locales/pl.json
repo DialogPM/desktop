@@ -860,6 +860,12 @@
       "dirB": "B · Pływające panele",
       "dirBHint": "Zaokrąglone karty na chłodnym tle, gradientowe dymki, Figtree.",
       "style": "Styl wizualny",
+      "styleSets": {
+        "original": "Oryginalne, odświeżone",
+        "pro": "Profesjonalne",
+        "modern": "Nowoczesne 2026"
+      },
+      "stylesHint": "Style na próbę: wybierz jeden, aby od razu go zobaczyć. Te, które zostaną, trafią też do aplikacji na telefon.",
       "toggle": "Przełącz motyw",
       "textSize": "Rozmiar tekstu",
       "textSizeHint": "Skaluje cały interfejs na tym urządzeniu."

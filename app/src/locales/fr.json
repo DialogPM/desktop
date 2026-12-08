@@ -832,6 +832,12 @@
       "dirB": "B · Panneaux flottants",
       "dirBHint": "Cartes arrondies sur un fond froid, bulles en dégradé, Figtree.",
       "style": "Style visuel",
+      "styleSets": {
+        "original": "Originaux refaits",
+        "pro": "Professionnels",
+        "modern": "Modernes 2026"
+      },
+      "stylesHint": "Styles à l'essai : choisissez-en un pour le voir aussitôt. Ceux qui restent arriveront aussi dans l'application mobile.",
       "toggle": "Changer de thème",
       "textSize": "Taille du texte",
       "textSizeHint": "Met à l'échelle toute l'interface sur cet appareil."

@@ -832,6 +832,12 @@
       "dirB": "B · Painéis flutuantes",
       "dirBHint": "Cartões arredondados sobre fundo frio, balões em degradê, Figtree.",
       "style": "Estilo visual",
+      "styleSets": {
+        "original": "Originais refeitos",
+        "pro": "Profissionais",
+        "modern": "Modernos 2026"
+      },
+      "stylesHint": "Estilos em teste: escolha um para vê-lo de imediato. Os que ficarem chegarão também à app do telemóvel.",
       "toggle": "Alternar tema",
       "textSize": "Tamanho do texto",
       "textSizeHint": "Ajusta a escala de toda a interface neste dispositivo."

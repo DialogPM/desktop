@@ -2,10 +2,12 @@
 // B "floating panels"), color theme (light, dark or following the system), whether
 // notifications show the message text, text size and the width of the chat list pane.
 // Direction and theme are applied as data attributes on <html>, where the design tokens
-// in styles/tokens.css pick them up. Text size is applied as webview zoom (Tauri) or CSS zoom.
+// in styles/tokens.css pick them up. An extra style (styles/themes) is applied as data-style
+// on top of the direction it is based on. Text size is applied as webview zoom (Tauri) or CSS zoom.
 
 import { create } from "zustand";
 import { IS_TAURI } from "./api";
+import { findStyle } from "../styles/themes";
 
 export type Direction = "A" | "B";
 export type ThemePref = "light" | "dark" | "auto";
@@ -27,6 +29,8 @@ const LEGACY_SCHEME_KEY = "chatapp-color-scheme";
 
 interface Stored {
   direction: Direction;
+  /** Id of an extra style from styles/themes, or null for the plain direction. */
+  style: string | null;
   theme: ThemePref;
   notifPreview: boolean;
   textScale: TextScale;
@@ -34,12 +38,18 @@ interface Stored {
 }
 
 function load(): Stored {
-  const out: Stored = { direction: "A", theme: "auto", notifPreview: false, textScale: 1, listWidth: LIST_WIDTH.default };
+  const out: Stored = { direction: "A", style: null, theme: "auto", notifPreview: false, textScale: 1, listWidth: LIST_WIDTH.default };
   try {
     const raw = localStorage.getItem(KEY);
     if (raw) {
       const v = JSON.parse(raw) as Partial<Stored>;
       if (v.direction === "A" || v.direction === "B") out.direction = v.direction;
+      // A style that was removed from the registry falls back to the plain direction.
+      const style = typeof v.style === "string" ? findStyle(v.style) : undefined;
+      if (style) {
+        out.style = style.id;
+        out.direction = style.base;
+      }
       if (v.theme === "light" || v.theme === "dark" || v.theme === "auto") out.theme = v.theme;
       if (typeof v.notifPreview === "boolean") out.notifPreview = v.notifPreview;
       if (TEXT_SCALES.includes(v.textScale as TextScale)) out.textScale = v.textScale as TextScale;
@@ -73,7 +83,10 @@ interface AppearanceStore extends Stored {
   systemDark: boolean;
   /** Theme actually shown. */
   scheme: Scheme;
+  /** Picks a built-in direction (and leaves any extra style). */
   setDirection: (d: Direction) => void;
+  /** Picks an extra style from styles/themes; unknown ids are ignored. */
+  setStyle: (id: string) => void;
   setTheme: (t: ThemePref) => void;
   /** Flips between light and dark (used by the quick toggle buttons). */
   toggleScheme: () => void;
@@ -91,13 +104,17 @@ export const useAppearance = create<AppearanceStore>()((set, get) => {
     const s = { ...get(), ...patch };
     const next = { ...patch, scheme: resolve(s.theme, s.systemDark) };
     set(next);
-    save({ direction: s.direction, theme: s.theme, notifPreview: s.notifPreview, textScale: s.textScale, listWidth: s.listWidth });
+    save({ direction: s.direction, style: s.style, theme: s.theme, notifPreview: s.notifPreview, textScale: s.textScale, listWidth: s.listWidth });
   };
   return {
     ...initial,
     systemDark: initialDark,
     scheme: resolve(initial.theme, initialDark),
-    setDirection: (direction) => update({ direction }),
+    setDirection: (direction) => update({ direction, style: null }),
+    setStyle: (id) => {
+      const style = findStyle(id);
+      if (style) update({ direction: style.base, style: style.id });
+    },
     setTheme: (theme) => update({ theme }),
     toggleScheme: () => update({ theme: get().scheme === "dark" ? "light" : "dark" }),
     setNotifPreview: (notifPreview) => update({ notifPreview }),
@@ -136,9 +153,11 @@ function applyTextScale(scale: number) {
 }
 
 function apply() {
-  const { direction, scheme, textScale } = useAppearance.getState();
+  const { direction, style, scheme, textScale } = useAppearance.getState();
   const root = document.documentElement;
   root.dataset.direction = direction;
+  if (style) root.dataset.style = style;
+  else delete root.dataset.style;
   root.dataset.theme = scheme;
   root.style.colorScheme = scheme;
   applyTextScale(textScale);

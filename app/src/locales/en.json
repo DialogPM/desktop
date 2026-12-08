@@ -832,6 +832,12 @@
       "dirB": "B · Floating panels",
       "dirBHint": "Rounded cards on a cool canvas, gradient bubbles, Figtree.",
       "style": "Visual style",
+      "styleSets": {
+        "original": "Original, redone",
+        "pro": "Professional",
+        "modern": "Modern 2026"
+      },
+      "stylesHint": "Styles on trial: pick one to see it at once. The ones that stay will come to the phone app too.",
       "toggle": "Toggle theme",
       "textSize": "Text size",
       "textSizeHint": "Scales the whole interface on this device."

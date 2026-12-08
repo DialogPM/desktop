@@ -1,0 +1,143 @@
+/* Style "Sunset" (board 10 of the Claude Design set "ChatApp · 30 stiluri": Retro.dc.html (light) and its pair Retro-Dark.dc.html (dark)).
+   Both themes are read from those two boards; derived values are only the ones no board shows
+   (hover, accent-hover, reply-out, outgoing voice and reply-bar colors, brand panel, map base).
+   Self-contained: to remove this style delete this file and its entry in styles/themes/index.ts.
+   Layout base: direction A (flush panes; the board shows floating panels, made flush at the owner’s request). Board font: Plus Jakarta Sans. */
+
+html[data-style="sunset"][data-direction] {
+  --font: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, sans-serif;
+  --shell-pad: 0px;
+  --pane-gap: 0px;
+  --r-pane: 0px;
+  --divider: 1px solid var(--line);
+  --r-bubble: 24px;
+  --r-card: 18px;
+  --r-input: 999px;
+  --r-chip: 999px;
+  --row-radius: 0px;
+  --row-mx: 0px;
+  --row-px: 20px;
+  --sect-mx: 0px;
+  --sect-r: 0px;
+  --sect-bg: var(--pane);
+  --sect-sep: 8px solid var(--sunk);
+  --rail-bg: var(--pane);
+  --r-modal: 28px;
+}
+
+html[data-style="sunset"][data-direction][data-theme="light"] {
+  --canvas: #fbefe9;
+  --pane: #ffffff;
+  --sunk: #fff4ee;
+  --hover: #f3f2f2;
+  --active: #f0efee;
+  --line: #f3e1d8;
+  --ink: #24140f;
+  --muted: #6a574f;
+  --faint: #78645b;
+  --accent: #c8372d;
+  --accent-hover: #b03028;
+  --on-accent: #ffffff;
+  --accent-soft: #ffe6de;
+  --accent-text: #b1301f;
+  --chat-bg: #fff9f6;
+  --bubble-in: #ffffff;
+  --bubble-in-fg: #24140f;
+  --bubble-out: linear-gradient(135deg,#B93C12 0%,#C2255C 100%);
+  --bubble-out-fg: #ffffff;
+  --out-meta: rgba(255, 255, 255, 0.78);
+  --in-meta: rgba(36, 20, 15, 0.7);
+  --tick: #ffffff;
+  --reply-in: #f2f1f1;
+  --reply-out: rgba(255, 255, 255, 0.17);
+  --sys-bg: #fff0cc;
+  --sys-fg: #614611;
+  --brand-panel: #120d0b;
+  --brand-ink: #f4edeb;
+  --brand-muted: #b7a6a4;
+  --danger: #b3261e;
+  --wall: repeating-linear-gradient(135deg, transparent 0 15px, rgba(224,69,58,.07) 15px 16px);
+  --map-base: #fae1db;
+  --pane-shadow: none;
+  --reply-bar-out: rgba(255, 255, 255, 0.92);
+  --link-out: #ffffff;
+  --play-bg-out: #ffffff;
+  --play-fg-out: #b93c12;
+  --wave-on-out: #ffffff;
+  --wave-off-out: rgba(255, 255, 255, 0.42);
+  --bubble-shadow: none;
+}
+
+html[data-style="sunset"][data-direction][data-theme="dark"] {
+  --canvas: #0f0807;
+  --pane: #18110f;
+  --sunk: #221918;
+  --hover: #2a2321;
+  --active: #2e2725;
+  --line: #332827;
+  --ink: #f4edeb;
+  --muted: #b7a6a4;
+  --faint: #9d8e8c;
+  --accent: #fd7465;
+  --accent-hover: #fd877b;
+  --on-accent: #250e0b;
+  --accent-soft: #481b16;
+  --accent-text: #ffa598;
+  --chat-bg: #130c0b;
+  --bubble-in: #281e1c;
+  --bubble-in-fg: #f4edeb;
+  --bubble-out: linear-gradient(135deg,#B93C12 0%,#C2255C 100%);
+  --bubble-out-fg: #ffffff;
+  --out-meta: rgba(255, 255, 255, 0.78);
+  --in-meta: rgba(244, 237, 235, 0.7);
+  --tick: #ffffff;
+  --reply-in: #342a28;
+  --reply-out: rgba(255, 255, 255, 0.17);
+  --sys-bg: #322710;
+  --sys-fg: #ead5ab;
+  --brand-panel: #120d0b;
+  --brand-ink: #f4edeb;
+  --brand-muted: #b7a6a4;
+  --danger: #f07167;
+  --wall: repeating-linear-gradient(135deg, transparent 0 15px, rgba(255,255,255,.05) 15px 16px);
+  --map-base: #382220;
+  --pane-shadow: none;
+  --reply-bar-out: rgba(255, 255, 255, 0.92);
+  --link-out: #ffffff;
+  --play-bg-out: #ffffff;
+  --play-fg-out: #b93c12;
+  --wave-on-out: #ffffff;
+  --wave-off-out: rgba(255, 255, 255, 0.42);
+  --bubble-shadow: none;
+}
+
+/* Decorations of this style. */
+
+html[data-style="sunset"] .message-list {
+  background-size: auto;
+}
+
+html[data-style="sunset"] .bubble,
+html[data-style="sunset"] .typing-bubble {
+  border-radius: 24px 24px 24px 6px;
+}
+html[data-style="sunset"] .bubble[data-out="true"] {
+  border-radius: 24px 24px 6px 24px;
+}
+
+html[data-style="sunset"] .composer-send,
+html[data-style="sunset"] .composer-send:hover:not(:disabled) {
+  background: var(--bubble-out);
+  color: var(--bubble-out-fg);
+}
+
+/* Phones: panes are flush, as in styles/tokens.css. */
+@media (max-width: 767px) {
+  html[data-style="sunset"][data-direction][data-theme] {
+    --shell-pad: 0px;
+    --pane-gap: 0px;
+    --r-pane: 0px;
+    --divider: none;
+    --pane-shadow: none;
+  }
+}
