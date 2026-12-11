@@ -58,7 +58,8 @@
     "assistant_bad_url": "请输入以 https:// 开头的有效地址",
     "not_supported": "此版本暂不支持该功能。",
     "invalid": "请检查填写的内容后重试。",
-    "keystore_unavailable": "无法记住密码：此系统没有可安全保存密钥的密钥库服务。未保存任何内容。"
+    "keystore_unavailable": "无法记住密码：此系统没有可安全保存密钥的密钥库服务。未保存任何内容。",
+    "key_mismatch": "安全密钥与服务器为此账号提供的密钥不一致，因此未添加该联系人。请对方当面向你出示他自己的二维码。"
   },
   "connection": {
     "connecting": "正在连接…",
@@ -137,7 +138,15 @@
     "assistantEscalated": "助理请求协助 · {{reason}}",
     "assistantEscalatedNoReason": "助理请求协助",
     "assistantTakenOver": "你已接管对话",
-    "assistantHandedBack": "你已将对话交还给助理"
+    "assistantHandedBack": "你已将对话交还给助理",
+    "screenshot": "{{actor}} 截取了屏幕",
+    "screenshotYou": "你截取了屏幕",
+    "recording": "{{actor}} 录制了屏幕",
+    "recordingYou": "你录制了屏幕",
+    "screenshotNoticesOn": "{{actor}} 开启了截屏提示",
+    "screenshotNoticesOnYou": "你开启了截屏提示",
+    "screenshotNoticesOff": "{{actor}} 关闭了截屏提示",
+    "screenshotNoticesOffYou": "你关闭了截屏提示"
   },
   "disappearing": {
     "title": "限时消息",
@@ -525,7 +534,10 @@
     "dangerousBody": "“{{name}}”是程序、脚本或安装包。打开它可能会损害你的电脑。仅当你信任发送者且确实在等待此文件时才保存。",
     "dangerousConfirm": "仍然保存",
     "recipient": "接收者",
-    "accountGone": "此账户已不存在。消息无法送达。"
+    "accountGone": "此账户已不存在。消息无法送达。",
+    "deletedByAdmin": "已被管理员删除（{{name}}）",
+    "deletedByYouAsAdmin": "你以管理员身份删除了这条消息",
+    "adminDeleteHint": "作为管理员，你会为所有成员删除他人的消息。使用旧版应用的成员可能仍能看到。"
   },
   "lightbox": {
     "zoomIn": "放大",
@@ -545,7 +557,20 @@
     "send": "发送位置",
     "openInMaps": "在地图中打开",
     "showMap": "显示地图",
-    "mapPrivacy": "地图从 OpenStreetMap 加载，它会因此获知此区域和你的 IP 地址。"
+    "mapPrivacy": "地图通过你的服务器加载，服务器因此知道这个区域和你的 IP 地址，但不知道你的账户。",
+    "openInMapsHint": "在浏览器中打开 OpenStreetMap.org：该网站会知道这个地点和你的 IP 地址。",
+    "mapUnavailable": "你的服务器不提供地图。",
+    "live": "实时位置",
+    "liveUpdated": "{{ago}}更新",
+    "liveUntil": "直到 {{time}}",
+    "liveWaiting": "正在等待位置…",
+    "liveEnded": "实时位置已结束",
+    "liveEndedKept": "实时位置已结束 · 最后位置",
+    "liveStop": "停止共享",
+    "liveStopKeep": "停止并保留最后位置",
+    "liveBanner": "你正在与 {{name}} 共享实时位置",
+    "liveBannerChat": "你正在此聊天中共享实时位置",
+    "liveOtherDevice": "从你的另一台设备共享"
   },
   "qr": {
     "title": "二维码",
@@ -570,7 +595,12 @@
     "cameraDenied": "macOS 正在阻止访问摄像头。请打开“系统设置 → 隐私与安全性 → 摄像头”并启用 {{appName}}。如果你是通过 \"pnpm tauri dev\" 运行的，该权限属于你启动它所用的终端应用（Terminal、iTerm、VS Code…）：请启用该应用，然后完全退出并重新打开终端。在此期间，你可以从图片扫描或粘贴链接。",
     "noCamera": "未找到摄像头。请从图片扫描、粘贴截图或粘贴链接。",
     "cameraUnsupported": "此窗口中无法使用摄像头。请从图片扫描或粘贴链接。",
-    "pasteImageHint": "你也可以粘贴二维码的截图（⌘V / Ctrl+V）或将其拖放到此处。"
+    "pasteImageHint": "你也可以粘贴二维码的截图（⌘V / Ctrl+V）或将其拖放到此处。",
+    "scannedVerified": "{{name}} 已验证",
+    "scanBack": "对方二维码中的安全密钥一致。现在向对方出示你的二维码，让你在对方手机上也得到验证。",
+    "showMyCode": "显示我的二维码",
+    "openChat": "打开聊天",
+    "scanBackHint": "请 {{name}} 用手机扫描此二维码。"
   },
   "newChat": {
     "title": "新聊天",
@@ -723,7 +753,7 @@
       "verified": "已验证",
       "phoneVerified": "手机号已验证",
       "discoverable": "可通过手机号找到我",
-      "discoverableHint": "联系人中存有你手机号的人可以找到你的账户。",
+      "discoverableHint": "默认关闭，除非你开启。开启后，搜索你的号码或通讯录中有你号码的人可以找到你。为进行匹配，服务器会保存你已验证的号码及其 SHA-256 哈希。",
       "changePassword": "更改密码",
       "passwordChanged": "密码已更改",
       "delete": "删除我的账户",
@@ -801,10 +831,14 @@
       "backupLabel": "加密的聊天记录备份",
       "backupHint": "在服务器上保存一份端到端加密的聊天副本，以便新设备恢复。服务器无法读取其内容。",
       "import": "导入通讯录",
-      "importHint": "上传 .vcf 或 .csv 文件，查找已允许通过手机号被找到的联系人。手机号在比对前会先进行哈希处理。",
+      "importHint": "选择 .vcf 或 .csv 文件，查找已设为可通过电话号码找到的联系人。",
       "importButton": "选择文件…",
       "importResult": "已读取 {{total}} 位联系人，其中 {{withPhone}} 位有手机号，{{matched}} 位已在 {{appName}} 上找到。",
-      "importPrivacy": "不在 {{appName}} 上的联系人不会被存储。"
+      "importPrivacy": "不在 {{appName}} 上的联系人不会被存储。",
+      "importConfirmTitle": "要通过服务器核对这些电话号码吗？",
+      "importConfirmBody": "为了找出谁在使用 {{appName}}，此通讯录中的电话号码（从不包括姓名）会以 SHA-256 哈希的形式发送到服务器。这类哈希几乎无法保密：服务器可以逐一尝试所有号码而得出每个号码。服务器只将其与选择可被找到的账户比对，且不会保存。只发送看起来有效的号码，每天最多 3000 个。",
+      "importConfirm": "发送并核对",
+      "importUnchecked": "未核对（已达上限）：{{count}} 个号码。"
     },
     "appearance": {
       "title": "外观",
@@ -1443,7 +1477,19 @@
     "tapToListen": "点击收听一次",
     "voiceHint": "此语音消息只能播放一次，播放结束或关闭后即消失",
     "voiceToggle": "一次性收听",
-    "voiceToggleOn": "一次性收听已开启：接收者只能收听这条语音消息一次"
+    "voiceToggleOn": "一次性收听已开启：接收者只能收听这条语音消息一次",
+    "text": "仅查看一次的消息",
+    "viewText": "查看消息",
+    "textHint": "关闭后此消息将消失",
+    "disappearsIn": "{{seconds}} 秒后消失",
+    "visibleForHint": "打开后可见 {{seconds}} 秒",
+    "composeTitle": "仅查看一次的消息",
+    "composePlaceholder": "写一条只能打开一次的消息",
+    "visibleLabel": "打开后的可见时间",
+    "untilClosed": "直到关闭",
+    "seconds": "{{n}} 秒",
+    "minutes": "{{n}} 分钟",
+    "composeHint": "对方只能打开一次，之后会从其所有设备上删除。它无法被复制、转发或保存，能够检测的手机会提示截屏。但对屏幕拍照或使用修改过的应用仍可保留它：只发送你能接受被保留的内容。"
   },
   "profiles": {
     "title": "此电脑上的账户",
@@ -2066,5 +2112,92 @@
   "agent": {
     "stop": "停止",
     "working": "正在处理…"
+  },
+  "trust": {
+    "scanned": "当面验证：你扫描了对方的二维码，密钥一致。",
+    "compared": "已验证：你们比对了安全码。",
+    "introduced": "由 {{name}} 介绍：密钥与 {{name}} 持有的一致。未当面验证。",
+    "server": "密钥仅来自服务器，未当面验证。"
+  },
+  "guard": {
+    "title": "受胁迫时的保护",
+    "duress": "紧急密码",
+    "duressHint": "第二个密码，可打开应用并悄悄删除隐藏账号。这里从不显示是否已设置。",
+    "duressLead": "在锁定屏幕或开始屏幕上代替你的密码输入。在锁定屏幕上，它像平常一样解锁应用。在开始屏幕上，只有当账号在本次会话中已打开或记住了密码时才会打开它；否则会像密码错误一样回应。无论哪种情况，本设备上的隐藏账号以及被打开账号的限时消息和一次性查看消息都会被永久删除，不留任何痕迹。账号本身可以用其 24 个单词恢复。它无法防范事先已复制设备存储的人。",
+    "accountPassword": "你的账号密码",
+    "duressNew": "紧急密码",
+    "duressRepeat": "再次输入紧急密码",
+    "duressMismatch": "两次输入的紧急密码不一致。",
+    "duressShort": "至少使用 4 个字符。",
+    "duressSame": "必须与账号密码不同。",
+    "duressRemove": "移除紧急密码",
+    "duressSaved": "紧急密码已保存",
+    "duressRemoved": "紧急密码已移除",
+    "attempts": "密码错误后删除",
+    "attemptsOff": "关闭",
+    "attemptsN": "连续输错 {{count}} 次密码后",
+    "attemptsLead": "统计在开始屏幕和锁定屏幕上输入的错误密码，应用重启后也继续计数；输入正确密码会重新计数。被删除的内容无法在本设备上恢复；账号本身可以用其 24 个单词恢复。",
+    "attemptsWhat": "删除的内容",
+    "scopeHidden": "隐藏账号",
+    "scopeHiddenHint": "以及已打开账号的限时消息和一次性查看消息。",
+    "scopeAll": "本设备上的所有账号",
+    "scopeAllHint": "它们在本设备上的所有消息、联系人和文件。",
+    "hiddenClose": "关闭此隐藏账号",
+    "hiddenCloseHint": "它何时自动返回开始屏幕。",
+    "hc": {
+      "bg0": "应用一进入后台就关闭",
+      "bg60": "在后台 1 分钟后",
+      "bg300": "在后台 5 分钟后",
+      "lock": "应用锁启用时",
+      "manual": "仅在我切换账号时",
+      "lockHint": "仅在应用锁开启时。"
+    }
+  },
+  "poll": {
+    "label": "投票",
+    "create": "投票",
+    "createTitle": "新投票",
+    "question": "问题",
+    "questionPlaceholder": "提一个问题",
+    "options": "选项",
+    "option": "选项 {{n}}",
+    "removeOption": "删除选项",
+    "multi": "允许多选",
+    "visibleHint": "此聊天中的每个人都能看到谁投了什么。",
+    "send": "发送投票",
+    "preview": "投票：{{question}}",
+    "singleHint": "选择一项",
+    "multiHint": "选择一项或多项",
+    "closed": "已结束",
+    "close": "结束投票",
+    "closeConfirm": "结束后任何人都不能再投票，结果会保留。",
+    "vote": "投票",
+    "withdraw": "撤回投票",
+    "voted": "票数：{{count}}",
+    "whoVoted": "选择了「{{option}}」的人"
+  },
+  "groupType": {
+    "title": "群组类型",
+    "standard": "标准",
+    "standardHint": "所有人都可以发言，并修改名称、头像和简介。",
+    "controlled": "受控",
+    "controlledHint": "所有人都可以发言；只有管理员能修改名称、头像和简介。",
+    "announcements": "公告",
+    "announcementsHint": "只有管理员能发言。成员只能阅读，不能回应或投票。",
+    "custom": "自定义",
+    "customHint": "只有管理员能发言，但所有人都能修改名称、头像和简介。",
+    "addHint": "在任何类型中，都只有管理员能添加成员。持有邀请链接的人可以加入。"
+  },
+  "groupClone": {
+    "action": "复制群组",
+    "hint": "成员和规则相同的新群组",
+    "explain": "以本群成员和相同规则创建一个由你担任管理员的新群组。消息、头像和邀请链接不会被复制。",
+    "name": "新群组名称",
+    "confirm": "创建副本"
+  },
+  "screenshotNotices": {
+    "label": "截屏提示",
+    "hint": "当有人在显示阅后即焚消息时截屏或录屏，聊天中会收到提示。只有手机能检测到（iPhone、Android 14 或更新版本），电脑不能。仅查看一次的消息总会提示。",
+    "byAdmins": "只有管理员可以更改。"
   }
 }

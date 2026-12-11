@@ -334,7 +334,8 @@ function VideoCall({ call, elapsed }: { call: CallState; elapsed: number }) {
       {hasCamera && call.cameraOn && !call.screenOn && <StreamVideo stream={call.localStream!} className="call-local" mirror />}
       <div className="call-actions call-video-actions">
         <MuteButton call={call} />
-        <VoiceFxButton effect={call.voiceEffect} denoise={call.denoise} onChange={(c) => void setVoiceEffect(c)} disabled={call.phase !== "active"} />
+        {/* As soon as our microphone is open, so the voice is already changed when the other side answers. */}
+        <VoiceFxButton effect={call.voiceEffect} denoise={call.denoise} onChange={(c) => void setVoiceEffect(c)} disabled={!call.localStream} />
         <CameraButton call={call} />
         <ScreenButton call={call} />
         <AskScreenButton call={call} />
@@ -394,7 +395,7 @@ export function CallScreen() {
             <>
               <MuteButton call={call} />
               <CameraButton call={call} />
-              <VoiceFxButton effect={call.voiceEffect} denoise={call.denoise} onChange={(c) => void setVoiceEffect(c)} disabled={call.phase !== "active"} />
+              <VoiceFxButton effect={call.voiceEffect} denoise={call.denoise} onChange={(c) => void setVoiceEffect(c)} disabled={!call.localStream} />
               <EndButton />
             </>
           )}

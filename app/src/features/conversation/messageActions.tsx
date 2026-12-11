@@ -74,13 +74,13 @@ export function jumpTo(messageId: string) {
 }
 
 function canEdit(m: Message): boolean {
-  return !m.view_once && m.outgoing && !m.deleted && m.kind !== "system" && m.kind !== "voice" && m.kind !== "location" && m.status !== "failed";
+  return !m.view_once && !m.poll && !m.prompt && m.outgoing && !m.deleted && m.kind !== "system" && m.kind !== "voice" && m.kind !== "location" && m.status !== "failed";
 }
 
 export function messageActions(m: Message, t: TFunction): MenuAction[] {
   const conversationId = m.conversation_id;
   const dialogs = useMessageDialogs.getState();
-  // View-once media: never copied, forwarded, saved or edited (reply, react, delete are fine).
+  // View-once messages: never copied, quoted, forwarded, saved or edited (react, delete are fine).
   const viewOnce = !!m.view_once;
   // Media erased by the retention period: nothing to forward or save (the core refuses too).
   const mediaExpired = m.attachments.some(isExpiredAttachment);
@@ -100,7 +100,8 @@ export function messageActions(m: Message, t: TFunction): MenuAction[] {
       key: "reply",
       label: t("message.reply"),
       icon: <IconArrowBackUp size={18} />,
-      hidden: m.deleted,
+      // A view-once message is never quoted (the core refuses it).
+      hidden: m.deleted || viewOnce,
       onClick: () => setComposing(conversationId, { replyTo: m, editing: null }),
     },
     {

@@ -104,10 +104,17 @@ function DeleteDialog() {
   const { t } = useTranslation();
   const del = useMessageDialogs((s) => s.del);
   const messages = useApp((s) => s.messages);
+  // Group admins delete anyone's message for everyone (each member's app checks that the
+  // sender is an admin of the group; apps from before this keep showing it).
+  const admin = useApp((s) => {
+    const conv = del ? s.conversations[del.conversationId] : undefined;
+    return conv?.kind === "group" && !conv.left && !!conv.is_admin;
+  });
   const close = () => useMessageDialogs.getState().setDelete(null);
   if (!del) return null;
   const msgs = del.ids.map((id) => messages[id]).filter(Boolean);
-  const forEveryone = msgs.length > 0 && msgs.every((m) => m.outgoing && !m.deleted && m.kind !== "system");
+  const forEveryone = msgs.length > 0 && msgs.every((m) => (m.outgoing || admin) && !m.deleted && m.kind !== "system");
+  const asAdmin = forEveryone && msgs.some((m) => !m.outgoing);
   const run = async (everyone: boolean) => {
     close();
     setApp({ selection: null });
@@ -120,6 +127,11 @@ function DeleteDialog() {
           <Button color="red" variant="light" onClick={() => void run(true)}>
             {t("message.deleteForEveryone")}
           </Button>
+        )}
+        {asAdmin && (
+          <Text size="xs" c="dimmed">
+            {t("message.adminDeleteHint")}
+          </Text>
         )}
         <Button color="red" variant={forEveryone ? "subtle" : "light"} onClick={() => void run(false)}>
           {t("message.deleteForMe")}

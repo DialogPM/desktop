@@ -367,6 +367,18 @@ body[data-resizing="true"] * {
   color: var(--accent-text);
 }
 
+/* We share our live location (features/conversation/LiveLocation.tsx). */
+.banner-live {
+  flex-wrap: wrap;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.banner-live .link-btn {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
 /* New device joined the account: stays until dismissed. */
 .banner-security {
   flex-wrap: wrap;

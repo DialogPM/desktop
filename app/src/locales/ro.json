@@ -58,7 +58,8 @@
     "assistant_bad_url": "Introdu o adresă validă, care începe cu https://",
     "not_supported": "Încă nu e disponibil în această versiune.",
     "invalid": "Verifică ce ai completat și încearcă din nou.",
-    "keystore_unavailable": "Parola nu poate fi reținută: acest sistem nu are un serviciu de păstrare a cheilor în care cheia să stea în siguranță. Nu s-a salvat nimic."
+    "keystore_unavailable": "Parola nu poate fi reținută: acest sistem nu are un serviciu de păstrare a cheilor în care cheia să stea în siguranță. Nu s-a salvat nimic.",
+    "key_mismatch": "Cheia de securitate nu se potrivește cu cea pe care o dă serverul pentru acest cont, așa că persoana nu a fost adăugată. Roagă persoana să-ți arate propriul cod, față în față."
   },
   "connection": {
     "connecting": "Se conectează…",
@@ -141,7 +142,15 @@
     "assistantEscalated": "Asistentul a cerut ajutor · {{reason}}",
     "assistantEscalatedNoReason": "Asistentul a cerut ajutor",
     "assistantTakenOver": "Ai preluat conversația",
-    "assistantHandedBack": "Ai predat conversația asistentului"
+    "assistantHandedBack": "Ai predat conversația asistentului",
+    "screenshot": "{{actor}} a făcut o captură de ecran",
+    "screenshotYou": "Ai făcut o captură de ecran",
+    "recording": "{{actor}} a înregistrat ecranul",
+    "recordingYou": "Ai înregistrat ecranul",
+    "screenshotNoticesOn": "{{actor}} a activat avizele de captură",
+    "screenshotNoticesOnYou": "Ai activat avizele de captură",
+    "screenshotNoticesOff": "{{actor}} a dezactivat avizele de captură",
+    "screenshotNoticesOffYou": "Ai dezactivat avizele de captură"
   },
   "disappearing": {
     "title": "Mesaje temporare",
@@ -539,7 +548,10 @@
     "dangerousBody": "„{{name}}” este un program, un script sau un program de instalare. Deschiderea lui îți poate afecta calculatorul. Salvează-l doar dacă ai încredere în expeditor și te așteptai la acest fișier.",
     "dangerousConfirm": "Salvează oricum",
     "recipient": "Destinatarul",
-    "accountGone": "Acest cont nu mai există. Mesajul nu poate fi livrat."
+    "accountGone": "Acest cont nu mai există. Mesajul nu poate fi livrat.",
+    "deletedByAdmin": "Șters de un administrator ({{name}})",
+    "deletedByYouAsAdmin": "Ai șters acest mesaj ca administrator",
+    "adminDeleteHint": "Ca administrator, ștergi mesajele altora pentru toți membrii. Membrii cu o versiune mai veche a aplicației le pot vedea în continuare."
   },
   "lightbox": {
     "zoomIn": "Mărește",
@@ -559,7 +571,20 @@
     "send": "Trimite locația",
     "openInMaps": "Deschide în hărți",
     "showMap": "Afișează harta",
-    "mapPrivacy": "Harta se încarcă de pe OpenStreetMap, care află astfel zona și adresa ta IP."
+    "mapPrivacy": "Harta se încarcă prin serverul tău, care află astfel zona și adresa ta IP, dar nu și contul tău.",
+    "openInMapsHint": "Deschide OpenStreetMap.org în browser: site-ul află acest loc și adresa ta IP.",
+    "mapUnavailable": "Serverul tău nu oferă hărți.",
+    "live": "Locație în timp real",
+    "liveUpdated": "Actualizată {{ago}}",
+    "liveUntil": "Până la {{time}}",
+    "liveWaiting": "Se așteaptă poziția…",
+    "liveEnded": "Locația în timp real s-a încheiat",
+    "liveEndedKept": "Locația în timp real s-a încheiat · ultima poziție",
+    "liveStop": "Oprește partajarea",
+    "liveStopKeep": "Oprește și lasă ultima poziție",
+    "liveBanner": "Îți partajezi locația în timp real cu {{name}}",
+    "liveBannerChat": "Îți partajezi locația în timp real în această conversație",
+    "liveOtherDevice": "Partajată de pe alt dispozitiv al tău"
   },
   "qr": {
     "title": "Cod QR",
@@ -584,7 +609,12 @@
     "cameraDenied": "Accesul la cameră e blocat de macOS. Deschide Setări sistem → Confidențialitate și securitate → Cameră și activează {{appName}}. Dacă rulezi cu „pnpm tauri dev”, permisiunea aparține aplicației de terminal din care ai pornit (Terminal, iTerm, VS Code…): activeaz-o pe aceea, apoi închide complet și redeschide terminalul. Între timp poți scana dintr-o imagine sau poți lipi linkul.",
     "noCamera": "Nu am găsit nicio cameră. Scanează dintr-o imagine, lipește o captură de ecran sau lipește linkul.",
     "cameraUnsupported": "Camera nu e disponibilă în această fereastră. Scanează dintr-o imagine sau lipește linkul.",
-    "pasteImageHint": "Poți și lipi o captură de ecran cu codul (⌘V / Ctrl+V) sau o poți trage aici."
+    "pasteImageHint": "Poți și lipi o captură de ecran cu codul (⌘V / Ctrl+V) sau o poți trage aici.",
+    "scannedVerified": "{{name}} este verificat",
+    "scanBack": "Cheia de securitate din codul lor se potrivește. Arată-le acum codul tău, ca să fii verificat și pe telefonul lor.",
+    "showMyCode": "Arată codul meu",
+    "openChat": "Deschide conversația",
+    "scanBackHint": "Roagă-l pe {{name}} să scaneze acest cod cu telefonul."
   },
   "newChat": {
     "title": "Conversație nouă",
@@ -745,7 +775,7 @@
       "verified": "Verificat",
       "phoneVerified": "Numărul de telefon a fost verificat",
       "discoverable": "Poți fi găsit după numărul de telefon",
-      "discoverableHint": "Persoanele care au numărul tău în agendă îți pot găsi contul.",
+      "discoverableHint": "Oprit până îl pornești tu. Pornit, cei care îți caută numărul sau îl au în agendă te pot găsi. Ca să-i potrivească, serverul păstrează numărul tău verificat și hash-ul lui SHA-256.",
       "changePassword": "Schimbă parola",
       "passwordChanged": "Parola a fost schimbată",
       "delete": "Șterge-mi contul",
@@ -829,10 +859,14 @@
       "backupLabel": "Copie de rezervă criptată a istoricului",
       "backupHint": "Păstrează pe server o copie criptată integral a conversațiilor, pentru ca dispozitivele noi să le poată restaura. Serverul nu o poate citi.",
       "import": "Importă agenda",
-      "importHint": "Încarcă un fișier .vcf sau .csv pentru a găsi contactele care și-au făcut numărul de telefon vizibil. Numerele sunt transformate în hash înainte de comparare.",
+      "importHint": "Alege un fișier .vcf sau .csv ca să găsești contactele care și-au făcut numărul de telefon găsibil.",
       "importButton": "Alege fișierul…",
       "importResult": "{{total}} contacte citite, {{withPhone}} cu număr de telefon, {{matched}} găsite pe {{appName}}.",
-      "importPrivacy": "Contactele care nu folosesc {{appName}} nu sunt păstrate."
+      "importPrivacy": "Contactele care nu folosesc {{appName}} nu sunt păstrate.",
+      "importConfirmTitle": "Verifici aceste numere de telefon cu serverul?",
+      "importConfirmBody": "Ca să afle cine folosește {{appName}}, numerele de telefon din această agendă (niciodată numele) sunt trimise serverului ca hash-uri SHA-256. Asemenea hash-uri nu ascund mare lucru: serverul ar putea afla fiecare număr încercându-le pe toate. El doar le compară cu conturile care au ales să fie găsibile și nu le păstrează. Se trimit doar numerele care par valide, cel mult 3000 pe zi.",
+      "importConfirm": "Trimite și verifică",
+      "importUnchecked": "Neverificate (limită atinsă): {{count}} numere."
     },
     "appearance": {
       "title": "Aspect",
@@ -1477,7 +1511,19 @@
     "tapToListen": "Atinge pentru a asculta o singură dată",
     "voiceHint": "Acest mesaj vocal se redă o singură dată și dispare când se termină sau când îl închizi",
     "voiceToggle": "Vizualizare unică",
-    "voiceToggleOn": "Vizualizare unică activată: destinatarul poate asculta acest mesaj vocal o singură dată"
+    "voiceToggleOn": "Vizualizare unică activată: destinatarul poate asculta acest mesaj vocal o singură dată",
+    "text": "Mesaj de văzut o dată",
+    "viewText": "Vezi mesajul",
+    "textHint": "Mesajul dispare când îl închizi",
+    "disappearsIn": "Dispare în {{seconds}} s",
+    "visibleForHint": "Vizibil {{seconds}} s după deschidere",
+    "composeTitle": "Mesaj de văzut o dată",
+    "composePlaceholder": "Scrie un mesaj care poate fi deschis o singură dată",
+    "visibleLabel": "Vizibil după deschidere",
+    "untilClosed": "Până la închidere",
+    "seconds": "{{n}} s",
+    "minutes": "{{n}} min",
+    "composeHint": "Îl poate deschide o singură dată; apoi e șters de pe toate dispozitivele lui. Nu poate fi copiat, redirecționat sau salvat, iar telefoanele care pot detecta anunță o captură de ecran. O fotografie a ecranului sau o aplicație modificată îl pot totuși păstra: trimite doar ce ai accepta să fie păstrat."
   },
   "profiles": {
     "title": "Conturi pe acest calculator",
@@ -2124,5 +2170,92 @@
   "agent": {
     "stop": "Oprește",
     "working": "Lucrează…"
+  },
+  "trust": {
+    "scanned": "Verificat față în față: ai scanat codul și cheia se potrivește.",
+    "compared": "Verificat: ați comparat numerele de siguranță.",
+    "introduced": "Prezentat de {{name}}: cheia se potrivește cu cea pe care o are {{name}}. Neverificat față în față.",
+    "server": "Cheie doar de la server, neverificată față în față."
+  },
+  "guard": {
+    "title": "Protecție sub presiune",
+    "duress": "Parolă de urgență",
+    "duressHint": "O a doua parolă care deschide aplicația și șterge în liniște conturile ascunse. Aici nu se arată niciodată dacă e setată.",
+    "duressLead": "Scrie-o în locul parolei tale pe ecranul de blocare sau pe ecranul de start. Pe ecranul de blocare deblochează aplicația ca de obicei. Pe ecranul de start deschide un cont doar dacă e deja deschis în această sesiune sau își ține minte parola; altfel răspunde ca la o parolă greșită. În ambele cazuri, conturile ascunse de pe acest dispozitiv și mesajele temporare și cu vizualizare unică ale contului care se deschide sunt șterse definitiv, fără niciun semn. Conturile în sine pot fi recuperate cu cele 24 de cuvinte. Nu ajută împotriva cuiva care a copiat deja memoria dispozitivului.",
+    "accountPassword": "Parola contului tău",
+    "duressNew": "Parolă de urgență",
+    "duressRepeat": "Repetă parola de urgență",
+    "duressMismatch": "Cele două parole de urgență diferă.",
+    "duressShort": "Folosește cel puțin 4 caractere.",
+    "duressSame": "Trebuie să fie diferită de parola contului.",
+    "duressRemove": "Elimină parola de urgență",
+    "duressSaved": "Parola de urgență a fost salvată",
+    "duressRemoved": "Parola de urgență a fost eliminată",
+    "attempts": "Ștergere după parole greșite",
+    "attemptsOff": "Dezactivat",
+    "attemptsN": "După {{count}} parole greșite la rând",
+    "attemptsLead": "Numără parolele greșite scrise pe ecranul de start și pe ecranul de blocare, și după repornirea aplicației; parola corectă reia numărătoarea. Ce se șterge nu mai poate fi adus înapoi pe acest dispozitiv; conturile în sine pot fi recuperate cu cele 24 de cuvinte.",
+    "attemptsWhat": "Ce se șterge",
+    "scopeHidden": "Conturile ascunse",
+    "scopeHiddenHint": "Și mesajele temporare și cu vizualizare unică ale contului deschis.",
+    "scopeAll": "Toate conturile de pe acest dispozitiv",
+    "scopeAllHint": "Toate mesajele, contactele și fișierele lor de pe acest dispozitiv.",
+    "hiddenClose": "Închiderea acestui cont ascuns",
+    "hiddenCloseHint": "Când revine singur la ecranul de start.",
+    "hc": {
+      "bg0": "Imediat ce aplicația trece în fundal",
+      "bg60": "După 1 minut în fundal",
+      "bg300": "După 5 minute în fundal",
+      "lock": "Când se activează blocarea aplicației",
+      "manual": "Doar când schimb contul",
+      "lockHint": "Doar dacă blocarea aplicației e activă."
+    }
+  },
+  "poll": {
+    "label": "Sondaj",
+    "create": "Sondaj",
+    "createTitle": "Sondaj nou",
+    "question": "Întrebare",
+    "questionPlaceholder": "Pune o întrebare",
+    "options": "Variante",
+    "option": "Varianta {{n}}",
+    "removeOption": "Șterge varianta",
+    "multi": "Permite mai multe răspunsuri",
+    "visibleHint": "Toți cei din această conversație văd cine a votat ce.",
+    "send": "Trimite sondajul",
+    "preview": "Sondaj: {{question}}",
+    "singleHint": "Alege una",
+    "multiHint": "Alege una sau mai multe",
+    "closed": "Închis",
+    "close": "Închide sondajul",
+    "closeConfirm": "După închidere nu mai poate vota nimeni. Rezultatele rămân.",
+    "vote": "Votează",
+    "withdraw": "Retrage votul",
+    "voted": "Voturi: {{count}}",
+    "whoVoted": "Cine a ales {{option}}"
+  },
+  "groupType": {
+    "title": "Tipul grupului",
+    "standard": "Standard",
+    "standardHint": "Toată lumea poate scrie și schimba numele, poza și descrierea.",
+    "controlled": "Controlat",
+    "controlledHint": "Toată lumea poate scrie; doar administratorii schimbă numele, poza și descrierea.",
+    "announcements": "Anunțuri",
+    "announcementsHint": "Doar administratorii scriu. Membrii citesc și nu pot reacționa sau vota în sondaje.",
+    "custom": "Personalizat",
+    "customHint": "Doar administratorii scriu, dar oricine poate schimba numele, poza și descrierea.",
+    "addHint": "În orice tip, doar administratorii adaugă membri. Oricine are linkul de invitație poate intra."
+  },
+  "groupClone": {
+    "action": "Copiază grupul",
+    "hint": "Un grup nou cu aceiași membri și aceleași reguli",
+    "explain": "Un grup nou cu membrii acestuia și aceleași reguli, cu tine ca administrator. Mesajele, poza și linkul de invitație nu se copiază.",
+    "name": "Numele grupului nou",
+    "confirm": "Creează copia"
+  },
+  "screenshotNotices": {
+    "label": "Avize de captură de ecran",
+    "hint": "Conversația află când cineva face o captură sau înregistrează ecranul cât sunt afișate mesaje care dispar. Doar telefoanele pot detecta (iPhone, Android 14 sau mai nou), nu și calculatoarele. Mesajele de văzut o dată sunt anunțate mereu.",
+    "byAdmins": "Doar administratorii pot schimba asta."
   }
 }

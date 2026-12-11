@@ -5,6 +5,7 @@ import { notifications } from "@mantine/notifications";
 import i18n from "../i18n";
 import { api, parseError } from "../lib/api";
 import { initAppLock } from "../lib/appLock";
+import { loadHiddenClose } from "../lib/hiddenClose";
 import { takeJustOpened } from "../lib/profiles";
 import { loadCallSettings } from "../lib/callSettings";
 import { loadMediaRetention } from "../lib/mediaRetention";
@@ -100,6 +101,7 @@ export async function loadSession() {
   void loadCallSettings();
   void loadMediaRetention();
   void loadDefaultTimer();
+  void loadHiddenClose();
   void loadNotices();
   void ensureNotificationPermission();
 }

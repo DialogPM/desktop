@@ -9,6 +9,7 @@ pub mod content;
 pub mod crypto;
 pub mod db;
 pub mod engine;
+pub mod guard;
 pub mod keytrans;
 pub mod media_crypto;
 pub mod error;

@@ -13,6 +13,7 @@ import { KtAlertBanner } from "../settings/KeyTransparency";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { ConnectionBanner } from "../../components/ConnectionBanner";
+import { LiveLocationBanner } from "../conversation/LiveLocation";
 import { Icon } from "../../components/Icon";
 import { useAppearance } from "../../lib/appearance";
 import { useIsMobile } from "../../lib/hooks";
@@ -157,6 +158,7 @@ export function MainLayout() {
       <KtAlertBanner />
       <NewDeviceBanner />
       <UpdateBanner />
+      <LiveLocationBanner />
       <CallBar />
       <div className="shell" style={mobile ? undefined : { ["--list-w" as string]: `${listWidth}px` }}>
         {content}

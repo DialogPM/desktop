@@ -10,20 +10,28 @@ import { ViewOnceIcon } from "./ViewOnceViewer";
 
 export function ViewOnceBody({ m, selecting }: { m: Message; selecting: boolean }) {
   const { t } = useTranslation();
-  const opening = useViewOnce((s) => s.messageId === m.id && !s.src);
+  const opening = useViewOnce((s) => s.messageId === m.id && !s.src && s.text === null);
   const open = useViewOnce((s) => s.open);
   const a = m.attachments[0];
   const voice = m.kind === "voice";
-  const video = !voice && (m.kind === "video" || !!a?.mime.startsWith("video/"));
+  // A view-once text: no attachment at all.
+  const textOnce = !a;
+  const video = !voice && !textOnce && (m.kind === "video" || !!a?.mime.startsWith("video/"));
   const state = m.view_once ?? "unopened";
   const busy = opening || a?.download_state === "downloading";
 
   let label: string;
   let sub: string | null = null;
   if (m.outgoing) {
-    label = t(voice ? "viewOnce.voice" : video ? "viewOnce.video" : "viewOnce.photo");
+    label = t(textOnce ? "viewOnce.text" : voice ? "viewOnce.voice" : video ? "viewOnce.video" : "viewOnce.photo");
     if (state === "opened") sub = t("viewOnce.opened");
     else if (state === "expired") sub = t("viewOnce.expired");
+  } else if (textOnce && state === "unopened") {
+    label = t("viewOnce.viewText");
+    sub = m.visible_for ? t("viewOnce.visibleForHint", { seconds: m.visible_for }) : t("viewOnce.text");
+  } else if (textOnce) {
+    label = t("viewOnce.text");
+    sub = t(state === "opened" ? "viewOnce.opened" : "viewOnce.expired");
   } else if (state === "unopened") {
     label = t(voice ? "viewOnce.voice" : video ? "viewOnce.viewVideo" : "viewOnce.viewPhoto");
     if (voice) sub = t("viewOnce.tapToListen");

@@ -10,6 +10,7 @@ import type { Conversation, Message } from "../../lib/types";
 import { useApp } from "../../store/app";
 import { openDisappearingDialog } from "../chats/dialogs";
 import { useLightbox } from "../conversation/uiStore";
+import { patchConversation } from "../../store/actions";
 import { toggleMute } from "./infoActions";
 import type { InfoActionDef } from "./infoActions";
 import type { InfoView } from "./InfoPanel";
@@ -116,6 +117,17 @@ export function ChatToggles({ conv, extra }: { conv: Conversation; extra?: React
           on={conv.disappearing_seconds > 0}
           disabled={timerLocked}
           onToggle={() => openDisappearingDialog(conv)}
+        />
+      )}
+      {/* Screenshot notices (engine/screen_capture.rs): a chat setting, groups: admins. */}
+      {!conv.left && !conv.bot && (
+        <ToggleRow
+          icon={<Icon name="camera" size={19} />}
+          label={t("screenshotNotices.label")}
+          sub={timerLocked ? `${t("screenshotNotices.hint")} ${t("screenshotNotices.byAdmins")}` : t("screenshotNotices.hint")}
+          on={conv.screenshot_notices}
+          disabled={timerLocked}
+          onToggle={() => void patchConversation(conv.id, { screenshot_notices: !conv.screenshot_notices })}
         />
       )}
       {extra}

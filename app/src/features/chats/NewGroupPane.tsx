@@ -12,6 +12,7 @@ import { setApp, upsertConversation } from "../../store/app";
 import { ContactPicker } from "./ContactPicker";
 import { DISAPPEARING_OPTIONS } from "../../lib/messageText";
 import { useDefaultTimer } from "../../lib/defaultTimer";
+import { GroupTypePicker, presetRules, type GroupType } from "../groups/groupTypes";
 
 export function NewGroupPane() {
   const { t } = useTranslation();
@@ -25,6 +26,7 @@ export function NewGroupPane() {
   const [timer, setTimer] = useState(() => String(useDefaultTimer.getState().seconds));
   const [showMembers, setShowMembers] = useState(true);
   const [firstNames, setFirstNames] = useState(false);
+  const [type, setType] = useState<Exclude<GroupType, "custom">>("standard");
 
   const create = async () => {
     setBusy(true);
@@ -34,7 +36,7 @@ export function NewGroupPane() {
         description: description.trim() || undefined,
         member_account_ids: members,
         avatar_path: avatar ? pickedPath(avatar) : undefined,
-        settings: { disappearing_seconds: Number(timer), hide_members: !showMembers, member_names: firstNames ? "first_name" : "number" },
+        settings: { ...presetRules(type), disappearing_seconds: Number(timer), hide_members: !showMembers, member_names: firstNames ? "first_name" : "number" },
       }),
     );
     setBusy(false);
@@ -102,6 +104,8 @@ export function NewGroupPane() {
           <div className="hint">{t("newGroup.membersCount", { count: members.length })}</div>
           <div className="group-rules">
             <div className="sect-label">{t("groupRules.title")}</div>
+            <div className="toggle-label" style={{ padding: "4px 16px 0" }}>{t("groupType.title")}</div>
+            <GroupTypePicker value={type} onPick={setType} />
             <div className="group-rules-field">
               <div className="toggle-label">{t("disappearing.title")}</div>
               <div className="toggle-sub">{t("groupRules.timerHint")}</div>

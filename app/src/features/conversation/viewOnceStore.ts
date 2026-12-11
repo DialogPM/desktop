@@ -1,5 +1,7 @@
-// State of the view-once viewer (ViewOnceViewer.tsx): opening asks the core for the media,
-// closing releases it and lets the core securely delete the file.
+// State of the view-once viewer (ViewOnceViewer.tsx): opening asks the core for the media (or
+// the text of a view-once text), closing releases it and lets the core securely delete it.
+// With a "visible for" time the viewer closes by itself when it is up (the core erases the
+// content then too, whatever the app does).
 //
 // Voice notes play once from a blob: URL made from the decrypted bytes read over IPC (lib/media.ts
 // always plays audio from memory, never from a decrypted file); the URL is revoked when the
@@ -20,6 +22,10 @@ interface ViewOnceState {
   /** The message is a voice note (played once instead of shown). */
   voice: boolean;
   src: string | null;
+  /** The text of an opened view-once text (null: media, or still loading). */
+  text: string | null;
+  /** Seconds the open message stays visible (null: until closed). */
+  visibleFor: number | null;
   open: (m: Message) => Promise<void>;
   close: () => void;
 }
@@ -35,6 +41,8 @@ export const useViewOnce = create<ViewOnceState>()((set, get) => ({
   attachment: null,
   voice: false,
   src: null,
+  text: null,
+  visibleFor: null,
   open: async (m) => {
     if (get().messageId || m.outgoing || m.view_once !== "unopened") return;
     // From a message request: warn before opening what a stranger sent (like downloads).
@@ -42,7 +50,22 @@ export const useViewOnce = create<ViewOnceState>()((set, get) => ({
     if (conv && isRequest(conv) && !(await confirmRequestDownload())) return;
     if (get().messageId) return;
     const voice = m.kind === "voice";
-    set({ messageId: m.id, attachment: null, voice, src: null });
+    set({ messageId: m.id, attachment: null, voice, src: null, text: null, visibleFor: null });
+    if (m.attachments.length === 0) {
+      // A view-once text.
+      try {
+        const opened = await api.openViewOnceText({ message_id: m.id });
+        if (get().messageId !== m.id) {
+          finish(m.id, null);
+          return;
+        }
+        set({ text: opened.text, visibleFor: opened.visible_for });
+      } catch (e) {
+        notifyError(e);
+        if (get().messageId === m.id) set({ messageId: null, text: null, visibleFor: null });
+      }
+      return;
+    }
     let attachment: Attachment | null = null;
     try {
       attachment = await api.openViewOnce({ message_id: m.id });
@@ -55,7 +78,7 @@ export const useViewOnce = create<ViewOnceState>()((set, get) => ({
         finish(m.id, attachment);
         return;
       }
-      set({ attachment, src });
+      set({ attachment, src, visibleFor: m.visible_for ?? null });
     } catch (e) {
       notifyError(e);
       if (get().messageId === m.id) set({ messageId: null, attachment: null, src: null });
@@ -64,10 +87,10 @@ export const useViewOnce = create<ViewOnceState>()((set, get) => ({
     }
   },
   close: () => {
-    const { messageId, attachment, src } = get();
+    const { messageId, attachment, src, text } = get();
     if (!messageId) return;
-    set({ messageId: null, attachment: null, src: null });
+    set({ messageId: null, attachment: null, src: null, text: null, visibleFor: null });
     // Still loading: `open` cleans up once the core answers.
-    if (src) finish(messageId, attachment);
+    if (src || text !== null) finish(messageId, attachment);
   },
 }));

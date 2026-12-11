@@ -61,6 +61,8 @@ forward!(
     set_media_retention,
     get_default_disappearing,
     set_default_disappearing,
+    get_hidden_close,
+    set_hidden_close,
     run_media_check,
     reminder_shown_at,
     mark_reminder_shown,
@@ -86,6 +88,13 @@ forward!(
     bot_stop,
     bot_press,
     prompt_answer,
+    poll_send,
+    poll_vote,
+    poll_close,
+    live_location_stop,
+    live_locations_active,
+    map_info,
+    map_tile,
     bots_list,
     bot_create,
     bot_update,
@@ -96,6 +105,7 @@ forward!(
     import_contacts,
     get_my_contact_link,
     add_contact_from_link,
+    add_shared_contact,
     get_username_link,
     reset_username_link,
     resolve_username_link,
@@ -136,12 +146,15 @@ forward!(
     get_edit_history,
     open_view_once,
     view_once_done,
+    open_view_once_text,
+    report_screen_capture,
     download_attachment,
     save_attachment,
     export_conversation,
     search_messages,
     list_media,
     create_group,
+    clone_group,
     group_for_call,
     get_group_info,
     update_group,
@@ -247,7 +260,8 @@ forward!(
     ; extra: [crate::media::read_media, crate::picked::pick_files, crate::picked::pick_save_path, crate::sounds::play_sound, crate::sounds::stop_sound, crate::badge::set_unread_badge, crate::attention::notify_permission, crate::attention::notify_show, crate::attention::call_attention, crate::updater::update_install, crate::updater::update_status, crate::updater::update_check, crate::links::take_launch_link, ui_log, voice_mask,
         crate::profiles::profiles_list, crate::profiles::profile_open, crate::profiles::profile_open_by_number, crate::profiles::profile_close,
         crate::profiles::profile_forget, crate::profiles::profile_current, crate::profiles::profile_set_visible, crate::profiles::profiles_check_revoked, crate::profiles::profile_switch,
-        crate::profiles::profile_open_auto, crate::profiles::profiles_auto_open]
+        crate::profiles::profile_open_auto, crate::profiles::profiles_auto_open, crate::profiles::app_lock_unlock, crate::profiles::guard_get,
+        crate::profiles::guard_set_duress, crate::profiles::guard_clear_duress, crate::profiles::guard_set_attempts]
 );
 
 /// Masks the voice in a WAV voice note before it is sent (chat_core::voice_mask).
@@ -296,6 +310,11 @@ mod tests {
             "profile_switch",
             "profile_open_auto",
             "profiles_auto_open",
+            "app_lock_unlock",
+            "guard_get",
+            "guard_set_duress",
+            "guard_clear_duress",
+            "guard_set_attempts",
         ];
         let mut missing = Vec::new();
         // Matches `call("name"` and `call<T>("name"`.

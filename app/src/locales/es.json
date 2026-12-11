@@ -58,7 +58,8 @@
     "assistant_bad_url": "Introduce una dirección válida que empiece por https://",
     "not_supported": "Todavía no está disponible en esta versión.",
     "invalid": "Revisa lo que has introducido e inténtalo de nuevo.",
-    "keystore_unavailable": "No se puede recordar la contraseña: este sistema no tiene un servicio de almacén de claves donde guardar la clave de forma segura. No se ha guardado nada."
+    "keystore_unavailable": "No se puede recordar la contraseña: este sistema no tiene un servicio de almacén de claves donde guardar la clave de forma segura. No se ha guardado nada.",
+    "key_mismatch": "La clave de seguridad no coincide con la que da el servidor para esta cuenta, así que el contacto no se añadió. Pide a la persona que te muestre su propio código, en persona."
   },
   "connection": {
     "connecting": "Conectando…",
@@ -139,7 +140,15 @@
     "assistantEscalated": "El asistente pidió ayuda · {{reason}}",
     "assistantEscalatedNoReason": "El asistente pidió ayuda",
     "assistantTakenOver": "Te hiciste cargo de la conversación",
-    "assistantHandedBack": "Devolviste la conversación al asistente"
+    "assistantHandedBack": "Devolviste la conversación al asistente",
+    "screenshot": "{{actor}} hizo una captura de pantalla",
+    "screenshotYou": "Hiciste una captura de pantalla",
+    "recording": "{{actor}} grabó la pantalla",
+    "recordingYou": "Grabaste la pantalla",
+    "screenshotNoticesOn": "{{actor}} activó los avisos de captura",
+    "screenshotNoticesOnYou": "Activaste los avisos de captura",
+    "screenshotNoticesOff": "{{actor}} desactivó los avisos de captura",
+    "screenshotNoticesOffYou": "Desactivaste los avisos de captura"
   },
   "disappearing": {
     "title": "Mensajes temporales",
@@ -532,7 +541,10 @@
     "dangerousBody": "“{{name}}” es un programa, script o instalador. Abrirlo puede dañar tu computadora. Guárdalo solo si confías en el remitente y esperabas este archivo.",
     "dangerousConfirm": "Guardar de todos modos",
     "recipient": "El destinatario",
-    "accountGone": "Esta cuenta ya no existe. No se puede entregar el mensaje."
+    "accountGone": "Esta cuenta ya no existe. No se puede entregar el mensaje.",
+    "deletedByAdmin": "Eliminado por un admin ({{name}})",
+    "deletedByYouAsAdmin": "Eliminaste este mensaje como admin",
+    "adminDeleteHint": "Como admin, eliminas los mensajes de otros para todos los miembros. Los miembros con una versión antigua de la app pueden seguir viéndolos."
   },
   "lightbox": {
     "zoomIn": "Acercar",
@@ -552,7 +564,20 @@
     "send": "Enviar ubicación",
     "openInMaps": "Abrir en mapas",
     "showMap": "Mostrar mapa",
-    "mapPrivacy": "El mapa se carga desde OpenStreetMap, que así conoce esta zona y tu dirección IP."
+    "mapPrivacy": "El mapa se carga a través de tu servidor, que así conoce esta zona y tu dirección IP, pero no tu cuenta.",
+    "openInMapsHint": "Abre OpenStreetMap.org en el navegador: ese sitio conoce este lugar y tu dirección IP.",
+    "mapUnavailable": "Tu servidor no ofrece mapas.",
+    "live": "Ubicación en tiempo real",
+    "liveUpdated": "Actualizada {{ago}}",
+    "liveUntil": "Hasta las {{time}}",
+    "liveWaiting": "Esperando la posición…",
+    "liveEnded": "La ubicación en tiempo real terminó",
+    "liveEndedKept": "La ubicación en tiempo real terminó · última posición",
+    "liveStop": "Dejar de compartir",
+    "liveStopKeep": "Dejar de compartir y dejar la última posición",
+    "liveBanner": "Estás compartiendo tu ubicación en tiempo real con {{name}}",
+    "liveBannerChat": "Estás compartiendo tu ubicación en tiempo real en este chat",
+    "liveOtherDevice": "Compartida desde otro de tus dispositivos"
   },
   "qr": {
     "title": "Código QR",
@@ -577,7 +602,12 @@
     "cameraDenied": "macOS está bloqueando el acceso a la cámara. Abre Ajustes del Sistema → Privacidad y seguridad → Cámara y activa {{appName}}. Si lo ejecutas con \"pnpm tauri dev\", el permiso pertenece a la app de terminal desde la que lo iniciaste (Terminal, iTerm, VS Code…): activa esa, luego cierra por completo la terminal y vuelve a abrirla. Mientras tanto, puedes escanear desde una imagen o pegar el enlace.",
     "noCamera": "No se encontró ninguna cámara. Escanea desde una imagen, pega una captura de pantalla o pega el enlace.",
     "cameraUnsupported": "La cámara no está disponible en esta ventana. Escanea desde una imagen o pega el enlace.",
-    "pasteImageHint": "También puedes pegar una captura de pantalla del código (⌘V / Ctrl+V) o soltarla aquí."
+    "pasteImageHint": "También puedes pegar una captura de pantalla del código (⌘V / Ctrl+V) o soltarla aquí.",
+    "scannedVerified": "{{name}} está verificado",
+    "scanBack": "La clave de seguridad de su código coincide. Muéstrale ahora tu código para quedar verificado también en su teléfono.",
+    "showMyCode": "Mostrar mi código",
+    "openChat": "Abrir chat",
+    "scanBackHint": "Pide a {{name}} que escanee este código con su teléfono."
   },
   "newChat": {
     "title": "Nuevo chat",
@@ -734,7 +764,7 @@
       "verified": "Verificado",
       "phoneVerified": "Número de teléfono verificado",
       "discoverable": "Visible por número de teléfono",
-      "discoverableHint": "Las personas que tengan tu número en sus contactos podrán encontrar tu cuenta.",
+      "discoverableHint": "Desactivado hasta que lo actives. Activado, quien busque tu número o lo tenga en sus contactos puede encontrarte. Para ello, el servidor guarda tu número verificado y su hash SHA-256.",
       "changePassword": "Cambiar contraseña",
       "passwordChanged": "Contraseña cambiada",
       "delete": "Eliminar mi cuenta",
@@ -815,10 +845,14 @@
       "backupLabel": "Copia de seguridad cifrada del historial",
       "backupHint": "Guarda en el servidor una copia de tus chats cifrada de extremo a extremo para que los dispositivos nuevos puedan restaurarlos. El servidor no puede leerla.",
       "import": "Importar libreta de direcciones",
-      "importHint": "Sube un archivo .vcf o .csv para encontrar contactos que hayan hecho visible su número de teléfono. Los números se convierten en hashes antes de compararse.",
+      "importHint": "Elige un archivo .vcf o .csv para encontrar a los contactos que hicieron visible su número de teléfono.",
       "importButton": "Elegir archivo…",
       "importResult": "{{total}} contactos leídos, {{withPhone}} con número de teléfono, {{matched}} encontrados en {{appName}}.",
-      "importPrivacy": "Los contactos que no están en {{appName}} no se guardan."
+      "importPrivacy": "Los contactos que no están en {{appName}} no se guardan.",
+      "importConfirmTitle": "¿Comprobar estos números de teléfono con el servidor?",
+      "importConfirmBody": "Para saber quién usa {{appName}}, los números de teléfono de esta agenda (nunca los nombres) se envían al servidor como hashes SHA-256. Esos hashes ocultan poco: el servidor podría averiguar cada número probándolos todos. Solo los compara con las cuentas que eligieron ser encontrables y no los guarda. Solo se envían los números que parecen válidos, como máximo 3000 al día.",
+      "importConfirm": "Enviar y comprobar",
+      "importUnchecked": "Sin comprobar (límite alcanzado): {{count}} números."
     },
     "appearance": {
       "title": "Apariencia",
@@ -1460,7 +1494,19 @@
     "tapToListen": "Toca para escuchar una vez",
     "voiceHint": "Este mensaje de voz se reproduce solo una vez y desaparece cuando termina o lo cierras",
     "voiceToggle": "Ver una vez",
-    "voiceToggleOn": "Ver una vez está activado: el destinatario solo podrá escuchar este mensaje de voz una vez"
+    "voiceToggleOn": "Ver una vez está activado: el destinatario solo podrá escuchar este mensaje de voz una vez",
+    "text": "Mensaje de una sola vista",
+    "viewText": "Ver mensaje",
+    "textHint": "Este mensaje desaparece al cerrarlo",
+    "disappearsIn": "Desaparece en {{seconds}} s",
+    "visibleForHint": "Visible {{seconds}} s tras abrirlo",
+    "composeTitle": "Mensaje de una sola vista",
+    "composePlaceholder": "Escribe un mensaje que solo se pueda abrir una vez",
+    "visibleLabel": "Visible tras abrirlo",
+    "untilClosed": "Hasta cerrarlo",
+    "seconds": "{{n}} s",
+    "minutes": "{{n}} min",
+    "composeHint": "Podrá abrirlo una vez; después se borra de todos sus dispositivos. No se puede copiar, reenviar ni guardar, y los teléfonos que pueden detectarlo avisan de una captura de pantalla. Una foto de la pantalla o una app modificada aún pueden guardarlo: envía solo lo que aceptarías que se guarde."
   },
   "profiles": {
     "title": "Cuentas en esta computadora",
@@ -2095,5 +2141,92 @@
   "agent": {
     "stop": "Detener",
     "working": "Trabajando…"
+  },
+  "trust": {
+    "scanned": "Verificado en persona: escaneaste su código y la clave coincide.",
+    "compared": "Verificado: comparasteis los números de seguridad.",
+    "introduced": "Presentado por {{name}}: la clave coincide con la que tiene {{name}}. No verificado en persona.",
+    "server": "Clave solo del servidor, no verificada en persona."
+  },
+  "guard": {
+    "title": "Protección bajo presión",
+    "duress": "Contraseña de emergencia",
+    "duressHint": "Una segunda contraseña que abre la app y borra en silencio las cuentas ocultas. Aquí nunca se muestra si hay una configurada.",
+    "duressLead": "Escríbela en lugar de tu contraseña en la pantalla de bloqueo o en la de inicio. En la pantalla de bloqueo desbloquea la app como siempre. En la de inicio abre una cuenta solo si ya está abierta en esta sesión o recuerda su contraseña; si no, responde como a una contraseña incorrecta. En ambos casos, las cuentas ocultas de este dispositivo y los mensajes temporales y de visualización única de la cuenta que se abre se borran para siempre, sin ninguna señal. Las cuentas en sí se pueden restaurar con sus 24 palabras. No protege frente a quien ya copió el almacenamiento del dispositivo.",
+    "accountPassword": "La contraseña de tu cuenta",
+    "duressNew": "Contraseña de emergencia",
+    "duressRepeat": "Repite la contraseña de emergencia",
+    "duressMismatch": "Las dos contraseñas de emergencia no coinciden.",
+    "duressShort": "Usa al menos 4 caracteres.",
+    "duressSame": "Debe ser distinta de la contraseña de la cuenta.",
+    "duressRemove": "Quitar contraseña de emergencia",
+    "duressSaved": "Contraseña de emergencia guardada",
+    "duressRemoved": "Contraseña de emergencia quitada",
+    "attempts": "Borrar tras contraseñas incorrectas",
+    "attemptsOff": "Desactivado",
+    "attemptsN": "Tras {{count}} contraseñas incorrectas seguidas",
+    "attemptsLead": "Cuenta las contraseñas incorrectas escritas en la pantalla de inicio y en la de bloqueo, también tras reiniciar la app; la contraseña correcta reinicia la cuenta. Lo borrado no se puede recuperar en este dispositivo; las cuentas en sí se pueden restaurar con sus 24 palabras.",
+    "attemptsWhat": "Qué se borra",
+    "scopeHidden": "Las cuentas ocultas",
+    "scopeHiddenHint": "Y los mensajes temporales y de visualización única de la cuenta abierta.",
+    "scopeAll": "Todas las cuentas de este dispositivo",
+    "scopeAllHint": "Todos sus mensajes, contactos y archivos en este dispositivo.",
+    "hiddenClose": "Cerrar esta cuenta oculta",
+    "hiddenCloseHint": "Cuándo vuelve sola a la pantalla de inicio.",
+    "hc": {
+      "bg0": "En cuanto la app pasa a segundo plano",
+      "bg60": "Tras 1 minuto en segundo plano",
+      "bg300": "Tras 5 minutos en segundo plano",
+      "lock": "Cuando se activa el bloqueo de la app",
+      "manual": "Solo cuando cambio de cuenta",
+      "lockHint": "Solo si el bloqueo de la app está activado."
+    }
+  },
+  "poll": {
+    "label": "Encuesta",
+    "create": "Encuesta",
+    "createTitle": "Nueva encuesta",
+    "question": "Pregunta",
+    "questionPlaceholder": "Haz una pregunta",
+    "options": "Opciones",
+    "option": "Opción {{n}}",
+    "removeOption": "Quitar opción",
+    "multi": "Permitir varias respuestas",
+    "visibleHint": "Todos en este chat ven quién votó qué.",
+    "send": "Enviar encuesta",
+    "preview": "Encuesta: {{question}}",
+    "singleHint": "Elige una",
+    "multiHint": "Elige una o más",
+    "closed": "Cerrada",
+    "close": "Cerrar encuesta",
+    "closeConfirm": "Nadie podrá votar cuando se cierre la encuesta. Los resultados se mantienen.",
+    "vote": "Votar",
+    "withdraw": "Retirar voto",
+    "voted": "Votos: {{count}}",
+    "whoVoted": "Quién eligió {{option}}"
+  },
+  "groupType": {
+    "title": "Tipo de grupo",
+    "standard": "Estándar",
+    "standardHint": "Todos pueden escribir y cambiar el nombre, la foto y la descripción.",
+    "controlled": "Controlado",
+    "controlledHint": "Todos pueden escribir; solo los admins cambian el nombre, la foto y la descripción.",
+    "announcements": "Anuncios",
+    "announcementsHint": "Solo los admins escriben. Los miembros leen y no pueden reaccionar ni votar.",
+    "custom": "Personalizado",
+    "customHint": "Solo los admins escriben, pero todos pueden cambiar el nombre, la foto y la descripción.",
+    "addHint": "En todos los tipos, solo los admins añaden miembros. Cualquiera con el enlace de invitación puede unirse."
+  },
+  "groupClone": {
+    "action": "Copiar grupo",
+    "hint": "Un grupo nuevo con los mismos miembros y reglas",
+    "explain": "Un grupo nuevo con los miembros de este y las mismas reglas, contigo como admin. No se copian los mensajes, la foto ni el enlace de invitación.",
+    "name": "Nombre del grupo nuevo",
+    "confirm": "Crear copia"
+  },
+  "screenshotNotices": {
+    "label": "Avisos de captura de pantalla",
+    "hint": "El chat se entera cuando alguien hace una captura o graba la pantalla mientras se muestran mensajes temporales. Solo los teléfonos pueden detectarlo (iPhone, Android 14 o posterior), no los ordenadores. Los mensajes de una sola vista se avisan siempre.",
+    "byAdmins": "Solo los administradores pueden cambiarlo."
   }
 }

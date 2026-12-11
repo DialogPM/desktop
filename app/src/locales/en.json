@@ -58,7 +58,8 @@
     "assistant_bad_url": "Enter a valid address that starts with https://",
     "not_supported": "This is not available in this version yet.",
     "invalid": "Check what you entered and try again.",
-    "keystore_unavailable": "The password can't be remembered: this system has no keystore service to keep the key safely. Nothing was saved."
+    "keystore_unavailable": "The password can't be remembered: this system has no keystore service to keep the key safely. Nothing was saved.",
+    "key_mismatch": "The security key does not match the one the server gives for this account, so the contact was not added. Ask the person to show you their own code, in person."
   },
   "connection": {
     "connecting": "Connecting…",
@@ -139,7 +140,15 @@
     "assistantEscalated": "The assistant asked for help · {{reason}}",
     "assistantEscalatedNoReason": "The assistant asked for help",
     "assistantTakenOver": "You took over the conversation",
-    "assistantHandedBack": "You handed the conversation to the assistant"
+    "assistantHandedBack": "You handed the conversation to the assistant",
+    "screenshot": "{{actor}} took a screenshot",
+    "screenshotYou": "You took a screenshot",
+    "recording": "{{actor}} recorded the screen",
+    "recordingYou": "You recorded the screen",
+    "screenshotNoticesOn": "{{actor}} turned on screenshot notices",
+    "screenshotNoticesOnYou": "You turned on screenshot notices",
+    "screenshotNoticesOff": "{{actor}} turned off screenshot notices",
+    "screenshotNoticesOffYou": "You turned off screenshot notices"
   },
   "disappearing": {
     "title": "Disappearing messages",
@@ -532,7 +541,10 @@
     "dangerousBody": "“{{name}}” is a program, script or installer. Opening it can harm your computer. Save it only if you trust the sender and expected this file.",
     "dangerousConfirm": "Save anyway",
     "recipient": "The recipient",
-    "accountGone": "This account no longer exists. The message can't be delivered."
+    "accountGone": "This account no longer exists. The message can't be delivered.",
+    "deletedByAdmin": "Deleted by an admin ({{name}})",
+    "deletedByYouAsAdmin": "You deleted this message as an admin",
+    "adminDeleteHint": "As an admin, you delete other people's messages for every member. Members with an older version of the app may still see them."
   },
   "lightbox": {
     "zoomIn": "Zoom in",
@@ -552,7 +564,20 @@
     "send": "Send location",
     "openInMaps": "Open in maps",
     "showMap": "Show map",
-    "mapPrivacy": "The map is loaded from OpenStreetMap, which then learns this area and your IP address."
+    "mapPrivacy": "The map is loaded through your server, which then learns this area and your IP address, but not your account.",
+    "openInMapsHint": "Opens OpenStreetMap.org in your browser: that site learns this place and your IP address.",
+    "mapUnavailable": "Your server does not provide maps.",
+    "live": "Live location",
+    "liveUpdated": "Updated {{ago}}",
+    "liveUntil": "Until {{time}}",
+    "liveWaiting": "Waiting for the position…",
+    "liveEnded": "Live location ended",
+    "liveEndedKept": "Live location ended · last position",
+    "liveStop": "Stop sharing",
+    "liveStopKeep": "Stop and leave the last position",
+    "liveBanner": "You are sharing your live location with {{name}}",
+    "liveBannerChat": "You are sharing your live location in this chat",
+    "liveOtherDevice": "Shared from another of your devices"
   },
   "qr": {
     "title": "QR code",
@@ -577,7 +602,12 @@
     "cameraDenied": "macOS is blocking camera access. Open System Settings → Privacy & Security → Camera and enable {{appName}}. If you run it with \"pnpm tauri dev\", the permission belongs to the terminal app you started it from (Terminal, iTerm, VS Code…): enable that one, then fully quit and reopen the terminal. Meanwhile you can scan from an image or paste the link.",
     "noCamera": "No camera found. Scan from an image, paste a screenshot or paste the link.",
     "cameraUnsupported": "The camera is not available in this window. Scan from an image or paste the link.",
-    "pasteImageHint": "You can also paste a screenshot of the code (⌘V / Ctrl+V) or drop it here."
+    "pasteImageHint": "You can also paste a screenshot of the code (⌘V / Ctrl+V) or drop it here.",
+    "scannedVerified": "{{name}} is verified",
+    "scanBack": "The security key in their code matches. Show them your code now, so that you are verified on their phone too.",
+    "showMyCode": "Show my code",
+    "openChat": "Open chat",
+    "scanBackHint": "Ask {{name}} to scan this code with their phone."
   },
   "newChat": {
     "title": "New chat",
@@ -734,7 +764,7 @@
       "verified": "Verified",
       "phoneVerified": "Phone number verified",
       "discoverable": "Discoverable by phone number",
-      "discoverableHint": "People with your number in their contacts can find your account.",
+      "discoverableHint": "Off unless you turn it on. When on, people who search for your number or have it in their contacts can find you. To match them, the server keeps your verified number and its SHA-256 hash.",
       "changePassword": "Change password",
       "passwordChanged": "Password changed",
       "delete": "Delete my account",
@@ -815,10 +845,14 @@
       "backupLabel": "Encrypted history backup",
       "backupHint": "Keeps an end-to-end encrypted copy of your chats on the server so new devices can restore them. The server can't read it.",
       "import": "Import address book",
-      "importHint": "Upload a .vcf or .csv file to find contacts who made their phone number discoverable. Phone numbers are hashed before being compared.",
+      "importHint": "Choose a .vcf or .csv file to find the contacts who made their phone number findable.",
       "importButton": "Choose file…",
       "importResult": "{{total}} contacts read, {{withPhone}} with a phone number, {{matched}} found on {{appName}}.",
-      "importPrivacy": "Contacts that are not on {{appName}} are not stored."
+      "importPrivacy": "Contacts that are not on {{appName}} are not stored.",
+      "importConfirmTitle": "Check these phone numbers with the server?",
+      "importConfirmBody": "To find who uses {{appName}}, the phone numbers in this address book (never the names) are sent to the server as SHA-256 hashes. Such hashes do not hide much: the server could find each number by trying them all. It only compares them with the accounts that chose to be findable and does not keep them. Only numbers that look valid are sent, at most 3000 a day.",
+      "importConfirm": "Send and check",
+      "importUnchecked": "Not checked (limit reached): {{count}} numbers."
     },
     "appearance": {
       "title": "Appearance",
@@ -1460,7 +1494,19 @@
     "tapToListen": "Tap to listen once",
     "voiceHint": "This voice message plays only once and disappears when it ends or you close it",
     "voiceToggle": "View once",
-    "voiceToggleOn": "View once is on: the recipient can listen to this voice message only once"
+    "voiceToggleOn": "View once is on: the recipient can listen to this voice message only once",
+    "text": "View-once message",
+    "viewText": "View message",
+    "textHint": "This message disappears when you close it",
+    "disappearsIn": "Disappears in {{seconds}} s",
+    "visibleForHint": "Visible for {{seconds}} s once opened",
+    "composeTitle": "View-once message",
+    "composePlaceholder": "Write a message that can be opened once",
+    "visibleLabel": "Visible after opening",
+    "untilClosed": "Until closed",
+    "seconds": "{{n}} s",
+    "minutes": "{{n}} min",
+    "composeHint": "They can open it once; it is then erased from all their devices. It cannot be copied, forwarded or saved, and phones that can tell announce a screenshot. A photo of the screen or a modified app can still keep it: send only what you would accept being kept."
   },
   "profiles": {
     "title": "Accounts on this computer",
@@ -2095,5 +2141,92 @@
   "agent": {
     "stop": "Stop",
     "working": "Working…"
+  },
+  "trust": {
+    "scanned": "Verified in person: you scanned their code and the key matches.",
+    "compared": "Verified: you compared safety numbers.",
+    "introduced": "Introduced by {{name}}: the key matches the one {{name}} has. Not verified in person.",
+    "server": "Key from the server only, not verified in person."
+  },
+  "guard": {
+    "title": "Protection under pressure",
+    "duress": "Emergency password",
+    "duressHint": "A second password that opens the app and quietly deletes the hidden accounts. Whether one is set is never shown here.",
+    "duressLead": "Type it instead of your password on the lock screen or the start screen. On the lock screen it unlocks the app as usual. On the start screen it opens an account only if that account is already open in this session or remembers its password; otherwise it answers like a wrong password. Either way, the hidden accounts on this device and the disappearing and view-once messages of the account that opens are deleted for good, without any sign. The accounts themselves can be restored with their 24 words. It does not help against someone who copied the device's storage beforehand.",
+    "accountPassword": "Your account password",
+    "duressNew": "Emergency password",
+    "duressRepeat": "Repeat the emergency password",
+    "duressMismatch": "The two emergency passwords differ.",
+    "duressShort": "Use at least 4 characters.",
+    "duressSame": "It must differ from your account password.",
+    "duressRemove": "Remove emergency password",
+    "duressSaved": "Emergency password saved",
+    "duressRemoved": "Emergency password removed",
+    "attempts": "Delete after wrong passwords",
+    "attemptsOff": "Off",
+    "attemptsN": "After {{count}} wrong passwords in a row",
+    "attemptsLead": "Counts wrong passwords typed on the start screen and the lock screen, also across restarts of the app; the right password starts the count again. What is deleted cannot be brought back on this device; the accounts themselves can be restored with their 24 words.",
+    "attemptsWhat": "What is deleted",
+    "scopeHidden": "The hidden accounts",
+    "scopeHiddenHint": "And the disappearing and view-once messages of the open account.",
+    "scopeAll": "Every account on this device",
+    "scopeAllHint": "All their messages, contacts and files on this device.",
+    "hiddenClose": "Close this hidden account",
+    "hiddenCloseHint": "When it goes back to the start screen by itself.",
+    "hc": {
+      "bg0": "As soon as the app goes to the background",
+      "bg60": "After 1 minute in the background",
+      "bg300": "After 5 minutes in the background",
+      "lock": "When the app lock comes on",
+      "manual": "Only when I switch account",
+      "lockHint": "Only if the app lock is on."
+    }
+  },
+  "poll": {
+    "label": "Poll",
+    "create": "Poll",
+    "createTitle": "New poll",
+    "question": "Question",
+    "questionPlaceholder": "Ask a question",
+    "options": "Options",
+    "option": "Option {{n}}",
+    "removeOption": "Remove option",
+    "multi": "Allow several answers",
+    "visibleHint": "Everyone in this chat sees who voted for what.",
+    "send": "Send poll",
+    "preview": "Poll: {{question}}",
+    "singleHint": "Choose one",
+    "multiHint": "Choose one or more",
+    "closed": "Closed",
+    "close": "Close poll",
+    "closeConfirm": "Nobody can vote after the poll is closed. The results stay.",
+    "vote": "Vote",
+    "withdraw": "Withdraw vote",
+    "voted": "Votes: {{count}}",
+    "whoVoted": "Who chose {{option}}"
+  },
+  "groupType": {
+    "title": "Group type",
+    "standard": "Standard",
+    "standardHint": "Everyone can write and change the name, photo and description.",
+    "controlled": "Controlled",
+    "controlledHint": "Everyone can write; only admins change the name, photo and description.",
+    "announcements": "Announcements",
+    "announcementsHint": "Only admins write. Members read, and cannot react or vote in polls.",
+    "custom": "Custom",
+    "customHint": "Only admins write, but everyone can change the name, photo and description.",
+    "addHint": "In every type, only admins add members. Anyone with the invite link can join."
+  },
+  "groupClone": {
+    "action": "Copy group",
+    "hint": "A new group with the same members and rules",
+    "explain": "A new group with the members of this one and the same rules, with you as its admin. Messages, the photo and the invite link are not copied.",
+    "name": "Name of the new group",
+    "confirm": "Create copy"
+  },
+  "screenshotNotices": {
+    "label": "Screenshot notices",
+    "hint": "The chat is told when someone takes a screenshot or records the screen while disappearing messages are shown. Only phones can tell (iPhone, Android 14 or newer), not computers. View-once messages are always announced.",
+    "byAdmins": "Only admins can change this."
   }
 }

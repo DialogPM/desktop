@@ -291,7 +291,9 @@ export async function notificationPermission(): Promise<"granted" | "denied" | "
 export async function openExternal(url: string) {
   if (!/^https?:\/\//i.test(url)) return;
   if (IS_TAURI) {
-    await openUrl(url);
+    // The system may refuse or the person may cancel its question (Windows: "os error 1223"
+    // when the "open with" or permission prompt is dismissed). Nothing to do about it here.
+    await openUrl(url).catch((e: unknown) => console.warn("could not open the link", e));
   } else {
     window.open(url, "_blank", "noopener,noreferrer");
   }

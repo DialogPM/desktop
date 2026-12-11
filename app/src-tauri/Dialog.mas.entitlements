@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Entitlements of the Mac App Store build (scripts/build-mas.sh): the App Sandbox with the
+     least the app needs. The copy outside the store uses Entitlements.plist. -->
+<plist version="1.0">
+<dict>
+  <key>com.apple.security.app-sandbox</key>
+  <true/>
+  <!-- The app only ever connects out (server, calls); it listens on nothing. -->
+  <key>com.apple.security.network.client</key>
+  <true/>
+  <!-- Calls, voice messages, QR codes. -->
+  <key>com.apple.security.device.camera</key>
+  <true/>
+  <key>com.apple.security.device.audio-input</key>
+  <true/>
+  <!-- Attachments, avatars, exports: only files the user picks in the system's dialog. -->
+  <key>com.apple.security.files.user-selected.read-write</key>
+  <true/>
+  <key>com.apple.application-identifier</key>
+  <string>3A45UY6T3R.pm.dialog.chat</string>
+  <key>com.apple.developer.team-identifier</key>
+  <string>3A45UY6T3R</string>
+</dict>
+</plist>

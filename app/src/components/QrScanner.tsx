@@ -26,8 +26,12 @@ async function decodeUrl(url: string): Promise<string | null> {
   return decodeImageData(ctx.getImageData(0, 0, canvas.width, canvas.height));
 }
 
+/** How a result was obtained: "camera" only for a code read live from the camera. A picture
+ *  or a pasted link may have been changed on its way, so it never verifies a contact. */
+export type ScanSource = "camera" | "other";
+
 interface ScannerProps {
-  onResult: (text: string) => void;
+  onResult: (text: string, source: ScanSource) => void;
   busy?: boolean;
   /** Text under the viewfinder. */
   hint?: string;
@@ -67,7 +71,7 @@ export function QrScanner({ onResult, busy, hint, pasteLabel, placeholder, submi
         const res = decodeImageData(ctx.getImageData(0, 0, canvas.width, canvas.height));
         if (res) {
           stop();
-          onResult(res);
+          onResult(res, "camera");
           return;
         }
       }
@@ -108,7 +112,7 @@ export function QrScanner({ onResult, busy, hint, pasteLabel, placeholder, submi
       const url = URL.createObjectURL(blob);
       try {
         const res = await decodeUrl(url);
-        if (res) onResult(res);
+        if (res) onResult(res, "other");
         else setError(t("qr.notFound"));
       } catch {
         setError(t("qr.notFound"));
@@ -133,7 +137,7 @@ export function QrScanner({ onResult, busy, hint, pasteLabel, placeholder, submi
       const target = e.target as HTMLElement | null;
       if (text.startsWith("chatapp://") && target?.tagName !== "INPUT") {
         e.preventDefault();
-        onResult(text);
+        onResult(text, "other");
       }
     };
     document.addEventListener("paste", onPaste);
@@ -152,7 +156,7 @@ export function QrScanner({ onResult, busy, hint, pasteLabel, placeholder, submi
     if (!f) return;
     try {
       const res = await decodeUrl(f.url);
-      if (res) onResult(res);
+      if (res) onResult(res, "other");
       else setError(t("qr.notFound"));
     } catch {
       setError(t("qr.notFound"));
@@ -208,12 +212,12 @@ export function QrScanner({ onResult, busy, hint, pasteLabel, placeholder, submi
             placeholder={placeholder ?? "chatapp://add?n=…"}
             value={link}
             onChange={(e) => setLink(e.currentTarget.value)}
-            onKeyDown={(e) => e.key === "Enter" && link.trim() && onResult(link.trim())}
+            onKeyDown={(e) => e.key === "Enter" && link.trim() && onResult(link.trim(), "other")}
             aria-label={pasteLabel ?? t("qr.orPaste")}
             style={{ fontSize: 13.5 }}
           />
         </div>
-        <button type="button" className="btn btn-primary" data-size="sm" onClick={() => link.trim() && onResult(link.trim())} disabled={!link.trim() || busy}>
+        <button type="button" className="btn btn-primary" data-size="sm" onClick={() => link.trim() && onResult(link.trim(), "other")} disabled={!link.trim() || busy}>
           {submitLabel ?? t("common.add")}
         </button>
       </div>

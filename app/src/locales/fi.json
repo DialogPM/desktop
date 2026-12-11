@@ -58,7 +58,8 @@
     "assistant_bad_url": "Anna kelvollinen osoite, joka alkaa https://",
     "not_supported": "Tämä ei ole vielä käytettävissä tässä versiossa.",
     "invalid": "Tarkista syöttämäsi tiedot ja yritä uudelleen.",
-    "keystore_unavailable": "Salasanaa ei voi muistaa: tässä järjestelmässä ei ole avainsäilöpalvelua, jossa avain pysyisi turvassa. Mitään ei tallennettu."
+    "keystore_unavailable": "Salasanaa ei voi muistaa: tässä järjestelmässä ei ole avainsäilöpalvelua, jossa avain pysyisi turvassa. Mitään ei tallennettu.",
+    "key_mismatch": "Suojausavain ei vastaa avainta, jonka palvelin antaa tälle tilille, joten yhteystietoa ei lisätty. Pyydä henkilöä näyttämään oma koodinsa kasvotusten."
   },
   "connection": {
     "connecting": "Yhdistetään…",
@@ -139,7 +140,15 @@
     "assistantEscalated": "Avustaja pyysi apua · {{reason}}",
     "assistantEscalatedNoReason": "Avustaja pyysi apua",
     "assistantTakenOver": "Otit keskustelun hoitaaksesi",
-    "assistantHandedBack": "Annoit keskustelun avustajalle"
+    "assistantHandedBack": "Annoit keskustelun avustajalle",
+    "screenshot": "{{actor}} otti kuvakaappauksen",
+    "screenshotYou": "Otit kuvakaappauksen",
+    "recording": "{{actor}} tallensi näytön",
+    "recordingYou": "Tallensit näytön",
+    "screenshotNoticesOn": "{{actor}} otti kuvakaappausilmoitukset käyttöön",
+    "screenshotNoticesOnYou": "Otit kuvakaappausilmoitukset käyttöön",
+    "screenshotNoticesOff": "{{actor}} poisti kuvakaappausilmoitukset käytöstä",
+    "screenshotNoticesOffYou": "Poistit kuvakaappausilmoitukset käytöstä"
   },
   "disappearing": {
     "title": "Katoavat viestit",
@@ -532,7 +541,10 @@
     "dangerousBody": "”{{name}}” on ohjelma, skripti tai asennusohjelma. Sen avaaminen voi vahingoittaa tietokonettasi. Tallenna se vain, jos luotat lähettäjään ja odotit tätä tiedostoa.",
     "dangerousConfirm": "Tallenna silti",
     "recipient": "Vastaanottaja",
-    "accountGone": "Tätä tiliä ei ole enää olemassa. Viestiä ei voi toimittaa."
+    "accountGone": "Tätä tiliä ei ole enää olemassa. Viestiä ei voi toimittaa.",
+    "deletedByAdmin": "Ylläpitäjän poistama ({{name}})",
+    "deletedByYouAsAdmin": "Poistit tämän viestin ylläpitäjänä",
+    "adminDeleteHint": "Ylläpitäjänä poistat muiden viestejä kaikilta jäseniltä. Jäsenet, joilla on sovelluksen vanha versio, voivat yhä nähdä ne."
   },
   "lightbox": {
     "zoomIn": "Lähennä",
@@ -552,7 +564,20 @@
     "send": "Lähetä sijainti",
     "openInMaps": "Avaa kartoissa",
     "showMap": "Näytä kartta",
-    "mapPrivacy": "Kartta ladataan OpenStreetMapista, joka saa näin tietää tämän alueen ja IP-osoitteesi."
+    "mapPrivacy": "Kartta ladataan palvelimesi kautta, joka saa näin tietää tämän alueen ja IP-osoitteesi, mutta ei tiliäsi.",
+    "openInMapsHint": "Avaa OpenStreetMap.org-sivuston selaimessa: sivusto saa tietää paikan ja IP-osoitteesi.",
+    "mapUnavailable": "Palvelimesi ei tarjoa karttoja.",
+    "live": "Reaaliaikainen sijainti",
+    "liveUpdated": "Päivitetty {{ago}}",
+    "liveUntil": "{{time}} asti",
+    "liveWaiting": "Odotetaan sijaintia…",
+    "liveEnded": "Reaaliaikainen sijainti päättyi",
+    "liveEndedKept": "Reaaliaikainen sijainti päättyi · viimeisin sijainti",
+    "liveStop": "Lopeta jakaminen",
+    "liveStopKeep": "Lopeta ja jätä viimeisin sijainti",
+    "liveBanner": "Jaat reaaliaikaista sijaintiasi: {{name}}",
+    "liveBannerChat": "Jaat reaaliaikaista sijaintiasi tässä keskustelussa",
+    "liveOtherDevice": "Jaetaan toiselta laitteeltasi"
   },
   "qr": {
     "title": "QR-koodi",
@@ -577,7 +602,12 @@
     "cameraDenied": "macOS estää kameran käytön. Avaa Järjestelmäasetukset → Yksityisyys ja suojaus → Kamera ja salli {{appName}}. Jos käynnistät sen komennolla \"pnpm tauri dev\", lupa kuuluu pääteohjelmalle, josta käynnistit sen (Pääte, iTerm, VS Code…): salli se, sulje pääte kokonaan ja avaa se uudelleen. Sillä välin voit skannata kuvasta tai liittää linkin.",
     "noCamera": "Kameraa ei löytynyt. Skannaa kuvasta, liitä kuvakaappaus tai liitä linkki.",
     "cameraUnsupported": "Kamera ei ole käytettävissä tässä ikkunassa. Skannaa kuvasta tai liitä linkki.",
-    "pasteImageHint": "Voit myös liittää kuvakaappauksen koodista (⌘V / Ctrl+V) tai pudottaa sen tähän."
+    "pasteImageHint": "Voit myös liittää kuvakaappauksen koodista (⌘V / Ctrl+V) tai pudottaa sen tähän.",
+    "scannedVerified": "{{name}} on vahvistettu",
+    "scanBack": "Koodin suojausavain täsmää. Näytä nyt oma koodisi, niin sinutkin vahvistetaan hänen puhelimessaan.",
+    "showMyCode": "Näytä koodini",
+    "openChat": "Avaa keskustelu",
+    "scanBackHint": "Pyydä, että {{name}} skannaa tämän koodin puhelimellaan."
   },
   "newChat": {
     "title": "Uusi keskustelu",
@@ -734,7 +764,7 @@
       "verified": "Vahvistettu",
       "phoneVerified": "Puhelinnumero vahvistettu",
       "discoverable": "Löydettävissä puhelinnumerolla",
-      "discoverableHint": "Ihmiset, joiden yhteystiedoissa numerosi on, voivat löytää tilisi.",
+      "discoverableHint": "Pois päältä, kunnes otat sen käyttöön. Kun se on päällä, numeroasi hakevat tai sen yhteystiedoissaan pitävät voivat löytää sinut. Tätä varten palvelin säilyttää vahvistetun numerosi ja sen SHA-256-tiivisteen.",
       "changePassword": "Vaihda salasana",
       "passwordChanged": "Salasana vaihdettu",
       "delete": "Poista tilini",
@@ -815,10 +845,14 @@
       "backupLabel": "Salattu historian varmuuskopio",
       "backupHint": "Säilyttää päästä päähän salatun kopion keskusteluistasi palvelimella, jotta uudet laitteet voivat palauttaa ne. Palvelin ei voi lukea sitä.",
       "import": "Tuo osoitekirja",
-      "importHint": "Lataa .vcf- tai .csv-tiedosto löytääksesi yhteystiedot, jotka ovat sallineet löytämisen puhelinnumerolla. Puhelinnumerot tiivistetään ennen vertailua.",
+      "importHint": "Valitse .vcf- tai .csv-tiedosto löytääksesi yhteystiedot, jotka ovat sallineet löytämisen puhelinnumerolla.",
       "importButton": "Valitse tiedosto…",
       "importResult": "Luettu {{total}} yhteystietoa, joista {{withPhone}} puhelinnumerolla ja {{matched}} löytyi palvelusta {{appName}}.",
-      "importPrivacy": "Yhteystietoja, jotka eivät käytä sovellusta {{appName}}, ei tallenneta."
+      "importPrivacy": "Yhteystietoja, jotka eivät käytä sovellusta {{appName}}, ei tallenneta.",
+      "importConfirmTitle": "Tarkistetaanko nämä puhelinnumerot palvelimelta?",
+      "importConfirmBody": "Jotta nähdään, kuka käyttää {{appName}}ia, tämän osoitekirjan puhelinnumerot (ei koskaan nimiä) lähetetään palvelimelle SHA-256-tiivisteinä. Tällaiset tiivisteet eivät kätke paljoa: palvelin voisi selvittää jokaisen numeron kokeilemalla kaikkia. Se vain vertaa niitä tileihin, jotka ovat sallineet löytämisen, eikä säilytä niitä. Vain kelvollisilta näyttävät numerot lähetetään, enintään 3000 päivässä.",
+      "importConfirm": "Lähetä ja tarkista",
+      "importUnchecked": "Tarkistamatta (raja täynnä): {{count}} numeroa."
     },
     "appearance": {
       "title": "Ulkoasu",
@@ -1460,7 +1494,19 @@
     "tapToListen": "Napauta kuunnellaksesi kerran",
     "voiceHint": "Tämä ääniviesti toistetaan vain kerran ja se katoaa, kun se päättyy tai suljet sen",
     "voiceToggle": "Näytä kerran",
-    "voiceToggleOn": "Näytä kerran on päällä: vastaanottaja voi kuunnella tämän ääniviestin vain kerran"
+    "voiceToggleOn": "Näytä kerran on päällä: vastaanottaja voi kuunnella tämän ääniviestin vain kerran",
+    "text": "Kerran katsottava viesti",
+    "viewText": "Katso viesti",
+    "textHint": "Viesti katoaa, kun suljet sen",
+    "disappearsIn": "Katoaa {{seconds}} s kuluttua",
+    "visibleForHint": "Näkyy {{seconds}} s avaamisen jälkeen",
+    "composeTitle": "Kerran katsottava viesti",
+    "composePlaceholder": "Kirjoita viesti, jonka voi avata vain kerran",
+    "visibleLabel": "Näkyvyys avaamisen jälkeen",
+    "untilClosed": "Sulkemiseen asti",
+    "seconds": "{{n}} s",
+    "minutes": "{{n}} min",
+    "composeHint": "Vastaanottaja voi avata sen kerran, minkä jälkeen se poistetaan kaikilta hänen laitteiltaan. Sitä ei voi kopioida, välittää eikä tallentaa, ja puhelimet, jotka sen havaitsevat, ilmoittavat kuvakaappauksesta. Valokuva näytöstä tai muokattu sovellus voi silti säilyttää sen: lähetä vain sellaista, jonka säilyttämisen hyväksyisit."
   },
   "profiles": {
     "title": "Tämän tietokoneen tilit",
@@ -2095,5 +2141,92 @@
   "agent": {
     "stop": "Pysäytä",
     "working": "Työskentelee…"
+  },
+  "trust": {
+    "scanned": "Vahvistettu kasvotusten: skannasit koodin ja avain täsmää.",
+    "compared": "Vahvistettu: vertasitte turvanumeroita.",
+    "introduced": "Esittelijä {{name}}: avain vastaa sitä, joka käyttäjällä {{name}} on. Ei vahvistettu kasvotusten.",
+    "server": "Avain vain palvelimelta, ei vahvistettu kasvotusten."
+  },
+  "guard": {
+    "title": "Suoja painostuksen alla",
+    "duress": "Hätäsalasana",
+    "duressHint": "Toinen salasana, joka avaa sovelluksen ja poistaa piilotetut tilit huomaamatta. Täällä ei koskaan näytetä, onko sellainen asetettu.",
+    "duressLead": "Kirjoita se oman salasanasi sijaan lukitusnäytöllä tai aloitusnäytöllä. Lukitusnäytöllä se avaa sovelluksen tavalliseen tapaan. Aloitusnäytöllä se avaa tilin vain, jos tili on jo auki tässä istunnossa tai muistaa salasanansa; muuten vastaus on sama kuin väärällä salasanalla. Kummassakin tapauksessa tämän laitteen piilotetut tilit sekä avattavan tilin katoavat ja kerran katsottavat viestit poistetaan pysyvästi, ilman mitään merkkiä. Itse tilit voi palauttaa niiden 24 sanalla. Se ei suojaa siltä, joka on jo kopioinut laitteen tallennustilan.",
+    "accountPassword": "Tilisi salasana",
+    "duressNew": "Hätäsalasana",
+    "duressRepeat": "Toista hätäsalasana",
+    "duressMismatch": "Hätäsalasanat eroavat toisistaan.",
+    "duressShort": "Käytä vähintään 4 merkkiä.",
+    "duressSame": "Sen on oltava eri kuin tilin salasana.",
+    "duressRemove": "Poista hätäsalasana",
+    "duressSaved": "Hätäsalasana tallennettu",
+    "duressRemoved": "Hätäsalasana poistettu",
+    "attempts": "Poisto väärien salasanojen jälkeen",
+    "attemptsOff": "Pois",
+    "attemptsN": "Peräkkäisiä vääriä salasanoja: {{count}}",
+    "attemptsLead": "Laskee aloitusnäytöllä ja lukitusnäytöllä kirjoitetut väärät salasanat myös sovelluksen uudelleenkäynnistyksen jälkeen; oikea salasana aloittaa laskennan alusta. Poistettua ei voi palauttaa tällä laitteella; itse tilit voi palauttaa niiden 24 sanalla.",
+    "attemptsWhat": "Mitä poistetaan",
+    "scopeHidden": "Piilotetut tilit",
+    "scopeHiddenHint": "Sekä avoimen tilin katoavat ja kerran katsottavat viestit.",
+    "scopeAll": "Kaikki tämän laitteen tilit",
+    "scopeAllHint": "Kaikki niiden viestit, yhteystiedot ja tiedostot tällä laitteella.",
+    "hiddenClose": "Tämän piilotetun tilin sulkeminen",
+    "hiddenCloseHint": "Milloin se palaa itsestään aloitusnäytölle.",
+    "hc": {
+      "bg0": "Heti kun sovellus siirtyy taustalle",
+      "bg60": "1 minuutin jälkeen taustalla",
+      "bg300": "5 minuutin jälkeen taustalla",
+      "lock": "Kun sovelluslukitus menee päälle",
+      "manual": "Vain kun vaihdan tiliä",
+      "lockHint": "Vain jos sovelluslukitus on päällä."
+    }
+  },
+  "poll": {
+    "label": "Kysely",
+    "create": "Kysely",
+    "createTitle": "Uusi kysely",
+    "question": "Kysymys",
+    "questionPlaceholder": "Kysy jotain",
+    "options": "Vaihtoehdot",
+    "option": "Vaihtoehto {{n}}",
+    "removeOption": "Poista vaihtoehto",
+    "multi": "Salli useita vastauksia",
+    "visibleHint": "Kaikki tässä keskustelussa näkevät, kuka äänesti mitäkin.",
+    "send": "Lähetä kysely",
+    "preview": "Kysely: {{question}}",
+    "singleHint": "Valitse yksi",
+    "multiHint": "Valitse yksi tai useampi",
+    "closed": "Suljettu",
+    "close": "Sulje kysely",
+    "closeConfirm": "Kun kysely on suljettu, kukaan ei voi enää äänestää. Tulokset säilyvät.",
+    "vote": "Äänestä",
+    "withdraw": "Peru ääni",
+    "voted": "Ääniä: {{count}}",
+    "whoVoted": "Ketkä valitsivat: {{option}}"
+  },
+  "groupType": {
+    "title": "Ryhmän tyyppi",
+    "standard": "Tavallinen",
+    "standardHint": "Kaikki voivat kirjoittaa ja muuttaa nimeä, kuvaa ja kuvausta.",
+    "controlled": "Valvottu",
+    "controlledHint": "Kaikki voivat kirjoittaa; vain ylläpitäjät muuttavat nimeä, kuvaa ja kuvausta.",
+    "announcements": "Tiedotteet",
+    "announcementsHint": "Vain ylläpitäjät kirjoittavat. Jäsenet lukevat eivätkä voi reagoida tai äänestää.",
+    "custom": "Mukautettu",
+    "customHint": "Vain ylläpitäjät kirjoittavat, mutta kaikki voivat muuttaa nimeä, kuvaa ja kuvausta.",
+    "addHint": "Kaikissa tyypeissä vain ylläpitäjät lisäävät jäseniä. Kutsulinkin saanut voi liittyä."
+  },
+  "groupClone": {
+    "action": "Kopioi ryhmä",
+    "hint": "Uusi ryhmä samoilla jäsenillä ja säännöillä",
+    "explain": "Uusi ryhmä tämän ryhmän jäsenillä ja samoilla säännöillä, sinä ylläpitäjänä. Viestejä, kuvaa ja kutsulinkkiä ei kopioida.",
+    "name": "Uuden ryhmän nimi",
+    "confirm": "Luo kopio"
+  },
+  "screenshotNotices": {
+    "label": "Kuvakaappausilmoitukset",
+    "hint": "Keskustelulle kerrotaan, kun joku ottaa kuvakaappauksen tai tallentaa näyttöä katoavien viestien näkyessä. Vain puhelimet voivat havaita sen (iPhone, Android 14 tai uudempi), eivät tietokoneet. Kerran katsottavista viesteistä ilmoitetaan aina.",
+    "byAdmins": "Vain ylläpitäjät voivat muuttaa tätä."
   }
 }

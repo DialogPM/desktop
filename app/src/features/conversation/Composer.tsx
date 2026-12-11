@@ -16,6 +16,10 @@ import { getApp, setComposing, useApp } from "../../store/app";
 import { memberName } from "../info/GroupInfoView";
 import { ImageAnnotator } from "./ImageAnnotator";
 import { LocationPicker } from "./LocationPicker";
+import { CreatePollDialog } from "../polls/CreatePollDialog";
+import { ViewOnceTextDialog } from "./ViewOnceTextDialog";
+import { ViewOnceIcon } from "./ViewOnceViewer";
+import { IconChartBar } from "@tabler/icons-react";
 import { imageAttachment, isImageFile, isVideoFile, rejectTooBig, releasePicked } from "./outgoingMedia";
 import { ShareContactsDialog } from "./ShareContactsDialog";
 import { QuoteBlock } from "./MessageBubble";
@@ -49,6 +53,8 @@ export function Composer({ conv }: { conv: Conversation }) {
   const [recording, setRecording] = useState(false);
   const [locationOpen, setLocationOpen] = useState(false);
   const [contactsOpen, setContactsOpen] = useState(false);
+  const [pollOpen, setPollOpen] = useState(false);
+  const [onceOpen, setOnceOpen] = useState(false);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const lastTyping = useRef(0);
   const typingTimer = useRef(0);
@@ -360,6 +366,13 @@ export function Composer({ conv }: { conv: Conversation }) {
                 { key: "file", label: t("composer.document"), icon: <Icon name="file" size={18} />, onClick: () => void attach("files") },
                 { key: "location", label: t("composer.location"), icon: <Icon name="mappin" size={18} />, onClick: () => setLocationOpen(true) },
                 { key: "contact", label: t("composer.contact"), icon: <Icon name="user" size={18} />, onClick: () => setContactsOpen(true) },
+                // Bots read text only.
+                ...(conv.bot
+                  ? []
+                  : [
+                      { key: "poll", label: t("poll.create"), icon: <IconChartBar size={18} />, onClick: () => setPollOpen(true) },
+                      { key: "viewOnce", label: t("viewOnce.text"), icon: <ViewOnceIcon size={18} />, onClick: () => setOnceOpen(true) },
+                    ]),
               ]}
             />
             <div className="composer-field">
@@ -540,6 +553,8 @@ export function Composer({ conv }: { conv: Conversation }) {
       </div>
       {locationOpen && <LocationPicker conversationId={conv.id} onClose={() => setLocationOpen(false)} />}
       {contactsOpen && <ShareContactsDialog conversationId={conv.id} onClose={() => setContactsOpen(false)} />}
+      {pollOpen && <CreatePollDialog conversationId={conv.id} onClose={() => setPollOpen(false)} />}
+      {onceOpen && <ViewOnceTextDialog conversationId={conv.id} onClose={() => setOnceOpen(false)} />}
       {annotating && (
         <ImageAnnotator
           file={annotating}

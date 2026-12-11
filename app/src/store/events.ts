@@ -13,6 +13,7 @@ import { applyDefaultTimer } from "../lib/defaultTimer";
 import { isMuted } from "../lib/format";
 import { previewText } from "../lib/messageText";
 import { promptPreview } from "../features/prompts/promptText";
+import { pollPreview } from "../features/polls/pollText";
 import { getNotifyPrefs } from "../lib/notifyPrefs";
 import { setAppBadge, showNotification } from "../lib/platform";
 import { playInChat, playIncoming } from "../lib/sounds";
@@ -181,7 +182,7 @@ export function startEventBridge(): () => void {
         void showNotification(BRAND_NAME, t("notifications.hidden"));
         return;
       }
-      const body = m.deleted ? t("message.deleted") : m.prompt ? promptPreview(m.prompt.text, t) : previewText(m.kind, m.text, t, m.view_once);
+      const body = m.deleted ? t("message.deleted") : m.prompt ? promptPreview(m.prompt.text, t) : m.poll ? pollPreview(m.poll.question, t) : previewText(m.kind, m.text, t, m.view_once);
       const title = conv?.kind === "group" ? `${m.sender_name} @ ${conv.title}` : (conv?.title ?? m.sender_name);
       void showNotification(title, body);
     })),

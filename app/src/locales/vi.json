@@ -58,7 +58,8 @@
     "assistant_bad_url": "Nhập địa chỉ hợp lệ bắt đầu bằng https://",
     "not_supported": "Tính năng này chưa có trong phiên bản này.",
     "invalid": "Kiểm tra thông tin đã nhập và thử lại.",
-    "keystore_unavailable": "Không thể ghi nhớ mật khẩu: hệ thống này không có dịch vụ kho khóa để giữ khóa an toàn. Chưa lưu gì cả."
+    "keystore_unavailable": "Không thể ghi nhớ mật khẩu: hệ thống này không có dịch vụ kho khóa để giữ khóa an toàn. Chưa lưu gì cả.",
+    "key_mismatch": "Khóa bảo mật không khớp với khóa mà máy chủ cung cấp cho tài khoản này, nên liên hệ chưa được thêm. Hãy nhờ người đó cho bạn xem mã của chính họ, trực tiếp."
   },
   "connection": {
     "connecting": "Đang kết nối…",
@@ -137,7 +138,15 @@
     "assistantEscalated": "Trợ lý đã nhờ trợ giúp · {{reason}}",
     "assistantEscalatedNoReason": "Trợ lý đã nhờ trợ giúp",
     "assistantTakenOver": "Bạn đã tiếp quản cuộc trò chuyện",
-    "assistantHandedBack": "Bạn đã giao lại cuộc trò chuyện cho trợ lý"
+    "assistantHandedBack": "Bạn đã giao lại cuộc trò chuyện cho trợ lý",
+    "screenshot": "{{actor}} đã chụp màn hình",
+    "screenshotYou": "Bạn đã chụp màn hình",
+    "recording": "{{actor}} đã quay màn hình",
+    "recordingYou": "Bạn đã quay màn hình",
+    "screenshotNoticesOn": "{{actor}} đã bật thông báo chụp màn hình",
+    "screenshotNoticesOnYou": "Bạn đã bật thông báo chụp màn hình",
+    "screenshotNoticesOff": "{{actor}} đã tắt thông báo chụp màn hình",
+    "screenshotNoticesOffYou": "Bạn đã tắt thông báo chụp màn hình"
   },
   "disappearing": {
     "title": "Tin nhắn tự hủy",
@@ -525,7 +534,10 @@
     "dangerousBody": "“{{name}}” là một chương trình, tập lệnh hoặc trình cài đặt. Mở tệp này có thể gây hại cho máy tính của bạn. Chỉ lưu nếu bạn tin tưởng người gửi và đang chờ tệp này.",
     "dangerousConfirm": "Vẫn lưu",
     "recipient": "Người nhận",
-    "accountGone": "Tài khoản này không còn tồn tại. Không thể gửi tin nhắn."
+    "accountGone": "Tài khoản này không còn tồn tại. Không thể gửi tin nhắn.",
+    "deletedByAdmin": "Đã bị quản trị viên xóa ({{name}})",
+    "deletedByYouAsAdmin": "Bạn đã xóa tin nhắn này với tư cách quản trị viên",
+    "adminDeleteHint": "Với tư cách quản trị viên, bạn xóa tin nhắn của người khác cho mọi thành viên. Thành viên dùng phiên bản ứng dụng cũ có thể vẫn thấy chúng."
   },
   "lightbox": {
     "zoomIn": "Phóng to",
@@ -545,7 +557,20 @@
     "send": "Gửi vị trí",
     "openInMaps": "Mở trong bản đồ",
     "showMap": "Hiện bản đồ",
-    "mapPrivacy": "Bản đồ được tải từ OpenStreetMap, nên dịch vụ này sẽ biết khu vực đang xem và địa chỉ IP của bạn."
+    "mapPrivacy": "Bản đồ được tải qua máy chủ của bạn, nhờ đó máy chủ biết khu vực này và địa chỉ IP của bạn, nhưng không biết tài khoản của bạn.",
+    "openInMapsHint": "Mở OpenStreetMap.org trong trình duyệt: trang đó biết nơi này và địa chỉ IP của bạn.",
+    "mapUnavailable": "Máy chủ của bạn không cung cấp bản đồ.",
+    "live": "Vị trí trực tiếp",
+    "liveUpdated": "Cập nhật {{ago}}",
+    "liveUntil": "Đến {{time}}",
+    "liveWaiting": "Đang chờ vị trí…",
+    "liveEnded": "Vị trí trực tiếp đã kết thúc",
+    "liveEndedKept": "Vị trí trực tiếp đã kết thúc · vị trí cuối",
+    "liveStop": "Dừng chia sẻ",
+    "liveStopKeep": "Dừng và để lại vị trí cuối",
+    "liveBanner": "Bạn đang chia sẻ vị trí trực tiếp với {{name}}",
+    "liveBannerChat": "Bạn đang chia sẻ vị trí trực tiếp trong cuộc trò chuyện này",
+    "liveOtherDevice": "Được chia sẻ từ một thiết bị khác của bạn"
   },
   "qr": {
     "title": "Mã QR",
@@ -570,7 +595,12 @@
     "cameraDenied": "macOS đang chặn quyền truy cập camera. Mở System Settings → Privacy & Security → Camera và bật {{appName}}. Nếu bạn chạy bằng \"pnpm tauri dev\", quyền thuộc về ứng dụng terminal mà bạn dùng để khởi chạy (Terminal, iTerm, VS Code…): hãy bật cho ứng dụng đó, rồi thoát hẳn và mở lại terminal. Trong lúc chờ, bạn có thể quét từ ảnh hoặc dán liên kết.",
     "noCamera": "Không tìm thấy camera. Hãy quét từ ảnh, dán ảnh chụp màn hình hoặc dán liên kết.",
     "cameraUnsupported": "Camera không khả dụng trong cửa sổ này. Hãy quét từ ảnh hoặc dán liên kết.",
-    "pasteImageHint": "Bạn cũng có thể dán ảnh chụp màn hình của mã (⌘V / Ctrl+V) hoặc thả vào đây."
+    "pasteImageHint": "Bạn cũng có thể dán ảnh chụp màn hình của mã (⌘V / Ctrl+V) hoặc thả vào đây.",
+    "scannedVerified": "{{name}} đã được xác minh",
+    "scanBack": "Khóa bảo mật trong mã của họ khớp. Hãy cho họ xem mã của bạn ngay bây giờ để bạn cũng được xác minh trên điện thoại của họ.",
+    "showMyCode": "Hiện mã của tôi",
+    "openChat": "Mở cuộc trò chuyện",
+    "scanBackHint": "Nhờ {{name}} quét mã này bằng điện thoại."
   },
   "newChat": {
     "title": "Trò chuyện mới",
@@ -723,7 +753,7 @@
       "verified": "Đã xác minh",
       "phoneVerified": "Đã xác minh số điện thoại",
       "discoverable": "Cho phép tìm thấy bằng số điện thoại",
-      "discoverableHint": "Những người có số của bạn trong danh bạ có thể tìm thấy tài khoản của bạn.",
+      "discoverableHint": "Tắt cho đến khi bạn bật. Khi bật, người tìm số của bạn hoặc có số đó trong danh bạ có thể tìm thấy bạn. Để đối chiếu, máy chủ giữ số đã xác minh của bạn và hàm băm SHA-256 của nó.",
       "changePassword": "Đổi mật khẩu",
       "passwordChanged": "Đã đổi mật khẩu",
       "delete": "Xóa tài khoản của tôi",
@@ -801,10 +831,14 @@
       "backupLabel": "Sao lưu lịch sử được mã hóa",
       "backupHint": "Giữ một bản sao được mã hóa đầu cuối của các cuộc trò chuyện trên máy chủ để thiết bị mới có thể khôi phục. Máy chủ không đọc được bản sao này.",
       "import": "Nhập danh bạ",
-      "importHint": "Tải lên tệp .vcf hoặc .csv để tìm các liên hệ đã cho phép tìm thấy bằng số điện thoại. Số điện thoại được băm trước khi so sánh.",
+      "importHint": "Chọn tệp .vcf hoặc .csv để tìm những liên hệ đã cho phép tìm thấy mình qua số điện thoại.",
       "importButton": "Chọn tệp…",
       "importResult": "Đã đọc {{total}} liên hệ, {{withPhone}} có số điện thoại, tìm thấy {{matched}} trên {{appName}}.",
-      "importPrivacy": "Các liên hệ không dùng {{appName}} sẽ không được lưu."
+      "importPrivacy": "Các liên hệ không dùng {{appName}} sẽ không được lưu.",
+      "importConfirmTitle": "Kiểm tra các số điện thoại này với máy chủ?",
+      "importConfirmBody": "Để biết ai dùng {{appName}}, các số điện thoại trong danh bạ này (không bao giờ có tên) được gửi lên máy chủ dưới dạng hàm băm SHA-256. Hàm băm như vậy không che giấu được nhiều: máy chủ có thể tìm ra từng số bằng cách thử tất cả. Máy chủ chỉ so sánh chúng với các tài khoản đã chọn cho phép tìm thấy và không lưu lại. Chỉ gửi những số trông hợp lệ, tối đa 3000 số mỗi ngày.",
+      "importConfirm": "Gửi và kiểm tra",
+      "importUnchecked": "Chưa kiểm tra (đã đạt giới hạn): {{count}} số."
     },
     "appearance": {
       "title": "Giao diện",
@@ -1443,7 +1477,19 @@
     "tapToListen": "Chạm để nghe một lần",
     "voiceHint": "Tin nhắn thoại này chỉ phát một lần và biến mất khi phát xong hoặc khi bạn đóng",
     "voiceToggle": "Nghe một lần",
-    "voiceToggleOn": "Nghe một lần đang bật: người nhận chỉ nghe được tin nhắn thoại này một lần"
+    "voiceToggleOn": "Nghe một lần đang bật: người nhận chỉ nghe được tin nhắn thoại này một lần",
+    "text": "Tin nhắn xem một lần",
+    "viewText": "Xem tin nhắn",
+    "textHint": "Tin nhắn này biến mất khi bạn đóng",
+    "disappearsIn": "Biến mất sau {{seconds}} giây",
+    "visibleForHint": "Hiển thị {{seconds}} giây sau khi mở",
+    "composeTitle": "Tin nhắn xem một lần",
+    "composePlaceholder": "Viết tin nhắn chỉ mở được một lần",
+    "visibleLabel": "Thời gian hiển thị sau khi mở",
+    "untilClosed": "Đến khi đóng",
+    "seconds": "{{n}} giây",
+    "minutes": "{{n}} phút",
+    "composeHint": "Người nhận có thể mở một lần; sau đó tin nhắn bị xóa khỏi mọi thiết bị của họ. Không thể sao chép, chuyển tiếp hay lưu, và các điện thoại phát hiện được sẽ thông báo ảnh chụp màn hình. Tuy vậy, ảnh chụp màn hình bằng máy khác hoặc ứng dụng bị sửa đổi vẫn có thể giữ lại: chỉ gửi những gì bạn chấp nhận bị lưu."
   },
   "profiles": {
     "title": "Tài khoản trên máy tính này",
@@ -2066,5 +2112,92 @@
   "agent": {
     "stop": "Dừng",
     "working": "Đang làm việc…"
+  },
+  "trust": {
+    "scanned": "Đã xác minh trực tiếp: bạn đã quét mã của họ và khóa khớp.",
+    "compared": "Đã xác minh: hai bạn đã so sánh số an toàn.",
+    "introduced": "Được {{name}} giới thiệu: khóa khớp với khóa mà {{name}} có. Chưa xác minh trực tiếp.",
+    "server": "Khóa chỉ từ máy chủ, chưa xác minh trực tiếp."
+  },
+  "guard": {
+    "title": "Bảo vệ khi bị ép buộc",
+    "duress": "Mật khẩu khẩn cấp",
+    "duressHint": "Mật khẩu thứ hai mở ứng dụng và lặng lẽ xóa các tài khoản ẩn. Ở đây không bao giờ hiển thị việc nó đã được đặt hay chưa.",
+    "duressLead": "Nhập nó thay cho mật khẩu của bạn ở màn hình khóa hoặc màn hình bắt đầu. Ở màn hình khóa, nó mở khóa ứng dụng như thường lệ. Ở màn hình bắt đầu, nó chỉ mở một tài khoản nếu tài khoản đó đã mở trong phiên này hoặc nhớ mật khẩu; nếu không, phản hồi giống như mật khẩu sai. Dù thế nào, các tài khoản ẩn trên thiết bị này cùng tin nhắn tự hủy và xem một lần của tài khoản được mở đều bị xóa vĩnh viễn, không để lại dấu hiệu nào. Bản thân các tài khoản có thể khôi phục bằng 24 từ của chúng. Tính năng này không bảo vệ trước người đã sao chép bộ nhớ thiết bị từ trước.",
+    "accountPassword": "Mật khẩu tài khoản của bạn",
+    "duressNew": "Mật khẩu khẩn cấp",
+    "duressRepeat": "Nhập lại mật khẩu khẩn cấp",
+    "duressMismatch": "Hai mật khẩu khẩn cấp khác nhau.",
+    "duressShort": "Dùng ít nhất 4 ký tự.",
+    "duressSame": "Phải khác mật khẩu tài khoản.",
+    "duressRemove": "Xóa mật khẩu khẩn cấp",
+    "duressSaved": "Đã lưu mật khẩu khẩn cấp",
+    "duressRemoved": "Đã xóa mật khẩu khẩn cấp",
+    "attempts": "Xóa sau khi nhập sai mật khẩu",
+    "attemptsOff": "Tắt",
+    "attemptsN": "Sau {{count}} lần nhập sai liên tiếp",
+    "attemptsLead": "Đếm số lần nhập sai mật khẩu ở màn hình bắt đầu và màn hình khóa, kể cả sau khi khởi động lại ứng dụng; mật khẩu đúng sẽ đặt lại bộ đếm. Những gì đã xóa không thể lấy lại trên thiết bị này; bản thân các tài khoản có thể khôi phục bằng 24 từ của chúng.",
+    "attemptsWhat": "Những gì bị xóa",
+    "scopeHidden": "Các tài khoản ẩn",
+    "scopeHiddenHint": "Và tin nhắn tự hủy, xem một lần của tài khoản đang mở.",
+    "scopeAll": "Mọi tài khoản trên thiết bị này",
+    "scopeAllHint": "Toàn bộ tin nhắn, danh bạ và tệp của chúng trên thiết bị này.",
+    "hiddenClose": "Đóng tài khoản ẩn này",
+    "hiddenCloseHint": "Khi nào nó tự quay về màn hình bắt đầu.",
+    "hc": {
+      "bg0": "Ngay khi ứng dụng chuyển xuống nền",
+      "bg60": "Sau 1 phút chạy nền",
+      "bg300": "Sau 5 phút chạy nền",
+      "lock": "Khi khóa ứng dụng bật",
+      "manual": "Chỉ khi tôi đổi tài khoản",
+      "lockHint": "Chỉ khi khóa ứng dụng đang bật."
+    }
+  },
+  "poll": {
+    "label": "Bình chọn",
+    "create": "Bình chọn",
+    "createTitle": "Bình chọn mới",
+    "question": "Câu hỏi",
+    "questionPlaceholder": "Đặt câu hỏi",
+    "options": "Lựa chọn",
+    "option": "Lựa chọn {{n}}",
+    "removeOption": "Xóa lựa chọn",
+    "multi": "Cho phép nhiều câu trả lời",
+    "visibleHint": "Mọi người trong cuộc trò chuyện này thấy ai đã chọn gì.",
+    "send": "Gửi bình chọn",
+    "preview": "Bình chọn: {{question}}",
+    "singleHint": "Chọn một",
+    "multiHint": "Chọn một hoặc nhiều",
+    "closed": "Đã đóng",
+    "close": "Đóng bình chọn",
+    "closeConfirm": "Sau khi đóng, không ai có thể bình chọn nữa. Kết quả vẫn giữ nguyên.",
+    "vote": "Bình chọn",
+    "withdraw": "Rút lại phiếu",
+    "voted": "Số phiếu: {{count}}",
+    "whoVoted": "Ai đã chọn {{option}}"
+  },
+  "groupType": {
+    "title": "Loại nhóm",
+    "standard": "Tiêu chuẩn",
+    "standardHint": "Mọi người đều có thể viết và đổi tên, ảnh, mô tả.",
+    "controlled": "Có kiểm soát",
+    "controlledHint": "Mọi người đều có thể viết; chỉ quản trị viên đổi tên, ảnh và mô tả.",
+    "announcements": "Thông báo",
+    "announcementsHint": "Chỉ quản trị viên viết. Thành viên chỉ đọc, không thể bày tỏ cảm xúc hay bình chọn.",
+    "custom": "Tùy chỉnh",
+    "customHint": "Chỉ quản trị viên viết, nhưng ai cũng có thể đổi tên, ảnh và mô tả.",
+    "addHint": "Ở mọi loại, chỉ quản trị viên thêm thành viên. Ai có liên kết mời đều có thể tham gia."
+  },
+  "groupClone": {
+    "action": "Sao chép nhóm",
+    "hint": "Nhóm mới với cùng thành viên và quy tắc",
+    "explain": "Nhóm mới với các thành viên của nhóm này và cùng quy tắc, bạn là quản trị viên. Tin nhắn, ảnh và liên kết mời không được sao chép.",
+    "name": "Tên nhóm mới",
+    "confirm": "Tạo bản sao"
+  },
+  "screenshotNotices": {
+    "label": "Thông báo chụp màn hình",
+    "hint": "Cuộc trò chuyện được báo khi ai đó chụp hoặc quay màn hình lúc đang hiển thị tin nhắn tự hủy. Chỉ điện thoại mới phát hiện được (iPhone, Android 14 trở lên), máy tính thì không. Tin nhắn xem một lần luôn được thông báo.",
+    "byAdmins": "Chỉ quản trị viên mới đổi được."
   }
 }

@@ -101,6 +101,11 @@ export interface Contact {
    */
   found_alias?: string | null;
   found_alias_name?: string | null;
+  /**
+   * How their key came to be trusted (core engine/trust.rs). null: only the server's word;
+   * absent with an older core.
+   */
+  trust_origin?: TrustOrigin | null;
 }
 
 export type ConversationKind = "direct" | "group";
@@ -133,6 +138,8 @@ export interface MessagePreview {
   assistant?: AssistantLabel | null;
   /** A structured request: its state; `text` is then the question alone. */
   prompt?: PromptState | null;
+  /** A poll: `text` is then its question alone. */
+  poll?: boolean;
 }
 
 export interface Conversation {
@@ -159,6 +166,12 @@ export interface Conversation {
   pinned: boolean;
   /** 0 = disabled */
   disappearing_seconds: number;
+  /**
+   * Screenshot notices (chat setting, crates/chat-core/src/engine/screen_capture.rs): a
+   * screenshot of disappearing messages here is announced in the chat where the device can
+   * tell. View-once messages are announced whatever this says.
+   */
+  screenshot_notices: boolean;
   blocked: boolean;
   /** Draft text kept by the core. */
   draft: string | null;
@@ -251,6 +264,20 @@ export interface SharedContact {
   account_id: string;
   number: string;
   name: string;
+  /** Fingerprint of the key the sender has for this person; absent from older senders. */
+  key_fp?: string | null;
+}
+
+/**
+ * "scanned": their code was read with the camera and the key matched (verified).
+ * "compared": verified by comparing safety numbers.
+ * "introduced": added from a contact card someone sent, key matched (not verified).
+ */
+export interface TrustOrigin {
+  kind: "scanned" | "compared" | "introduced" | string;
+  by_account_id: string | null;
+  by_name: string | null;
+  at: number;
 }
 
 export interface Location {
@@ -292,6 +319,10 @@ export type SystemEventType =
   | "group_member_joined_link"
   | "group_history_cleared"
   | "disappearing_changed"
+  /** Someone took a screenshot or recorded the screen. value: "screenshot" | "recording". */
+  | "screen_captured"
+  /** value: "on" | "off". */
+  | "screenshot_notices_changed"
   | "identity_changed"
   | "contact_joined"
   | "call"
@@ -351,10 +382,13 @@ export interface Message {
   /** Starred (this device only, for a week). */
   starred: boolean;
   /**
-   * View-once media (one image or video): null for an ordinary message. Such messages never
-   * carry `local_path` or `thumbnail`; the media is shown only through `openViewOnce`.
+   * View-once message: null for an ordinary message. View-once media never carries
+   * `local_path` or `thumbnail` (shown only through `openViewOnce`); a view-once text (no
+   * attachments) never carries `text` (shown only through `openViewOnceText`).
    */
   view_once?: ViewOnceState | null;
+  /** View-once only: once opened it is visible for at most this many seconds; null: until closed. */
+  visible_for?: number | null;
   /** A bot's message: the rows of buttons under it. Absent for everything else. */
   buttons?: BotButton[][];
   /**
@@ -376,6 +410,78 @@ export interface Message {
    * such messages belong to the legacy session. Absent with an older core.
    */
   session_id?: string | null;
+  /**
+   * A poll (features/polls): shown as a card with its options and votes; `text` holds the
+   * question and options as plain text. Absent for everything else.
+   */
+  poll?: PollView | null;
+  /** Deleted for everyone by a group admin, not by its author: the admin's name ("You" for us). */
+  deleted_by?: string | null;
+  /**
+   * A live location (features/conversation/LiveLocation.tsx): `location` is its latest
+   * position, null once it ended without the sender leaving the last one. Absent otherwise.
+   */
+  live_location?: LiveLocationView | null;
+}
+
+export interface LiveLocationView {
+  /** When it ends by itself (ms). */
+  until: number;
+  /** When the position shown was taken (the sender's clock, ms). */
+  updated_at: number;
+  /** Accuracy of that position in metres, when known. */
+  accuracy: number | null;
+  active: boolean;
+  /** When it ended (stopped or expired); null while active. */
+  ended_at: number | null;
+  /** Ended with the last position left in the chat. */
+  kept: boolean;
+  /** Ours, sent from this device (never on desktop: it has no position source). */
+  this_device: boolean;
+}
+
+/** One of our live locations still running (on any of our devices). */
+export interface ActiveLiveLocation {
+  message_id: string;
+  conversation_id: string;
+  conversation_name: string;
+  until: number;
+  this_device: boolean;
+}
+
+/** Map tiles through our own server (docs/API.md "Map tiles"). */
+export interface MapInfo {
+  /** Without tiles the apps show no map, only the coordinates. */
+  available: boolean;
+  max_zoom: number;
+  attribution: string;
+}
+
+export interface PollVoter {
+  account_id: string;
+  name: string;
+}
+
+export interface PollOptionView {
+  id: string;
+  label: string;
+  votes: number;
+  /** Who chose it (votes are visible to everyone in the conversation). */
+  voters: PollVoter[];
+}
+
+export interface PollView {
+  question: string;
+  multi: boolean;
+  options: PollOptionView[];
+  closed: boolean;
+  closed_at: number | null;
+  /** People with a current vote. */
+  voters: number;
+  /** Ids of the options we chose ([] = we have not voted). */
+  my_choice: string[];
+  /** We wrote it (only the author closes it). */
+  mine: boolean;
 }
 
 export type PromptKind = "confirm" | "single" | "multi" | "text";
@@ -717,6 +823,15 @@ export interface ContactImportResult {
   total: number;
   with_phone: number;
   matched: number;
+  /** Phone numbers not checked (past the most one import checks, or the server's daily limit). */
+  unchecked: number;
+}
+
+/** An opened view-once text. */
+export interface ViewOnceText {
+  text: string;
+  /** Seconds it stays visible (the viewer counts down); null: until it is closed. */
+  visible_for: number | null;
 }
 
 export interface Presence {
@@ -753,8 +868,10 @@ export interface SendMessageRequest {
   location?: Location;
   /** Account ids to share as contact cards. */
   contact_ids?: string[];
-  /** View-once media: exactly one image or video attachment, no text/location/contacts. */
+  /** View-once: exactly one image, video or voice attachment and no text, or text alone (a view-once text). */
   view_once?: boolean;
+  /** View-once only: seconds it stays visible once opened (VISIBLE_FOR_CHOICES). */
+  visible_for?: number;
   /** "I want to talk to a human" (a peer's virtual assistant answers this chat). */
   wants_human?: boolean;
 }
@@ -764,6 +881,8 @@ export interface ConversationSettingsPatch {
   archived?: boolean;
   pinned?: boolean;
   disappearing_seconds?: number;
+  /** Direct chats: either side; groups: admins. */
+  screenshot_notices?: boolean;
 }
 
 export interface CreateGroupRequest {
@@ -903,6 +1022,32 @@ export interface CurrentProfile {
   visible: boolean;
 }
 
+/** What "wipe after wrong passwords" destroys (chat-core guard.rs). */
+export type WipeScope = "hidden" | "all";
+
+/** The device's guard as the settings show it: never whether an emergency password is set. */
+export interface GuardSettings {
+  /** Wipe after this many wrong passwords in a row; 0 = off. */
+  max_attempts: number;
+  wipe: WipeScope;
+  options: number[];
+}
+
+/** Answer of the app lock (`app_lock_unlock`). `closed`: the open (hidden) account was
+ *  destroyed, the app is back on the start screen. */
+export interface AppUnlock {
+  unlocked: boolean;
+  closed: boolean;
+}
+
+/** When an open hidden account closes by itself (chat-core engine/sensitive.rs). */
+export type HiddenClosePolicy = "bg0" | "bg60" | "bg300" | "lock" | "manual";
+
+export interface HiddenClose {
+  policy: HiddenClosePolicy;
+  options: HiddenClosePolicy[];
+}
+
 export interface LoggedOutEvent {
   reason: "device_removed" | "account_deleted" | "logout" | "local_reset";
 }
@@ -925,6 +1070,7 @@ export type ErrorCode =
   | "forbidden"
   | "invalid_input"
   | "different_server"
+  | "key_mismatch"
   | "banned"
   | "internal";
 

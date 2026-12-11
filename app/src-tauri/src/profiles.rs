@@ -7,7 +7,7 @@
 
 use tauri::State;
 
-pub use chat_core::profiles::{CurrentProfile, IdReq, OpenByNumberReq, OpenReq, ProfileCard, Profiles, VisibleReq};
+pub use chat_core::profiles::{AppUnlock, CurrentProfile, GuardSettings, IdReq, OpenByNumberReq, OpenReq, PasswordReq, ProfileCard, Profiles, SetAttemptsReq, SetDuressReq, VisibleReq};
 
 /// Profiles listed on the start screen.
 #[tauri::command]
@@ -67,4 +67,30 @@ pub fn profile_current(profiles: State<'_, Profiles>) -> CurrentProfile {
 #[tauri::command]
 pub async fn profile_set_visible(profiles: State<'_, Profiles>, req: VisibleReq) -> Result<(), String> {
     profiles.set_visible(req.visible).await
+}
+
+/// The app lock: the account password, or the emergency password (chat_core::guard).
+#[tauri::command]
+pub async fn app_lock_unlock(profiles: State<'_, Profiles>, req: PasswordReq) -> Result<AppUnlock, String> {
+    profiles.app_unlock(&req.password).await
+}
+
+#[tauri::command]
+pub fn guard_get(profiles: State<'_, Profiles>) -> GuardSettings {
+    profiles.guard_settings()
+}
+
+#[tauri::command]
+pub async fn guard_set_duress(profiles: State<'_, Profiles>, req: SetDuressReq) -> Result<(), String> {
+    profiles.set_duress(&req.password, &req.duress).await
+}
+
+#[tauri::command]
+pub async fn guard_clear_duress(profiles: State<'_, Profiles>, req: PasswordReq) -> Result<(), String> {
+    profiles.clear_duress(&req.password).await
+}
+
+#[tauri::command]
+pub async fn guard_set_attempts(profiles: State<'_, Profiles>, req: SetAttemptsReq) -> Result<GuardSettings, String> {
+    profiles.set_attempts(&req.password, req.max_attempts, req.wipe).await
 }

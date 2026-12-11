@@ -58,7 +58,8 @@
     "assistant_bad_url": "Wpisz poprawny adres zaczynający się od https://",
     "not_supported": "Ta funkcja nie jest jeszcze dostępna w tej wersji.",
     "invalid": "Sprawdź wprowadzone dane i spróbuj ponownie.",
-    "keystore_unavailable": "Nie można zapamiętać hasła: ten system nie ma usługi magazynu kluczy, w której klucz byłby bezpieczny. Nic nie zostało zapisane."
+    "keystore_unavailable": "Nie można zapamiętać hasła: ten system nie ma usługi magazynu kluczy, w której klucz byłby bezpieczny. Nic nie zostało zapisane.",
+    "key_mismatch": "Klucz bezpieczeństwa nie zgadza się z kluczem, który serwer podaje dla tego konta, więc kontakt nie został dodany. Poproś tę osobę, aby pokazała Ci swój kod osobiście."
   },
   "connection": {
     "connecting": "Łączenie…",
@@ -143,7 +144,15 @@
     "assistantEscalated": "Asystent poprosił o pomoc · {{reason}}",
     "assistantEscalatedNoReason": "Asystent poprosił o pomoc",
     "assistantTakenOver": "Rozmowa przejęta przez ciebie",
-    "assistantHandedBack": "Rozmowa przekazana asystentowi"
+    "assistantHandedBack": "Rozmowa przekazana asystentowi",
+    "screenshot": "{{actor}} zrobił(a) zrzut ekranu",
+    "screenshotYou": "Zrobiłeś(-aś) zrzut ekranu",
+    "recording": "{{actor}} nagrał(a) ekran",
+    "recordingYou": "Nagrałeś(-aś) ekran",
+    "screenshotNoticesOn": "{{actor}} włączył(a) powiadomienia o zrzutach",
+    "screenshotNoticesOnYou": "Włączyłeś(-aś) powiadomienia o zrzutach",
+    "screenshotNoticesOff": "{{actor}} wyłączył(a) powiadomienia o zrzutach",
+    "screenshotNoticesOffYou": "Wyłączyłeś(-aś) powiadomienia o zrzutach"
   },
   "disappearing": {
     "title": "Znikające wiadomości",
@@ -546,7 +555,10 @@
     "dangerousBody": "„{{name}}” to program, skrypt lub instalator. Jego otwarcie może zaszkodzić komputerowi. Zapisz go tylko, jeśli ufasz nadawcy i spodziewasz się tego pliku.",
     "dangerousConfirm": "Zapisz mimo to",
     "recipient": "Odbiorca",
-    "accountGone": "To konto już nie istnieje. Nie można dostarczyć wiadomości."
+    "accountGone": "To konto już nie istnieje. Nie można dostarczyć wiadomości.",
+    "deletedByAdmin": "Usunięte przez administratora ({{name}})",
+    "deletedByYouAsAdmin": "Usunięto tę wiadomość jako administrator",
+    "adminDeleteHint": "Jako administrator usuwasz wiadomości innych dla wszystkich członków. Członkowie ze starszą wersją aplikacji mogą je nadal widzieć."
   },
   "lightbox": {
     "zoomIn": "Powiększ",
@@ -566,7 +578,20 @@
     "send": "Wyślij lokalizację",
     "openInMaps": "Otwórz w mapach",
     "showMap": "Pokaż mapę",
-    "mapPrivacy": "Mapa jest ładowana z OpenStreetMap, który poznaje wtedy ten obszar i twój adres IP."
+    "mapPrivacy": "Mapa jest ładowana przez twój serwer, który poznaje w ten sposób ten obszar i twój adres IP, ale nie twoje konto.",
+    "openInMapsHint": "Otwiera OpenStreetMap.org w przeglądarce: ta strona pozna to miejsce i twój adres IP.",
+    "mapUnavailable": "Twój serwer nie udostępnia map.",
+    "live": "Lokalizacja na żywo",
+    "liveUpdated": "Zaktualizowano {{ago}}",
+    "liveUntil": "Do {{time}}",
+    "liveWaiting": "Oczekiwanie na pozycję…",
+    "liveEnded": "Lokalizacja na żywo zakończona",
+    "liveEndedKept": "Lokalizacja na żywo zakończona · ostatnia pozycja",
+    "liveStop": "Przestań udostępniać",
+    "liveStopKeep": "Zakończ i zostaw ostatnią pozycję",
+    "liveBanner": "Udostępniasz swoją lokalizację na żywo: {{name}}",
+    "liveBannerChat": "Udostępniasz swoją lokalizację na żywo w tym czacie",
+    "liveOtherDevice": "Udostępniana z innego twojego urządzenia"
   },
   "qr": {
     "title": "Kod QR",
@@ -591,7 +616,12 @@
     "cameraDenied": "macOS blokuje dostęp do aparatu. Otwórz Ustawienia systemowe → Prywatność i ochrona → Aparat i włącz {{appName}}. Jeśli uruchamiasz aplikację przez \"pnpm tauri dev\", uprawnienie należy do aplikacji terminala, z której ją uruchomiono (Terminal, iTerm, VS Code…): włącz ją, a następnie całkowicie zamknij i ponownie otwórz terminal. W międzyczasie możesz zeskanować kod z obrazu lub wkleić link.",
     "noCamera": "Nie znaleziono aparatu. Zeskanuj kod z obrazu, wklej zrzut ekranu lub wklej link.",
     "cameraUnsupported": "Aparat jest niedostępny w tym oknie. Zeskanuj kod z obrazu lub wklej link.",
-    "pasteImageHint": "Możesz też wkleić zrzut ekranu kodu (⌘V / Ctrl+V) lub upuścić go tutaj."
+    "pasteImageHint": "Możesz też wkleić zrzut ekranu kodu (⌘V / Ctrl+V) lub upuścić go tutaj.",
+    "scannedVerified": "{{name}} – zweryfikowano",
+    "scanBack": "Klucz bezpieczeństwa w kodzie się zgadza. Pokaż teraz swój kod, aby Ty też był zweryfikowany na jej telefonie.",
+    "showMyCode": "Pokaż mój kod",
+    "openChat": "Otwórz czat",
+    "scanBackHint": "Poproś {{name}} o zeskanowanie tego kodu telefonem."
   },
   "newChat": {
     "title": "Nowy czat",
@@ -756,7 +786,7 @@
       "verified": "Zweryfikowano",
       "phoneVerified": "Numer telefonu zweryfikowany",
       "discoverable": "Możliwość znalezienia po numerze telefonu",
-      "discoverableHint": "Osoby, które mają twój numer w kontaktach, mogą znaleźć twoje konto.",
+      "discoverableHint": "Wyłączone, dopóki tego nie włączysz. Po włączeniu osoby, które szukają Twojego numeru lub mają go w kontaktach, mogą Cię znaleźć. W tym celu serwer przechowuje Twój zweryfikowany numer i jego skrót SHA-256.",
       "changePassword": "Zmień hasło",
       "passwordChanged": "Hasło zmienione",
       "delete": "Usuń moje konto",
@@ -843,10 +873,14 @@
       "backupLabel": "Zaszyfrowana kopia historii",
       "backupHint": "Przechowuje zaszyfrowaną metodą end-to-end kopię twoich czatów na serwerze, aby nowe urządzenia mogły je przywrócić. Serwer nie może jej odczytać.",
       "import": "Importuj książkę adresową",
-      "importHint": "Prześlij plik .vcf lub .csv, aby znaleźć kontakty, które udostępniły możliwość wyszukania po numerze telefonu. Numery są haszowane przed porównaniem.",
+      "importHint": "Wybierz plik .vcf lub .csv, aby znaleźć kontakty, które udostępniły wyszukiwanie po numerze telefonu.",
       "importButton": "Wybierz plik…",
       "importResult": "Odczytano kontakty: {{total}}, z numerem telefonu: {{withPhone}}, znalezione w {{appName}}: {{matched}}.",
-      "importPrivacy": "Kontakty, których nie ma w {{appName}}, nie są przechowywane."
+      "importPrivacy": "Kontakty, których nie ma w {{appName}}, nie są przechowywane.",
+      "importConfirmTitle": "Sprawdzić te numery telefonów na serwerze?",
+      "importConfirmBody": "Aby sprawdzić, kto używa {{appName}}, numery telefonów z tej książki adresowej (nigdy nazwy) są wysyłane na serwer jako skróty SHA-256. Takie skróty niewiele ukrywają: serwer mógłby odnaleźć każdy numer, próbując wszystkich. Porównuje je tylko z kontami, które zgodziły się być wyszukiwane, i ich nie przechowuje. Wysyłane są tylko numery wyglądające na prawidłowe, najwyżej 3000 dziennie.",
+      "importConfirm": "Wyślij i sprawdź",
+      "importUnchecked": "Niesprawdzone (osiągnięto limit): {{count}} numerów."
     },
     "appearance": {
       "title": "Wygląd",
@@ -1494,7 +1528,19 @@
     "tapToListen": "Dotknij, aby odsłuchać raz",
     "voiceHint": "Ta wiadomość głosowa odtwarza się tylko raz i znika po zakończeniu lub zamknięciu",
     "voiceToggle": "Wyświetl raz",
-    "voiceToggleOn": "Wyświetl raz jest włączone: odbiorca może odsłuchać tę wiadomość głosową tylko raz"
+    "voiceToggleOn": "Wyświetl raz jest włączone: odbiorca może odsłuchać tę wiadomość głosową tylko raz",
+    "text": "Wiadomość do jednorazowego wyświetlenia",
+    "viewText": "Zobacz wiadomość",
+    "textHint": "Ta wiadomość zniknie po zamknięciu",
+    "disappearsIn": "Zniknie za {{seconds}} s",
+    "visibleForHint": "Widoczna przez {{seconds}} s po otwarciu",
+    "composeTitle": "Wiadomość do jednorazowego wyświetlenia",
+    "composePlaceholder": "Napisz wiadomość, którą można otworzyć tylko raz",
+    "visibleLabel": "Widoczna po otwarciu",
+    "untilClosed": "Do zamknięcia",
+    "seconds": "{{n}} s",
+    "minutes": "{{n}} min",
+    "composeHint": "Odbiorca może ją otworzyć raz; potem jest usuwana ze wszystkich jego urządzeń. Nie można jej skopiować, przekazać ani zapisać, a telefony, które to wykrywają, zgłaszają zrzut ekranu. Zdjęcie ekranu lub zmodyfikowana aplikacja nadal mogą ją zachować: wysyłaj tylko to, co może zostać zachowane."
   },
   "profiles": {
     "title": "Konta na tym komputerze",
@@ -2153,5 +2199,92 @@
   "agent": {
     "stop": "Zatrzymaj",
     "working": "Pracuje…"
+  },
+  "trust": {
+    "scanned": "Zweryfikowano osobiście: zeskanowano kod i klucz się zgadza.",
+    "compared": "Zweryfikowano: porównaliście numery bezpieczeństwa.",
+    "introduced": "Przedstawiony przez {{name}}: klucz zgadza się z tym, który ma {{name}}. Nie zweryfikowano osobiście.",
+    "server": "Klucz tylko z serwera, niezweryfikowany osobiście."
+  },
+  "guard": {
+    "title": "Ochrona pod presją",
+    "duress": "Hasło awaryjne",
+    "duressHint": "Drugie hasło, które otwiera aplikację i po cichu usuwa ukryte konta. Nigdy nie jest tu pokazane, czy je ustawiono.",
+    "duressLead": "Wpisz je zamiast swojego hasła na ekranie blokady lub ekranie startowym. Na ekranie blokady odblokowuje aplikację jak zwykle. Na ekranie startowym otwiera konto tylko wtedy, gdy jest już otwarte w tej sesji lub pamięta swoje hasło; w przeciwnym razie odpowiada jak na błędne hasło. W każdym przypadku ukryte konta na tym urządzeniu oraz znikające i jednorazowe wiadomości otwieranego konta są trwale usuwane, bez żadnego śladu. Same konta można przywrócić za pomocą ich 24 słów. Nie chroni przed kimś, kto wcześniej skopiował pamięć urządzenia.",
+    "accountPassword": "Hasło do Twojego konta",
+    "duressNew": "Hasło awaryjne",
+    "duressRepeat": "Powtórz hasło awaryjne",
+    "duressMismatch": "Oba hasła awaryjne się różnią.",
+    "duressShort": "Użyj co najmniej 4 znaków.",
+    "duressSame": "Musi się różnić od hasła do konta.",
+    "duressRemove": "Usuń hasło awaryjne",
+    "duressSaved": "Hasło awaryjne zapisane",
+    "duressRemoved": "Hasło awaryjne usunięte",
+    "attempts": "Usuwanie po błędnych hasłach",
+    "attemptsOff": "Wyłączone",
+    "attemptsN": "Po błędnych hasłach wpisanych z rzędu: {{count}}",
+    "attemptsLead": "Liczy błędne hasła wpisane na ekranie startowym i ekranie blokady, także po ponownym uruchomieniu aplikacji; poprawne hasło zeruje licznik. Usuniętych danych nie da się odzyskać na tym urządzeniu; same konta można przywrócić za pomocą ich 24 słów.",
+    "attemptsWhat": "Co zostanie usunięte",
+    "scopeHidden": "Ukryte konta",
+    "scopeHiddenHint": "Oraz znikające i jednorazowe wiadomości otwartego konta.",
+    "scopeAll": "Wszystkie konta na tym urządzeniu",
+    "scopeAllHint": "Wszystkie ich wiadomości, kontakty i pliki na tym urządzeniu.",
+    "hiddenClose": "Zamykanie tego ukrytego konta",
+    "hiddenCloseHint": "Kiedy samo wraca do ekranu startowego.",
+    "hc": {
+      "bg0": "Gdy tylko aplikacja przejdzie w tło",
+      "bg60": "Po 1 minucie w tle",
+      "bg300": "Po 5 minutach w tle",
+      "lock": "Gdy włączy się blokada aplikacji",
+      "manual": "Tylko gdy zmienię konto",
+      "lockHint": "Tylko gdy blokada aplikacji jest włączona."
+    }
+  },
+  "poll": {
+    "label": "Ankieta",
+    "create": "Ankieta",
+    "createTitle": "Nowa ankieta",
+    "question": "Pytanie",
+    "questionPlaceholder": "Zadaj pytanie",
+    "options": "Odpowiedzi",
+    "option": "Odpowiedź {{n}}",
+    "removeOption": "Usuń odpowiedź",
+    "multi": "Pozwól na kilka odpowiedzi",
+    "visibleHint": "Wszyscy w tym czacie widzą, kto na co głosował.",
+    "send": "Wyślij ankietę",
+    "preview": "Ankieta: {{question}}",
+    "singleHint": "Wybierz jedną",
+    "multiHint": "Wybierz jedną lub więcej",
+    "closed": "Zamknięta",
+    "close": "Zamknij ankietę",
+    "closeConfirm": "Po zamknięciu nikt nie może już głosować. Wyniki zostają.",
+    "vote": "Głosuj",
+    "withdraw": "Wycofaj głos",
+    "voted": "Głosy: {{count}}",
+    "whoVoted": "Kto wybrał {{option}}"
+  },
+  "groupType": {
+    "title": "Typ grupy",
+    "standard": "Standardowa",
+    "standardHint": "Każdy może pisać i zmieniać nazwę, zdjęcie i opis.",
+    "controlled": "Kontrolowana",
+    "controlledHint": "Każdy może pisać; tylko administratorzy zmieniają nazwę, zdjęcie i opis.",
+    "announcements": "Ogłoszenia",
+    "announcementsHint": "Piszą tylko administratorzy. Członkowie czytają i nie mogą reagować ani głosować.",
+    "custom": "Własna",
+    "customHint": "Piszą tylko administratorzy, ale każdy może zmieniać nazwę, zdjęcie i opis.",
+    "addHint": "W każdym typie członków dodają tylko administratorzy. Każdy z linkiem z zaproszeniem może dołączyć."
+  },
+  "groupClone": {
+    "action": "Kopiuj grupę",
+    "hint": "Nowa grupa z tymi samymi członkami i zasadami",
+    "explain": "Nowa grupa z członkami tej grupy i tymi samymi zasadami, z tobą jako administratorem. Wiadomości, zdjęcie i link z zaproszeniem nie są kopiowane.",
+    "name": "Nazwa nowej grupy",
+    "confirm": "Utwórz kopię"
+  },
+  "screenshotNotices": {
+    "label": "Powiadomienia o zrzutach ekranu",
+    "hint": "Czat dowiaduje się, gdy ktoś robi zrzut lub nagrywa ekran, kiedy widać znikające wiadomości. Wykryć to mogą tylko telefony (iPhone, Android 14 lub nowszy), nie komputery. Wiadomości do jednorazowego wyświetlenia są zgłaszane zawsze.",
+    "byAdmins": "Tylko administratorzy mogą to zmienić."
   }
 }

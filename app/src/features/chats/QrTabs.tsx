@@ -4,14 +4,16 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "../../components/Icon";
 import { QrCode } from "../../components/QrCode";
-import { QrScanner } from "../../components/QrScanner";
+import { QrScanner, type ScanSource } from "../../components/QrScanner";
 import { api, parseError } from "../../lib/api";
 import { formatAccountNumber } from "../../lib/format";
+import type { Contact } from "../../lib/types";
 import { shareQr } from "../../lib/share";
 import { errorText, notifyOk, openDirect } from "../../store/actions";
-import { useApp } from "../../store/app";
+import { upsertContact, useApp } from "../../store/app";
 
-function MyCode() {
+/** `scanBack`: the person whose code we just scanned, asked to scan ours in turn. */
+function MyCode({ scanBack, onOpenChat }: { scanBack?: Contact | null; onOpenChat?: () => void }) {
   const { t } = useTranslation();
   const number = useApp((s) => s.details?.account.number ?? "");
   const name = useApp((s) => s.profile?.name ?? "");
@@ -36,6 +38,14 @@ function MyCode() {
   }, []);
   return (
     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 14, padding: "6px 0 2px" }}>
+      {scanBack && (
+        <div className="notice" style={{ width: "100%" }} data-scan-back>
+          <span>
+            <Icon name="scan" size={16} />
+          </span>
+          <span>{t("qr.scanBackHint", { name: scanBack.display_name })}</span>
+        </div>
+      )}
       <div ref={qrRef}>{link ? <QrCode value={link} /> : <Loader my={90} />}</div>
       <div style={{ textAlign: "center" }}>
         {name && <div style={{ fontSize: 16, fontWeight: 700 }}>{name}</div>}
@@ -63,20 +73,56 @@ function MyCode() {
           </button>
         </div>
       )}
+      {scanBack && onOpenChat && (
+        <button type="button" className="btn btn-primary" data-size="sm" style={{ width: "100%" }} onClick={onOpenChat}>
+          {t("qr.openChat")}
+        </button>
+      )}
     </div>
   );
 }
 
-/** Scans or accepts a pasted contact link, adds the contact and opens the chat. */
-function ScanContact({ onDone }: { onDone: () => void }) {
+/** After a scan that verified the contact: offer to show our code so that they verify us too. */
+function ScannedVerified({ contact, onShowMine, onOpenChat }: { contact: Contact; onShowMine: () => void; onOpenChat: () => void }) {
+  const { t } = useTranslation();
+  return (
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 14, padding: "6px 0 2px", textAlign: "center" }} data-scanned-verified>
+      <span className="shield-mark">
+        <Icon name="shield" size={40} />
+      </span>
+      <div style={{ fontSize: 16, fontWeight: 700 }}>{t("qr.scannedVerified", { name: contact.display_name })}</div>
+      <div className="hint" style={{ fontSize: 13.5, maxWidth: 320, lineHeight: 1.45 }}>
+        {t("qr.scanBack", { name: contact.display_name })}
+      </div>
+      <div style={{ display: "flex", gap: 8, width: "100%" }}>
+        <button type="button" className="btn btn-primary" data-size="sm" style={{ flex: 1 }} onClick={onShowMine}>
+          <Icon name="qr" size={16} />
+          {t("qr.showMyCode")}
+        </button>
+        <button type="button" className="btn btn-secondary" data-size="sm" style={{ flex: 1 }} onClick={onOpenChat}>
+          {t("qr.openChat")}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/** Scans or accepts a pasted contact link, adds the contact and opens the chat. A code read
+ *  with the camera whose key matched verifies the contact: `onVerified` then offers our code. */
+function ScanContact({ onDone, onVerified }: { onDone: () => void; onVerified: (c: Contact) => void }) {
   const { t } = useTranslation();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const handle = async (link: string) => {
+  const handle = async (link: string, source: ScanSource) => {
     setBusy(true);
     setError(null);
     try {
-      const c = await api.addContactFromLink({ link });
+      const c = await api.addContactFromLink({ link, source });
+      upsertContact(c);
+      if (source === "camera" && c.verified && c.trust_origin?.kind === "scanned") {
+        onVerified(c);
+        return;
+      }
       onDone();
       await openDirect(c.account_id);
     } catch (e) {
@@ -88,7 +134,7 @@ function ScanContact({ onDone }: { onDone: () => void }) {
   };
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-      <QrScanner onResult={(l) => void handle(l)} busy={busy} />
+      <QrScanner onResult={(l, source) => void handle(l, source)} busy={busy} />
       {error && <div className="error-text" style={{ textAlign: "center" }}>{error}</div>}
     </div>
   );
@@ -97,6 +143,14 @@ function ScanContact({ onDone }: { onDone: () => void }) {
 export function QrTabs({ initial }: { initial: "mine" | "scan" }) {
   const { t } = useTranslation();
   const [tab, setTab] = useState(initial);
+  // The contact whose code we just scanned and verified (mutual scan, step 2).
+  const [scanned, setScanned] = useState<Contact | null>(null);
+  const [showVerified, setShowVerified] = useState(false);
+  const openChat = () => {
+    const id = scanned?.account_id;
+    modals.closeAll();
+    if (id) void openDirect(id);
+  };
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       <div className="seg" role="tablist">
@@ -109,7 +163,26 @@ export function QrTabs({ initial }: { initial: "mine" | "scan" }) {
           {t("qr.scanShort")}
         </button>
       </div>
-      {tab === "mine" ? <MyCode /> : <ScanContact onDone={() => modals.closeAll()} />}
+      {tab === "mine" ? (
+        <MyCode scanBack={scanned} onOpenChat={openChat} />
+      ) : scanned && showVerified ? (
+        <ScannedVerified
+          contact={scanned}
+          onShowMine={() => {
+            setShowVerified(false);
+            setTab("mine");
+          }}
+          onOpenChat={openChat}
+        />
+      ) : (
+        <ScanContact
+          onDone={() => modals.closeAll()}
+          onVerified={(c) => {
+            setScanned(c);
+            setShowVerified(true);
+          }}
+        />
+      )}
     </div>
   );
 }

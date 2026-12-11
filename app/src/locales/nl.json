@@ -58,7 +58,8 @@
     "assistant_bad_url": "Voer een geldig adres in dat begint met https://",
     "not_supported": "Dit is nog niet beschikbaar in deze versie.",
     "invalid": "Controleer wat je hebt ingevuld en probeer het opnieuw.",
-    "keystore_unavailable": "Het wachtwoord kan niet worden onthouden: dit systeem heeft geen sleutelopslagdienst om de sleutel veilig te bewaren. Er is niets opgeslagen."
+    "keystore_unavailable": "Het wachtwoord kan niet worden onthouden: dit systeem heeft geen sleutelopslagdienst om de sleutel veilig te bewaren. Er is niets opgeslagen.",
+    "key_mismatch": "De beveiligingssleutel komt niet overeen met de sleutel die de server voor dit account geeft, dus het contact is niet toegevoegd. Vraag de persoon om je de eigen code persoonlijk te laten zien."
   },
   "connection": {
     "connecting": "Verbinden…",
@@ -139,7 +140,15 @@
     "assistantEscalated": "De assistent vroeg om hulp · {{reason}}",
     "assistantEscalatedNoReason": "De assistent vroeg om hulp",
     "assistantTakenOver": "Je hebt het gesprek overgenomen",
-    "assistantHandedBack": "Je hebt het gesprek aan de assistent overgedragen"
+    "assistantHandedBack": "Je hebt het gesprek aan de assistent overgedragen",
+    "screenshot": "{{actor}} heeft een screenshot gemaakt",
+    "screenshotYou": "Je hebt een screenshot gemaakt",
+    "recording": "{{actor}} heeft het scherm opgenomen",
+    "recordingYou": "Je hebt het scherm opgenomen",
+    "screenshotNoticesOn": "{{actor}} heeft screenshotmeldingen aangezet",
+    "screenshotNoticesOnYou": "Je hebt screenshotmeldingen aangezet",
+    "screenshotNoticesOff": "{{actor}} heeft screenshotmeldingen uitgezet",
+    "screenshotNoticesOffYou": "Je hebt screenshotmeldingen uitgezet"
   },
   "disappearing": {
     "title": "Verdwijnende berichten",
@@ -532,7 +541,10 @@
     "dangerousBody": "“{{name}}” is een programma, script of installatieprogramma. Het openen ervan kan je computer beschadigen. Sla het alleen op als je de afzender vertrouwt en dit bestand verwachtte.",
     "dangerousConfirm": "Toch opslaan",
     "recipient": "De ontvanger",
-    "accountGone": "Dit account bestaat niet meer. Het bericht kan niet worden afgeleverd."
+    "accountGone": "Dit account bestaat niet meer. Het bericht kan niet worden afgeleverd.",
+    "deletedByAdmin": "Verwijderd door een beheerder ({{name}})",
+    "deletedByYouAsAdmin": "Je hebt dit bericht als beheerder verwijderd",
+    "adminDeleteHint": "Als beheerder verwijder je berichten van anderen voor alle leden. Leden met een oudere versie van de app zien ze misschien nog."
   },
   "lightbox": {
     "zoomIn": "Inzoomen",
@@ -552,7 +564,20 @@
     "send": "Locatie verzenden",
     "openInMaps": "Openen in kaarten",
     "showMap": "Kaart tonen",
-    "mapPrivacy": "De kaart wordt geladen via OpenStreetMap, dat daardoor dit gebied en je IP-adres te weten komt."
+    "mapPrivacy": "De kaart wordt via je server geladen, die zo dit gebied en je IP-adres te weten komt, maar niet je account.",
+    "openInMapsHint": "Opent OpenStreetMap.org in je browser: die site komt deze plek en je IP-adres te weten.",
+    "mapUnavailable": "Je server biedt geen kaarten aan.",
+    "live": "Live locatie",
+    "liveUpdated": "Bijgewerkt {{ago}}",
+    "liveUntil": "Tot {{time}}",
+    "liveWaiting": "Wachten op de positie…",
+    "liveEnded": "Live locatie beëindigd",
+    "liveEndedKept": "Live locatie beëindigd · laatste positie",
+    "liveStop": "Delen stoppen",
+    "liveStopKeep": "Stoppen en laatste positie laten staan",
+    "liveBanner": "Je deelt je live locatie met {{name}}",
+    "liveBannerChat": "Je deelt je live locatie in deze chat",
+    "liveOtherDevice": "Gedeeld vanaf een ander apparaat van je"
   },
   "qr": {
     "title": "QR-code",
@@ -577,7 +602,12 @@
     "cameraDenied": "macOS blokkeert de toegang tot de camera. Open Systeeminstellingen → Privacy en beveiliging → Camera en schakel {{appName}} in. Als je de app start met \"pnpm tauri dev\", hoort de machtiging bij de terminal-app waarmee je hem hebt gestart (Terminal, iTerm, VS Code…): schakel die in, sluit de terminal volledig af en open hem opnieuw. Ondertussen kun je scannen vanuit een afbeelding of de link plakken.",
     "noCamera": "Geen camera gevonden. Scan vanuit een afbeelding, plak een schermafbeelding of plak de link.",
     "cameraUnsupported": "De camera is niet beschikbaar in dit venster. Scan vanuit een afbeelding of plak de link.",
-    "pasteImageHint": "Je kunt ook een schermafbeelding van de code plakken (⌘V / Ctrl+V) of hier neerzetten."
+    "pasteImageHint": "Je kunt ook een schermafbeelding van de code plakken (⌘V / Ctrl+V) of hier neerzetten.",
+    "scannedVerified": "{{name}} is geverifieerd",
+    "scanBack": "De beveiligingssleutel in hun code klopt. Laat nu jouw code zien, zodat jij ook op hun telefoon geverifieerd bent.",
+    "showMyCode": "Mijn code tonen",
+    "openChat": "Chat openen",
+    "scanBackHint": "Vraag {{name}} om deze code met de telefoon te scannen."
   },
   "newChat": {
     "title": "Nieuwe chat",
@@ -734,7 +764,7 @@
       "verified": "Geverifieerd",
       "phoneVerified": "Telefoonnummer geverifieerd",
       "discoverable": "Vindbaar via telefoonnummer",
-      "discoverableHint": "Mensen met je nummer in hun contacten kunnen je account vinden.",
+      "discoverableHint": "Uit tot je het aanzet. Aan kunnen mensen die je nummer zoeken of het in hun contacten hebben je vinden. Daarvoor bewaart de server je geverifieerde nummer en de SHA-256-hash ervan.",
       "changePassword": "Wachtwoord wijzigen",
       "passwordChanged": "Wachtwoord gewijzigd",
       "delete": "Mijn account verwijderen",
@@ -815,10 +845,14 @@
       "backupLabel": "Versleutelde back-up van geschiedenis",
       "backupHint": "Bewaart een end-to-end versleutelde kopie van je chats op de server, zodat nieuwe apparaten ze kunnen herstellen. De server kan die niet lezen.",
       "import": "Adresboek importeren",
-      "importHint": "Upload een .vcf- of .csv-bestand om contacten te vinden die hun telefoonnummer vindbaar hebben gemaakt. Telefoonnummers worden gehasht voordat ze worden vergeleken.",
+      "importHint": "Kies een .vcf- of .csv-bestand om de contacten te vinden die hun telefoonnummer vindbaar hebben gemaakt.",
       "importButton": "Bestand kiezen…",
       "importResult": "{{total}} contacten gelezen, {{withPhone}} met een telefoonnummer, {{matched}} gevonden op {{appName}}.",
-      "importPrivacy": "Contacten die niet op {{appName}} zitten, worden niet opgeslagen."
+      "importPrivacy": "Contacten die niet op {{appName}} zitten, worden niet opgeslagen.",
+      "importConfirmTitle": "Deze telefoonnummers met de server controleren?",
+      "importConfirmBody": "Om te zien wie {{appName}} gebruikt, worden de telefoonnummers uit dit adresboek (nooit de namen) als SHA-256-hashes naar de server gestuurd. Zulke hashes verbergen weinig: de server zou elk nummer kunnen vinden door ze allemaal te proberen. Hij vergelijkt ze alleen met de accounts die vindbaar willen zijn en bewaart ze niet. Alleen geldig ogende nummers worden verstuurd, hooguit 3000 per dag.",
+      "importConfirm": "Versturen en controleren",
+      "importUnchecked": "Niet gecontroleerd (limiet bereikt): {{count}} nummers."
     },
     "appearance": {
       "title": "Weergave",
@@ -1460,7 +1494,19 @@
     "tapToListen": "Tik om één keer te luisteren",
     "voiceHint": "Dit spraakbericht wordt maar één keer afgespeeld en verdwijnt wanneer het afgelopen is of je het sluit",
     "voiceToggle": "Eenmalige weergave",
-    "voiceToggleOn": "Eenmalige weergave staat aan: de ontvanger kan dit spraakbericht maar één keer beluisteren"
+    "voiceToggleOn": "Eenmalige weergave staat aan: de ontvanger kan dit spraakbericht maar één keer beluisteren",
+    "text": "Eenmalig te bekijken bericht",
+    "viewText": "Bericht bekijken",
+    "textHint": "Dit bericht verdwijnt als je het sluit",
+    "disappearsIn": "Verdwijnt over {{seconds}} s",
+    "visibleForHint": "Na openen {{seconds}} s zichtbaar",
+    "composeTitle": "Eenmalig te bekijken bericht",
+    "composePlaceholder": "Schrijf een bericht dat maar één keer geopend kan worden",
+    "visibleLabel": "Zichtbaar na openen",
+    "untilClosed": "Tot sluiten",
+    "seconds": "{{n}} s",
+    "minutes": "{{n}} min",
+    "composeHint": "De ontvanger kan het één keer openen; daarna wordt het van al diens apparaten gewist. Het kan niet worden gekopieerd, doorgestuurd of bewaard, en telefoons die het kunnen zien melden een screenshot. Een foto van het scherm of een aangepaste app kan het toch bewaren: stuur alleen wat bewaard mag worden."
   },
   "profiles": {
     "title": "Accounts op deze computer",
@@ -2095,5 +2141,92 @@
   "agent": {
     "stop": "Stoppen",
     "working": "Bezig…"
+  },
+  "trust": {
+    "scanned": "Persoonlijk geverifieerd: je hebt hun code gescand en de sleutel klopt.",
+    "compared": "Geverifieerd: jullie hebben de veiligheidsnummers vergeleken.",
+    "introduced": "Voorgesteld door {{name}}: de sleutel komt overeen met die van {{name}}. Niet persoonlijk geverifieerd.",
+    "server": "Sleutel alleen van de server, niet persoonlijk geverifieerd."
+  },
+  "guard": {
+    "title": "Bescherming onder druk",
+    "duress": "Noodwachtwoord",
+    "duressHint": "Een tweede wachtwoord dat de app opent en ongemerkt de verborgen accounts wist. Of er een is ingesteld, wordt hier nooit getoond.",
+    "duressLead": "Typ het in plaats van je wachtwoord op het vergrendelscherm of het startscherm. Op het vergrendelscherm ontgrendelt het de app zoals gewoonlijk. Op het startscherm opent het een account alleen als dat al open is in deze sessie of zijn wachtwoord onthoudt; anders reageert het als op een verkeerd wachtwoord. Hoe dan ook worden de verborgen accounts op dit apparaat en de verdwijnende en eenmalig te bekijken berichten van het account dat opent definitief gewist, zonder enig teken. De accounts zelf zijn te herstellen met hun 24 woorden. Het helpt niet tegen iemand die de opslag van het apparaat al heeft gekopieerd.",
+    "accountPassword": "Het wachtwoord van je account",
+    "duressNew": "Noodwachtwoord",
+    "duressRepeat": "Herhaal het noodwachtwoord",
+    "duressMismatch": "De twee noodwachtwoorden verschillen.",
+    "duressShort": "Gebruik minstens 4 tekens.",
+    "duressSame": "Het moet verschillen van je accountwachtwoord.",
+    "duressRemove": "Noodwachtwoord verwijderen",
+    "duressSaved": "Noodwachtwoord opgeslagen",
+    "duressRemoved": "Noodwachtwoord verwijderd",
+    "attempts": "Wissen na verkeerde wachtwoorden",
+    "attemptsOff": "Uit",
+    "attemptsN": "Na {{count}} verkeerde wachtwoorden op rij",
+    "attemptsLead": "Telt verkeerde wachtwoorden op het startscherm en het vergrendelscherm, ook na een herstart van de app; het juiste wachtwoord zet de telling terug. Wat gewist is, komt op dit apparaat niet terug; de accounts zelf zijn te herstellen met hun 24 woorden.",
+    "attemptsWhat": "Wat er gewist wordt",
+    "scopeHidden": "De verborgen accounts",
+    "scopeHiddenHint": "En de verdwijnende en eenmalig te bekijken berichten van het open account.",
+    "scopeAll": "Alle accounts op dit apparaat",
+    "scopeAllHint": "Al hun berichten, contacten en bestanden op dit apparaat.",
+    "hiddenClose": "Dit verborgen account sluiten",
+    "hiddenCloseHint": "Wanneer het vanzelf naar het startscherm teruggaat.",
+    "hc": {
+      "bg0": "Zodra de app naar de achtergrond gaat",
+      "bg60": "Na 1 minuut op de achtergrond",
+      "bg300": "Na 5 minuten op de achtergrond",
+      "lock": "Wanneer de app-vergrendeling ingaat",
+      "manual": "Alleen als ik van account wissel",
+      "lockHint": "Alleen als de app-vergrendeling aan staat."
+    }
+  },
+  "poll": {
+    "label": "Peiling",
+    "create": "Peiling",
+    "createTitle": "Nieuwe peiling",
+    "question": "Vraag",
+    "questionPlaceholder": "Stel een vraag",
+    "options": "Opties",
+    "option": "Optie {{n}}",
+    "removeOption": "Optie verwijderen",
+    "multi": "Meerdere antwoorden toestaan",
+    "visibleHint": "Iedereen in deze chat ziet wie wat heeft gestemd.",
+    "send": "Peiling versturen",
+    "preview": "Peiling: {{question}}",
+    "singleHint": "Kies er één",
+    "multiHint": "Kies er één of meer",
+    "closed": "Gesloten",
+    "close": "Peiling sluiten",
+    "closeConfirm": "Na het sluiten kan niemand meer stemmen. De uitslag blijft.",
+    "vote": "Stemmen",
+    "withdraw": "Stem intrekken",
+    "voted": "Stemmen: {{count}}",
+    "whoVoted": "Wie {{option}} koos"
+  },
+  "groupType": {
+    "title": "Groepstype",
+    "standard": "Standaard",
+    "standardHint": "Iedereen kan schrijven en de naam, foto en beschrijving wijzigen.",
+    "controlled": "Beheerd",
+    "controlledHint": "Iedereen kan schrijven; alleen beheerders wijzigen de naam, foto en beschrijving.",
+    "announcements": "Mededelingen",
+    "announcementsHint": "Alleen beheerders schrijven. Leden lezen en kunnen niet reageren of stemmen.",
+    "custom": "Aangepast",
+    "customHint": "Alleen beheerders schrijven, maar iedereen kan de naam, foto en beschrijving wijzigen.",
+    "addHint": "In elk type voegen alleen beheerders leden toe. Wie de uitnodigingslink heeft, kan meedoen."
+  },
+  "groupClone": {
+    "action": "Groep kopiëren",
+    "hint": "Een nieuwe groep met dezelfde leden en regels",
+    "explain": "Een nieuwe groep met de leden van deze groep en dezelfde regels, met jou als beheerder. Berichten, foto en uitnodigingslink worden niet gekopieerd.",
+    "name": "Naam van de nieuwe groep",
+    "confirm": "Kopie maken"
+  },
+  "screenshotNotices": {
+    "label": "Screenshotmeldingen",
+    "hint": "De chat hoort het als iemand een screenshot maakt of het scherm opneemt terwijl verdwijnende berichten te zien zijn. Alleen telefoons kunnen dat zien (iPhone, Android 14 of nieuwer), computers niet. Eenmalig te bekijken berichten worden altijd gemeld.",
+    "byAdmins": "Alleen beheerders kunnen dit wijzigen."
   }
 }

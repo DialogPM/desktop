@@ -16,6 +16,7 @@ import { isRequest } from "./requestActions";
 import { JoinRequestsBanner } from "../groups/InviteDialogs";
 import { GroupCallBanner } from "../calls/GroupCallScreen";
 import { ConferenceBanner } from "../conferences/Conferences";
+import { LiveLocationChatBanner } from "./LiveLocation";
 import { SelectionBar } from "./SelectionBar";
 import { isImageFile, isVideoFile } from "./outgoingMedia";
 import { useComposerImages, useSendMedia } from "./uiStore";
@@ -73,6 +74,7 @@ export function ConversationView({ conversationId }: { conversationId: string })
     <div className="conversation">
       {selecting ? <SelectionBar conversationId={conv.id} /> : <ChatHeader conv={conv} />}
       <PinnedBar conv={conv} />
+      <LiveLocationChatBanner conversationId={conv.id} />
       {conv.kind === "group" && !conv.left && <ConferenceBanner conversationId={conv.id} />}
       {conv.kind === "group" && !conv.left && <GroupCallBanner conversationId={conv.id} />}
       {conv.kind === "group" && !conv.left && <JoinRequestsBanner conversationId={conv.id} />}

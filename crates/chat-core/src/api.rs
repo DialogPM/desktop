@@ -20,6 +20,9 @@ pub struct ApiClient {
     /// Separate connection pool for anonymous (sealed sender) requests, so they never share a
     /// connection with requests that carry our token.
     sealed_http: reqwest::Client,
+    /// Separate connection pool for map tiles (`map_tile`): anonymous, never on a connection
+    /// that carried our token.
+    tiles_http: reqwest::Client,
     token: Option<String>,
 }
 
@@ -113,6 +116,17 @@ pub struct ServerInfoDto {
     /// servers without an admin API.
     #[serde(default)]
     pub operator_keys: Vec<String>,
+    /// Map tiles through the server (GET /v1/tiles/...); absent when the server has none.
+    #[serde(default)]
+    pub tiles: Option<TilesInfoDto>,
+}
+
+/// The `tiles` key of /v1/info.
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
+pub struct TilesInfoDto {
+    pub max_zoom: u8,
+    #[serde(default)]
+    pub attribution: String,
 }
 
 /// One platform's entry of `client_versions`: versions "major.minor.patch".
@@ -452,7 +466,7 @@ impl ApiClient {
                 .build()
                 .expect("http client")
         };
-        Self { base: base.trim_end_matches('/').to_string(), http: build(), sealed_http: build(), token }
+        Self { base: base.trim_end_matches('/').to_string(), http: build(), sealed_http: build(), tiles_http: build(), token }
     }
 
     pub fn token(&self) -> Option<&str> {
@@ -460,7 +474,7 @@ impl ApiClient {
     }
 
     pub fn with_token(&self, token: String) -> Self {
-        Self { base: self.base.clone(), http: self.http.clone(), sealed_http: self.sealed_http.clone(), token: Some(token) }
+        Self { base: self.base.clone(), http: self.http.clone(), sealed_http: self.sealed_http.clone(), tiles_http: self.tiles_http.clone(), token: Some(token) }
     }
 
     fn url(&self, path: &str) -> String {
@@ -555,6 +569,27 @@ impl ApiClient {
 
     pub async fn info(&self) -> Result<ServerInfoDto> {
         self.get("/v1/info").await
+    }
+
+    /// One map tile (PNG) through the server's tile cache (engine/maps.rs): anonymous (no
+    /// token, a connection pool of its own), at most 1 MiB.
+    pub async fn map_tile(&self, z: u8, x: u32, y: u32) -> Result<Vec<u8>> {
+        use futures_util::StreamExt;
+        let resp = self.tiles_http.get(self.url(&format!("/v1/tiles/{z}/{x}/{y}.png"))).send().await.map_err(ApiErrorOrNet::from)?;
+        let status = resp.status();
+        if !status.is_success() {
+            return Err(CoreError::new(if status == StatusCode::NOT_FOUND { ErrorCode::NotFound } else { ErrorCode::Network }, format!("tile: HTTP {}", status.as_u16())));
+        }
+        let mut stream = resp.bytes_stream();
+        let mut buf = Vec::new();
+        while let Some(chunk) = stream.next().await {
+            let chunk = chunk.map_err(ApiErrorOrNet::from)?;
+            if buf.len() + chunk.len() > 1 << 20 {
+                return Err(CoreError::internal("tile too large"));
+            }
+            buf.extend_from_slice(&chunk);
+        }
+        Ok(buf)
     }
 
     /// Anonymous request authorized by the recipient's unidentified access key.

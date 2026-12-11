@@ -10,6 +10,7 @@ import { formatListTime, isMuted } from "../../lib/format";
 import { useLocale, useLongPress } from "../../lib/hooks";
 import { previewText, systemText } from "../../lib/messageText";
 import { promptPreview } from "../prompts/promptText";
+import { pollPreview } from "../polls/pollText";
 import type { Conversation } from "../../lib/types";
 import { openConversation } from "../../store/actions";
 import { useApp } from "../../store/app";
@@ -72,6 +73,8 @@ export const ChatListItem = memo(function ChatListItem({ conv, active }: { conv:
             : t("assistant.label")
           : last.prompt
             ? promptPreview(last.text, t)
+            : last.poll
+              ? pollPreview(last.text, t)
             : previewText(last.kind, last.text, t, lastViewOnce ? "view_once" : last.media_expired ? "expired" : null);
     const prefix =
       conv.kind === "group" && !last.deleted && last.kind !== "system" && !last.outgoing && last.sender_name

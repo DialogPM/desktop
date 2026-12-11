@@ -45,6 +45,8 @@ export function previewText(kind: MessageKind, raw: string | null, t: TFunction,
   // View-once media: "View-once photo", "Voice message · view once" (never a caption: view-once messages have no text).
   if (viewOnce && (kind === "image" || kind === "video" || kind === "voice"))
     return t(kind === "voice" ? "viewOnce.voice" : kind === "video" ? "viewOnce.video" : "viewOnce.photo");
+  // View-once text: never its text (the core does not hand it out anyway).
+  if (viewOnce && kind === "text") return t("viewOnce.text");
   // Previews and notifications show the text without formatting markers.
   const text = raw ? cachedPlainText(raw) : raw;
   if (kind === "text") return text ?? "";
@@ -128,6 +130,14 @@ export function systemText(s: SystemEvent, t: TFunction): string {
         ? t(you ? "system.disappearingOnYou" : "system.disappearingOn", { actor, duration: disappearingLabel(secs, t) })
         : t(you ? "system.disappearingOffYou" : "system.disappearingOff", { actor });
     }
+    case "screen_captured":
+      return s.value === "recording"
+        ? t(you ? "system.recordingYou" : "system.recording", { actor })
+        : t(you ? "system.screenshotYou" : "system.screenshot", { actor });
+    case "screenshot_notices_changed":
+      return s.value === "off"
+        ? t(you ? "system.screenshotNoticesOffYou" : "system.screenshotNoticesOff", { actor })
+        : t(you ? "system.screenshotNoticesOnYou" : "system.screenshotNoticesOn", { actor });
     case "identity_changed":
       return t("system.identityChanged", { actor });
     case "contact_joined":

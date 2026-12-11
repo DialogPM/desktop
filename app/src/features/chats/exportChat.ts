@@ -2,6 +2,7 @@
 // date, the time, the sender and what the conversation shows for that message.
 // The core writes it to the file the user chose and adds the media (engine/export.rs).
 
+import { pollPreview } from "../polls/pollText";
 import type { TFunction } from "i18next";
 import { BRAND_NAME } from "../../brand";
 import { formatAccountNumber } from "../../lib/format";
@@ -112,6 +113,8 @@ export function buildTranscript(
       parts.push(`> ${who}: ${oneLine(q.text || kindLabel(q.kind, t))}`);
     }
     if (m.forwarded) parts.push(`(${t("message.forwarded")})`);
+    // A view-once text: its placeholder, never its text (the core never hands it out here).
+    if (m.view_once && m.attachments.length === 0) parts.push(`[${t("viewOnce.text")}]`);
     for (const a of m.attachments) {
       const kind = attachmentKind(m, a);
       if (m.view_once) {
@@ -140,7 +143,12 @@ export function buildTranscript(
       parts.push(`[${t("kinds.location")}: ${place ? `${place}, ` : ""}${m.location.lat}, ${m.location.lng}]`);
     }
     for (const c of m.contacts) parts.push(`[${t("kinds.contact")}: ${c.name}, ${formatAccountNumber(c.number)}]`);
-    if (m.text) parts.push(m.edited_at ? `${m.text} (${t("message.edited")})` : m.text);
+    if (m.poll) {
+      // A poll: its question and each option with the votes it had when exported.
+      const p = m.poll;
+      parts.push(`${pollPreview(p.question, t)}${p.closed ? ` (${t("poll.closed")})` : ""}`);
+      p.options.forEach((o, i) => parts.push(`${i + 1}. ${o.label}: ${o.votes}`));
+    } else if (m.text) parts.push(m.edited_at ? `${m.text} (${t("message.edited")})` : m.text);
     lines.push(`${at} ${sender}: ${parts.join("\n")}`);
   }
 

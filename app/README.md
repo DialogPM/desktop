@@ -110,7 +110,7 @@ src/
 - **Local files** (avatars, attachments) are shown with `convertFileSrc`, so the asset protocol must be enabled and scoped to the app data directory.
 - **Drag & drop** uses HTML5 drag events (Mantine Dropzone), so the window needs `dragDropEnabled: false` in `tauri.conf.json`. Otherwise Tauri intercepts file drops.
 - **Voice notes** are recorded with `MediaRecorder` (`audio/ogg;codecs=opus` when available, otherwise `audio/webm`). **QR scanning** uses `getUserMedia`. On macOS and mobile the usual microphone and camera usage descriptions are needed.
-- **Map tiles** come from `tile.openstreetmap.org`. If a CSP is configured, allow it in `img-src`.
+- **Map tiles** come through the account's own server (`map_tile`, docs/API.md "Map tiles"), as `blob:` images: no tile host belongs in the CSP.
 - **Message lists:** `getMessages` is called with `limit: 40`, and with `before = oldest sent_at` for upward pagination. `message` events are upserted by id.
 
 ## Screenshots

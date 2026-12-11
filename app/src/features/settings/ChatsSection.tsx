@@ -1,3 +1,5 @@
+import { Text } from "@mantine/core";
+import { modals } from "@mantine/modals";
 import { IconAddressBook } from "@tabler/icons-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -9,6 +11,29 @@ import type { ContactImportResult } from "../../lib/types";
 import { attempt, reloadContacts } from "../../store/actions";
 import { setApp, useApp } from "../../store/app";
 import { WipeAllCard } from "./WipeAllCard";
+import i18n from "../../i18n";
+
+/**
+ * Asked at the moment of an address book import, before anything leaves the device: what is
+ * sent (hashes of the phone numbers, never names) and what the server could learn from it.
+ */
+export function confirmContactImport(): Promise<boolean> {
+  const t = i18n.t.bind(i18n);
+  return new Promise((resolve) => {
+    modals.openConfirmModal({
+      title: t("settings.chats.importConfirmTitle"),
+      children: (
+        <Text size="sm" c="dimmed" style={{ whiteSpace: "pre-line" }}>
+          {t("settings.chats.importConfirmBody")}
+        </Text>
+      ),
+      labels: { confirm: t("settings.chats.importConfirm"), cancel: t("common.cancel") },
+      onConfirm: () => resolve(true),
+      onCancel: () => resolve(false),
+      onClose: () => resolve(false),
+    });
+  });
+}
 
 export function ChatsSection() {
   const { t } = useTranslation();
@@ -27,6 +52,7 @@ export function ChatsSection() {
   const importBook = async () => {
     const [f] = await pickFiles({ kind: "contacts" });
     if (!f) return;
+    if (!(await confirmContactImport())) return;
     setBusy(true);
     setResult(null);
     const res = await attempt(() => api.importContacts({ path: pickedPath(f) }));
@@ -60,7 +86,10 @@ export function ChatsSection() {
               <span>
                 <Icon name="okcircle" size={16} />
               </span>
-              <span style={{ color: "var(--ink)" }}>{t("settings.chats.importResult", { total: result.total, withPhone: result.with_phone, matched: result.matched })}</span>
+              <span style={{ color: "var(--ink)" }}>
+                {t("settings.chats.importResult", { total: result.total, withPhone: result.with_phone, matched: result.matched })}
+                {result.unchecked > 0 && ` ${t("settings.chats.importUnchecked", { count: result.unchecked })}`}
+              </span>
             </div>
           )}
           <div className="hint">{t("settings.chats.importPrivacy")}</div>

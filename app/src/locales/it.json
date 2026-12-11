@@ -58,7 +58,8 @@
     "assistant_bad_url": "Inserisci un indirizzo valido che inizi con https://",
     "not_supported": "Non è ancora disponibile in questa versione.",
     "invalid": "Controlla i dati inseriti e riprova.",
-    "keystore_unavailable": "Impossibile ricordare la password: questo sistema non ha un servizio di archiviazione delle chiavi in cui conservare la chiave in sicurezza. Non è stato salvato nulla."
+    "keystore_unavailable": "Impossibile ricordare la password: questo sistema non ha un servizio di archiviazione delle chiavi in cui conservare la chiave in sicurezza. Non è stato salvato nulla.",
+    "key_mismatch": "La chiave di sicurezza non corrisponde a quella che il server fornisce per questo account, quindi il contatto non è stato aggiunto. Chiedi alla persona di mostrarti il suo codice, di persona."
   },
   "connection": {
     "connecting": "Connessione in corso…",
@@ -141,7 +142,15 @@
     "assistantEscalated": "L'assistente ha chiesto aiuto · {{reason}}",
     "assistantEscalatedNoReason": "L'assistente ha chiesto aiuto",
     "assistantTakenOver": "Hai preso in carico la conversazione",
-    "assistantHandedBack": "Hai passato la conversazione all'assistente"
+    "assistantHandedBack": "Hai passato la conversazione all'assistente",
+    "screenshot": "{{actor}} ha fatto uno screenshot",
+    "screenshotYou": "Hai fatto uno screenshot",
+    "recording": "{{actor}} ha registrato lo schermo",
+    "recordingYou": "Hai registrato lo schermo",
+    "screenshotNoticesOn": "{{actor}} ha attivato gli avvisi di screenshot",
+    "screenshotNoticesOnYou": "Hai attivato gli avvisi di screenshot",
+    "screenshotNoticesOff": "{{actor}} ha disattivato gli avvisi di screenshot",
+    "screenshotNoticesOffYou": "Hai disattivato gli avvisi di screenshot"
   },
   "disappearing": {
     "title": "Messaggi effimeri",
@@ -539,7 +548,10 @@
     "dangerousBody": "“{{name}}” è un programma, uno script o un installer. Aprirlo può danneggiare il computer. Salvalo solo se ti fidi del mittente e ti aspettavi questo file.",
     "dangerousConfirm": "Salva comunque",
     "recipient": "Il destinatario",
-    "accountGone": "Questo account non esiste più. Il messaggio non può essere consegnato."
+    "accountGone": "Questo account non esiste più. Il messaggio non può essere consegnato.",
+    "deletedByAdmin": "Eliminato da un admin ({{name}})",
+    "deletedByYouAsAdmin": "Hai eliminato questo messaggio come admin",
+    "adminDeleteHint": "Come admin, elimini i messaggi degli altri per tutti i membri. Chi ha una versione vecchia dell'app potrebbe ancora vederli."
   },
   "lightbox": {
     "zoomIn": "Ingrandisci",
@@ -559,7 +571,20 @@
     "send": "Invia posizione",
     "openInMaps": "Apri nelle mappe",
     "showMap": "Mostra mappa",
-    "mapPrivacy": "La mappa viene caricata da OpenStreetMap, che così conosce la zona e il tuo indirizzo IP."
+    "mapPrivacy": "La mappa viene caricata tramite il tuo server, che così conosce questa zona e il tuo indirizzo IP, ma non il tuo account.",
+    "openInMapsHint": "Apre OpenStreetMap.org nel browser: quel sito viene a sapere questo luogo e il tuo indirizzo IP.",
+    "mapUnavailable": "Il tuo server non offre mappe.",
+    "live": "Posizione in tempo reale",
+    "liveUpdated": "Aggiornata {{ago}}",
+    "liveUntil": "Fino alle {{time}}",
+    "liveWaiting": "In attesa della posizione…",
+    "liveEnded": "Posizione in tempo reale terminata",
+    "liveEndedKept": "Posizione in tempo reale terminata · ultima posizione",
+    "liveStop": "Interrompi la condivisione",
+    "liveStopKeep": "Interrompi e lascia l'ultima posizione",
+    "liveBanner": "Stai condividendo la tua posizione in tempo reale con {{name}}",
+    "liveBannerChat": "Stai condividendo la tua posizione in tempo reale in questa chat",
+    "liveOtherDevice": "Condivisa da un altro tuo dispositivo"
   },
   "qr": {
     "title": "Codice QR",
@@ -584,7 +609,12 @@
     "cameraDenied": "macOS blocca l'accesso alla fotocamera. Apri Impostazioni di Sistema → Privacy e sicurezza → Fotocamera e attiva {{appName}}. Se la avvii con \"pnpm tauri dev\", il permesso appartiene all'app del terminale da cui l'hai avviata (Terminale, iTerm, VS Code…): attiva quella, poi chiudi del tutto e riapri il terminale. Nel frattempo puoi scansionare da un'immagine o incollare il link.",
     "noCamera": "Nessuna fotocamera trovata. Scansiona da un'immagine, incolla uno screenshot o incolla il link.",
     "cameraUnsupported": "La fotocamera non è disponibile in questa finestra. Scansiona da un'immagine o incolla il link.",
-    "pasteImageHint": "Puoi anche incollare uno screenshot del codice (⌘V / Ctrl+V) o trascinarlo qui."
+    "pasteImageHint": "Puoi anche incollare uno screenshot del codice (⌘V / Ctrl+V) o trascinarlo qui.",
+    "scannedVerified": "{{name}} è verificato",
+    "scanBack": "La chiave di sicurezza nel suo codice corrisponde. Mostragli ora il tuo codice, così sarai verificato anche sul suo telefono.",
+    "showMyCode": "Mostra il mio codice",
+    "openChat": "Apri chat",
+    "scanBackHint": "Chiedi a {{name}} di scansionare questo codice con il telefono."
   },
   "newChat": {
     "title": "Nuova chat",
@@ -745,7 +775,7 @@
       "verified": "Verificato",
       "phoneVerified": "Numero di telefono verificato",
       "discoverable": "Trovabile tramite numero di telefono",
-      "discoverableHint": "Chi ha il tuo numero tra i contatti può trovare il tuo account.",
+      "discoverableHint": "Disattivato finché non lo attivi. Se attivo, chi cerca il tuo numero o lo ha in rubrica può trovarti. Per farlo, il server conserva il tuo numero verificato e il suo hash SHA-256.",
       "changePassword": "Cambia password",
       "passwordChanged": "Password cambiata",
       "delete": "Elimina il mio account",
@@ -827,10 +857,14 @@
       "backupLabel": "Backup crittografato della cronologia",
       "backupHint": "Conserva sul server una copia crittografata end-to-end delle chat, così i nuovi dispositivi possono ripristinarle. Il server non può leggerla.",
       "import": "Importa rubrica",
-      "importHint": "Carica un file .vcf o .csv per trovare i contatti che hanno reso trovabile il proprio numero. I numeri vengono trasformati in hash prima del confronto.",
+      "importHint": "Scegli un file .vcf o .csv per trovare i contatti che hanno reso trovabile il proprio numero di telefono.",
       "importButton": "Scegli file…",
       "importResult": "{{total}} contatti letti, {{withPhone}} con numero di telefono, {{matched}} trovati su {{appName}}.",
-      "importPrivacy": "I contatti che non usano {{appName}} non vengono memorizzati."
+      "importPrivacy": "I contatti che non usano {{appName}} non vengono memorizzati.",
+      "importConfirmTitle": "Verificare questi numeri di telefono con il server?",
+      "importConfirmBody": "Per scoprire chi usa {{appName}}, i numeri di telefono di questa rubrica (mai i nomi) vengono inviati al server come hash SHA-256. Questi hash nascondono poco: il server potrebbe risalire a ogni numero provandoli tutti. Li confronta solo con gli account che hanno scelto di essere trovabili e non li conserva. Si inviano solo i numeri che sembrano validi, al massimo 3000 al giorno.",
+      "importConfirm": "Invia e verifica",
+      "importUnchecked": "Non verificati (limite raggiunto): {{count}} numeri."
     },
     "appearance": {
       "title": "Aspetto",
@@ -1472,7 +1506,19 @@
     "tapToListen": "Tocca per ascoltare una volta",
     "voiceHint": "Questo messaggio vocale si riproduce una sola volta e scompare quando finisce o lo chiudi",
     "voiceToggle": "Visualizza una volta",
-    "voiceToggleOn": "Visualizza una volta attivo: il destinatario può ascoltare questo messaggio vocale una sola volta"
+    "voiceToggleOn": "Visualizza una volta attivo: il destinatario può ascoltare questo messaggio vocale una sola volta",
+    "text": "Messaggio da vedere una volta",
+    "viewText": "Vedi messaggio",
+    "textHint": "Il messaggio scompare quando lo chiudi",
+    "disappearsIn": "Scompare tra {{seconds}} s",
+    "visibleForHint": "Visibile per {{seconds}} s dopo l'apertura",
+    "composeTitle": "Messaggio da vedere una volta",
+    "composePlaceholder": "Scrivi un messaggio che si può aprire una sola volta",
+    "visibleLabel": "Visibile dopo l'apertura",
+    "untilClosed": "Fino alla chiusura",
+    "seconds": "{{n}} s",
+    "minutes": "{{n}} min",
+    "composeHint": "Può aprirlo una sola volta; poi viene cancellato da tutti i suoi dispositivi. Non si può copiare, inoltrare o salvare, e i telefoni che possono rilevarlo segnalano uno screenshot. Una foto dello schermo o un'app modificata possono comunque conservarlo: invia solo ciò che accetteresti venga conservato."
   },
   "profiles": {
     "title": "Account su questo computer",
@@ -2116,5 +2162,92 @@
   "agent": {
     "stop": "Ferma",
     "working": "Al lavoro…"
+  },
+  "trust": {
+    "scanned": "Verificato di persona: hai scansionato il suo codice e la chiave corrisponde.",
+    "compared": "Verificato: avete confrontato i numeri di sicurezza.",
+    "introduced": "Presentato da {{name}}: la chiave corrisponde a quella che ha {{name}}. Non verificato di persona.",
+    "server": "Chiave solo dal server, non verificata di persona."
+  },
+  "guard": {
+    "title": "Protezione sotto pressione",
+    "duress": "Password di emergenza",
+    "duressHint": "Una seconda password che apre l'app e cancella in silenzio gli account nascosti. Qui non viene mai mostrato se è impostata.",
+    "duressLead": "Digitala al posto della tua password nella schermata di blocco o in quella iniziale. Nella schermata di blocco sblocca l'app come al solito. Nella schermata iniziale apre un account solo se è già aperto in questa sessione o ricorda la sua password; altrimenti risponde come a una password errata. In ogni caso, gli account nascosti su questo dispositivo e i messaggi effimeri e visualizzabili una volta dell'account che si apre vengono cancellati per sempre, senza alcun segno. Gli account stessi si possono ripristinare con le loro 24 parole. Non protegge da chi ha già copiato la memoria del dispositivo.",
+    "accountPassword": "La password del tuo account",
+    "duressNew": "Password di emergenza",
+    "duressRepeat": "Ripeti la password di emergenza",
+    "duressMismatch": "Le due password di emergenza sono diverse.",
+    "duressShort": "Usa almeno 4 caratteri.",
+    "duressSame": "Deve essere diversa dalla password dell'account.",
+    "duressRemove": "Rimuovi password di emergenza",
+    "duressSaved": "Password di emergenza salvata",
+    "duressRemoved": "Password di emergenza rimossa",
+    "attempts": "Cancella dopo password errate",
+    "attemptsOff": "Disattivato",
+    "attemptsN": "Dopo {{count}} password errate di fila",
+    "attemptsLead": "Conta le password errate digitate nella schermata iniziale e in quella di blocco, anche dopo il riavvio dell'app; la password giusta azzera il conteggio. Ciò che viene cancellato non può essere recuperato su questo dispositivo; gli account stessi si possono ripristinare con le loro 24 parole.",
+    "attemptsWhat": "Cosa viene cancellato",
+    "scopeHidden": "Gli account nascosti",
+    "scopeHiddenHint": "E i messaggi effimeri e visualizzabili una volta dell'account aperto.",
+    "scopeAll": "Tutti gli account su questo dispositivo",
+    "scopeAllHint": "Tutti i loro messaggi, contatti e file su questo dispositivo.",
+    "hiddenClose": "Chiudi questo account nascosto",
+    "hiddenCloseHint": "Quando torna da solo alla schermata iniziale.",
+    "hc": {
+      "bg0": "Appena l'app passa in background",
+      "bg60": "Dopo 1 minuto in background",
+      "bg300": "Dopo 5 minuti in background",
+      "lock": "Quando si attiva il blocco dell'app",
+      "manual": "Solo quando cambio account",
+      "lockHint": "Solo se il blocco dell'app è attivo."
+    }
+  },
+  "poll": {
+    "label": "Sondaggio",
+    "create": "Sondaggio",
+    "createTitle": "Nuovo sondaggio",
+    "question": "Domanda",
+    "questionPlaceholder": "Fai una domanda",
+    "options": "Opzioni",
+    "option": "Opzione {{n}}",
+    "removeOption": "Rimuovi opzione",
+    "multi": "Consenti più risposte",
+    "visibleHint": "Tutti in questa chat vedono chi ha votato cosa.",
+    "send": "Invia sondaggio",
+    "preview": "Sondaggio: {{question}}",
+    "singleHint": "Scegline una",
+    "multiHint": "Scegline una o più",
+    "closed": "Chiuso",
+    "close": "Chiudi sondaggio",
+    "closeConfirm": "Dopo la chiusura nessuno può più votare. I risultati restano.",
+    "vote": "Vota",
+    "withdraw": "Ritira il voto",
+    "voted": "Voti: {{count}}",
+    "whoVoted": "Chi ha scelto {{option}}"
+  },
+  "groupType": {
+    "title": "Tipo di gruppo",
+    "standard": "Standard",
+    "standardHint": "Tutti possono scrivere e cambiare nome, foto e descrizione.",
+    "controlled": "Controllato",
+    "controlledHint": "Tutti possono scrivere; solo gli admin cambiano nome, foto e descrizione.",
+    "announcements": "Annunci",
+    "announcementsHint": "Scrivono solo gli admin. I membri leggono e non possono reagire né votare.",
+    "custom": "Personalizzato",
+    "customHint": "Scrivono solo gli admin, ma tutti possono cambiare nome, foto e descrizione.",
+    "addHint": "In ogni tipo solo gli admin aggiungono membri. Chiunque abbia il link d'invito può entrare."
+  },
+  "groupClone": {
+    "action": "Copia gruppo",
+    "hint": "Un nuovo gruppo con gli stessi membri e regole",
+    "explain": "Un nuovo gruppo con i membri di questo e le stesse regole, con te come admin. Messaggi, foto e link d'invito non vengono copiati.",
+    "name": "Nome del nuovo gruppo",
+    "confirm": "Crea copia"
+  },
+  "screenshotNotices": {
+    "label": "Avvisi di screenshot",
+    "hint": "La chat viene avvisata quando qualcuno fa uno screenshot o registra lo schermo mentre sono mostrati messaggi a scomparsa. Solo i telefoni possono rilevarlo (iPhone, Android 14 o successivo), non i computer. I messaggi da vedere una volta sono sempre segnalati.",
+    "byAdmins": "Solo gli amministratori possono cambiarlo."
   }
 }

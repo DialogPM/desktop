@@ -9,6 +9,13 @@
 // A voice note plays once in the same overlay: from a blob: URL (never a decrypted file),
 // pause allowed but no seeking, and the player closes (so the core erases the file) when
 // playback ends, when the user closes it or when the window is hidden, whichever comes first.
+//
+// A view-once text is shown in the same overlay. With a "visible for" time (text or media) a
+// countdown runs in the header and the viewer closes when it is up.
+//
+// Desktop systems give no reliable signal of a screenshot or a screen recording, so nothing
+// is reported to the chat from here (engine/screen_capture.rs); the window protection above is
+// what there is.
 
 import { Portal } from "@mantine/core";
 import { useEffect, useRef, useState } from "react";
@@ -23,7 +30,7 @@ import { Waveform } from "./VoicePlayer";
 
 /** Mounted once (MainLayout). */
 export function ViewOnceViewer() {
-  const shown = useViewOnce((s) => !!s.src);
+  const shown = useViewOnce((s) => !!s.src || s.text !== null);
   if (!shown) return null;
   return <ViewOnceViewerInner />;
 }
@@ -32,7 +39,8 @@ const block = (e: React.SyntheticEvent) => e.preventDefault();
 
 function ViewOnceViewerInner() {
   const { t } = useTranslation();
-  const { attachment, src, voice, close } = useViewOnce();
+  const { attachment, src, voice, text, visibleFor, close } = useViewOnce();
+  const left = useCountdown(visibleFor, close);
 
   // Screen protection for the viewer's lifetime, then back to the user's setting.
   useEffect(() => {
@@ -67,8 +75,65 @@ function ViewOnceViewerInner() {
     return () => document.removeEventListener("visibilitychange", onHidden);
   }, [voice, close]);
 
-  if (!attachment || !src) return null;
   const noSelect: React.CSSProperties = { userSelect: "none", WebkitUserSelect: "none", WebkitTouchCallout: "none" } as React.CSSProperties;
+  const countdown = left !== null && (
+    <span style={{ fontSize: 13, opacity: 0.8, fontVariantNumeric: "tabular-nums", marginInlineEnd: 8 }} aria-live="polite">
+      {t("viewOnce.disappearsIn", { seconds: left })}
+    </span>
+  );
+  if (text !== null) {
+    return (
+      <Portal>
+        <div
+          className="lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={t("viewOnce.text")}
+          style={noSelect}
+          onContextMenu={block}
+          onCopy={block}
+          onCut={block}
+          onDragStart={block}
+        >
+          <div className="lightbox-header">
+            <span style={{ display: "flex", alignItems: "center", gap: 8, flex: 1, minWidth: 0, fontWeight: 650, fontSize: 15 }}>
+              <ViewOnceIcon size={20} />
+              <span className="truncate">{t("viewOnce.text")}</span>
+            </span>
+            {countdown}
+            <button type="button" className="lightbox-btn" onClick={close} aria-label={t("common.close")}>
+              <Icon name="x" size={20} />
+            </button>
+          </div>
+          <div className="lightbox-stage" onClick={(e) => e.target === e.currentTarget && close()}>
+            <div
+              dir="auto"
+              style={{
+                maxWidth: "min(640px, 90%)",
+                maxHeight: "80%",
+                overflowY: "auto",
+                padding: "22px 26px",
+                borderRadius: 20,
+                background: "rgba(255, 255, 255, 0.1)",
+                color: "#fff",
+                fontSize: 17,
+                lineHeight: 1.5,
+                whiteSpace: "pre-wrap",
+                overflowWrap: "anywhere",
+                ...noSelect,
+              }}
+            >
+              {text}
+            </div>
+          </div>
+          <div className="lightbox-caption" style={{ textAlign: "center", opacity: 0.75 }}>
+            {t("viewOnce.textHint")}
+          </div>
+        </div>
+      </Portal>
+    );
+  }
+  if (!attachment || !src) return null;
   if (voice) {
     return (
       <Portal>
@@ -88,6 +153,7 @@ function ViewOnceViewerInner() {
               <ViewOnceIcon size={20} />
               <span className="truncate">{t("viewOnce.voice")}</span>
             </span>
+            {countdown}
             <button type="button" className="lightbox-btn" onClick={close} aria-label={t("common.close")}>
               <Icon name="x" size={20} />
             </button>
@@ -122,6 +188,7 @@ function ViewOnceViewerInner() {
             <ViewOnceIcon size={20} />
             <span className="truncate">{t(video ? "viewOnce.video" : "viewOnce.photo")}</span>
           </span>
+          {countdown}
           <button type="button" className="lightbox-btn" onClick={close} aria-label={t("common.close")}>
             <Icon name="x" size={20} />
           </button>
@@ -222,6 +289,29 @@ function OnceAudio({ attachment, src, onEnded }: { attachment: Attachment; src: 
       />
     </div>
   );
+}
+
+/**
+ * Seconds left of a "visible for" time (null: no limit); calls `onEnd` when it is up. Counted
+ * from when the viewer appeared.
+ */
+function useCountdown(seconds: number | null, onEnd: () => void): number | null {
+  const [left, setLeft] = useState(seconds);
+  useEffect(() => {
+    if (!seconds) return;
+    const end = Date.now() + seconds * 1000;
+    setLeft(seconds);
+    const id = window.setInterval(() => {
+      const s = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+      setLeft(s);
+      if (s === 0) {
+        window.clearInterval(id);
+        onEnd();
+      }
+    }, 250);
+    return () => window.clearInterval(id);
+  }, [seconds, onEnd]);
+  return seconds ? left : null;
 }
 
 /** Signal-style "1" in a dashed circle. */

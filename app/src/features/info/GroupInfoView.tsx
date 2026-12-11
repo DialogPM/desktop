@@ -13,10 +13,11 @@ import { formatAccountNumber, formatDateTime } from "../../lib/format";
 import { useIsMobile, useLocale } from "../../lib/hooks";
 import { pickedPath, pickFiles } from "../../lib/platform";
 import type { Conversation, GroupInfo, GroupMember, UpdateGroupRequest } from "../../lib/types";
-import { attempt, loadGroup, openDirect } from "../../store/actions";
-import { setApp, useApp } from "../../store/app";
+import { attempt, loadGroup, openConversation, openDirect } from "../../store/actions";
+import { setApp, upsertConversation, useApp } from "../../store/app";
 import { ContactPicker } from "../chats/ContactPicker";
 import { openGroupBans, openInviteLink, openJoinRequests } from "../groups/InviteDialogs";
+import { GroupTypePicker, groupTypeOf, presetRules } from "../groups/groupTypes";
 import { confirmDeleteChat, confirmLeaveGroup } from "../chats/dialogs";
 import { ChatToggles, DangerRow, InfoActions, MediaSection, Sect } from "./common";
 import { useCommonActions } from "./infoActions";
@@ -86,6 +87,39 @@ function AddMembersModal({ group, onClose }: { group: GroupInfo; onClose: () => 
           <Icon name="plus" size={16} />
           {t("common.add")}
           {selected.length ? ` (${selected.length})` : ""}
+        </button>
+      </div>
+    </Modal>
+  );
+}
+
+/** A new group with the same members and rules (the core copies only confirmed members). */
+function CloneGroupModal({ group, onClose }: { group: GroupInfo; onClose: () => void }) {
+  const { t } = useTranslation();
+  const [name, setName] = useState(group.name);
+  const [busy, setBusy] = useState(false);
+  const clone = async () => {
+    setBusy(true);
+    const conv = await attempt(() => api.cloneGroup({ conversation_id: group.conversation_id, name: name.trim() }));
+    setBusy(false);
+    if (!conv) return;
+    onClose();
+    upsertConversation(conv);
+    openConversation(conv.id);
+  };
+  return (
+    <Modal opened onClose={onClose} title={t("groupClone.action")} size="sm">
+      <div className="hint" style={{ padding: "0 0 10px" }}>
+        {t("groupClone.explain")}
+      </div>
+      <TextField label={t("groupClone.name")} value={name} maxLength={100} onChange={(e) => setName(e.currentTarget.value)} />
+      <div className="dialog-actions" style={{ paddingTop: 14 }}>
+        <button type="button" className="btn btn-secondary" onClick={onClose}>
+          {t("common.cancel")}
+        </button>
+        <button type="button" className="btn btn-primary" disabled={!name.trim() || busy} onClick={() => void clone()}>
+          <Icon name="copy" size={16} />
+          {t("groupClone.confirm")}
         </button>
       </div>
     </Modal>
@@ -180,6 +214,7 @@ export function GroupInfoView({ conv, onView }: { conv: Conversation; onView: (v
   const contacts = useApp((s) => s.contacts);
   const { search, mute } = useCommonActions(conv);
   const [adding, setAdding] = useState(false);
+  const [cloning, setCloning] = useState(false);
 
   useEffect(() => {
     void loadGroup(conv.id);
@@ -280,6 +315,8 @@ export function GroupInfoView({ conv, onView }: { conv: Conversation; onView: (v
           <div className="sect-label" style={{ padding: "12px 16px 0" }}>
             {t("group.settings")}
           </div>
+          <div className="toggle-label" style={{ padding: "8px 16px 0" }}>{t("groupType.title")}</div>
+          <GroupTypePicker value={groupTypeOf(group.settings)} onPick={(type) => void update({ conversation_id: conv.id, settings: presetRules(type) })} />
           <ToggleRow
             label={t("group.onlyAdminsSend")}
             sub={t("group.onlyAdminsSendHint")}
@@ -356,6 +393,17 @@ export function GroupInfoView({ conv, onView }: { conv: Conversation; onView: (v
       </Sect>
 
       <Sect flush>
+        {!conv.left && !group.conference && (amAdmin || !group.settings.hide_members) && (
+          <button type="button" className="row" data-clone-group onClick={() => setCloning(true)}>
+            <span className="ic" style={{ display: "flex", color: "var(--muted)" }}>
+              <Icon name="copy" size={19} />
+            </span>
+            <div className="flex1">
+              <div className="row-title">{t("groupClone.action")}</div>
+              <div className="row-sub">{t("groupClone.hint")}</div>
+            </div>
+          </button>
+        )}
         {!conv.left ? (
           <DangerRow icon={<Icon name="logout" size={19} />} label={t("group.leave.action")} onClick={() => confirmLeaveGroup(conv)} />
         ) : (
@@ -364,6 +412,7 @@ export function GroupInfoView({ conv, onView }: { conv: Conversation; onView: (v
       </Sect>
 
       {adding && <AddMembersModal group={group} onClose={() => setAdding(false)} />}
+      {cloning && <CloneGroupModal group={group} onClose={() => setCloning(false)} />}
     </>
   );
 }

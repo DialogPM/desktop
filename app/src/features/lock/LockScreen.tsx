@@ -4,6 +4,7 @@ import { PasswordField } from "../../components/Field";
 import { Icon } from "../../components/Icon";
 import { api } from "../../lib/api";
 import { unlockApp } from "../../lib/appLock";
+import { reloadAfterProfileSwitch } from "../../lib/profiles";
 import { errorText } from "../../store/actions";
 import { confirmLogout } from "../settings/logoutDialog";
 
@@ -19,7 +20,14 @@ export function LockScreen() {
     setBusy(true);
     setError(null);
     try {
-      if (await api.verifyPassword({ password })) {
+      // Also checks the emergency password and counts wrong ones (chat-core guard.rs).
+      const r = await api.appLockUnlock({ password });
+      if (r.closed) {
+        // The open account was deleted: back to the start screen.
+        reloadAfterProfileSwitch(false);
+        return;
+      }
+      if (r.unlocked) {
         unlockApp();
         return;
       }

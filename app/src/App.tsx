@@ -1,6 +1,7 @@
 import { Center, Loader } from "@mantine/core";
 import { useEffect } from "react";
 import { startAppLockWatcher, useAppLock } from "./lib/appLock";
+import { startHiddenCloseWatcher } from "./lib/hiddenClose";
 import { MainLayout } from "./features/layout/MainLayout";
 import { DataLockScreen } from "./features/lock/DataLockScreen";
 import { LockScreen } from "./features/lock/LockScreen";
@@ -21,12 +22,14 @@ export function App() {
   useEffect(() => {
     const stop = startEventBridge();
     const stopLock = startAppLockWatcher();
+    const stopHidden = startHiddenCloseWatcher();
     const stopWipe = startRemoteWipeWatcher();
     const stopLinks = startUserLinks();
     void bootstrap();
     return () => {
       stop();
       stopLock();
+      stopHidden();
       stopWipe();
       stopLinks();
     };

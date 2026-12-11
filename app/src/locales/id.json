@@ -58,7 +58,8 @@
     "assistant_bad_url": "Masukkan alamat valid yang diawali dengan https://",
     "not_supported": "Fitur ini belum tersedia di versi ini.",
     "invalid": "Periksa isian Anda dan coba lagi.",
-    "keystore_unavailable": "Kata sandi tidak dapat diingat: sistem ini tidak memiliki layanan penyimpanan kunci untuk menyimpan kunci dengan aman. Tidak ada yang disimpan."
+    "keystore_unavailable": "Kata sandi tidak dapat diingat: sistem ini tidak memiliki layanan penyimpanan kunci untuk menyimpan kunci dengan aman. Tidak ada yang disimpan.",
+    "key_mismatch": "Kunci keamanan tidak cocok dengan kunci yang diberikan server untuk akun ini, jadi kontak tidak ditambahkan. Minta orang tersebut menunjukkan kodenya sendiri secara langsung."
   },
   "connection": {
     "connecting": "Menghubungkan…",
@@ -137,7 +138,15 @@
     "assistantEscalated": "Asisten meminta bantuan · {{reason}}",
     "assistantEscalatedNoReason": "Asisten meminta bantuan",
     "assistantTakenOver": "Anda mengambil alih percakapan",
-    "assistantHandedBack": "Anda menyerahkan percakapan ke asisten"
+    "assistantHandedBack": "Anda menyerahkan percakapan ke asisten",
+    "screenshot": "{{actor}} mengambil tangkapan layar",
+    "screenshotYou": "Anda mengambil tangkapan layar",
+    "recording": "{{actor}} merekam layar",
+    "recordingYou": "Anda merekam layar",
+    "screenshotNoticesOn": "{{actor}} menyalakan pemberitahuan tangkapan layar",
+    "screenshotNoticesOnYou": "Anda menyalakan pemberitahuan tangkapan layar",
+    "screenshotNoticesOff": "{{actor}} mematikan pemberitahuan tangkapan layar",
+    "screenshotNoticesOffYou": "Anda mematikan pemberitahuan tangkapan layar"
   },
   "disappearing": {
     "title": "Pesan sementara",
@@ -525,7 +534,10 @@
     "dangerousBody": "“{{name}}” adalah program, skrip, atau penginstal. Membukanya dapat membahayakan komputer Anda. Simpan hanya jika Anda memercayai pengirimnya dan memang menunggu file ini.",
     "dangerousConfirm": "Tetap simpan",
     "recipient": "Penerima",
-    "accountGone": "Akun ini sudah tidak ada. Pesan tidak dapat dikirimkan."
+    "accountGone": "Akun ini sudah tidak ada. Pesan tidak dapat dikirimkan.",
+    "deletedByAdmin": "Dihapus oleh admin ({{name}})",
+    "deletedByYouAsAdmin": "Anda menghapus pesan ini sebagai admin",
+    "adminDeleteHint": "Sebagai admin, Anda menghapus pesan orang lain untuk semua anggota. Anggota dengan versi aplikasi lama mungkin masih melihatnya."
   },
   "lightbox": {
     "zoomIn": "Perbesar",
@@ -545,7 +557,20 @@
     "send": "Kirim lokasi",
     "openInMaps": "Buka di peta",
     "showMap": "Tampilkan peta",
-    "mapPrivacy": "Peta dimuat dari OpenStreetMap, yang kemudian mengetahui area ini dan alamat IP Anda."
+    "mapPrivacy": "Peta dimuat melalui servermu, yang dengan begitu tahu area ini dan alamat IP-mu, tetapi tidak tahu akunmu.",
+    "openInMapsHint": "Membuka OpenStreetMap.org di browser: situs itu tahu tempat ini dan alamat IP-mu.",
+    "mapUnavailable": "Servermu tidak menyediakan peta.",
+    "live": "Lokasi langsung",
+    "liveUpdated": "Diperbarui {{ago}}",
+    "liveUntil": "Sampai {{time}}",
+    "liveWaiting": "Menunggu posisi…",
+    "liveEnded": "Lokasi langsung berakhir",
+    "liveEndedKept": "Lokasi langsung berakhir · posisi terakhir",
+    "liveStop": "Berhenti berbagi",
+    "liveStopKeep": "Berhenti dan tinggalkan posisi terakhir",
+    "liveBanner": "Kamu membagikan lokasi langsungmu dengan {{name}}",
+    "liveBannerChat": "Kamu membagikan lokasi langsungmu di chat ini",
+    "liveOtherDevice": "Dibagikan dari perangkatmu yang lain"
   },
   "qr": {
     "title": "Kode QR",
@@ -570,7 +595,12 @@
     "cameraDenied": "macOS memblokir akses kamera. Buka Pengaturan Sistem → Privasi & Keamanan → Kamera dan aktifkan {{appName}}. Jika Anda menjalankannya dengan \"pnpm tauri dev\", izin tersebut milik aplikasi terminal tempat Anda memulainya (Terminal, iTerm, VS Code…): aktifkan aplikasi itu, lalu tutup sepenuhnya dan buka kembali terminal. Sementara itu, Anda dapat memindai dari gambar atau menempel tautan.",
     "noCamera": "Kamera tidak ditemukan. Pindai dari gambar, tempel tangkapan layar, atau tempel tautan.",
     "cameraUnsupported": "Kamera tidak tersedia di jendela ini. Pindai dari gambar atau tempel tautan.",
-    "pasteImageHint": "Anda juga dapat menempel tangkapan layar kode (⌘V / Ctrl+V) atau melepaskannya di sini."
+    "pasteImageHint": "Anda juga dapat menempel tangkapan layar kode (⌘V / Ctrl+V) atau melepaskannya di sini.",
+    "scannedVerified": "{{name}} terverifikasi",
+    "scanBack": "Kunci keamanan di kodenya cocok. Tunjukkan kode Anda sekarang agar Anda juga terverifikasi di ponselnya.",
+    "showMyCode": "Tampilkan kode saya",
+    "openChat": "Buka obrolan",
+    "scanBackHint": "Minta {{name}} memindai kode ini dengan ponselnya."
   },
   "newChat": {
     "title": "Chat baru",
@@ -723,7 +753,7 @@
       "verified": "Terverifikasi",
       "phoneVerified": "Nomor telepon terverifikasi",
       "discoverable": "Dapat ditemukan dengan nomor telepon",
-      "discoverableHint": "Orang yang menyimpan nomor Anda di kontaknya dapat menemukan akun Anda.",
+      "discoverableHint": "Mati sampai Anda menyalakannya. Saat menyala, orang yang mencari nomor Anda atau menyimpannya di kontak bisa menemukan Anda. Untuk mencocokkannya, server menyimpan nomor terverifikasi Anda dan hash SHA-256-nya.",
       "changePassword": "Ubah kata sandi",
       "passwordChanged": "Kata sandi diubah",
       "delete": "Hapus akun saya",
@@ -801,10 +831,14 @@
       "backupLabel": "Cadangan riwayat terenkripsi",
       "backupHint": "Menyimpan salinan chat Anda yang terenkripsi end-to-end di server agar perangkat baru dapat memulihkannya. Server tidak dapat membacanya.",
       "import": "Impor buku alamat",
-      "importHint": "Unggah file .vcf atau .csv untuk menemukan kontak yang mengizinkan nomor teleponnya ditemukan. Nomor telepon di-hash sebelum dibandingkan.",
+      "importHint": "Pilih file .vcf atau .csv untuk menemukan kontak yang membuat nomor teleponnya bisa ditemukan.",
       "importButton": "Pilih file…",
       "importResult": "{{total}} kontak dibaca, {{withPhone}} memiliki nomor telepon, {{matched}} ditemukan di {{appName}}.",
-      "importPrivacy": "Kontak yang tidak ada di {{appName}} tidak disimpan."
+      "importPrivacy": "Kontak yang tidak ada di {{appName}} tidak disimpan.",
+      "importConfirmTitle": "Periksa nomor telepon ini dengan server?",
+      "importConfirmBody": "Untuk mengetahui siapa yang memakai {{appName}}, nomor telepon di buku alamat ini (tidak pernah namanya) dikirim ke server sebagai hash SHA-256. Hash seperti itu tidak banyak menyembunyikan: server bisa menemukan setiap nomor dengan mencoba semuanya. Server hanya membandingkannya dengan akun yang memilih bisa ditemukan dan tidak menyimpannya. Hanya nomor yang tampak valid yang dikirim, paling banyak 3000 per hari.",
+      "importConfirm": "Kirim dan periksa",
+      "importUnchecked": "Tidak diperiksa (batas tercapai): {{count}} nomor."
     },
     "appearance": {
       "title": "Tampilan",
@@ -1443,7 +1477,19 @@
     "tapToListen": "Ketuk untuk mendengarkan sekali",
     "voiceHint": "Pesan suara ini hanya diputar satu kali dan hilang saat selesai atau saat Anda menutupnya",
     "voiceToggle": "Sekali lihat",
-    "voiceToggleOn": "Sekali lihat aktif: penerima hanya dapat mendengarkan pesan suara ini satu kali"
+    "voiceToggleOn": "Sekali lihat aktif: penerima hanya dapat mendengarkan pesan suara ini satu kali",
+    "text": "Pesan sekali lihat",
+    "viewText": "Lihat pesan",
+    "textHint": "Pesan ini hilang saat Anda menutupnya",
+    "disappearsIn": "Hilang dalam {{seconds}} dtk",
+    "visibleForHint": "Terlihat {{seconds}} dtk setelah dibuka",
+    "composeTitle": "Pesan sekali lihat",
+    "composePlaceholder": "Tulis pesan yang hanya bisa dibuka sekali",
+    "visibleLabel": "Terlihat setelah dibuka",
+    "untilClosed": "Sampai ditutup",
+    "seconds": "{{n}} dtk",
+    "minutes": "{{n}} mnt",
+    "composeHint": "Penerima bisa membukanya sekali; setelah itu pesan dihapus dari semua perangkatnya. Pesan tidak bisa disalin, diteruskan, atau disimpan, dan ponsel yang bisa mendeteksinya memberi tahu tangkapan layar. Namun foto layar atau aplikasi yang diubah tetap bisa menyimpannya: kirim hanya hal yang Anda rela disimpan."
   },
   "profiles": {
     "title": "Akun di komputer ini",
@@ -2066,5 +2112,92 @@
   "agent": {
     "stop": "Hentikan",
     "working": "Sedang bekerja…"
+  },
+  "trust": {
+    "scanned": "Terverifikasi langsung: Anda memindai kodenya dan kuncinya cocok.",
+    "compared": "Terverifikasi: Anda membandingkan nomor keamanan.",
+    "introduced": "Diperkenalkan oleh {{name}}: kunci cocok dengan yang dimiliki {{name}}. Belum diverifikasi langsung.",
+    "server": "Kunci hanya dari server, belum diverifikasi langsung."
+  },
+  "guard": {
+    "title": "Perlindungan di bawah tekanan",
+    "duress": "Kata sandi darurat",
+    "duressHint": "Kata sandi kedua yang membuka aplikasi dan diam-diam menghapus akun tersembunyi. Di sini tidak pernah ditampilkan apakah sudah diatur.",
+    "duressLead": "Ketik sebagai ganti kata sandi Anda di layar kunci atau layar awal. Di layar kunci, aplikasi terbuka seperti biasa. Di layar awal, akun hanya dibuka jika sudah terbuka di sesi ini atau mengingat kata sandinya; jika tidak, jawabannya sama seperti kata sandi salah. Dalam kedua kasus, akun tersembunyi di perangkat ini serta pesan sementara dan sekali lihat dari akun yang dibuka dihapus selamanya, tanpa tanda apa pun. Akunnya sendiri dapat dipulihkan dengan 24 katanya. Ini tidak melindungi dari orang yang sudah menyalin penyimpanan perangkat sebelumnya.",
+    "accountPassword": "Kata sandi akun Anda",
+    "duressNew": "Kata sandi darurat",
+    "duressRepeat": "Ulangi kata sandi darurat",
+    "duressMismatch": "Kedua kata sandi darurat berbeda.",
+    "duressShort": "Gunakan minimal 4 karakter.",
+    "duressSame": "Harus berbeda dari kata sandi akun.",
+    "duressRemove": "Hapus kata sandi darurat",
+    "duressSaved": "Kata sandi darurat disimpan",
+    "duressRemoved": "Kata sandi darurat dihapus",
+    "attempts": "Hapus setelah kata sandi salah",
+    "attemptsOff": "Nonaktif",
+    "attemptsN": "Setelah {{count}} kata sandi salah berturut-turut",
+    "attemptsLead": "Menghitung kata sandi salah yang diketik di layar awal dan layar kunci, juga setelah aplikasi dimulai ulang; kata sandi yang benar mengulang hitungan. Yang terhapus tidak bisa dikembalikan di perangkat ini; akunnya sendiri dapat dipulihkan dengan 24 katanya.",
+    "attemptsWhat": "Yang dihapus",
+    "scopeHidden": "Akun tersembunyi",
+    "scopeHiddenHint": "Serta pesan sementara dan sekali lihat dari akun yang terbuka.",
+    "scopeAll": "Semua akun di perangkat ini",
+    "scopeAllHint": "Semua pesan, kontak, dan file mereka di perangkat ini.",
+    "hiddenClose": "Tutup akun tersembunyi ini",
+    "hiddenCloseHint": "Kapan akun kembali sendiri ke layar awal.",
+    "hc": {
+      "bg0": "Begitu aplikasi masuk ke latar belakang",
+      "bg60": "Setelah 1 menit di latar belakang",
+      "bg300": "Setelah 5 menit di latar belakang",
+      "lock": "Saat kunci aplikasi aktif",
+      "manual": "Hanya saat saya berganti akun",
+      "lockHint": "Hanya jika kunci aplikasi aktif."
+    }
+  },
+  "poll": {
+    "label": "Polling",
+    "create": "Polling",
+    "createTitle": "Polling baru",
+    "question": "Pertanyaan",
+    "questionPlaceholder": "Ajukan pertanyaan",
+    "options": "Pilihan",
+    "option": "Pilihan {{n}}",
+    "removeOption": "Hapus pilihan",
+    "multi": "Izinkan beberapa jawaban",
+    "visibleHint": "Semua orang di obrolan ini melihat siapa memilih apa.",
+    "send": "Kirim polling",
+    "preview": "Polling: {{question}}",
+    "singleHint": "Pilih satu",
+    "multiHint": "Pilih satu atau lebih",
+    "closed": "Ditutup",
+    "close": "Tutup polling",
+    "closeConfirm": "Setelah polling ditutup, tidak ada yang bisa memilih lagi. Hasilnya tetap ada.",
+    "vote": "Pilih",
+    "withdraw": "Tarik suara",
+    "voted": "Suara: {{count}}",
+    "whoVoted": "Siapa memilih {{option}}"
+  },
+  "groupType": {
+    "title": "Jenis grup",
+    "standard": "Standar",
+    "standardHint": "Semua orang bisa menulis serta mengubah nama, foto, dan deskripsi.",
+    "controlled": "Terkendali",
+    "controlledHint": "Semua orang bisa menulis; hanya admin yang mengubah nama, foto, dan deskripsi.",
+    "announcements": "Pengumuman",
+    "announcementsHint": "Hanya admin yang menulis. Anggota membaca dan tidak bisa bereaksi atau memilih.",
+    "custom": "Kustom",
+    "customHint": "Hanya admin yang menulis, tetapi semua orang bisa mengubah nama, foto, dan deskripsi.",
+    "addHint": "Di semua jenis, hanya admin yang menambahkan anggota. Siapa pun yang punya tautan undangan bisa bergabung."
+  },
+  "groupClone": {
+    "action": "Salin grup",
+    "hint": "Grup baru dengan anggota dan aturan yang sama",
+    "explain": "Grup baru dengan anggota grup ini dan aturan yang sama, dengan Anda sebagai admin. Pesan, foto, dan tautan undangan tidak disalin.",
+    "name": "Nama grup baru",
+    "confirm": "Buat salinan"
+  },
+  "screenshotNotices": {
+    "label": "Pemberitahuan tangkapan layar",
+    "hint": "Obrolan diberi tahu saat seseorang mengambil tangkapan layar atau merekam layar ketika pesan sementara ditampilkan. Hanya ponsel yang bisa mendeteksinya (iPhone, Android 14 atau lebih baru), bukan komputer. Pesan sekali lihat selalu diberitahukan.",
+    "byAdmins": "Hanya admin yang bisa mengubah ini."
   }
 }

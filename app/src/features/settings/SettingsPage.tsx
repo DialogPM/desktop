@@ -29,6 +29,7 @@ import { disableAutoUnlock, enableAutoUnlock } from "../lock/RememberPassword";
 import { openCameraCapture } from "./cameraDialog";
 import { ChatsSection } from "./ChatsSection";
 import { DevicesSection } from "./DevicesSection";
+import { GuardPrivacy } from "./GuardSection";
 import { BotsSection } from "../bots/BotsSection";
 import { AssistantSection } from "../assistant/AssistantSection";
 import { useNotifyPrefs } from "../../lib/notifyPrefs";
@@ -356,6 +357,7 @@ function PrivacySection() {
         />
         <PrivacyRow label={t("temporary.title")} sub={t("temporary.hint")} on={temporary} onToggle={() => toggleTemporary(!temporary)} />
       </div>
+      <GuardPrivacy />
       <DefaultTimerPrivacy />
       <MediaRetentionPrivacy />
       <CallsPrivacy />

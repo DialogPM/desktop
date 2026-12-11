@@ -9,6 +9,7 @@ import type {
   DeviceInfo,
   GroupInfo,
   Location,
+  LiveLocationView,
   Message,
   MessageStatus,
   Notice,
@@ -91,7 +92,9 @@ export function preview(m: Message): Conversation["last_message"] {
         ? null
         : m.prompt
           ? m.prompt.text
-          : (m.text ?? (m.kind === "file" ? (m.attachments[0]?.file_name ?? null) : m.location?.name ?? null)),
+          : m.poll && !m.deleted
+            ? m.poll.question
+            : (m.text ?? (m.kind === "file" ? (m.attachments[0]?.file_name ?? null) : m.location?.name ?? null)),
     sender_name: m.outgoing ? null : m.sender_name,
     outgoing: m.outgoing,
     status: m.status,
@@ -99,6 +102,7 @@ export function preview(m: Message): Conversation["last_message"] {
     deleted: m.deleted,
     view_once: !!m.view_once,
     assistant: m.assistant ?? null,
+    ...(m.poll && !m.deleted ? { poll: true } : {}),
     prompt: m.prompt ? (m.prompt.state === "open" && m.prompt.expires_at != null && m.prompt.expires_at <= Date.now() ? "expired" : m.prompt.state) : null,
   };
 }
@@ -170,6 +174,7 @@ export function buildDb(): MockDb {
       archived: false,
       pinned: false,
       disappearing_seconds: 0,
+      screenshot_notices: true,
       blocked: c.blocked,
       draft: null,
       updated_at: now,
@@ -208,6 +213,7 @@ export function buildDb(): MockDb {
       archived: false,
       pinned: false,
       disappearing_seconds: 0,
+      screenshot_notices: true,
       blocked: false,
       draft: null,
       updated_at: now,
@@ -312,6 +318,8 @@ export function buildDb(): MockDb {
     kind?: Message["kind"];
     attachments?: Attachment[];
     location?: Location;
+    /** A live location (features/conversation/LiveLocation.tsx). */
+    live?: LiveLocationView;
     reply?: Message;
     reactions?: [string, Contact | "me"][];
     status?: MessageStatus;
@@ -346,6 +354,7 @@ export function buildDb(): MockDb {
       text: p.deleted ? null : (p.text ?? null),
       attachments: p.deleted ? [] : (p.attachments ?? []),
       location: p.location ?? null,
+      ...(p.live ? { live_location: p.live } : {}),
       contacts: [],
       reply_to: p.reply ? quote(p.reply) : null,
       reactions: (p.reactions ?? []).map(
@@ -420,6 +429,11 @@ export function buildDb(): MockDb {
     attachments: [{ ...image(), thumbnail: null, local_path: null, download_state: "pending" }],
   });
   viewOnce.view_once = "unopened";
+  // View-once text, visible for 10 s once opened: no text until opened (mock openViewOnceText).
+  const onceText = push(cMaria, { from: maria, at: t + 23 * MIN, text: "x" });
+  onceText.text = null;
+  onceText.view_once = "unopened";
+  onceText.visible_for = 10;
   push(cMaria, { from: maria, at: now - 25 * MIN, text: "Also: don't forget warm clothes, it's going to be −5°C at night 🥶" });
   push(cMaria, { from: maria, at: now - 24 * MIN, text: "And the headlamp!" });
   cMaria.unread_count = 2;
@@ -448,6 +462,19 @@ export function buildDb(): MockDb {
   push(cHike, { from: noah, at: now - 4 * HOUR, text: "Wow 😮" });
   push(cHike, { from: luca, at: now - 40 * MIN, text: "Packing list: water 2L, snacks, rain jacket, first aid kit." });
   push(cHike, { from: elena, at: now - 12 * MIN, kind: "voice", attachments: [voice(5, 14_000)] });
+  // Live locations: Elena's moves (the mock moves it now and then), ours runs from our phone.
+  push(cHike, {
+    from: elena,
+    at: now - 25 * MIN,
+    location: { lat: 45.4122, lng: 25.5401, name: null, address: null },
+    live: { until: now + 35 * MIN, updated_at: now - 3 * MIN, accuracy: 12, active: true, ended_at: null, kept: false, this_device: false },
+  });
+  push(cHike, {
+    from: "me",
+    at: now - 10 * MIN,
+    location: { lat: 45.4301, lng: 25.5562, name: null, address: null },
+    live: { until: now + 50 * MIN, updated_at: now - MIN, accuracy: 8, active: true, ended_at: null, kept: false, this_device: false },
+  });
   cHike.unread_count = 5;
 
   // --- Luca ------------------------------------------------------------------

@@ -1235,7 +1235,8 @@ async fn media_at_rest() {
 }
 
 /// New passwords must meet the rules; a verified phone number makes the account findable by
-/// search and by phone-contact import, unless hidden.
+/// search and by phone-contact import only once its owner turns that on, and no longer when
+/// they turn it off.
 /// The SMS code is read from the dev server log (CHATAPP_E2E_SERVER_LOG, log SMS provider).
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 async fn password_rules_and_phone_search() {
@@ -1271,14 +1272,25 @@ async fn password_rules_and_phone_search() {
     let p = phone.clone();
     ana.core.run(move |i| async move { i.verify_phone(&p, &code).await }).await.unwrap();
 
+    // Verified, not made findable: neither search nor an imported address book finds it.
+    let details = ana.core.run(|i| async move { i.account_details().await }).await.unwrap();
+    assert!(details.phone_verified && !details.discoverable_by_phone, "findable only once the owner turns it on");
+    let p = phone.clone();
+    assert!(bob.core.run(move |i| async move { i.find_account(&p).await }).await.unwrap().is_none(), "not findable by default");
+    let dir = tempfile::tempdir().unwrap();
+    let vcf = dir.path().join("contacts.vcf");
+    // With a placeholder and a short code that are never sent.
+    std::fs::write(&vcf, format!("BEGIN:VCARD\nVERSION:3.0\nFN:Ana Phone\nTEL:{phone}\nTEL:112\nTEL:+40000000000\nEND:VCARD\n")).unwrap();
+    let path = vcf.to_string_lossy().to_string();
+    let res = bob.core.run(move |i| async move { i.import_contacts(&path).await }).await.unwrap();
+    assert_eq!((res.matched, res.unchecked), (0, 0), "{res:?}");
+    ana.core.run(|i| async move { i.set_discoverable(true).await }).await.unwrap();
+
     // Found by the international number, with spaces, by Bob.
     let spaced = format!("{} {} {}", &phone[..3], &phone[3..7], &phone[7..]);
     let found = bob.core.run(move |i| async move { i.find_account(&spaced).await }).await.unwrap().expect("found by phone");
     assert_eq!(found.account_id, acc[0].account_id);
     // And through an imported address book.
-    let dir = tempfile::tempdir().unwrap();
-    let vcf = dir.path().join("contacts.vcf");
-    std::fs::write(&vcf, format!("BEGIN:VCARD\nVERSION:3.0\nFN:Ana Phone\nTEL:{phone}\nEND:VCARD\n")).unwrap();
     let path = vcf.to_string_lossy().to_string();
     let res = bob.core.run(move |i| async move { i.import_contacts(&path).await }).await.unwrap();
     assert_eq!(res.matched, 1, "{res:?}");

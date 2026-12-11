@@ -58,7 +58,8 @@
     "assistant_bad_url": "https:// ile başlayan geçerli bir adres gir",
     "not_supported": "Bu özellik bu sürümde henüz kullanılamıyor.",
     "invalid": "Girdiklerini kontrol edip tekrar dene.",
-    "keystore_unavailable": "Parola hatırlanamıyor: bu sistemde anahtarı güvenle saklayacak bir anahtar deposu hizmeti yok. Hiçbir şey kaydedilmedi."
+    "keystore_unavailable": "Parola hatırlanamıyor: bu sistemde anahtarı güvenle saklayacak bir anahtar deposu hizmeti yok. Hiçbir şey kaydedilmedi.",
+    "key_mismatch": "Güvenlik anahtarı, sunucunun bu hesap için verdiği anahtarla eşleşmiyor; bu yüzden kişi eklenmedi. Kişiden kendi kodunu size yüz yüze göstermesini isteyin."
   },
   "connection": {
     "connecting": "Bağlanıyor…",
@@ -139,7 +140,15 @@
     "assistantEscalated": "Asistan yardım istedi · {{reason}}",
     "assistantEscalatedNoReason": "Asistan yardım istedi",
     "assistantTakenOver": "Sohbeti devraldın",
-    "assistantHandedBack": "Sohbeti asistana devrettin"
+    "assistantHandedBack": "Sohbeti asistana devrettin",
+    "screenshot": "{{actor}} ekran görüntüsü aldı",
+    "screenshotYou": "Ekran görüntüsü aldınız",
+    "recording": "{{actor}} ekranı kaydetti",
+    "recordingYou": "Ekranı kaydettiniz",
+    "screenshotNoticesOn": "{{actor}} ekran görüntüsü bildirimlerini açtı",
+    "screenshotNoticesOnYou": "Ekran görüntüsü bildirimlerini açtınız",
+    "screenshotNoticesOff": "{{actor}} ekran görüntüsü bildirimlerini kapattı",
+    "screenshotNoticesOffYou": "Ekran görüntüsü bildirimlerini kapattınız"
   },
   "disappearing": {
     "title": "Süreli mesajlar",
@@ -532,7 +541,10 @@
     "dangerousBody": "“{{name}}” bir program, betik veya yükleyici. Açmak bilgisayarınıza zarar verebilir. Yalnızca gönderene güveniyorsanız ve bu dosyayı bekliyorsanız kaydedin.",
     "dangerousConfirm": "Yine de kaydet",
     "recipient": "Alıcı",
-    "accountGone": "Bu hesap artık mevcut değil. Mesaj iletilemez."
+    "accountGone": "Bu hesap artık mevcut değil. Mesaj iletilemez.",
+    "deletedByAdmin": "Bir yönetici sildi ({{name}})",
+    "deletedByYouAsAdmin": "Bu mesajı yönetici olarak sildiniz",
+    "adminDeleteHint": "Yönetici olarak başkalarının mesajlarını tüm üyeler için silersiniz. Uygulamanın eski sürümünü kullanan üyeler bunları görmeye devam edebilir."
   },
   "lightbox": {
     "zoomIn": "Yakınlaştır",
@@ -552,7 +564,20 @@
     "send": "Konum gönder",
     "openInMaps": "Haritalarda aç",
     "showMap": "Haritayı göster",
-    "mapPrivacy": "Harita OpenStreetMap'ten yüklenir; OpenStreetMap bu bölgeyi ve IP adresinizi öğrenir."
+    "mapPrivacy": "Harita sunucun üzerinden yüklenir; sunucu böylece bu bölgeyi ve IP adresini öğrenir ama hesabını öğrenmez.",
+    "openInMapsHint": "OpenStreetMap.org'u tarayıcıda açar: o site bu yeri ve IP adresini öğrenir.",
+    "mapUnavailable": "Sunucun harita sağlamıyor.",
+    "live": "Canlı konum",
+    "liveUpdated": "{{ago}} güncellendi",
+    "liveUntil": "{{time}} saatine kadar",
+    "liveWaiting": "Konum bekleniyor…",
+    "liveEnded": "Canlı konum sona erdi",
+    "liveEndedKept": "Canlı konum sona erdi · son konum",
+    "liveStop": "Paylaşımı durdur",
+    "liveStopKeep": "Durdur ve son konumu bırak",
+    "liveBanner": "Canlı konumunu {{name}} ile paylaşıyorsun",
+    "liveBannerChat": "Canlı konumunu bu sohbette paylaşıyorsun",
+    "liveOtherDevice": "Başka bir cihazından paylaşılıyor"
   },
   "qr": {
     "title": "QR kodu",
@@ -577,7 +602,12 @@
     "cameraDenied": "macOS kamera erişimini engelliyor. Sistem Ayarları → Gizlilik ve Güvenlik → Kamera bölümünü açın ve {{appName}} uygulamasını etkinleştirin. Uygulamayı \"pnpm tauri dev\" ile çalıştırıyorsanız izin, onu başlattığınız terminal uygulamasına aittir (Terminal, iTerm, VS Code…): onu etkinleştirin, ardından terminali tamamen kapatıp yeniden açın. Bu arada bir görselden tarayabilir veya bağlantıyı yapıştırabilirsiniz.",
     "noCamera": "Kamera bulunamadı. Bir görselden tarayın, ekran görüntüsü yapıştırın veya bağlantıyı yapıştırın.",
     "cameraUnsupported": "Bu pencerede kamera kullanılamıyor. Bir görselden tarayın veya bağlantıyı yapıştırın.",
-    "pasteImageHint": "Kodun ekran görüntüsünü de yapıştırabilir (⌘V / Ctrl+V) veya buraya bırakabilirsiniz."
+    "pasteImageHint": "Kodun ekran görüntüsünü de yapıştırabilir (⌘V / Ctrl+V) veya buraya bırakabilirsiniz.",
+    "scannedVerified": "{{name}} doğrulandı",
+    "scanBack": "Kodundaki güvenlik anahtarı eşleşiyor. Şimdi kendi kodunuzu gösterin, böylece onun telefonunda da doğrulanırsınız.",
+    "showMyCode": "Kodumu göster",
+    "openChat": "Sohbeti aç",
+    "scanBackHint": "{{name}} kişisinden bu kodu telefonuyla taramasını isteyin."
   },
   "newChat": {
     "title": "Yeni sohbet",
@@ -734,7 +764,7 @@
       "verified": "Doğrulandı",
       "phoneVerified": "Telefon numarası doğrulandı",
       "discoverable": "Telefon numarasıyla bulunabilir",
-      "discoverableHint": "Kişilerinde numaranız kayıtlı olanlar hesabınızı bulabilir.",
+      "discoverableHint": "Siz açana kadar kapalı. Açıkken numaranızı arayan veya rehberinde bulunduran kişiler sizi bulabilir. Eşleştirmek için sunucu doğrulanmış numaranızı ve SHA-256 özetini saklar.",
       "changePassword": "Parolayı değiştir",
       "passwordChanged": "Parola değiştirildi",
       "delete": "Hesabımı sil",
@@ -815,10 +845,14 @@
       "backupLabel": "Şifreli geçmiş yedeği",
       "backupHint": "Yeni cihazların geri yükleyebilmesi için sohbetlerinizin uçtan uca şifreli bir kopyasını sunucuda tutar. Sunucu onu okuyamaz.",
       "import": "Rehberi içe aktar",
-      "importHint": "Telefon numarasını bulunabilir yapmış kişileri bulmak için bir .vcf veya .csv dosyası yükleyin. Telefon numaraları karşılaştırılmadan önce özetlenir (hash).",
+      "importHint": "Telefon numarasını bulunabilir yapan kişileri bulmak için bir .vcf veya .csv dosyası seçin.",
       "importButton": "Dosya seç…",
       "importResult": "{{total}} kişi okundu, {{withPhone}} kişinin telefon numarası var, {{matched}} kişi {{appName}} üzerinde bulundu.",
-      "importPrivacy": "{{appName}} kullanmayan kişiler saklanmaz."
+      "importPrivacy": "{{appName}} kullanmayan kişiler saklanmaz.",
+      "importConfirmTitle": "Bu telefon numaraları sunucuyla kontrol edilsin mi?",
+      "importConfirmBody": "{{appName}} kullananları bulmak için bu rehberdeki telefon numaraları (adlar asla) sunucuya SHA-256 özetleri olarak gönderilir. Bu özetler pek bir şey gizlemez: sunucu hepsini deneyerek her numarayı bulabilir. Onları yalnızca bulunabilir olmayı seçen hesaplarla karşılaştırır ve saklamaz. Yalnızca geçerli görünen numaralar gönderilir, günde en fazla 3000.",
+      "importConfirm": "Gönder ve kontrol et",
+      "importUnchecked": "Kontrol edilmedi (sınıra ulaşıldı): {{count}} numara."
     },
     "appearance": {
       "title": "Görünüm",
@@ -1460,7 +1494,19 @@
     "tapToListen": "Bir kez dinlemek için dokunun",
     "voiceHint": "Bu sesli mesaj yalnızca bir kez oynatılır ve bittiğinde veya kapattığınızda kaybolur",
     "voiceToggle": "Bir kez görüntüle",
-    "voiceToggleOn": "Bir kez görüntüleme açık: alıcı bu sesli mesajı yalnızca bir kez dinleyebilir"
+    "voiceToggleOn": "Bir kez görüntüleme açık: alıcı bu sesli mesajı yalnızca bir kez dinleyebilir",
+    "text": "Bir kez görüntülenen mesaj",
+    "viewText": "Mesajı gör",
+    "textHint": "Bu mesaj kapattığınızda kaybolur",
+    "disappearsIn": "{{seconds}} sn içinde kaybolur",
+    "visibleForHint": "Açıldıktan sonra {{seconds}} sn görünür",
+    "composeTitle": "Bir kez görüntülenen mesaj",
+    "composePlaceholder": "Yalnızca bir kez açılabilen bir mesaj yazın",
+    "visibleLabel": "Açıldıktan sonra görünürlük",
+    "untilClosed": "Kapatılana kadar",
+    "seconds": "{{n}} sn",
+    "minutes": "{{n}} dk",
+    "composeHint": "Alıcı onu bir kez açabilir; ardından tüm cihazlarından silinir. Kopyalanamaz, iletilemez veya kaydedilemez ve bunu algılayabilen telefonlar ekran görüntüsünü bildirir. Ekranın fotoğrafı ya da değiştirilmiş bir uygulama yine de saklayabilir: yalnızca saklanmasını kabul edeceğiniz şeyleri gönderin."
   },
   "profiles": {
     "title": "Bu bilgisayardaki hesaplar",
@@ -2095,5 +2141,92 @@
   "agent": {
     "stop": "Durdur",
     "working": "Çalışıyor…"
+  },
+  "trust": {
+    "scanned": "Yüz yüze doğrulandı: kodunu taradınız ve anahtar eşleşiyor.",
+    "compared": "Doğrulandı: güvenlik numaralarını karşılaştırdınız.",
+    "introduced": "{{name}} tarafından tanıtıldı: anahtar {{name}} kişisindekiyle eşleşiyor. Yüz yüze doğrulanmadı.",
+    "server": "Anahtar yalnızca sunucudan, yüz yüze doğrulanmadı."
+  },
+  "guard": {
+    "title": "Baskı altında koruma",
+    "duress": "Acil durum parolası",
+    "duressHint": "Uygulamayı açan ve gizli hesapları sessizce silen ikinci bir parola. Ayarlanıp ayarlanmadığı burada asla gösterilmez.",
+    "duressLead": "Kilit ekranında veya başlangıç ekranında parolanız yerine yazın. Kilit ekranında uygulamanın kilidini her zamanki gibi açar. Başlangıç ekranında bir hesabı yalnızca bu oturumda zaten açıksa veya parolasını hatırlıyorsa açar; aksi halde yanlış parolaya verilen yanıtı verir. Her iki durumda da bu cihazdaki gizli hesaplar ve açılan hesabın süreli ve tek görüntülemelik mesajları, hiçbir iz bırakmadan kalıcı olarak silinir. Hesapların kendisi 24 kelimeleriyle geri yüklenebilir. Cihazın depolamasını önceden kopyalamış birine karşı koruma sağlamaz.",
+    "accountPassword": "Hesap parolanız",
+    "duressNew": "Acil durum parolası",
+    "duressRepeat": "Acil durum parolasını tekrarlayın",
+    "duressMismatch": "İki acil durum parolası farklı.",
+    "duressShort": "En az 4 karakter kullanın.",
+    "duressSame": "Hesap parolanızdan farklı olmalıdır.",
+    "duressRemove": "Acil durum parolasını kaldır",
+    "duressSaved": "Acil durum parolası kaydedildi",
+    "duressRemoved": "Acil durum parolası kaldırıldı",
+    "attempts": "Yanlış parolalardan sonra sil",
+    "attemptsOff": "Kapalı",
+    "attemptsN": "Art arda {{count}} yanlış paroladan sonra",
+    "attemptsLead": "Başlangıç ekranında ve kilit ekranında yazılan yanlış parolaları, uygulama yeniden başlasa bile sayar; doğru parola sayımı sıfırlar. Silinenler bu cihazda geri getirilemez; hesapların kendisi 24 kelimeleriyle geri yüklenebilir.",
+    "attemptsWhat": "Neler silinir",
+    "scopeHidden": "Gizli hesaplar",
+    "scopeHiddenHint": "Ve açık hesabın süreli ve tek görüntülemelik mesajları.",
+    "scopeAll": "Bu cihazdaki tüm hesaplar",
+    "scopeAllHint": "Bu cihazdaki tüm mesajları, kişileri ve dosyaları.",
+    "hiddenClose": "Bu gizli hesabı kapat",
+    "hiddenCloseHint": "Kendiliğinden başlangıç ekranına ne zaman döneceği.",
+    "hc": {
+      "bg0": "Uygulama arka plana geçer geçmez",
+      "bg60": "Arka planda 1 dakika sonra",
+      "bg300": "Arka planda 5 dakika sonra",
+      "lock": "Uygulama kilidi devreye girdiğinde",
+      "manual": "Yalnızca hesap değiştirdiğimde",
+      "lockHint": "Yalnızca uygulama kilidi açıksa."
+    }
+  },
+  "poll": {
+    "label": "Anket",
+    "create": "Anket",
+    "createTitle": "Yeni anket",
+    "question": "Soru",
+    "questionPlaceholder": "Bir soru sorun",
+    "options": "Seçenekler",
+    "option": "Seçenek {{n}}",
+    "removeOption": "Seçeneği kaldır",
+    "multi": "Birden çok yanıta izin ver",
+    "visibleHint": "Bu sohbetteki herkes kimin neye oy verdiğini görür.",
+    "send": "Anketi gönder",
+    "preview": "Anket: {{question}}",
+    "singleHint": "Birini seçin",
+    "multiHint": "Bir veya daha fazlasını seçin",
+    "closed": "Kapandı",
+    "close": "Anketi kapat",
+    "closeConfirm": "Anket kapandıktan sonra kimse oy veremez. Sonuçlar kalır.",
+    "vote": "Oy ver",
+    "withdraw": "Oyu geri çek",
+    "voted": "Oylar: {{count}}",
+    "whoVoted": "{{option}} seçeneğini seçenler"
+  },
+  "groupType": {
+    "title": "Grup türü",
+    "standard": "Standart",
+    "standardHint": "Herkes yazabilir ve adı, fotoğrafı ve açıklamayı değiştirebilir.",
+    "controlled": "Denetimli",
+    "controlledHint": "Herkes yazabilir; adı, fotoğrafı ve açıklamayı yalnızca yöneticiler değiştirir.",
+    "announcements": "Duyurular",
+    "announcementsHint": "Yalnızca yöneticiler yazar. Üyeler okur; tepki veremez ve oy kullanamaz.",
+    "custom": "Özel",
+    "customHint": "Yalnızca yöneticiler yazar, ama adı, fotoğrafı ve açıklamayı herkes değiştirebilir.",
+    "addHint": "Her türde üyeleri yalnızca yöneticiler ekler. Davet bağlantısı olan herkes katılabilir."
+  },
+  "groupClone": {
+    "action": "Grubu kopyala",
+    "hint": "Aynı üyeler ve kurallarla yeni bir grup",
+    "explain": "Bu grubun üyeleri ve aynı kurallarla, yöneticisi siz olan yeni bir grup. Mesajlar, fotoğraf ve davet bağlantısı kopyalanmaz.",
+    "name": "Yeni grubun adı",
+    "confirm": "Kopya oluştur"
+  },
+  "screenshotNotices": {
+    "label": "Ekran görüntüsü bildirimleri",
+    "hint": "Kaybolan mesajlar gösterilirken biri ekran görüntüsü alır veya ekranı kaydederse sohbete bildirilir. Bunu yalnızca telefonlar algılayabilir (iPhone, Android 14 veya üstü), bilgisayarlar algılayamaz. Bir kez görüntülenen mesajlar her zaman bildirilir.",
+    "byAdmins": "Bunu yalnızca yöneticiler değiştirebilir."
   }
 }

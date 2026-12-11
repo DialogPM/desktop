@@ -24,7 +24,7 @@ const KYBER_BATCH: u32 = 50;
 const PREKEY_LOW: i64 = 20;
 const SIGNED_PREKEY_ROTATION_MS: i64 = 7 * 24 * 3600 * 1000;
 
-async fn derive_password(password: String, kdf: KdfParams) -> Result<crypto::PasswordKeys> {
+pub(super) async fn derive_password(password: String, kdf: KdfParams) -> Result<crypto::PasswordKeys> {
     tokio::task::spawn_blocking(move || crypto::derive_password_keys(&password, &kdf))
         .await
         .ctx("password derivation task")?
@@ -109,7 +109,7 @@ impl Inner {
         })
     }
 
-    fn ensure_logged_out(&self) -> Result<()> {
+    pub(super) fn ensure_logged_out(&self) -> Result<()> {
         if self.session().is_ok() {
             return Err(CoreError::invalid("already logged in"));
         }
@@ -290,12 +290,28 @@ impl Inner {
     ) -> Result<AccountInfo> {
         self.ensure_logged_out()?;
         validate_password(new_password)?;
-        let url = normalize_server_url(server_url).ok_or_else(|| CoreError::invalid("invalid server URL"))?;
-        let number = normalize_number(number).ok_or_else(|| CoreError::invalid("invalid account number"))?;
         let entropy = crypto::parse_mnemonic(mnemonic)?;
         let secret = derive_seed_secret(entropy.clone(), seed_passphrase.to_string()).await?;
         let seed = (!seed_passphrase.is_empty()).then_some(&entropy);
-        let keys = AccountKeys::derive(&secret)?;
+        self.recover_with_secret(server_url, number, &secret, seed, new_password, device_name).await
+    }
+
+    /// The recovery itself, for whoever holds the account secret: the 24 words give it, and
+    /// so does a passkey added to the account (engine/passkey.rs).
+    pub(super) async fn recover_with_secret(
+        self: &Rc<Self>,
+        server_url: &str,
+        number: &str,
+        secret: &AccountSecret,
+        seed: Option<&AccountSecret>,
+        new_password: &str,
+        device_name: &str,
+    ) -> Result<AccountInfo> {
+        self.ensure_logged_out()?;
+        validate_password(new_password)?;
+        let url = normalize_server_url(server_url).ok_or_else(|| CoreError::invalid("invalid server URL"))?;
+        let number = normalize_number(number).ok_or_else(|| CoreError::invalid("invalid account number"))?;
+        let keys = AccountKeys::derive(secret)?;
         let api = ApiClient::new(&url, None);
         #[derive(Deserialize)]
         struct Challenge {
@@ -306,7 +322,7 @@ impl Inner {
         let kdf = KdfParams::new_random();
         let pw = derive_password(new_password.to_string(), kdf.clone()).await?;
         let registration_id = new_registration_id();
-        let wrapped = crypto::wrap_account_secret(&pw.wrap_key, &secret, seed)?;
+        let wrapped = crypto::wrap_account_secret(&pw.wrap_key, secret, seed)?;
         let req = RecoverReq {
             number,
             challenge: ch.challenge.clone(),
@@ -330,7 +346,7 @@ impl Inner {
             server_url: url,
         };
         self.remember_device_name(device_name);
-        self.finish_login(account.clone(), resp.token, &secret, registration_id, &kdf, &wrapped, true).await?;
+        self.finish_login(account.clone(), resp.token, secret, registration_id, &kdf, &wrapped, true).await?;
         self.remember_seed(seed)?;
         self.lock_after_login(new_password).await;
         Ok(account)
@@ -412,7 +428,7 @@ impl Inner {
         self.wipe_local("logout")
     }
 
-    fn stored_kdf(&self) -> Result<KdfParams> {
+    pub(super) fn stored_kdf(&self) -> Result<KdfParams> {
         self.db.borrow().kv_get_json("kdf")?.ok_or_else(|| CoreError::internal("kdf parameters missing"))
     }
 

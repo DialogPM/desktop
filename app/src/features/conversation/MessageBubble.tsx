@@ -1,5 +1,6 @@
 import { BotButtons } from "../bots/BotButtons";
 import { PromptCard } from "../prompts/PromptCard";
+import { PollCard } from "../polls/PollCard";
 import { startCall } from "../../store/calls";
 import { startGroupCall } from "../../store/groupCalls";
 import { ContactCards } from "./ContactCards";
@@ -29,6 +30,8 @@ import { ExpiredMedia, FileCard, ImageGrid, VideoAttachment } from "./Attachment
 import { jumpTo, messageActions, openReactionPicker } from "./messageActions";
 import { isExpiredAttachment, isImage, isVideo } from "./uiStore";
 import { VoicePlayer } from "./VoicePlayer";
+import { useMapInfo } from "./mapInfo";
+import { LiveLocationStatus } from "./LiveLocation";
 import { ViewOnceBody } from "./ViewOnceBubble";
 import { openJoinLink } from "../groups/InviteDialogs";
 import { AssistantChips, AssistantLabel, AssistantNotice, AssistantSystemRow } from "../assistant/ConversationAssistant";
@@ -271,46 +274,69 @@ function Reactions({ m }: { m: Message }) {
 
 function LocationBody({ m }: { m: Message }) {
   const { t } = useTranslation();
-  const loc = m.location!;
-  // Map tiles come from a third-party server, which would learn the area (and our IP):
-  // only load them when asked.
+  const loc = m.location;
+  const live = m.live_location ?? null;
+  // Tiles come through our own server, which then learns the area (not who looks): only load
+  // them when asked. Live locations too: the map follows the position once shown.
   const [showMap, setShowMap] = useState(false);
+  const [size, setSize] = useState<{ w: number; h: number } | null>(null);
+  const info = useMapInfo();
   return (
     <div className="location-card">
-      <div className="location-map">
-        {showMap ? (
-          <Suspense fallback={null}>
-            <LocationMap lat={loc.lat} lng={loc.lng} />
-          </Suspense>
-        ) : (
-          <button
-            type="button"
-            className="location-map-load"
-            title={t("location.mapPrivacy")}
-            onClick={(e) => {
-              e.stopPropagation();
-              setShowMap(true);
-            }}
-          >
-            <Icon name="mappin" size={22} />
-            <span>{t("location.showMap")}</span>
-          </button>
-        )}
-      </div>
-      <div className="location-info">
-        <div className="location-title">{loc.name || t("kinds.location")}</div>
-        <div className="location-sub">{loc.address || `${loc.lat.toFixed(5)}, ${loc.lng.toFixed(5)}`}</div>
-        <button
-          type="button"
-          className="location-open"
-          onClick={(e) => {
-            e.stopPropagation();
-            void openExternal(mapsUrl(loc.lat, loc.lng));
+      {(loc || live?.active) && (
+        <div
+          className="location-map"
+          ref={(el) => {
+            if (el && !size && el.clientWidth > 0) setSize({ w: el.clientWidth, h: el.clientHeight });
           }}
         >
-          <Icon name="external" size={15} />
-          {t("location.openInMaps")}
-        </button>
+          {!loc ? (
+            <div className="location-map-note">{t("location.liveWaiting")}</div>
+          ) : showMap && info && !info.available ? (
+            <div className="location-map-note">{t("location.mapUnavailable")}</div>
+          ) : showMap && info && size ? (
+            <Suspense fallback={null}>
+              <LocationMap lat={loc.lat} lng={loc.lng} info={info} width={size.w} height={size.h} />
+            </Suspense>
+          ) : (
+            <button
+              type="button"
+              className="location-map-load"
+              title={t("location.mapPrivacy")}
+              onClick={(e) => {
+                e.stopPropagation();
+                setShowMap(true);
+              }}
+            >
+              <Icon name="mappin" size={22} />
+              <span>{t("location.showMap")}</span>
+            </button>
+          )}
+        </div>
+      )}
+      <div className="location-info">
+        {live ? (
+          <LiveLocationStatus m={m} />
+        ) : (
+          <>
+            <div className="location-title">{loc?.name || t("kinds.location")}</div>
+            {loc && <div className="location-sub">{loc.address || `${loc.lat.toFixed(5)}, ${loc.lng.toFixed(5)}`}</div>}
+          </>
+        )}
+        {loc && (
+          <button
+            type="button"
+            className="location-open"
+            title={t("location.openInMapsHint")}
+            onClick={(e) => {
+              e.stopPropagation();
+              void openExternal(mapsUrl(loc.lat, loc.lng));
+            }}
+          >
+            <Icon name="external" size={15} />
+            {t("location.openInMaps")}
+          </button>
+        )}
       </div>
     </div>
   );
@@ -333,6 +359,13 @@ interface RowProps {
 export const MessageRow = memo(function MessageRow({ id, first, group, selecting, selected, highlighted }: RowProps) {
   const { t } = useTranslation();
   const m = useApp((s) => s.messages[id]);
+  // Votes on polls go out like messages: not where we cannot write (left the group, or only
+  // admins write there and we are not one).
+  const canVote = useApp((s) => {
+    const conv = m ? s.conversations[m.conversation_id] : undefined;
+    if (!conv || conv.kind !== "group") return true;
+    return !conv.left && (!(s.groups[conv.id]?.settings.only_admins_send ?? false) || !!conv.is_admin);
+  });
   const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
   const [reactOpen, setReactOpen] = useState(false);
   const long = useLongPress((x, y) => {
@@ -373,11 +406,12 @@ export const MessageRow = memo(function MessageRow({ id, first, group, selecting
       );
     }
     const alert = m.system.type === "identity_mismatch";
+    const capture = m.system.type === "screen_captured" || m.system.type === "screenshot_notices_changed";
     return (
       <div className="sys-row" style={{ paddingBottom: 6 }}>
         <div className="sys-note" data-alert={alert}>
           <span>
-            <Icon name={alert ? "alert" : m.system.type === "disappearing_changed" ? "clock" : "lock"} size={13} />
+            <Icon name={alert ? "alert" : capture ? "camera" : m.system.type === "disappearing_changed" ? "clock" : "lock"} size={13} />
           </span>
           <span>{systemText(m.system, t)}</span>
         </div>
@@ -415,7 +449,13 @@ export const MessageRow = memo(function MessageRow({ id, first, group, selecting
       <>
         <div className="bubble-deleted">
           <IconBan size={15} />
-          {out ? t("message.deletedByYou") : t("message.deleted")}
+          {m.deleted_by
+            ? m.deleted_by === "You"
+              ? t("message.deletedByYouAsAdmin")
+              : t("message.deletedByAdmin", { name: m.deleted_by })
+            : out
+              ? t("message.deletedByYou")
+              : t("message.deleted")}
         </div>
         <Meta m={m} />
       </>
@@ -452,10 +492,12 @@ export const MessageRow = memo(function MessageRow({ id, first, group, selecting
         {files.map((a) => (
           <FileCard key={a.id} message={m} a={a} />
         ))}
-        {m.kind === "location" && m.location && <LocationBody m={m} />}
-        {m.contacts.length > 0 && <ContactCards contacts={m.contacts} />}
+        {m.kind === "location" && (m.location || m.live_location) && <LocationBody m={m} />}
+        {m.contacts.length > 0 && <ContactCards messageId={m.id} contacts={m.contacts} />}
         {m.prompt ? (
           <PromptCard message={m} disabled={selecting} />
+        ) : m.poll ? (
+          <PollCard message={m} disabled={selecting} canVote={canVote} />
         ) : m.text && (
           <div className={`bubble-text bpad${emojiOnly ? " bubble-text-emoji" : ""}`}>
             <RichText text={m.text} mentions={m.mentions} />

@@ -7,6 +7,14 @@ import { reportIfMissingCommand } from "./staleBinary";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import type { UpdateStatus } from "./updater";
 import type {
+  ActiveLiveLocation,
+  MapInfo,
+  ViewOnceText,
+  AppUnlock,
+  GuardSettings,
+  HiddenClose,
+  HiddenClosePolicy,
+  WipeScope,
   AliasList,
   AccountDetails,
   AccountInfo,
@@ -173,6 +181,21 @@ export const backend = {
   /** "Show this account on the start screen". */
   setProfileVisible: (req: { visible: boolean }) => call<void>("profile_set_visible", req),
 
+  // --- protection under pressure (chat-core guard.rs, native profiles) ---------
+  /** The app lock: checks the account password and, at the same time, the emergency password
+   *  (which unlocks too, after destroying the hidden accounts on this computer). Wrong
+   *  passwords count towards "wipe after wrong passwords". */
+  appLockUnlock: (req: { password: string }) => call<AppUnlock>("app_lock_unlock", req),
+  /** The guard's settings (never whether an emergency password is set). */
+  guardGet: () => call<GuardSettings>("guard_get"),
+  /** Sets or replaces the emergency password; `password` is the account password (proof). */
+  guardSetDuress: (req: { password: string; duress: string }) => call<void>("guard_set_duress", req),
+  guardClearDuress: (req: { password: string }) => call<void>("guard_clear_duress", req),
+  guardSetAttempts: (req: { password: string; max_attempts: number; wipe: WipeScope }) => call<GuardSettings>("guard_set_attempts", req),
+  /** When this account, if hidden, closes by itself (kept in its own encrypted data). */
+  getHiddenClose: () => call<HiddenClose>("get_hidden_close"),
+  setHiddenClose: (req: { policy: HiddenClosePolicy }) => call<HiddenClose>("set_hidden_close", req),
+
   // --- account --------------------------------------------------------------
   getAccountDetails: () => call<AccountDetails>("get_account_details"),
   changePassword: (req: { old_password: string; new_password: string }) =>
@@ -280,6 +303,24 @@ export const backend = {
   botPress: (req: { message_id: string; data: string }) => call<void>("bot_press", req),
   /** Answers a structured request we received (features/prompts). Final. */
   promptAnswer: (req: { message_id: string; options: string[]; text: string | null }) => call<Message>("prompt_answer", req),
+  /** Polls (features/polls): a question with 2-12 options, in a direct chat or a group. */
+  pollSend: (req: { conversation_id: string; question: string; options: string[]; multi: boolean; reply_to?: string | null }) =>
+    call<Message>("poll_send", req),
+  /** Our vote on a poll (replaces the earlier one, on every device); [] withdraws it. */
+  pollVote: (req: { message_id: string; options: string[] }) => call<Message>("poll_vote", req),
+  /** Closes a poll of ours. */
+  pollClose: (req: { message_id: string }) => call<Message>("poll_close", req),
+  /**
+   * Live locations (features/conversation/LiveLocation.tsx). The desktop app has no position
+   * of its own: it shows live locations and stops ours (shared from a phone), never starts one.
+   */
+  liveLocationStop: (req: { message_id: string; keep_last: boolean }) => call<Message>("live_location_stop", req),
+  /** Our live locations still running, on any of our devices. */
+  liveLocationsActive: () => call<ActiveLiveLocation[]>("live_locations_active"),
+  /** Map tiles through our own server (anonymous; see docs/API.md "Map tiles"). */
+  mapInfo: () => call<MapInfo>("map_info"),
+  /** One tile as base64 PNG. */
+  mapTile: (req: { z: number; x: number; y: number }) => call<string>("map_tile", req),
   botsList: () => call<OwnedBot[]>("bots_list"),
   botCreate: (req: { username: string; name: string; about: string }) => call<BotCreated>("bot_create", req),
   botUpdate: (req: { bot_id: string; name?: string; about?: string; commands?: BotCommand[] }) => call<OwnedBot>("bot_update", req),
@@ -289,11 +330,16 @@ export const backend = {
   botSendTest: (req: { bot_id: string; chat_id: string; text: string }) => call<void>("bot_send_test", req),
   /** Imports a .vcf or .csv address book file and matches phone numbers on the server. */
   importContacts: (req: { path: string }) => call<ContactImportResult>("import_contacts", req),
-  /** Payload of the "add me" QR code: chatapp://add?n=<number>&s=<server_url> */
+  /** Payload of the "add me" QR code: chatapp://add?n=<number>&s=<server_url>&k=<key fingerprint> */
   getMyContactLink: () => call<string>("get_my_contact_link"),
-  /** Resolves a scanned/pasted contact link (number link or username link);
-   *  errors with "different_server" if needed. */
-  addContactFromLink: (req: { link: string }) => call<Contact>("add_contact_from_link", req),
+  /** Resolves a scanned/pasted contact link (number link or username link); errors with
+   *  "different_server" if needed, and "key_mismatch" (nobody added) when the link's key is not
+   *  the account's. `source`: "camera" only for a code just read with the camera (the contact
+   *  is then verified); anything else (pasted, from a picture) is "other". */
+  addContactFromLink: (req: { link: string; source?: "camera" | "other" }) => call<Contact>("add_contact_from_link", req),
+  /** Adds the person of a contact card in a message: checks the card's key ("key_mismatch")
+   *  and records who introduced them. */
+  addSharedContact: (req: { message_id: string; account_id: string }) => call<Contact>("add_shared_contact", req),
   /** Username link / QR (chatapp://u?s=<server>#<key+handle>): carries no account number.
    *  Created on first use; null when no username is set. */
   getUsernameLink: () => call<UsernameLink | null>("get_username_link"),
@@ -449,8 +495,17 @@ export const backend = {
    * and returns the attachment with its `local_path`. Fails if it was already opened.
    */
   openViewOnce: (req: { message_id: string }) => call<Attachment>("open_view_once", req),
-  /** The view-once viewer closed: the local file is securely deleted. */
+  /** The view-once viewer closed: the local file (or the text) is securely deleted. */
   viewOnceDone: (req: { message_id: string }) => call<void>("view_once_done", req),
+  /** A view-once text (incoming, unopened only): marks it opened everywhere and returns the text. */
+  openViewOnceText: (req: { message_id: string }) => call<ViewOnceText>("open_view_once_text", req),
+  /**
+   * A screenshot or screen recording was seen while this chat was on screen (`view_once`: a
+   * view-once message was open). Returns whether the chat was told. Desktop has no reliable
+   * signal and never calls it; the mock does, for the browser preview.
+   */
+  reportScreenCapture: (req: { conversation_id: string; kind: "screenshot" | "recording"; view_once?: boolean }) =>
+    call<boolean>("report_screen_capture", req),
   /** Copies a decrypted attachment to a user chosen path. */
   saveAttachment: (req: { message_id: string; attachment_id: string; dest_path: string }) =>
     call<void>("save_attachment", req),
@@ -477,6 +532,8 @@ export const backend = {
 
   // --- groups ---------------------------------------------------------------
   createGroup: (req: CreateGroupRequest) => call<Conversation>("create_group", req),
+  /** A new group with the same members and rules ("copy group"); `name` defaults to the same name. */
+  cloneGroup: (req: { conversation_id: string; name?: string | null }) => call<Conversation>("clone_group", req),
   /** The group for a call with exactly these people (found, or created with `name`). */
   groupForCall: (req: { account_ids: string[]; name: string }) => call<Conversation>("group_for_call", req),
   getGroupInfo: (req: { conversation_id: string }) => call<GroupInfo>("get_group_info", req),
@@ -572,6 +629,8 @@ export interface EventPayloads {
   conversation_removed: { conversation_id: string };
   message: MessageEvent;
   message_deleted: MessageDeletedEvent;
+  /** Our live locations still running changed (started, stopped or ended, on any device). */
+  live_locations: ActiveLiveLocation[];
   typing: TypingEvent;
   presence: Presence;
   connection: ConnectionState;

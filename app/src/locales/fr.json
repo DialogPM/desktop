@@ -58,7 +58,8 @@
     "assistant_bad_url": "Saisis une adresse valide commençant par https://",
     "not_supported": "Ce n'est pas encore disponible dans cette version.",
     "invalid": "Vérifie ta saisie et réessaie.",
-    "keystore_unavailable": "Impossible de mémoriser le mot de passe : ce système n'a pas de service de trousseau pour conserver la clé en sécurité. Rien n'a été enregistré."
+    "keystore_unavailable": "Impossible de mémoriser le mot de passe : ce système n'a pas de service de trousseau pour conserver la clé en sécurité. Rien n'a été enregistré.",
+    "key_mismatch": "La clé de sécurité ne correspond pas à celle que le serveur donne pour ce compte : le contact n'a pas été ajouté. Demandez à la personne de vous montrer son propre code, en personne."
   },
   "connection": {
     "connecting": "Connexion…",
@@ -139,7 +140,15 @@
     "assistantEscalated": "L'assistant a demandé de l'aide · {{reason}}",
     "assistantEscalatedNoReason": "L'assistant a demandé de l'aide",
     "assistantTakenOver": "Tu as repris la conversation",
-    "assistantHandedBack": "Tu as confié la conversation à l'assistant"
+    "assistantHandedBack": "Tu as confié la conversation à l'assistant",
+    "screenshot": "{{actor}} a fait une capture d'écran",
+    "screenshotYou": "Vous avez fait une capture d'écran",
+    "recording": "{{actor}} a enregistré l'écran",
+    "recordingYou": "Vous avez enregistré l'écran",
+    "screenshotNoticesOn": "{{actor}} a activé les alertes de capture",
+    "screenshotNoticesOnYou": "Vous avez activé les alertes de capture",
+    "screenshotNoticesOff": "{{actor}} a désactivé les alertes de capture",
+    "screenshotNoticesOffYou": "Vous avez désactivé les alertes de capture"
   },
   "disappearing": {
     "title": "Messages éphémères",
@@ -532,7 +541,10 @@
     "dangerousBody": "« {{name}} » est un programme, un script ou un programme d'installation. L'ouvrir peut endommager votre ordinateur. Enregistrez-le uniquement si vous faites confiance à l'expéditeur et attendiez ce fichier.",
     "dangerousConfirm": "Enregistrer quand même",
     "recipient": "Le destinataire",
-    "accountGone": "Ce compte n'existe plus. Le message ne peut pas être distribué."
+    "accountGone": "Ce compte n'existe plus. Le message ne peut pas être distribué.",
+    "deletedByAdmin": "Supprimé par un admin ({{name}})",
+    "deletedByYouAsAdmin": "Vous avez supprimé ce message en tant qu'admin",
+    "adminDeleteHint": "En tant qu'admin, vous supprimez les messages des autres pour tous les membres. Les membres ayant une ancienne version de l'app peuvent encore les voir."
   },
   "lightbox": {
     "zoomIn": "Zoom avant",
@@ -552,7 +564,20 @@
     "send": "Envoyer la position",
     "openInMaps": "Ouvrir dans Plans",
     "showMap": "Afficher la carte",
-    "mapPrivacy": "La carte est chargée depuis OpenStreetMap, qui apprend alors cette zone et votre adresse IP."
+    "mapPrivacy": "La carte est chargée via ton serveur, qui apprend ainsi cette zone et ton adresse IP, mais pas ton compte.",
+    "openInMapsHint": "Ouvre OpenStreetMap.org dans le navigateur : ce site apprend ce lieu et ton adresse IP.",
+    "mapUnavailable": "Ton serveur ne fournit pas de cartes.",
+    "live": "Position en direct",
+    "liveUpdated": "Mise à jour {{ago}}",
+    "liveUntil": "Jusqu'à {{time}}",
+    "liveWaiting": "En attente de la position…",
+    "liveEnded": "Position en direct terminée",
+    "liveEndedKept": "Position en direct terminée · dernière position",
+    "liveStop": "Arrêter le partage",
+    "liveStopKeep": "Arrêter et laisser la dernière position",
+    "liveBanner": "Tu partages ta position en direct avec {{name}}",
+    "liveBannerChat": "Tu partages ta position en direct dans cette discussion",
+    "liveOtherDevice": "Partagée depuis un autre de tes appareils"
   },
   "qr": {
     "title": "Code QR",
@@ -577,7 +602,12 @@
     "cameraDenied": "macOS bloque l'accès à la caméra. Ouvrez Réglages Système → Confidentialité et sécurité → Caméra et activez {{appName}}. Si vous le lancez avec \"pnpm tauri dev\", l'autorisation appartient à l'application de terminal depuis laquelle vous l'avez démarré (Terminal, iTerm, VS Code…) : activez celle-ci, puis quittez complètement le terminal et rouvrez-le. En attendant, vous pouvez scanner depuis une image ou coller le lien.",
     "noCamera": "Aucune caméra trouvée. Scannez depuis une image, collez une capture d'écran ou collez le lien.",
     "cameraUnsupported": "La caméra n'est pas disponible dans cette fenêtre. Scannez depuis une image ou collez le lien.",
-    "pasteImageHint": "Vous pouvez aussi coller une capture d'écran du code (⌘V / Ctrl+V) ou la déposer ici."
+    "pasteImageHint": "Vous pouvez aussi coller une capture d'écran du code (⌘V / Ctrl+V) ou la déposer ici.",
+    "scannedVerified": "{{name}} est vérifié",
+    "scanBack": "La clé de sécurité de son code correspond. Montrez-lui maintenant votre code pour être vérifié aussi sur son téléphone.",
+    "showMyCode": "Montrer mon code",
+    "openChat": "Ouvrir la discussion",
+    "scanBackHint": "Demandez à {{name}} de scanner ce code avec son téléphone."
   },
   "newChat": {
     "title": "Nouvelle discussion",
@@ -734,7 +764,7 @@
       "verified": "Vérifié",
       "phoneVerified": "Numéro de téléphone vérifié",
       "discoverable": "Trouvable par numéro de téléphone",
-      "discoverableHint": "Les personnes qui ont votre numéro dans leurs contacts peuvent trouver votre compte.",
+      "discoverableHint": "Désactivé tant que vous ne l'activez pas. Activé, les personnes qui cherchent votre numéro ou l'ont dans leurs contacts peuvent vous trouver. Pour cela, le serveur garde votre numéro vérifié et son hachage SHA-256.",
       "changePassword": "Changer le mot de passe",
       "passwordChanged": "Mot de passe changé",
       "delete": "Supprimer mon compte",
@@ -815,10 +845,14 @@
       "backupLabel": "Sauvegarde chiffrée de l'historique",
       "backupHint": "Conserve sur le serveur une copie chiffrée de bout en bout de vos discussions afin que les nouveaux appareils puissent les restaurer. Le serveur ne peut pas la lire.",
       "import": "Importer le carnet d'adresses",
-      "importHint": "Importez un fichier .vcf ou .csv pour trouver les contacts qui ont rendu leur numéro de téléphone trouvable. Les numéros sont hachés avant d'être comparés.",
+      "importHint": "Choisissez un fichier .vcf ou .csv pour trouver les contacts qui ont rendu leur numéro de téléphone trouvable.",
       "importButton": "Choisir un fichier…",
       "importResult": "{{total}} contacts lus, {{withPhone}} avec un numéro de téléphone, {{matched}} trouvés sur {{appName}}.",
-      "importPrivacy": "Les contacts qui ne sont pas sur {{appName}} ne sont pas conservés."
+      "importPrivacy": "Les contacts qui ne sont pas sur {{appName}} ne sont pas conservés.",
+      "importConfirmTitle": "Vérifier ces numéros de téléphone avec le serveur ?",
+      "importConfirmBody": "Pour savoir qui utilise {{appName}}, les numéros de téléphone de ce carnet (jamais les noms) sont envoyés au serveur sous forme de hachages SHA-256. Ces hachages cachent peu : le serveur pourrait retrouver chaque numéro en les essayant tous. Il les compare seulement aux comptes qui ont choisi d'être trouvables et ne les conserve pas. Seuls les numéros qui semblent valides sont envoyés, 3000 par jour au plus.",
+      "importConfirm": "Envoyer et vérifier",
+      "importUnchecked": "Non vérifiés (limite atteinte) : {{count}} numéros."
     },
     "appearance": {
       "title": "Apparence",
@@ -1460,7 +1494,19 @@
     "tapToListen": "Touchez pour écouter une fois",
     "voiceHint": "Ce message vocal n'est lu qu'une seule fois et disparaît à la fin de la lecture ou lorsque vous le fermez",
     "voiceToggle": "Vue unique",
-    "voiceToggleOn": "Vue unique activée : le destinataire ne pourra écouter ce message vocal qu'une seule fois"
+    "voiceToggleOn": "Vue unique activée : le destinataire ne pourra écouter ce message vocal qu'une seule fois",
+    "text": "Message à vue unique",
+    "viewText": "Voir le message",
+    "textHint": "Ce message disparaît quand vous le fermez",
+    "disappearsIn": "Disparaît dans {{seconds}} s",
+    "visibleForHint": "Visible {{seconds}} s après ouverture",
+    "composeTitle": "Message à vue unique",
+    "composePlaceholder": "Écrivez un message qui ne s'ouvre qu'une fois",
+    "visibleLabel": "Visible après ouverture",
+    "untilClosed": "Jusqu'à la fermeture",
+    "seconds": "{{n}} s",
+    "minutes": "{{n}} min",
+    "composeHint": "Il pourra l'ouvrir une seule fois ; il est ensuite effacé de tous ses appareils. Il ne peut être ni copié, ni transféré, ni enregistré, et les téléphones qui le détectent signalent une capture d'écran. Une photo de l'écran ou une application modifiée peut quand même le garder : n'envoyez que ce que vous accepteriez de voir conservé."
   },
   "profiles": {
     "title": "Comptes sur cet ordinateur",
@@ -2095,5 +2141,92 @@
   "agent": {
     "stop": "Arrêter",
     "working": "Au travail…"
+  },
+  "trust": {
+    "scanned": "Vérifié en personne : vous avez scanné son code et la clé correspond.",
+    "compared": "Vérifié : vous avez comparé les numéros de sécurité.",
+    "introduced": "Présenté par {{name}} : la clé correspond à celle que {{name}} possède. Non vérifié en personne.",
+    "server": "Clé fournie uniquement par le serveur, non vérifiée en personne."
+  },
+  "guard": {
+    "title": "Protection sous la contrainte",
+    "duress": "Mot de passe d'urgence",
+    "duressHint": "Un second mot de passe qui ouvre l'app et supprime discrètement les comptes masqués. Il n'est jamais indiqué ici s'il est défini.",
+    "duressLead": "Saisissez-le à la place de votre mot de passe sur l'écran de verrouillage ou l'écran d'accueil. Sur l'écran de verrouillage, il déverrouille l'app comme d'habitude. Sur l'écran d'accueil, il n'ouvre un compte que s'il est déjà ouvert dans cette session ou mémorise son mot de passe ; sinon il répond comme à un mot de passe erroné. Dans tous les cas, les comptes masqués de cet appareil et les messages éphémères et à vue unique du compte qui s'ouvre sont supprimés définitivement, sans aucun signe. Les comptes eux-mêmes peuvent être restaurés avec leurs 24 mots. Cela ne protège pas contre quelqu'un qui a déjà copié le stockage de l'appareil.",
+    "accountPassword": "Le mot de passe de votre compte",
+    "duressNew": "Mot de passe d'urgence",
+    "duressRepeat": "Répétez le mot de passe d'urgence",
+    "duressMismatch": "Les deux mots de passe d'urgence diffèrent.",
+    "duressShort": "Utilisez au moins 4 caractères.",
+    "duressSame": "Il doit être différent du mot de passe du compte.",
+    "duressRemove": "Supprimer le mot de passe d'urgence",
+    "duressSaved": "Mot de passe d'urgence enregistré",
+    "duressRemoved": "Mot de passe d'urgence supprimé",
+    "attempts": "Effacer après des mots de passe erronés",
+    "attemptsOff": "Désactivé",
+    "attemptsN": "Après {{count}} mots de passe erronés d'affilée",
+    "attemptsLead": "Compte les mots de passe erronés saisis sur l'écran d'accueil et l'écran de verrouillage, même après un redémarrage de l'app ; le bon mot de passe remet le compteur à zéro. Ce qui est effacé ne peut pas être récupéré sur cet appareil ; les comptes eux-mêmes peuvent être restaurés avec leurs 24 mots.",
+    "attemptsWhat": "Ce qui est effacé",
+    "scopeHidden": "Les comptes masqués",
+    "scopeHiddenHint": "Et les messages éphémères et à vue unique du compte ouvert.",
+    "scopeAll": "Tous les comptes de cet appareil",
+    "scopeAllHint": "Tous leurs messages, contacts et fichiers sur cet appareil.",
+    "hiddenClose": "Fermer ce compte masqué",
+    "hiddenCloseHint": "Quand il revient de lui-même à l'écran d'accueil.",
+    "hc": {
+      "bg0": "Dès que l'app passe en arrière-plan",
+      "bg60": "Après 1 minute en arrière-plan",
+      "bg300": "Après 5 minutes en arrière-plan",
+      "lock": "Quand le verrouillage de l'app s'active",
+      "manual": "Seulement quand je change de compte",
+      "lockHint": "Seulement si le verrouillage de l'app est activé."
+    }
+  },
+  "poll": {
+    "label": "Sondage",
+    "create": "Sondage",
+    "createTitle": "Nouveau sondage",
+    "question": "Question",
+    "questionPlaceholder": "Posez une question",
+    "options": "Options",
+    "option": "Option {{n}}",
+    "removeOption": "Retirer l'option",
+    "multi": "Autoriser plusieurs réponses",
+    "visibleHint": "Tout le monde dans cette discussion voit qui a voté pour quoi.",
+    "send": "Envoyer le sondage",
+    "preview": "Sondage : {{question}}",
+    "singleHint": "Choisissez-en une",
+    "multiHint": "Choisissez-en une ou plusieurs",
+    "closed": "Clos",
+    "close": "Clore le sondage",
+    "closeConfirm": "Plus personne ne pourra voter une fois le sondage clos. Les résultats restent.",
+    "vote": "Voter",
+    "withdraw": "Retirer mon vote",
+    "voted": "Votes : {{count}}",
+    "whoVoted": "Qui a choisi {{option}}"
+  },
+  "groupType": {
+    "title": "Type de groupe",
+    "standard": "Standard",
+    "standardHint": "Tout le monde peut écrire et changer le nom, la photo et la description.",
+    "controlled": "Contrôlé",
+    "controlledHint": "Tout le monde peut écrire ; seuls les admins changent le nom, la photo et la description.",
+    "announcements": "Annonces",
+    "announcementsHint": "Seuls les admins écrivent. Les membres lisent et ne peuvent ni réagir ni voter.",
+    "custom": "Personnalisé",
+    "customHint": "Seuls les admins écrivent, mais tout le monde peut changer le nom, la photo et la description.",
+    "addHint": "Quel que soit le type, seuls les admins ajoutent des membres. Toute personne ayant le lien d'invitation peut rejoindre."
+  },
+  "groupClone": {
+    "action": "Copier le groupe",
+    "hint": "Un nouveau groupe avec les mêmes membres et règles",
+    "explain": "Un nouveau groupe avec les membres de celui-ci et les mêmes règles, dont vous êtes l'admin. Les messages, la photo et le lien d'invitation ne sont pas copiés.",
+    "name": "Nom du nouveau groupe",
+    "confirm": "Créer la copie"
+  },
+  "screenshotNotices": {
+    "label": "Alertes de capture d'écran",
+    "hint": "La discussion est prévenue quand quelqu'un fait une capture ou enregistre l'écran pendant que des messages éphémères sont affichés. Seuls les téléphones peuvent le détecter (iPhone, Android 14 ou plus récent), pas les ordinateurs. Les messages à vue unique sont toujours signalés.",
+    "byAdmins": "Seuls les administrateurs peuvent le modifier."
   }
 }

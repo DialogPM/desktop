@@ -705,7 +705,11 @@ impl Inner {
         if left {
             return Err(CoreError::new(ErrorCode::Forbidden, "you are not a member of this group"));
         }
-        let plaintext = content.encode();
+        self.send_group_plaintext(group_id, &content.encode(), content_timestamp(content), online).await
+    }
+
+    /// [`Self::send_to_group`] of an encoded content.
+    async fn send_group_plaintext(&self, group_id: &str, plaintext: &[u8], timestamp: i64, online: bool) -> Result<()> {
         let mut refresh = false;
         for _ in 0..5 {
             let dist = self.distribution_id(group_id)?;
@@ -730,10 +734,10 @@ impl Inner {
             let skm = {
                 let _guard = self.send_lock.lock().await;
                 let mut store = self.signal_store()?;
-                group_encrypt(&mut store, &s.local_address(), dist, &plaintext, &mut rand::rng()).await?
+                group_encrypt(&mut store, &s.local_address(), dist, plaintext, &mut rand::rng()).await?
             };
             let req = GroupSendReq {
-                timestamp: content_timestamp(content),
+                timestamp,
                 online,
                 content: b64(skm.serialized()),
                 recipients: recipients.clone(),
@@ -852,6 +856,22 @@ mod no_push_tests {
 
 #[cfg(feature = "insecure-test-hooks")]
 impl Inner {
+    /// TEST ONLY: sends `data` (the fields of a data message, any JSON) to a group as a modified
+    /// client would, bypassing every check of the commands.
+    pub async fn insecure_send_group_raw(&self, group_id: &str, mut data: serde_json::Value) -> Result<()> {
+        data["t"] = serde_json::json!("data");
+        data["group_id"] = serde_json::json!(group_id);
+        let ts = data["sent_at"].as_i64().unwrap_or_else(now_ms);
+        let plaintext = crate::crypto::pad(&serde_json::to_vec(&data)?);
+        self.send_group_plaintext(group_id, &plaintext, ts, false).await
+    }
+
+    /// TEST ONLY: sends a data message pairwise to one account (any group id in it), as a
+    /// modified client or a stranger would.
+    pub async fn insecure_send_account_data(&self, account_id: &str, dm: DataMessage) -> Result<()> {
+        self.send_to_account(account_id, &Content::Data(dm), false).await
+    }
+
     /// TEST ONLY: libsignal sees its sessions as if this much time had passed.
     pub fn insecure_advance_session_clock(&self, by: std::time::Duration) {
         self.session_clock_ahead.set(self.session_clock_ahead.get() + by);

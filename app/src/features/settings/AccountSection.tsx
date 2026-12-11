@@ -10,6 +10,7 @@ import { PasswordPairFields } from "../../components/PasswordPairFields";
 import { SeedGrid } from "../../components/SeedGrid";
 import i18n from "../../i18n";
 import { api, parseError } from "../../lib/api";
+import { loadHiddenClose } from "../../lib/hiddenClose";
 import { formatAccountNumber } from "../../lib/format";
 import type { CurrentProfile } from "../../lib/types";
 import { usePasswordPair } from "../../lib/password";
@@ -110,7 +111,10 @@ function ThisComputerCard() {
       await api.setProfileVisible({ visible });
       return true;
     });
-    if (ok) setCurrent({ ...current, visible });
+    if (ok) {
+      setCurrent({ ...current, visible });
+      void loadHiddenClose();
+    }
   };
   return (
     <>

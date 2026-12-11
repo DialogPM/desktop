@@ -58,7 +58,8 @@
     "assistant_bad_url": "Gib eine gültige Adresse ein, die mit https:// beginnt",
     "not_supported": "Das ist in dieser Version noch nicht verfügbar.",
     "invalid": "Überprüfe deine Eingaben und versuche es erneut.",
-    "keystore_unavailable": "Das Passwort kann nicht gemerkt werden: Dieses System hat keinen Schlüsselspeicherdienst, in dem der Schlüssel sicher aufbewahrt werden kann. Es wurde nichts gespeichert."
+    "keystore_unavailable": "Das Passwort kann nicht gemerkt werden: Dieses System hat keinen Schlüsselspeicherdienst, in dem der Schlüssel sicher aufbewahrt werden kann. Es wurde nichts gespeichert.",
+    "key_mismatch": "Der Sicherheitsschlüssel stimmt nicht mit dem überein, den der Server für dieses Konto angibt. Der Kontakt wurde daher nicht hinzugefügt. Bitte die Person, dir ihren eigenen Code persönlich zu zeigen."
   },
   "connection": {
     "connecting": "Verbinden…",
@@ -139,7 +140,15 @@
     "assistantEscalated": "Der Assistent hat um Hilfe gebeten · {{reason}}",
     "assistantEscalatedNoReason": "Der Assistent hat um Hilfe gebeten",
     "assistantTakenOver": "Du hast das Gespräch übernommen",
-    "assistantHandedBack": "Du hast das Gespräch an den Assistenten übergeben"
+    "assistantHandedBack": "Du hast das Gespräch an den Assistenten übergeben",
+    "screenshot": "{{actor}} hat einen Screenshot gemacht",
+    "screenshotYou": "Du hast einen Screenshot gemacht",
+    "recording": "{{actor}} hat den Bildschirm aufgenommen",
+    "recordingYou": "Du hast den Bildschirm aufgenommen",
+    "screenshotNoticesOn": "{{actor}} hat Screenshot-Hinweise eingeschaltet",
+    "screenshotNoticesOnYou": "Du hast Screenshot-Hinweise eingeschaltet",
+    "screenshotNoticesOff": "{{actor}} hat Screenshot-Hinweise ausgeschaltet",
+    "screenshotNoticesOffYou": "Du hast Screenshot-Hinweise ausgeschaltet"
   },
   "disappearing": {
     "title": "Selbstlöschende Nachrichten",
@@ -532,7 +541,10 @@
     "dangerousBody": "„{{name}}“ ist ein Programm, Skript oder Installationsprogramm. Das Öffnen kann deinem Computer schaden. Speichere es nur, wenn du dem Absender vertraust und diese Datei erwartet hast.",
     "dangerousConfirm": "Trotzdem speichern",
     "recipient": "Der Empfänger",
-    "accountGone": "Dieses Konto existiert nicht mehr. Die Nachricht kann nicht zugestellt werden."
+    "accountGone": "Dieses Konto existiert nicht mehr. Die Nachricht kann nicht zugestellt werden.",
+    "deletedByAdmin": "Von einem Admin gelöscht ({{name}})",
+    "deletedByYouAsAdmin": "Du hast diese Nachricht als Admin gelöscht",
+    "adminDeleteHint": "Als Admin löschst du Nachrichten anderer für alle Mitglieder. Mitglieder mit einer älteren App-Version sehen sie eventuell weiterhin."
   },
   "lightbox": {
     "zoomIn": "Vergrößern",
@@ -552,7 +564,20 @@
     "send": "Standort senden",
     "openInMaps": "In Karten öffnen",
     "showMap": "Karte anzeigen",
-    "mapPrivacy": "Die Karte wird von OpenStreetMap geladen, das dadurch diesen Bereich und deine IP-Adresse erfährt."
+    "mapPrivacy": "Die Karte wird über deinen Server geladen, der dadurch diese Gegend und deine IP-Adresse erfährt, aber nicht dein Konto.",
+    "openInMapsHint": "Öffnet OpenStreetMap.org im Browser: Diese Website erfährt den Ort und deine IP-Adresse.",
+    "mapUnavailable": "Dein Server bietet keine Karten an.",
+    "live": "Live-Standort",
+    "liveUpdated": "Aktualisiert {{ago}}",
+    "liveUntil": "Bis {{time}}",
+    "liveWaiting": "Warte auf die Position…",
+    "liveEnded": "Live-Standort beendet",
+    "liveEndedKept": "Live-Standort beendet · letzte Position",
+    "liveStop": "Teilen beenden",
+    "liveStopKeep": "Beenden und letzte Position lassen",
+    "liveBanner": "Du teilst deinen Live-Standort mit {{name}}",
+    "liveBannerChat": "Du teilst deinen Live-Standort in diesem Chat",
+    "liveOtherDevice": "Von einem anderen deiner Geräte geteilt"
   },
   "qr": {
     "title": "QR-Code",
@@ -577,7 +602,12 @@
     "cameraDenied": "macOS blockiert den Kamerazugriff. Öffne Systemeinstellungen → Datenschutz & Sicherheit → Kamera und aktiviere {{appName}}. Wenn du die App mit \"pnpm tauri dev\" startest, gehört die Berechtigung der Terminal-App, aus der du sie gestartet hast (Terminal, iTerm, VS Code…): Aktiviere diese, beende das Terminal dann vollständig und öffne es erneut. In der Zwischenzeit kannst du aus einem Bild scannen oder den Link einfügen.",
     "noCamera": "Keine Kamera gefunden. Scanne aus einem Bild, füge einen Screenshot ein oder füge den Link ein.",
     "cameraUnsupported": "Die Kamera ist in diesem Fenster nicht verfügbar. Scanne aus einem Bild oder füge den Link ein.",
-    "pasteImageHint": "Du kannst auch einen Screenshot des Codes einfügen (⌘V / Ctrl+V) oder ihn hier ablegen."
+    "pasteImageHint": "Du kannst auch einen Screenshot des Codes einfügen (⌘V / Ctrl+V) oder ihn hier ablegen.",
+    "scannedVerified": "{{name}} ist verifiziert",
+    "scanBack": "Der Sicherheitsschlüssel in ihrem Code stimmt. Zeig jetzt deinen Code, damit du auch auf ihrem Telefon verifiziert bist.",
+    "showMyCode": "Meinen Code zeigen",
+    "openChat": "Chat öffnen",
+    "scanBackHint": "Bitte {{name}}, diesen Code mit dem Telefon zu scannen."
   },
   "newChat": {
     "title": "Neuer Chat",
@@ -734,7 +764,7 @@
       "verified": "Bestätigt",
       "phoneVerified": "Telefonnummer bestätigt",
       "discoverable": "Über Telefonnummer auffindbar",
-      "discoverableHint": "Personen mit deiner Nummer in ihren Kontakten können dein Konto finden.",
+      "discoverableHint": "Aus, bis du es einschaltest. Eingeschaltet können dich Personen finden, die nach deiner Nummer suchen oder sie in ihren Kontakten haben. Dafür speichert der Server deine bestätigte Nummer und ihren SHA-256-Hash.",
       "changePassword": "Passwort ändern",
       "passwordChanged": "Passwort geändert",
       "delete": "Mein Konto löschen",
@@ -815,10 +845,14 @@
       "backupLabel": "Verschlüsseltes Verlaufs-Backup",
       "backupHint": "Speichert eine Ende-zu-Ende-verschlüsselte Kopie deiner Chats auf dem Server, damit neue Geräte sie wiederherstellen können. Der Server kann sie nicht lesen.",
       "import": "Adressbuch importieren",
-      "importHint": "Lade eine .vcf- oder .csv-Datei hoch, um Kontakte zu finden, die ihre Telefonnummer auffindbar gemacht haben. Telefonnummern werden vor dem Vergleich gehasht.",
+      "importHint": "Wähle eine .vcf- oder .csv-Datei, um die Kontakte zu finden, die ihre Telefonnummer auffindbar gemacht haben.",
       "importButton": "Datei auswählen…",
       "importResult": "{{total}} Kontakte gelesen, {{withPhone}} mit Telefonnummer, {{matched}} bei {{appName}} gefunden.",
-      "importPrivacy": "Kontakte, die nicht bei {{appName}} sind, werden nicht gespeichert."
+      "importPrivacy": "Kontakte, die nicht bei {{appName}} sind, werden nicht gespeichert.",
+      "importConfirmTitle": "Diese Telefonnummern mit dem Server abgleichen?",
+      "importConfirmBody": "Um herauszufinden, wer {{appName}} nutzt, werden die Telefonnummern dieses Adressbuchs (nie die Namen) als SHA-256-Hashes an den Server gesendet. Solche Hashes verbergen wenig: Der Server könnte jede Nummer finden, indem er alle durchprobiert. Er vergleicht sie nur mit den Konten, die auffindbar sein wollen, und speichert sie nicht. Gesendet werden nur gültig aussehende Nummern, höchstens 3000 pro Tag.",
+      "importConfirm": "Senden und abgleichen",
+      "importUnchecked": "Nicht geprüft (Limit erreicht): {{count}} Nummern."
     },
     "appearance": {
       "title": "Darstellung",
@@ -1460,7 +1494,19 @@
     "tapToListen": "Tippen, um einmal anzuhören",
     "voiceHint": "Diese Sprachnachricht wird nur einmal abgespielt und verschwindet, wenn sie endet oder du sie schließt",
     "voiceToggle": "Einmal ansehen",
-    "voiceToggleOn": "Einmal ansehen ist aktiv: Der Empfänger kann diese Sprachnachricht nur einmal anhören"
+    "voiceToggleOn": "Einmal ansehen ist aktiv: Der Empfänger kann diese Sprachnachricht nur einmal anhören",
+    "text": "Einmal ansehbare Nachricht",
+    "viewText": "Nachricht ansehen",
+    "textHint": "Diese Nachricht verschwindet, wenn du sie schließt",
+    "disappearsIn": "Verschwindet in {{seconds}} s",
+    "visibleForHint": "Nach dem Öffnen {{seconds}} s sichtbar",
+    "composeTitle": "Einmal ansehbare Nachricht",
+    "composePlaceholder": "Schreibe eine Nachricht, die nur einmal geöffnet werden kann",
+    "visibleLabel": "Sichtbar nach dem Öffnen",
+    "untilClosed": "Bis zum Schließen",
+    "seconds": "{{n}} s",
+    "minutes": "{{n}} Min.",
+    "composeHint": "Sie kann einmal geöffnet werden und wird dann von allen Geräten des Empfängers gelöscht. Sie kann nicht kopiert, weitergeleitet oder gespeichert werden, und Telefone, die es erkennen können, melden einen Screenshot. Ein Foto des Bildschirms oder eine veränderte App können sie trotzdem behalten: Sende nur, was behalten werden dürfte."
   },
   "profiles": {
     "title": "Konten auf diesem Computer",
@@ -2095,5 +2141,92 @@
   "agent": {
     "stop": "Stoppen",
     "working": "Arbeitet…"
+  },
+  "trust": {
+    "scanned": "Persönlich verifiziert: Du hast den Code gescannt und der Schlüssel stimmt.",
+    "compared": "Verifiziert: Ihr habt die Sicherheitsnummern verglichen.",
+    "introduced": "Vorgestellt von {{name}}: Der Schlüssel stimmt mit dem von {{name}} überein. Nicht persönlich verifiziert.",
+    "server": "Schlüssel nur vom Server, nicht persönlich verifiziert."
+  },
+  "guard": {
+    "title": "Schutz unter Druck",
+    "duress": "Notfall-Passwort",
+    "duressHint": "Ein zweites Passwort, das die App öffnet und die verborgenen Konten unbemerkt löscht. Ob eines gesetzt ist, wird hier nie angezeigt.",
+    "duressLead": "Gib es statt deines Passworts auf dem Sperrbildschirm oder dem Startbildschirm ein. Auf dem Sperrbildschirm entsperrt es die App wie gewohnt. Auf dem Startbildschirm öffnet es ein Konto nur, wenn es in dieser Sitzung schon offen ist oder sein Passwort merkt; sonst antwortet es wie bei einem falschen Passwort. In jedem Fall werden die verborgenen Konten auf diesem Gerät und die verschwindenden und Einmal-ansehen-Nachrichten des geöffneten Kontos endgültig gelöscht, ohne jedes Anzeichen. Die Konten selbst lassen sich mit ihren 24 Wörtern wiederherstellen. Es hilft nicht gegen jemanden, der den Gerätespeicher vorher kopiert hat.",
+    "accountPassword": "Dein Kontopasswort",
+    "duressNew": "Notfall-Passwort",
+    "duressRepeat": "Notfall-Passwort wiederholen",
+    "duressMismatch": "Die beiden Notfall-Passwörter unterscheiden sich.",
+    "duressShort": "Mindestens 4 Zeichen verwenden.",
+    "duressSame": "Es muss sich vom Kontopasswort unterscheiden.",
+    "duressRemove": "Notfall-Passwort entfernen",
+    "duressSaved": "Notfall-Passwort gespeichert",
+    "duressRemoved": "Notfall-Passwort entfernt",
+    "attempts": "Löschen nach falschen Passwörtern",
+    "attemptsOff": "Aus",
+    "attemptsN": "Nach {{count}} falschen Passwörtern in Folge",
+    "attemptsLead": "Zählt falsche Passwörter auf dem Startbildschirm und dem Sperrbildschirm, auch über Neustarts der App hinweg; das richtige Passwort setzt die Zählung zurück. Was gelöscht wird, lässt sich auf diesem Gerät nicht zurückholen; die Konten selbst lassen sich mit ihren 24 Wörtern wiederherstellen.",
+    "attemptsWhat": "Was gelöscht wird",
+    "scopeHidden": "Die verborgenen Konten",
+    "scopeHiddenHint": "Und die verschwindenden und Einmal-ansehen-Nachrichten des offenen Kontos.",
+    "scopeAll": "Alle Konten auf diesem Gerät",
+    "scopeAllHint": "Alle ihre Nachrichten, Kontakte und Dateien auf diesem Gerät.",
+    "hiddenClose": "Dieses verborgene Konto schließen",
+    "hiddenCloseHint": "Wann es von selbst zum Startbildschirm zurückkehrt.",
+    "hc": {
+      "bg0": "Sobald die App in den Hintergrund geht",
+      "bg60": "Nach 1 Minute im Hintergrund",
+      "bg300": "Nach 5 Minuten im Hintergrund",
+      "lock": "Wenn die App-Sperre greift",
+      "manual": "Nur wenn ich das Konto wechsle",
+      "lockHint": "Nur wenn die App-Sperre an ist."
+    }
+  },
+  "poll": {
+    "label": "Umfrage",
+    "create": "Umfrage",
+    "createTitle": "Neue Umfrage",
+    "question": "Frage",
+    "questionPlaceholder": "Stelle eine Frage",
+    "options": "Antworten",
+    "option": "Antwort {{n}}",
+    "removeOption": "Antwort entfernen",
+    "multi": "Mehrere Antworten erlauben",
+    "visibleHint": "Alle in diesem Chat sehen, wer wofür gestimmt hat.",
+    "send": "Umfrage senden",
+    "preview": "Umfrage: {{question}}",
+    "singleHint": "Wähle eine",
+    "multiHint": "Wähle eine oder mehrere",
+    "closed": "Beendet",
+    "close": "Umfrage beenden",
+    "closeConfirm": "Nach dem Beenden kann niemand mehr abstimmen. Die Ergebnisse bleiben.",
+    "vote": "Abstimmen",
+    "withdraw": "Stimme zurückziehen",
+    "voted": "Stimmen: {{count}}",
+    "whoVoted": "Wer {{option}} gewählt hat"
+  },
+  "groupType": {
+    "title": "Gruppentyp",
+    "standard": "Standard",
+    "standardHint": "Alle können schreiben und Name, Bild und Beschreibung ändern.",
+    "controlled": "Kontrolliert",
+    "controlledHint": "Alle können schreiben; nur Admins ändern Name, Bild und Beschreibung.",
+    "announcements": "Ankündigungen",
+    "announcementsHint": "Nur Admins schreiben. Mitglieder lesen und können weder reagieren noch abstimmen.",
+    "custom": "Benutzerdefiniert",
+    "customHint": "Nur Admins schreiben, aber alle können Name, Bild und Beschreibung ändern.",
+    "addHint": "In jedem Typ fügen nur Admins Mitglieder hinzu. Wer den Einladungslink hat, kann beitreten."
+  },
+  "groupClone": {
+    "action": "Gruppe kopieren",
+    "hint": "Eine neue Gruppe mit denselben Mitgliedern und Regeln",
+    "explain": "Eine neue Gruppe mit den Mitgliedern dieser Gruppe und denselben Regeln, mit dir als Admin. Nachrichten, Bild und Einladungslink werden nicht kopiert.",
+    "name": "Name der neuen Gruppe",
+    "confirm": "Kopie erstellen"
+  },
+  "screenshotNotices": {
+    "label": "Screenshot-Hinweise",
+    "hint": "Der Chat erfährt, wenn jemand einen Screenshot macht oder den Bildschirm aufnimmt, während verschwindende Nachrichten angezeigt werden. Nur Telefone können das erkennen (iPhone, Android 14 oder neuer), keine Computer. Einmal ansehbare Nachrichten werden immer gemeldet.",
+    "byAdmins": "Nur Admins können das ändern."
   }
 }

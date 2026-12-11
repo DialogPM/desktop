@@ -222,12 +222,14 @@ impl EventSink for TauriEvents {
     }
 }
 
-/// Crash reporting (Sentry) for release builds: panics with their stack traces only. No IP
+/// Crash reporting (Sentry) for release builds outside the Mac App Store: panics with their stack traces only. No IP
 /// address or other personal data, and the device name is replaced by a fixed label.
 /// `version` is the app's version (tauri.conf.json), not the crate's: reports then say which
 /// build they come from.
 fn init_sentry(version: &str) -> Option<sentry::ClientInitGuard> {
-    if cfg!(debug_assertions) {
+    // The Mac App Store build (scripts/build-mas.sh sets DIALOG_STORE_BUILD) reports nothing:
+    // its store page says the app collects no data, and that page is shared with the iPhone app.
+    if cfg!(debug_assertions) || option_env!("DIALOG_STORE_BUILD").is_some() {
         return None;
     }
     let mut options = sentry::ClientOptions::default();

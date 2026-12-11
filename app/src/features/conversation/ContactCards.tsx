@@ -10,7 +10,7 @@ import type { SharedContact } from "../../lib/types";
 import { attempt, openDirect } from "../../store/actions";
 import { upsertContact, useApp } from "../../store/app";
 
-function ContactCard({ c }: { c: SharedContact }) {
+function ContactCard({ messageId, c }: { messageId: string; c: SharedContact }) {
   const { t } = useTranslation();
   const known = useApp((s) => s.contacts[c.account_id]);
   const isMe = useApp((s) => s.appState?.account?.account_id === c.account_id);
@@ -18,11 +18,12 @@ function ContactCard({ c }: { c: SharedContact }) {
   // A real name we know (our nickname or their profile), else the name in the card.
   const name = known?.local_name ?? known?.profile_name ?? c.name;
 
-  // Adds the person to our contacts, saved under the card's name. The number is resolved by
-  // the server, and that account (not the id written in the card) is the one we open.
+  // Adds the person to our contacts, saved under the card's name. The core checks the key the
+  // card carries against the one the server gives ("key_mismatch": nobody is added) and notes
+  // who introduced them.
   const ensureContact = async (): Promise<string | null> => {
     if (known) return known.account_id;
-    const added = await attempt(() => api.addContactByNumber({ number: c.number, name: c.name }));
+    const added = await attempt(() => api.addSharedContact({ message_id: messageId, account_id: c.account_id }));
     if (!added) return null;
     upsertContact(added);
     return added.account_id;
@@ -80,11 +81,11 @@ function ContactCard({ c }: { c: SharedContact }) {
   );
 }
 
-export function ContactCards({ contacts }: { contacts: SharedContact[] }) {
+export function ContactCards({ messageId, contacts }: { messageId: string; contacts: SharedContact[] }) {
   return (
     <div className="contact-cards">
       {contacts.map((c) => (
-        <ContactCard key={c.account_id} c={c} />
+        <ContactCard key={c.account_id} messageId={messageId} c={c} />
       ))}
     </div>
   );

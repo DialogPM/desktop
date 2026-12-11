@@ -5,6 +5,8 @@ import { BRAND_NAME } from "../../brand";
 import type { Backend, EventName, Unlisten } from "../api";
 import type { EventPayloads, GroupCallInfo } from "../backend";
 import type {
+  GuardSettings,
+  HiddenClosePolicy,
   KtAlert,
   Alias,
   AliasList,
@@ -227,6 +229,9 @@ function list(id: string): Message[] {
   return data().messages.get(id) ?? [];
 }
 
+/** Fingerprint in the mock's own contact link. */
+const MOCK_KEY_FP = "bW9ja2tleWZpbmdlcnByaW";
+
 function findMessage(id: string): Message {
   for (const msgs of data().messages.values()) {
     const m = msgs.find((x) => x.id === id);
@@ -380,6 +385,7 @@ function botConversation(b: MockBot): Conversation {
       archived: false,
       pinned: false,
       disappearing_seconds: 0,
+      screenshot_notices: true,
       blocked: false,
       draft: null,
       updated_at: Date.now(),
@@ -655,6 +661,73 @@ function refreshConversation(c: Conversation) {
   emit("conversation_updated", clone(c));
 }
 
+/** One person's vote on a poll of the mock (replaces their earlier one; [] withdraws it). */
+function mockVote(m: Message, accountId: string, name: string, chosen: string[]) {
+  const p = m.poll;
+  if (!p || p.closed) return;
+  for (const o of p.options) {
+    o.voters = o.voters.filter((v) => v.account_id !== accountId);
+    if (chosen.includes(o.id)) o.voters.push({ account_id: accountId, name });
+    o.votes = o.voters.length;
+  }
+  if (accountId === ME_ID) p.my_choice = chosen;
+  p.voters = new Set(p.options.flatMap((o) => o.voters.map((v) => v.account_id))).size;
+  emitMessage(m);
+}
+
+// --- live locations and map tiles (features/conversation/LiveLocation.tsx, maps.tsx) -------
+
+function activeLiveLocations() {
+  const out = [];
+  for (const msgs of data().messages.values()) {
+    for (const m of msgs) {
+      const l = m.live_location;
+      if (m.outgoing && !m.deleted && l?.active && l.until > Date.now()) {
+        out.push({ message_id: m.id, conversation_id: m.conversation_id, conversation_name: conv(m.conversation_id).title, until: l.until, this_device: false });
+      }
+    }
+  }
+  return out;
+}
+
+let liveTicker = 0;
+/** Incoming live locations of the preview move a little every 20 s. */
+function startLiveTicker() {
+  if (liveTicker || typeof window === "undefined") return;
+  liveTicker = window.setInterval(() => {
+    for (const msgs of data().messages.values()) {
+      for (const m of msgs) {
+        const l = m.live_location;
+        if (!m.outgoing && l?.active && m.location) {
+          if (l.until <= Date.now()) {
+            m.live_location = { ...l, active: false, ended_at: l.until };
+            m.location = null;
+          } else {
+            m.location = { ...m.location, lat: m.location.lat + 0.0006, lng: m.location.lng + 0.0004 };
+            m.live_location = { ...l, updated_at: Date.now() };
+          }
+          emitMessage(m);
+        }
+      }
+    }
+  }, 20_000);
+}
+
+/** A tile of the preview: a plain grid (the preview never contacts a tile server). */
+function mockTile(z: number, x: number, y: number): string {
+  const c = document.createElement("canvas");
+  c.width = c.height = 256;
+  const g = c.getContext("2d")!;
+  g.fillStyle = (x + y) % 2 ? "#e8eef0" : "#edf2e8";
+  g.fillRect(0, 0, 256, 256);
+  g.strokeStyle = "rgba(120,120,120,.35)";
+  g.strokeRect(0.5, 0.5, 255, 255);
+  g.fillStyle = "rgba(90,90,90,.6)";
+  g.font = "12px sans-serif";
+  g.fillText(`${z}/${x}/${y}`, 8, 18);
+  return c.toDataURL("image/png").split(",")[1];
+}
+
 function emitMessage(m: Message, isNew = false) {
   emit("message", { conversation_id: m.conversation_id, message: clone(m), is_new_incoming: isNew });
 }
@@ -743,6 +816,19 @@ const REPLIES = ["Sounds good! 👍", "Haha 😄", "Ok, talk later", "Nice!", "T
 
 /** View-once media sent from here, by message id (the message itself carries no path). */
 const viewOnceMedia = new Map<string, string>();
+
+/** Seconds a view-once message may stay visible once opened (crates/chat-core view_once.rs). */
+const VISIBLE_FOR_CHOICES = [5, 10, 30, 60, 300];
+
+/** The message to quote is a view-once one (the core refuses quoting it). */
+function reqQuotesViewOnce(id: string | undefined): boolean {
+  if (!id) return false;
+  try {
+    return !!findMessage(id).view_once;
+  } catch {
+    return false;
+  }
+}
 
 function simulateDelivery(m: Message) {
   const c = conv(m.conversation_id);
@@ -898,6 +984,14 @@ const assistantMock = createAssistantMock({
   profileName: () => data().profile.name || "Alex",
 });
 
+/** The device's guard in the mock (in memory only). */
+const mockGuard: { duress: string | null; failed: number; settings: GuardSettings; hiddenClose: HiddenClosePolicy } = {
+  duress: null,
+  failed: 0,
+  settings: { max_attempts: 0, wipe: "hidden", options: [0, 3, 5, 10, 20] },
+  hiddenClose: "bg60",
+};
+
 export const mockBackend: Backend = {
   ...assistantMock.api,
   ...sessionsMock.api,
@@ -961,6 +1055,62 @@ export const mockBackend: Backend = {
   async currentProfile() {
     const p = loggedIn ? readProfiles().find((x) => x.id === MOCK_PROFILE_ID) : undefined;
     return { registered: !!p, visible: p ? !p.hidden : true };
+  },
+  async appLockUnlock(req) {
+    await sleep(500);
+    if (mockGuard.duress && req.password === mockGuard.duress) {
+      const hiddenActive = readProfiles().some((p) => p.id === MOCK_PROFILE_ID && p.hidden);
+      writeProfiles(readProfiles().filter((p) => !p.hidden));
+      mockGuard.failed = 0;
+      if (hiddenActive) writeSession(false);
+      return { unlocked: true, closed: hiddenActive };
+    }
+    if (await this.verifyPassword({ password: req.password })) {
+      mockGuard.failed = 0;
+      return { unlocked: true, closed: false };
+    }
+    mockGuard.failed += 1;
+    if (mockGuard.settings.max_attempts > 0 && mockGuard.failed >= mockGuard.settings.max_attempts) {
+      mockGuard.failed = 0;
+      const all = mockGuard.settings.wipe === "all";
+      const hiddenActive = readProfiles().some((p) => p.id === MOCK_PROFILE_ID && p.hidden);
+      writeProfiles(all ? [] : readProfiles().filter((p) => !p.hidden));
+      if (all || hiddenActive) writeSession(false);
+      return { unlocked: false, closed: all || hiddenActive };
+    }
+    return { unlocked: false, closed: false };
+  },
+  async guardGet() {
+    await latency();
+    return { ...mockGuard.settings };
+  },
+  async guardSetDuress(req) {
+    await sleep(400);
+    if (req.duress.length < 4 || req.duress === req.password) fail("invalid_input", "the emergency password must differ from the account password");
+    if (!(await this.verifyPassword({ password: req.password }))) fail("invalid_password", "Wrong password");
+    mockGuard.duress = req.duress;
+  },
+  async guardClearDuress(req) {
+    await sleep(400);
+    if (!(await this.verifyPassword({ password: req.password }))) fail("invalid_password", "Wrong password");
+    mockGuard.duress = null;
+  },
+  async guardSetAttempts(req) {
+    await sleep(400);
+    if (!mockGuard.settings.options.includes(req.max_attempts)) fail("invalid_input", "unsupported number of attempts");
+    if (!(await this.verifyPassword({ password: req.password }))) fail("invalid_password", "Wrong password");
+    mockGuard.settings = { ...mockGuard.settings, max_attempts: req.max_attempts, wipe: req.wipe };
+    mockGuard.failed = 0;
+    return { ...mockGuard.settings };
+  },
+  async getHiddenClose() {
+    await latency();
+    return { policy: mockGuard.hiddenClose, options: ["bg0", "bg60", "bg300", "lock", "manual"] };
+  },
+  async setHiddenClose(req) {
+    await latency();
+    mockGuard.hiddenClose = req.policy;
+    return { policy: req.policy, options: ["bg0", "bg60", "bg300", "lock", "manual"] };
   },
   async setProfileVisible(req) {
     await latency();
@@ -1559,12 +1709,12 @@ export const mockBackend: Backend = {
   },
   async importContacts() {
     await sleep(1200);
-    return { total: 184, with_phone: 152, matched: 7 };
+    return { total: 184, with_phone: 152, matched: 7, unchecked: 0 };
   },
   async getMyContactLink() {
     await latency();
     const a = account();
-    return `chatapp://add?n=${a.number}&s=${encodeURIComponent(a.server_url)}`;
+    return `chatapp://add?n=${a.number}&s=${encodeURIComponent(a.server_url)}&k=${MOCK_KEY_FP}`;
   },
   async addContactFromLink(req) {
     await sleep(400);
@@ -1584,7 +1734,33 @@ export const mockBackend: Backend = {
     if (s && s.replace(/\/$/, "") !== account().server_url.replace(/\/$/, "")) {
       fail("different_server", `This contact uses another server (${s})`);
     }
-    return mockBackend.addContactByNumber({ number: n });
+    // The mock's rule for keys: an all-"A" fingerprint is a wrong key.
+    const k = url.searchParams.get("k");
+    if (k === "A".repeat(22)) fail("key_mismatch", "The key in the code is not the key of this account");
+    const c = await mockBackend.addContactByNumber({ number: n });
+    if (k && req.source === "camera") {
+      const stored = contactOf(c.account_id);
+      stored.verified = true;
+      stored.trust_origin = { kind: "scanned", by_account_id: null, by_name: null, at: Date.now() };
+      emit("contact_updated", clone(stored));
+      return clone(stored);
+    }
+    return c;
+  },
+  async addSharedContact(req) {
+    const m = findMessage(req.message_id);
+    const card = m.contacts.find((c) => c.account_id === req.account_id);
+    if (!card) return fail("not_found", "No such contact card in this message");
+    const c = await mockBackend.addContactByNumber({ number: card.number, name: card.name });
+    if (card.key_fp && !m.outgoing) {
+      const stored = contactOf(c.account_id);
+      if (!stored.verified) {
+        stored.trust_origin = { kind: "introduced", by_account_id: m.sender_account_id, by_name: m.sender_name, at: Date.now() };
+        emit("contact_updated", clone(stored));
+      }
+      return clone(stored);
+    }
+    return c;
   },
   async getUsernameLink() {
     await latency();
@@ -1664,6 +1840,8 @@ export const mockBackend: Backend = {
     await latency();
     const c = contactOf(req.account_id);
     c.verified = req.verified;
+    if (!req.verified) c.trust_origin = null;
+    else if (c.trust_origin?.kind !== "scanned") c.trust_origin = { kind: "compared", by_account_id: null, by_name: null, at: Date.now() };
     emit("contact_updated", clone(c));
     return clone(c);
   },
@@ -1715,6 +1893,7 @@ export const mockBackend: Backend = {
       archived: false,
       pinned: false,
       disappearing_seconds: mockDefaultTimer().seconds,
+      screenshot_notices: true,
       blocked: ct.blocked,
       draft: null,
       updated_at: Date.now(),
@@ -1746,6 +1925,13 @@ export const mockBackend: Backend = {
       });
       Object.assign(c, patch);
       addMessage(m);
+    }
+    if (patch.screenshot_notices !== undefined && patch.screenshot_notices !== c.screenshot_notices) {
+      if (c.kind === "group" && data().groups.get(c.id)?.my_role !== "admin") fail("forbidden", "only group admins change screenshot notices");
+      c.screenshot_notices = patch.screenshot_notices;
+      addMessage(
+        systemMessage(c.id, { type: "screenshot_notices_changed", actor_name: "You", target_names: [], value: patch.screenshot_notices ? "on" : "off" }),
+      );
     }
     Object.assign(c, patch);
     refreshConversation(c);
@@ -1851,11 +2037,17 @@ export const mockBackend: Backend = {
         : contacts.length
           ? "contact"
           : "text";
-    if (req.view_once) {
+    const onceText = !!req.view_once && !req.attachments?.length;
+    if (onceText) {
+      if (!req.text?.trim() || req.location || contacts.length) fail("invalid_input", "a view-once text is text alone");
+    } else if (req.view_once) {
       const k = req.attachments?.[0]?.kind;
       if (req.attachments?.length !== 1 || (k !== "image" && k !== "video" && k !== "voice") || req.text?.trim() || req.location || contacts.length)
         fail("invalid_input", "view-once needs exactly one photo, video or voice message and no text");
     }
+    if (req.visible_for && (!req.view_once || !VISIBLE_FOR_CHOICES.includes(req.visible_for)))
+      fail("invalid_input", "a visibility time is for view-once messages, from the offered choices");
+    if (reqQuotesViewOnce(req.reply_to)) fail("invalid_input", "a view-once message cannot be quoted");
     const reply = req.reply_to ? findMessage(req.reply_to) : null;
     const m: Message = {
       id: newId(),
@@ -1895,6 +2087,9 @@ export const mockBackend: Backend = {
     if (req.view_once) {
       // The sender keeps no viewable copy.
       m.view_once = "unopened";
+      m.visible_for = req.visible_for || null;
+      m.text = null;
+      m.mentions = [];
       for (const a of m.attachments) {
         a.local_path = null;
         a.thumbnail = null;
@@ -1942,6 +2137,12 @@ export const mockBackend: Backend = {
     await latency();
     const m = findMessage(req.message_id);
     if (req.for_everyone) {
+      // Group admins delete anyone's message for everyone.
+      const g = data().groups.get(m.conversation_id);
+      const asAdmin = !m.outgoing && g?.my_role === "admin" && m.kind !== "system";
+      if (!m.outgoing && !asAdmin) fail("invalid_input", "only your own messages can be deleted for everyone");
+      if (asAdmin) m.deleted_by = "You";
+      m.poll = null;
       m.deleted = true;
       m.text = null;
       m.attachments = [];
@@ -2015,6 +2216,116 @@ export const mockBackend: Backend = {
     const all = [...data().messages.values()].flat().filter((m) => m.starred);
     return clone(all.sort((a, b) => b.sent_at - a.sent_at));
   },
+  async pollSend(req) {
+    await latency();
+    const c = conv(req.conversation_id);
+    if (c.bot) fail("invalid_input", "bots receive text messages only");
+    const g = data().groups.get(c.id);
+    if (c.left) fail("forbidden", "You are not a member of this group");
+    if (g?.settings.only_admins_send && g.my_role !== "admin") fail("forbidden", "Only admins can send messages");
+    const labels = req.options.map((o) => o.trim()).filter(Boolean);
+    if (!req.question.trim() || labels.length < 2 || labels.length > 12) fail("invalid_input", "a poll needs a question and 2-12 options");
+    const now = Date.now();
+    const reply = req.reply_to ? findMessage(req.reply_to) : null;
+    const m: Message = {
+      id: newId(),
+      conversation_id: c.id,
+      sender_account_id: ME_ID,
+      sender_name: "You",
+      outgoing: true,
+      kind: "text",
+      text: `📊 ${req.question.trim()}\n\n${labels.map((l, i) => `${i + 1}. ${l}`).join("\n")}`,
+      attachments: [],
+      location: null,
+      contacts: [],
+      reply_to: reply ? { id: reply.id, sender_name: reply.outgoing ? "You" : reply.sender_name, kind: reply.kind, text: reply.text, thumbnail: null } : null,
+      reactions: [],
+      status: "sent",
+      sent_at: now,
+      received_at: now,
+      edited_at: null,
+      deleted: false,
+      forwarded: false,
+      expires_at: c.disappearing_seconds ? now + c.disappearing_seconds * 1000 : null,
+      system: null,
+      mentions: [],
+      mentions_me: false,
+      pinned_until: null,
+      starred: false,
+      poll: {
+        question: req.question.trim(),
+        multi: req.multi,
+        options: labels.map((label, i) => ({ id: String(i + 1), label, votes: 0, voters: [] })),
+        closed: false,
+        closed_at: null,
+        voters: 0,
+        my_choice: [],
+        mine: true,
+      },
+    };
+    addMessage(m);
+    // Someone else votes a moment later, so the preview shows votes coming in.
+    const other = g?.members.find((x) => !x.is_me) ?? (c.peer_account_id ? { account_id: c.peer_account_id, display_name: c.title } : null);
+    if (other) later(1500, () => mockVote(m, other.account_id, other.display_name, ["1"]));
+    return clone(m);
+  },
+  async pollVote(req) {
+    await latency();
+    const m = findMessage(req.message_id);
+    if (!m.poll || m.deleted) fail("invalid_input", "this message is not a poll");
+    if (m.poll!.closed) fail("invalid_input", "this poll is closed");
+    const ids = m.poll!.options.map((o) => o.id);
+    const chosen = ids.filter((id) => req.options.includes(id));
+    if (!m.poll!.multi && chosen.length > 1) fail("invalid_input", "this is not a vote on the poll");
+    mockVote(m, ME_ID, "You", chosen);
+    return clone(m);
+  },
+  async liveLocationsActive() {
+    await latency();
+    startLiveTicker();
+    return activeLiveLocations();
+  },
+  async liveLocationStop(req) {
+    await latency();
+    const m = findMessage(req.message_id);
+    const l = m.live_location;
+    if (!l || m.deleted) fail("invalid_input", "not a live location");
+    if (!m.outgoing) fail("invalid_input", "only the one who shares a live location stops it");
+    if (l!.active) {
+      m.live_location = { ...l!, active: false, ended_at: Date.now(), kept: req.keep_last };
+      if (!req.keep_last) m.location = null;
+      emitMessage(m);
+      emit("live_locations", activeLiveLocations());
+    }
+    return clone(m);
+  },
+  async mapInfo() {
+    await latency();
+    return { available: true, max_zoom: 17, attribution: "© OpenStreetMap contributors" };
+  },
+  async mapTile(req) {
+    return mockTile(req.z, req.x, req.y);
+  },
+  async pollClose(req) {
+    await latency();
+    const m = findMessage(req.message_id);
+    if (!m.poll) fail("invalid_input", "this message is not a poll");
+    if (!m.outgoing) fail("invalid_input", "only the author closes a poll");
+    m.poll!.closed = true;
+    m.poll!.closed_at = Date.now();
+    emitMessage(m);
+    return clone(m);
+  },
+  async cloneGroup(req) {
+    const { g } = groupConv(req.conversation_id);
+    if (g.settings.hide_members && g.my_role !== "admin") fail("forbidden", "only admins can copy a group whose member list is hidden");
+    return mockBackend.createGroup({
+      name: req.name?.trim() || g.name,
+      description: g.description,
+      member_account_ids: g.members.filter((m) => !m.is_me).map((m) => m.account_id),
+      settings: { ...g.settings },
+    });
+  },
   async react(req) {
     await latency();
     const m = findMessage(req.message_id);
@@ -2044,6 +2355,10 @@ export const mockBackend: Backend = {
           received_at: now,
           edited_at: null,
           forwarded: true,
+          // A poll goes as a new poll: the same question and options, no votes.
+          poll: s.poll
+            ? { ...clone(s.poll), options: s.poll.options.map((o) => ({ ...o, votes: 0, voters: [] })), closed: false, closed_at: null, voters: 0, my_choice: [], mine: true }
+            : s.poll,
         };
         addMessage(m);
         simulateDelivery(m);
@@ -2141,6 +2456,27 @@ export const mockBackend: Backend = {
     await latency();
     viewOnceMedia.delete(req.message_id);
   },
+  async openViewOnceText(req) {
+    await sleep(300);
+    const m = findMessage(req.message_id);
+    if (!m.view_once || m.outgoing || m.attachments.length) fail("invalid_input", "not a received view-once text");
+    if (m.view_once !== "unopened") fail("invalid_input", "this view-once message was already opened");
+    m.view_once = "opened";
+    emitMessage(m);
+    refreshConversation(conv(m.conversation_id));
+    return { text: "The spare key is under the blue flower pot. Don't tell Luca 🤫", visible_for: m.visible_for ?? null };
+  },
+  async reportScreenCapture(req) {
+    await latency();
+    const c = conv(req.conversation_id);
+    const msgs = list(c.id);
+    const applies = req.view_once
+      ? msgs.some((m) => !!m.view_once)
+      : c.screenshot_notices && (c.disappearing_seconds > 0 || msgs.some((m) => m.kind !== "system" && m.expires_at !== null));
+    if (!applies) return false;
+    addMessage(systemMessage(c.id, { type: "screen_captured", actor_name: "You", target_names: [], value: req.kind }));
+    return true;
+  },
   async saveAttachment(req) {
     await latency();
     const m = findMessage(req.message_id);
@@ -2216,6 +2552,7 @@ export const mockBackend: Backend = {
       archived: false,
       pinned: false,
       disappearing_seconds: req.settings?.disappearing_seconds ?? mockDefaultTimer().seconds,
+      screenshot_notices: true,
       blocked: false,
       draft: null,
       updated_at: Date.now(),

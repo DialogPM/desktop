@@ -195,6 +195,8 @@ describe("chat export", () => {
         msg({ deleted: true, text: null }),
         msg({ outgoing: true, deleted: true, text: null }),
         secret,
+        // A view-once text: the core never hands out its text; the transcript says what it was.
+        msg({ kind: "text", text: null, view_once: "unopened", visible_for: 10 }),
         erased,
         // A disappearing message past its time is not written at all; one still showing is.
         msg({ text: "gone already", expires_at: NOW - 1 }),
@@ -208,13 +210,14 @@ describe("chat export", () => {
         `[2026-11-27 14:03] Ana Pop: ${t("message.deleted")}`,
         `[2026-11-27 14:03] You: ${t("message.deletedByYou")}`,
         `[2026-11-27 14:03] Ana Pop: [${t("viewOnce.photo")}]`,
+        `[2026-11-27 14:03] Ana Pop: [${t("viewOnce.text")}]`,
         `[2026-11-27 14:03] Ana Pop: [${t("retention.mediaExpired")}]`,
         "[2026-11-27 14:03] Ana Pop: still here",
         "",
       ].join("\n"),
     );
     expect(r.media).toEqual([]);
-    expect(r.count).toBe(5);
+    expect(r.count).toBe(6);
     expect(r.text).not.toContain("gone already");
   });
 
@@ -238,6 +241,24 @@ describe("chat export", () => {
         "",
       ].join("\n"),
     );
+  });
+
+  it("writes a poll with the votes each option had", () => {
+    const poll = {
+      question: "Where do we eat?",
+      multi: false,
+      options: [
+        { id: "1", label: "Pizza", votes: 2, voters: [] },
+        { id: "2", label: "Soup", votes: 0, voters: [] },
+      ],
+      closed: true,
+      closed_at: 1,
+      voters: 2,
+      my_choice: [],
+      mine: false,
+    };
+    const r = buildTranscript(conv(), [msg({ text: "📊 Where do we eat?\n\n1. Pizza\n2. Soup", poll })], t, { withMedia: false, now: NOW });
+    expect(body(r.text)).toBe(["[2026-11-27 14:03] Ana Pop: Poll: Where do we eat? (Closed)", "1. Pizza: 2", "2. Soup: 0", ""].join("\n"));
   });
 
   it("makes file names every system accepts", () => {

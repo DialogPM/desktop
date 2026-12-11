@@ -1,6 +1,7 @@
 import { CopyButton, Tooltip } from "@mantine/core";
 import { IconPhone } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
+import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import { Icon } from "../../components/Icon";
 import { OfficialBadge } from "../../components/OfficialBadge";
@@ -9,7 +10,7 @@ import { ViaAliasLine } from "../../components/ViaAliasLine";
 import { UserAvatar } from "../../components/UserAvatar";
 import { api } from "../../lib/api";
 import { formatAccountNumber } from "../../lib/format";
-import type { Conversation, SafetyNumber } from "../../lib/types";
+import type { Conversation, SafetyNumber, TrustOrigin } from "../../lib/types";
 import { useApp } from "../../store/app";
 import { usePeerOfficial } from "../../store/selectors";
 import { canRename, confirmBlock, confirmDeleteChat, confirmReportSpam, openRenameContact } from "../chats/dialogs";
@@ -18,10 +19,25 @@ import { ChatToggles, DangerRow, InfoActions, MediaSection, Sect } from "./commo
 import { useCommonActions } from "./infoActions";
 import type { InfoView } from "./InfoPanel";
 
+/** How this contact's key came to be trusted, in plain words. */
+export function trustOriginText(t: TFunction, origin: TrustOrigin | null | undefined): string {
+  switch (origin?.kind) {
+    case "scanned":
+      return t("trust.scanned");
+    case "compared":
+      return t("trust.compared");
+    case "introduced":
+      return t("trust.introduced", { name: origin.by_name ?? "" });
+    default:
+      return t("trust.server");
+  }
+}
+
 /** Safety number section (12 groups of 5 digits) with a link to the verification screen. */
 function SafetySection({ accountId, name, onView }: { accountId: string; name: string; onView: (v: InfoView) => void }) {
   const { t } = useTranslation();
   const verified = useApp((s) => s.contacts[accountId]?.verified ?? false);
+  const origin = useApp((s) => s.contacts[accountId]?.trust_origin ?? null);
   const [sn, setSn] = useState<SafetyNumber | null>(null);
   useEffect(() => {
     let alive = true;
@@ -54,6 +70,9 @@ function SafetySection({ accountId, name, onView }: { accountId: string; name: s
       )}
       <div className="hint" style={{ lineHeight: 1.45 }}>
         {t("safety.compare", { name })}
+      </div>
+      <div className="hint" style={{ lineHeight: 1.45, marginTop: 8, color: origin ? "var(--accent-text)" : undefined }} data-trust-origin={origin?.kind ?? "server"}>
+        {trustOriginText(t, origin)}
       </div>
       <button type="button" className="chip-btn" style={{ marginTop: 12 }} onClick={() => onView("safety")}>
         <Icon name="scan" size={15} />

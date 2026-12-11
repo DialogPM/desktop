@@ -371,6 +371,74 @@ ALTER TABLE conversations ADD COLUMN agent_commands_json TEXT;
 -- the legacy session is never deleted, its messages are (`cleared_at`: up to when, ms).
 ALTER TABLE chat_sessions ADD COLUMN deleted INTEGER NOT NULL DEFAULT 0;
 ALTER TABLE chat_sessions ADD COLUMN cleared_at INTEGER NOT NULL DEFAULT 0;
+"#, r#"
+-- 28: how a contact's key came to be trusted (engine/trust.rs): a JSON TrustOrigin
+-- ({"kind": "scanned" | "compared" | "introduced" | "server", "by", "at"}); NULL: never said.
+ALTER TABLE contacts ADD COLUMN trust_origin TEXT;
+"#, r#"
+-- 29: polls (engine/polls.rs). `polls`: the poll of a message (a JSON Poll), or, with `json`
+-- NULL, a placeholder for votes that arrived before their poll (kept a week at most).
+-- `poll_votes`: every vote and close received, one row per message (`vote_id` = its message
+-- id, "close:<id>" for a close; `voted_at`: the sender's clock, ms; `options_json`: the
+-- chosen option ids, [] = vote withdrawn). The current votes and whether the poll is closed
+-- are worked out from these rows alone (engine/polls.rs `tally`), whatever order they came in.
+CREATE TABLE polls (
+    message_id      TEXT PRIMARY KEY,
+    conversation_id TEXT NOT NULL,
+    json            TEXT,
+    created_at      INTEGER NOT NULL
+);
+CREATE TABLE poll_votes (
+    poll_id      TEXT NOT NULL,
+    account_id   TEXT NOT NULL,
+    vote_id      TEXT NOT NULL,
+    voted_at     INTEGER NOT NULL,
+    options_json TEXT NOT NULL,
+    PRIMARY KEY (poll_id, account_id, vote_id)
+);
+CREATE TRIGGER polls_message_gone AFTER DELETE ON messages
+BEGIN
+    DELETE FROM polls WHERE message_id = OLD.id;
+    DELETE FROM poll_votes WHERE poll_id = OLD.id;
+END;
+-- Deleted for everyone by a group admin (engine/receive.rs): the admin's account id.
+ALTER TABLE messages ADD COLUMN deleted_by TEXT;
+"#, r#"
+-- 30: view-once texts (engine/view_once.rs) keep their text in `body` until opened and closed.
+-- `visible_for`: seconds a view-once message stays visible once opened (0: until it is closed).
+ALTER TABLE messages ADD COLUMN visible_for INTEGER NOT NULL DEFAULT 0;
+-- Screenshot notices (engine/screen_capture.rs): whether a screenshot of disappearing
+-- messages in this chat is announced to its members (view-once messages: always).
+ALTER TABLE conversations ADD COLUMN screenshot_notices INTEGER NOT NULL DEFAULT 1;
+"#, r#"
+-- 31: live locations (engine/live_location.rs). One row per live location message; its latest
+-- position is the message's own `location_json` (older positions are never kept). `until`: when
+-- it ends by itself (the sender's clock); `last_at`/`last_id`: the sender's timestamp and the
+-- message id of the latest position applied (updates are ordered by them); `ended_at`: when it
+-- ended (stopped, or `until` passed); `keep_last`: the sender left the last position in the
+-- chat. `pending`: a stop that arrived before its live location (`until` 0), dropped after a
+-- day. `sent_*`: on the sharer's device, the last position sent (throttling).
+CREATE TABLE live_locations (
+    message_id      TEXT PRIMARY KEY,
+    conversation_id TEXT NOT NULL,
+    sender          TEXT NOT NULL,
+    sender_device   INTEGER NOT NULL DEFAULT 0,
+    until           INTEGER NOT NULL,
+    last_at         INTEGER NOT NULL DEFAULT 0,
+    last_id         TEXT NOT NULL DEFAULT '',
+    accuracy        REAL,
+    ended_at        INTEGER,
+    keep_last       INTEGER NOT NULL DEFAULT 0,
+    pending         INTEGER NOT NULL DEFAULT 0,
+    created_at      INTEGER NOT NULL,
+    sent_lat        REAL,
+    sent_lng        REAL,
+    sent_local_at   INTEGER
+);
+CREATE TRIGGER live_locations_message_gone AFTER DELETE ON messages
+BEGIN
+    DELETE FROM live_locations WHERE message_id = OLD.id;
+END;
 "#];
 
 pub struct Db {

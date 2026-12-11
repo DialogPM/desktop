@@ -711,6 +711,44 @@ impl Inner {
         self.get_conversation(&conv)
     }
 
+    /// A new group with the members and rules of an existing one ("clone"): we are its only
+    /// admin, the members are the ones this device's attested list confirms (anyone the server
+    /// alone lists is left out), and it is a group of the same kind (private or not). The
+    /// history, the invite link and the avatar are not copied.
+    pub async fn clone_group(&self, conv_id: &str, name: Option<String>) -> Result<Conversation> {
+        let gid = self.require_group_conv(conv_id)?;
+        let g = self.group_row(&gid)?.ok_or_else(|| CoreError::not_found("group"))?;
+        if g.left {
+            return Err(CoreError::new(ErrorCode::Forbidden, "you are no longer a member of this group"));
+        }
+        if g.conference.is_some() {
+            return Err(CoreError::invalid("a conference cannot be copied"));
+        }
+        let me = self.me()?;
+        let admin = self.my_group_role(&gid)?.as_deref() == Some("admin");
+        if g.hide_members && !admin {
+            // The copy would show the members to each other.
+            return Err(CoreError::new(ErrorCode::Forbidden, "only admins can copy a group whose member list is hidden"));
+        }
+        let members: Vec<String> = g
+            .members
+            .iter()
+            .map(|m| m.account_id.clone())
+            .filter(|a| *a != me && self.is_attested_member(&gid, a) && !self.is_blocked(a))
+            .collect();
+        let settings = GroupSettingsPatch {
+            only_admins_send: Some(g.only_admins_send),
+            only_admins_edit: Some(g.only_admins_edit),
+            disappearing_seconds: Some(g.disappearing_seconds),
+            hide_members: Some(g.hide_members),
+            member_names: Some(g.member_names.clone()),
+        };
+        let name = name.map(|n| n.trim().to_string()).filter(|n| !n.is_empty()).unwrap_or(g.name.clone());
+        let req = CreateGroupRequest { name, description: Some(g.description.clone()), member_account_ids: members, avatar_path: None, settings: Some(settings) };
+        let version = if self.is_group_v2(&gid) { 2 } else { 1 };
+        self.create_group_with(req, Some(version)).await
+    }
+
     pub(super) fn require_group_conv(&self, conv_id: &str) -> Result<String> {
         self.conversation_row(conv_id)?.group_id.ok_or_else(|| CoreError::invalid("not a group"))
     }
