@@ -13,7 +13,8 @@ export const IS_TAURI =
   (window as unknown as { __TAURI_INTERNALS__?: unknown }).__TAURI_INTERNALS__ !== undefined;
 
 /** Mock mode: forced with VITE_MOCK=1, or automatically in a plain browser. */
-export const USE_MOCK = import.meta.env.VITE_MOCK === "1" || !IS_TAURI;
+/** The web client (lib/ipc.ts) has a real core: never the mock there. */
+export const USE_MOCK = import.meta.env.VITE_MOCK === "1" || (!IS_TAURI && import.meta.env.VITE_WEB !== "1");
 
 type MockModule = typeof import("./mock");
 let mockModule: Promise<MockModule> | null = null;

@@ -2,9 +2,8 @@
 // Every command that takes input receives a single `req` object whose fields are snake_case.
 // This file is the contract with `app/src-tauri/src/commands.rs`.
 
-import { invoke } from "@tauri-apps/api/core";
+import { invoke, listen, type UnlistenFn } from "./ipc";
 import { reportIfMissingCommand } from "./staleBinary";
-import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 import type { UpdateStatus } from "./updater";
 import type {
   ActiveLiveLocation,

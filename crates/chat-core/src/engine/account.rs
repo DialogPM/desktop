@@ -25,7 +25,7 @@ const PREKEY_LOW: i64 = 20;
 const SIGNED_PREKEY_ROTATION_MS: i64 = 7 * 24 * 3600 * 1000;
 
 pub(super) async fn derive_password(password: String, kdf: KdfParams) -> Result<crypto::PasswordKeys> {
-    tokio::task::spawn_blocking(move || crypto::derive_password_keys(&password, &kdf))
+    crate::platform::rt::spawn_blocking(move || crypto::derive_password_keys(&password, &kdf))
         .await
         .ctx("password derivation task")?
 }
@@ -39,7 +39,7 @@ async fn derive_seed_secret(entropy: AccountSecret, passphrase: String) -> Resul
         return Ok(entropy);
     }
     let passphrase = zeroize::Zeroizing::new(passphrase);
-    tokio::task::spawn_blocking(move || crypto::apply_seed_passphrase(&entropy, &passphrase))
+    crate::platform::rt::spawn_blocking(move || crypto::apply_seed_passphrase(&entropy, &passphrase))
         .await
         .ctx("seed passphrase derivation task")?
 }
@@ -564,8 +564,19 @@ impl Inner {
     fn new_kyber_prekey(&self, last_resort: bool) -> Result<SignedKeyDto> {
         let s = self.session()?;
         let id = self.db.borrow().next_counter("next_kyber_prekey_id", rand::rng().random_range(1..1_000_000))? as u32;
+        #[cfg(not(target_arch = "wasm32"))]
         let record =
             KyberPreKeyRecord::generate(kem::KeyType::Kyber1024, KyberPreKeyId::from(id), s.keys.identity.private_key())?;
+        // `generate` reads `SystemTime::now()`, which panics in the browser: the same steps with
+        // the platform clock.
+        #[cfg(target_arch = "wasm32")]
+        let record = {
+            let mut rng = rand::TryRngCore::unwrap_err(rand::rngs::OsRng);
+            let key_pair = kem::KeyPair::generate(kem::KeyType::Kyber1024, &mut rng);
+            let signature = s.keys.identity.private_key().calculate_signature(&key_pair.public_key.serialize(), &mut rng)?.into_vec();
+            let ts = libsignal_protocol::Timestamp::from_epoch_millis(now_ms() as u64);
+            KyberPreKeyRecord::new(KyberPreKeyId::from(id), ts, &key_pair, &signature)
+        };
         self.db.borrow().conn.execute(
             "INSERT OR REPLACE INTO kyber_prekeys (id, record, last_resort, created_at) VALUES (?1, ?2, ?3, ?4)",
             params![id, record.serialize()?, last_resort as i64, now_ms()],

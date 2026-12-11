@@ -69,11 +69,11 @@ const REFRESH_AFTER: &[&str] = &[
 ];
 
 fn now_ms() -> i64 {
-    std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis() as i64).unwrap_or(0)
+    crate::platform::time::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis() as i64).unwrap_or(0)
 }
 
 fn has_lock(dir: &Path) -> bool {
-    LOCK_FILES.iter().any(|f| dir.join(f).exists())
+    LOCK_FILES.iter().any(|f| crate::platform::fs::exists(dir.join(f)))
 }
 
 fn server_host(url: &str) -> Option<String> {
@@ -91,6 +91,7 @@ fn number_hash(number: &str, salt_hex: &str) -> Option<String> {
 }
 
 /// Runs blocking work on its own thread and waits for it without blocking the caller's runtime.
+#[cfg(not(target_arch = "wasm32"))]
 async fn blocking<R: Send + 'static>(f: impl FnOnce() -> R + Send + 'static) -> Result<R, String> {
     let (tx, rx) = tokio::sync::oneshot::channel();
     std::thread::Builder::new()
@@ -100,6 +101,12 @@ async fn blocking<R: Send + 'static>(f: impl FnOnce() -> R + Send + 'static) -> 
         })
         .map_err(|e| err("internal", &e.to_string()))?;
     rx.await.map_err(|e| err("internal", &e.to_string()))
+}
+
+/// The browser has no threads: the work runs in place (in the core's Web Worker).
+#[cfg(target_arch = "wasm32")]
+async fn blocking<R: 'static>(f: impl FnOnce() -> R + 'static) -> Result<R, String> {
+    Ok(f())
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -170,7 +177,7 @@ impl Registry {
     /// Reads the registry; a missing or unreadable file gives an empty one (the profiles on disk
     /// are found again by [`Registry::reconcile`]).
     pub fn load(base: &Path) -> Self {
-        match std::fs::read(base.join(REGISTRY_FILE)) {
+        match crate::platform::fs::read(base.join(REGISTRY_FILE)) {
             Ok(raw) => serde_json::from_slice(&raw).unwrap_or_else(|e| {
                 log::warn!("unreadable profile list, rebuilding it: {e}");
                 Self::default()
@@ -186,11 +193,11 @@ impl Registry {
         let tmp = base.join(format!("{REGISTRY_FILE}.tmp"));
         let data = serde_json::to_vec_pretty(&Registry { version: 1, profiles: self.profiles.clone(), guard: self.guard.clone() })?;
         {
-            let mut f = std::fs::File::create(&tmp)?;
+            let mut f = crate::platform::fs::File::create(&tmp)?;
             f.write_all(&data)?;
             f.sync_all()?;
         }
-        std::fs::rename(&tmp, &path)
+        crate::platform::fs::rename(&tmp, &path)
     }
 
     pub fn get(&self, id: &str) -> Option<&ProfileEntry> {
@@ -217,10 +224,10 @@ impl Registry {
             let id = if self.get(LEGACY_ID).is_none() { LEGACY_ID.to_string() } else { new_id() };
             self.profiles.push(ProfileEntry { id, dir: String::new(), ..Default::default() });
         }
-        if let Ok(entries) = std::fs::read_dir(base.join(PROFILES_DIR)) {
+        if let Ok(entries) = crate::platform::fs::read_dir(base.join(PROFILES_DIR)) {
             let mut found: Vec<String> = entries
                 .filter_map(|e| e.ok())
-                .filter(|e| e.path().is_dir() && has_lock(&e.path()))
+                .filter(|e| crate::platform::fs::is_dir(e.path()) && has_lock(&e.path()))
                 .filter_map(|e| e.file_name().to_str().map(str::to_string))
                 .collect();
             found.sort();
@@ -299,12 +306,12 @@ fn delete_profile_data(base: &Path, rel: &str, secrets: &Secrets) {
     local_lock::forget_saved_key(&base.join(rel), secrets);
     if rel.is_empty() {
         for f in DATA_FILES {
-            let _ = std::fs::remove_file(base.join(f));
+            let _ = crate::platform::fs::remove_file(base.join(f));
         }
         for d in DATA_DIRS {
-            let _ = std::fs::remove_dir_all(base.join(d));
+            let _ = crate::platform::fs::remove_dir_all(base.join(d));
         }
-    } else if let Err(e) = std::fs::remove_dir_all(base.join(rel)) {
+    } else if let Err(e) = crate::platform::fs::remove_dir_all(base.join(rel)) {
         log::warn!("could not delete profile {rel}: {e}");
     }
 }
@@ -351,14 +358,14 @@ fn shred_profile(base: &Path, rel: &str, secrets: &Secrets) -> Option<std::threa
 /// Removes directories under `profiles/` that hold no account (left by blank profiles that
 /// were never set up, or whose data was wiped), except `keep` (the active one).
 fn remove_orphans(base: &Path, registry: &Registry, keep: Option<&str>, secrets: &Secrets) {
-    let Ok(entries) = std::fs::read_dir(base.join(PROFILES_DIR)) else { return };
+    let Ok(entries) = crate::platform::fs::read_dir(base.join(PROFILES_DIR)) else { return };
     for e in entries.filter_map(|e| e.ok()) {
         let Some(name) = e.file_name().to_str().map(str::to_string) else { continue };
         let rel = format!("{PROFILES_DIR}/{name}");
         if Some(rel.as_str()) == keep || registry.profiles.iter().any(|p| p.dir == rel) || has_lock(&e.path()) {
             continue;
         }
-        if e.path().is_dir() {
+        if crate::platform::fs::is_dir(e.path()) {
             delete_profile_data(base, &rel, secrets);
         }
     }
@@ -453,7 +460,7 @@ impl Profiles {
     /// [`Profiles::start`] with the operating system's secret store (crate::secrets), where
     /// "remember the password on this device" keeps a profile's key (engine/local_lock.rs).
     pub fn start_with_secrets(base: PathBuf, default_server_url: String, platform: String, sink: Arc<dyn EventSink>, secrets: Secrets) -> crate::Result<Self> {
-        std::fs::create_dir_all(&base)?;
+        crate::platform::fs::create_dir_all(&base)?;
         let mut reg = Registry::load(&base);
         let guard_filled = reg.guard.ensure();
         if reg.reconcile(&base) | guard_filled {
@@ -1140,22 +1147,26 @@ impl Profiles {
         }
         // The network part runs without holding the switch lock (opening a profile stays quick).
         let base = self.base.clone();
+        let ask = async move {
+            let mut out = Vec::new();
+            for (id, rel) in dirs {
+                if is_safe_rel_dir(&rel) && crate::revocation::was_removed(&base.join(&rel)).await {
+                    out.push((id, rel));
+                }
+            }
+            out
+        };
+        #[cfg(not(target_arch = "wasm32"))]
         let removed = blocking(move || {
             let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().ok()?;
-            Some(rt.block_on(async {
-                let mut out = Vec::new();
-                for (id, rel) in dirs {
-                    if is_safe_rel_dir(&rel) && crate::revocation::was_removed(&base.join(&rel)).await {
-                        out.push((id, rel));
-                    }
-                }
-                out
-            }))
+            Some(rt.block_on(ask))
         })
         .await
         .ok()
         .flatten()
         .unwrap_or_default();
+        #[cfg(target_arch = "wasm32")]
+        let removed = ask.await;
         let mut wiped = Vec::new();
         if removed.is_empty() {
             return wiped;
@@ -1344,7 +1355,7 @@ pub struct VoiceMaskReq {
 pub async fn voice_mask_base64(data_base64: String) -> Result<String, String> {
     use base64::Engine as _;
     let (tx, rx) = tokio::sync::oneshot::channel();
-    std::thread::spawn(move || {
+    let work = move || {
         let b64 = base64::engine::general_purpose::STANDARD;
         let out = b64
             .decode(data_base64.trim())
@@ -1352,7 +1363,11 @@ pub async fn voice_mask_base64(data_base64: String) -> Result<String, String> {
             .and_then(|wav| crate::voice_mask::mask_wav(&wav).map_err(|e| err("invalid_input", &e)))
             .map(|masked| b64.encode(masked));
         let _ = tx.send(out);
-    });
+    };
+    #[cfg(not(target_arch = "wasm32"))]
+    std::thread::spawn(work);
+    #[cfg(target_arch = "wasm32")]
+    work();
     rx.await.map_err(|_| err("internal", "voice masking stopped"))?
 }
 
@@ -1367,7 +1382,7 @@ mod tests {
 
     fn temp_base(name: &str) -> PathBuf {
         let dir = std::env::temp_dir().join(format!("chatapp-profiles-{name}-{}-{}", std::process::id(), new_id()));
-        std::fs::create_dir_all(&dir).unwrap();
+        crate::platform::fs::create_dir_all(&dir).unwrap();
         dir
     }
 
@@ -1387,7 +1402,7 @@ mod tests {
             if secrets.snapshot().is_empty() {
                 return;
             }
-            tokio::time::sleep(std::time::Duration::from_millis(10)).await;
+            crate::platform::rt::sleep(std::time::Duration::from_millis(10)).await;
         }
         panic!("the saved key is still in the secret store");
     }
@@ -1411,18 +1426,18 @@ mod tests {
         assert_eq!(loaded.profiles, reg.profiles);
         assert_eq!(loaded.version, 1);
         // A leftover temporary file from a crash never replaces the registry.
-        std::fs::write(base.join(format!("{REGISTRY_FILE}.tmp")), b"{garbage").unwrap();
+        crate::platform::fs::write(base.join(format!("{REGISTRY_FILE}.tmp")), b"{garbage").unwrap();
         assert_eq!(Registry::load(&base).profiles, reg.profiles);
         reg.profiles.push(entry("b", "profiles/b"));
         reg.save(&base).unwrap();
         assert_eq!(Registry::load(&base).profiles.len(), 2);
         // Nothing secret is stored.
-        let raw = std::fs::read_to_string(base.join(REGISTRY_FILE)).unwrap();
+        let raw = crate::platform::fs::read_to_string(base.join(REGISTRY_FILE)).unwrap();
         assert!(!raw.contains("password") && !raw.contains("key"));
         // A corrupt file reads as empty instead of failing the app start.
-        std::fs::write(base.join(REGISTRY_FILE), b"not json").unwrap();
+        crate::platform::fs::write(base.join(REGISTRY_FILE), b"not json").unwrap();
         assert!(Registry::load(&base).profiles.is_empty());
-        let _ = std::fs::remove_dir_all(&base);
+        let _ = crate::platform::fs::remove_dir_all(&base);
     }
 
     #[test]
@@ -1450,9 +1465,9 @@ mod tests {
         // The registry holds the hash, never the number.
         let base = temp_base("hidden");
         reg.save(&base).unwrap();
-        let raw = std::fs::read_to_string(base.join(REGISTRY_FILE)).unwrap();
+        let raw = crate::platform::fs::read_to_string(base.join(REGISTRY_FILE)).unwrap();
         assert!(!raw.contains(number) && raw.contains(&hash));
-        let _ = std::fs::remove_dir_all(&base);
+        let _ = crate::platform::fs::remove_dir_all(&base);
     }
 
     #[test]
@@ -1460,14 +1475,14 @@ mod tests {
         let base = temp_base("legacy");
         // An account of an older version: data directly in the base directory, next to files
         // of the app itself (mobile keeps its preferences there).
-        std::fs::write(base.join("chat.db"), b"db").unwrap();
-        std::fs::write(base.join("chat.db.lock"), b"{}").unwrap();
-        std::fs::write(base.join("prefs.json"), b"{}").unwrap();
-        std::fs::create_dir_all(base.join("media")).unwrap();
+        crate::platform::fs::write(base.join("chat.db"), b"db").unwrap();
+        crate::platform::fs::write(base.join("chat.db.lock"), b"{}").unwrap();
+        crate::platform::fs::write(base.join("prefs.json"), b"{}").unwrap();
+        crate::platform::fs::create_dir_all(base.join("media")).unwrap();
         // A profile directory whose registry entry was lost, and an empty one (never set up).
-        std::fs::create_dir_all(base.join("profiles/p1")).unwrap();
-        std::fs::write(base.join("profiles/p1/chat.db.lock"), b"{}").unwrap();
-        std::fs::create_dir_all(base.join("profiles/empty/media")).unwrap();
+        crate::platform::fs::create_dir_all(base.join("profiles/p1")).unwrap();
+        crate::platform::fs::write(base.join("profiles/p1/chat.db.lock"), b"{}").unwrap();
+        crate::platform::fs::create_dir_all(base.join("profiles/empty/media")).unwrap();
         let mut reg = Registry::default();
         reg.profiles.push(entry("gone", "profiles/gone"));
         reg.profiles.push(entry("evil", "../outside"));
@@ -1487,7 +1502,7 @@ mod tests {
         assert!(base.join(REGISTRY_FILE).exists() && base.join("profiles/p1/chat.db.lock").exists() && base.join("prefs.json").exists());
         assert!(reg.reconcile(&base));
         assert_eq!(reg.profiles.iter().map(|p| p.id.as_str()).collect::<Vec<_>>(), ["p1"]);
-        let _ = std::fs::remove_dir_all(&base);
+        let _ = crate::platform::fs::remove_dir_all(&base);
     }
 
     /// Opening a profile swaps the core: wrong password leaves the start screen as it was, the
@@ -1529,7 +1544,7 @@ mod tests {
             assert!(profiles.list().is_empty());
             profiles.core().shutdown().await;
         });
-        let _ = std::fs::remove_dir_all(&base);
+        let _ = crate::platform::fs::remove_dir_all(&base);
     }
 
     /// "Remember the password on this device": on with the password as proof, the profile
@@ -1566,11 +1581,11 @@ mod tests {
             assert_eq!(saved.len(), 1);
             let (name, value) = saved.iter().next().unwrap();
             assert_eq!(*value, crate::crypto::b64(key.to_vec()));
-            let file: Value = serde_json::from_slice(&std::fs::read(&auto_file).unwrap()).unwrap();
+            let file: Value = serde_json::from_slice(&crate::platform::fs::read(&auto_file).unwrap()).unwrap();
             assert_eq!(file["v"], 2);
             assert!(file.get("key").is_none());
             assert_eq!(*name, format!("auto-unlock.{}", file["id"].as_str().unwrap()));
-            assert!(!String::from_utf8(std::fs::read(&auto_file).unwrap()).unwrap().contains(value.as_str()));
+            assert!(!String::from_utf8(crate::platform::fs::read(&auto_file).unwrap()).unwrap().contains(value.as_str()));
             // Next app start: a fresh Profiles on the same directory opens it without a password.
             profiles.core().shutdown().await;
             let again = start_with(&base, &store);
@@ -1603,26 +1618,26 @@ mod tests {
             let third = start_with(&base, &store);
             assert!(!third.auto_open_at_start().await);
             // A stale saved key (the data was re-keyed) is dropped instead of opening anything.
-            std::fs::write(base.join(&first.rel).join(local_lock::AUTO_FILE), serde_json::json!({ "v": 1, "key": crate::crypto::b64(vec![9u8; 32]) }).to_string()).unwrap();
+            crate::platform::fs::write(base.join(&first.rel).join(local_lock::AUTO_FILE), serde_json::json!({ "v": 1, "key": crate::crypto::b64(vec![9u8; 32]) }).to_string()).unwrap();
             let e = third.open_auto(&first.id).await.unwrap_err();
             assert!(e.starts_with("password_required"), "{e}");
             assert!(!auto_file.exists());
             // The same for a stale key in the secret store: the entry goes too.
             let stale = "0123456789abcdef0123456789abcdef";
             store.as_ref().unwrap().set(&format!("auto-unlock.{stale}"), &crate::crypto::b64(vec![9u8; 32])).await.unwrap();
-            std::fs::write(&auto_file, serde_json::json!({ "v": 2, "id": stale }).to_string()).unwrap();
+            crate::platform::fs::write(&auto_file, serde_json::json!({ "v": 2, "id": stale }).to_string()).unwrap();
             let e = third.open_auto(&first.id).await.unwrap_err();
             assert!(e.starts_with("password_required"), "{e}");
             assert!(!auto_file.exists());
             assert!(secrets.snapshot().is_empty());
             // An entry that is gone (the data was copied to another device): the option is off.
-            std::fs::write(&auto_file, serde_json::json!({ "v": 2, "id": stale }).to_string()).unwrap();
+            crate::platform::fs::write(&auto_file, serde_json::json!({ "v": 2, "id": stale }).to_string()).unwrap();
             let e = third.open_auto(&first.id).await.unwrap_err();
             assert!(e.starts_with("password_required"), "{e}");
             assert!(!auto_file.exists());
             third.core().shutdown().await;
         });
-        let _ = std::fs::remove_dir_all(&base);
+        let _ = crate::platform::fs::remove_dir_all(&base);
     }
 
     /// A locked profile "Ana" with the marker 7 in its data; returns its id, directory and key.
@@ -1650,21 +1665,21 @@ mod tests {
             profiles.core().shutdown().await;
             let auto_file = base.join(&rel).join(local_lock::AUTO_FILE);
             let old = serde_json::json!({ "v": 1, "key": crate::crypto::b64(key.to_vec()) }).to_string();
-            std::fs::write(&auto_file, &old).unwrap();
+            crate::platform::fs::write(&auto_file, &old).unwrap();
 
             // No secret store answers (a Linux session without a keyring service): the user
             // stays logged in on the old file, nothing else is written, and the state says so.
             secrets.fail.store(true, Ordering::SeqCst);
             let offline = start_with(&base, &store);
             assert!(offline.auto_open_at_start().await);
-            assert_eq!(std::fs::read_to_string(&auto_file).unwrap(), old);
+            assert_eq!(crate::platform::fs::read_to_string(&auto_file).unwrap(), old);
             let state = offline.invoke("get_state", Value::Null).await.unwrap();
             assert_eq!((state["auto_unlock"].clone(), state["auto_unlock_plain"].clone()), (Value::Bool(true), Value::Bool(true)));
             offline.core().shutdown().await;
             // The same for a build without a secret store.
             let none = Profiles::start(base.clone(), String::new(), "test".into(), Arc::new(NoEvents)).unwrap();
             assert!(none.auto_open_at_start().await);
-            assert_eq!(std::fs::read_to_string(&auto_file).unwrap(), old);
+            assert_eq!(crate::platform::fs::read_to_string(&auto_file).unwrap(), old);
             none.core().shutdown().await;
 
             // The secret store answers: the profile opens and the key moves.
@@ -1673,7 +1688,7 @@ mod tests {
             assert!(again.auto_open_at_start().await);
             let marker: Option<i32> = again.core().run(|i| async move { i.db.borrow().kv_get_json("marker") }).await.unwrap();
             assert_eq!(marker, Some(7));
-            let file: Value = serde_json::from_slice(&std::fs::read(&auto_file).unwrap()).unwrap();
+            let file: Value = serde_json::from_slice(&crate::platform::fs::read(&auto_file).unwrap()).unwrap();
             assert_eq!(file["v"], 2);
             assert!(file.get("key").is_none());
             let saved = secrets.snapshot();
@@ -1692,15 +1707,15 @@ mod tests {
 
             // Opened with the password instead (not the newest profile at startup): it moves too.
             let before = secrets.snapshot();
-            std::fs::write(&auto_file, &old).unwrap();
+            crate::platform::fs::write(&auto_file, &old).unwrap();
             let fourth = start_with(&base, &store);
             fourth.open(&id, "pass word 1", false).await.unwrap();
-            let file: Value = serde_json::from_slice(&std::fs::read(&auto_file).unwrap()).unwrap();
+            let file: Value = serde_json::from_slice(&crate::platform::fs::read(&auto_file).unwrap()).unwrap();
             assert_eq!(file["v"], 2);
             assert_eq!(secrets.snapshot().len(), before.len() + 1);
             fourth.core().shutdown().await;
         });
-        let _ = std::fs::remove_dir_all(&base);
+        let _ = crate::platform::fs::remove_dir_all(&base);
     }
 
     /// Without a secret store the option cannot be turned on, and the key is not written in
@@ -1742,7 +1757,7 @@ mod tests {
             assert!(up.auto_open_at_start().await);
             up.core().shutdown().await;
         });
-        let _ = std::fs::remove_dir_all(&base);
+        let _ = crate::platform::fs::remove_dir_all(&base);
     }
 
     /// Deleting a profile's data (forgotten password, logout) deletes its saved key from the
@@ -1770,7 +1785,7 @@ mod tests {
             assert!(!base.join(&rel).join(local_lock::AUTO_FILE).exists());
             profiles.core().shutdown().await;
         });
-        let _ = std::fs::remove_dir_all(&base);
+        let _ = crate::platform::fs::remove_dir_all(&base);
     }
 
     /// A profile locked with `password` holding `marker`, registered (hidden or listed), then
@@ -1989,6 +2004,6 @@ mod tests {
             assert!(e.starts_with("invalid_input"), "{e}");
             profiles.core().shutdown().await;
         });
-        let _ = std::fs::remove_dir_all(&base);
+        let _ = crate::platform::fs::remove_dir_all(&base);
     }
 }

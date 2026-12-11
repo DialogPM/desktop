@@ -1,0 +1,22 @@
+[package]
+name = "chat-web"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "The client core (chat-core) for the web client: runs in a Web Worker (app/src/lib/web)"
+publish = false
+
+# Built for wasm32-unknown-unknown only (app/scripts/build-web-core.mjs); on other targets the
+# crate is empty so that workspace-wide builds and tests are not affected.
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+chat-core = { path = "../chat-core" }
+serde_json = "1"
+log = "0.4"
+uuid = { version = "1", features = ["v4", "js"] }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = ["console"] }

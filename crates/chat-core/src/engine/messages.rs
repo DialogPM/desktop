@@ -513,7 +513,7 @@ impl Inner {
                 let path = std::path::Path::new(p);
                 // Only delete files we own (inside our media directory).
                 if self.is_own_media(path) && !self.media_shared(p, message_id) {
-                    let _ = std::fs::remove_file(path);
+                    let _ = crate::platform::fs::remove_file(path);
                 }
             }
         }
@@ -1241,7 +1241,7 @@ impl Inner {
             let next = Some(next.map_or(retention_due, |t| t.min(retention_due)));
             let wait = next.map(|t| (t - now_ms()).clamp(200, 30_000)).unwrap_or(30_000);
             tokio::select! {
-                _ = tokio::time::sleep(Duration::from_millis(wait as u64)) => {}
+                _ = crate::platform::rt::sleep(Duration::from_millis(wait as u64)) => {}
                 _ = self.expiry_notify.notified() => {}
             }
         }

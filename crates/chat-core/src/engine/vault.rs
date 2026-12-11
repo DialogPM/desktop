@@ -1076,9 +1076,9 @@ impl Inner {
             tokio::select! {
                 _ = notify.notified() => {
                     // Coalesce bursts of writes.
-                    tokio::time::sleep(Duration::from_millis(500)).await;
+                    crate::platform::rt::sleep(Duration::from_millis(500)).await;
                 }
-                _ = tokio::time::sleep(Duration::from_secs(wait)) => {}
+                _ = crate::platform::rt::sleep(Duration::from_secs(wait)) => {}
             }
             let _ = now_ms();
         }

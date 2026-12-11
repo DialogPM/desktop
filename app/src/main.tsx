@@ -18,6 +18,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { CrashBoundary } from "./components/CrashBoundary";
 import { Root } from "./Root";
+import { IS_WEB } from "./lib/ipc";
 
 // Drops are accepted only by explicit drop zones (attachments, QR image) and, for text, by
 // text fields: anything else dropped on the window (a file, a link) would make the webview
@@ -36,10 +37,29 @@ for (const type of ["dragover", "drop"] as const) {
   });
 }
 
-createRoot(document.getElementById("root")!).render(
-  <StrictMode>
-    <CrashBoundary>
-      <Root />
-    </CrashBoundary>
-  </StrictMode>,
-);
+const root = createRoot(document.getElementById("root")!);
+if (IS_WEB && window.parent === window) {
+  // The interface was opened outside its page (lib/web/shell.ts): go to the page.
+  window.location.replace("/");
+} else if (IS_WEB) {
+  // Web client: the core starts first (lib/web/WebGate.tsx).
+  void import("./lib/web/WebGate").then(({ WebGate }) =>
+    root.render(
+      <StrictMode>
+        <CrashBoundary>
+          <WebGate>
+            <Root />
+          </WebGate>
+        </CrashBoundary>
+      </StrictMode>,
+    ),
+  );
+} else {
+  root.render(
+    <StrictMode>
+      <CrashBoundary>
+        <Root />
+      </CrashBoundary>
+    </StrictMode>,
+  );
+}

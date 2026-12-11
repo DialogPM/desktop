@@ -6,7 +6,10 @@ import * as Sentry from "@sentry/react";
 
 const DSN = "https://4f8a30c181936139f3975d9ffe193254@o667654.ingest.us.sentry.io/4512205459750912";
 
-if (import.meta.env.PROD) {
+// Not in the web client: it sends no crash reports (and its CSP allows no other host).
+const ENABLED = import.meta.env.PROD && import.meta.env.VITE_WEB !== "1";
+
+if (ENABLED) {
   Sentry.init({
     dsn: DSN,
     release: `dialog-desktop@${__APP_VERSION__}`,
@@ -23,6 +26,6 @@ if (import.meta.env.PROD) {
 }
 
 export function reportError(error: unknown, componentStack?: string | null) {
-  if (!import.meta.env.PROD) return;
+  if (!ENABLED) return;
   Sentry.captureException(error, componentStack ? { contexts: { react: { componentStack } } } : undefined);
 }

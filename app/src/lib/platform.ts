@@ -1,7 +1,7 @@
 // Thin wrappers around Tauri plugins with browser fallbacks.
 // Components must use these instead of importing @tauri-apps/* directly.
 
-import { invoke } from "@tauri-apps/api/core";
+import { invoke, IS_WEB } from "./ipc";
 import {
   isPermissionGranted,
   requestPermission,
@@ -137,9 +137,10 @@ function browserPick(kind: PickKind, multiple: boolean): Promise<File[]> {
 export async function pickFiles(opts: { kind?: PickKind; multiple?: boolean } = {}): Promise<PickedFile[]> {
   const kind = opts.kind ?? "any";
   const multiple = opts.multiple ?? false;
-  if (IS_TAURI) {
+  if (IS_TAURI || IS_WEB) {
     // The native dialog runs in Rust, which hands out opaque tokens instead of file paths
-    // (commands accept only those; see src-tauri/src/picked.rs).
+    // (commands accept only those; see src-tauri/src/picked.rs). The web client does the same
+    // with the browser's file chooser and the core's file store (lib/web/client.ts).
     const picked = await invoke<{ path: string; name: string; size: number | null }[]>("pick_files", {
       multiple,
       extensions: EXT[kind],
@@ -182,7 +183,7 @@ export async function toOutgoingAttachment(
 
 /** Asks where to save a file. Returns a destination path, or null if cancelled. */
 export async function pickSavePath(defaultName: string): Promise<string | null> {
-  if (IS_TAURI) {
+  if (IS_TAURI || IS_WEB) {
     return (await invoke<string | null>("pick_save_path", { defaultName })) ?? null;
   }
   return `browser-download:${defaultName}`;
@@ -248,7 +249,7 @@ let lastBadge = -1;
 
 /** Unread counter on the app icon: macOS Dock / Linux launcher badge, Windows taskbar overlay. */
 export async function setAppBadge(count: number) {
-  if (!IS_TAURI || count === lastBadge) return;
+  if (!(IS_TAURI || IS_WEB) || count === lastBadge) return;
   lastBadge = count;
   try {
     await invoke("set_unread_badge", { count: Math.max(0, Math.floor(count)) });

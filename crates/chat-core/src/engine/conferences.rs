@@ -381,7 +381,7 @@ impl Inner {
     pub(super) async fn conference_loop(self: Rc<Self>) {
         loop {
             self.conference_tick().await;
-            tokio::time::sleep(TICK).await;
+            crate::platform::rt::sleep(TICK).await;
         }
     }
 

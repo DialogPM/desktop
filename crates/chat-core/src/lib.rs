@@ -14,6 +14,7 @@ pub mod keytrans;
 pub mod media_crypto;
 pub mod error;
 pub mod model;
+pub mod platform;
 pub mod profiles;
 pub mod revocation;
 pub mod rpc;

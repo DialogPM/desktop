@@ -10,10 +10,10 @@ publish = false
 libsignal-protocol = { git = "https://github.com/signalapp/libsignal", tag = "v0.103.1" }
 libsignal-core = { git = "https://github.com/signalapp/libsignal", tag = "v0.103.1" }
 zkgroup = { git = "https://github.com/signalapp/libsignal", tag = "v0.103.1" }
-tokio = { version = "1", features = ["rt", "sync", "time", "macros", "fs", "net", "io-util"] }
+tokio = { version = "1", features = ["rt", "sync", "time", "macros", "io-util"] }
 futures-util = "0.3"
+bytes = "1"
 reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "stream", "http2"] }
-tokio-tungstenite = { version = "0.26", features = ["rustls-tls-webpki-roots"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 base64 = "0.22"
@@ -22,7 +22,6 @@ rand = "0.9"
 async-trait = "0.1"
 thiserror = "2"
 log = "0.4"
-rusqlite = { version = "0.37", features = ["bundled-sqlcipher-vendored-openssl"] }
 bip39 = "2"
 unicode-normalization = "0.1"
 hkdf = "0.12"
@@ -41,6 +40,30 @@ image = { version = "0.25", default-features = false, features = ["jpeg", "png",
 mime_guess = "2"
 # Device local time for the virtual assistant's working hours (engine/assistant).
 chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+
+# Native (desktop, mobile): threads, the file system, sockets and SQLCipher.
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+tokio = { version = "1", features = ["rt", "sync", "time", "macros", "fs", "net", "io-util"] }
+tokio-tungstenite = { version = "0.26", features = ["rustls-tls-webpki-roots"] }
+rusqlite = { version = "0.39", features = ["bundled-sqlcipher-vendored-openssl"] }
+
+# The browser (web client, crates/chat-web): one thread, the browser's fetch and WebSocket,
+# SQLite with SQLite3MultipleCiphers on OPFS (src/platform/web.rs).
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+rusqlite = { version = "0.39" }
+sqlite-wasm-rs = { version = "0.5", features = ["sqlite3mc"] }
+sqlite-wasm-vfs = "0.2"
+getrandom_02 = { package = "getrandom", version = "0.2", features = ["js"] }
+getrandom_03 = { package = "getrandom", version = "0.3", features = ["wasm_js"] }
+getrandom_04 = { package = "getrandom", version = "0.4", features = ["wasm_js"] }
+uuid = { version = "1", features = ["v4", "serde", "js"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "std", "wasmbind"] }
+web-time = "1"
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+web-sys = { version = "0.3", features = ["WebSocket", "MessageEvent", "CloseEvent", "BinaryType", "WorkerGlobalScope", "Event"] }
+gloo-timers = { version = "0.3", features = ["futures"] }
 
 [features]
 # Only for the e2e attack tests: lets a test client behave like a modified (malicious) client.

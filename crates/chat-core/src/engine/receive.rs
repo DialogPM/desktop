@@ -191,7 +191,7 @@ impl Inner {
                     self.update_profile_key(&env.source_account, &profile_key).await;
                     let me = self.clone();
                     let who = env.source_account.clone();
-                    tokio::task::spawn_local(async move {
+                    crate::platform::rt::spawn_local(async move {
                         if let Err(e) = me.fetch_profile(&who).await {
                             log::warn!("profile {who}: {e}");
                         }
@@ -723,7 +723,7 @@ impl Inner {
         for att_id in auto_download {
             let me = self.clone();
             let mid = id.clone();
-            tokio::task::spawn_local(async move {
+            crate::platform::rt::spawn_local(async move {
                 if let Err(e) = me.download_attachment(&mid, &att_id).await {
                     log::warn!("auto-download {att_id}: {e}");
                 }

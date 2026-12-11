@@ -157,7 +157,7 @@ pub fn valid_view_once_shape<'a>(has_other_content: bool, kinds: impl IntoIterat
 /// the media key (engine/media.rs), so what could remain is ciphertext.
 pub fn secure_remove(path: &Path) {
     let overwrite = || -> std::io::Result<()> {
-        let mut f = std::fs::OpenOptions::new().write(true).open(path)?;
+        let mut f = crate::platform::fs::OpenOptions::new().write(true).open(path)?;
         let len = f.metadata()?.len();
         f.seek(std::io::SeekFrom::Start(0))?;
         let zeros = vec![0u8; 64 * 1024];
@@ -174,7 +174,7 @@ pub fn secure_remove(path: &Path) {
             log::warn!("view-once: cannot overwrite media before deleting it: {e}");
         }
     }
-    let _ = std::fs::remove_file(path);
+    let _ = crate::platform::fs::remove_file(path);
 }
 
 impl Inner {
@@ -248,7 +248,7 @@ impl Inner {
             return Err(CoreError::invalid("this view-once media was already opened"));
         }
         let att = row.attachments.first().cloned().ok_or_else(|| CoreError::not_found("attachment not found"))?;
-        let downloaded = att.download_state == "done" && att.local_path.as_ref().is_some_and(|p| Path::new(p).exists());
+        let downloaded = att.download_state == "done" && att.local_path.as_ref().is_some_and(|p| crate::platform::fs::exists(p));
         if !downloaded {
             self.download_attachment(id, &att.id).await?;
         }
@@ -430,7 +430,7 @@ impl Inner {
                 log::warn!("view-once housekeeping: {e}");
             }
             at_start = false;
-            tokio::time::sleep(Duration::from_secs(3600)).await;
+            crate::platform::rt::sleep(Duration::from_secs(3600)).await;
         }
     }
 }
@@ -551,7 +551,7 @@ mod tests {
     fn secure_remove_deletes() {
         let dir = tempfile::tempdir().unwrap();
         let p = dir.path().join("x.bin");
-        std::fs::write(&p, vec![7u8; 200_000]).unwrap();
+        crate::platform::fs::write(&p, vec![7u8; 200_000]).unwrap();
         secure_remove(&p);
         assert!(!p.exists());
         secure_remove(&p); // missing file: no panic

@@ -5,12 +5,17 @@
 // protocol is probed once and, if it does not work, files are read over IPC and shown as
 // blob: URLs instead.
 
-import { convertFileSrc, invoke } from "@tauri-apps/api/core";
+import { convertFileSrc } from "@tauri-apps/api/core";
 import { useEffect, useState } from "react";
 import { IS_TAURI } from "./api";
+import { invoke, IS_WEB } from "./ipc";
 import { reportIfMissingCommand } from "./staleBinary";
 
 type Mode = "protocol" | "ipc";
+
+// Media comes from the core: the desktop's native side, or the web client's worker (always
+// over "ipc" there: read_media returns the decrypted bytes, shown as blob: URLs).
+const NATIVE = IS_TAURI || IS_WEB;
 
 let mode: Mode | null = null;
 let probing: Promise<Mode> | null = null;
@@ -21,6 +26,7 @@ function protocolUrl(path: string): string {
 
 function probeMode(): Promise<Mode> {
   if (mode) return Promise.resolve(mode);
+  if (IS_WEB) return Promise.resolve((mode = "ipc"));
   probing ??= (async (): Promise<Mode> => {
     try {
       // Debug override: localStorage "chatapp.mediaMode" or VITE_MEDIA_MODE = "ipc" | "protocol".
@@ -90,7 +96,7 @@ function needsBlob(path: string, mimeHint?: string): boolean {
 /** Synchronous best effort: a URL if one is known right now. */
 export function peekMediaSrc(path: string | null | undefined, mimeHint?: string): string | undefined {
   if (!path) return undefined;
-  if (isPassthrough(path) || !IS_TAURI) return path;
+  if (isPassthrough(path) || !NATIVE) return path;
   if (mode === "protocol" && !needsBlob(path, mimeHint)) return protocolUrl(path);
   return blobUrls.get(path);
 }
@@ -105,7 +111,7 @@ export async function resolveMediaSrc(path: string, mimeHint?: string, outsideDa
     const now = peekMediaSrc(path, mimeHint);
     if (now) return now;
     if ((await probeMode()) === "protocol" && !needsBlob(path, mimeHint)) return protocolUrl(path);
-  } else if (isPassthrough(path) || !IS_TAURI) {
+  } else if (isPassthrough(path) || !NATIVE) {
     return path;
   } else if (blobUrls.has(path)) {
     return blobUrls.get(path);
@@ -159,4 +165,4 @@ export function useMediaSrc(path: string | null | undefined, mimeHint?: string):
 }
 
 // Start probing early so the first images do not wait for it.
-if (IS_TAURI) void probeMode();
+if (NATIVE) void probeMode();

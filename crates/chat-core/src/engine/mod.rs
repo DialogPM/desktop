@@ -71,7 +71,7 @@ use std::sync::Arc;
 use libsignal_protocol::{DeviceId, ProtocolAddress};
 use serde::Serialize;
 use tokio::sync::{mpsc, oneshot, Notify};
-use tokio::task::JoinHandle;
+use crate::platform::rt::JoinHandle;
 
 use crate::api::{ApiClient, RecipientDto};
 use crate::crypto::{AccountKeys, AccountSecret};
@@ -122,10 +122,41 @@ impl Core {
         Self::start_with_secrets(config, None)
     }
 
+    /// The browser (wasm32): no threads. The engine runs on the worker's event loop, which is
+    /// as single-threaded as the native engine thread; the handle works the same way.
+    #[cfg(target_arch = "wasm32")]
+    pub fn start_with_secrets(config: CoreConfig, secrets: crate::secrets::Secrets) -> Result<Self> {
+        crate::platform::fs::create_dir_all(&config.data_dir)?;
+        let (tx, mut rx) = mpsc::unbounded_channel::<Job>();
+        let (stopped_tx, stopped_rx) = oneshot::channel::<()>();
+        let inner = Rc::new(Inner::new(config, secrets)?);
+        if inner.session().is_ok() {
+            inner.clone().start_background();
+        }
+        crate::platform::rt::spawn_local(async move {
+            loop {
+                tokio::select! {
+                    job = rx.recv() => match job {
+                        Some(job) => {
+                            crate::platform::rt::spawn_local(job(inner.clone()));
+                        }
+                        None => break,
+                    },
+                    _ = inner.shutdown.notified() => break,
+                }
+            }
+            inner.stop_background();
+            drop(inner);
+            let _ = stopped_tx.send(());
+        });
+        Ok(Self { tx, stopped: Arc::new(std::sync::Mutex::new(Some(stopped_rx))) })
+    }
+
     /// [`Core::start`] with the operating system's secret store (crate::secrets), used only
     /// for the key saved by "remember the password on this device" (engine/local_lock.rs).
+    #[cfg(not(target_arch = "wasm32"))]
     pub fn start_with_secrets(config: CoreConfig, secrets: crate::secrets::Secrets) -> Result<Self> {
-        std::fs::create_dir_all(&config.data_dir)?;
+        crate::platform::fs::create_dir_all(&config.data_dir)?;
         let (tx, mut rx) = mpsc::unbounded_channel::<Job>();
         let (ready_tx, ready_rx) = std::sync::mpsc::channel::<Result<()>>();
         let (stopped_tx, stopped_rx) = oneshot::channel::<()>();
@@ -156,7 +187,7 @@ impl Core {
                         tokio::select! {
                             job = rx.recv() => match job {
                                 Some(job) => {
-                                    tokio::task::spawn_local(job(inner.clone()));
+                                    crate::platform::rt::spawn_local(job(inner.clone()));
                                 }
                                 None => break,
                             },
@@ -273,7 +304,7 @@ pub struct Inner {
     pub net_wake: Rc<Notify>,
     /// Mobile app in the background (engine/net.rs): the socket closes at this deadline and opens
     /// again only for pushes (until the next deadline) or when the app comes back. None: foreground.
-    pub bg_deadline: Cell<Option<tokio::time::Instant>>,
+    pub bg_deadline: Cell<Option<crate::platform::rt::Instant>>,
     /// The user is at this device (engine/net.rs `set_presence_active`); when not, the time
     /// they went away (ms). The account shows online only while one of its devices is active.
     pub away_since: Cell<Option<i64>>,
@@ -314,13 +345,13 @@ impl Inner {
         // (it was keyed by the OS keystore, which is no longer used) is discarded.
         let db = if locked {
             Db::open_in_memory()?
-        } else if db_path.exists() {
+        } else if crate::platform::fs::exists(&db_path) {
             match Db::open(&db_path, &config.db_key) {
                 Ok(db) => db,
                 Err(e) => {
                     log::warn!("discarding an unprotected local database that cannot be opened: {e}");
                     for f in ["chat.db", "chat.db-wal", "chat.db-shm", "db.key"] {
-                        let _ = std::fs::remove_file(config.data_dir.join(f));
+                        let _ = crate::platform::fs::remove_file(config.data_dir.join(f));
                     }
                     Db::open_in_memory()?
                 }
@@ -328,7 +359,7 @@ impl Inner {
         } else {
             Db::open_in_memory()?
         };
-        std::fs::create_dir_all(config.data_dir.join("media"))?;
+        crate::platform::fs::create_dir_all(config.data_dir.join("media"))?;
         let inner = Self {
             data_dir: config.data_dir,
             device_key: config.db_key,
@@ -458,21 +489,21 @@ impl Inner {
     pub fn start_background(self: Rc<Self>) {
         self.stop_background();
         let mut tasks = Vec::new();
-        tasks.push(tokio::task::spawn_local(self.clone().connection_loop()));
-        tasks.push(tokio::task::spawn_local(self.clone().outbox_loop()));
-        tasks.push(tokio::task::spawn_local(self.clone().expiry_loop()));
-        tasks.push(tokio::task::spawn_local(self.clone().maintenance_loop()));
-        tasks.push(tokio::task::spawn_local(self.clone().vault_loop()));
-        tasks.push(tokio::task::spawn_local(self.clone().media_loop()));
-        tasks.push(tokio::task::spawn_local(self.clone().kt_loop()));
-        tasks.push(tokio::task::spawn_local(self.clone().view_once_loop()));
+        tasks.push(crate::platform::rt::spawn_local(self.clone().connection_loop()));
+        tasks.push(crate::platform::rt::spawn_local(self.clone().outbox_loop()));
+        tasks.push(crate::platform::rt::spawn_local(self.clone().expiry_loop()));
+        tasks.push(crate::platform::rt::spawn_local(self.clone().maintenance_loop()));
+        tasks.push(crate::platform::rt::spawn_local(self.clone().vault_loop()));
+        tasks.push(crate::platform::rt::spawn_local(self.clone().media_loop()));
+        tasks.push(crate::platform::rt::spawn_local(self.clone().kt_loop()));
+        tasks.push(crate::platform::rt::spawn_local(self.clone().view_once_loop()));
         self.resume_profile_key_rotation();
-        tasks.push(tokio::task::spawn_local(self.clone().group_call_loop()));
-        tasks.push(tokio::task::spawn_local(self.clone().conference_loop()));
-        tasks.push(tokio::task::spawn_local(self.clone().revocation_setup()));
-        tasks.push(tokio::task::spawn_local(self.clone().assistant_loop()));
+        tasks.push(crate::platform::rt::spawn_local(self.clone().group_call_loop()));
+        tasks.push(crate::platform::rt::spawn_local(self.clone().conference_loop()));
+        tasks.push(crate::platform::rt::spawn_local(self.clone().revocation_setup()));
+        tasks.push(crate::platform::rt::spawn_local(self.clone().assistant_loop()));
         let me = self.clone();
-        tasks.push(tokio::task::spawn_local(async move {
+        tasks.push(crate::platform::rt::spawn_local(async move {
             if let Err(e) = me.zk_setup().await {
                 log::warn!("zkgroup setup: {e}");
             }
@@ -499,7 +530,7 @@ impl Inner {
                 Ok(()) => return,
                 Err(e) => log::warn!("remote wipe setup: {e}"),
             }
-            tokio::time::sleep(wait).await;
+            crate::platform::rt::sleep(wait).await;
             wait = (wait * 2).min(std::time::Duration::from_secs(3600));
         }
     }
@@ -525,12 +556,12 @@ impl Inner {
             *db = Db::open_in_memory()?;
         }
         for f in ["chat.db", "chat.db-wal", "chat.db-shm"] {
-            let _ = std::fs::remove_file(self.data_dir.join(f));
+            let _ = crate::platform::fs::remove_file(self.data_dir.join(f));
         }
-        let _ = std::fs::remove_dir_all(self.media_dir());
-        let _ = std::fs::remove_dir_all(self.data_dir.join("media-temp"));
+        let _ = crate::platform::fs::remove_dir_all(self.media_dir());
+        let _ = crate::platform::fs::remove_dir_all(self.data_dir.join("media-temp"));
         crate::revocation::forget(&self.data_dir);
-        std::fs::create_dir_all(self.media_dir())?;
+        crate::platform::fs::create_dir_all(self.media_dir())?;
         self.remove_lock_files();
         // Back to memory until the next login locks the data with the password.
         *self.db.borrow_mut() = Db::open_in_memory()?;

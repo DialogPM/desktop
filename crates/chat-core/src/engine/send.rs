@@ -111,7 +111,7 @@ impl Inner {
             let notify = self.outbox_notify.clone();
             tokio::select! {
                 _ = notify.notified() => {}
-                _ = tokio::time::sleep(wait) => {}
+                _ = crate::platform::rt::sleep(wait) => {}
             }
         }
     }
@@ -305,7 +305,7 @@ impl Inner {
 
     /// The time libsignal judges sessions by.
     pub(super) fn session_now(&self) -> SystemTime {
-        SystemTime::now() + self.session_clock_ahead.get()
+        crate::platform::time::now() + self.session_clock_ahead.get()
     }
 
     /// Forgets the sessions libsignal no longer encrypts with and returns their devices.

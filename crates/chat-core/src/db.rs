@@ -447,6 +447,7 @@ pub struct Db {
 
 impl Db {
     /// Opens (or creates) the encrypted database with a 32-byte key.
+    #[cfg(not(target_arch = "wasm32"))]
     pub fn open(path: &Path, key: &[u8; 32]) -> Result<Self> {
         let conn = Connection::open(path)?;
         // Wipe SQLCipher's buffers on free and keep key material out of swap.
@@ -462,6 +463,7 @@ impl Db {
 
     /// Writes this (in-memory) database to `path`, encrypted with `key` from the first byte:
     /// nothing is ever stored unencrypted or under another key.
+    #[cfg(not(target_arch = "wasm32"))]
     pub fn export_to(&self, path: &Path, key: &[u8; 32]) -> Result<()> {
         let p = path.to_string_lossy().replace('\'', "''");
         self.conn.execute_batch(&format!(
@@ -487,9 +489,84 @@ impl Db {
         Self::init(Connection::open_in_memory()?)
     }
 
+    /// Browser: the file on OPFS through SQLite3MultipleCiphers (platform/web), in the
+    /// SQLCipher 4 format with the same raw 32-byte key as on the desktop.
+    #[cfg(target_arch = "wasm32")]
+    fn open_keyed(path: &Path, key: &[u8; 32]) -> Result<Connection> {
+        use rusqlite::OpenFlags;
+        let flags = OpenFlags::SQLITE_OPEN_READ_WRITE | OpenFlags::SQLITE_OPEN_CREATE | OpenFlags::SQLITE_OPEN_NO_MUTEX;
+        let conn = Connection::open_with_flags_and_vfs(path, flags, crate::platform::web::ENCRYPTED_VFS)?;
+        conn.execute_batch(&format!("PRAGMA cipher = 'sqlcipher'; PRAGMA legacy = 4; PRAGMA key = \"x'{}'\";", hex::encode(key)))?;
+        // A wrong key shows only when the first page is read.
+        conn.query_row("SELECT count(*) FROM sqlite_master", [], |r| r.get::<_, i64>(0))?;
+        Ok(conn)
+    }
+
+    #[cfg(target_arch = "wasm32")]
+    pub fn open(path: &Path, key: &[u8; 32]) -> Result<Self> {
+        Self::init(Self::open_keyed(path, key)?)
+    }
+
+    /// Browser version of the export (SQLite3MultipleCiphers has no `sqlcipher_export`): the
+    /// schema and every row are copied into a new database encrypted with `key` from its first
+    /// page; triggers last, so that copying fires none.
+    #[cfg(target_arch = "wasm32")]
+    pub fn export_to(&self, path: &Path, key: &[u8; 32]) -> Result<()> {
+        use rusqlite::types::Value;
+        let dest = Self::open_keyed(path, key)?;
+        let items: Vec<(String, String, String)> = {
+            let mut st = self.conn.prepare(
+                "SELECT type, name, sql FROM sqlite_master WHERE sql IS NOT NULL AND name NOT LIKE 'sqlite_%'
+                 ORDER BY CASE type WHEN 'table' THEN 0 WHEN 'index' THEN 1 ELSE 2 END, rowid",
+            )?;
+            let rows = st.query_map([], |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)))?;
+            rows.collect::<std::result::Result<_, _>>()?
+        };
+        let tx = dest.unchecked_transaction()?;
+        let copy = |table: &str| -> Result<()> {
+            let quoted = format!("\"{}\"", table.replace('"', "\"\""));
+            let mut src = self.conn.prepare(&format!("SELECT * FROM {quoted}"))?;
+            let n = src.column_count();
+            if n == 0 {
+                return Ok(());
+            }
+            let marks = vec!["?"; n].join(", ");
+            let mut ins = tx.prepare(&format!("INSERT INTO {quoted} VALUES ({marks})"))?;
+            let mut rows = src.query([])?;
+            while let Some(row) = rows.next()? {
+                let vals: Vec<Value> = (0..n).map(|i| row.get::<_, Value>(i)).collect::<std::result::Result<_, _>>()?;
+                ins.execute(rusqlite::params_from_iter(vals))?;
+            }
+            Ok(())
+        };
+        for (kind, name, sql) in &items {
+            if kind == "table" {
+                tx.execute_batch(sql)?;
+                copy(name)?;
+            }
+        }
+        let has_seq: bool = self.conn.query_row("SELECT count(*) FROM sqlite_master WHERE name = 'sqlite_sequence'", [], |r| r.get::<_, i64>(0))? > 0;
+        if has_seq {
+            tx.execute_batch("DELETE FROM sqlite_sequence;")?;
+            copy("sqlite_sequence")?;
+        }
+        for (kind, _, sql) in &items {
+            if kind != "table" {
+                tx.execute_batch(sql)?;
+            }
+        }
+        tx.commit()?;
+        Ok(())
+    }
+
     fn init(conn: Connection) -> Result<Self> {
+        // The OPFS VFS has no shared memory for a WAL: a rollback journal (platform/web).
+        #[cfg(target_arch = "wasm32")]
+        conn.execute_batch("PRAGMA journal_mode = TRUNCATE;")?;
+        #[cfg(not(target_arch = "wasm32"))]
+        conn.execute_batch("PRAGMA journal_mode = WAL;")?;
         conn.execute_batch(
-            "PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL; PRAGMA foreign_keys = ON; PRAGMA secure_delete = ON; \
+            " PRAGMA synchronous = NORMAL; PRAGMA foreign_keys = ON; PRAGMA secure_delete = ON; \
              PRAGMA temp_store = MEMORY;",
         )?;
         conn.execute_batch("CREATE TABLE IF NOT EXISTS schema_version (v INTEGER NOT NULL);")?;

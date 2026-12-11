@@ -2,7 +2,7 @@
 // recording is masked by the core (crates/chat-core/src/voice_mask.rs) before it is sent, so
 // the original voice never leaves this device.
 
-import { invoke } from "@tauri-apps/api/core";
+import { invoke, IS_WEB } from "./ipc";
 import { create } from "zustand";
 import { IS_TAURI } from "./api";
 
@@ -34,7 +34,7 @@ export const useVoiceMask = create<Store>()((set) => ({
 }));
 
 /** Whether this app can mask voices (the masking runs in the native core). */
-export const VOICE_MASK_AVAILABLE = IS_TAURI;
+export const VOICE_MASK_AVAILABLE = IS_TAURI || IS_WEB;
 
 /** Masks the voice in a base64 WAV recording; returns the masked WAV (base64, 16 kHz mono). */
 export async function maskVoice(wavBase64: string): Promise<string> {

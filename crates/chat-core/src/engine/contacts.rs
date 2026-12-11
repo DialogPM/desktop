@@ -468,7 +468,7 @@ impl Inner {
     /// keeps nothing, but a hash of a phone number is not a secret: the server could find the
     /// number by trying them all (see docs/API.md, contact discovery).
     pub async fn import_contacts(self: &Rc<Self>, path: &str) -> Result<ContactImportResult> {
-        let data = tokio::fs::read(path).await?;
+        let data = crate::platform::afs::read(path).await?;
         if data.len() > 20 * 1024 * 1024 {
             return Err(CoreError::invalid("file is too large"));
         }
@@ -601,7 +601,7 @@ impl Inner {
         }
         let result = self.apply_profile_changes(p, avatar_path).await;
         if let Some(t) = temp_file {
-            let _ = std::fs::remove_file(t);
+            let _ = crate::platform::fs::remove_file(t);
         }
         result
     }
@@ -673,7 +673,7 @@ impl Inner {
         }
         let me = self.clone();
         let id = account_id.to_string();
-        tokio::task::spawn_local(async move {
+        crate::platform::rt::spawn_local(async move {
             if let Err(e) = me.fetch_profile(&id).await {
                 log::debug!("profile refresh {id}: {e}");
             }
@@ -707,7 +707,7 @@ impl Inner {
         self.send_presence_subscription();
         let me = self.clone();
         let id = account_id.to_string();
-        tokio::task::spawn_local(async move {
+        crate::platform::rt::spawn_local(async move {
             if let Err(e) = me.fetch_profile(&id).await {
                 log::warn!("profile {id}: {e}");
             }

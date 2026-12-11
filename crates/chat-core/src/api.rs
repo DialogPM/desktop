@@ -456,14 +456,13 @@ pub struct VaultPageDto {
 impl ApiClient {
     pub fn new(base: &str, token: Option<String>) -> Self {
         let build = || {
-            reqwest::Client::builder()
-                .connect_timeout(Duration::from_secs(10))
-                .timeout(Duration::from_secs(60))
-                // Never follow redirects: reqwest keeps Authorization on a same-host redirect
-                // (https -> http included) and never strips our own auth headers.
-                .redirect(reqwest::redirect::Policy::none())
-                .user_agent(concat!("Dialog/", env!("CARGO_PKG_VERSION")))
-                .build()
+            // Never follow redirects: reqwest keeps Authorization on a same-host redirect
+            // (https -> http included) and never strips our own auth headers (platform::http).
+            let b = crate::platform::http::client_builder(Duration::from_secs(10), Duration::from_secs(60));
+            // A browser sends its own User-Agent.
+            #[cfg(not(target_arch = "wasm32"))]
+            let b = b.user_agent(concat!("Dialog/", env!("CARGO_PKG_VERSION")));
+            b.build()
                 .expect("http client")
         };
         Self { base: base.trim_end_matches('/').to_string(), http: build(), sealed_http: build(), tiles_http: build(), token }
@@ -482,7 +481,7 @@ impl ApiClient {
     }
 
     fn request(&self, method: Method, path: &str) -> reqwest::RequestBuilder {
-        let mut rb = self.http.request(method, self.url(path));
+        let mut rb = crate::platform::http::request(self.http.request(method, self.url(path)));
         if let Some(t) = &self.token {
             rb = rb.bearer_auth(t);
         }
@@ -600,7 +599,7 @@ impl ApiClient {
         access_key: &[u8; 16],
         body: Option<&B>,
     ) -> ApiResult<T> {
-        let mut rb = self.sealed_http.request(method, self.url(path)).header("Unidentified-Access-Key", crate::crypto::b64(access_key));
+        let mut rb = crate::platform::http::request(self.sealed_http.request(method, self.url(path))).header("Unidentified-Access-Key", crate::crypto::b64(access_key));
         if let Some(b) = body {
             rb = rb.json(b);
         }
@@ -613,7 +612,7 @@ impl ApiClient {
     /// Anonymous private-group (v2) request, authorized by a zkgroup presentation in the
     /// Group-Auth header (never the account token: the server must not link us to the group).
     pub async fn group_v2_json<T: DeserializeOwned>(&self, method: Method, path: &str, auth: &str, body: Option<&Value>) -> ApiResult<T> {
-        let mut rb = self.sealed_http.request(method, self.url(path)).header("Group-Auth", auth);
+        let mut rb = crate::platform::http::request(self.sealed_http.request(method, self.url(path))).header("Group-Auth", auth);
         if let Some(b) = body {
             rb = rb.json(b);
         }
@@ -634,7 +633,7 @@ impl ApiClient {
     /// Unauthenticated GET on the anonymous connection pool (key transparency lookups must not
     /// tell the server who is asking).
     pub async fn get_anonymous<T: DeserializeOwned>(&self, path: &str) -> ApiResult<T> {
-        let resp = Self::check(self.sealed_http.get(self.url(path)).send().await?).await?;
+        let resp = Self::check(crate::platform::http::request(self.sealed_http.get(self.url(path))).send().await?).await?;
         let bytes = Self::body_limited(resp).await?;
         serde_json::from_slice(&bytes).map_err(|e| ApiErrorOrNet::Net(CoreError::internal(format!("decode {path}: {e}"))))
     }
@@ -679,9 +678,9 @@ impl ApiClient {
             .timeout(Duration::from_secs(600))
             .send()
             .await?;
-        let mut resp = Self::check(resp).await?;
+        let mut body = crate::platform::http::Chunks::new(Self::check(resp).await?);
         let mut out = Vec::new();
-        while let Some(chunk) = resp.chunk().await? {
+        while let Some(chunk) = body.next().await? {
             out.extend_from_slice(&chunk);
             if out.len() > max {
                 return Err(CoreError::new(ErrorCode::PayloadTooLarge, "attachment too large"));

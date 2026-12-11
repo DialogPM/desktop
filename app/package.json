@@ -7,6 +7,9 @@
   "scripts": {
     "dev": "pnpm fx && vite",
     "dev:mock": "pnpm fx && VITE_MOCK=1 vite",
+    "web:core": "node scripts/build-web-core.mjs",
+    "dev:web": "pnpm fx && pnpm web:core && VITE_WEB=1 vite",
+    "build:web": "pnpm fx && pnpm web:core && tsc -b && VITE_WEB=1 vite build",
     "build": "pnpm fx && tsc -b && vite build",
     "preview": "vite preview",
     "lint": "eslint .",
