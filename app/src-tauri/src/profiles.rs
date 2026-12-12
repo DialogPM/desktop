@@ -7,7 +7,7 @@
 
 use tauri::State;
 
-pub use chat_core::profiles::{AppUnlock, CurrentProfile, GuardSettings, IdReq, OpenByNumberReq, OpenReq, PasswordReq, ProfileCard, Profiles, SetAttemptsReq, SetDuressReq, VisibleReq};
+pub use chat_core::profiles::{AppUnlock, CurrentProfile, GuardSettings, IdReq, OpenByNumberReq, OpenReq, PasswordReq, ProfileCard, Profiles, SetAttemptsReq, SetDuressAllReq, SetDuressReq, VisibleReq};
 
 /// Profiles listed on the start screen.
 #[tauri::command]
@@ -88,6 +88,11 @@ pub async fn guard_set_duress(profiles: State<'_, Profiles>, req: SetDuressReq) 
 #[tauri::command]
 pub async fn guard_clear_duress(profiles: State<'_, Profiles>, req: PasswordReq) -> Result<(), String> {
     profiles.clear_duress(&req.password).await
+}
+
+#[tauri::command]
+pub async fn guard_set_duress_all(profiles: State<'_, Profiles>, req: SetDuressAllReq) -> Result<GuardSettings, String> {
+    profiles.set_duress_all(&req.password, req.all).await
 }
 
 #[tauri::command]

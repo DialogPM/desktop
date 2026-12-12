@@ -789,7 +789,7 @@
       "lock": "Sovelluksen lukitus",
       "lockHint": "Kysyy salasanaasi, kun sovellus käynnistyy.",
       "relock": {
-        "title": "Lukitse uudelleen, kun sovellus on ollut taustalla",
+        "title": "Lukitse uudelleen, kun sovellusta ei käytetä",
         "hint": "Sovellus kysyy aina salasanaa käynnistyessään. Valitse, lukittuuko se myös uudelleen sen ollessa käynnissä.",
         "start": "Vain sovelluksen käynnistyessä",
         "min1": "1 minuutin kuluttua",
@@ -797,9 +797,9 @@
         "hour1": "1 tunnin kuluttua",
         "again": {
           "start": "Se pysyy avattuna, kunnes suljet sovelluksen.",
-          "min1": "Lukittuu myös uudelleen oltuaan taustalla 1 minuutin.",
-          "min5": "Lukittuu myös uudelleen oltuaan taustalla 5 minuuttia.",
-          "hour1": "Lukittuu myös uudelleen oltuaan taustalla 1 tunnin."
+          "min1": "Lukittuu myös uudelleen, kun sovellusta ei ole käytetty 1 minuuttiin.",
+          "min5": "Lukittuu myös uudelleen, kun sovellusta ei ole käytetty 5 minuuttiin.",
+          "hour1": "Lukittuu myös uudelleen, kun sovellusta ei ole käytetty 1 tuntiin."
         }
       },
       "online": "Paikallaolotila",
@@ -1048,7 +1048,7 @@
   },
   "lock": {
     "enable": "Ota käyttöön",
-    "enableHint": "Vahvista tilisi salasana. Sitä kysytään, kun sovellus käynnistyy; voit myös valita, että sovellus lukittuu uudelleen oltuaan taustalla.",
+    "enableHint": "Vahvista tilisi salasana. Sitä kysytään, kun sovellus käynnistyy; voit myös valita, että sovellus lukittuu uudelleen, kun sitä ei ole käytetty vähään aikaan.",
     "enabled": "Sovelluksen lukitus on käytössä",
     "forgot": "Unohditko salasanan? Kirjaudu ulos",
     "lead": "Jatka antamalla tilisi salasana.",
@@ -1398,6 +1398,16 @@
     "emptyHint": "Merkitse viesti tähdellä, niin löydät sen täältä. Tähdet säilyvät vain tällä laitteella ja vanhenevat 7 päivän kuluttua."
   },
   "invite": {
+    "publicTitle": "Julkinen ryhmä",
+    "publicHint": "Anna ryhmälle nimi. Kuka tahansa löytää sen @nimellä ja liittyy yllä olevalla linkillä.",
+    "publicName": "Julkinen nimi",
+    "publicMake": "Tee ryhmästä julkinen",
+    "publicOn": "Julkinen: {{name}}",
+    "publicOnHint": "Jokainen, joka hakee nimeä {{name}}, löytää ryhmän ja voi liittyä. Jos teet siitä yksityisen, nimi vapautuu ja kutsulinkki säilyy.",
+    "publicOff": "Tee ryhmästä yksityinen",
+    "publicTaken": "Tämä nimi on varattu.",
+    "publicInvalid": "3–32 merkkiä: kirjaimia, numeroita, _ tai ., alkaen kirjaimella.",
+    "publicNotFound": "Julkista ryhmää nimellä {{name}} ei ole.",
     "title": "Kutsu linkillä",
     "hint": "Kuka tahansa, jolla on linkki, näkee ryhmän nimen ja kuvauksen ja voi liittyä (tai pyytää liittymistä). Linkin salaisuus ei koskaan päädy palvelimelle.",
     "approval": "Hyväksy uudet jäsenet",
@@ -1427,7 +1437,7 @@
     "review": "Tarkista",
     "joinTitle": "Liity ryhmään linkillä",
     "linkLabel": "Kutsulinkki",
-    "notALink": "Liitä linkki, joka alkaa chatapp://join/",
+    "notALink": "Liitä linkki, joka alkaa https://dialog.pm/join/",
     "needsApproval": "Ylläpitäjän on hyväksyttävä pyyntösi.",
     "join": "Liity ryhmään",
     "askToJoin": "Pyydä liittymistä",
@@ -2149,6 +2159,11 @@
     "server": "Avain vain palvelimelta, ei vahvistettu kasvotusten."
   },
   "guard": {
+    "duressWhat": "Mitä hätäsalasana poistaa",
+    "duressWhatLead": "Piilotetut tilit poistetaan aina. Valitse, mitä poistetaan tililtä, joka jää auki. Tällä on merkitystä vain, jos olet asettanut hätäsalasanan.",
+    "duressSome": "Vain katoavat ja kerran katsottavat viestit",
+    "duressEverything": "Kaikki keskustelut",
+    "duressEverythingHint": "Tili avautuu tyhjänä. Poisto on lopullinen tällä laitteella; muut laitteesi säilyttävät viestinsä.",
     "title": "Suoja painostuksen alla",
     "duress": "Hätäsalasana",
     "duressHint": "Toinen salasana, joka avaa sovelluksen ja poistaa piilotetut tilit huomaamatta. Täällä ei koskaan näytetä, onko sellainen asetettu.",

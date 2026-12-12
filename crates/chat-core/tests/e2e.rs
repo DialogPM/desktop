@@ -1593,6 +1593,116 @@ async fn group_invite_links() {
     assert!(erin.core.run(move |i| async move { i.preview_group_invite(&l).await }).await.is_err());
 }
 
+/// Public groups: an admin gives the group a name, anyone finds it by that name and joins with
+/// the link behind it. The name shares one namespace with usernames, follows the link when it
+/// is replaced, and goes away when the group is made private or the link is turned off.
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+async fn public_groups() {
+    use chat_core::engine::invites::SetInviteRequest;
+    if server().is_empty() {
+        return;
+    }
+    let url = server();
+    let (ana, bob, cris, dan) = (Client::new("ana"), Client::new("bob"), Client::new("cris"), Client::new("dan"));
+    let acc = register_all(&url, &[&ana, &bob, &cris, &dan]).await;
+    let tag: String = acc[0].account_id.chars().filter(|c| c.is_ascii_alphanumeric()).take(10).collect::<String>().to_ascii_lowercase();
+    let name = format!("club{tag}");
+    let req: CreateGroupRequest =
+        serde_json::from_value(serde_json::json!({ "name": "Open club", "description": "for everyone", "member_account_ids": [acc[1].account_id] })).unwrap();
+    let g = ana.core.run(move |i| async move { i.create_group(req).await }).await.unwrap();
+    let public = |c: &Client, conv: &str, name: Option<String>| {
+        let (core, conv) = (c.core.clone(), conv.to_string());
+        async move { core.run(move |i| async move { i.set_group_public(&conv, name).await }).await }
+    };
+    let find = |c: &Client, name: &str| {
+        let (core, name) = (c.core.clone(), name.to_string());
+        async move { core.run(move |i| async move { i.find_public_group(&name).await }).await.unwrap() }
+    };
+
+    // Nothing under that name yet; a member who is not an admin cannot publish.
+    assert!(find(&cris, &name).await.is_none());
+    let bm = bob.wait_event("bob in group", |n, v| n == "conversation_updated" && v["title"] == "Open club").await;
+    let bg = bm["id"].as_str().unwrap().to_string();
+    assert_eq!(public(&bob, &bg, Some(name.clone())).await.unwrap_err().code.as_str(), "forbidden");
+
+    // A name someone uses as a username is not available, and the other way round.
+    let taken = format!("user{tag}");
+    let t = taken.clone();
+    dan.core.run(move |i| async move { i.set_username(Some(t)).await }).await.unwrap();
+    assert_eq!(public(&ana, &g.id, Some(taken.clone())).await.unwrap_err().code.as_str(), "conflict");
+    assert_eq!(public(&ana, &g.id, Some("1bad".into())).await.unwrap_err().code.as_str(), "invalid_input");
+
+    // Making it public turns the link on by itself.
+    let info = public(&ana, &g.id, Some(format!("@{}", name.to_uppercase()))).await.unwrap();
+    assert_eq!(info.public_name.as_deref(), Some(name.as_str()));
+    let link = info.invite_link.clone().expect("the link is on");
+    let n = name.clone();
+    assert_eq!(dan.core.run(move |i| async move { i.set_username(Some(n)).await }).await.unwrap_err().code.as_str(), "conflict");
+
+    // Anyone finds it by name and joins.
+    let found = find(&cris, &format!("@{name}")).await.expect("found by name");
+    assert_eq!((found.name.as_str(), found.member_count, found.link.as_str()), (name.as_str(), 2, link.as_str()));
+    let l = found.link.clone();
+    let p = cris.core.run(move |i| async move { i.preview_group_invite(&l).await }).await.unwrap();
+    assert_eq!((p.name.as_str(), p.approval), ("Open club", false));
+    let l = found.link.clone();
+    let j = cris.core.run(move |i| async move { i.join_group_by_link(&l).await }).await.unwrap();
+    assert_eq!(j.status, "joined");
+    let cg = j.conversation_id.unwrap();
+    send_text(&cris, &cg, "hello, found you by name").await;
+    bob.wait_message("hello, found you by name").await;
+    // Members see the name too.
+    let c2 = cg.clone();
+    let ci = cris.core.run(move |i| async move { i.group_info(&c2) }).await.unwrap();
+    assert_eq!(ci.public_name.as_deref(), Some(name.as_str()));
+
+    // A new link: the name leads to the new one.
+    let req = SetInviteRequest { conversation_id: g.id.clone(), enabled: true, approval: None, reset: true };
+    let info = ana.core.run(move |i| async move { i.set_group_invite(req).await }).await.unwrap();
+    let new_link = info.invite_link.clone().unwrap();
+    assert_ne!(new_link, link);
+    assert_eq!(info.public_name.as_deref(), Some(name.as_str()));
+    assert_eq!(find(&dan, &name).await.expect("still public").link, new_link);
+    let l = new_link.clone();
+    assert_eq!(dan.core.run(move |i| async move { i.join_group_by_link(&l).await }).await.unwrap().status, "joined");
+
+    // With approval the group is still found by name, but joining is a request an admin answers.
+    let req = SetInviteRequest { conversation_id: g.id.clone(), enabled: true, approval: Some(true), reset: false };
+    let info = ana.core.run(move |i| async move { i.set_group_invite(req).await }).await.unwrap();
+    assert_eq!((info.public_name.as_deref(), info.invite_approval), (Some(name.as_str()), true));
+    let erin = Client::new("erin");
+    let erin_acc = register_all(&url, &[&erin]).await;
+    let found = find(&erin, &name).await.expect("public with approval");
+    assert_eq!(found.link, new_link, "turning approval on keeps the link");
+    let l = found.link.clone();
+    assert!(erin.core.run(move |i| async move { i.preview_group_invite(&l).await }).await.unwrap().approval);
+    let l = found.link.clone();
+    assert_eq!(erin.core.run(move |i| async move { i.join_group_by_link(&l).await }).await.unwrap().status, "requested");
+    let (a2, e) = (g.id.clone(), erin_acc[0].account_id.clone());
+    ana.core.run(move |i| async move { i.approve_join_request(&a2, &e).await }).await.unwrap();
+    erin.wait_event("erin in group", |n, v| n == "group_updated" && v["name"] == "Open club" && v["member_count"] == 5).await;
+    // The name gives nothing away about a group to someone who types it wrong.
+    assert!(find(&erin, &format!("{name}x")).await.is_none());
+    assert!(find(&erin, "a").await.is_none());
+    assert!(find(&erin, "not a name!").await.is_none());
+
+    // Private again: the name is gone and free, the link stays.
+    let info = public(&ana, &g.id, None).await.unwrap();
+    assert!(info.public_name.is_none());
+    assert_eq!(info.invite_link.as_deref(), Some(new_link.as_str()));
+    assert!(find(&cris, &name).await.is_none());
+
+    // Public again, then the link is turned off: no link, no name.
+    public(&ana, &g.id, Some(name.clone())).await.unwrap();
+    assert!(find(&cris, &name).await.is_some());
+    let req = SetInviteRequest { conversation_id: g.id.clone(), enabled: false, approval: None, reset: false };
+    let info = ana.core.run(move |i| async move { i.set_group_invite(req).await }).await.unwrap();
+    assert!(info.invite_link.is_none() && info.public_name.is_none());
+    assert!(find(&cris, &name).await.is_none());
+    let n = name.clone();
+    dan.core.run(move |i| async move { i.set_username(Some(n)).await }).await.unwrap();
+}
+
 /// A malicious server adds an account of its own to a group (simulated by writing to the
 /// server's database). The members must not hand it their keys: it receives the group
 /// ciphertext but cannot read it, and the members see it flagged as unverified.

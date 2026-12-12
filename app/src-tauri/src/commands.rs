@@ -207,6 +207,8 @@ forward!(
     starred_messages,
     clear_group_for_everyone,
     set_group_invite,
+    set_group_public,
+    find_public_group,
     preview_group_invite,
     join_group_by_link,
     cancel_join_request,
@@ -261,7 +263,8 @@ forward!(
         crate::profiles::profiles_list, crate::profiles::profile_open, crate::profiles::profile_open_by_number, crate::profiles::profile_close,
         crate::profiles::profile_forget, crate::profiles::profile_current, crate::profiles::profile_set_visible, crate::profiles::profiles_check_revoked, crate::profiles::profile_switch,
         crate::profiles::profile_open_auto, crate::profiles::profiles_auto_open, crate::profiles::app_lock_unlock, crate::profiles::guard_get,
-        crate::profiles::guard_set_duress, crate::profiles::guard_clear_duress, crate::profiles::guard_set_attempts]
+        crate::profiles::guard_set_duress, crate::profiles::guard_clear_duress, crate::profiles::guard_set_duress_all,
+        crate::profiles::guard_set_attempts]
 );
 
 /// Masks the voice in a WAV voice note before it is sent (chat_core::voice_mask).
@@ -314,6 +317,7 @@ mod tests {
             "guard_get",
             "guard_set_duress",
             "guard_clear_duress",
+            "guard_set_duress_all",
             "guard_set_attempts",
         ];
         let mut missing = Vec::new();

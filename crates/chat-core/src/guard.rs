@@ -6,7 +6,8 @@
 //!   real one where that is possible, and meanwhile the sensitive data on this device is
 //!   destroyed for good: every hidden account (its keys overwritten, then its files deleted,
 //!   then its entry in the profile list), and the disappearing and view-once messages of the
-//!   account that opens. Only a salted Argon2id hash of it is stored ([`crypto::duress_hash`]);
+//!   account that opens (or, if chosen, `duress_all`, all of its conversations: it opens
+//!   empty). Only a salted Argon2id hash of it is stored ([`crypto::duress_hash`]);
 //!   it unlocks nothing, so it adds no way into any data. When none is set the same two fields
 //!   hold random bytes of the same shape, so the file reads the same with or without one.
 //! - **Wipe after wrong passwords.** Optional: after `max_attempts` wrong passwords in a row
@@ -15,7 +16,8 @@
 //!   and cleared only by a right password, so quitting or killing the app does not reset it.
 //!
 //! What a copy of the disk tells: that the guard exists (every install has one), whether
-//! "wipe after wrong passwords" is on, its limit and the current count. Not whether an
+//! "wipe after wrong passwords" is on, its limit and the current count, and what an emergency
+//! password would delete. Not whether an
 //! emergency password is set, unless the attacker guesses it (one Argon2id run of 64 MiB per
 //! guess). Both features act only through the app: someone who copies the disk first and
 //! attacks the copy is not stopped by either.
@@ -58,6 +60,11 @@ pub struct Guard {
     /// Wrong passwords in a row so far.
     #[serde(default)]
     pub failed: u32,
+    /// The emergency password also deletes every conversation of the account that stays open
+    /// (not only its disappearing and view-once messages). A choice that can be made with or
+    /// without an emergency password, so it does not tell whether one is set.
+    #[serde(default)]
+    pub duress_all: bool,
 }
 
 /// What one password attempt amounts to, from the two checks made for it.

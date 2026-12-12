@@ -10,7 +10,9 @@ import { SetupScreen } from "./features/onboarding/SetupScreen";
 import { useSetup } from "./lib/setup";
 import { bootstrap } from "./store/actions";
 import { useApp } from "./store/app";
+import { useCall } from "./store/calls";
 import { startEventBridge } from "./store/events";
+import { inGroupCall } from "./store/groupCalls";
 import { startRemoteWipeWatcher } from "./lib/remoteWipe";
 import { startUserLinks } from "./lib/userLinks";
 
@@ -21,7 +23,7 @@ export function App() {
 
   useEffect(() => {
     const stop = startEventBridge();
-    const stopLock = startAppLockWatcher();
+    const stopLock = startAppLockWatcher(() => useCall.getState().call !== null || inGroupCall());
     const stopHidden = startHiddenCloseWatcher();
     const stopWipe = startRemoteWipeWatcher();
     const stopLinks = startUserLinks();

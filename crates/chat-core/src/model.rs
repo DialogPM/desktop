@@ -761,6 +761,11 @@ pub struct GroupInfo {
     pub invite_link: Option<String>,
     /// Joining with the link needs an admin's approval.
     pub invite_approval: bool,
+    /// The name under which the group is public: anyone finds it by `@name` and joins (or asks
+    /// to, with approval). Null for a private group. Every member sees it.
+    pub public_name: Option<String>,
+    /// The web address of a public group (https://dialog.pm/@name), on the official server.
+    pub public_link: Option<String>,
     /// Pending join requests (admins only).
     pub join_requests: i64,
     /// Set when the group is a scheduled conference (engine/conferences.rs).

@@ -811,7 +811,7 @@
       "lock": "Blokada aplikacji",
       "lockHint": "Wymaga hasła przy uruchomieniu aplikacji.",
       "relock": {
-        "title": "Blokuj ponownie, gdy aplikacja była w tle",
+        "title": "Blokuj ponownie, gdy aplikacja nie jest używana",
         "hint": "Aplikacja zawsze prosi o hasło przy uruchomieniu. Wybierz, czy ma też blokować się ponownie podczas działania.",
         "start": "Tylko przy uruchomieniu aplikacji",
         "min1": "Po 1 minucie",
@@ -819,9 +819,9 @@
         "hour1": "Po 1 godzinie",
         "again": {
           "start": "Pozostaje odblokowana, dopóki nie zamkniesz aplikacji.",
-          "min1": "Blokuje się też ponownie po 1 minucie w tle.",
-          "min5": "Blokuje się też ponownie po 5 minutach w tle.",
-          "hour1": "Blokuje się też ponownie po 1 godzinie w tle."
+          "min1": "Blokuje się też ponownie po 1 minucie bez aktywności.",
+          "min5": "Blokuje się też ponownie po 5 minutach bez aktywności.",
+          "hour1": "Blokuje się też ponownie po 1 godzinie bez aktywności."
         }
       },
       "online": "Status online",
@@ -1078,7 +1078,7 @@
   },
   "lock": {
     "enable": "Włącz",
-    "enableHint": "Potwierdź hasło do konta. Będzie wymagane przy uruchomieniu aplikacji; możesz też wybrać ponowne blokowanie, gdy aplikacja była w tle.",
+    "enableHint": "Potwierdź hasło do konta. Będzie wymagane przy uruchomieniu aplikacji; możesz też wybrać ponowne blokowanie po pewnym czasie bez aktywności.",
     "enabled": "Blokada aplikacji jest włączona",
     "forgot": "Nie pamiętasz hasła? Wyloguj się",
     "lead": "Wpisz hasło do konta, aby kontynuować.",
@@ -1428,6 +1428,16 @@
     "emptyHint": "Oznacz wiadomość gwiazdką, aby znaleźć ją tutaj. Gwiazdki są zapisywane tylko na tym urządzeniu i wygasają po 7 dniach."
   },
   "invite": {
+    "publicTitle": "Grupa publiczna",
+    "publicHint": "Nadaj grupie nazwę. Każdy znajdzie ją po @nazwie i dołączy linkiem powyżej.",
+    "publicName": "Nazwa publiczna",
+    "publicMake": "Ustaw grupę jako publiczną",
+    "publicOn": "Publiczna: {{name}}",
+    "publicOnHint": "Każdy, kto wyszuka {{name}}, znajdzie grupę i może dołączyć. Jeśli ustawisz ją jako prywatną, nazwa się zwolni, a link z zaproszeniem pozostanie.",
+    "publicOff": "Ustaw grupę jako prywatną",
+    "publicTaken": "Ta nazwa jest zajęta.",
+    "publicInvalid": "3–32 znaki: litery, cyfry, _ lub ., zaczynając od litery.",
+    "publicNotFound": "Nie ma grupy publicznej o nazwie {{name}}.",
     "title": "Zaproś przez link",
     "hint": "Każdy, kto ma link, może zobaczyć nazwę i opis grupy oraz dołączyć (lub poprosić o dołączenie). Sekret linku nigdy nie trafia na serwer.",
     "approval": "Zatwierdzaj nowych członków",
@@ -1459,7 +1469,7 @@
     "review": "Przejrzyj",
     "joinTitle": "Dołącz do grupy przez link",
     "linkLabel": "Link z zaproszeniem",
-    "notALink": "Wklej link zaczynający się od chatapp://join/",
+    "notALink": "Wklej link zaczynający się od https://dialog.pm/join/",
     "needsApproval": "Administrator musi zatwierdzić twoją prośbę.",
     "join": "Dołącz do grupy",
     "askToJoin": "Poproś o dołączenie",
@@ -2207,6 +2217,11 @@
     "server": "Klucz tylko z serwera, niezweryfikowany osobiście."
   },
   "guard": {
+    "duressWhat": "Co usuwa hasło awaryjne",
+    "duressWhatLead": "Ukryte konta są zawsze usuwane. Wybierz, co jest usuwane z konta, które pozostaje otwarte. Ma to znaczenie tylko wtedy, gdy ustawiono hasło awaryjne.",
+    "duressSome": "Tylko wiadomości znikające i jednorazowe",
+    "duressEverything": "Wszystkie rozmowy",
+    "duressEverythingHint": "Konto otwiera się puste. Usunięcie jest ostateczne na tym urządzeniu; pozostałe urządzenia zachowują swoje wiadomości.",
     "title": "Ochrona pod presją",
     "duress": "Hasło awaryjne",
     "duressHint": "Drugie hasło, które otwiera aplikację i po cichu usuwa ukryte konta. Nigdy nie jest tu pokazane, czy je ustawiono.",

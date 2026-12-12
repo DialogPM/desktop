@@ -988,7 +988,7 @@ const assistantMock = createAssistantMock({
 const mockGuard: { duress: string | null; failed: number; settings: GuardSettings; hiddenClose: HiddenClosePolicy } = {
   duress: null,
   failed: 0,
-  settings: { max_attempts: 0, wipe: "hidden", options: [0, 3, 5, 10, 20] },
+  settings: { max_attempts: 0, wipe: "hidden", options: [0, 3, 5, 10, 20], duress_all: false },
   hiddenClose: "bg60",
 };
 
@@ -1094,6 +1094,12 @@ export const mockBackend: Backend = {
     await sleep(400);
     if (!(await this.verifyPassword({ password: req.password }))) fail("invalid_password", "Wrong password");
     mockGuard.duress = null;
+  },
+  async guardSetDuressAll(req) {
+    await sleep(400);
+    if (!(await this.verifyPassword({ password: req.password }))) fail("invalid_password", "Wrong password");
+    mockGuard.settings = { ...mockGuard.settings, duress_all: req.all };
+    return { ...mockGuard.settings };
   },
   async guardSetAttempts(req) {
     await sleep(400);
@@ -2162,8 +2168,23 @@ export const mockBackend: Backend = {
     const { g } = groupConv(req.conversation_id);
     if (g.my_role !== "admin") fail("forbidden", "Only admins can manage the invite link");
     g.invite_approval = req.approval ?? g.invite_approval;
-    g.invite_link = req.enabled ? (req.reset || !g.invite_link ? `chatapp://join/${newId("inv").slice(-22).padEnd(22, "x")}` : g.invite_link) : null;
+    g.invite_link = req.enabled ? (req.reset || !g.invite_link ? `https://dialog.pm/join/#${newId("inv").slice(-22).padEnd(22, "x")}` : g.invite_link) : null;
+    if (!g.invite_link) g.public_name = g.public_link = null;
     return clone(g);
+  },
+  async setGroupPublic(req) {
+    await latency();
+    const { g } = groupConv(req.conversation_id);
+    if (g.my_role !== "admin") fail("forbidden", "Only admins can make the group public");
+    if (req.name === "taken") fail("conflict", "this name is taken");
+    if (req.name && !g.invite_link) g.invite_link = `https://dialog.pm/join/#${newId("inv").slice(-22).padEnd(22, "x")}`;
+    g.public_name = req.name;
+    g.public_link = req.name ? `https://dialog.pm/@${req.name}` : null;
+    return clone(g);
+  },
+  async findPublicGroup() {
+    await latency();
+    return null;
   },
   async previewGroupInvite() {
     return fail("not_found", "Invite links are not available in the demo");
@@ -2582,6 +2603,8 @@ export const mockBackend: Backend = {
       created_at: Date.now(),
       invite_link: null,
       invite_approval: false,
+      public_name: null,
+      public_link: null,
       join_requests: 0,
     });
     addMessage(systemMessage(c.id, { type: "group_created", actor_name: "You", target_names: [], value: req.name }));

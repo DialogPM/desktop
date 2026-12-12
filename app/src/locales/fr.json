@@ -789,7 +789,7 @@
       "lock": "Verrouillage de l'application",
       "lockHint": "Demande votre mot de passe au démarrage de l'application.",
       "relock": {
-        "title": "Reverrouiller après un passage en arrière-plan",
+        "title": "Reverrouiller quand l'application n'est pas utilisée",
         "hint": "L'application demande toujours le mot de passe au démarrage. Choisissez si elle doit aussi se reverrouiller pendant qu'elle reste ouverte.",
         "start": "Uniquement au démarrage",
         "min1": "Après 1 minute",
@@ -797,9 +797,9 @@
         "hour1": "Après 1 heure",
         "again": {
           "start": "Elle reste déverrouillée jusqu'à ce que vous fermiez l'application.",
-          "min1": "Se reverrouille aussi après 1 minute en arrière-plan.",
-          "min5": "Se reverrouille aussi après 5 minutes en arrière-plan.",
-          "hour1": "Se reverrouille aussi après 1 heure en arrière-plan."
+          "min1": "Se reverrouille aussi après 1 minute sans activité.",
+          "min5": "Se reverrouille aussi après 5 minutes sans activité.",
+          "hour1": "Se reverrouille aussi après 1 heure sans activité."
         }
       },
       "online": "Statut en ligne",
@@ -1048,7 +1048,7 @@
   },
   "lock": {
     "enable": "Activer",
-    "enableHint": "Confirmez le mot de passe de votre compte. Il sera demandé au démarrage de l'application ; vous pouvez aussi choisir de la reverrouiller après un passage en arrière-plan.",
+    "enableHint": "Confirmez le mot de passe de votre compte. Il sera demandé au démarrage de l'application ; vous pouvez aussi choisir de la reverrouiller après un moment sans activité.",
     "enabled": "Le verrouillage de l'application est activé",
     "forgot": "Mot de passe oublié ? Se déconnecter",
     "lead": "Saisissez le mot de passe de votre compte pour continuer.",
@@ -1398,6 +1398,16 @@
     "emptyHint": "Ajoutez un message aux favoris pour le retrouver ici. Les favoris restent uniquement sur cet appareil et expirent après 7 jours."
   },
   "invite": {
+    "publicTitle": "Groupe public",
+    "publicHint": "Donnez un nom au groupe. Tout le monde le trouve avec @nom et le rejoint avec le lien ci-dessus.",
+    "publicName": "Nom public",
+    "publicMake": "Rendre le groupe public",
+    "publicOn": "Public : {{name}}",
+    "publicOnHint": "Toute personne qui cherche {{name}} trouve le groupe et peut le rejoindre. Si vous le rendez privé, le nom est libéré et le lien d'invitation reste.",
+    "publicOff": "Rendre le groupe privé",
+    "publicTaken": "Ce nom est déjà pris.",
+    "publicInvalid": "3 à 32 caractères : lettres, chiffres, _ ou ., en commençant par une lettre.",
+    "publicNotFound": "Il n'existe aucun groupe public nommé {{name}}.",
     "title": "Inviter via un lien",
     "hint": "Toute personne disposant du lien peut voir le nom et la description du groupe et le rejoindre (ou demander à le rejoindre). Le secret du lien n'atteint jamais le serveur.",
     "approval": "Approuver les nouveaux membres",
@@ -1427,7 +1437,7 @@
     "review": "Examiner",
     "joinTitle": "Rejoindre un groupe via un lien",
     "linkLabel": "Lien d'invitation",
-    "notALink": "Collez un lien qui commence par chatapp://join/",
+    "notALink": "Collez un lien qui commence par https://dialog.pm/join/",
     "needsApproval": "Un administrateur doit approuver votre demande.",
     "join": "Rejoindre le groupe",
     "askToJoin": "Demander à rejoindre",
@@ -2149,6 +2159,11 @@
     "server": "Clé fournie uniquement par le serveur, non vérifiée en personne."
   },
   "guard": {
+    "duressWhat": "Ce que supprime le mot de passe d'urgence",
+    "duressWhatLead": "Les comptes cachés sont toujours supprimés. Choisissez ce qui est supprimé dans le compte qui reste ouvert. Cela ne compte que si vous avez défini un mot de passe d'urgence.",
+    "duressSome": "Seulement les messages éphémères et à vue unique",
+    "duressEverything": "Toutes les conversations",
+    "duressEverythingHint": "Le compte s'ouvre vide. La suppression est définitive sur cet appareil ; vos autres appareils gardent leurs messages.",
     "title": "Protection sous la contrainte",
     "duress": "Mot de passe d'urgence",
     "duressHint": "Un second mot de passe qui ouvre l'app et supprime discrètement les comptes masqués. Il n'est jamais indiqué ici s'il est défini.",

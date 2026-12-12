@@ -1,4 +1,6 @@
-// Opening a username link (https://dialog.pm/@name, dialog://u/name) in the desktop app.
+// Opening a username link (https://dialog.pm/@name, dialog://u/name) or a group invite link
+// (https://dialog.pm/join/#secret, dialog://join/secret) in the desktop app. A name can also be
+// a public group's: its invite link is then opened.
 //
 // The link names an account of the official server only, so it is honoured only while signed
 // in to that server: elsewhere the same name is someone else. A link comes from outside the
@@ -16,11 +18,14 @@ import { useApp } from "../store/app";
 import { openBot } from "../features/bots/botActions";
 import { looksLikeBotName } from "../features/bots/botText";
 import { api, IS_TAURI } from "./api";
+import { openJoinLink } from "../features/groups/InviteDialogs";
 import { useAppLock } from "./appLock";
+import { INVITE_LINK_RE, isWebInviteLink } from "./inviteLinks";
 import { useSetup } from "./setup";
 import { USER_LINK_SERVER, userLinksAvailable, usernameOfLink } from "./userLinkParse";
 
-let pending: string | null = null;
+/** What waits to be opened: a username, or a group invite link. */
+let pending: { name: string } | { join: string } | null = null;
 let asking = false;
 
 function ready(): boolean {
@@ -50,7 +55,13 @@ async function open(name: string) {
   if (!found) {
     // Not a person: perhaps a bot. Opening it starts nothing: the bot's page asks for "Start".
     const bot = looksLikeBotName(name) ? await api.botFind({ username: name }).catch(() => null) : null;
-    if (bot) await openBot(bot.id);
+    if (bot) {
+      await openBot(bot.id);
+      return;
+    }
+    // Nor a bot: perhaps a public group. Its link opens the usual preview, which asks before joining.
+    const group = await api.findPublicGroup({ name }).catch(() => null);
+    if (group) openJoinLink(group.link);
     else warn(t("userLink.notFound", { name: at }));
     return;
   }
@@ -83,11 +94,15 @@ async function open(name: string) {
 
 async function drain() {
   if (!pending || asking || !ready()) return;
-  const name = pending;
+  const next = pending;
   pending = null;
   asking = true;
   try {
-    await open(name);
+    if ("name" in next) await open(next.name);
+    else if (isWebInviteLink(next.join) && !userLinksAvailable(useApp.getState().appState?.account?.server_url)) {
+      // A web link names a group of the official server only.
+      warn(i18n.t("userLink.otherServer", { server: new URL(USER_LINK_SERVER).host }));
+    } else openJoinLink(next.join); // The preview asks before joining.
   } finally {
     asking = false;
   }
@@ -95,9 +110,11 @@ async function drain() {
 
 /** A link the app was asked to open (also used by previews and tests). */
 export function takeUserLink(link: string) {
-  const name = usernameOfLink(link);
-  if (!name) return;
-  pending = name;
+  const join = INVITE_LINK_RE.exec(link.trim())?.[0];
+  const name = join ? null : usernameOfLink(link);
+  if (join) pending = { join };
+  else if (name) pending = { name };
+  else return;
   void drain();
 }
 

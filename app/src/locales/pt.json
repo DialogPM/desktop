@@ -789,7 +789,7 @@
       "lock": "Bloqueio do app",
       "lockHint": "Pede sua senha quando o app é iniciado.",
       "relock": {
-        "title": "Bloquear de novo depois que o app ficar em segundo plano",
+        "title": "Bloquear de novo quando o app não é usado",
         "hint": "O app sempre pede a senha ao ser iniciado. Escolha se ele também deve bloquear de novo enquanto continua aberto.",
         "start": "Somente ao iniciar o app",
         "min1": "Após 1 minuto",
@@ -797,9 +797,9 @@
         "hour1": "Após 1 hora",
         "again": {
           "start": "Ele fica desbloqueado até você fechar o app.",
-          "min1": "Também bloqueia de novo após 1 minuto em segundo plano.",
-          "min5": "Também bloqueia de novo após 5 minutos em segundo plano.",
-          "hour1": "Também bloqueia de novo após 1 hora em segundo plano."
+          "min1": "Também bloqueia de novo após 1 minuto sem atividade.",
+          "min5": "Também bloqueia de novo após 5 minutos sem atividade.",
+          "hour1": "Também bloqueia de novo após 1 hora sem atividade."
         }
       },
       "online": "Status online",
@@ -1048,7 +1048,7 @@
   },
   "lock": {
     "enable": "Ativar",
-    "enableHint": "Confirme a senha da sua conta. Ela será pedida quando o app for iniciado; você também pode escolher bloqueá-lo de novo depois que ficar em segundo plano.",
+    "enableHint": "Confirme a senha da sua conta. Ela será pedida quando o app for iniciado; você também pode escolher bloqueá-lo de novo após um tempo sem atividade.",
     "enabled": "O bloqueio do app está ativado",
     "forgot": "Esqueceu a senha? Sair da conta",
     "lead": "Digite a senha da sua conta para continuar.",
@@ -1398,6 +1398,16 @@
     "emptyHint": "Favorite uma mensagem para encontrá-la aqui. Os favoritos ficam só neste dispositivo e expiram após 7 dias."
   },
   "invite": {
+    "publicTitle": "Grupo público",
+    "publicHint": "Dê um nome ao grupo. Qualquer pessoa o encontra por @nome e entra com o link acima.",
+    "publicName": "Nome público",
+    "publicMake": "Tornar o grupo público",
+    "publicOn": "Público: {{name}}",
+    "publicOnHint": "Quem procurar {{name}} encontra o grupo e pode entrar. Se você o tornar privado, o nome fica livre e o link de convite permanece.",
+    "publicOff": "Tornar o grupo privado",
+    "publicTaken": "Este nome já está em uso.",
+    "publicInvalid": "De 3 a 32 caracteres: letras, dígitos, _ ou ., começando com uma letra.",
+    "publicNotFound": "Não existe nenhum grupo público chamado {{name}}.",
     "title": "Convidar por link",
     "hint": "Qualquer pessoa com o link pode ver o nome e a descrição do grupo e entrar (ou pedir para entrar). O segredo do link nunca chega ao servidor.",
     "approval": "Aprovar novos membros",
@@ -1427,7 +1437,7 @@
     "review": "Revisar",
     "joinTitle": "Entrar no grupo por link",
     "linkLabel": "Link de convite",
-    "notALink": "Cole um link que comece com chatapp://join/",
+    "notALink": "Cole um link que comece com https://dialog.pm/join/",
     "needsApproval": "Um admin precisa aprovar sua solicitação.",
     "join": "Entrar no grupo",
     "askToJoin": "Pedir para entrar",
@@ -2149,6 +2159,11 @@
     "server": "Chave apenas do servidor, não verificada pessoalmente."
   },
   "guard": {
+    "duressWhat": "O que a senha de emergência apaga",
+    "duressWhatLead": "As contas ocultas são sempre apagadas. Escolha o que é apagado da conta que fica aberta. Só importa se você definiu uma senha de emergência.",
+    "duressSome": "Apenas mensagens temporárias e de visualização única",
+    "duressEverything": "Todas as conversas",
+    "duressEverythingHint": "A conta abre vazia. A exclusão é definitiva neste dispositivo; seus outros dispositivos mantêm as mensagens.",
     "title": "Proteção sob pressão",
     "duress": "Senha de emergência",
     "duressHint": "Uma segunda senha que abre o app e apaga em silêncio as contas ocultas. Aqui nunca se mostra se há uma definida.",

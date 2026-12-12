@@ -5,6 +5,7 @@
 // is ever interpreted. Mobile has the WhatsApp-style rules (mobile/lib/util/rich_text.dart).
 
 import { safeLink, URL_RE } from "./format";
+import { INVITE_LINKS_RE } from "./inviteLinks";
 import type { Mention } from "./types";
 
 export type Seg =
@@ -18,7 +19,6 @@ export type Seg =
 // Mentions and links are replaced by private-use characters before parsing, so formatting
 // markers inside them (e.g. "_" in a URL) are left alone.
 const PH = 0xe000;
-const INVITE_RE = /chatapp:\/\/join\/[A-Za-z0-9_-]{22}(?![A-Za-z0-9_-])/g;
 const MAX_TOKENS = 6000;
 
 type Token = { seg: Seg; raw: string };
@@ -36,8 +36,8 @@ function protect(text: string, mentions: Mention[]): { s: string; tokens: Token[
     const raw = text.slice(m.start, end);
     ranges.push({ start: m.start, end, seg: { t: "mention", text: raw, accountId: m.account_id } });
   }
-  // Group invite links (chatapp://join/...) open the join dialog.
-  for (const m of text.matchAll(INVITE_RE)) {
+  // Group invite links (lib/inviteLinks.ts) open the join dialog.
+  for (const m of text.matchAll(INVITE_LINKS_RE)) {
     const start = m.index ?? 0;
     const end = start + m[0].length;
     if (ranges.some((r) => start < r.end && end > r.start)) continue;

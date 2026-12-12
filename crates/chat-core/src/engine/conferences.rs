@@ -208,7 +208,7 @@ impl Inner {
             recording: m.recording.clone(),
             mine: m.created_by == me,
             state: state_at(&m, now_ms()).to_string(),
-            link: if admin && g.invite_on { g.invite_secret.as_deref().map(super::invites::invite_link) } else { None },
+            link: if admin && g.invite_on { g.invite_secret.as_deref().map(|s| self.invite_link_of(s)) } else { None },
             member_count: g.members.len(),
             max_people: MAX_PEOPLE,
             can_record: may_record(&m, &me),

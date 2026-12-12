@@ -439,6 +439,10 @@ CREATE TRIGGER live_locations_message_gone AFTER DELETE ON messages
 BEGIN
     DELETE FROM live_locations WHERE message_id = OLD.id;
 END;
+"#, r#"
+-- 32: public groups (engine/invites.rs): the name (@name) under which the group's admins
+-- published its invite link, as the server reports it; NULL for a private group.
+ALTER TABLE groups ADD COLUMN public_name TEXT;
 "#];
 
 pub struct Db {

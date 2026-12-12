@@ -5,6 +5,9 @@
 //!   rows deleted with secure_delete, the write-ahead log folded in, vault copies deleted).
 //!   Run by the emergency password and by the wipe after wrong passwords on the account that
 //!   stays open. Nothing is sent to anyone: the other side keeps its copy until its own timer.
+//! - [`Inner::purge_all_history`]: every conversation of the account is deleted from this
+//!   device the same way; the account stays, empty. Run by the emergency password when the
+//!   user chose "also delete all conversations".
 //! - The hidden-account close policy: when an open hidden account goes back to the start
 //!   screen by itself (the apps apply it; kept in the account's own encrypted database, so the
 //!   disk says nothing about it while the account is closed). Not synced to other devices.
@@ -69,5 +72,46 @@ impl Inner {
             log::warn!("wal checkpoint after the purge: {e}");
         }
         Ok(ids.len())
+    }
+
+    /// Deletes every conversation of this account from this device now: all messages and
+    /// their files (as [`Inner::purge_ephemeral_messages`] deletes them), the chats themselves
+    /// and the drafts. Groups we are still a member of stay, empty (see
+    /// [`Inner::delete_conversation`]); contacts, keys and settings are kept, so the account
+    /// opens and works, with nothing in it. Run by the emergency password when the user chose
+    /// so (crate::guard, `duress_all`). Nothing is sent to anyone, and the account's other
+    /// devices keep their copies. Returns how many conversations were emptied.
+    pub fn purge_all_history(&self) -> Result<usize> {
+        if self.locked.get() {
+            return Ok(0);
+        }
+        let ids: Vec<String> = {
+            let db = self.db.borrow();
+            let mut st = db.conn.prepare("SELECT id FROM conversations")?;
+            let rows = st.query_map([], |r| r.get(0))?;
+            rows.collect::<rusqlite::Result<_>>()?
+        };
+        for id in &ids {
+            // Errors are logged per conversation; the others still go.
+            if let Err(e) = self.delete_conversation(id) {
+                log::warn!("purge: a conversation could not be deleted: {e}");
+            }
+        }
+        // What is left of a kept group: no draft, and no message that slipped past.
+        let db = self.db.borrow();
+        if let Err(e) = db.conn.execute_batch("UPDATE conversations SET draft = NULL; DELETE FROM messages; PRAGMA wal_checkpoint(TRUNCATE);") {
+            log::warn!("purge: cleaning up after the conversations: {e}");
+        }
+        Ok(ids.len())
+    }
+
+    /// What the emergency password deletes in the account that stays open: everything
+    /// (`all`), or only the disappearing and view-once messages.
+    pub fn purge_for_guard(&self, all: bool) -> Result<usize> {
+        if all {
+            self.purge_all_history()
+        } else {
+            self.purge_ephemeral_messages()
+        }
     }
 }

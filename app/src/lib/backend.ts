@@ -45,6 +45,7 @@ import type {
   Recording,
   RecordingRule,
   InvitePreview,
+  PublicGroup,
   JoinRequest,
   JoinResult,
   LoginRequestInfo,
@@ -190,6 +191,8 @@ export const backend = {
   /** Sets or replaces the emergency password; `password` is the account password (proof). */
   guardSetDuress: (req: { password: string; duress: string }) => call<void>("guard_set_duress", req),
   guardClearDuress: (req: { password: string }) => call<void>("guard_clear_duress", req),
+  /** Whether the emergency password also deletes every conversation of the open account. */
+  guardSetDuressAll: (req: { password: string; all: boolean }) => call<GuardSettings>("guard_set_duress_all", req),
   guardSetAttempts: (req: { password: string; max_attempts: number; wipe: WipeScope }) => call<GuardSettings>("guard_set_attempts", req),
   /** When this account, if hidden, closes by itself (kept in its own encrypted data). */
   getHiddenClose: () => call<HiddenClose>("get_hidden_close"),
@@ -548,6 +551,10 @@ export const backend = {
   // group invite links
   setGroupInvite: (req: { conversation_id: string; enabled: boolean; approval?: boolean; reset?: boolean }) =>
     call<GroupInfo>("set_group_invite", req),
+  /** Makes the group public under `name` (null: private again). Admins. */
+  setGroupPublic: (req: { conversation_id: string; name: string | null }) => call<GroupInfo>("set_group_public", req),
+  /** The public group of that name, or null. */
+  findPublicGroup: (req: { name: string }) => call<PublicGroup | null>("find_public_group", req),
   previewGroupInvite: (req: { link: string }) => call<InvitePreview>("preview_group_invite", req),
   joinGroupByLink: (req: { link: string }) => call<JoinResult>("join_group_by_link", req),
   cancelJoinRequest: (req: { group_id: string }) => call<void>("cancel_join_request", req),

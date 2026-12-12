@@ -800,7 +800,7 @@
       "lock": "Blocare aplicație",
       "lockHint": "Cere parola când pornește aplicația.",
       "relock": {
-        "title": "Blochează din nou după ce aplicația a stat în fundal",
+        "title": "Blochează din nou când nu folosești aplicația",
         "hint": "Aplicația cere mereu parola când pornește. Alege dacă să se blocheze din nou și cât timp rulează.",
         "start": "Doar când pornește aplicația",
         "min1": "După 1 minut",
@@ -808,9 +808,9 @@
         "hour1": "După 1 oră",
         "again": {
           "start": "Rămâne deblocată până închizi aplicația.",
-          "min1": "Se blochează din nou după 1 minut în fundal.",
-          "min5": "Se blochează din nou după 5 minute în fundal.",
-          "hour1": "Se blochează din nou după 1 oră în fundal."
+          "min1": "Se blochează din nou după 1 minut fără activitate.",
+          "min5": "Se blochează din nou după 5 minute fără activitate.",
+          "hour1": "Se blochează din nou după 1 oră fără activitate."
         }
       },
       "online": "Stare online",
@@ -1063,7 +1063,7 @@
   },
   "lock": {
     "enable": "Activează",
-    "enableHint": "Confirmă parola contului. O vom cere când pornește aplicația; poți alege și să se blocheze din nou după ce a stat în fundal.",
+    "enableHint": "Confirmă parola contului. O vom cere când pornește aplicația; poți alege și să se blocheze din nou după un timp fără activitate.",
     "enabled": "Blocarea aplicației este activă",
     "forgot": "Ai uitat parola? Deconectează-te",
     "lead": "Introdu parola contului pentru a continua.",
@@ -1413,6 +1413,16 @@
     "emptyHint": "Marchează un mesaj cu stea ca să-l găsești aici. Stelele rămân doar pe acest dispozitiv și expiră după 7 zile."
   },
   "invite": {
+    "publicTitle": "Grup public",
+    "publicHint": "Dă-i grupului un nume. Oricine îl găsește după @nume și intră cu linkul de mai sus.",
+    "publicName": "Nume public",
+    "publicMake": "Fă grupul public",
+    "publicOn": "Public: {{name}}",
+    "publicOnHint": "Oricine caută {{name}} găsește grupul și poate intra. Dacă îl faci privat, numele se eliberează, iar linkul de invitație rămâne.",
+    "publicOff": "Fă grupul privat",
+    "publicTaken": "Numele acesta e luat.",
+    "publicInvalid": "3–32 de caractere: litere, cifre, _ sau ., începând cu o literă.",
+    "publicNotFound": "Nu există niciun grup public cu numele {{name}}.",
     "title": "Invitație prin link",
     "hint": "Oricine are linkul vede numele și descrierea grupului și poate intra (sau poate cere să intre). Secretul linkului nu ajunge niciodată pe server.",
     "approval": "Aprobă membrii noi",
@@ -1443,7 +1453,7 @@
     "review": "Vezi",
     "joinTitle": "Intră în grup prin link",
     "linkLabel": "Link de invitație",
-    "notALink": "Lipește un link care începe cu chatapp://join/",
+    "notALink": "Lipește un link care începe cu https://dialog.pm/join/",
     "needsApproval": "Un administrator trebuie să-ți aprobe cererea.",
     "join": "Intră în grup",
     "askToJoin": "Cere să intri",
@@ -2178,6 +2188,11 @@
     "server": "Cheie doar de la server, neverificată față în față."
   },
   "guard": {
+    "duressWhat": "Ce șterge parola de urgență",
+    "duressWhatLead": "Conturile ascunse se șterg întotdeauna. Alege ce se șterge din contul care rămâne deschis. Contează doar dacă ai setat o parolă de urgență.",
+    "duressSome": "Doar mesajele temporare și cu vizualizare unică",
+    "duressEverything": "Toate conversațiile",
+    "duressEverythingHint": "Contul se deschide gol. Ștergerea e definitivă pe acest dispozitiv; celelalte dispozitive ale tale își păstrează mesajele.",
     "title": "Protecție sub presiune",
     "duress": "Parolă de urgență",
     "duressHint": "O a doua parolă care deschide aplicația și șterge în liniște conturile ascunse. Aici nu se arată niciodată dacă e setată.",

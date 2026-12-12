@@ -616,6 +616,10 @@ impl Profiles {
                 let r: PasswordReq = parse(req)?;
                 self.clear_duress(&r.password).await.and_then(|_| done())
             }
+            "guard_set_duress_all" => {
+                let r: SetDuressAllReq = parse(req)?;
+                serde_json::to_value(self.set_duress_all(&r.password, r.all).await?).map_err(|e| err("internal", &e.to_string()))
+            }
             "guard_set_attempts" => {
                 let r: SetAttemptsReq = parse(req)?;
                 serde_json::to_value(self.set_attempts(&r.password, r.max_attempts, r.wipe).await?).map_err(|e| err("internal", &e.to_string()))
@@ -783,17 +787,18 @@ impl Profiles {
             }
             Err(e) if e.starts_with("invalid_password") => match self.finish_attempt(false, duress) {
                 Outcome::Duress => {
-                    self.destroy_sensitive(WipeScope::Hidden).await;
+                    let all = self.store.read(|r| r.guard.duress_all);
+                    self.destroy_sensitive(WipeScope::Hidden, all).await;
                     if let Some(entry) = entry.filter(|e| !e.hidden) {
                         if self.open_saved(entry).await {
-                            let _ = self.core().run(|i| async move { i.purge_ephemeral_messages().map(|_| ()) }).await;
+                            let _ = self.core().run(move |i| async move { i.purge_for_guard(all).map(|_| ()) }).await;
                             return Ok(());
                         }
                     }
                     Err(e)
                 }
                 Outcome::Wrong { wipe: Some(scope) } => {
-                    self.destroy_sensitive(scope).await;
+                    self.destroy_sensitive(scope, false).await;
                     Err(e)
                 }
                 _ => Err(e),
@@ -867,9 +872,9 @@ impl Profiles {
     /// Destroys the profiles of `scope` (crate::guard) with [`shred_profile`]: keys first,
     /// then the registry entry, then the files. The active profile, if it is one of them, is
     /// closed first (back to a blank profile, the start screen); otherwise its disappearing
-    /// and view-once messages are deleted. The switch lock is held. Returns whether the active
-    /// profile was closed.
-    async fn destroy_sensitive(&self, scope: WipeScope) -> bool {
+    /// and view-once messages are deleted (`all_history`: all of its conversations). The switch
+    /// lock is held. Returns whether the active profile was closed.
+    async fn destroy_sensitive(&self, scope: WipeScope, all_history: bool) -> bool {
         let active = self.current();
         let targets = self.store.read(|r| r.wipe_targets(scope));
         let closed = targets.iter().any(|(_, dir)| *dir == active.rel);
@@ -884,7 +889,7 @@ impl Profiles {
                 }
             }
         } else {
-            let _ = active.core.run(|i| async move { i.purge_ephemeral_messages().map(|_| ()) }).await;
+            let _ = active.core.run(move |i| async move { i.purge_for_guard(all_history).map(|_| ()) }).await;
         }
         for (id, rel) in &targets {
             // Keys first: if the app dies after this, the profile is already unreadable and
@@ -927,8 +932,11 @@ impl Profiles {
         };
         Ok(match self.finish_attempt(right, duress) {
             Outcome::Right => AppUnlock { unlocked: true, closed: false },
-            Outcome::Duress => AppUnlock { unlocked: true, closed: self.destroy_sensitive(WipeScope::Hidden).await },
-            Outcome::Wrong { wipe: Some(scope) } => AppUnlock { unlocked: false, closed: self.destroy_sensitive(scope).await },
+            Outcome::Duress => {
+                let all = self.store.read(|r| r.guard.duress_all);
+                AppUnlock { unlocked: true, closed: self.destroy_sensitive(WipeScope::Hidden, all).await }
+            }
+            Outcome::Wrong { wipe: Some(scope) } => AppUnlock { unlocked: false, closed: self.destroy_sensitive(scope, false).await },
             Outcome::Wrong { wipe: None } => AppUnlock { unlocked: false, closed: false },
         })
     }
@@ -950,6 +958,7 @@ impl Profiles {
             max_attempts: r.guard.max_attempts,
             wipe: r.guard.wipe,
             options: crate::guard::ATTEMPT_CHOICES.to_vec(),
+            duress_all: r.guard.duress_all,
         })
     }
 
@@ -995,6 +1004,21 @@ impl Profiles {
             true
         });
         Ok(())
+    }
+
+    /// Whether the emergency password also deletes every conversation of the account that
+    /// stays open (crate::guard, `duress_all`).
+    pub async fn set_duress_all(&self, password: &str, all: bool) -> Result<GuardSettings, String> {
+        self.require_password(password).await?;
+        {
+            let _guard = self.switching.lock().await;
+            self.store.update(|r| {
+                let was = r.guard.duress_all;
+                r.guard.duress_all = all;
+                was != all
+            });
+        }
+        Ok(self.guard_settings())
     }
 
     /// "Wipe after N wrong passwords" (0 = off) and what it destroys.
@@ -1318,6 +1342,12 @@ pub struct SetAttemptsReq {
     pub wipe: WipeScope,
 }
 
+#[derive(Deserialize)]
+pub struct SetDuressAllReq {
+    pub password: String,
+    pub all: bool,
+}
+
 /// Answer of [`Profiles::app_unlock`].
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct AppUnlock {
@@ -1333,6 +1363,8 @@ pub struct GuardSettings {
     pub max_attempts: u32,
     pub wipe: WipeScope,
     pub options: Vec<u32>,
+    /// The emergency password also deletes every conversation of the account that stays open.
+    pub duress_all: bool,
 }
 
 #[derive(Deserialize)]
@@ -1894,6 +1926,83 @@ mod tests {
         let _ = std::fs::remove_dir_all(&base);
     }
 
+    /// The emergency password typed for an account this device can open without its password
+    /// (its key is in memory): by default only its disappearing messages go; with "also delete
+    /// all conversations" (`duress_all`) every conversation goes and the account opens empty,
+    /// with its own data intact. The real password deletes nothing either way.
+    #[test]
+    fn emergency_password_can_delete_all_conversations() {
+        let base = temp_base("duress-all");
+        let profiles = Profiles::start(base.clone(), String::new(), "test".into(), Arc::new(NoEvents)).unwrap();
+        block_on(async {
+            let (id, rel, key) = add_locked(&profiles, "visible pass 1", false, 7).await;
+            set_duress(&profiles, "help 1234");
+            let fill = |profiles: &Profiles| {
+                let core = profiles.core();
+                async move {
+                    core.run(|i| async move {
+                        let db = i.db.borrow();
+                        db.conn.execute_batch(
+                            "DELETE FROM messages; DELETE FROM conversations;
+                             INSERT INTO conversations (id, kind, peer_account_id, created_at, updated_at, draft) VALUES ('a', 'direct', 'peer-a', 0, 0, 'a draft'), ('b', 'direct', 'peer-b', 0, 0, NULL);
+                             INSERT INTO messages (id, conversation_id, sender_account_id, outgoing, kind, body, status, sent_at, received_at, expires_in) VALUES
+                               ('m1', 'a', 'peer-a', 0, 'text', 'kept by default', 'received', 1, 1, 0),
+                               ('m2', 'a', 'peer-a', 0, 'text', 'disappearing', 'received', 2, 2, 60),
+                               ('m3', 'b', 'peer-b', 0, 'text', 'another chat', 'received', 3, 3, 0);",
+                        )?;
+                        Ok(())
+                    })
+                    .await
+                    .unwrap();
+                }
+            };
+            let counts = |profiles: &Profiles| {
+                let core = profiles.core();
+                async move {
+                    core.run(|i| async move {
+                        let db = i.db.borrow();
+                        let n = |sql: &str| db.conn.query_row(sql, [], |r| r.get::<_, i64>(0));
+                        Ok((n("SELECT COUNT(*) FROM messages")?, n("SELECT COUNT(*) FROM conversations")?))
+                    })
+                    .await
+                    .unwrap()
+                }
+            };
+            // Each round: the account is opened with its password and filled, the start screen
+            // comes back with its key still in memory, then `password` is typed for it.
+            let round = |password: &'static str| {
+                let (profiles, id, rel) = (&profiles, id.clone(), rel.clone());
+                async move {
+                    profiles.open(&id, "visible pass 1", false).await.unwrap();
+                    fill(profiles).await;
+                    profiles.close().await.unwrap();
+                    profiles.keys.lock().unwrap().insert(id.clone(), zeroize::Zeroizing::new(key));
+                    profiles.open(&id, password, false).await.unwrap();
+                    assert_eq!(profiles.current().rel, rel);
+                    assert_eq!(marker(profiles).await, Some(7), "the account itself is intact");
+                    let left = counts(profiles).await;
+                    profiles.close().await.unwrap();
+                    left
+                }
+            };
+            assert!(!profiles.guard_settings().duress_all, "off unless chosen");
+            assert_eq!(round("visible pass 1").await, (3, 2), "the real password deletes nothing");
+            assert_eq!(round("help 1234").await, (2, 2), "the disappearing message only");
+
+            // The choice is kept on disk, and says nothing about an emergency password being set.
+            profiles.store.update(|r| {
+                r.guard.duress_all = true;
+                true
+            });
+            assert!(Registry::load(&base).guard.duress_all);
+            assert!(profiles.guard_settings().duress_all);
+            assert_eq!(round("visible pass 1").await, (3, 2), "still nothing for the real password");
+            assert_eq!(round("help 1234").await, (0, 0), "every conversation is gone");
+            profiles.core().shutdown().await;
+        });
+        let _ = std::fs::remove_dir_all(&base);
+    }
+
     /// The wipe after N wrong passwords: counted on disk before each check (a restart of the
     /// app does not reset it), reset by a right password, and destroys the hidden profiles or
     /// every profile when the limit is reached.
@@ -1955,7 +2064,7 @@ mod tests {
         let profiles = Profiles::start(base.clone(), String::new(), "test".into(), Arc::new(NoEvents)).unwrap();
         block_on(async {
             let before = profiles.invoke("guard_get", Value::Null).await.unwrap();
-            assert_eq!(before, serde_json::json!({ "max_attempts": 0, "wipe": "hidden", "options": [0, 3, 5, 10, 20] }));
+            assert_eq!(before, serde_json::json!({ "max_attempts": 0, "wipe": "hidden", "options": [0, 3, 5, 10, 20], "duress_all": false }));
             set_duress(&profiles, "help 1234");
             assert_eq!(profiles.invoke("guard_get", Value::Null).await.unwrap(), before);
             // No account here: the password cannot be checked, nothing changes.
@@ -1963,6 +2072,8 @@ mod tests {
             assert!(!e.is_empty());
             assert!(profiles.invoke("guard_set_attempts", serde_json::json!({ "password": "x", "max_attempts": 4 })).await.unwrap_err().starts_with("invalid_input"));
             assert!(profiles.invoke("guard_set_duress", serde_json::json!({ "password": "x", "duress": "abc" })).await.unwrap_err().starts_with("invalid_input"));
+            assert!(!profiles.invoke("guard_set_duress_all", serde_json::json!({ "password": "x", "all": true })).await.unwrap_err().is_empty());
+            assert!(!Registry::load(&base).guard.duress_all);
             assert_eq!(Registry::load(&base).guard.max_attempts, 0);
             // Biometrics reset the count.
             profiles.store.update(|r| {

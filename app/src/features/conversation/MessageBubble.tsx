@@ -34,6 +34,7 @@ import { useMapInfo } from "./mapInfo";
 import { LiveLocationStatus } from "./LiveLocation";
 import { ViewOnceBody } from "./ViewOnceBubble";
 import { openJoinLink } from "../groups/InviteDialogs";
+import { isInviteLink } from "../../lib/inviteLinks";
 import { AssistantChips, AssistantLabel, AssistantNotice, AssistantSystemRow } from "../assistant/ConversationAssistant";
 import { isAssistantSystem } from "../assistant/logic";
 
@@ -60,7 +61,7 @@ function Segs({ segs, me }: { segs: Seg[]; me?: string }) {
                 onClick={(e) => {
                   e.preventDefault();
                   e.stopPropagation();
-                  if (g.href.startsWith("chatapp://join/")) openJoinLink(g.href);
+                  if (isInviteLink(g.href)) openJoinLink(g.href);
                   else void openExternal(g.href);
                 }}
               >

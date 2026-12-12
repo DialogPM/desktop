@@ -230,6 +230,17 @@ pub struct AliasReq {
 pub struct LinkReq {
     link: String,
 }
+#[derive(Deserialize)]
+pub struct SetPublicReq {
+    conversation_id: String,
+    /// The public name; null makes the group private again.
+    #[serde(default)]
+    name: Option<String>,
+}
+#[derive(Deserialize)]
+pub struct PublicNameReq {
+    name: String,
+}
 /// A contact link, and how the interface obtained it (engine/trust.rs): only a code read
 /// with the camera can make the contact verified.
 #[derive(Deserialize)]
@@ -698,6 +709,8 @@ rpc_table! {
     react(req: ReactReq) -> Message => |i| i.react(&req.message_id, req.emoji);
     pin_message(req: PinReq) -> Message => |i| i.pin_message(&req.message_id, req.seconds);
     set_group_invite(req: SetInviteRequest) -> GroupInfo => |i| i.set_group_invite(req).await;
+    set_group_public(req: SetPublicReq) -> GroupInfo => |i| i.set_group_public(&req.conversation_id, req.name).await;
+    find_public_group(req: PublicNameReq) -> Option<crate::engine::invites::PublicGroup> => |i| i.find_public_group(&req.name).await;
     preview_group_invite(req: LinkReq) -> InvitePreview => |i| i.preview_group_invite(&req.link).await;
     join_group_by_link(req: LinkReq) -> JoinResult => |i| i.join_group_by_link(&req.link).await;
     cancel_join_request(req: GroupIdReq) -> () => |i| i.cancel_join_request(&req.group_id).await;

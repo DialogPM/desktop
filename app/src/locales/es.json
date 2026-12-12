@@ -789,7 +789,7 @@
       "lock": "Bloqueo de la app",
       "lockHint": "Pide tu contraseña al iniciar la app.",
       "relock": {
-        "title": "Volver a bloquear tras estar la app en segundo plano",
+        "title": "Volver a bloquear cuando no se usa la app",
         "hint": "La app siempre pide la contraseña al iniciarse. Elige si también debe volver a bloquearse mientras sigue en ejecución.",
         "start": "Solo al iniciar la app",
         "min1": "Tras 1 minuto",
@@ -797,9 +797,9 @@
         "hour1": "Tras 1 hora",
         "again": {
           "start": "Permanece desbloqueada hasta que cierres la app.",
-          "min1": "También se vuelve a bloquear tras 1 minuto en segundo plano.",
-          "min5": "También se vuelve a bloquear tras 5 minutos en segundo plano.",
-          "hour1": "También se vuelve a bloquear tras 1 hora en segundo plano."
+          "min1": "También se vuelve a bloquear tras 1 minuto sin actividad.",
+          "min5": "También se vuelve a bloquear tras 5 minutos sin actividad.",
+          "hour1": "También se vuelve a bloquear tras 1 hora sin actividad."
         }
       },
       "online": "Estado en línea",
@@ -1048,7 +1048,7 @@
   },
   "lock": {
     "enable": "Activar",
-    "enableHint": "Confirma la contraseña de tu cuenta. Se pedirá al iniciar la app; también puedes elegir que vuelva a bloquearse tras estar en segundo plano.",
+    "enableHint": "Confirma la contraseña de tu cuenta. Se pedirá al iniciar la app; también puedes elegir que vuelva a bloquearse tras un tiempo sin actividad.",
     "enabled": "El bloqueo de la app está activado",
     "forgot": "¿Olvidaste la contraseña? Cierra sesión",
     "lead": "Introduce la contraseña de tu cuenta para continuar.",
@@ -1398,6 +1398,16 @@
     "emptyHint": "Destaca un mensaje para encontrarlo aquí. Los destacados solo se guardan en este dispositivo y caducan a los 7 días."
   },
   "invite": {
+    "publicTitle": "Grupo público",
+    "publicHint": "Ponle un nombre al grupo. Cualquiera lo encuentra por @nombre y entra con el enlace de arriba.",
+    "publicName": "Nombre público",
+    "publicMake": "Hacer público el grupo",
+    "publicOn": "Público: {{name}}",
+    "publicOnHint": "Quien busque {{name}} encuentra el grupo y puede entrar. Si lo haces privado, el nombre queda libre y el enlace de invitación se mantiene.",
+    "publicOff": "Hacer privado el grupo",
+    "publicTaken": "Este nombre ya está en uso.",
+    "publicInvalid": "De 3 a 32 caracteres: letras, cifras, _ o ., empezando por una letra.",
+    "publicNotFound": "No hay ningún grupo público llamado {{name}}.",
     "title": "Invitar mediante enlace",
     "hint": "Cualquiera con el enlace puede ver el nombre y la descripción del grupo y unirse (o pedir unirse). El secreto del enlace nunca llega al servidor.",
     "approval": "Aprobar nuevos miembros",
@@ -1427,7 +1437,7 @@
     "review": "Revisar",
     "joinTitle": "Unirse al grupo mediante enlace",
     "linkLabel": "Enlace de invitación",
-    "notALink": "Pega un enlace que empiece por chatapp://join/",
+    "notALink": "Pega un enlace que empiece por https://dialog.pm/join/",
     "needsApproval": "Un administrador debe aprobar tu solicitud.",
     "join": "Unirse al grupo",
     "askToJoin": "Pedir unirse",
@@ -2149,6 +2159,11 @@
     "server": "Clave solo del servidor, no verificada en persona."
   },
   "guard": {
+    "duressWhat": "Qué borra la contraseña de emergencia",
+    "duressWhatLead": "Las cuentas ocultas se borran siempre. Elige qué se borra de la cuenta que queda abierta. Solo importa si has definido una contraseña de emergencia.",
+    "duressSome": "Solo los mensajes temporales y de una sola vista",
+    "duressEverything": "Todas las conversaciones",
+    "duressEverythingHint": "La cuenta se abre vacía. El borrado es definitivo en este dispositivo; tus otros dispositivos conservan sus mensajes.",
     "title": "Protección bajo presión",
     "duress": "Contraseña de emergencia",
     "duressHint": "Una segunda contraseña que abre la app y borra en silencio las cuentas ocultas. Aquí nunca se muestra si hay una configurada.",

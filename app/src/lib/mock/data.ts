@@ -255,6 +255,8 @@ export function buildDb(): MockDb {
       created_at: now - opts.createdAgo,
       invite_link: null,
       invite_approval: false,
+      public_name: null,
+      public_link: null,
       join_requests: 0,
     });
     return conv;

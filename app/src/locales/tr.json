@@ -789,7 +789,7 @@
       "lock": "Uygulama kilidi",
       "lockHint": "Uygulama başlarken parolanızı ister.",
       "relock": {
-        "title": "Uygulama arka planda kaldıktan sonra tekrar kilitle",
+        "title": "Uygulama kullanılmadığında tekrar kilitle",
         "hint": "Uygulama başlarken her zaman parola ister. Çalışmaya devam ederken de tekrar kilitlenip kilitlenmeyeceğini seçin.",
         "start": "Yalnızca uygulama başlarken",
         "min1": "1 dakika sonra",
@@ -797,9 +797,9 @@
         "hour1": "1 saat sonra",
         "again": {
           "start": "Uygulamayı kapatana kadar kilidi açık kalır.",
-          "min1": "Arka planda 1 dakika kaldıktan sonra da tekrar kilitlenir.",
-          "min5": "Arka planda 5 dakika kaldıktan sonra da tekrar kilitlenir.",
-          "hour1": "Arka planda 1 saat kaldıktan sonra da tekrar kilitlenir."
+          "min1": "1 dakika işlem yapılmadığında da tekrar kilitlenir.",
+          "min5": "5 dakika işlem yapılmadığında da tekrar kilitlenir.",
+          "hour1": "1 saat işlem yapılmadığında da tekrar kilitlenir."
         }
       },
       "online": "Çevrimiçi durumu",
@@ -1048,7 +1048,7 @@
   },
   "lock": {
     "enable": "Aç",
-    "enableHint": "Hesap parolanızı onaylayın. Uygulama başlarken sorulacak; arka planda kaldıktan sonra tekrar kilitlenmesini de seçebilirsiniz.",
+    "enableHint": "Hesap parolanızı onaylayın. Uygulama başlarken sorulacak; bir süre işlem yapılmadığında tekrar kilitlenmesini de seçebilirsiniz.",
     "enabled": "Uygulama kilidi açık",
     "forgot": "Parolayı mı unuttunuz? Çıkış yapın",
     "lead": "Devam etmek için hesap parolanızı girin.",
@@ -1398,6 +1398,16 @@
     "emptyHint": "Bir mesajı burada bulmak için yıldızlayın. Yıldızlar yalnızca bu cihazda kalır ve 7 gün sonra sona erer."
   },
   "invite": {
+    "publicTitle": "Herkese açık grup",
+    "publicHint": "Gruba bir ad verin. Herkes onu @ad ile bulur ve yukarıdaki bağlantıyla katılır.",
+    "publicName": "Herkese açık ad",
+    "publicMake": "Grubu herkese açık yap",
+    "publicOn": "Herkese açık: {{name}}",
+    "publicOnHint": "{{name}} adını arayan herkes grubu bulur ve katılabilir. Grubu özel yaparsanız ad serbest kalır, davet bağlantısı durur.",
+    "publicOff": "Grubu özel yap",
+    "publicTaken": "Bu ad alınmış.",
+    "publicInvalid": "3–32 karakter: harf, rakam, _ veya ., bir harfle başlar.",
+    "publicNotFound": "{{name}} adında herkese açık bir grup yok.",
     "title": "Bağlantıyla davet et",
     "hint": "Bağlantıya sahip olan herkes grubun adını ve açıklamasını görebilir ve katılabilir (veya katılma isteği gönderebilir). Bağlantının gizli anahtarı asla sunucuya ulaşmaz.",
     "approval": "Yeni üyeleri onayla",
@@ -1427,7 +1437,7 @@
     "review": "İncele",
     "joinTitle": "Gruba bağlantıyla katıl",
     "linkLabel": "Davet bağlantısı",
-    "notALink": "chatapp://join/ ile başlayan bir bağlantı yapıştırın",
+    "notALink": "https://dialog.pm/join/ ile başlayan bir bağlantı yapıştırın",
     "needsApproval": "İsteğinizi bir yöneticinin onaylaması gerekir.",
     "join": "Gruba katıl",
     "askToJoin": "Katılma isteği gönder",
@@ -2149,6 +2159,11 @@
     "server": "Anahtar yalnızca sunucudan, yüz yüze doğrulanmadı."
   },
   "guard": {
+    "duressWhat": "Acil durum parolası neleri siler",
+    "duressWhatLead": "Gizli hesaplar her zaman silinir. Açık kalan hesaptan nelerin silineceğini seçin. Yalnızca bir acil durum parolası belirlediyseniz geçerlidir.",
+    "duressSome": "Yalnızca kaybolan ve tek seferlik mesajlar",
+    "duressEverything": "Tüm sohbetler",
+    "duressEverythingHint": "Hesap boş açılır. Silme bu cihazda kalıcıdır; diğer cihazlarınız mesajlarını korur.",
     "title": "Baskı altında koruma",
     "duress": "Acil durum parolası",
     "duressHint": "Uygulamayı açan ve gizli hesapları sessizce silen ikinci bir parola. Ayarlanıp ayarlanmadığı burada asla gösterilmez.",

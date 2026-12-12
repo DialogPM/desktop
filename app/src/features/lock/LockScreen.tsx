@@ -8,7 +8,7 @@ import { reloadAfterProfileSwitch } from "../../lib/profiles";
 import { errorText } from "../../store/actions";
 import { confirmLogout } from "../settings/logoutDialog";
 
-/** Full-screen lock shown when the app lock is enabled (app start, or back from background). */
+/** Full-screen lock shown when the app lock is enabled (app start, or after a while without activity). */
 export function LockScreen() {
   const { t } = useTranslation();
   const [password, setPassword] = useState("");

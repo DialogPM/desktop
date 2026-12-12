@@ -341,7 +341,15 @@ export function GroupInfoView({ conv, onView }: { conv: Conversation; onView: (v
             </span>
             <div className="flex1">
               <div className="row-title">{t("invite.title")}</div>
-              <div className="row-sub">{group.invite_link ? (group.invite_approval ? t("invite.onApproval") : t("invite.on")) : t("invite.off")}</div>
+              <div className="row-sub">
+                {group.public_name
+                  ? t("invite.publicOn", { name: `@${group.public_name}` })
+                  : group.invite_link
+                    ? group.invite_approval
+                      ? t("invite.onApproval")
+                      : t("invite.on")
+                    : t("invite.off")}
+              </div>
             </div>
           </button>
           {(group.invite_approval || group.join_requests > 0) && (

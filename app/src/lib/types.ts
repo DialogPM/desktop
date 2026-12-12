@@ -570,6 +570,10 @@ export interface GroupInfo {
   invite_link: string | null;
   /** Joining with the link needs an admin's approval. */
   invite_approval: boolean;
+  /** The name under which the group is public (anyone finds it by @name and joins); null for a private group. */
+  public_name: string | null;
+  /** The web address of a public group (https://dialog.pm/@name), on the official server. */
+  public_link: string | null;
   /** Pending join requests (admins only). */
   join_requests: number;
   /** Set when the group is a scheduled conference. */
@@ -640,6 +644,14 @@ export interface Recording {
   file_name: string;
   /** Sent to the conference's chat from this device. */
   sent: boolean;
+}
+
+/** A public group found by its name; its link opens the usual preview and join. */
+export interface PublicGroup {
+  name: string;
+  group_id: string;
+  member_count: number;
+  link: string;
 }
 
 export interface InvitePreview {
@@ -1031,6 +1043,8 @@ export interface GuardSettings {
   max_attempts: number;
   wipe: WipeScope;
   options: number[];
+  /** The emergency password also deletes every conversation of the account that stays open. */
+  duress_all: boolean;
 }
 
 /** Answer of the app lock (`app_lock_unlock`). `closed`: the open (hidden) account was

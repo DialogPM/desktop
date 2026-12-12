@@ -422,6 +422,9 @@ pub struct GroupDto {
     /// Pending join requests (admins only, 0 for members).
     #[serde(default)]
     pub join_requests: i64,
+    /// The name under which the group is public (anyone finds and joins it), if any.
+    #[serde(default)]
+    pub public_name: Option<String>,
 }
 
 #[derive(Debug, Clone, Deserialize)]

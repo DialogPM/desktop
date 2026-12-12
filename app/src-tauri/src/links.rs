@@ -1,4 +1,5 @@
-//! Username links: `dialog://u/<name>` (what the web page of https://dialog.pm/@name opens) and
+//! Group invite links (`dialog://join/<secret>`, `https://dialog.pm/join/#<secret>`) take the
+//! same way as username links: `dialog://u/<name>` (what the web page of https://dialog.pm/@name opens) and
 //! the https address itself reach the app here and are handed to the UI
 //! (app/src/lib/userLinks.tsx), which parses them and asks the user before doing anything.
 //!
@@ -17,9 +18,10 @@ pub struct Links {
     listening: Mutex<bool>,
 }
 
-/// Only addresses that can be a username link leave this module (the UI checks them fully).
+/// Only addresses that can be a username link or a group invite link leave this module (the UI checks them fully).
 fn plausible(url: &str) -> bool {
-    url.len() <= 200 && (url.starts_with("dialog://u/") || url.starts_with("https://dialog.pm/@"))
+    url.len() <= 200
+        && (url.starts_with("dialog://u/") || url.starts_with("https://dialog.pm/@") || url.starts_with("dialog://join/") || url.starts_with("https://dialog.pm/join/#"))
 }
 
 /// A link the system asked the app to open.
@@ -55,6 +57,8 @@ mod tests {
     fn only_username_links_are_passed_on() {
         assert!(plausible("dialog://u/maria"));
         assert!(plausible("https://dialog.pm/@maria"));
+        assert!(plausible("dialog://join/AAAAAAAAAAAAAAAAAAAAAA"));
+        assert!(plausible("https://dialog.pm/join/#AAAAAAAAAAAAAAAAAAAAAA"));
         for other in ["dialog://x/maria", "https://dialog.pm/", "https://evil.example/@maria", "file:///etc/passwd", "--flag", ""] {
             assert!(!plausible(other), "{other}");
         }

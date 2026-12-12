@@ -789,7 +789,7 @@
       "lock": "App-vergrendeling",
       "lockHint": "Vraagt om je wachtwoord wanneer de app start.",
       "relock": {
-        "title": "Opnieuw vergrendelen nadat de app op de achtergrond was",
+        "title": "Opnieuw vergrendelen wanneer de app niet wordt gebruikt",
         "hint": "De app vraagt bij het starten altijd om het wachtwoord. Kies of hij ook opnieuw moet vergrendelen terwijl hij actief blijft.",
         "start": "Alleen wanneer de app start",
         "min1": "Na 1 minuut",
@@ -797,9 +797,9 @@
         "hour1": "Na 1 uur",
         "again": {
           "start": "De app blijft ontgrendeld tot je hem sluit.",
-          "min1": "Vergrendelt ook opnieuw na 1 minuut op de achtergrond.",
-          "min5": "Vergrendelt ook opnieuw na 5 minuten op de achtergrond.",
-          "hour1": "Vergrendelt ook opnieuw na 1 uur op de achtergrond."
+          "min1": "Vergrendelt ook opnieuw na 1 minuut zonder activiteit.",
+          "min5": "Vergrendelt ook opnieuw na 5 minuten zonder activiteit.",
+          "hour1": "Vergrendelt ook opnieuw na 1 uur zonder activiteit."
         }
       },
       "online": "Onlinestatus",
@@ -1048,7 +1048,7 @@
   },
   "lock": {
     "enable": "Inschakelen",
-    "enableHint": "Bevestig je accountwachtwoord. Het wordt gevraagd wanneer de app start; je kunt er ook voor kiezen de app opnieuw te vergrendelen nadat hij op de achtergrond was.",
+    "enableHint": "Bevestig je accountwachtwoord. Het wordt gevraagd wanneer de app start; je kunt er ook voor kiezen de app opnieuw te vergrendelen na een tijd zonder activiteit.",
     "enabled": "App-vergrendeling staat aan",
     "forgot": "Wachtwoord vergeten? Uitloggen",
     "lead": "Voer je accountwachtwoord in om door te gaan.",
@@ -1398,6 +1398,16 @@
     "emptyHint": "Geef een bericht een ster om het hier terug te vinden. Sterren blijven alleen op dit apparaat en verlopen na 7 dagen."
   },
   "invite": {
+    "publicTitle": "Openbare groep",
+    "publicHint": "Geef de groep een naam. Iedereen vindt haar via @naam en doet mee met de link hierboven.",
+    "publicName": "Openbare naam",
+    "publicMake": "Groep openbaar maken",
+    "publicOn": "Openbaar: {{name}}",
+    "publicOnHint": "Wie {{name}} opzoekt, vindt de groep en kan meedoen. Maak je de groep privé, dan komt de naam vrij en blijft de uitnodigingslink bestaan.",
+    "publicOff": "Groep privé maken",
+    "publicTaken": "Deze naam is al in gebruik.",
+    "publicInvalid": "3–32 tekens: letters, cijfers, _ of ., beginnend met een letter.",
+    "publicNotFound": "Er is geen openbare groep met de naam {{name}}.",
     "title": "Uitnodigen via link",
     "hint": "Iedereen met de link kan de naam en beschrijving van de groep zien en lid worden (of vragen om lid te worden). Het geheim van de link bereikt de server nooit.",
     "approval": "Nieuwe leden goedkeuren",
@@ -1427,7 +1437,7 @@
     "review": "Bekijken",
     "joinTitle": "Lid worden van groep via link",
     "linkLabel": "Uitnodigingslink",
-    "notALink": "Plak een link die begint met chatapp://join/",
+    "notALink": "Plak een link die begint met https://dialog.pm/join/",
     "needsApproval": "Een beheerder moet je verzoek goedkeuren.",
     "join": "Lid worden",
     "askToJoin": "Vragen om lid te worden",
@@ -2149,6 +2159,11 @@
     "server": "Sleutel alleen van de server, niet persoonlijk geverifieerd."
   },
   "guard": {
+    "duressWhat": "Wat het noodwachtwoord verwijdert",
+    "duressWhatLead": "De verborgen accounts worden altijd verwijderd. Kies wat er wordt verwijderd uit het account dat open blijft. Dit telt alleen als je een noodwachtwoord hebt ingesteld.",
+    "duressSome": "Alleen verdwijnende en eenmalig te bekijken berichten",
+    "duressEverything": "Alle gesprekken",
+    "duressEverythingHint": "Het account opent leeg. Het verwijderen is definitief op dit apparaat; je andere apparaten houden hun berichten.",
     "title": "Bescherming onder druk",
     "duress": "Noodwachtwoord",
     "duressHint": "Een tweede wachtwoord dat de app opent en ongemerkt de verborgen accounts wist. Of er een is ingesteld, wordt hier nooit getoond.",

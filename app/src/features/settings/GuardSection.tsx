@@ -86,6 +86,68 @@ function EmergencyForm() {
   );
 }
 
+function DuressScopeForm({ current, onSaved }: { current: GuardSettings; onSaved: (g: GuardSettings) => void }) {
+  const { t } = useTranslation();
+  const [all, setAll] = useState(current.duress_all);
+  const [password, setPassword] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const submit = async () => {
+    setBusy(true);
+    setError(null);
+    try {
+      onSaved(await api.guardSetDuressAll({ password, all }));
+      modals.closeAll();
+      notifyOk(t("common.saved"));
+    } catch (e) {
+      setError(passwordError(e, t));
+    } finally {
+      setBusy(false);
+    }
+  };
+  const choices: { value: boolean; label: string; hint?: string }[] = [
+    { value: false, label: t("guard.duressSome") },
+    { value: true, label: t("guard.duressEverything"), hint: t("guard.duressEverythingHint") },
+  ];
+  return (
+    <form
+      style={{ display: "flex", flexDirection: "column", gap: 12 }}
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (password) void submit();
+      }}
+    >
+      <div className="hint" style={{ fontSize: 13.5 }}>
+        {t("guard.duressWhatLead")}
+      </div>
+      <div role="radiogroup">
+        {choices.map((o) => (
+          <button type="button" key={String(o.value)} className="option-row" role="radio" aria-checked={all === o.value} onClick={() => setAll(o.value)}>
+            <RadioDot on={all === o.value} />
+            <span style={{ display: "flex", flexDirection: "column", gap: 2, textAlign: "left" }}>
+              <span>{o.label}</span>
+              {o.hint && (
+                <span className="hint" style={{ fontSize: 12.5 }}>
+                  {o.hint}
+                </span>
+              )}
+            </span>
+          </button>
+        ))}
+      </div>
+      <PasswordField label={t("guard.accountPassword")} value={password} onChange={(e) => setPassword(e.currentTarget.value)} autoComplete="current-password" error={error} />
+      <div className="dialog-actions">
+        <button type="button" className="btn btn-secondary" onClick={() => modals.closeAll()}>
+          {t("common.cancel")}
+        </button>
+        <button type="submit" className={all ? "btn btn-danger" : "btn btn-primary"} disabled={!password || busy}>
+          {t("common.save")}
+        </button>
+      </div>
+    </form>
+  );
+}
+
 function AttemptsForm({ current, onSaved }: { current: GuardSettings; onSaved: (g: GuardSettings) => void }) {
   const { t } = useTranslation();
   const [max, setMax] = useState(current.max_attempts);
@@ -199,6 +261,7 @@ export function GuardPrivacy() {
       ? t("guard.attemptsOff")
       : `${t("guard.attemptsN", { count: guard.max_attempts })} · ${guard.wipe === "all" ? t("guard.scopeAll") : t("guard.scopeHidden")}`;
   const openEmergency = () => modals.open({ title: t("guard.duress"), size: 460, children: <EmergencyForm /> });
+  const openDuressScope = () => modals.open({ title: t("guard.duressWhat"), size: 460, children: <DuressScopeForm current={guard} onSaved={setGuard} /> });
   const openAttempts = () => modals.open({ title: t("guard.attempts"), size: 460, children: <AttemptsForm current={guard} onSaved={setGuard} /> });
   const openHiddenClose = () =>
     modals.open({
@@ -220,6 +283,7 @@ export function GuardPrivacy() {
       </div>
       <div className="list-card">
         <Row title={t("guard.duress")} sub={t("guard.duressHint")} onClick={openEmergency} />
+        <Row title={t("guard.duressWhat")} sub={guard.duress_all ? t("guard.duressEverything") : t("guard.duressSome")} onClick={openDuressScope} />
         <Row title={t("guard.attempts")} sub={attemptsSub} onClick={openAttempts} />
         {hidden && <Row title={t("guard.hiddenClose")} sub={t(`guard.hc.${policy}`)} onClick={openHiddenClose} />}
       </div>

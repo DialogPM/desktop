@@ -789,7 +789,7 @@
       "lock": "App-Sperre",
       "lockHint": "Fragt beim Start der App nach deinem Passwort.",
       "relock": {
-        "title": "Erneut sperren, nachdem die App im Hintergrund war",
+        "title": "Erneut sperren, wenn die App nicht benutzt wird",
         "hint": "Die App fragt beim Start immer nach dem Passwort. Wähle, ob sie sich auch während der Laufzeit erneut sperren soll.",
         "start": "Nur beim Start der App",
         "min1": "Nach 1 Minute",
@@ -797,9 +797,9 @@
         "hour1": "Nach 1 Stunde",
         "again": {
           "start": "Sie bleibt entsperrt, bis du die App schließt.",
-          "min1": "Sperrt sich außerdem nach 1 Minute im Hintergrund erneut.",
-          "min5": "Sperrt sich außerdem nach 5 Minuten im Hintergrund erneut.",
-          "hour1": "Sperrt sich außerdem nach 1 Stunde im Hintergrund erneut."
+          "min1": "Sperrt sich außerdem nach 1 Minute ohne Aktivität erneut.",
+          "min5": "Sperrt sich außerdem nach 5 Minuten ohne Aktivität erneut.",
+          "hour1": "Sperrt sich außerdem nach 1 Stunde ohne Aktivität erneut."
         }
       },
       "online": "Online-Status",
@@ -1048,7 +1048,7 @@
   },
   "lock": {
     "enable": "Aktivieren",
-    "enableHint": "Bestätige dein Kontopasswort. Es wird beim Start der App abgefragt; du kannst auch festlegen, dass die App sich erneut sperrt, nachdem sie im Hintergrund war.",
+    "enableHint": "Bestätige dein Kontopasswort. Es wird beim Start der App abgefragt; du kannst auch festlegen, dass die App sich nach einer Weile ohne Aktivität erneut sperrt.",
     "enabled": "App-Sperre ist aktiv",
     "forgot": "Passwort vergessen? Abmelden",
     "lead": "Gib dein Kontopasswort ein, um fortzufahren.",
@@ -1398,6 +1398,16 @@
     "emptyHint": "Markiere eine Nachricht mit einem Stern, um sie hier zu finden. Sterne bleiben nur auf diesem Gerät und laufen nach 7 Tagen ab."
   },
   "invite": {
+    "publicTitle": "Öffentliche Gruppe",
+    "publicHint": "Gib der Gruppe einen Namen. Jeder findet sie über @name und tritt mit dem Link oben bei.",
+    "publicName": "Öffentlicher Name",
+    "publicMake": "Gruppe öffentlich machen",
+    "publicOn": "Öffentlich: {{name}}",
+    "publicOnHint": "Wer nach {{name}} sucht, findet die Gruppe und kann beitreten. Machst du sie privat, wird der Name frei und der Einladungslink bleibt.",
+    "publicOff": "Gruppe privat machen",
+    "publicTaken": "Dieser Name ist vergeben.",
+    "publicInvalid": "3–32 Zeichen: Buchstaben, Ziffern, _ oder ., beginnend mit einem Buchstaben.",
+    "publicNotFound": "Es gibt keine öffentliche Gruppe mit dem Namen {{name}}.",
     "title": "Per Link einladen",
     "hint": "Jeder mit dem Link kann den Namen und die Beschreibung der Gruppe sehen und beitreten (oder den Beitritt anfragen). Das Geheimnis des Links erreicht nie den Server.",
     "approval": "Neue Mitglieder bestätigen",
@@ -1427,7 +1437,7 @@
     "review": "Prüfen",
     "joinTitle": "Gruppe per Link beitreten",
     "linkLabel": "Einladungslink",
-    "notALink": "Füge einen Link ein, der mit chatapp://join/ beginnt",
+    "notALink": "Füge einen Link ein, der mit https://dialog.pm/join/ beginnt",
     "needsApproval": "Ein Admin muss deine Anfrage bestätigen.",
     "join": "Gruppe beitreten",
     "askToJoin": "Beitritt anfragen",
@@ -2149,6 +2159,11 @@
     "server": "Schlüssel nur vom Server, nicht persönlich verifiziert."
   },
   "guard": {
+    "duressWhat": "Was das Notfallpasswort löscht",
+    "duressWhatLead": "Die versteckten Konten werden immer gelöscht. Wähle, was im Konto gelöscht wird, das geöffnet bleibt. Das zählt nur, wenn du ein Notfallpasswort festgelegt hast.",
+    "duressSome": "Nur selbstlöschende und einmalig sichtbare Nachrichten",
+    "duressEverything": "Alle Unterhaltungen",
+    "duressEverythingHint": "Das Konto öffnet sich leer. Die Löschung ist auf diesem Gerät endgültig; deine anderen Geräte behalten ihre Nachrichten.",
     "title": "Schutz unter Druck",
     "duress": "Notfall-Passwort",
     "duressHint": "Ein zweites Passwort, das die App öffnet und die verborgenen Konten unbemerkt löscht. Ob eines gesetzt ist, wird hier nie angezeigt.",

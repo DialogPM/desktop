@@ -778,7 +778,7 @@
       "lock": "Khóa ứng dụng",
       "lockHint": "Yêu cầu mật khẩu khi ứng dụng khởi động.",
       "relock": {
-        "title": "Khóa lại sau khi ứng dụng chạy nền",
+        "title": "Khóa lại khi không dùng ứng dụng",
         "hint": "Ứng dụng luôn yêu cầu mật khẩu khi khởi động. Chọn xem ứng dụng có khóa lại trong lúc vẫn đang chạy hay không.",
         "start": "Chỉ khi ứng dụng khởi động",
         "min1": "Sau 1 phút",
@@ -786,9 +786,9 @@
         "hour1": "Sau 1 giờ",
         "again": {
           "start": "Ứng dụng vẫn mở khóa cho đến khi bạn đóng.",
-          "min1": "Cũng khóa lại sau 1 phút chạy nền.",
-          "min5": "Cũng khóa lại sau 5 phút chạy nền.",
-          "hour1": "Cũng khóa lại sau 1 giờ chạy nền."
+          "min1": "Cũng khóa lại sau 1 phút không hoạt động.",
+          "min5": "Cũng khóa lại sau 5 phút không hoạt động.",
+          "hour1": "Cũng khóa lại sau 1 giờ không hoạt động."
         }
       },
       "online": "Trạng thái trực tuyến",
@@ -1033,7 +1033,7 @@
   },
   "lock": {
     "enable": "Bật",
-    "enableHint": "Xác nhận mật khẩu tài khoản của bạn. Mật khẩu sẽ được yêu cầu khi ứng dụng khởi động; bạn cũng có thể chọn khóa lại sau khi ứng dụng chạy nền.",
+    "enableHint": "Xác nhận mật khẩu tài khoản của bạn. Mật khẩu sẽ được yêu cầu khi ứng dụng khởi động; bạn cũng có thể chọn khóa lại sau một thời gian không hoạt động.",
     "enabled": "Khóa ứng dụng đang bật",
     "forgot": "Quên mật khẩu? Đăng xuất",
     "lead": "Nhập mật khẩu tài khoản để tiếp tục.",
@@ -1383,6 +1383,16 @@
     "emptyHint": "Gắn sao một tin nhắn để tìm lại ở đây. Dấu sao chỉ nằm trên thiết bị này và hết hạn sau 7 ngày."
   },
   "invite": {
+    "publicTitle": "Nhóm công khai",
+    "publicHint": "Đặt tên cho nhóm. Bất kỳ ai cũng tìm thấy nhóm qua @tên và tham gia bằng liên kết ở trên.",
+    "publicName": "Tên công khai",
+    "publicMake": "Đặt nhóm thành công khai",
+    "publicOn": "Công khai: {{name}}",
+    "publicOnHint": "Ai tìm {{name}} cũng thấy nhóm và có thể tham gia. Nếu bạn đặt nhóm thành riêng tư, tên được giải phóng và liên kết mời vẫn còn.",
+    "publicOff": "Đặt nhóm thành riêng tư",
+    "publicTaken": "Tên này đã có người dùng.",
+    "publicInvalid": "3–32 ký tự: chữ cái, chữ số, _ hoặc ., bắt đầu bằng chữ cái.",
+    "publicNotFound": "Không có nhóm công khai nào tên {{name}}.",
     "title": "Mời qua liên kết",
     "hint": "Bất kỳ ai có liên kết đều có thể xem tên và mô tả của nhóm và tham gia (hoặc xin tham gia). Phần bí mật của liên kết không bao giờ tới máy chủ.",
     "approval": "Phê duyệt thành viên mới",
@@ -1411,7 +1421,7 @@
     "review": "Xem",
     "joinTitle": "Tham gia nhóm qua liên kết",
     "linkLabel": "Liên kết mời",
-    "notALink": "Dán liên kết bắt đầu bằng chatapp://join/",
+    "notALink": "Dán liên kết bắt đầu bằng https://dialog.pm/join/",
     "needsApproval": "Quản trị viên phải phê duyệt yêu cầu của bạn.",
     "join": "Tham gia nhóm",
     "askToJoin": "Xin tham gia",
@@ -2120,6 +2130,11 @@
     "server": "Khóa chỉ từ máy chủ, chưa xác minh trực tiếp."
   },
   "guard": {
+    "duressWhat": "Mật khẩu khẩn cấp xóa những gì",
+    "duressWhatLead": "Các tài khoản ẩn luôn bị xóa. Chọn những gì bị xóa khỏi tài khoản vẫn mở. Chỉ có tác dụng nếu bạn đã đặt mật khẩu khẩn cấp.",
+    "duressSome": "Chỉ tin nhắn tự hủy và tin nhắn xem một lần",
+    "duressEverything": "Tất cả cuộc trò chuyện",
+    "duressEverythingHint": "Tài khoản mở ra trống rỗng. Việc xóa là vĩnh viễn trên thiết bị này; các thiết bị khác của bạn vẫn giữ tin nhắn.",
     "title": "Bảo vệ khi bị ép buộc",
     "duress": "Mật khẩu khẩn cấp",
     "duressHint": "Mật khẩu thứ hai mở ứng dụng và lặng lẽ xóa các tài khoản ẩn. Ở đây không bao giờ hiển thị việc nó đã được đặt hay chưa.",

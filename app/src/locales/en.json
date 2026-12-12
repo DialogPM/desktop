@@ -789,7 +789,7 @@
       "lock": "App lock",
       "lockHint": "Asks for your password when the app starts.",
       "relock": {
-        "title": "Lock again after the app was in the background",
+        "title": "Lock again when the app is not used",
         "hint": "The app always asks for the password when it starts. Choose whether it should also lock again while it keeps running.",
         "start": "Only when the app starts",
         "min1": "After 1 minute",
@@ -797,9 +797,9 @@
         "hour1": "After 1 hour",
         "again": {
           "start": "It stays unlocked until you close the app.",
-          "min1": "Also locks again after 1 minute in the background.",
-          "min5": "Also locks again after 5 minutes in the background.",
-          "hour1": "Also locks again after 1 hour in the background."
+          "min1": "Also locks again after 1 minute without activity.",
+          "min5": "Also locks again after 5 minutes without activity.",
+          "hour1": "Also locks again after 1 hour without activity."
         }
       },
       "online": "Online status",
@@ -1048,7 +1048,7 @@
   },
   "lock": {
     "enable": "Turn on",
-    "enableHint": "Confirm your account password. It will be asked when the app starts; you can also choose to lock it again after it was in the background.",
+    "enableHint": "Confirm your account password. It will be asked when the app starts; you can also choose to lock it again after a while without activity.",
     "enabled": "App lock is on",
     "forgot": "Forgot the password? Log out",
     "lead": "Enter your account password to continue.",
@@ -1398,6 +1398,16 @@
     "emptyHint": "Star a message to find it here. Stars stay on this device only and expire after 7 days."
   },
   "invite": {
+    "publicTitle": "Public group",
+    "publicHint": "Give the group a name. Anyone finds it by @name and joins with the link above.",
+    "publicName": "Public name",
+    "publicMake": "Make the group public",
+    "publicOn": "Public: {{name}}",
+    "publicOnHint": "Anyone who looks up {{name}} finds the group and can join. If you make it private, the name is released and the invite link stays.",
+    "publicOff": "Make the group private",
+    "publicTaken": "This name is taken.",
+    "publicInvalid": "3–32 characters: letters, digits, _ or ., starting with a letter.",
+    "publicNotFound": "There is no public group named {{name}}.",
     "title": "Invite via link",
     "hint": "Anyone with the link can see the group's name and description and join (or ask to join). The link's secret never reaches the server.",
     "approval": "Approve new members",
@@ -1427,7 +1437,7 @@
     "review": "Review",
     "joinTitle": "Join group via link",
     "linkLabel": "Invite link",
-    "notALink": "Paste a link that starts with chatapp://join/",
+    "notALink": "Paste a link that starts with https://dialog.pm/join/",
     "needsApproval": "An admin must approve your request.",
     "join": "Join group",
     "askToJoin": "Ask to join",
@@ -2149,6 +2159,11 @@
     "server": "Key from the server only, not verified in person."
   },
   "guard": {
+    "duressWhat": "What the emergency password deletes",
+    "duressWhatLead": "The hidden accounts are always deleted. Choose what is deleted from the account that stays open. It matters only if you have set an emergency password.",
+    "duressSome": "Only disappearing and view-once messages",
+    "duressEverything": "All conversations",
+    "duressEverythingHint": "The account opens empty. The deletion is final on this device; your other devices keep their messages.",
     "title": "Protection under pressure",
     "duress": "Emergency password",
     "duressHint": "A second password that opens the app and quietly deletes the hidden accounts. Whether one is set is never shown here.",

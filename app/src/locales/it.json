@@ -800,7 +800,7 @@
       "lock": "Blocco app",
       "lockHint": "Chiede la password all'avvio dell'app.",
       "relock": {
-        "title": "Blocca di nuovo dopo che l'app è rimasta in background",
+        "title": "Blocca di nuovo quando l'app non viene usata",
         "hint": "L'app chiede sempre la password all'avvio. Scegli se deve bloccarsi di nuovo anche mentre resta aperta.",
         "start": "Solo all'avvio dell'app",
         "min1": "Dopo 1 minuto",
@@ -808,9 +808,9 @@
         "hour1": "Dopo 1 ora",
         "again": {
           "start": "Resta sbloccata finché non chiudi l'app.",
-          "min1": "Si blocca di nuovo dopo 1 minuto in background.",
-          "min5": "Si blocca di nuovo dopo 5 minuti in background.",
-          "hour1": "Si blocca di nuovo dopo 1 ora in background."
+          "min1": "Si blocca di nuovo dopo 1 minuto senza attività.",
+          "min5": "Si blocca di nuovo dopo 5 minuti senza attività.",
+          "hour1": "Si blocca di nuovo dopo 1 ora senza attività."
         }
       },
       "online": "Stato online",
@@ -1060,7 +1060,7 @@
   },
   "lock": {
     "enable": "Attiva",
-    "enableHint": "Conferma la password dell'account. Verrà chiesta all'avvio dell'app; puoi anche scegliere di bloccarla di nuovo dopo che è rimasta in background.",
+    "enableHint": "Conferma la password dell'account. Verrà chiesta all'avvio dell'app; puoi anche scegliere di bloccarla di nuovo dopo un po' di tempo senza attività.",
     "enabled": "Blocco app attivo",
     "forgot": "Password dimenticata? Esci",
     "lead": "Inserisci la password dell'account per continuare.",
@@ -1410,6 +1410,16 @@
     "emptyHint": "Contrassegna un messaggio con la stella per trovarlo qui. Le stelle restano solo su questo dispositivo e scadono dopo 7 giorni."
   },
   "invite": {
+    "publicTitle": "Gruppo pubblico",
+    "publicHint": "Dai un nome al gruppo. Chiunque lo trova con @nome ed entra con il link qui sopra.",
+    "publicName": "Nome pubblico",
+    "publicMake": "Rendi pubblico il gruppo",
+    "publicOn": "Pubblico: {{name}}",
+    "publicOnHint": "Chi cerca {{name}} trova il gruppo e può entrare. Se lo rendi privato, il nome torna libero e il link di invito resta.",
+    "publicOff": "Rendi privato il gruppo",
+    "publicTaken": "Questo nome è già in uso.",
+    "publicInvalid": "Da 3 a 32 caratteri: lettere, cifre, _ o ., iniziando con una lettera.",
+    "publicNotFound": "Non esiste alcun gruppo pubblico chiamato {{name}}.",
     "title": "Invita tramite link",
     "hint": "Chiunque abbia il link vede il nome e la descrizione del gruppo e può entrare (o chiedere di entrare). Il segreto del link non arriva mai al server.",
     "approval": "Approva i nuovi membri",
@@ -1439,7 +1449,7 @@
     "review": "Vedi",
     "joinTitle": "Entra in un gruppo tramite link",
     "linkLabel": "Link d'invito",
-    "notALink": "Incolla un link che inizia con chatapp://join/",
+    "notALink": "Incolla un link che inizia con https://dialog.pm/join/",
     "needsApproval": "Un amministratore deve approvare la tua richiesta.",
     "join": "Entra nel gruppo",
     "askToJoin": "Chiedi di entrare",
@@ -2170,6 +2180,11 @@
     "server": "Chiave solo dal server, non verificata di persona."
   },
   "guard": {
+    "duressWhat": "Cosa elimina la password di emergenza",
+    "duressWhatLead": "Gli account nascosti vengono sempre eliminati. Scegli cosa viene eliminato dall'account che resta aperto. Conta solo se hai impostato una password di emergenza.",
+    "duressSome": "Solo i messaggi a scomparsa e visualizzabili una volta",
+    "duressEverything": "Tutte le conversazioni",
+    "duressEverythingHint": "L'account si apre vuoto. L'eliminazione è definitiva su questo dispositivo; gli altri tuoi dispositivi conservano i loro messaggi.",
     "title": "Protezione sotto pressione",
     "duress": "Password di emergenza",
     "duressHint": "Una seconda password che apre l'app e cancella in silenzio gli account nascosti. Qui non viene mai mostrato se è impostata.",

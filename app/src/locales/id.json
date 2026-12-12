@@ -778,7 +778,7 @@
       "lock": "Kunci aplikasi",
       "lockHint": "Meminta kata sandi Anda saat aplikasi dibuka.",
       "relock": {
-        "title": "Kunci lagi setelah aplikasi berada di latar belakang",
+        "title": "Kunci lagi saat aplikasi tidak digunakan",
         "hint": "Aplikasi selalu meminta kata sandi saat dibuka. Pilih apakah aplikasi juga harus terkunci lagi selama tetap berjalan.",
         "start": "Hanya saat aplikasi dibuka",
         "min1": "Setelah 1 menit",
@@ -786,9 +786,9 @@
         "hour1": "Setelah 1 jam",
         "again": {
           "start": "Tetap terbuka sampai Anda menutup aplikasi.",
-          "min1": "Juga terkunci lagi setelah 1 menit di latar belakang.",
-          "min5": "Juga terkunci lagi setelah 5 menit di latar belakang.",
-          "hour1": "Juga terkunci lagi setelah 1 jam di latar belakang."
+          "min1": "Juga terkunci lagi setelah 1 menit tanpa aktivitas.",
+          "min5": "Juga terkunci lagi setelah 5 menit tanpa aktivitas.",
+          "hour1": "Juga terkunci lagi setelah 1 jam tanpa aktivitas."
         }
       },
       "online": "Status online",
@@ -1033,7 +1033,7 @@
   },
   "lock": {
     "enable": "Aktifkan",
-    "enableHint": "Konfirmasi kata sandi akun Anda. Kata sandi akan diminta saat aplikasi dibuka; Anda juga dapat memilih untuk menguncinya lagi setelah berada di latar belakang.",
+    "enableHint": "Konfirmasi kata sandi akun Anda. Kata sandi akan diminta saat aplikasi dibuka; Anda juga dapat memilih untuk menguncinya lagi setelah beberapa waktu tanpa aktivitas.",
     "enabled": "Kunci aplikasi aktif",
     "forgot": "Lupa kata sandi? Keluar",
     "lead": "Masukkan kata sandi akun Anda untuk melanjutkan.",
@@ -1383,6 +1383,16 @@
     "emptyHint": "Bintangi pesan untuk menemukannya di sini. Bintang hanya tersimpan di perangkat ini dan kedaluwarsa setelah 7 hari."
   },
   "invite": {
+    "publicTitle": "Grup publik",
+    "publicHint": "Beri grup sebuah nama. Siapa pun dapat menemukannya lewat @nama dan bergabung dengan tautan di atas.",
+    "publicName": "Nama publik",
+    "publicMake": "Jadikan grup publik",
+    "publicOn": "Publik: {{name}}",
+    "publicOnHint": "Siapa pun yang mencari {{name}} menemukan grup ini dan dapat bergabung. Jika Anda menjadikannya privat, nama dilepas dan tautan undangan tetap ada.",
+    "publicOff": "Jadikan grup privat",
+    "publicTaken": "Nama ini sudah dipakai.",
+    "publicInvalid": "3–32 karakter: huruf, angka, _ atau ., diawali huruf.",
+    "publicNotFound": "Tidak ada grup publik bernama {{name}}.",
     "title": "Undang lewat tautan",
     "hint": "Siapa pun yang memiliki tautan dapat melihat nama dan deskripsi grup serta bergabung (atau meminta bergabung). Rahasia tautan tidak pernah sampai ke server.",
     "approval": "Setujui anggota baru",
@@ -1411,7 +1421,7 @@
     "review": "Tinjau",
     "joinTitle": "Gabung ke grup lewat tautan",
     "linkLabel": "Tautan undangan",
-    "notALink": "Tempel tautan yang diawali chatapp://join/",
+    "notALink": "Tempel tautan yang diawali https://dialog.pm/join/",
     "needsApproval": "Admin harus menyetujui permintaan Anda.",
     "join": "Gabung ke grup",
     "askToJoin": "Minta bergabung",
@@ -2120,6 +2130,11 @@
     "server": "Kunci hanya dari server, belum diverifikasi langsung."
   },
   "guard": {
+    "duressWhat": "Yang dihapus kata sandi darurat",
+    "duressWhatLead": "Akun tersembunyi selalu dihapus. Pilih apa yang dihapus dari akun yang tetap terbuka. Hanya berlaku jika Anda telah mengatur kata sandi darurat.",
+    "duressSome": "Hanya pesan sementara dan sekali lihat",
+    "duressEverything": "Semua percakapan",
+    "duressEverythingHint": "Akun terbuka dalam keadaan kosong. Penghapusan bersifat permanen di perangkat ini; perangkat Anda yang lain tetap menyimpan pesannya.",
     "title": "Perlindungan di bawah tekanan",
     "duress": "Kata sandi darurat",
     "duressHint": "Kata sandi kedua yang membuka aplikasi dan diam-diam menghapus akun tersembunyi. Di sini tidak pernah ditampilkan apakah sudah diatur.",

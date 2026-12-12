@@ -12,13 +12,12 @@ import { api, parseError } from "../../lib/api";
 import { formatConferenceTime, timeZoneLabel } from "../../lib/conference";
 import { formatListTime } from "../../lib/format";
 import { useLocale } from "../../lib/hooks";
+import { INVITE_LINK_RE, publicGroupName } from "../../lib/inviteLinks";
 import { copyText } from "../../lib/platform";
 import type { GroupBan, GroupInfo, InvitePreview, JoinRequest } from "../../lib/types";
 import { attempt, errorText, notifyError, notifyOk, openConversation, reloadConversations } from "../../store/actions";
 import { setApp, useApp } from "../../store/app";
 
-/** An invite link inside some text (links in messages, pasted text). */
-export const INVITE_LINK_RE = /chatapp:\/\/join\/[A-Za-z0-9_-]{22}/;
 
 function storeGroup(g: GroupInfo | undefined) {
   if (g) setApp((s) => ({ groups: { ...s.groups, [g.conversation_id]: g } }));
@@ -27,6 +26,79 @@ function storeGroup(g: GroupInfo | undefined) {
 // ---------------------------------------------------------------------------
 // admins: the link
 // ---------------------------------------------------------------------------
+
+/** Public group: the link under a name anyone can look up (chat-core engine/invites.rs). */
+function PublicGroupSection({ group }: { group: GroupInfo }) {
+  const { t } = useTranslation();
+  const [name, setName] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const set = async (value: string | null) => {
+    setBusy(true);
+    setError(null);
+    try {
+      storeGroup(await api.setGroupPublic({ conversation_id: group.conversation_id, name: value }));
+      setName("");
+    } catch (e) {
+      const err = parseError(e);
+      setError(err.code === "conflict" ? t("invite.publicTaken") : err.code === "invalid_input" ? t("invite.publicInvalid") : errorText(err));
+    }
+    setBusy(false);
+  };
+  const clean = name.trim().replace(/^@/, "").toLowerCase();
+  const valid = publicGroupName(`@${clean}`) !== null;
+  if (group.public_name) {
+    const shown = group.public_link ?? `@${group.public_name}`;
+    return (
+      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+        <div className="sub-label">{t("invite.publicTitle")}</div>
+        <div className="invite-link-box">
+          <span className="invite-link-text" data-testid="public-link">
+            {shown}
+          </span>
+          <button type="button" className="btn btn-secondary" onClick={() => void copyText(shown).then((ok) => ok && notifyOk(t("common.copied")))}>
+            <Icon name="copy" size={16} />
+            {t("common.copy")}
+          </button>
+        </div>
+        <div className="hint" style={{ fontSize: 13 }}>{t("invite.publicOnHint", { name: `@${group.public_name}` })}</div>
+        <div>
+          <button type="button" className="btn btn-secondary" disabled={busy} onClick={() => void set(null)}>
+            {t("invite.publicOff")}
+          </button>
+        </div>
+      </div>
+    );
+  }
+  return (
+    <form
+      style={{ display: "flex", flexDirection: "column", gap: 8 }}
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (valid && !busy) void set(clean);
+      }}
+    >
+      <div className="sub-label">{t("invite.publicTitle")}</div>
+      <div className="hint" style={{ fontSize: 13 }}>{t("invite.publicHint")}</div>
+      <TextField
+        label={t("invite.publicName")}
+        placeholder="@"
+        value={name}
+        mono
+        onChange={(e) => {
+          setName(e.currentTarget.value);
+          setError(null);
+        }}
+        error={error ?? (clean && !valid ? t("invite.publicInvalid") : undefined)}
+      />
+      <div>
+        <button type="submit" className="btn btn-secondary" disabled={!valid || busy}>
+          {t("invite.publicMake")}
+        </button>
+      </div>
+    </form>
+  );
+}
 
 function InviteLinkForm({ conversationId }: { conversationId: string }) {
   const { t } = useTranslation();
@@ -75,6 +147,7 @@ function InviteLinkForm({ conversationId }: { conversationId: string }) {
         disabled={busy}
         onToggle={() => void set({ enabled: true, approval: !group.invite_approval })}
       />
+      <PublicGroupSection group={group} />
       <div className="dialog-actions">
         <button
           type="button"
@@ -279,7 +352,33 @@ function JoinLinkForm({ initial }: { initial: string }) {
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [requested, setRequested] = useState(false);
-  const link = text.match(INVITE_LINK_RE)?.[0] ?? null;
+  // A link, or the name of a public group ("@name"), which leads to its link.
+  const typedLink = text.match(INVITE_LINK_RE)?.[0] ?? null;
+  const typedName = typedLink ? null : publicGroupName(text);
+  const [named, setNamed] = useState<{ name: string; link: string | null } | null>(null);
+  const link = typedLink ?? (named && named.name === typedName ? named.link : null);
+
+  useEffect(() => {
+    if (!typedName) return;
+    let alive = true;
+    const timer = window.setTimeout(() => {
+      api
+        .findPublicGroup({ name: typedName })
+        .then((g) => {
+          if (!alive) return;
+          setNamed({ name: typedName, link: g?.link ?? null });
+          if (!g) {
+            setPreview(null);
+            setError(t("invite.publicNotFound", { name: `@${typedName}` }));
+          }
+        })
+        .catch((e) => alive && setError(errorText(parseError(e))));
+    }, 400);
+    return () => {
+      alive = false;
+      window.clearTimeout(timer);
+    };
+  }, [typedName, t]);
 
   useEffect(() => {
     if (!link) return;
@@ -342,7 +441,7 @@ function JoinLinkForm({ initial }: { initial: string }) {
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
       <TextField
         label={t("invite.linkLabel")}
-        placeholder="chatapp://join/…"
+        placeholder="https://dialog.pm/join/#…  ·  @group"
         value={text}
         autoFocus={!initial}
         mono
@@ -350,7 +449,7 @@ function JoinLinkForm({ initial }: { initial: string }) {
           setText(e.currentTarget.value);
           setError(null);
         }}
-        error={text && !link ? t("invite.notALink") : (error ?? undefined)}
+        error={text && !link && !typedName ? t("invite.notALink") : (error ?? undefined)}
       />
       {shown && (
         <div className="invite-preview">
