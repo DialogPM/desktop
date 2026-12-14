@@ -144,6 +144,8 @@ export function systemText(s: SystemEvent, t: TFunction): string {
       return t("system.contactJoined", { actor });
     case "call":
       return callText(s.value, you, t);
+    case "file_transfer":
+      return t("transfer.title");
     case "group_call":
       return groupCallText(s.value, actor, you, t);
     case "identity_mismatch":

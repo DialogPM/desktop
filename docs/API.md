@@ -1182,6 +1182,109 @@ conversation, system event `call` with value `{"status", "duration_ms"}`), `get_
 event `call_signal`. An offer older than 60 s on arrival is recorded as a missed call instead
 of ringing.
 
+### Direct file transfers (client side, informative)
+
+Files of any size go from one device straight to the other over a WebRTC data channel
+(DTLS); the server takes no part beyond delivering the signaling as ordinary encrypted
+messages, and stores nothing about a transfer once those are delivered. Available on the
+desktop apps and on Android, in accepted one-to-one conversations only.
+
+The signaling reuses `Content::Call` with the transfer's id as `call_id` and `kind` one of:
+
+| kind | from | data | meaning |
+|---|---|---|---|
+| `file_offer` | sender, to every device of the peer | `{ "files": [{ "name", "size" }], "key" }` (1 to 200 files; `key`: base64 of 32 random bytes) | offers the files |
+| `file_accept` | receiver | — | this device takes the transfer |
+| `file_resume` | receiver | — | asks for a new connection, after one dropped or after either app was restarted; delivered only to a sender that is connected (not stored), and repeated by the receiver while its app is open |
+| `file_decline` | receiver | — | refused |
+| `file_sdp` | either | `{ "type": "offer" \| "answer", "sdp" }` | the connection; the sender offers |
+| `file_ice` | either | `{ "candidates": [...] }` | ICE candidates |
+| `file_done` | receiver | — | every file arrived whole |
+| `file_cancel` | either | — | stopped |
+
+Every kind but `file_offer` names the one device it is for (`target_device`); the one
+exception is the sender's `file_cancel` of an offer, which names none and goes to every device
+of the peer, so that an offer nobody took yet closes everywhere. An app that
+does not know these kinds drops them (they are not call signals to it). The cores enforce,
+when sending and when receiving: the conversation is accepted and the other account is not
+blocked; an answer or a connection signal is about a transfer this device has an open entry
+for, in the conversation with that account, and once a device of the peer took the transfer
+only that device is listened to; a session description holds exactly one section, a data
+channel (`UDP/DTLS/SCTP webrtc-datachannel`), with a SHA-256 fingerprint; **relay candidates
+are dropped**: a transfer never goes through the TURN relay (its bytes would cost the
+operator what attachments cost), so between two networks that cannot reach each other
+directly it fails, and the apps say so. While "calls only through the relay" is on
+(`relay_only`, section 16) nothing direct is offered, accepted or set up from that device
+unless its user agreed to this one transfer (`direct_ok` on the offer, or on the accept or
+resume): without it the commands answer `forbidden` with a message starting `relay_only`,
+and the apps ask on the spot instead of sending the person to the settings. The two devices learn
+each other's IP address, as in a call that is not relayed; the apps say this before the
+first transfer.
+
+Each side keeps the transfer as one entry of the conversation: a system message with id
+`sys-ft-<transfer id>`, event `file_transfer`, value
+`{ "id", "files", "status", "from_me", "device" }`, `status` one of `offered`, `active`,
+`done`, `declined`, `cancelled`, `failed` (the last four are final), `device` the other
+side's device once known. An accept of an offer that is over (taken back, failed) is
+answered with `file_cancel`.
+
+**A second layer under the channel.** DTLS agrees its keys with classic elliptic curves, so
+the channel alone would leave recorded traffic open to whoever breaks those later. The
+offer therefore carries a key for the transfer, which travels only inside the Signal
+messages (post-quantum key agreement) and is kept on the two devices apart from the entry
+(never in the conversation's history or its backup, and forgotten when the transfer is
+over; an offer without a key is dropped). Every piece of a file is a record sealed with it:
+`nonce (12 random bytes) || AES-256-GCM(file bytes) || tag (16)`, at most 65 536 bytes,
+where the associated data is `"dialog-file-transfer-v1" || 0x00 || transfer id || file index
+(u32, big-endian) || offset of the record's first byte in the file (u64, big-endian)`. A
+record is thus only good as the next piece of that file of that transfer: one that was
+changed, replayed, reordered or taken from elsewhere is refused and the transfer fails.
+Both sides also keep a SHA-256 of each file as it goes (below). Sealing, opening and
+hashing are done by the native side of each app (`chat_core::transfer_crypto` on the
+desktop, `TransferCipher.kt` on Android, held to one known record).
+
+**After a restart.** Each app has its core keep (in the account's encrypted database,
+`file_transfer_local_set`) what it needs to go on: the sender which files it offered, the
+receiver which folder it writes into. When the account connects, the app picks its open
+transfers up again (`file_transfers_resumable`): a sender waits for its receiver, a receiver
+sends `file_resume` until the sender answers with a new connection. A sender whose files
+changed or are gone ends the transfer with `file_cancel`.
+
+On the data channel (label `files`, ordered, reliable) the receiver leads, so that a
+transfer continues after an interruption from what is already on its disk (a file being
+received is `<name>.part` in the folder the user chose until it is whole):
+
+- text frames, JSON: receiver → sender
+  `{"t":"get","i":<file index>,"o":<offset>,"h":<fingerprint of the o bytes it holds>}`,
+  `{"t":"ack","n":<bytes of this file written>}`, `{"t":"done"}`; sender → receiver
+  `{"t":"end","i":<file index>,"h":<fingerprint of the whole file>}`,
+  `{"t":"redo","i":<file index>}`; either `{"t":"cancel"}`. Fingerprints are SHA-256 in
+  lowercase hex; offsets and counts are bytes of the file, not of the records;
+- binary frames, sender → receiver: the sealed records of the file asked for, in order,
+  one per frame. The sender never runs more than 32 MiB ahead of the last `ack`.
+
+Either side may say `{"t":"rate","r":<bytes per second>}` when the channel opens and whenever
+its person changes the choice: the speed it wants the transfer held to (0: no limit). The
+sender paces itself to the lower of the two limits; nothing enforces it on a sender that
+does not.
+
+Before it sends from an offset, the sender compares the receiver's fingerprint with that of
+the same first bytes of its own file; if they differ (a `.part` of some other file, or the
+file changed) it answers `redo` and the receiver starts that file over with
+`get` from 0. At `end` the receiver gives the file its name only if its own fingerprint of
+everything it wrote is the sender's; otherwise the file is removed and the transfer fails.
+
+Client commands (core): `file_transfer_offer` (`{ conversation_id, files }` →
+`{ transfer_id, message_id }`), `file_transfer_signal`
+(`{ account_id, transfer_id, kind, data, target_device }`), `file_transfer_status`
+(`{ transfer_id, status, device? }`: the app reports how the bytes went),
+`file_transfer_key` (`{ transfer_id }` → `{ key }`; the desktop shell asks for it itself and
+does not forward the command to its UI), `file_transfer_local_set`
+(`{ transfer_id, local? }`), `file_transfers_resumable`
+(→ `[{ conversation_id, account_id, entry, local }]`); event
+`file_transfer_signal` (`{ account_id, device_id, conversation_id, transfer_id, kind, data }`).
+Only `file_offer` and `file_accept` wake the other side with a push notification.
+
 ## 17. Sealed sender
 
 `GET /v1/info` includes `"sealed_sender_trust_root"`: the Curve25519 public key (libsignal

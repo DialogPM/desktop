@@ -13,6 +13,7 @@ mod media;
 mod picked;
 mod profiles;
 mod sounds;
+mod transfers;
 mod updater;
 
 use std::path::PathBuf;
@@ -297,6 +298,7 @@ pub fn run() {
             let data_dir = data_dir(app.handle())?;
             std::fs::create_dir_all(&data_dir)?;
             app.manage(picked::Picked::default());
+            app.manage(transfers::Transfers::default());
             app.manage(links::Links::default());
             {
                 use tauri_plugin_deep_link::DeepLinkExt;
@@ -348,9 +350,23 @@ pub fn run() {
             Ok(())
         })
         .invoke_handler(commands::handler())
+        // A direct file transfer stops when the app closes: ask before closing (transfers.rs).
+        .on_window_event(|window, event| {
+            if let tauri::WindowEvent::CloseRequested { api, .. } = event {
+                if window.app_handle().try_state::<transfers::Transfers>().is_some_and(|t| t.guard_close(window.app_handle())) {
+                    api.prevent_close();
+                }
+            }
+        })
         .build(context)
         .expect("error while building Dialog")
         .run(|app, event| {
+            if let tauri::RunEvent::ExitRequested { api, code, .. } = &event {
+                // `code` is set when the app itself decided to exit (after the user agreed).
+                if code.is_none() && app.try_state::<transfers::Transfers>().is_some_and(|t| t.guard_close(app)) {
+                    api.prevent_exit();
+                }
+            }
             if let tauri::RunEvent::Exit = event {
                 // Temporary mode: received files must not outlive the session (the in-memory
                 // tables go away with the process; startup wipes again after a crash).

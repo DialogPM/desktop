@@ -22,6 +22,7 @@ import { applyNotice, applyNoticesUnread, markNoticesRead, useNotices } from "./
 import { serverName } from "./selectors";
 import type { ConferenceReminder, Notice } from "../lib/types";
 import { handleCallSignal } from "./calls";
+import { handleTransferSignal, initTransfers, restoreTransfers } from "./transfers";
 import { handleGroupCall, handleGroupCallSignal } from "./groupCalls";
 import { applyAssistantSettings, applyAssistantState } from "../features/assistant/store";
 import { messageInView } from "../features/sessions/sessionLogic";
@@ -200,6 +201,8 @@ export function startEventBridge(): () => void {
     onEvent("connection", (connection) => {
       connectionEvents++;
       setApp({ connection });
+      // Transfers left open by a restart go on as soon as the account is connected.
+      if (connection === "online") void restoreTransfers();
     }),
     onEvent("contact_updated", upsertContact),
     onEvent("profile_updated", (profile) => setApp({ profile })),
@@ -226,6 +229,8 @@ export function startEventBridge(): () => void {
       }),
     ),
     onEvent("call_signal", (p) => void handleCallSignal(p)),
+    onEvent("file_transfer_signal", (p) => void handleTransferSignal(p)),
+    initTransfers(),
     onEvent("group_call", (p) => handleGroupCall(p)),
     onEvent("group_call_signal", (p) => void handleGroupCallSignal(p)),
     onEvent("conference_reminder", (p) => later(() => onConferenceReminder(p))),

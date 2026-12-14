@@ -30,6 +30,7 @@ import { isRequest } from "../conversation/requestActions";
 import { isEmptyChat } from "./emptyChat";
 import { dndUntilText, useDnd } from "../../lib/dnd";
 import { toggleDnd } from "../settings/dndDialog";
+import { TransferBar } from "../transfers/TransferBar";
 
 /** Left pane: the chat list, or the "new chat" / "new group" flows. */
 export function Sidebar() {
@@ -211,6 +212,7 @@ function ChatsPane() {
           />
         )}
       </div>
+      <TransferBar />
     </>
   );
 }

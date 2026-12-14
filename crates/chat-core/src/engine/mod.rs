@@ -16,6 +16,7 @@ mod calls;
 pub mod conferences;
 pub mod recordings;
 mod default_timer;
+pub mod file_transfers;
 mod dnd;
 mod group_calls;
 mod temporary;
@@ -115,6 +116,73 @@ pub struct Core {
     stopped: Arc<std::sync::Mutex<Option<oneshot::Receiver<()>>>>,
 }
 
+/// A process that exits while an engine thread is closing its database crashed now and then:
+/// the database library frees its memory in a step it registers to run at exit, on the main
+/// thread, while the engine thread is still using that memory to close the database (seen as
+/// a segmentation fault at the end of test programs whose tests had passed). This registers a
+/// step that runs before the library's (the last registered runs first; the library registers
+/// its own when the first database is opened, which has happened by then) and waits, for a
+/// few seconds at most, for the engines that are closing.
+#[cfg(not(target_arch = "wasm32"))]
+mod exit_guard {
+    use std::sync::atomic::{AtomicBool, Ordering};
+    use std::sync::{Arc, Mutex};
+
+    /// One engine thread: whether a handle to it is left, and whether it has closed its
+    /// database.
+    struct Engine {
+        handles: tokio::sync::mpsc::WeakUnboundedSender<super::Job>,
+        closing: Arc<AtomicBool>,
+        closed: Arc<AtomicBool>,
+    }
+
+    static ENGINES: Mutex<Vec<Engine>> = Mutex::new(Vec::new());
+
+    /// The engine's own marks: `closing` once it leaves its loop, `closed` once its database
+    /// is closed.
+    pub(super) struct Marks {
+        pub closing: Arc<AtomicBool>,
+        pub closed: Arc<AtomicBool>,
+    }
+
+    extern "C" {
+        fn atexit(step: extern "C" fn()) -> i32;
+    }
+
+    /// True while an engine is closing, or is about to because its last handle is gone.
+    fn any_closing() -> bool {
+        let Ok(engines) = ENGINES.lock() else { return false };
+        engines.iter().any(|e| {
+            !e.closed.load(Ordering::SeqCst) && (e.closing.load(Ordering::SeqCst) || e.handles.upgrade().is_none())
+        })
+    }
+
+    extern "C" fn wait_for_closing_engines() {
+        for _ in 0..500 {
+            if !any_closing() {
+                return;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(10));
+        }
+    }
+
+    /// Called on the engine thread once its database is open.
+    pub(super) fn register(handles: tokio::sync::mpsc::WeakUnboundedSender<super::Job>) -> Marks {
+        static ONCE: std::sync::Once = std::sync::Once::new();
+        // SAFETY: `atexit` is the C library's; the step is a plain function that reads a
+        // list behind a mutex and sleeps.
+        ONCE.call_once(|| unsafe {
+            atexit(wait_for_closing_engines);
+        });
+        let marks = Marks { closing: Arc::new(AtomicBool::new(false)), closed: Arc::new(AtomicBool::new(false)) };
+        if let Ok(mut engines) = ENGINES.lock() {
+            engines.retain(|e| !e.closed.load(Ordering::SeqCst));
+            engines.push(Engine { handles, closing: marks.closing.clone(), closed: marks.closed.clone() });
+        }
+        marks
+    }
+}
+
 impl Core {
     /// Starts the engine thread. Fails if the database cannot be opened. Without a secret
     /// store: "remember the password on this device" cannot be turned on.
@@ -160,6 +228,7 @@ impl Core {
         let (tx, mut rx) = mpsc::unbounded_channel::<Job>();
         let (ready_tx, ready_rx) = std::sync::mpsc::channel::<Result<()>>();
         let (stopped_tx, stopped_rx) = oneshot::channel::<()>();
+        let handles = tx.downgrade();
         std::thread::Builder::new()
             .name("chat-core".into())
             .spawn(move || {
@@ -171,15 +240,16 @@ impl Core {
                     }
                 };
                 let local = tokio::task::LocalSet::new();
-                local.block_on(&rt, async move {
+                let marks = local.block_on(&rt, async move {
                     let inner = match Inner::new(config, secrets) {
                         Ok(i) => Rc::new(i),
                         Err(e) => {
                             let _ = ready_tx.send(Err(e));
-                            return;
+                            return None;
                         }
                     };
                     let _ = ready_tx.send(Ok(()));
+                    let marks = exit_guard::register(handles);
                     if inner.session().is_ok() {
                         inner.clone().start_background();
                     }
@@ -194,11 +264,16 @@ impl Core {
                             _ = inner.shutdown.notified() => break,
                         }
                     }
+                    marks.closing.store(true, std::sync::atomic::Ordering::SeqCst);
                     inner.stop_background();
+                    Some(marks)
                 });
                 // Dropping the LocalSet drops the remaining tasks and with them the last
                 // references to `Inner` (and its database connection), before the runtime.
                 drop(local);
+                if let Some(marks) = marks {
+                    marks.closed.store(true, std::sync::atomic::Ordering::SeqCst);
+                }
                 // Bounded wait for blocking work still running (e.g. a password derivation).
                 rt.shutdown_timeout(std::time::Duration::from_secs(5));
                 let _ = stopped_tx.send(());

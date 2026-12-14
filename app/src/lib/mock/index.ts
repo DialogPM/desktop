@@ -2707,6 +2707,36 @@ export const mockBackend: Backend = {
   async getIceServers() {
     return { ice_servers: [], ttl: 0 };
   },
+  // Direct file transfers need a real peer: the mock only keeps the entry.
+  async fileTransferOffer(req) {
+    await latency();
+    const c = data().conversations.get(req.conversation_id) ?? fail("not_found", "Conversation not found");
+    if (c.kind !== "direct") fail("invalid_input", "direct transfers are for one-to-one chats");
+    const id = crypto.randomUUID();
+    const m = systemMessage(c.id, {
+      type: "file_transfer",
+      actor_name: "You",
+      target_names: [],
+      value: JSON.stringify({ id, files: req.files, status: "offered", from_me: true, device: null }),
+    });
+    m.id = `sys-ft-${id}`;
+    addMessage(m);
+    return { transfer_id: id, message_id: m.id };
+  },
+  async fileTransferSignal() {
+    await latency();
+  },
+  async fileTransferStatus(req) {
+    const id = `sys-ft-${req.transfer_id}`;
+    const m = [...data().messages.values()].flat().find((x) => x.id === id);
+    if (!m?.system?.value) return fail("not_found", "no such transfer");
+    const entry = JSON.parse(m.system.value) as { status: string; device: number | null };
+    if (entry.status !== "offered" && entry.status !== "active") return;
+    entry.status = req.status;
+    if (req.device != null) entry.device = req.device;
+    m.system = { ...m.system, value: JSON.stringify(entry) };
+    emitMessage(m);
+  },
   // Call ratings go nowhere in the mock.
   async callFeedback() {
     await latency();

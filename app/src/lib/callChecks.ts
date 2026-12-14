@@ -14,6 +14,8 @@ const MAX_SDP_MID = 32;
 const MAX_UFRAG = 256;
 const MAX_M_LINES = 2;
 const PROTO = "UDP/TLS/RTP/SAVPF";
+/** The one section of a direct file transfer (store/transfers.ts): a data channel. */
+const DATA_PROTO = "UDP/DTLS/SCTP";
 const ICE_OPTIONS = new Set(["trickle", "renomination", "ice2"]);
 const SETUP = new Set(["actpass", "active", "passive"]);
 
@@ -35,8 +37,24 @@ function sha256Fingerprint(v: string): string | null {
   return value.toUpperCase();
 }
 
-/** Whether a remote session description is one our clients would produce. */
+/** Whether a remote session description is one our clients would produce for a call. */
 export function validSdp(sdp: string): boolean {
+  return checkSdp(sdp, false);
+}
+
+/** The same for a direct file transfer: a single data channel section and no media. */
+export function validDataSdp(sdp: string): boolean {
+  return checkSdp(sdp, true);
+}
+
+/** Whether an ICE candidate line goes through a relay (a file transfer never does). */
+export function isRelayCandidate(candidate: string): boolean {
+  const t = candidate.split(" ");
+  const i = t.indexOf("typ");
+  return i < 0 || t[i + 1] === "relay";
+}
+
+function checkSdp(sdp: string, data: boolean): boolean {
   if (!sdp || byteLength(sdp) > MAX_SDP_BYTES) return false;
   const session: Section = { fingerprints: [], setup: false };
   const media: Section[] = [];
@@ -58,8 +76,11 @@ export function validSdp(sdp: string): boolean {
     if (type === "m") {
       const parts = value.split(" ");
       const port = Number(parts[1]);
-      if (parts.length < 4 || !/^\d+$/.test(parts[1]) || port > 65535 || parts[2] !== PROTO) return false;
-      if (parts[0] === "audio") audio++;
+      if (parts.length < 4 || !/^\d+$/.test(parts[1]) || port > 65535) return false;
+      if (data) {
+        if (parts[0] !== "application" || parts[2] !== DATA_PROTO || parts[3] !== "webrtc-datachannel" || media.length > 0) return false;
+      } else if (parts[2] !== PROTO) return false;
+      else if (parts[0] === "audio") audio++;
       else if (parts[0] === "video") video++;
       else return false;
       if (audio > 1 || video > 1) return false;
@@ -89,6 +110,8 @@ export function validSdp(sdp: string): boolean {
         if (++candidates > MAX_SDP_CANDIDATES) return false;
         break;
       case "sctp-port":
+        if (!data || !/^\d+$/.test(arg) || Number(arg) > 65535) return false;
+        break;
       case "sctpmap":
         return false;
     }

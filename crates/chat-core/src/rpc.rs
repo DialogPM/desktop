@@ -731,6 +731,13 @@ rpc_table! {
     call_signal(req: crate::engine::CallSignalRequest) -> () => |i| i.call_signal(req).await;
     record_call(req: crate::engine::RecordCallRequest) -> () => |i| i.record_call(req);
     get_ice_servers() -> Value => |i| i.get_ice_servers().await;
+    // Direct file transfers (engine/file_transfers.rs).
+    file_transfer_offer(req: crate::engine::file_transfers::TransferOfferRequest) -> crate::engine::file_transfers::TransferOffered => |i| i.file_transfer_offer(req).await;
+    file_transfer_signal(req: crate::engine::file_transfers::TransferSignalRequest) -> () => |i| i.file_transfer_signal(req).await;
+    file_transfer_status(req: crate::engine::file_transfers::TransferStatusRequest) -> () => |i| i.file_transfer_status(req);
+    file_transfer_key(req: crate::engine::file_transfers::TransferIdRequest) -> crate::engine::file_transfers::TransferKey => |i| i.file_transfer_key(req);
+    file_transfer_local_set(req: crate::engine::file_transfers::TransferLocalRequest) -> () => |i| i.file_transfer_local_set(req);
+    file_transfers_resumable() -> Vec<crate::engine::file_transfers::ResumableTransfer> => |i| i.file_transfers_resumable();
     call_feedback(req: crate::engine::CallFeedbackRequest) -> () => |i| i.send_call_feedback(req).await;
     // Group calls (engine/group_calls.rs).
     group_call_start(req: crate::engine::GroupCallStartRequest) -> crate::engine::GroupCallInfo => |i| i.group_call_start(req).await;

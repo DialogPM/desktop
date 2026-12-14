@@ -433,6 +433,13 @@ export const backend = {
   // --- voice calls (signaling only; media is WebRTC in the UI) ---
   callSignal: (req: CallSignalRequest) => call<void>("call_signal", req),
   recordCall: (req: RecordCallRequest) => call<void>("record_call", req),
+  // Direct file transfers (store/transfers.ts): signaling and the entry in the conversation.
+  fileTransferOffer: (req: { conversation_id: string; files: { name: string; size: number }[]; direct_ok?: boolean }) =>
+    call<{ transfer_id: string; message_id: string }>("file_transfer_offer", req),
+  fileTransferSignal: (req: { account_id: string; transfer_id: string; kind: FileTransferSignalKind; data?: unknown; target_device: number | null; direct_ok?: boolean }) =>
+    call<void>("file_transfer_signal", req),
+  fileTransferStatus: (req: { transfer_id: string; status: "offered" | "active" | "done" | "declined" | "cancelled" | "failed"; device?: number | null }) =>
+    call<void>("file_transfer_status", req),
   getIceServers: () => call<{ ice_servers: RTCIceServer[]; ttl: number }>("get_ice_servers"),
   /**
    * How a call was (store/callFeedback.ts): 1-5 stars and, for a low rating, what went wrong
@@ -648,6 +655,7 @@ export interface EventPayloads {
   logged_out: LoggedOutEvent;
   message_send_error: MessageSendErrorEvent;
   call_signal: CallSignalEvent;
+  file_transfer_signal: FileTransferSignalEvent;
   /** State of a group call (also its end: `ended`). */
   group_call: GroupCallInfo;
   group_call_signal: GroupCallSignalEvent;
@@ -781,6 +789,18 @@ export interface GroupCallSignalEvent {
   kind: GroupCallPairKind;
   data: Record<string, unknown> | null;
   relay: boolean;
+}
+
+export type FileTransferSignalKind = "file_accept" | "file_resume" | "file_decline" | "file_cancel" | "file_done" | "file_sdp" | "file_ice";
+
+/** A signal of a direct file transfer from the peer's device (`file_offer`: a new entry). */
+export interface FileTransferSignalEvent {
+  account_id: string;
+  device_id: number;
+  conversation_id: string;
+  transfer_id: string;
+  kind: FileTransferSignalKind | "file_offer";
+  data: Record<string, unknown> | null;
 }
 
 export interface CallSignalEvent {

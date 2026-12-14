@@ -1,6 +1,7 @@
 import { BotButtons } from "../bots/BotButtons";
 import { PromptCard } from "../prompts/PromptCard";
 import { PollCard } from "../polls/PollCard";
+import { TransferCard } from "../transfers/TransferCard";
 import { startCall } from "../../store/calls";
 import { startGroupCall } from "../../store/groupCalls";
 import { ContactCards } from "./ContactCards";
@@ -392,6 +393,7 @@ export const MessageRow = memo(function MessageRow({ id, first, group, selecting
         </div>
       );
     }
+    if (m.system.type === "file_transfer") return <TransferCard m={m} />;
     if (m.system.type === "call") {
       // Call history: tap to call back.
       const missed = m.system.actor_name !== "You" && !/"status":"answered"/.test(m.system.value ?? "");

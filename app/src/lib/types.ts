@@ -326,6 +326,8 @@ export type SystemEventType =
   | "identity_changed"
   | "contact_joined"
   | "call"
+  /** A direct file transfer; value: JSON of TransferEntry (lib/transferProtocol.ts). */
+  | "file_transfer"
   | "group_call"
   | "conference_cancelled"
   | "identity_mismatch"

@@ -1,0 +1,188 @@
+/* The entry of a direct file transfer in a conversation (TransferCard.tsx). The buttons are the
+   ones of the question cards (prompts.css). */
+
+.transfer-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 360px;
+  max-width: 100%;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--sys-bg);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.transfer-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--sys-fg);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.transfer-files {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.transfer-file {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 600;
+}
+
+.transfer-size,
+.transfer-numbers {
+  flex: none;
+  color: var(--sys-fg);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.transfer-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--sunk);
+  overflow: hidden;
+}
+
+.transfer-bar > div {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--accent);
+  transition: width 0.3s linear;
+}
+
+.transfer-numbers {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.transfer-status {
+  color: var(--sys-fg);
+  font-size: 12.5px;
+}
+
+.transfer-status[data-status="done"] {
+  color: var(--accent-text);
+  font-weight: 650;
+}
+
+.transfer-status[data-status="failed"] {
+  color: var(--danger);
+}
+
+.transfer-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.transfer-limit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--sys-fg);
+  font-size: 12px;
+}
+
+.transfer-limit select {
+  max-width: 60%;
+  padding: 3px 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--pane);
+  color: var(--ink);
+  font: inherit;
+}
+
+/* The running transfers under the conversation list (TransferBar.tsx). */
+
+.transfer-bar-list {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 40%;
+  overflow-y: auto;
+  padding: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.transfer-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 9px 11px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--sys-bg);
+  color: var(--ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.transfer-bar-row:hover {
+  filter: brightness(1.08);
+}
+
+.transfer-bar-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+/* Sending: the arrow points up. */
+.transfer-bar-row[data-direction="out"] .transfer-bar-icon svg {
+  transform: rotate(180deg);
+}
+
+.transfer-bar-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.transfer-bar-title {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.transfer-bar-status {
+  color: var(--sys-fg);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.transfer-bar-row .transfer-bar {
+  display: block;
+  height: 4px;
+}
+
+.transfer-bar-row .transfer-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--accent);
+  transition: width 0.3s linear;
+}

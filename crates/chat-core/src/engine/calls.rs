@@ -182,6 +182,10 @@ impl Inner {
     }
 
     pub(super) async fn handle_call_signal(&self, from: &str, device: u32, sent_at: i64, mut s: CallSignal) -> Result<()> {
+        // Direct file transfers travel as call signals of their own kinds (engine/file_transfers.rs).
+        if s.kind.starts_with("file_") {
+            return self.handle_file_signal(from, device, sent_at, s).await;
+        }
         let session = self.session()?;
         if s.target_device.is_some_and(|d| d != session.account.device_id) {
             return Ok(());

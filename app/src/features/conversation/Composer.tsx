@@ -1,3 +1,4 @@
+import { offerFiles, TRANSFERS_AVAILABLE } from "../../store/transfers";
 import { Popover, Tooltip } from "@mantine/core";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -364,6 +365,10 @@ export function Composer({ conv }: { conv: Conversation }) {
               actions={[
                 { key: "media", label: t("composer.photos"), icon: <Icon name="image" size={18} />, onClick: () => void attach("media") },
                 { key: "file", label: t("composer.document"), icon: <Icon name="file" size={18} />, onClick: () => void attach("files") },
+                // Files of any size, straight to the peer's device (store/transfers.ts).
+                ...(TRANSFERS_AVAILABLE && conv.kind === "direct" && !conv.bot
+                  ? [{ key: "transfer", label: t("transfer.menu"), icon: <Icon name="download" size={18} />, onClick: () => void offerFiles(conv.id) }]
+                  : []),
                 { key: "location", label: t("composer.location"), icon: <Icon name="mappin" size={18} />, onClick: () => setLocationOpen(true) },
                 { key: "contact", label: t("composer.contact"), icon: <Icon name="user" size={18} />, onClick: () => setContactsOpen(true) },
                 // Bots read text only.

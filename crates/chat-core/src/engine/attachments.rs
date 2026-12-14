@@ -29,7 +29,7 @@ fn safe_extension(file_name: &str, mime: &str) -> String {
 
 /// A file name from someone else: no path, no characters that are special in file systems,
 /// no invisible / bidi characters (which could make "x\u{202E}fdp.exe" look like "xexe.pdf").
-fn sanitize_file_name(name: &str) -> String {
+pub(super) fn sanitize_file_name(name: &str) -> String {
     let base = Path::new(name).file_name().and_then(|n| n.to_str()).unwrap_or("file");
     let cleaned: String = base
         .chars()

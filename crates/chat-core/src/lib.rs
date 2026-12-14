@@ -21,6 +21,7 @@ pub mod rpc;
 pub mod sanitize;
 pub mod secrets;
 pub mod store;
+pub mod transfer_crypto;
 pub mod util;
 pub mod voice_mask;
 

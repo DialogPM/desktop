@@ -802,7 +802,10 @@ impl Inner {
 /// Offers ring through their own call push, and a hangup still wakes the callee (a call that
 /// rang must stop, and a missed call is worth a notification); group "join" rings too.
 fn call_signal_without_push(content: &Content) -> bool {
-    const QUIET: &[&str] = &["answer", "ice", "ringing", "busy", "media", "reoffer", "renegotiate", "screen"];
+    // Of a direct file transfer (engine/file_transfers.rs) only the offer and its acceptance
+    // are worth waking a device for.
+    const QUIET: &[&str] =
+        &["answer", "ice", "ringing", "busy", "media", "reoffer", "renegotiate", "screen", "file_sdp", "file_ice", "file_done", "file_decline", "file_cancel", "file_resume"];
     match content {
         Content::Call(c) => QUIET.contains(&c.kind.strip_prefix("group_").unwrap_or(&c.kind)),
         _ => false,
