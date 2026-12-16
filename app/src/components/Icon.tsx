@@ -60,6 +60,9 @@ const ICONS = {
     "M17.7 6.3l1.4-1.4",
   ],
   devices: ["M4 5h13v9H4z", "M2 18h11", "M17 9h5v11h-5z"],
+  monitor: ["M3 4h18v12H3z", "M8 20h8", "M12 16v4"],
+  smartphone: ["M7 2h10v20H7z", "*M12 18h0"],
+  terminal: ["M4 17l6-5-6-5", "M12 19h8"],
   screen: ["M3 5h18v12H3z", "M8 21h8", "M12 17v4"],
   key: ["M8 15a4 4 0 1 0 0-8a4 4 0 0 0 0 8z", "M12 11h9", "M18 11v3", "M21 11v2"],
   palette: [

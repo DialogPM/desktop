@@ -85,7 +85,7 @@ export function TopBar({ steps }: { steps?: 0 | 1 | 2 }) {
         <Menu position="bottom-end" width={170}>
           <Menu.Target>
             <button type="button" className="square-btn" aria-label={t("settings.language.title")}>
-              {i18n.language.toUpperCase()}
+              {i18n.language.slice(0, 2).toUpperCase()}
             </button>
           </Menu.Target>
           <Menu.Dropdown>

@@ -813,6 +813,14 @@
       "unlinkBody": "Thiết bị sẽ bị đăng xuất và dữ liệu cục bộ của nó bị xóa.",
       "logout": "Đăng xuất",
       "activeNow": "đang hoạt động · liên kết ngày {{date}}",
+      "linked": "liên kết ngày {{date}}",
+      "type": {
+        "desktop": "Máy tính",
+        "android": "Android",
+        "ios": "iPhone / iPad",
+        "web": "Trình duyệt web",
+        "cli": "Dòng lệnh"
+      },
       "intro": "Thiết bị đã liên kết có thể gửi và nhận tin nhắn dưới danh nghĩa của bạn. Hãy hủy liên kết mọi phiên bạn không nhận ra.",
       "link": "Liên kết thiết bị",
       "inactiveWarning": "Không hoạt động {{days}} ngày: sẽ tự động bị hủy liên kết sau 30 ngày",
@@ -889,7 +897,18 @@
         "ko": "Tiếng Hàn",
         "bn": "Tiếng Bengal",
         "bg": "Tiếng Bulgaria",
-        "fi": "Tiếng Phần Lan"
+        "fi": "Tiếng Phần Lan",
+        "zh-Hant": "Tiếng Trung (Phồn thể)",
+        "ur": "Tiếng Urdu",
+        "ms": "Tiếng Mã Lai",
+        "cs": "Tiếng Séc",
+        "hr": "Tiếng Croatia",
+        "sq": "Tiếng Albania",
+        "uz": "Tiếng Uzbek",
+        "el": "Tiếng Hy Lạp",
+        "hu": "Tiếng Hungary",
+        "lv": "Tiếng Latvia",
+        "am": "Tiếng Amharic"
       }
     },
     "about": {

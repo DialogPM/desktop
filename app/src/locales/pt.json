@@ -825,6 +825,14 @@
       "unlinkBody": "O dispositivo será desconectado da conta e seus dados locais serão apagados.",
       "logout": "Sair",
       "activeNow": "ativo agora · conectado em {{date}}",
+      "linked": "conectado em {{date}}",
+      "type": {
+        "desktop": "Computador",
+        "android": "Android",
+        "ios": "iPhone / iPad",
+        "web": "Navegador web",
+        "cli": "Linha de comando"
+      },
       "intro": "Dispositivos conectados podem enviar e receber mensagens como você. Desconecte qualquer sessão que você não reconheça.",
       "link": "Conectar um dispositivo",
       "inactiveWarning": "Inativo há {{days}} dias: será desconectado automaticamente após 30 dias",
@@ -903,7 +911,18 @@
         "ko": "Coreano",
         "bn": "Bengali",
         "bg": "Búlgaro",
-        "fi": "Finlandês"
+        "fi": "Finlandês",
+        "zh-Hant": "Chinês (tradicional)",
+        "ur": "Urdu",
+        "ms": "Malaio",
+        "cs": "Tcheco",
+        "hr": "Croata",
+        "sq": "Albanês",
+        "uz": "Uzbeque",
+        "el": "Grego",
+        "hu": "Húngaro",
+        "lv": "Letão",
+        "am": "Amárico"
       }
     },
     "about": {

@@ -62,7 +62,7 @@ describe("texts of the new functions", () => {
   const at = (o: unknown, path: string) => path.split(".").reduce<unknown>((v, k) => (v as Record<string, unknown> | undefined)?.[k], o);
 
   it("exist in every language, with their placeholders", () => {
-    expect(files.length).toBe(23);
+    expect(files.length).toBe(34);
     const keys: [string, string?][] = [
       ["invite.publicTitle"],
       ["invite.publicHint"],

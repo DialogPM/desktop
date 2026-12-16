@@ -3,17 +3,25 @@ import { modals } from "@mantine/modals";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ToggleRow } from "../../components/Field";
-import { Icon } from "../../components/Icon";
+import { Icon, type IconName } from "../../components/Icon";
 import { api } from "../../lib/api";
 import { formatDateTime } from "../../lib/format";
 import { useLocale } from "../../lib/hooks";
-import type { DeviceInfo } from "../../lib/types";
+import type { DeviceInfo, Platform } from "../../lib/types";
 import { attempt, notifyError } from "../../store/actions";
 import { setApp, useApp } from "../../store/app";
 import { LinkDeviceModal } from "../devices/LinkDeviceModal";
 
 /** The server unlinks devices inactive for 30 days; warn a few days before. */
 const INACTIVE_WARNING_DAYS = 25;
+/** What kind of device a session is on: the clue that tells an unknown session from our own. */
+const PLATFORM_ICON: Record<Platform, IconName> = {
+  desktop: "monitor",
+  android: "smartphone",
+  ios: "smartphone",
+  web: "globe",
+  cli: "terminal",
+};
 const inactiveDays = (d: DeviceInfo) => Math.floor((Date.now() - d.last_seen_at) / 86_400_000);
 
 export function DevicesSection() {
@@ -85,7 +93,7 @@ export function DevicesSection() {
           devices.map((d) => (
             <div key={d.device_id} className="list-card-row">
               <span className="dev-icon">
-                <Icon name="devices" size={19} />
+                <Icon name={PLATFORM_ICON[d.platform] ?? "devices"} size={19} />
               </span>
               <div className="flex1">
                 {d.current && editing !== null ? (
@@ -116,10 +124,17 @@ export function DevicesSection() {
                   </div>
                 )}
                 <div className="list-card-sub" style={{ marginTop: 0 }}>
+                  {t(`settings.devices.type.${d.platform}`, { defaultValue: d.platform })}
+                  {" · "}
                   {d.current
                     ? t("settings.devices.activeNow", { date: formatDateTime(d.created_at, locale) })
-                    : t("settings.devices.lastActive", { date: formatDateTime(d.last_seen_at, locale) })}
+                    : t("settings.devices.linked", { date: formatDateTime(d.created_at, locale) })}
                 </div>
+                {!d.current && (
+                  <div className="list-card-sub" style={{ marginTop: 0 }}>
+                    {t("settings.devices.lastActive", { date: formatDateTime(d.last_seen_at, locale) })}
+                  </div>
+                )}
                 {!d.current && inactiveDays(d) >= INACTIVE_WARNING_DAYS && (
                   <div className="list-card-sub" style={{ marginTop: 0, color: "var(--danger)" }}>
                     {t("settings.devices.inactiveWarning", { days: inactiveDays(d) })}

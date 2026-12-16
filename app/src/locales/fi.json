@@ -825,6 +825,14 @@
       "unlinkBody": "Laite kirjataan ulos ja sen paikalliset tiedot pyyhitään.",
       "logout": "Kirjaudu ulos",
       "activeNow": "aktiivinen nyt · linkitetty {{date}}",
+      "linked": "linkitetty {{date}}",
+      "type": {
+        "desktop": "Tietokone",
+        "android": "Android",
+        "ios": "iPhone / iPad",
+        "web": "Verkkoselain",
+        "cli": "Komentorivi"
+      },
       "intro": "Linkitetyt laitteet voivat lähettää ja vastaanottaa viestejä sinun nimissäsi. Poista linkitys istunnoilta, joita et tunnista.",
       "link": "Linkitä laite",
       "inactiveWarning": "Ei aktiivinen {{days}} päivään: linkitys poistetaan automaattisesti 30 päivän jälkeen",
@@ -903,7 +911,18 @@
         "ko": "korea",
         "bn": "bengali",
         "bg": "bulgaria",
-        "fi": "suomi"
+        "fi": "suomi",
+        "zh-Hant": "kiina (perinteinen)",
+        "ur": "urdu",
+        "ms": "malaiji",
+        "cs": "tšekki",
+        "hr": "kroatia",
+        "sq": "albania",
+        "uz": "uzbekki",
+        "el": "kreikka",
+        "hu": "unkari",
+        "lv": "latvia",
+        "am": "amhara"
       }
     },
     "about": {

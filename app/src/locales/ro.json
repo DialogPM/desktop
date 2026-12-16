@@ -837,6 +837,14 @@
       "unlinkBody": "Dispozitivul va fi deconectat, iar datele sale locale vor fi șterse.",
       "logout": "Deconectare",
       "activeNow": "activ acum · conectat pe {{date}}",
+      "linked": "conectat pe {{date}}",
+      "type": {
+        "desktop": "Calculator",
+        "android": "Android",
+        "ios": "iPhone / iPad",
+        "web": "Browser web",
+        "cli": "Linie de comandă"
+      },
       "intro": "Dispozitivele conectate pot trimite și primi mesaje în numele tău. Deconectează orice sesiune pe care nu o recunoști.",
       "link": "Conectează un dispozitiv",
       "inactiveWarning": "Inactiv de {{days}} zile: va fi deconectat automat după 30 de zile",
@@ -917,7 +925,18 @@
         "ko": "Coreeană",
         "bn": "Bengaleză",
         "bg": "Bulgară",
-        "fi": "Finlandeză"
+        "fi": "Finlandeză",
+        "zh-Hant": "Chineză (tradițională)",
+        "ur": "Urdu",
+        "ms": "Malaeză",
+        "cs": "Cehă",
+        "hr": "Croată",
+        "sq": "Albaneză",
+        "uz": "Uzbecă",
+        "el": "Greacă",
+        "hu": "Maghiară",
+        "lv": "Letonă",
+        "am": "Amharică"
       }
     },
     "about": {

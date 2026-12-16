@@ -10,7 +10,7 @@ import { Icon } from "../../components/Icon";
 import { PaneHeader } from "../../components/PaneHeader";
 import { OfficialLine } from "../../components/OfficialLine";
 import { UserAvatar } from "../../components/UserAvatar";
-import i18n, { LANGUAGES, setLanguage, type LanguageCode } from "../../i18n";
+import i18n, { LANGUAGES, languageOfTag, setLanguage, type LanguageCode } from "../../i18n";
 import { api } from "../../lib/api";
 import { TEXT_SCALES, useAppearance, type Direction, type ThemePref } from "../../lib/appearance";
 import { findStyle, STYLE_SETS, STYLES, type StyleDef } from "../../styles/themes";
@@ -834,7 +834,7 @@ export function AppearanceSection({ extraStyles = true }: { extraStyles?: boolea
 // ---------------------------------------------------------------------------
 
 function systemLanguage(): string {
-  return (navigator.languages?.[0] ?? navigator.language ?? "en").slice(0, 2).toLowerCase();
+  return languageOfTag(navigator.languages?.[0] ?? navigator.language ?? "en");
 }
 
 function LanguageSection() {

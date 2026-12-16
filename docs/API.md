@@ -1241,7 +1241,8 @@ record is thus only good as the next piece of that file of that transfer: one th
 changed, replayed, reordered or taken from elsewhere is refused and the transfer fails.
 Both sides also keep a SHA-256 of each file as it goes (below). Sealing, opening and
 hashing are done by the native side of each app (`chat_core::transfer_crypto` on the
-desktop, `TransferCipher.kt` on Android, held to one known record).
+desktop, `TransferCipher.kt` on Android, `TransferCipher.swift` on iOS, held to one known
+record).
 
 **After a restart.** Each app has its core keep (in the account's encrypted database,
 `file_transfer_local_set`) what it needs to go on: the sender which files it offered, the

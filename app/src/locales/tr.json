@@ -825,6 +825,14 @@
       "unlinkBody": "Cihazın oturumu kapatılacak ve yerel verileri silinecek.",
       "logout": "Çıkış yap",
       "activeNow": "şu anda etkin · {{date}} tarihinde bağlandı",
+      "linked": "{{date}} tarihinde bağlandı",
+      "type": {
+        "desktop": "Bilgisayar",
+        "android": "Android",
+        "ios": "iPhone / iPad",
+        "web": "Web tarayıcısı",
+        "cli": "Komut satırı"
+      },
       "intro": "Bağlı cihazlar sizin adınıza mesaj gönderip alabilir. Tanımadığınız oturumların bağlantısını kaldırın.",
       "link": "Cihaz bağla",
       "inactiveWarning": "{{days}} gündür etkin değil: 30 gün sonra bağlantısı otomatik olarak kaldırılacak",
@@ -903,7 +911,18 @@
         "ko": "Korece",
         "bn": "Bengalce",
         "bg": "Bulgarca",
-        "fi": "Fince"
+        "fi": "Fince",
+        "zh-Hant": "Çince (Geleneksel)",
+        "ur": "Urduca",
+        "ms": "Malayca",
+        "cs": "Çekçe",
+        "hr": "Hırvatça",
+        "sq": "Arnavutça",
+        "uz": "Özbekçe",
+        "el": "Yunanca",
+        "hu": "Macarca",
+        "lv": "Letonca",
+        "am": "Amharca"
       }
     },
     "about": {

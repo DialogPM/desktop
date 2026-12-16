@@ -825,6 +825,14 @@
       "unlinkBody": "L'appareil sera déconnecté et ses données locales effacées.",
       "logout": "Se déconnecter",
       "activeNow": "actif maintenant · associé le {{date}}",
+      "linked": "associé le {{date}}",
+      "type": {
+        "desktop": "Ordinateur",
+        "android": "Android",
+        "ios": "iPhone / iPad",
+        "web": "Navigateur web",
+        "cli": "Ligne de commande"
+      },
       "intro": "Les appareils associés peuvent envoyer et recevoir des messages en votre nom. Dissociez toute session que vous ne reconnaissez pas.",
       "link": "Associer un appareil",
       "inactiveWarning": "Inactif depuis {{days}} jours : il sera dissocié automatiquement après 30 jours",
@@ -903,7 +911,18 @@
         "ko": "Coréen",
         "bn": "Bengali",
         "bg": "Bulgare",
-        "fi": "Finnois"
+        "fi": "Finnois",
+        "zh-Hant": "Chinois (traditionnel)",
+        "ur": "Ourdou",
+        "ms": "Malais",
+        "cs": "Tchèque",
+        "hr": "Croate",
+        "sq": "Albanais",
+        "uz": "Ouzbek",
+        "el": "Grec",
+        "hu": "Hongrois",
+        "lv": "Letton",
+        "am": "Amharique"
       }
     },
     "about": {

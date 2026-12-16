@@ -837,6 +837,14 @@
       "unlinkBody": "Il dispositivo verrà disconnesso e i suoi dati locali cancellati.",
       "logout": "Esci",
       "activeNow": "attivo ora · collegato il {{date}}",
+      "linked": "collegato il {{date}}",
+      "type": {
+        "desktop": "Computer",
+        "android": "Android",
+        "ios": "iPhone / iPad",
+        "web": "Browser web",
+        "cli": "Riga di comando"
+      },
       "intro": "I dispositivi collegati possono inviare e ricevere messaggi a tuo nome. Scollega qualsiasi sessione che non riconosci.",
       "link": "Collega un dispositivo",
       "inactiveWarning": "Inattivo da {{days}} giorni: verrà scollegato automaticamente dopo 30 giorni",
@@ -915,7 +923,18 @@
         "ko": "Coreano",
         "bn": "Bengalese",
         "bg": "Bulgaro",
-        "fi": "Finlandese"
+        "fi": "Finlandese",
+        "zh-Hant": "Cinese (tradizionale)",
+        "ur": "Urdu",
+        "ms": "Malese",
+        "cs": "Ceco",
+        "hr": "Croato",
+        "sq": "Albanese",
+        "uz": "Uzbeco",
+        "el": "Greco",
+        "hu": "Ungherese",
+        "lv": "Lettone",
+        "am": "Amarico"
       }
     },
     "about": {

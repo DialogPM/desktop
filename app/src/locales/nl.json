@@ -825,6 +825,14 @@
       "unlinkBody": "Het apparaat wordt uitgelogd en de lokale gegevens worden gewist.",
       "logout": "Uitloggen",
       "activeNow": "nu actief · gekoppeld op {{date}}",
+      "linked": "gekoppeld op {{date}}",
+      "type": {
+        "desktop": "Computer",
+        "android": "Android",
+        "ios": "iPhone / iPad",
+        "web": "Webbrowser",
+        "cli": "Opdrachtregel"
+      },
       "intro": "Gekoppelde apparaten kunnen namens jou berichten verzenden en ontvangen. Ontkoppel elke sessie die je niet herkent.",
       "link": "Apparaat koppelen",
       "inactiveWarning": "{{days}} dagen inactief: wordt na 30 dagen automatisch ontkoppeld",
@@ -903,7 +911,18 @@
         "ko": "Koreaans",
         "bn": "Bengaals",
         "bg": "Bulgaars",
-        "fi": "Fins"
+        "fi": "Fins",
+        "zh-Hant": "Chinees (traditioneel)",
+        "ur": "Urdu",
+        "ms": "Maleis",
+        "cs": "Tsjechisch",
+        "hr": "Kroatisch",
+        "sq": "Albanees",
+        "uz": "Oezbeeks",
+        "el": "Grieks",
+        "hu": "Hongaars",
+        "lv": "Lets",
+        "am": "Amhaars"
       }
     },
     "about": {

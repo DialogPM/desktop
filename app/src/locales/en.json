@@ -825,6 +825,14 @@
       "unlinkBody": "The device will be logged out and its local data erased.",
       "logout": "Log out",
       "activeNow": "active now · linked on {{date}}",
+      "linked": "linked on {{date}}",
+      "type": {
+        "desktop": "Computer",
+        "android": "Android",
+        "ios": "iPhone / iPad",
+        "web": "Web browser",
+        "cli": "Command line"
+      },
       "intro": "Linked devices can send and receive messages as you. Unlink any session you don't recognize.",
       "link": "Link a device",
       "inactiveWarning": "Inactive for {{days}} days: it will be unlinked automatically after 30 days",
@@ -903,7 +911,18 @@
         "ko": "Korean",
         "bn": "Bengali",
         "bg": "Bulgarian",
-        "fi": "Finnish"
+        "fi": "Finnish",
+        "zh-Hant": "Chinese (Traditional)",
+        "ur": "Urdu",
+        "ms": "Malay",
+        "cs": "Czech",
+        "hr": "Croatian",
+        "sq": "Albanian",
+        "uz": "Uzbek",
+        "el": "Greek",
+        "hu": "Hungarian",
+        "lv": "Latvian",
+        "am": "Amharic"
       }
     },
     "about": {

@@ -813,6 +813,14 @@
       "unlinkBody": "Perangkat akan dikeluarkan dan data lokalnya dihapus.",
       "logout": "Keluar",
       "activeNow": "aktif sekarang · ditautkan pada {{date}}",
+      "linked": "ditautkan pada {{date}}",
+      "type": {
+        "desktop": "Komputer",
+        "android": "Android",
+        "ios": "iPhone / iPad",
+        "web": "Peramban web",
+        "cli": "Baris perintah"
+      },
       "intro": "Perangkat tertaut dapat mengirim dan menerima pesan sebagai Anda. Putuskan tautan sesi apa pun yang tidak Anda kenali.",
       "link": "Tautkan perangkat",
       "inactiveWarning": "Tidak aktif selama {{days}} hari: tautannya akan diputuskan otomatis setelah 30 hari",
@@ -889,7 +897,18 @@
         "ko": "Korea",
         "bn": "Bengali",
         "bg": "Bulgaria",
-        "fi": "Finlandia"
+        "fi": "Finlandia",
+        "zh-Hant": "Tionghoa (Tradisional)",
+        "ur": "Urdu",
+        "ms": "Melayu",
+        "cs": "Ceko",
+        "hr": "Kroasia",
+        "sq": "Albania",
+        "uz": "Uzbek",
+        "el": "Yunani",
+        "hu": "Hungaria",
+        "lv": "Latvia",
+        "am": "Amharik"
       }
     },
     "about": {

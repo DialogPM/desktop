@@ -24,15 +24,26 @@ export const LANGUAGES = [
   { code: "id", label: "Bahasa Indonesia" },
   { code: "vi", label: "Tiếng Việt" },
   { code: "zh", label: "简体中文" },
+  { code: "zh-Hant", label: "繁體中文" },
   { code: "ja", label: "日本語" },
   { code: "ko", label: "한국어" },
   { code: "bn", label: "বাংলা" },
   { code: "bg", label: "Български" },
   { code: "fi", label: "Suomi" },
+  { code: "ur", label: "اردو" },
+  { code: "ms", label: "Bahasa Melayu" },
+  { code: "cs", label: "Čeština" },
+  { code: "hr", label: "Hrvatski" },
+  { code: "sq", label: "Shqip" },
+  { code: "uz", label: "Oʻzbekcha" },
+  { code: "el", label: "Ελληνικά" },
+  { code: "hu", label: "Magyar" },
+  { code: "lv", label: "Latviešu" },
+  { code: "am", label: "አማርኛ" },
 ] as const;
 
 /** Languages written right to left: the whole window is mirrored (`dir` on <html>). */
-const RTL: ReadonlySet<string> = new Set(["ar", "fa"]);
+const RTL: ReadonlySet<string> = new Set(["ar", "fa", "ur"]);
 
 // Bundled with the app (no network): every locales/<code>.json, keyed by its code.
 const files = import.meta.glob<Record<string, unknown>>("./locales/*.json", { eager: true, import: "default" });
@@ -44,6 +55,14 @@ export type LanguageCode = (typeof LANGUAGES)[number]["code"];
 
 const STORAGE_KEY = "chatapp-language";
 
+/** Our language code for a system language tag ("pt-BR" → "pt"). Chinese is two languages
+ * here: the traditional script (Taiwan, Hong Kong, Macao) and the simplified one. */
+export function languageOfTag(tag: string): string {
+  const parts = tag.toLowerCase().split(/[-_]/);
+  if (parts[0] !== "zh") return parts[0];
+  return parts.includes("hant") || (!parts.includes("hans") && parts.some((p) => p === "tw" || p === "hk" || p === "mo")) ? "zh-Hant" : "zh";
+}
+
 function detectLanguage(): LanguageCode {
   const supported = LANGUAGES.map((l) => l.code) as string[];
   try {
@@ -53,7 +72,7 @@ function detectLanguage(): LanguageCode {
     /* ignore */
   }
   for (const l of navigator.languages ?? [navigator.language]) {
-    const code = l.slice(0, 2).toLowerCase();
+    const code = languageOfTag(l);
     if (supported.includes(code)) return code as LanguageCode;
   }
   return "en";

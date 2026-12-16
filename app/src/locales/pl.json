@@ -849,6 +849,14 @@
       "unlinkBody": "Urządzenie zostanie wylogowane, a jego dane lokalne wymazane.",
       "logout": "Wyloguj się",
       "activeNow": "aktywne teraz · połączone {{date}}",
+      "linked": "połączone {{date}}",
+      "type": {
+        "desktop": "Komputer",
+        "android": "Android",
+        "ios": "iPhone / iPad",
+        "web": "Przeglądarka",
+        "cli": "Wiersz poleceń"
+      },
       "intro": "Połączone urządzenia mogą wysyłać i odbierać wiadomości w twoim imieniu. Odłącz każdą sesję, której nie rozpoznajesz.",
       "link": "Połącz urządzenie",
       "inactiveWarning": "Nieaktywne od {{days}} dni: zostanie automatycznie odłączone po 30 dniach",
@@ -931,7 +939,18 @@
         "ko": "Koreański",
         "bn": "Bengalski",
         "bg": "Bułgarski",
-        "fi": "Fiński"
+        "fi": "Fiński",
+        "zh-Hant": "Chiński (tradycyjny)",
+        "ur": "Urdu",
+        "ms": "Malajski",
+        "cs": "Czeski",
+        "hr": "Chorwacki",
+        "sq": "Albański",
+        "uz": "Uzbecki",
+        "el": "Grecki",
+        "hu": "Węgierski",
+        "lv": "Łotewski",
+        "am": "Amharski"
       }
     },
     "about": {

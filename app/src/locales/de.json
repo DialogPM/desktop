@@ -825,6 +825,14 @@
       "unlinkBody": "Das Gerät wird abgemeldet und seine lokalen Daten werden gelöscht.",
       "logout": "Abmelden",
       "activeNow": "jetzt aktiv · verknüpft am {{date}}",
+      "linked": "verknüpft am {{date}}",
+      "type": {
+        "desktop": "Computer",
+        "android": "Android",
+        "ios": "iPhone / iPad",
+        "web": "Webbrowser",
+        "cli": "Kommandozeile"
+      },
       "intro": "Verknüpfte Geräte können in deinem Namen Nachrichten senden und empfangen. Entferne jede Sitzung, die du nicht kennst.",
       "link": "Gerät verknüpfen",
       "inactiveWarning": "Seit {{days}} Tagen inaktiv: Es wird nach 30 Tagen automatisch entfernt",
@@ -903,7 +911,18 @@
         "ko": "Koreanisch",
         "bn": "Bengalisch",
         "bg": "Bulgarisch",
-        "fi": "Finnisch"
+        "fi": "Finnisch",
+        "zh-Hant": "Chinesisch (traditionell)",
+        "ur": "Urdu",
+        "ms": "Malaiisch",
+        "cs": "Tschechisch",
+        "hr": "Kroatisch",
+        "sq": "Albanisch",
+        "uz": "Usbekisch",
+        "el": "Griechisch",
+        "hu": "Ungarisch",
+        "lv": "Lettisch",
+        "am": "Amharisch"
       }
     },
     "about": {

@@ -825,6 +825,14 @@
       "unlinkBody": "Se cerrará la sesión en el dispositivo y se borrarán sus datos locales.",
       "logout": "Cerrar sesión",
       "activeNow": "activo ahora · vinculado el {{date}}",
+      "linked": "vinculado el {{date}}",
+      "type": {
+        "desktop": "Ordenador",
+        "android": "Android",
+        "ios": "iPhone / iPad",
+        "web": "Navegador web",
+        "cli": "Línea de comandos"
+      },
       "intro": "Los dispositivos vinculados pueden enviar y recibir mensajes en tu nombre. Desvincula cualquier sesión que no reconozcas.",
       "link": "Vincular un dispositivo",
       "inactiveWarning": "Inactivo desde hace {{days}} días: se desvinculará automáticamente a los 30 días",
@@ -903,7 +911,18 @@
         "ko": "Coreano",
         "bn": "Bengalí",
         "bg": "Búlgaro",
-        "fi": "Finés"
+        "fi": "Finés",
+        "zh-Hant": "Chino (tradicional)",
+        "ur": "Urdu",
+        "ms": "Malayo",
+        "cs": "Checo",
+        "hr": "Croata",
+        "sq": "Albanés",
+        "uz": "Uzbeko",
+        "el": "Griego",
+        "hu": "Húngaro",
+        "lv": "Letón",
+        "am": "Amárico"
       }
     },
     "about": {
