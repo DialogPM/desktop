@@ -354,6 +354,10 @@ impl Inner {
                     self.spawn_bot_chats_sync();
                     let me = self.clone();
                     crate::platform::rt::spawn_local(async move {
+                        // Whether the server wants the calls with non-contacts relayed.
+                        if let Err(e) = me.refresh_relay_strangers().await {
+                            log::warn!("call relay setting: {e}");
+                        }
                         if let Err(e) = me.refresh_keys().await {
                             log::warn!("key refresh: {e}");
                         }

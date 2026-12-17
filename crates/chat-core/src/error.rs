@@ -53,6 +53,8 @@ pub enum ErrorCode {
     ConferenceCancelled,
     ConferenceNotOpen,
     RecordingNotAllowed,
+    /// Call links (engine/call_links.rs): the link expired or was deleted.
+    CallLinkEnded,
     /// The account already has as many username aliases as it may (engine/aliases.rs).
     AliasLimit,
     /// Virtual assistant (engine/assistant): the AI provider refused the API key (401/403).
@@ -105,6 +107,7 @@ impl ErrorCode {
             ErrorCode::ConferenceCancelled => "conference_cancelled",
             ErrorCode::ConferenceNotOpen => "conference_not_open",
             ErrorCode::RecordingNotAllowed => "recording_not_allowed",
+            ErrorCode::CallLinkEnded => "call_link_ended",
             ErrorCode::AliasLimit => "alias_limit",
             ErrorCode::AssistantKeyRejected => "assistant_key_rejected",
             ErrorCode::AssistantUnreachable => "assistant_unreachable",

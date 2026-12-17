@@ -59,7 +59,8 @@
     "not_supported": "V tejto verzii to zatiaľ nie je k dispozícii.",
     "invalid": "Skontrolujte, čo ste zadali, a skúste to znova.",
     "keystore_unavailable": "Heslo nie je možné zapamätať: tento systém nemá službu úložiska kľúčov, ktorá by kľúč bezpečne uchovala. Nič sa neuložilo.",
-    "key_mismatch": "Bezpečnostný kľúč sa nezhoduje s tým, ktorý server uvádza pre tento účet, preto kontakt nebol pridaný. Požiadajte túto osobu, aby vám osobne ukázala svoj vlastný kód."
+    "key_mismatch": "Bezpečnostný kľúč sa nezhoduje s tým, ktorý server uvádza pre tento účet, preto kontakt nebol pridaný. Požiadajte túto osobu, aby vám osobne ukázala svoj vlastný kód.",
+    "call_link_ended": "Tento odkaz na hovor už nefunguje."
   },
   "connection": {
     "connecting": "Pripája sa…",
@@ -152,7 +153,11 @@
     "screenshotNoticesOn": "{{actor}} zapína upozornenia na snímky obrazovky",
     "screenshotNoticesOnYou": "Zapli ste upozornenia na snímky obrazovky",
     "screenshotNoticesOff": "{{actor}} vypína upozornenia na snímky obrazovky",
-    "screenshotNoticesOffYou": "Vypli ste upozornenia na snímky obrazovky"
+    "screenshotNoticesOffYou": "Vypli ste upozornenia na snímky obrazovky",
+    "messagePinned": "{{actor}} pripol(-la) správu",
+    "messagePinnedYou": "Pripli ste správu",
+    "groupEnded": "{{actor}} ukončil(a) skupinu",
+    "groupEndedYou": "Ukončili ste skupinu"
   },
   "disappearing": {
     "title": "Miznúce správy",
@@ -326,7 +331,8 @@
       "unread": "Žiadne neprečítané chaty",
       "groups": "Zatiaľ nie ste v žiadnej skupine",
       "archived": "Žiadne archivované chaty",
-      "requests": "Žiadne žiadosti o správy"
+      "requests": "Žiadne žiadosti o správy",
+      "folder": "V tomto priečinku nie sú žiadne chaty"
     }
   },
   "chat": {
@@ -405,7 +411,22 @@
       "left": "Do tejto skupiny nemôžete posielať správy, pretože už nie ste jej členom.",
       "admins": "Do tejto skupiny môžu posielať správy iba správcovia."
     },
-    "searchIn": "Hľadať v chate"
+    "searchIn": "Hľadať v chate",
+    "exceptions": {
+      "title": "Výnimky upozornení",
+      "hint": "Tento chat je stlmený. Upozornenia môžete stále dostávať pre:",
+      "mentions": "Upozorniť ma na @zmienky",
+      "replies": "Upozorniť na odpovede na moje správy",
+      "calls": "Zvoniť pri hovoroch"
+    },
+    "incognito": {
+      "turnOn": "Čítať bez potvrdení o prečítaní",
+      "turnOff": "Vypnúť",
+      "menuOff": "Prestať čítať bez potvrdení o prečítaní",
+      "peek": "Nahliadnuť",
+      "banner": "Čítanie bez potvrdení o prečítaní",
+      "bannerHint": "Potvrdenia o prečítaní sa neodosielajú a chat zostane na vašich ostatných zariadeniach neprečítaný, kým to nevypnete alebo neodpoviete."
+    }
   },
   "composer": {
     "placeholder": "Napíšte správu",
@@ -499,7 +520,15 @@
     "maskMasked": "Anonymizované",
     "fxSection": "Hlasové efekty",
     "fxTry": "Vypočujte si efekty na svojom hlase",
-    "fxTryHint": "Nahrajte 5 sekúnd a potom si vypočujte každý efekt. Ukážka sa neodosiela ani neukladá. Efekty vyberiete cez ✨ pri nahrávaní hlasovej správy alebo počas hovoru."
+    "fxTryHint": "Nahrajte 5 sekúnd a potom si vypočujte každý efekt. Ukážka sa neodosiela ani neukladá. Efekty vyberiete cez ✨ pri nahrávaní hlasovej správy alebo počas hovoru.",
+    "pauseRecording": "Pozastaviť nahrávanie",
+    "resumeRecording": "Pokračovať v nahrávaní",
+    "paused": "Pozastavené",
+    "review": "Zastaviť a vypočuť",
+    "discard": "Odstrániť nahrávku",
+    "draft": "Nahraná hlasová správa, zatiaľ neodoslaná",
+    "slideToLock": "Posunutím nahor zamknete",
+    "slideToCancel": "Posunutím doľava zrušíte"
   },
   "message": {
     "deleted": "Táto správa bola odstránená",
@@ -559,7 +588,16 @@
     "accountGone": "Tento účet už neexistuje. Správu nie je možné doručiť.",
     "deletedByAdmin": "Odstránené správcom ({{name}})",
     "deletedByYouAsAdmin": "Túto správu ste odstránili ako správca",
-    "adminDeleteHint": "Ako správca odstraňujete správy iných ľudí pre všetkých členov. Členovia so staršou verziou aplikácie ich môžu stále vidieť."
+    "adminDeleteHint": "Ako správca odstraňujete správy iných ľudí pre všetkých členov. Členovia so staršou verziou aplikácie ich môžu stále vidieť.",
+    "showSpoiler": "Zobraziť skrytý text",
+    "replyPrivately": "Odpovedať súkromne",
+    "privateReplyYours": "Odpoveď na vašu správu v skupine {{group}}",
+    "privateReplyTo": "Súkromná odpoveď na správu v skupine {{group}}",
+    "backfillTitle": "Už nie je na serveri",
+    "backfillBody": "Tento súbor sa už nedá stiahnuť zo servera. Iné vaše zariadenie, ktoré ho ešte má, ho môže poslať znova, šifrované end-to-end.",
+    "backfillAsk": "Vyžiadať z mojich ďalších zariadení",
+    "backfillRequested": "Vaše ďalšie zariadenia boli požiadané…",
+    "backfillUnavailable": "Žiadne z vašich ďalších zariadení tento súbor nemá."
   },
   "lightbox": {
     "zoomIn": "Priblížiť",
@@ -713,7 +751,25 @@
       "title": "Opustiť „{{name}}“?",
       "body": "Správy z tejto skupiny už nebudete dostávať. História chatu zostane v tomto zariadení.",
       "confirm": "Opustiť skupinu"
-    }
+    },
+    "label": {
+      "set": "Nastaviť štítok",
+      "title": "Štítok člena",
+      "hint": "Emoji a pár slov pri mene v tejto skupine.",
+      "remove": "Odstrániť štítok"
+    },
+    "labelsAdminsOnly": "Štítky nastavujú len správcovia",
+    "labelsAdminsOnlyHint": "Inak si každý člen nastavuje vlastný štítok.",
+    "end": {
+      "action": "Ukončiť skupinu",
+      "hint": "Nikto už nebude môcť posielať správy. Nedá sa vrátiť späť.",
+      "title": "Ukončiť túto skupinu?",
+      "body": "Do „{{group}}“ už nikto nebude môcť písať a odkaz na pozvánku prestane fungovať. Členovia ju stále môžu čítať a odstrániť. Nedá sa vrátiť späť."
+    },
+    "removeDeleteMessages": "Odstrániť aj jeho správy",
+    "removeDeleteMessagesHint": "Všetko, čo {{name}} poslal(a) do tejto skupiny, sa odstráni pre všetkých.",
+    "endedBy": "Túto skupinu ukončil(a) {{name}}",
+    "endedByYou": "Ukončili ste túto skupinu"
   },
   "info": {
     "media": "Médiá a dokumenty",
@@ -1058,8 +1114,13 @@
       "title": "Hovory",
       "allow": "Povoliť hovory",
       "allowHint": "Hlasové hovory a videohovory vrátane skupinových. Keď je to vypnuté, hovory nezvonia v žiadnom vašom zariadení a volajúci uvidia, že hovory neprijímate.",
-      "relayOnly": "Hovory iba cez server {{appName}} (skryje vašu IP adresu)",
-      "relayOnlyHint": "Priame hovory sú rýchlejšie, ale zariadenie druhej strany môže zistiť vašu IP adresu. Hovory cez server ju skryjú, no môžu mať o niečo nižšiu kvalitu."
+      "relayOnly": "Vždy prenášať hovory cez relay (všetky kontakty)",
+      "relayOnlyHint": "Priame hovory sú rýchlejšie, ale zariadenie druhej strany môže zistiť vašu IP adresu. Hovory cez server ju skryjú, no môžu mať o niečo nižšiu kvalitu.",
+      "lowData": "Používať menej dát pri hovoroch",
+      "lowData_always": "Vždy",
+      "lowData_mobile": "Na mobilných dátach",
+      "lowData_never": "Nikdy",
+      "lowDataHint": "Znižuje kvalitu hovorov kvôli úspore dát. „Na mobilných dátach“ šetrí iba vtedy, keď telefón nie je na Wi-Fi; počítače potom používajú bežnú kvalitu. Platí na všetkých vašich zariadeniach."
     },
     "bots": {
       "title": "Boty",
@@ -1177,7 +1238,8 @@
       "declinedByYou": "Odmietli ste hlasový hovor",
       "busy": "Obsadené",
       "failed": "Hovor sa nepodarilo spojiť",
-      "notAccepted": "Hovory sa neprijímajú"
+      "notAccepted": "Hovory sa neprijímajú",
+      "dropped": "Hovor sa prerušil · {{duration}}"
     },
     "videoTitle": "Videohovor",
     "incomingVideo": "Prichádzajúci videohovor…",
@@ -1205,6 +1267,8 @@
     "shareScreen": "Zdieľať obrazovku",
     "stopSharing": "Zastaviť zdieľanie",
     "askScreen": "Požiadať o obrazovku",
+    "pip": "Obraz v obraze",
+    "pipExit": "Ukončiť obraz v obraze",
     "askedScreen": "Požiadali ste kontakt {{name}} o zdieľanie obrazovky…",
     "screenRequest": "{{name}} chce vidieť vašu obrazovku",
     "screenRequestShare": "Zdieľať",
@@ -1218,7 +1282,8 @@
       "weak": "Slabé pripojenie",
       "mine": "Vaše pripojenie je slabé: hlas sa môže prerušovať",
       "peer": "Pripojenie kontaktu {{name}} sa zdá slabé",
-      "cameraStopped": "Vaša kamera sa automaticky vypla, aby hlas zostal zrozumiteľný (slabé pripojenie). Môžete ju znova zapnúť."
+      "cameraStopped": "Vaša kamera sa automaticky vypla, aby hlas zostal zrozumiteľný (slabé pripojenie). Môžete ju znova zapnúť.",
+      "videoReduced": "Nízka šírka pásma — kvalita videa znížená"
     },
     "feedback": {
       "title": "Ohodnoťte kvalitu hovoru",
@@ -1237,7 +1302,57 @@
         "blurry": "Obraz bol nejasný",
         "dropped": "Hovor sa sám ukončil",
         "slow": "Pomalé spojenie"
-      }
+      },
+      "includeStats": "Priložiť technické štatistiky hovoru",
+      "includeStatsHint": "Len údaje o spojení (oneskorenie, stratené pakety, kodek). Žiadne mená, telefónne čísla ani IP adresy."
+    },
+    "reactions": "Reakcie",
+    "moreEmoji": "Ďalšie emoji",
+    "devices": {
+      "button": "Zariadenia",
+      "microphone": "Mikrofón",
+      "camera": "Kamera",
+      "speaker": "Reproduktor",
+      "default": "Predvolené systémové",
+      "micN": "Mikrofón {{n}}",
+      "cameraN": "Kamera {{n}}",
+      "speakerN": "Reproduktor {{n}}",
+      "switchCamera": "Prepnúť kameru",
+      "fallback": "Zvolené zariadenie nie je dostupné. Používa sa predvolené.",
+      "micGone": "Mikrofón odpojený. Používa sa predvolený mikrofón.",
+      "cameraGone": "Kamera odpojená. Používa sa predvolená kamera.",
+      "speakerGone": "Reproduktor odpojený. Používa sa predvolený reproduktor.",
+      "notConnected": "Uložené zariadenie (nepripojené)",
+      "namesHint": "Názvy zariadení sa zobrazia, keď povolíte prístup k mikrofónu alebo kamere, napríklad ich vyskúšaním nižšie.",
+      "testMic": "Vyskúšať mikrofón",
+      "stopTest": "Zastaviť test",
+      "micLevel": "Úroveň mikrofónu",
+      "previewCamera": "Náhľad kamery",
+      "stopPreview": "Zastaviť náhľad",
+      "testSpeaker": "Prehrať skúšobný zvuk",
+      "speakerSystem": "Hovory používajú reproduktor zvolený v nastaveniach zvuku systému."
+    },
+    "reconnecting": "Opätovné pripájanie…",
+    "switchedToMobile": "Prepnuté na mobilné dáta",
+    "stats": {
+      "title": "Štatistiky hovoru",
+      "none": "Od otvorenia aplikácie na tomto zariadení neprebehol žiadny hovor.",
+      "hint": "Z vášho posledného hovoru na tomto zariadení. Len v pamäti, nikdy sa neukladajú.",
+      "duration": "Trvanie",
+      "rtt": "Čas odozvy (medián / 90 %)",
+      "jitter": "Jitter (medián / 90 %)",
+      "loss": "Strata paketov (medián / 90 %)",
+      "freezes": "Zamrznutia obrazu",
+      "relayed": "Cez relay",
+      "yes": "Áno",
+      "no": "Nie",
+      "codecs": "Kodeky",
+      "end": "Ako skončil",
+      "end_local": "Zložili ste",
+      "end_remote": "Druhá strana zložila",
+      "end_dropped": "Spojenie sa stratilo",
+      "end_failed": "Nepodarilo sa pripojiť",
+      "videoAdapt": "Znížená kvalita videa"
     }
   },
   "kt": {
@@ -1436,18 +1551,20 @@
     "bold": "Tučné",
     "italic": "Kurzíva",
     "strike": "Prečiarknuté",
-    "mono": "Neproporcionálne"
+    "mono": "Neproporcionálne",
+    "spoiler": "Spoiler"
   },
   "pin": {
     "action": "Pripnúť",
     "unpin": "Odopnúť",
     "pinned": "Pripnuté",
     "title": "Na ako dlho pripnúť?",
-    "hint": "Pripnutia zostávajú iba v tomto zariadení. Chat môže mať najviac 3; pripnutím ďalšieho sa nahradí najstaršie.",
+    "hint": "Všetci v tomto chate vidia pripnuté správy. Chat môže mať najviac 3; pripnutie ďalšej nahradí najstaršiu.",
     "confirm": "Pripnúť",
     "h24": "24 hodín",
     "d7": "7 dní",
     "d30": "30 dní",
+    "forever": "Kým ju neodopnem",
     "bar": "Pripnutá správa",
     "barCount": "Pripnutá správa {{index}} z {{count}}"
   },
@@ -1457,7 +1574,7 @@
     "starred": "S hviezdičkou",
     "title": "Správy s hviezdičkou",
     "empty": "Žiadne správy s hviezdičkou",
-    "emptyHint": "Označte správu hviezdičkou a nájdete ju tu. Hviezdičky zostávajú iba v tomto zariadení a po 7 dňoch vypršia."
+    "emptyHint": "Označte správu hviezdičkou, aby ste ju našli tu. Hviezdičky sú súkromné: vidia ich len vaše vlastné zariadenia."
   },
   "invite": {
     "publicTitle": "Verejná skupina",
@@ -1552,6 +1669,36 @@
       "joined": "Skupinový hovor · {{duration}}",
       "startedByYou": "Začali ste skupinový hovor",
       "missed": "{{actor}} začína skupinový hovor"
+    },
+    "raiseHand": "Zdvihnúť ruku",
+    "lowerHand": "Spustiť ruku",
+    "handRaised": "{{name}} dvíha ruku",
+    "raisedHands": "Zdvihnuté ruky ({{count}})",
+    "lowerHandAsk": "Hovoríte. Spustiť ruku?",
+    "layoutGrid": "Mriežka",
+    "layoutSpeaker": "Rečník",
+    "pin": "Pripnúť",
+    "unpin": "Odopnúť",
+    "askMute": "Požiadať o stlmenie",
+    "mutedBy": "{{name}} vás stlmil(a)",
+    "removeFromCall": "Odstrániť z hovoru",
+    "removeConfirm": "Odstrániť {{name}} z tohto hovoru? Už sa doň nebude môcť pripojiť.",
+    "removedBy": "{{name}} vás odstránil(a) z hovoru",
+    "removed": "{{name}} bol(a) odstránený(á) z hovoru",
+    "removedBanner": "Boli ste odstránení z tohto hovoru",
+    "autoMuted": "V hovore je veľa ľudí, preto ste sa pripojili stlmení.",
+    "large": {
+      "start": "Veľký skupinový hovor",
+      "badge": "Veľký hovor",
+      "hint": "Až {{max}} ľudí cez mediálny relay servera. Hlas aj video zostávajú šifrované end-to-end: relay nikdy nemá kľúče.",
+      "unsupported": "Toto je veľký hovor. Vyžaduje šifrovanie každej zvukovej a obrazovej snímky v zariadení, čo táto aplikácia v tomto systéme nedokáže. Pripojte sa z aplikácie v telefóne alebo z iného počítača, alebo aplikáciu aktualizujte.",
+      "outdated": "Potrebuje aktualizáciu aplikácie, aby sa mohol zúčastniť",
+      "connectFailed": "Nepodarilo sa pripojiť k mediálnemu relay hovoru.",
+      "page": "{{page}} / {{pages}}",
+      "prevPage": "Predchádzajúca stránka",
+      "nextPage": "Ďalšia stránka",
+      "speakerView": "Zobrazenie rečníka",
+      "gridView": "Zobrazenie mriežky"
     }
   },
   "viewOnce": {
@@ -2374,5 +2521,234 @@
     "corrupt": "Súbor neprišiel celý a bol odstránený. Požiadajte o jeho opätovné odoslanie.",
     "speedLimit": "Obmedzenie rýchlosti",
     "speedNone": "Bez obmedzenia"
+  },
+  "noteToSelf": {
+    "title": "Poznámka pre seba",
+    "hint": "Poznámky, súbory a hlasové správy pre seba, na všetkých vašich zariadeniach"
+  },
+  "scheduled": {
+    "sendLater": "Odoslať neskôr",
+    "inOneHour": "O 1 hodinu",
+    "tonight": "Dnes večer o {{time}}",
+    "tomorrow": "Zajtra o {{time}}",
+    "custom": "Vybrať dátum a čas",
+    "schedule": "Naplánovať",
+    "bar": "Naplánované správy ({{count}})",
+    "title": "Naplánované správy",
+    "deviceOnly": "Uchovávajú sa zašifrované v tomto zariadení a odosielajú sa z neho vo zvolenom čase, kým je aplikácia otvorená. Ak je aplikácia vtedy zatvorená, správa odíde hneď po jej otvorení.",
+    "sendNow": "Odoslať teraz",
+    "sendsAt": "Odoslanie {{when}}",
+    "failed": "Neodoslané: {{error}}",
+    "attachments": "Prílohy: {{count}}",
+    "pastTime": "Vyberte čas v budúcnosti",
+    "scheduledFor": "Naplánované na {{when}}",
+    "editTitle": "Upraviť naplánovanú správu"
+  },
+  "folders": {
+    "title": "Priečinky",
+    "hint": "Priečinky sú karty v zozname chatov. Môžete mať najviac {{count}} a uchovávajú sa na všetkých vašich zariadeniach.",
+    "new": "Nový priečinok",
+    "edit": "Upraviť priečinok",
+    "delete": "Odstrániť priečinok",
+    "addTo": "Pridať do priečinka",
+    "name": "Názov",
+    "namePlaceholder": "Napríklad: Práca",
+    "emoji": "Emoji priečinka",
+    "noEmoji": "Bez emoji",
+    "rules": "Chaty v tomto priečinku",
+    "ruleDirect": "Všetky priame chaty",
+    "ruleGroups": "Všetky skupiny",
+    "ruleUnread": "Iba neprečítané chaty",
+    "ruleUnreadHint": "Chaty bez neprečítaných správ sa skryjú",
+    "ruleMuted": "Zahrnúť stlmené chaty",
+    "included": "Pridané chaty",
+    "excluded": "Vynechané chaty",
+    "addChats": "Pridať chaty",
+    "excludeChats": "Vynechať chaty",
+    "includeTitle": "Chaty na pridanie",
+    "excludeTitle": "Chaty na vynechanie",
+    "removeChat": "Odstrániť",
+    "unknownChat": "Chat nie je v tomto zariadení",
+    "noChats": "Žiadne chaty",
+    "needName": "Pomenujte priečinok.",
+    "needChats": "Zapnite typ chatu alebo pridajte chaty.",
+    "limit": "Môžete mať najviac {{count}} priečinkov.",
+    "moveUp": "Posunúť nahor",
+    "moveDown": "Posunúť nadol",
+    "suggested": "Navrhované priečinky",
+    "archivedHint": "Tento chat je archivovaný: v priečinkoch sa znova zobrazí, keď zrušíte jeho archiváciu.",
+    "preset": {
+      "unread": "Neprečítané",
+      "direct": "Priame",
+      "groups": "Skupiny"
+    },
+    "presetHint": {
+      "unread": "Chaty s neprečítanými správami",
+      "direct": "Vaše osobné chaty",
+      "groups": "Všetky vaše skupiny"
+    }
+  },
+  "calls": {
+    "title": "Hovory",
+    "all": "Všetky",
+    "missed": "Zmeškané",
+    "incoming": "Prichádzajúci",
+    "outgoing": "Odchádzajúci",
+    "declined": "Odmietnutý",
+    "empty": "Zatiaľ žiadne hovory",
+    "emptyMissed": "Žiadne zmeškané hovory",
+    "start": "Začať hovor",
+    "search": "Hľadať kontakty",
+    "inProgress": "Prebieha",
+    "callBack": "Zavolať späť",
+    "openChat": "Otvoriť chat",
+    "delete": "Odstrániť z histórie hovorov",
+    "clear": "Vymazať históriu hovorov",
+    "clearBody": "Všetky hovory sa odstránia z tohto zoznamu aj z vašich chatov na všetkých vašich zariadeniach.",
+    "missedFrom": "Zmeškaný hovor od {{name}}",
+    "missedVideoFrom": "Zmeškaný videohovor od {{name}}",
+    "missedCall": "Zmeškaný hovor"
+  },
+  "mediaSettings": {
+    "section": "Médiá",
+    "quality": "Kvalita odosielaných fotiek a videí",
+    "standard": "Štandardná",
+    "high": "Vysoká",
+    "qualityHint": "Vysoká kvalita odosiela ostrejšie a väčšie fotky, ktorých odoslanie trvá dlhšie. Poloha a ďalšie údaje fotky sa vždy odstránia.",
+    "autoDownload": "Automatické sťahovanie",
+    "autoHint": "Nič zo žiadostí o správu sa nesťahuje samo.",
+    "photos": "Fotky",
+    "videos": "Videá",
+    "voice": "Hlasové správy",
+    "files": "Súbory",
+    "wifi": "Cez Wi-Fi",
+    "cellular": "Cez mobilné dáta",
+    "hd": "HD",
+    "hdOn": "Vysoká kvalita: zapnutá",
+    "hdOff": "Vysoká kvalita: vypnutá"
+  },
+  "notifProfiles": {
+    "title": "Profily upozornení",
+    "hint": "Kým je profil zapnutý, môžu vás upozorňovať iba chaty, ktoré povolíte. Zapnite ho sami alebo mu nastavte plán.",
+    "new": "Nový profil",
+    "edit": "Upraviť profil",
+    "delete": "Odstrániť profil",
+    "name": "Názov",
+    "namePlaceholder": "Práca, Spánok…",
+    "emoji": "Emoji",
+    "needName": "Zadajte profilu názov.",
+    "limit": "Môžete mať najviac {{count}} profilov.",
+    "allowed": "Povolené chaty",
+    "allowedHint": "Správy a hovory z týchto chatov vás budú naďalej upozorňovať.",
+    "addAllowed": "Pridať chaty",
+    "callsEveryone": "Povoliť hovory od všetkých",
+    "callsEveryoneHint": "Hovory zvonia od kohokoľvek; správy zostanú ticho.",
+    "mentions": "Upozorniť na @zmienky",
+    "schedule": "Plán",
+    "scheduleHint": "Automaticky zapnúť v stanovených časoch",
+    "start": "Začiatok",
+    "end": "Koniec",
+    "overnight": "Končí nasledujúci deň.",
+    "noDays": "Vyberte aspoň jeden deň.",
+    "everyDay": "Každý deň",
+    "allDay": "Celý deň",
+    "on": "Zapnuté",
+    "off": "Vypnuté",
+    "turnOn": "Zapnúť",
+    "turnOff": "Vypnúť",
+    "turnOnTitle": "Zapnúť profil {{name}}",
+    "untilOff": "Kým ho nevypnete",
+    "untilTime": "Do {{time}}",
+    "choice": {
+      "forever": "Kým ho nevypnem",
+      "hour": "Na 1 hodinu",
+      "schedule": "Do konca plánu"
+    }
+  },
+  "callLink": {
+    "section": "Odkazy na hovory",
+    "create": "Vytvoriť odkaz na hovor",
+    "newTitle": "Nový odkaz na hovor",
+    "name": "Názov",
+    "namePlaceholder": "Tímový hovor",
+    "approval": "Schvaľovať nových účastníkov",
+    "approvalHint": "Kto otvorí odkaz, čaká, kým ho správca nepustí dnu.",
+    "expiry": "Odkaz platí",
+    "expiryChoice": {
+      "never": "Bez dátumu konca",
+      "1h": "1 hodinu",
+      "1d": "1 deň",
+      "7d": "7 dní",
+      "30d": "30 dní"
+    },
+    "expiresAt": "Platí do {{time}}",
+    "expired": "Vypršal",
+    "hint": "Ktokoľvek s odkazom sa môže pripojiť k hovoru, teraz alebo neskôr. Najviac {{max}} zariadení naraz.",
+    "share": "Zdieľať odkaz",
+    "settings": "Nastavenia odkazu na hovor",
+    "delete": "Odstrániť odkaz na hovor",
+    "deleteBody": "Odkaz prestane fungovať pre všetkých a odkaz na hovor zmizne z vášho zoznamu.",
+    "leaveBody": "Odkaz na hovor zmizne z vášho zoznamu. Vrátiť sa môžete len s jeho odkazom.",
+    "resetBody": "Súčasný odkaz prestane fungovať. Odmietnutí môžu s novým požiadať znova.",
+    "linkOff": "Odkaz je vypnutý",
+    "turnOn": "Vytvoriť nový odkaz",
+    "notAdmin": "Odkaz vidia a zdieľajú len správcovia.",
+    "inCall": "V hovore: {{count}}",
+    "waitingCount": "Čaká na vstup: {{count}}"
+  },
+  "preJoin": {
+    "title": "Pripojiť sa k hovoru",
+    "cameraOff": "Vaša kamera je vypnutá",
+    "nobody": "V hovore zatiaľ nikto nie je",
+    "inCall": "V hovore: {{names}}",
+    "inCallMore": "V hovore: {{names}} +{{count}}",
+    "full": "Hovor je plný",
+    "waiting": "Čakáte, kým vás správca pustí dnu…",
+    "denied": "Správca vás nepustil dnu.",
+    "start": "Začať hovor"
+  },
+  "lobby": {
+    "wants": "{{name}} sa chce pripojiť",
+    "many": "Chcú sa pripojiť: {{count}}",
+    "show": "Zobraziť",
+    "hide": "Skryť",
+    "approve": "Schváliť",
+    "deny": "Odmietnuť",
+    "approveAll": "Schváliť všetkých",
+    "denyAll": "Odmietnuť všetkých"
+  },
+  "backups": {
+    "title": "Zálohy do priečinka",
+    "hint": "Šifrovaná kópia vašich četov, kontaktov, skupín a nastavení uložená v priečinku, ktorý zvolíte. Otvoriť ju môže len váš účet: obnovte ju pri prihlásení na novej inštalácii.",
+    "noFolder": "Nie je vybraný priečinok",
+    "chooseFolder": "Vybrať priečinok",
+    "iosFolder": "Ukladajú sa v aplikácii Súbory, v priečinku Backups tejto aplikácie.",
+    "now": "Zálohovať teraz",
+    "running": "Zálohovanie… {{percent}} %",
+    "done": "Záloha uložená: {{messages}} správ, {{media}} mediálnych súborov.",
+    "last": "Posledná záloha: {{date}} ({{size}})",
+    "never": "Zatiaľ žiadna záloha.",
+    "failed": "Posledná záloha zlyhala: {{error}}",
+    "auto": "Automatické zálohy",
+    "auto_off": "Vypnuté",
+    "auto_daily": "Denne",
+    "auto_weekly": "Týždenne",
+    "keep": "Počet uchovávaných záloh",
+    "media": "Zahrnúť fotky a súbory",
+    "mediaHint": "Záloha bude väčšia. Miznúce správy a správy na jedno zobrazenie sa nikdy nezálohujú.",
+    "purge": "Odstrániť núdzovým heslom",
+    "purgeHint": "Núdzové heslo odstráni aj zálohy tohto účtu v priečinku.",
+    "temporary": "Kým je zapnutý dočasný režim, zálohy sa nevytvárajú.",
+    "restore": "Obnoviť zo záložného súboru",
+    "restoreHint": "Vráti čety zo zálohy vytvorenej týmto účtom. Čo tu už je, zostane, a zariadenie si ponechá vlastné bezpečnostné kľúče.",
+    "restoreOffer": "Obnoviť čety zo zálohy?",
+    "restoreConfirm": "Obnoviť zálohu z {{date}}?",
+    "restoring": "Obnovovanie… {{percent}} %",
+    "restored": "Obnovených {{messages}} správ a {{media}} mediálnych súborov.",
+    "skip": "Teraz nie",
+    "errWrongAccount": "Táto záloha patrí inému účtu.",
+    "errCorrupt": "Záložný súbor je poškodený alebo bol zmenený. Nič nebolo obnovené.",
+    "errNotBackup": "Toto nie je záložný súbor.",
+    "errFolder": "Priečinok pre zálohy sa nedá použiť. Vyberte iný."
   }
 }

@@ -59,7 +59,8 @@
     "not_supported": "Todavía no está disponible en esta versión.",
     "invalid": "Revisa lo que has introducido e inténtalo de nuevo.",
     "keystore_unavailable": "No se puede recordar la contraseña: este sistema no tiene un servicio de almacén de claves donde guardar la clave de forma segura. No se ha guardado nada.",
-    "key_mismatch": "La clave de seguridad no coincide con la que da el servidor para esta cuenta, así que el contacto no se añadió. Pide a la persona que te muestre su propio código, en persona."
+    "key_mismatch": "La clave de seguridad no coincide con la que da el servidor para esta cuenta, así que el contacto no se añadió. Pide a la persona que te muestre su propio código, en persona.",
+    "call_link_ended": "Este enlace de llamada ya no funciona."
   },
   "connection": {
     "connecting": "Conectando…",
@@ -148,7 +149,11 @@
     "screenshotNoticesOn": "{{actor}} activó los avisos de captura",
     "screenshotNoticesOnYou": "Activaste los avisos de captura",
     "screenshotNoticesOff": "{{actor}} desactivó los avisos de captura",
-    "screenshotNoticesOffYou": "Desactivaste los avisos de captura"
+    "screenshotNoticesOffYou": "Desactivaste los avisos de captura",
+    "messagePinned": "{{actor}} fijó un mensaje",
+    "messagePinnedYou": "Fijaste un mensaje",
+    "groupEnded": "{{actor}} finalizó el grupo",
+    "groupEndedYou": "Finalizaste el grupo"
   },
   "disappearing": {
     "title": "Mensajes temporales",
@@ -320,7 +325,8 @@
       "unread": "No hay chats sin leer",
       "groups": "Aún no estás en ningún grupo",
       "archived": "No hay chats archivados",
-      "requests": "No hay solicitudes de mensajes"
+      "requests": "No hay solicitudes de mensajes",
+      "folder": "No hay chats en esta carpeta"
     }
   },
   "chat": {
@@ -399,7 +405,22 @@
       "left": "No puedes enviar mensajes a este grupo porque ya no eres miembro.",
       "admins": "Solo los administradores pueden enviar mensajes a este grupo."
     },
-    "searchIn": "Buscar en el chat"
+    "searchIn": "Buscar en el chat",
+    "exceptions": {
+      "title": "Excepciones de notificaciones",
+      "hint": "Este chat está silenciado. Aun así, puedes recibir notificaciones de:",
+      "mentions": "Avisarme de @menciones",
+      "replies": "Notificar respuestas a mis mensajes",
+      "calls": "Sonar en llamadas"
+    },
+    "incognito": {
+      "turnOn": "Leer sin confirmaciones",
+      "turnOff": "Desactivar",
+      "menuOff": "Dejar de leer sin confirmaciones",
+      "peek": "Echar un vistazo",
+      "banner": "Leyendo sin confirmaciones",
+      "bannerHint": "No se envían confirmaciones de lectura y el chat sigue sin leer en tus otros dispositivos hasta que lo desactives o respondas."
+    }
   },
   "composer": {
     "placeholder": "Escribe un mensaje",
@@ -493,7 +514,15 @@
     "maskMasked": "Anonimizada",
     "fxSection": "Efectos de voz",
     "fxTry": "Escucha los efectos en tu voz",
-    "fxTryHint": "Graba 5 segundos y luego escucha cada efecto. La muestra no se envía ni se guarda. Elige efectos con ✨ mientras grabas un mensaje de voz o durante una llamada."
+    "fxTryHint": "Graba 5 segundos y luego escucha cada efecto. La muestra no se envía ni se guarda. Elige efectos con ✨ mientras grabas un mensaje de voz o durante una llamada.",
+    "pauseRecording": "Pausar grabación",
+    "resumeRecording": "Reanudar grabación",
+    "paused": "En pausa",
+    "review": "Detener y escuchar",
+    "discard": "Eliminar grabación",
+    "draft": "Mensaje de voz grabado, aún sin enviar",
+    "slideToLock": "Desliza hacia arriba para bloquear",
+    "slideToCancel": "Desliza a la izquierda para cancelar"
   },
   "message": {
     "deleted": "Se eliminó este mensaje",
@@ -545,7 +574,16 @@
     "accountGone": "Esta cuenta ya no existe. No se puede entregar el mensaje.",
     "deletedByAdmin": "Eliminado por un admin ({{name}})",
     "deletedByYouAsAdmin": "Eliminaste este mensaje como admin",
-    "adminDeleteHint": "Como admin, eliminas los mensajes de otros para todos los miembros. Los miembros con una versión antigua de la app pueden seguir viéndolos."
+    "adminDeleteHint": "Como admin, eliminas los mensajes de otros para todos los miembros. Los miembros con una versión antigua de la app pueden seguir viéndolos.",
+    "showSpoiler": "Mostrar texto oculto",
+    "replyPrivately": "Responder en privado",
+    "privateReplyYours": "Respuesta a tu mensaje en {{group}}",
+    "privateReplyTo": "Respuesta privada a un mensaje en {{group}}",
+    "backfillTitle": "Ya no está en el servidor",
+    "backfillBody": "Este archivo ya no se puede descargar del servidor. Otro de tus dispositivos que aún lo tenga puede enviarlo de nuevo, cifrado de extremo a extremo.",
+    "backfillAsk": "Pedir a mis otros dispositivos",
+    "backfillRequested": "Se preguntó a tus otros dispositivos…",
+    "backfillUnavailable": "Ninguno de tus otros dispositivos tiene este archivo."
   },
   "lightbox": {
     "zoomIn": "Acercar",
@@ -691,7 +729,25 @@
       "title": "¿Salir de “{{name}}”?",
       "body": "Dejarás de recibir mensajes de este grupo. El historial del chat se queda en este dispositivo.",
       "confirm": "Salir del grupo"
-    }
+    },
+    "label": {
+      "set": "Poner etiqueta",
+      "title": "Etiqueta del miembro",
+      "hint": "Un emoji y unas pocas palabras junto al nombre en este grupo.",
+      "remove": "Quitar etiqueta"
+    },
+    "labelsAdminsOnly": "Solo los admins ponen etiquetas",
+    "labelsAdminsOnlyHint": "Si no, cada miembro pone su propia etiqueta.",
+    "end": {
+      "action": "Finalizar grupo",
+      "hint": "Nadie podrá enviar más mensajes. No se puede deshacer.",
+      "title": "¿Finalizar este grupo?",
+      "body": "Nadie podrá enviar más mensajes en «{{group}}» y su enlace de invitación dejará de funcionar. Los miembros aún podrán leerlo y eliminarlo. No se puede deshacer."
+    },
+    "removeDeleteMessages": "Eliminar también sus mensajes",
+    "removeDeleteMessagesHint": "Todo lo que {{name}} envió a este grupo se elimina para todos.",
+    "endedBy": "{{name}} finalizó este grupo",
+    "endedByYou": "Finalizaste este grupo"
   },
   "info": {
     "media": "Multimedia y documentos",
@@ -1028,8 +1084,13 @@
       "title": "Llamadas",
       "allow": "Permitir llamadas",
       "allowHint": "Llamadas de voz y video, incluidas las grupales. Si está desactivado, las llamadas no sonarán en ninguno de tus dispositivos y quien llame verá que no aceptas llamadas.",
-      "relayOnly": "Llamadas solo a través del servidor de {{appName}} (oculta tu dirección IP)",
-      "relayOnlyHint": "Las llamadas directas son más rápidas, pero el dispositivo de la otra persona puede conocer tu dirección IP. Las llamadas retransmitidas la ocultan, aunque pueden tener una calidad algo menor."
+      "relayOnly": "Retransmitir siempre las llamadas (todos los contactos)",
+      "relayOnlyHint": "Las llamadas directas son más rápidas, pero el dispositivo de la otra persona puede conocer tu dirección IP. Las llamadas retransmitidas la ocultan, aunque pueden tener una calidad algo menor.",
+      "lowData": "Usar menos datos en las llamadas",
+      "lowData_always": "Siempre",
+      "lowData_mobile": "Con datos móviles",
+      "lowData_never": "Nunca",
+      "lowDataHint": "Reduce la calidad de las llamadas para ahorrar datos. «Con datos móviles» ahorra solo mientras el teléfono no está en Wi-Fi; los ordenadores usan entonces la calidad normal. Se aplica en todos tus dispositivos."
     },
     "bots": {
       "title": "Bots",
@@ -1147,7 +1208,8 @@
       "declinedByYou": "Rechazaste la llamada de voz",
       "busy": "Ocupado",
       "failed": "No se pudo conectar la llamada",
-      "notAccepted": "No acepta llamadas"
+      "notAccepted": "No acepta llamadas",
+      "dropped": "Llamada cortada · {{duration}}"
     },
     "videoTitle": "Videollamada",
     "incomingVideo": "Videollamada entrante…",
@@ -1175,6 +1237,8 @@
     "shareScreen": "Compartir pantalla",
     "stopSharing": "Dejar de compartir",
     "askScreen": "Pedir pantalla",
+    "pip": "Imagen en imagen",
+    "pipExit": "Salir de imagen en imagen",
     "askedScreen": "Se pidió a {{name}} que comparta su pantalla…",
     "screenRequest": "{{name}} pide ver tu pantalla",
     "screenRequestShare": "Compartir",
@@ -1188,7 +1252,8 @@
       "weak": "Conexión débil",
       "mine": "Tu conexión es débil: tu voz podría entrecortarse",
       "peer": "La conexión de {{name}} parece débil",
-      "cameraStopped": "Tu cámara se detuvo automáticamente para que la voz se oiga con claridad (conexión débil). Puedes volver a activarla."
+      "cameraStopped": "Tu cámara se detuvo automáticamente para que la voz se oiga con claridad (conexión débil). Puedes volver a activarla.",
+      "videoReduced": "Poco ancho de banda: calidad de vídeo reducida"
     },
     "feedback": {
       "title": "Valora la calidad de la llamada",
@@ -1207,7 +1272,57 @@
         "blurry": "La imagen se veía borrosa",
         "dropped": "La llamada se cortó sola",
         "slow": "Tardó en conectarse"
-      }
+      },
+      "includeStats": "Incluir estadísticas técnicas de la llamada",
+      "includeStatsHint": "Solo datos de la conexión (retardo, paquetes perdidos, códec). Sin nombres, números de teléfono ni direcciones IP."
+    },
+    "reactions": "Reacciones",
+    "moreEmoji": "Más emojis",
+    "devices": {
+      "button": "Dispositivos",
+      "microphone": "Micrófono",
+      "camera": "Cámara",
+      "speaker": "Altavoz",
+      "default": "Predeterminado del sistema",
+      "micN": "Micrófono {{n}}",
+      "cameraN": "Cámara {{n}}",
+      "speakerN": "Altavoz {{n}}",
+      "switchCamera": "Cambiar cámara",
+      "fallback": "El dispositivo elegido no está disponible. Se usa el predeterminado.",
+      "micGone": "Micrófono desconectado. Se usa el micrófono predeterminado.",
+      "cameraGone": "Cámara desconectada. Se usa la cámara predeterminada.",
+      "speakerGone": "Altavoz desconectado. Se usa el altavoz predeterminado.",
+      "notConnected": "Dispositivo guardado (no conectado)",
+      "namesHint": "Los nombres de los dispositivos aparecen cuando permites el acceso al micrófono o a la cámara, por ejemplo al probarlos abajo.",
+      "testMic": "Probar micrófono",
+      "stopTest": "Detener prueba",
+      "micLevel": "Nivel del micrófono",
+      "previewCamera": "Vista previa de la cámara",
+      "stopPreview": "Detener vista previa",
+      "testSpeaker": "Reproducir sonido de prueba",
+      "speakerSystem": "Las llamadas usan el altavoz elegido en los ajustes de sonido del sistema."
+    },
+    "reconnecting": "Reconectando…",
+    "switchedToMobile": "Cambiado a datos móviles",
+    "stats": {
+      "title": "Estadísticas de la llamada",
+      "none": "Ninguna llamada en este dispositivo desde que se abrió la app.",
+      "hint": "De tu última llamada en este dispositivo. Solo en memoria, nunca se guardan.",
+      "duration": "Duración",
+      "rtt": "Ida y vuelta (mediana / 90 %)",
+      "jitter": "Jitter (mediana / 90 %)",
+      "loss": "Paquetes perdidos (mediana / 90 %)",
+      "freezes": "Congelaciones del vídeo",
+      "relayed": "A través del relé",
+      "yes": "Sí",
+      "no": "No",
+      "codecs": "Códecs",
+      "end": "Cómo terminó",
+      "end_local": "Colgaste tú",
+      "end_remote": "La otra persona colgó",
+      "end_dropped": "Conexión perdida",
+      "end_failed": "No se pudo conectar",
+      "videoAdapt": "Calidad de vídeo reducida"
     }
   },
   "kt": {
@@ -1406,18 +1521,20 @@
     "bold": "Negrita",
     "italic": "Cursiva",
     "strike": "Tachado",
-    "mono": "Monoespaciado"
+    "mono": "Monoespaciado",
+    "spoiler": "Spoiler"
   },
   "pin": {
     "action": "Fijar",
     "unpin": "Desfijar",
     "pinned": "Fijado",
     "title": "¿Fijar durante cuánto tiempo?",
-    "hint": "Los mensajes fijados solo se guardan en este dispositivo. Un chat puede tener hasta 3; al fijar otro se reemplaza el más antiguo.",
+    "hint": "Todos en este chat ven los mensajes fijados. Un chat puede tener hasta 3; si fijas otro, sustituye al más antiguo.",
     "confirm": "Fijar",
     "h24": "24 horas",
     "d7": "7 días",
     "d30": "30 días",
+    "forever": "Hasta que lo desfijes",
     "bar": "Mensaje fijado",
     "barCount": "Mensaje fijado {{index}} de {{count}}"
   },
@@ -1427,7 +1544,7 @@
     "starred": "Destacado",
     "title": "Mensajes destacados",
     "empty": "No hay mensajes destacados",
-    "emptyHint": "Destaca un mensaje para encontrarlo aquí. Los destacados solo se guardan en este dispositivo y caducan a los 7 días."
+    "emptyHint": "Destaca un mensaje para encontrarlo aquí. Los destacados son privados: solo los ven tus propios dispositivos."
   },
   "invite": {
     "publicTitle": "Grupo público",
@@ -1518,6 +1635,36 @@
       "joined": "Llamada grupal · {{duration}}",
       "startedByYou": "Iniciaste una llamada grupal",
       "missed": "{{actor}} inició una llamada grupal"
+    },
+    "raiseHand": "Levantar la mano",
+    "lowerHand": "Bajar la mano",
+    "handRaised": "{{name}} levantó la mano",
+    "raisedHands": "Manos levantadas ({{count}})",
+    "lowerHandAsk": "Estás hablando. ¿Bajar la mano?",
+    "layoutGrid": "Cuadrícula",
+    "layoutSpeaker": "Orador",
+    "pin": "Fijar",
+    "unpin": "Dejar de fijar",
+    "askMute": "Pedir que silencie",
+    "mutedBy": "{{name}} te silenció",
+    "removeFromCall": "Quitar de la llamada",
+    "removeConfirm": "¿Quitar a {{name}} de esta llamada? No podrá volver a unirse.",
+    "removedBy": "{{name}} te quitó de la llamada",
+    "removed": "{{name}} fue quitado de la llamada",
+    "removedBanner": "Te quitaron de esta llamada",
+    "autoMuted": "Hay muchas personas en esta llamada, así que entraste silenciado.",
+    "large": {
+      "start": "Llamada de grupo grande",
+      "badge": "Llamada grande",
+      "hint": "Hasta {{max}} personas a través del relé multimedia del servidor. La voz y el vídeo siguen cifrados de extremo a extremo: el relé nunca tiene las claves.",
+      "unsupported": "Esta es una llamada grande. Requiere cifrar en el dispositivo cada fotograma de audio y vídeo, algo que esta app no puede hacer en este sistema. Únete desde la app del teléfono o desde otro ordenador, o actualiza la app.",
+      "outdated": "Necesita actualizar la app para participar",
+      "connectFailed": "No se pudo conectar con el relé multimedia de la llamada.",
+      "page": "{{page}} / {{pages}}",
+      "prevPage": "Página anterior",
+      "nextPage": "Página siguiente",
+      "speakerView": "Vista de orador",
+      "gridView": "Vista de cuadrícula"
     }
   },
   "viewOnce": {
@@ -2316,5 +2463,234 @@
     "corrupt": "El archivo no llegó intacto y se ha eliminado. Pide que te lo envíen de nuevo.",
     "speedLimit": "Límite de velocidad",
     "speedNone": "Sin límite"
+  },
+  "noteToSelf": {
+    "title": "Notas personales",
+    "hint": "Notas, archivos y mensajes de voz para ti, en todos tus dispositivos"
+  },
+  "scheduled": {
+    "sendLater": "Enviar más tarde",
+    "inOneHour": "En 1 hora",
+    "tonight": "Esta noche a las {{time}}",
+    "tomorrow": "Mañana a las {{time}}",
+    "custom": "Elegir fecha y hora",
+    "schedule": "Programar",
+    "bar": "Mensajes programados ({{count}})",
+    "title": "Mensajes programados",
+    "deviceOnly": "Se guardan cifrados en este dispositivo y se envían desde él a la hora elegida mientras la app está abierta. Si la app está cerrada en ese momento, el mensaje sale en cuanto la abras.",
+    "sendNow": "Enviar ahora",
+    "sendsAt": "Se envía {{when}}",
+    "failed": "No enviado: {{error}}",
+    "attachments": "Adjuntos: {{count}}",
+    "pastTime": "Elige una hora futura",
+    "scheduledFor": "Programado para {{when}}",
+    "editTitle": "Editar mensaje programado"
+  },
+  "folders": {
+    "title": "Carpetas",
+    "hint": "Las carpetas son pestañas en tu lista de chats. Puedes tener hasta {{count}} y se conservan en todos tus dispositivos.",
+    "new": "Nueva carpeta",
+    "edit": "Editar carpeta",
+    "delete": "Eliminar carpeta",
+    "addTo": "Añadir a carpeta",
+    "name": "Nombre",
+    "namePlaceholder": "Por ejemplo: Trabajo",
+    "emoji": "Emoji de la carpeta",
+    "noEmoji": "Sin emoji",
+    "rules": "Chats en esta carpeta",
+    "ruleDirect": "Todos los chats individuales",
+    "ruleGroups": "Todos los grupos",
+    "ruleUnread": "Solo chats no leídos",
+    "ruleUnreadHint": "Los chats sin mensajes no leídos se ocultan",
+    "ruleMuted": "Incluir chats silenciados",
+    "included": "Chats añadidos",
+    "excluded": "Chats excluidos",
+    "addChats": "Añadir chats",
+    "excludeChats": "Excluir chats",
+    "includeTitle": "Chats que añadir",
+    "excludeTitle": "Chats que excluir",
+    "removeChat": "Quitar",
+    "unknownChat": "Chat que no está en este dispositivo",
+    "noChats": "No hay chats",
+    "needName": "Ponle un nombre a la carpeta.",
+    "needChats": "Activa un tipo de chat o añade chats.",
+    "limit": "Puedes tener hasta {{count}} carpetas.",
+    "moveUp": "Subir",
+    "moveDown": "Bajar",
+    "suggested": "Carpetas sugeridas",
+    "archivedHint": "Este chat está archivado: volverá a aparecer en las carpetas cuando lo desarchives.",
+    "preset": {
+      "unread": "No leídos",
+      "direct": "Individuales",
+      "groups": "Grupos"
+    },
+    "presetHint": {
+      "unread": "Chats con mensajes no leídos",
+      "direct": "Tus chats individuales",
+      "groups": "Todos tus grupos"
+    }
+  },
+  "calls": {
+    "title": "Llamadas",
+    "all": "Todas",
+    "missed": "Perdidas",
+    "incoming": "Entrante",
+    "outgoing": "Saliente",
+    "declined": "Rechazada",
+    "empty": "Aún no hay llamadas",
+    "emptyMissed": "No hay llamadas perdidas",
+    "start": "Iniciar una llamada",
+    "search": "Buscar contactos",
+    "inProgress": "En curso",
+    "callBack": "Devolver llamada",
+    "openChat": "Abrir chat",
+    "delete": "Quitar del registro de llamadas",
+    "clear": "Borrar registro de llamadas",
+    "clearBody": "Todas las llamadas se eliminan de esta lista y de tus chats, en todos tus dispositivos.",
+    "missedFrom": "Llamada perdida de {{name}}",
+    "missedVideoFrom": "Videollamada perdida de {{name}}",
+    "missedCall": "Llamada perdida"
+  },
+  "mediaSettings": {
+    "section": "Multimedia",
+    "quality": "Calidad de fotos y vídeos al enviar",
+    "standard": "Estándar",
+    "high": "Alta",
+    "qualityHint": "La calidad alta envía fotos más nítidas y grandes que tardan más en enviarse. La ubicación y otros datos de la foto siempre se eliminan.",
+    "autoDownload": "Descarga automática",
+    "autoHint": "Nada de las solicitudes de mensaje se descarga solo.",
+    "photos": "Fotos",
+    "videos": "Vídeos",
+    "voice": "Mensajes de voz",
+    "files": "Archivos",
+    "wifi": "Con Wi-Fi",
+    "cellular": "Con datos móviles",
+    "hd": "HD",
+    "hdOn": "Alta calidad: activada",
+    "hdOff": "Alta calidad: desactivada"
+  },
+  "notifProfiles": {
+    "title": "Perfiles de notificaciones",
+    "hint": "Mientras un perfil está activo, solo los chats permitidos pueden notificarte. Actívalo tú mismo o ponle un horario.",
+    "new": "Nuevo perfil",
+    "edit": "Editar perfil",
+    "delete": "Eliminar perfil",
+    "name": "Nombre",
+    "namePlaceholder": "Trabajo, Sueño…",
+    "emoji": "Emoji",
+    "needName": "Ponle un nombre al perfil.",
+    "limit": "Puedes tener hasta {{count}} perfiles.",
+    "allowed": "Chats permitidos",
+    "allowedHint": "Los mensajes y llamadas de estos chats te seguirán avisando.",
+    "addAllowed": "Añadir chats",
+    "callsEveryone": "Permitir llamadas de todos",
+    "callsEveryoneHint": "Las llamadas suenan de cualquiera; los mensajes siguen en silencio.",
+    "mentions": "Notificar @menciones",
+    "schedule": "Horario",
+    "scheduleHint": "Activar automáticamente en horas determinadas",
+    "start": "Inicio",
+    "end": "Fin",
+    "overnight": "Termina al día siguiente.",
+    "noDays": "Elige al menos un día.",
+    "everyDay": "Todos los días",
+    "allDay": "Todo el día",
+    "on": "Activado",
+    "off": "Desactivado",
+    "turnOn": "Activar",
+    "turnOff": "Desactivar",
+    "turnOnTitle": "Activar {{name}}",
+    "untilOff": "Hasta que lo desactives",
+    "untilTime": "Hasta las {{time}}",
+    "choice": {
+      "forever": "Hasta que lo desactive",
+      "hour": "Durante 1 hora",
+      "schedule": "Hasta que termine el horario"
+    }
+  },
+  "callLink": {
+    "section": "Enlaces de llamada",
+    "create": "Crear enlace de llamada",
+    "newTitle": "Nuevo enlace de llamada",
+    "name": "Nombre",
+    "namePlaceholder": "Llamada de equipo",
+    "approval": "Aprobar nuevos participantes",
+    "approvalHint": "Quienes abran el enlace esperan hasta que un administrador los deje entrar.",
+    "expiry": "El enlace funciona",
+    "expiryChoice": {
+      "never": "Sin fecha de fin",
+      "1h": "Durante 1 hora",
+      "1d": "Durante 1 día",
+      "7d": "Durante 7 días",
+      "30d": "Durante 30 días"
+    },
+    "expiresAt": "Funciona hasta el {{time}}",
+    "expired": "Caducado",
+    "hint": "Cualquiera con el enlace puede unirse a la llamada, ahora o más tarde. Hasta {{max}} dispositivos a la vez.",
+    "share": "Compartir enlace",
+    "settings": "Ajustes del enlace de llamada",
+    "delete": "Eliminar enlace de llamada",
+    "deleteBody": "El enlace deja de funcionar para todos y el enlace de llamada sale de tu lista.",
+    "leaveBody": "El enlace de llamada sale de tu lista. Solo podrás volver con su enlace.",
+    "resetBody": "El enlace actual deja de funcionar. Las personas rechazadas pueden volver a pedirlo con el nuevo.",
+    "linkOff": "El enlace está desactivado",
+    "turnOn": "Crear un enlace nuevo",
+    "notAdmin": "Solo los administradores ven y comparten el enlace.",
+    "inCall": "En la llamada: {{count}}",
+    "waitingCount": "Esperando para entrar: {{count}}"
+  },
+  "preJoin": {
+    "title": "Unirse a la llamada",
+    "cameraOff": "Tu cámara está apagada",
+    "nobody": "Todavía no hay nadie en la llamada",
+    "inCall": "En la llamada: {{names}}",
+    "inCallMore": "En la llamada: {{names}} +{{count}}",
+    "full": "La llamada está llena",
+    "waiting": "Esperando a que un administrador te deje entrar…",
+    "denied": "Un administrador no te dejó entrar.",
+    "start": "Iniciar llamada"
+  },
+  "lobby": {
+    "wants": "{{name}} quiere unirse",
+    "many": "Quieren unirse: {{count}}",
+    "show": "Mostrar",
+    "hide": "Ocultar",
+    "approve": "Aprobar",
+    "deny": "Rechazar",
+    "approveAll": "Aprobar todo",
+    "denyAll": "Rechazar todo"
+  },
+  "backups": {
+    "title": "Copias de seguridad en una carpeta",
+    "hint": "Una copia cifrada de tus chats, contactos, grupos y ajustes, guardada en una carpeta que eliges. Solo tu cuenta puede abrirla: restáurala al iniciar sesión en una instalación nueva.",
+    "noFolder": "Ninguna carpeta elegida",
+    "chooseFolder": "Elegir carpeta",
+    "iosFolder": "Se guardan en la app Archivos, en la carpeta Backups de esta app.",
+    "now": "Hacer copia ahora",
+    "running": "Haciendo copia… {{percent}} %",
+    "done": "Copia guardada: {{messages}} mensajes, {{media}} archivos multimedia.",
+    "last": "Última copia: {{date}} ({{size}})",
+    "never": "Aún no hay copias.",
+    "failed": "La última copia falló: {{error}}",
+    "auto": "Copias automáticas",
+    "auto_off": "Desactivadas",
+    "auto_daily": "Diarias",
+    "auto_weekly": "Semanales",
+    "keep": "Copias que se conservan",
+    "media": "Incluir fotos y archivos",
+    "mediaHint": "La copia ocupa más. Los mensajes temporales y de una sola visualización nunca se copian.",
+    "purge": "Borrar con la contraseña de emergencia",
+    "purgeHint": "La contraseña de emergencia también borra las copias de esta cuenta en la carpeta.",
+    "temporary": "No se hacen copias mientras el modo temporal está activo.",
+    "restore": "Restaurar desde un archivo de copia",
+    "restoreHint": "Recupera los chats de una copia hecha por esta cuenta. Lo que ya hay aquí se conserva y este dispositivo mantiene sus propias claves de seguridad.",
+    "restoreOffer": "¿Restaurar tus chats desde una copia?",
+    "restoreConfirm": "¿Restaurar la copia del {{date}}?",
+    "restoring": "Restaurando… {{percent}} %",
+    "restored": "Se restauraron {{messages}} mensajes y {{media}} archivos multimedia.",
+    "skip": "Ahora no",
+    "errWrongAccount": "Esta copia pertenece a otra cuenta.",
+    "errCorrupt": "El archivo de copia está dañado o fue modificado. No se restauró nada.",
+    "errNotBackup": "Este no es un archivo de copia.",
+    "errFolder": "No se puede usar la carpeta de copias. Elige otra."
   }
 }

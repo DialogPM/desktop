@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { Icon } from "../../components/Icon";
 import { formatBytes } from "../../lib/format";
 import { useIsMobile, useLocale } from "../../lib/hooks";
+import { useMediaSettings } from "../../lib/mediaSettings";
 import { pickFiles, toOutgoingAttachment, type PickedFile } from "../../lib/platform";
 import type { OutgoingAttachment } from "../../lib/types";
 import { sendMessage } from "../../store/actions";
@@ -29,6 +30,10 @@ function SendMediaInner() {
   const [caption, setCaption] = useState("");
   const [sending, setSending] = useState(false);
   const [viewOnceOn, setViewOnce] = useState(false);
+  // HD: this send in high (or standard) quality instead of the media setting.
+  const [hd, setHd] = useState(() => useMediaSettings.getState().high_quality);
+  const hasPhoto = mode === "media" && files.some(isImg);
+  const photo = async (f: PickedFile): Promise<OutgoingAttachment> => ({ ...(await imageAttachment(f)), hd });
   // Image being annotated (index into `files`).
   const [annotating, setAnnotating] = useState<number | null>(null);
   // View once: exactly one photo or video, without a caption.
@@ -43,7 +48,7 @@ function SendMediaInner() {
     try {
       if (viewOnce) {
         const f = files[0];
-        const att = isImg(f) ? await imageAttachment(f) : await toOutgoingAttachment(f, "video");
+        const att = isImg(f) ? await photo(f) : await toOutgoingAttachment(f, "video");
         await sendMessage({ conversation_id: conversationId, attachments: [att], view_once: true });
         close();
         return;
@@ -55,7 +60,7 @@ function SendMediaInner() {
       let captionUsed = false;
       if (images.length) {
         const atts: OutgoingAttachment[] = [];
-        for (const f of images) atts.push(await imageAttachment(f));
+        for (const f of images) atts.push(await photo(f));
         await sendMessage({ conversation_id: conversationId, text, attachments: atts });
         captionUsed = true;
       }
@@ -194,6 +199,20 @@ function SendMediaInner() {
                 }}
               >
                 <ViewOnceIcon size={20} />
+              </button>
+            </Tooltip>
+          )}
+          {hasPhoto && (
+            <Tooltip label={hd ? t("mediaSettings.hdOn") : t("mediaSettings.hdOff")} multiline maw={260}>
+              <button
+                type="button"
+                className="composer-round"
+                style={{ background: hd ? "var(--accent)" : "var(--sunk)", color: hd ? "var(--on-accent)" : undefined, fontWeight: 700, fontSize: 13 }}
+                aria-pressed={hd}
+                aria-label={hd ? t("mediaSettings.hdOn") : t("mediaSettings.hdOff")}
+                onClick={() => setHd(!hd)}
+              >
+                {t("mediaSettings.hd")}
               </button>
             </Tooltip>
           )}

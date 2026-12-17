@@ -59,7 +59,8 @@
     "not_supported": "Încă nu e disponibil în această versiune.",
     "invalid": "Verifică ce ai completat și încearcă din nou.",
     "keystore_unavailable": "Parola nu poate fi reținută: acest sistem nu are un serviciu de păstrare a cheilor în care cheia să stea în siguranță. Nu s-a salvat nimic.",
-    "key_mismatch": "Cheia de securitate nu se potrivește cu cea pe care o dă serverul pentru acest cont, așa că persoana nu a fost adăugată. Roagă persoana să-ți arate propriul cod, față în față."
+    "key_mismatch": "Cheia de securitate nu se potrivește cu cea pe care o dă serverul pentru acest cont, așa că persoana nu a fost adăugată. Roagă persoana să-ți arate propriul cod, față în față.",
+    "call_link_ended": "Acest link de apel nu mai funcționează."
   },
   "connection": {
     "connecting": "Se conectează…",
@@ -150,7 +151,11 @@
     "screenshotNoticesOn": "{{actor}} a activat avizele de captură",
     "screenshotNoticesOnYou": "Ai activat avizele de captură",
     "screenshotNoticesOff": "{{actor}} a dezactivat avizele de captură",
-    "screenshotNoticesOffYou": "Ai dezactivat avizele de captură"
+    "screenshotNoticesOffYou": "Ai dezactivat avizele de captură",
+    "messagePinned": "{{actor}} a fixat un mesaj",
+    "messagePinnedYou": "Ai fixat un mesaj",
+    "groupEnded": "{{actor}} a încheiat grupul",
+    "groupEndedYou": "Ai încheiat grupul"
   },
   "disappearing": {
     "title": "Mesaje temporare",
@@ -323,7 +328,8 @@
       "unread": "Nicio conversație necitită",
       "groups": "Nu faci parte încă din niciun grup",
       "archived": "Nicio conversație arhivată",
-      "requests": "Nicio cerere de mesaj"
+      "requests": "Nicio cerere de mesaj",
+      "folder": "Nicio conversație în acest dosar"
     }
   },
   "chat": {
@@ -402,7 +408,22 @@
       "left": "Nu poți trimite mesaje în acest grup deoarece nu mai ești membru.",
       "admins": "Doar administratorii pot trimite mesaje în acest grup."
     },
-    "searchIn": "Caută în conversație"
+    "searchIn": "Caută în conversație",
+    "exceptions": {
+      "title": "Excepții de la notificări",
+      "hint": "Această conversație este fără notificări. Poți fi notificat totuși pentru:",
+      "mentions": "Notifică-mă pentru @mențiuni",
+      "replies": "Notifică pentru răspunsuri la mesajele mele",
+      "calls": "Sună la apeluri"
+    },
+    "incognito": {
+      "turnOn": "Citește fără confirmări",
+      "turnOff": "Dezactivează",
+      "menuOff": "Nu mai citi fără confirmări",
+      "peek": "Aruncă o privire",
+      "banner": "Citești fără confirmări",
+      "bannerHint": "Nu se trimit confirmări de citire, iar conversația rămâne necitită pe celelalte dispozitive până dezactivezi această opțiune sau răspunzi."
+    }
   },
   "composer": {
     "placeholder": "Scrie un mesaj",
@@ -496,7 +517,15 @@
     "maskMasked": "Anonimizat",
     "fxSection": "Efecte vocale",
     "fxTry": "Ascultă efectele pe vocea ta",
-    "fxTryHint": "Înregistrează 5 secunde, apoi ascultă fiecare efect. Mostra nu se trimite și nu se salvează. Efectele le alegi cu ✨ când înregistrezi un mesaj vocal sau în timpul unui apel."
+    "fxTryHint": "Înregistrează 5 secunde, apoi ascultă fiecare efect. Mostra nu se trimite și nu se salvează. Efectele le alegi cu ✨ când înregistrezi un mesaj vocal sau în timpul unui apel.",
+    "pauseRecording": "Pune înregistrarea pe pauză",
+    "resumeRecording": "Reia înregistrarea",
+    "paused": "Pe pauză",
+    "review": "Oprește și ascultă",
+    "discard": "Șterge înregistrarea",
+    "draft": "Mesaj vocal înregistrat, încă netrimis",
+    "slideToLock": "Glisează în sus pentru blocare",
+    "slideToCancel": "Glisează la stânga pentru anulare"
   },
   "message": {
     "deleted": "Acest mesaj a fost șters",
@@ -552,7 +581,16 @@
     "accountGone": "Acest cont nu mai există. Mesajul nu poate fi livrat.",
     "deletedByAdmin": "Șters de un administrator ({{name}})",
     "deletedByYouAsAdmin": "Ai șters acest mesaj ca administrator",
-    "adminDeleteHint": "Ca administrator, ștergi mesajele altora pentru toți membrii. Membrii cu o versiune mai veche a aplicației le pot vedea în continuare."
+    "adminDeleteHint": "Ca administrator, ștergi mesajele altora pentru toți membrii. Membrii cu o versiune mai veche a aplicației le pot vedea în continuare.",
+    "showSpoiler": "Arată textul ascuns",
+    "replyPrivately": "Răspunde în privat",
+    "privateReplyYours": "Răspuns la mesajul tău din {{group}}",
+    "privateReplyTo": "Răspuns în privat la un mesaj din {{group}}",
+    "backfillTitle": "Nu mai e pe server",
+    "backfillBody": "Fișierul nu mai poate fi descărcat de pe server. Unul dintre celelalte dispozitive ale tale care îl mai are îl poate trimite din nou, criptat end-to-end.",
+    "backfillAsk": "Cere de la celelalte dispozitive",
+    "backfillRequested": "Am întrebat celelalte dispozitive…",
+    "backfillUnavailable": "Niciunul dintre celelalte dispozitive nu are acest fișier."
   },
   "lightbox": {
     "zoomIn": "Mărește",
@@ -702,7 +740,25 @@
       "title": "Părăsești „{{name}}”?",
       "body": "Nu vei mai primi mesaje din acest grup. Istoricul conversației rămâne pe acest dispozitiv.",
       "confirm": "Părăsește grupul"
-    }
+    },
+    "label": {
+      "set": "Setează eticheta",
+      "title": "Eticheta membrului",
+      "hint": "Un emoji și câteva cuvinte afișate lângă nume în acest grup.",
+      "remove": "Șterge eticheta"
+    },
+    "labelsAdminsOnly": "Doar adminii setează etichete",
+    "labelsAdminsOnlyHint": "Altfel fiecare membru își setează propria etichetă.",
+    "end": {
+      "action": "Încheie grupul",
+      "hint": "Nimeni nu mai poate trimite mesaje. Acțiunea nu poate fi anulată.",
+      "title": "Încheiați acest grup?",
+      "body": "Nimeni nu va mai putea trimite mesaje în „{{group}}”, iar linkul de invitație nu va mai funcționa. Membrii îl pot citi și șterge în continuare. Acțiunea nu poate fi anulată."
+    },
+    "removeDeleteMessages": "Șterge și mesajele sale",
+    "removeDeleteMessagesHint": "Tot ce a trimis {{name}} în acest grup se șterge pentru toți.",
+    "endedBy": "Acest grup a fost încheiat de {{name}}",
+    "endedByYou": "Ai încheiat acest grup"
   },
   "info": {
     "media": "Media și documente",
@@ -1043,8 +1099,13 @@
       "title": "Apeluri",
       "allow": "Permite apeluri",
       "allowHint": "Apeluri vocale și video, inclusiv apelurile de grup. Când sunt dezactivate, apelurile nu sună pe niciunul dintre dispozitivele tale, iar cei care te sună văd că nu accepți apeluri.",
-      "relayOnly": "Apeluri doar prin serverul {{appName}} (ascunde adresa IP)",
-      "relayOnlyHint": "Apelurile directe sunt mai rapide, dar dispozitivul celeilalte persoane poate afla adresa ta IP. Apelurile prin releu o ascund, dar pot avea o calitate puțin mai scăzută."
+      "relayOnly": "Trimite mereu apelurile prin releu (toate contactele)",
+      "relayOnlyHint": "Apelurile directe sunt mai rapide, dar dispozitivul celeilalte persoane poate afla adresa ta IP. Apelurile prin releu o ascund, dar pot avea o calitate puțin mai scăzută.",
+      "lowData": "Folosește mai puține date pentru apeluri",
+      "lowData_always": "Mereu",
+      "lowData_mobile": "Pe date mobile",
+      "lowData_never": "Niciodată",
+      "lowDataHint": "Scade calitatea apelurilor ca să economisească date. „Pe date mobile” economisește doar cât timp telefonul nu e pe Wi-Fi; calculatoarele folosesc atunci calitatea normală. Se aplică pe toate dispozitivele tale."
     },
     "bots": {
       "title": "Boți",
@@ -1162,7 +1223,8 @@
       "declinedByYou": "Ai respins apelul vocal",
       "busy": "Ocupat",
       "failed": "Apelul nu s-a putut conecta",
-      "notAccepted": "Apeluri neacceptate"
+      "notAccepted": "Apeluri neacceptate",
+      "dropped": "Apel întrerupt · {{duration}}"
     },
     "videoTitle": "Apel video",
     "incomingVideo": "Apel video primit…",
@@ -1190,6 +1252,8 @@
     "shareScreen": "Partajează ecranul",
     "stopSharing": "Oprește partajarea",
     "askScreen": "Cere ecranul",
+    "pip": "Imagine în imagine",
+    "pipExit": "Ieși din imagine în imagine",
     "askedScreen": "I-ai cerut lui {{name}} să-și partajeze ecranul…",
     "screenRequest": "{{name}} cere să-ți vadă ecranul",
     "screenRequestShare": "Partajează",
@@ -1203,7 +1267,8 @@
       "weak": "Conexiune slabă",
       "mine": "Conexiunea ta e slabă: vocea ta poate ajunge cu întreruperi",
       "peer": "Conexiunea lui {{name}} pare slabă",
-      "cameraStopped": "Camera s-a oprit automat ca vocea să rămână clară (conexiune slabă). O poți porni din nou."
+      "cameraStopped": "Camera s-a oprit automat ca vocea să rămână clară (conexiune slabă). O poți porni din nou.",
+      "videoReduced": "Lățime de bandă mică — calitatea video a fost redusă"
     },
     "feedback": {
       "title": "Evaluează calitatea apelului",
@@ -1222,7 +1287,57 @@
         "blurry": "Imagine neclară",
         "dropped": "Apelul s-a închis singur",
         "slow": "S-a conectat greu"
-      }
+      },
+      "includeStats": "Include statisticile tehnice ale apelului",
+      "includeStatsHint": "Doar date despre conexiune (întârziere, pachete pierdute, codec). Fără nume, numere de telefon sau adrese IP."
+    },
+    "reactions": "Reacții",
+    "moreEmoji": "Mai multe emoji",
+    "devices": {
+      "button": "Dispozitive",
+      "microphone": "Microfon",
+      "camera": "Cameră",
+      "speaker": "Difuzor",
+      "default": "Implicit (sistem)",
+      "micN": "Microfon {{n}}",
+      "cameraN": "Cameră {{n}}",
+      "speakerN": "Difuzor {{n}}",
+      "switchCamera": "Schimbă camera",
+      "fallback": "Dispozitivul ales nu este disponibil. Se folosește cel implicit.",
+      "micGone": "Microfon deconectat. Se folosește microfonul implicit.",
+      "cameraGone": "Cameră deconectată. Se folosește camera implicită.",
+      "speakerGone": "Difuzor deconectat. Se folosește difuzorul implicit.",
+      "notConnected": "Dispozitiv salvat (neconectat)",
+      "namesHint": "Numele dispozitivelor apar după ce permiți accesul la microfon sau cameră, de exemplu testându-le mai jos.",
+      "testMic": "Testează microfonul",
+      "stopTest": "Oprește testul",
+      "micLevel": "Nivelul microfonului",
+      "previewCamera": "Previzualizează camera",
+      "stopPreview": "Oprește previzualizarea",
+      "testSpeaker": "Redă un sunet de test",
+      "speakerSystem": "Apelurile folosesc difuzorul ales în setările de sunet ale sistemului."
+    },
+    "reconnecting": "Se reconectează…",
+    "switchedToMobile": "Ai trecut pe date mobile",
+    "stats": {
+      "title": "Statistici apel",
+      "none": "Niciun apel pe acest dispozitiv de când a fost deschisă aplicația.",
+      "hint": "Din ultimul tău apel pe acest dispozitiv. Păstrate doar în memorie, nu se salvează niciodată.",
+      "duration": "Durată",
+      "rtt": "Dus-întors (median / 90%)",
+      "jitter": "Jitter (median / 90%)",
+      "loss": "Pachete pierdute (median / 90%)",
+      "freezes": "Înghețări ale imaginii",
+      "relayed": "Prin releu",
+      "yes": "Da",
+      "no": "Nu",
+      "codecs": "Codecuri",
+      "end": "Cum s-a încheiat",
+      "end_local": "Ai închis tu",
+      "end_remote": "Celălalt a închis",
+      "end_dropped": "Conexiune pierdută",
+      "end_failed": "Nu s-a putut conecta",
+      "videoAdapt": "Calitate video redusă"
     }
   },
   "kt": {
@@ -1421,18 +1536,20 @@
     "bold": "Îngroșat",
     "italic": "Cursiv",
     "strike": "Tăiat",
-    "mono": "Monospațiat"
+    "mono": "Monospațiat",
+    "spoiler": "Spoiler"
   },
   "pin": {
     "action": "Fixează",
     "unpin": "Anulează fixarea",
     "pinned": "Fixat",
     "title": "Pentru cât timp fixezi?",
-    "hint": "Mesajele fixate rămân doar pe acest dispozitiv. O conversație poate avea cel mult 3; dacă fixezi altul, îl înlocuiește pe cel mai vechi.",
+    "hint": "Toți cei din conversație văd mesajele fixate. O conversație poate avea cel mult 3; dacă fixezi altul, îl înlocuiește pe cel mai vechi.",
     "confirm": "Fixează",
     "h24": "24 de ore",
     "d7": "7 zile",
     "d30": "30 de zile",
+    "forever": "Până îl anulezi",
     "bar": "Mesaj fixat",
     "barCount": "Mesaj fixat {{index}} din {{count}}"
   },
@@ -1442,7 +1559,7 @@
     "starred": "Cu stea",
     "title": "Mesaje cu stea",
     "empty": "Niciun mesaj cu stea",
-    "emptyHint": "Marchează un mesaj cu stea ca să-l găsești aici. Stelele rămân doar pe acest dispozitiv și expiră după 7 zile."
+    "emptyHint": "Marchează un mesaj cu stea ca să-l găsești aici. Stelele sunt private: le văd doar dispozitivele tale."
   },
   "invite": {
     "publicTitle": "Grup public",
@@ -1535,6 +1652,36 @@
       "joined": "Apel de grup · {{duration}}",
       "startedByYou": "Ai început un apel de grup",
       "missed": "{{actor}} a început un apel de grup"
+    },
+    "raiseHand": "Ridică mâna",
+    "lowerHand": "Coboară mâna",
+    "handRaised": "{{name}} a ridicat mâna",
+    "raisedHands": "Mâini ridicate ({{count}})",
+    "lowerHandAsk": "Vorbești. Cobori mâna?",
+    "layoutGrid": "Grilă",
+    "layoutSpeaker": "Vorbitor",
+    "pin": "Fixează",
+    "unpin": "Anulează fixarea",
+    "askMute": "Cere să-și închidă microfonul",
+    "mutedBy": "{{name}} ți-a închis microfonul",
+    "removeFromCall": "Scoate din apel",
+    "removeConfirm": "Scoți pe {{name}} din acest apel? Nu se va mai putea alătura.",
+    "removedBy": "{{name}} te-a scos din apel",
+    "removed": "{{name}} a fost scos din apel",
+    "removedBanner": "Ai fost scos din acest apel",
+    "autoMuted": "Sunt multe persoane în apel, așa că ai intrat cu microfonul închis.",
+    "large": {
+      "start": "Apel de grup mare",
+      "badge": "Apel mare",
+      "hint": "Până la {{max}} de persoane prin releul media al serverului. Vocea și video rămân criptate end-to-end: releul nu are niciodată cheile.",
+      "unsupported": "Acesta este un apel mare. Necesită criptarea pe dispozitiv a fiecărui cadru audio și video, ceea ce această aplicație nu poate face pe acest sistem. Intră din aplicația de telefon sau de pe alt calculator, ori actualizează aplicația.",
+      "outdated": "Are nevoie de o actualizare a aplicației ca să participe",
+      "connectFailed": "Nu s-a putut face conexiunea cu releul media al apelului.",
+      "page": "{{page}} / {{pages}}",
+      "prevPage": "Pagina anterioară",
+      "nextPage": "Pagina următoare",
+      "speakerView": "Vorbitorul",
+      "gridView": "Grilă"
     }
   },
   "viewOnce": {
@@ -2345,5 +2492,234 @@
     "corrupt": "Fișierul nu a ajuns întreg și a fost șters. Cere să fie trimis din nou.",
     "speedLimit": "Limită de viteză",
     "speedNone": "Fără limită"
+  },
+  "noteToSelf": {
+    "title": "Notițe personale",
+    "hint": "Notițe, fișiere și mesaje vocale pentru tine, pe toate dispozitivele tale"
+  },
+  "scheduled": {
+    "sendLater": "Trimite mai târziu",
+    "inOneHour": "Peste o oră",
+    "tonight": "Diseară la {{time}}",
+    "tomorrow": "Mâine la {{time}}",
+    "custom": "Alege data și ora",
+    "schedule": "Programează",
+    "bar": "Mesaje programate ({{count}})",
+    "title": "Mesaje programate",
+    "deviceOnly": "Păstrate criptat pe acest dispozitiv și trimise de pe el la ora aleasă, cât timp aplicația este deschisă. Dacă aplicația este închisă atunci, mesajul pleacă imediat ce o deschizi.",
+    "sendNow": "Trimite acum",
+    "sendsAt": "Se trimite {{when}}",
+    "failed": "Netrimis: {{error}}",
+    "attachments": "Atașamente: {{count}}",
+    "pastTime": "Alege o oră din viitor",
+    "scheduledFor": "Programat pentru {{when}}",
+    "editTitle": "Editează mesajul programat"
+  },
+  "folders": {
+    "title": "Dosare",
+    "hint": "Dosarele sunt file în lista de conversații. Poți avea până la {{count}} și se păstrează pe toate dispozitivele tale.",
+    "new": "Dosar nou",
+    "edit": "Editează dosarul",
+    "delete": "Șterge dosarul",
+    "addTo": "Adaugă în dosar",
+    "name": "Nume",
+    "namePlaceholder": "De exemplu: Serviciu",
+    "emoji": "Emoji pentru dosar",
+    "noEmoji": "Fără emoji",
+    "rules": "Conversații din acest dosar",
+    "ruleDirect": "Toate conversațiile directe",
+    "ruleGroups": "Toate grupurile",
+    "ruleUnread": "Doar conversațiile necitite",
+    "ruleUnreadHint": "Conversațiile fără mesaje necitite sunt ascunse",
+    "ruleMuted": "Include conversațiile cu notificări dezactivate",
+    "included": "Conversații adăugate",
+    "excluded": "Conversații excluse",
+    "addChats": "Adaugă conversații",
+    "excludeChats": "Exclude conversații",
+    "includeTitle": "Conversații de adăugat",
+    "excludeTitle": "Conversații de exclus",
+    "removeChat": "Elimină",
+    "unknownChat": "Conversație care nu e pe acest dispozitiv",
+    "noChats": "Nicio conversație",
+    "needName": "Dă un nume dosarului.",
+    "needChats": "Activează un tip de conversație sau adaugă conversații.",
+    "limit": "Poți avea până la {{count}} dosare.",
+    "moveUp": "Mută mai sus",
+    "moveDown": "Mută mai jos",
+    "suggested": "Dosare sugerate",
+    "archivedHint": "Această conversație e arhivată: apare din nou în dosare după ce o dezarhivezi.",
+    "preset": {
+      "unread": "Necitite",
+      "direct": "Directe",
+      "groups": "Grupuri"
+    },
+    "presetHint": {
+      "unread": "Conversații cu mesaje necitite",
+      "direct": "Conversațiile tale unu-la-unu",
+      "groups": "Toate grupurile tale"
+    }
+  },
+  "calls": {
+    "title": "Apeluri",
+    "all": "Toate",
+    "missed": "Pierdute",
+    "incoming": "Primit",
+    "outgoing": "Efectuat",
+    "declined": "Respins",
+    "empty": "Niciun apel încă",
+    "emptyMissed": "Niciun apel pierdut",
+    "start": "Începe un apel",
+    "search": "Caută contacte",
+    "inProgress": "În desfășurare",
+    "callBack": "Sună înapoi",
+    "openChat": "Deschide conversația",
+    "delete": "Șterge din lista de apeluri",
+    "clear": "Golește lista de apeluri",
+    "clearBody": "Toate apelurile sunt șterse din această listă și din conversații, pe toate dispozitivele tale.",
+    "missedFrom": "Apel pierdut de la {{name}}",
+    "missedVideoFrom": "Apel video pierdut de la {{name}}",
+    "missedCall": "Apel pierdut"
+  },
+  "mediaSettings": {
+    "section": "Media",
+    "quality": "Calitatea pozelor și videoclipurilor trimise",
+    "standard": "Standard",
+    "high": "Înaltă",
+    "qualityHint": "Calitatea înaltă trimite poze mai clare și mai mari, care se trimit mai greu. Locația și celelalte detalii ale pozei sunt mereu șterse.",
+    "autoDownload": "Descărcare automată",
+    "autoHint": "Nimic din cererile de mesaj nu se descarcă singur.",
+    "photos": "Poze",
+    "videos": "Videoclipuri",
+    "voice": "Mesaje vocale",
+    "files": "Fișiere",
+    "wifi": "Pe Wi-Fi",
+    "cellular": "Pe date mobile",
+    "hd": "HD",
+    "hdOn": "Calitate înaltă: pornită",
+    "hdOff": "Calitate înaltă: oprită"
+  },
+  "notifProfiles": {
+    "title": "Profiluri de notificări",
+    "hint": "Cât timp un profil este activ, te pot notifica doar conversațiile permise. Activează-l manual sau dă-i un program.",
+    "new": "Profil nou",
+    "edit": "Editează profilul",
+    "delete": "Șterge profilul",
+    "name": "Nume",
+    "namePlaceholder": "Serviciu, Somn…",
+    "emoji": "Emoji",
+    "needName": "Dă un nume profilului.",
+    "limit": "Poți avea cel mult {{count}} profiluri.",
+    "allowed": "Conversații permise",
+    "allowedHint": "Mesajele și apelurile din aceste conversații te notifică în continuare.",
+    "addAllowed": "Adaugă conversații",
+    "callsEveryone": "Permite apelurile de la oricine",
+    "callsEveryoneHint": "Apelurile sună de la oricine; mesajele rămân silențioase.",
+    "mentions": "Notifică pentru @mențiuni",
+    "schedule": "Program",
+    "scheduleHint": "Se activează automat la ore stabilite",
+    "start": "Început",
+    "end": "Sfârșit",
+    "overnight": "Se termină în ziua următoare.",
+    "noDays": "Alege cel puțin o zi.",
+    "everyDay": "În fiecare zi",
+    "allDay": "Toată ziua",
+    "on": "Activ",
+    "off": "Inactiv",
+    "turnOn": "Activează",
+    "turnOff": "Dezactivează",
+    "turnOnTitle": "Activează {{name}}",
+    "untilOff": "Până îl dezactivezi",
+    "untilTime": "Până la {{time}}",
+    "choice": {
+      "forever": "Până îl dezactivez",
+      "hour": "Timp de 1 oră",
+      "schedule": "Până se termină programul"
+    }
+  },
+  "callLink": {
+    "section": "Linkuri de apel",
+    "create": "Creează link de apel",
+    "newTitle": "Link de apel nou",
+    "name": "Nume",
+    "namePlaceholder": "Apel de echipă",
+    "approval": "Aprobă participanții noi",
+    "approvalHint": "Cine deschide linkul așteaptă până îl lasă un administrator să intre.",
+    "expiry": "Linkul funcționează",
+    "expiryChoice": {
+      "never": "Fără dată de final",
+      "1h": "Timp de o oră",
+      "1d": "Timp de o zi",
+      "7d": "Timp de 7 zile",
+      "30d": "Timp de 30 de zile"
+    },
+    "expiresAt": "Funcționează până la {{time}}",
+    "expired": "Expirat",
+    "hint": "Oricine are linkul poate veni la apel, acum sau mai târziu. Cel mult {{max}} dispozitive deodată.",
+    "share": "Distribuie linkul",
+    "settings": "Setările linkului de apel",
+    "delete": "Șterge linkul de apel",
+    "deleteBody": "Linkul nu mai funcționează pentru nimeni, iar linkul de apel dispare din lista ta.",
+    "leaveBody": "Linkul de apel dispare din lista ta. Poți reveni doar cu linkul lui.",
+    "resetBody": "Linkul actual nu mai funcționează. Cei pe care i-ai refuzat pot cere din nou cu cel nou.",
+    "linkOff": "Linkul este oprit",
+    "turnOn": "Fă un link nou",
+    "notAdmin": "Doar administratorii văd și distribuie linkul.",
+    "inCall": "În apel: {{count}}",
+    "waitingCount": "Așteaptă să intre: {{count}}"
+  },
+  "preJoin": {
+    "title": "Intră în apel",
+    "cameraOff": "Camera ta este oprită",
+    "nobody": "Nu este încă nimeni în apel",
+    "inCall": "În apel: {{names}}",
+    "inCallMore": "În apel: {{names}} +{{count}}",
+    "full": "Apelul este plin",
+    "waiting": "Aștepți ca un administrator să te lase să intri…",
+    "denied": "Un administrator nu te-a lăsat să intri.",
+    "start": "Începe apelul"
+  },
+  "lobby": {
+    "wants": "{{name}} vrea să intre",
+    "many": "Vor să intre: {{count}}",
+    "show": "Arată",
+    "hide": "Ascunde",
+    "approve": "Aprobă",
+    "deny": "Refuză",
+    "approveAll": "Aprobă tot",
+    "denyAll": "Refuză tot"
+  },
+  "backups": {
+    "title": "Copii de rezervă într-un dosar",
+    "hint": "O copie criptată a conversațiilor, contactelor, grupurilor și setărilor, salvată într-un dosar ales de tine. Doar contul tău o poate deschide: o restaurezi când te conectezi pe o instalare nouă.",
+    "noFolder": "Niciun dosar ales",
+    "chooseFolder": "Alege dosarul",
+    "iosFolder": "Salvate în aplicația Fișiere, în dosarul Backups al acestei aplicații.",
+    "now": "Fă o copie acum",
+    "running": "Se face copia… {{percent}}%",
+    "done": "Copie salvată: {{messages}} mesaje, {{media}} fișiere media.",
+    "last": "Ultima copie: {{date}} ({{size}})",
+    "never": "Nicio copie încă.",
+    "failed": "Ultima copie a eșuat: {{error}}",
+    "auto": "Copii automate",
+    "auto_off": "Oprit",
+    "auto_daily": "Zilnic",
+    "auto_weekly": "Săptămânal",
+    "keep": "Copii păstrate",
+    "media": "Include fotografii și fișiere",
+    "mediaHint": "Copia devine mai mare. Mesajele care dispar și cele vizibile o singură dată nu intră niciodată în copie.",
+    "purge": "Șterge cu parola de urgență",
+    "purgeHint": "Parola de urgență șterge și copiile acestui cont din dosar.",
+    "temporary": "Nu se fac copii cât timp modul temporar e pornit.",
+    "restore": "Restaurează dintr-un fișier de rezervă",
+    "restoreHint": "Aduce înapoi conversațiile dintr-o copie făcută de acest cont. Ce e deja aici se păstrează, iar dispozitivul își păstrează propriile chei de securitate.",
+    "restoreOffer": "Restaurezi conversațiile dintr-o copie?",
+    "restoreConfirm": "Restaurezi copia făcută pe {{date}}?",
+    "restoring": "Se restaurează… {{percent}}%",
+    "restored": "Restaurate {{messages}} mesaje și {{media}} fișiere media.",
+    "skip": "Nu acum",
+    "errWrongAccount": "Această copie aparține altui cont.",
+    "errCorrupt": "Fișierul de rezervă e deteriorat sau a fost modificat. Nu s-a restaurat nimic.",
+    "errNotBackup": "Acesta nu este un fișier de rezervă.",
+    "errFolder": "Dosarul pentru copii nu poate fi folosit. Alege altul."
   }
 }

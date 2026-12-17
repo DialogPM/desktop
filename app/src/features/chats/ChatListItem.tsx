@@ -12,7 +12,7 @@ import { previewText, systemText } from "../../lib/messageText";
 import { promptPreview } from "../prompts/promptText";
 import { pollPreview } from "../polls/pollText";
 import type { Conversation } from "../../lib/types";
-import { openConversation } from "../../store/actions";
+import { openConversation, peekConversation } from "../../store/actions";
 import { useApp } from "../../store/app";
 import { usePeerOfficial } from "../../store/selectors";
 import { viaAliasText } from "../../components/ViaAliasLine";
@@ -113,9 +113,11 @@ export const ChatListItem = memo(function ChatListItem({ conv, active }: { conv:
         data-active={active}
         data-assistant={assistantMode ?? undefined}
         data-menu-open={!!menu}
-        onClick={() => {
+        onClick={(e) => {
           if (long.consumeClick()) return;
-          openConversation(conv.id);
+          // Alt+click: peek (read without receipts until the chat is left).
+          if (e.altKey && !conv.note_to_self) void peekConversation(conv.id);
+          else openConversation(conv.id);
         }}
         onContextMenu={(e) => {
           e.preventDefault();
@@ -124,7 +126,7 @@ export const ChatListItem = memo(function ChatListItem({ conv, active }: { conv:
         {...long.handlers}
       >
         <span className="chat-row-avatar">
-          <UserAvatar name={conv.title} path={conv.avatar_path} seed={conv.id} size={50} group={conv.kind === "group"} bot={!!conv.bot} />
+          <UserAvatar name={conv.title} path={conv.avatar_path} seed={conv.id} size={50} group={conv.kind === "group"} bot={!!conv.bot} note={!!conv.note_to_self} />
           {conv.disappearing_seconds > 0 && (
             <span className="timer-badge" title={disappearingLabel(conv.disappearing_seconds, t)} aria-label={t("disappearing.title")}>
               <Icon name="timer" size={12} />

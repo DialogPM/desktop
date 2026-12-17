@@ -59,7 +59,8 @@
     "not_supported": "Dette er ikke tilgjengelig i denne versjonen ennå.",
     "invalid": "Sjekk det du skrev inn, og prøv igjen.",
     "keystore_unavailable": "Passordet kan ikke huskes: dette systemet har ingen nøkkellagringstjeneste som kan oppbevare nøkkelen trygt. Ingenting ble lagret.",
-    "key_mismatch": "Sikkerhetsnøkkelen stemmer ikke med den serveren oppgir for denne kontoen, så kontakten ble ikke lagt til. Be personen vise deg sin egen kode, ansikt til ansikt."
+    "key_mismatch": "Sikkerhetsnøkkelen stemmer ikke med den serveren oppgir for denne kontoen, så kontakten ble ikke lagt til. Be personen vise deg sin egen kode, ansikt til ansikt.",
+    "call_link_ended": "Denne samtalelenken virker ikke lenger."
   },
   "connection": {
     "connecting": "Kobler til …",
@@ -148,7 +149,11 @@
     "screenshotNoticesOn": "{{actor}} slo på varsler om skjermbilder",
     "screenshotNoticesOnYou": "Du slo på varsler om skjermbilder",
     "screenshotNoticesOff": "{{actor}} slo av varsler om skjermbilder",
-    "screenshotNoticesOffYou": "Du slo av varsler om skjermbilder"
+    "screenshotNoticesOffYou": "Du slo av varsler om skjermbilder",
+    "messagePinned": "{{actor}} festet en melding",
+    "messagePinnedYou": "Du festet en melding",
+    "groupEnded": "{{actor}} avsluttet gruppen",
+    "groupEndedYou": "Du avsluttet gruppen"
   },
   "disappearing": {
     "title": "Forsvinnende meldinger",
@@ -320,7 +325,8 @@
       "unread": "Ingen uleste chatter",
       "groups": "Du er ikke med i noen grupper ennå",
       "archived": "Ingen arkiverte chatter",
-      "requests": "Ingen meldingsforespørsler"
+      "requests": "Ingen meldingsforespørsler",
+      "folder": "Ingen chatter i denne mappen"
     }
   },
   "chat": {
@@ -399,7 +405,22 @@
       "left": "Du kan ikke sende meldinger til denne gruppen fordi du ikke lenger er medlem.",
       "admins": "Bare administratorer kan sende meldinger til denne gruppen."
     },
-    "searchIn": "Søk i chatten"
+    "searchIn": "Søk i chatten",
+    "exceptions": {
+      "title": "Unntak for varsler",
+      "hint": "Denne chatten er dempet. Du kan fortsatt bli varslet om:",
+      "mentions": "Varsle meg om @omtaler",
+      "replies": "Varsle om svar på meldingene mine",
+      "calls": "Ring ved anrop"
+    },
+    "incognito": {
+      "turnOn": "Les uten lesebekreftelser",
+      "turnOff": "Slå av",
+      "menuOff": "Slutt å lese uten lesebekreftelser",
+      "peek": "Kikk",
+      "banner": "Leser uten lesebekreftelser",
+      "bannerHint": "Det sendes ingen lesebekreftelser, og chatten forblir ulest på de andre enhetene dine til du slår dette av eller svarer."
+    }
   },
   "composer": {
     "placeholder": "Skriv en melding",
@@ -493,7 +514,15 @@
     "maskMasked": "Anonymisert",
     "fxSection": "Stemmeeffekter",
     "fxTry": "Hør effektene på stemmen din",
-    "fxTryHint": "Ta opp 5 sekunder og lytt deretter til hver effekt. Prøven blir ikke sendt eller lagret. Velg effekter med ✨ mens du spiller inn en talemelding eller under et anrop."
+    "fxTryHint": "Ta opp 5 sekunder og lytt deretter til hver effekt. Prøven blir ikke sendt eller lagret. Velg effekter med ✨ mens du spiller inn en talemelding eller under et anrop.",
+    "pauseRecording": "Sett opptaket på pause",
+    "resumeRecording": "Fortsett opptaket",
+    "paused": "På pause",
+    "review": "Stopp og lytt",
+    "discard": "Slett opptaket",
+    "draft": "Innspilt talemelding, ikke sendt ennå",
+    "slideToLock": "Skyv opp for å låse",
+    "slideToCancel": "Skyv til venstre for å avbryte"
   },
   "message": {
     "deleted": "Denne meldingen ble slettet",
@@ -545,7 +574,16 @@
     "accountGone": "Denne kontoen finnes ikke lenger. Meldingen kan ikke leveres.",
     "deletedByAdmin": "Slettet av en administrator ({{name}})",
     "deletedByYouAsAdmin": "Du slettet denne meldingen som administrator",
-    "adminDeleteHint": "Som administrator sletter du andres meldinger for alle medlemmer. Medlemmer med en eldre versjon av appen kan fortsatt se dem."
+    "adminDeleteHint": "Som administrator sletter du andres meldinger for alle medlemmer. Medlemmer med en eldre versjon av appen kan fortsatt se dem.",
+    "showSpoiler": "Vis skjult tekst",
+    "replyPrivately": "Svar privat",
+    "privateReplyYours": "Svar på meldingen din i {{group}}",
+    "privateReplyTo": "Privat svar på en melding i {{group}}",
+    "backfillTitle": "Ikke lenger på serveren",
+    "backfillBody": "Filen kan ikke lenger lastes ned fra serveren. En annen av enhetene dine som fortsatt har den, kan sende den på nytt, ende-til-ende-kryptert.",
+    "backfillAsk": "Be om den fra mine andre enheter",
+    "backfillRequested": "De andre enhetene dine er spurt…",
+    "backfillUnavailable": "Ingen av de andre enhetene dine har denne filen."
   },
   "lightbox": {
     "zoomIn": "Zoom inn",
@@ -691,7 +729,25 @@
       "title": "Forlate «{{name}}»?",
       "body": "Du får ikke lenger meldinger fra denne gruppen. Chatloggen blir værende på denne enheten.",
       "confirm": "Forlat gruppen"
-    }
+    },
+    "label": {
+      "set": "Angi etikett",
+      "title": "Medlemsetikett",
+      "hint": "En emoji og noen få ord ved siden av navnet i denne gruppen.",
+      "remove": "Fjern etikett"
+    },
+    "labelsAdminsOnly": "Bare administratorer angir etiketter",
+    "labelsAdminsOnlyHint": "Ellers angir hvert medlem sin egen etikett.",
+    "end": {
+      "action": "Avslutt gruppen",
+      "hint": "Ingen kan sende meldinger lenger. Dette kan ikke angres.",
+      "title": "Avslutte denne gruppen?",
+      "body": "Ingen kan lenger sende meldinger i «{{group}}», og invitasjonslenken slutter å virke. Medlemmene kan fortsatt lese og slette den. Dette kan ikke angres."
+    },
+    "removeDeleteMessages": "Slett også meldingene til vedkommende",
+    "removeDeleteMessagesHint": "Alt {{name}} sendte til denne gruppen, slettes for alle.",
+    "endedBy": "Gruppen ble avsluttet av {{name}}",
+    "endedByYou": "Du avsluttet denne gruppen"
   },
   "info": {
     "media": "Medier og dokumenter",
@@ -1028,8 +1084,13 @@
       "title": "Anrop",
       "allow": "Tillat anrop",
       "allowHint": "Tale- og videoanrop, også gruppeanrop. Når dette er av, ringer det ikke på noen av enhetene dine, og de som ringer, ser at du ikke tar imot anrop.",
-      "relayOnly": "Anrop bare via {{appName}}-serveren (skjuler IP-adressen din)",
-      "relayOnlyHint": "Direkte anrop er raskere, men den andre personens enhet kan få vite IP-adressen din. Videreformidlede anrop skjuler den, men kan ha litt lavere kvalitet."
+      "relayOnly": "Send alltid samtaler via relé (alle kontakter)",
+      "relayOnlyHint": "Direkte anrop er raskere, men den andre personens enhet kan få vite IP-adressen din. Videreformidlede anrop skjuler den, men kan ha litt lavere kvalitet.",
+      "lowData": "Bruk mindre data i samtaler",
+      "lowData_always": "Alltid",
+      "lowData_mobile": "På mobildata",
+      "lowData_never": "Aldri",
+      "lowDataHint": "Senker samtalekvaliteten for å spare data. «På mobildata» sparer bare når en telefon ikke er på wifi; datamaskiner bruker da normal kvalitet. Gjelder på alle enhetene dine."
     },
     "bots": {
       "title": "Boter",
@@ -1147,7 +1208,8 @@
       "declinedByYou": "Du avviste taleanropet",
       "busy": "Opptatt",
       "failed": "Anropet kunne ikke kobles til",
-      "notAccepted": "Tar ikke imot anrop"
+      "notAccepted": "Tar ikke imot anrop",
+      "dropped": "Samtalen ble brutt · {{duration}}"
     },
     "videoTitle": "Videoanrop",
     "incomingVideo": "Innkommende videoanrop …",
@@ -1175,6 +1237,8 @@
     "shareScreen": "Del skjermen",
     "stopSharing": "Slutt å dele",
     "askScreen": "Be om skjermen",
+    "pip": "Bilde-i-bilde",
+    "pipExit": "Avslutt bilde-i-bilde",
     "askedScreen": "Ba {{name}} om å dele skjermen sin …",
     "screenRequest": "{{name}} ber om å se skjermen din",
     "screenRequestShare": "Del",
@@ -1188,7 +1252,8 @@
       "weak": "Svak tilkobling",
       "mine": "Tilkoblingen din er svak: stemmen din kan falle ut",
       "peer": "Tilkoblingen til {{name}} ser ut til å være svak",
-      "cameraStopped": "Kameraet ditt ble stoppet automatisk for at stemmen skal være tydelig (svak tilkobling). Du kan slå det på igjen."
+      "cameraStopped": "Kameraet ditt ble stoppet automatisk for at stemmen skal være tydelig (svak tilkobling). Du kan slå det på igjen.",
+      "videoReduced": "Lav båndbredde — videokvaliteten er redusert"
     },
     "feedback": {
       "title": "Vurder lydkvaliteten",
@@ -1207,7 +1272,57 @@
         "blurry": "Bildet var uklart",
         "dropped": "Anropet ble avsluttet av seg selv",
         "slow": "Treg tilkobling"
-      }
+      },
+      "includeStats": "Ta med teknisk samtalestatistikk",
+      "includeStatsHint": "Bare tilkoblingstall (forsinkelse, tapte pakker, kodek). Ingen navn, telefonnumre eller IP-adresser."
+    },
+    "reactions": "Reaksjoner",
+    "moreEmoji": "Flere emojier",
+    "devices": {
+      "button": "Enheter",
+      "microphone": "Mikrofon",
+      "camera": "Kamera",
+      "speaker": "Høyttaler",
+      "default": "Systemstandard",
+      "micN": "Mikrofon {{n}}",
+      "cameraN": "Kamera {{n}}",
+      "speakerN": "Høyttaler {{n}}",
+      "switchCamera": "Bytt kamera",
+      "fallback": "Den valgte enheten er ikke tilgjengelig. Standardenheten brukes.",
+      "micGone": "Mikrofonen ble koblet fra. Standardmikrofonen brukes.",
+      "cameraGone": "Kameraet ble koblet fra. Standardkameraet brukes.",
+      "speakerGone": "Høyttaleren ble koblet fra. Standardhøyttaleren brukes.",
+      "notConnected": "Lagret enhet (ikke tilkoblet)",
+      "namesHint": "Enhetsnavn vises når du gir tilgang til mikrofonen eller kameraet, for eksempel ved å teste dem nedenfor.",
+      "testMic": "Test mikrofonen",
+      "stopTest": "Stopp testen",
+      "micLevel": "Mikrofonnivå",
+      "previewCamera": "Forhåndsvis kamera",
+      "stopPreview": "Stopp forhåndsvisning",
+      "testSpeaker": "Spill av testlyd",
+      "speakerSystem": "Samtaler bruker høyttaleren som er valgt i systemets lydinnstillinger."
+    },
+    "reconnecting": "Kobler til på nytt…",
+    "switchedToMobile": "Byttet til mobildata",
+    "stats": {
+      "title": "Samtalestatistikk",
+      "none": "Ingen samtaler på denne enheten siden appen ble åpnet.",
+      "hint": "Fra den siste samtalen din på denne enheten. Bare i minnet, lagres aldri.",
+      "duration": "Varighet",
+      "rtt": "Tur-retur (median / 90 %)",
+      "jitter": "Jitter (median / 90 %)",
+      "loss": "Pakketap (median / 90 %)",
+      "freezes": "Bildet frøs",
+      "relayed": "Via relé",
+      "yes": "Ja",
+      "no": "Nei",
+      "codecs": "Kodeker",
+      "end": "Hvordan den endte",
+      "end_local": "Du la på",
+      "end_remote": "Den andre la på",
+      "end_dropped": "Forbindelsen ble brutt",
+      "end_failed": "Kunne ikke koble til",
+      "videoAdapt": "Videokvaliteten redusert"
     }
   },
   "kt": {
@@ -1406,18 +1521,20 @@
     "bold": "Fet",
     "italic": "Kursiv",
     "strike": "Gjennomstreking",
-    "mono": "Fast bredde"
+    "mono": "Fast bredde",
+    "spoiler": "Spoiler"
   },
   "pin": {
     "action": "Fest",
     "unpin": "Løsne",
     "pinned": "Festet",
     "title": "Feste hvor lenge?",
-    "hint": "Festede meldinger blir bare på denne enheten. En chat kan ha opptil 3. Fester du en til, erstattes den eldste.",
+    "hint": "Alle i denne chatten ser festede meldinger. En chat kan ha opptil 3; fester du en til, erstatter den den eldste.",
     "confirm": "Fest",
     "h24": "24 timer",
     "d7": "7 dager",
     "d30": "30 dager",
+    "forever": "Til jeg løsner den",
     "bar": "Festet melding",
     "barCount": "Festet melding {{index}} av {{count}}"
   },
@@ -1427,7 +1544,7 @@
     "starred": "Stjernemerket",
     "title": "Stjernemerkede meldinger",
     "empty": "Ingen stjernemerkede meldinger",
-    "emptyHint": "Stjernemerk en melding for å finne den her. Stjerner blir bare på denne enheten og utløper etter 7 dager."
+    "emptyHint": "Stjernemerk en melding for å finne den her. Stjerner er private: bare dine egne enheter ser dem."
   },
   "invite": {
     "publicTitle": "Offentlig gruppe",
@@ -1518,6 +1635,36 @@
       "joined": "Gruppeanrop · {{duration}}",
       "startedByYou": "Du startet et gruppeanrop",
       "missed": "{{actor}} startet et gruppeanrop"
+    },
+    "raiseHand": "Rekk opp hånden",
+    "lowerHand": "Ta ned hånden",
+    "handRaised": "{{name}} rakk opp hånden",
+    "raisedHands": "Hender oppe ({{count}})",
+    "lowerHandAsk": "Du snakker. Ta ned hånden?",
+    "layoutGrid": "Rutenett",
+    "layoutSpeaker": "Taler",
+    "pin": "Fest",
+    "unpin": "Løsne",
+    "askMute": "Be om å slå av lyden",
+    "mutedBy": "{{name}} slo av lyden din",
+    "removeFromCall": "Fjern fra samtalen",
+    "removeConfirm": "Fjerne {{name}} fra samtalen? Personen kan ikke bli med igjen.",
+    "removedBy": "{{name}} fjernet deg fra samtalen",
+    "removed": "{{name}} ble fjernet fra samtalen",
+    "removedBanner": "Du ble fjernet fra samtalen",
+    "autoMuted": "Det er mange i samtalen, så du ble med med lyden av.",
+    "large": {
+      "start": "Stor gruppesamtale",
+      "badge": "Stor samtale",
+      "hint": "Opptil {{max}} personer via serverens medierelé. Tale og video forblir ende-til-ende-kryptert: reléet har aldri nøklene.",
+      "unsupported": "Dette er en stor samtale. Hvert lyd- og videobilde må krypteres på enheten, og det kan ikke denne appen gjøre på dette systemet. Bli med fra mobilappen eller en annen datamaskin, eller oppdater appen.",
+      "outdated": "Må oppdatere appen for å delta",
+      "connectFailed": "Kunne ikke koble til samtalens medierelé.",
+      "page": "{{page}} / {{pages}}",
+      "prevPage": "Forrige side",
+      "nextPage": "Neste side",
+      "speakerView": "Talervisning",
+      "gridView": "Rutenettvisning"
     }
   },
   "viewOnce": {
@@ -2316,5 +2463,234 @@
     "corrupt": "Filen kom ikke frem uskadd og ble fjernet. Be om å få den sendt på nytt.",
     "speedLimit": "Hastighetsgrense",
     "speedNone": "Ingen grense"
+  },
+  "noteToSelf": {
+    "title": "Notat til meg selv",
+    "hint": "Notater, filer og talemeldinger til deg selv, på alle enhetene dine"
+  },
+  "scheduled": {
+    "sendLater": "Send senere",
+    "inOneHour": "Om 1 time",
+    "tonight": "I kveld kl. {{time}}",
+    "tomorrow": "I morgen kl. {{time}}",
+    "custom": "Velg dato og klokkeslett",
+    "schedule": "Planlegg",
+    "bar": "Planlagte meldinger ({{count}})",
+    "title": "Planlagte meldinger",
+    "deviceOnly": "Lagres kryptert på denne enheten og sendes herfra på valgt tidspunkt mens appen er åpen. Er appen lukket da, sendes meldingen så snart du åpner den.",
+    "sendNow": "Send nå",
+    "sendsAt": "Sendes {{when}}",
+    "failed": "Ikke sendt: {{error}}",
+    "attachments": "Vedlegg: {{count}}",
+    "pastTime": "Velg et tidspunkt i fremtiden",
+    "scheduledFor": "Planlagt til {{when}}",
+    "editTitle": "Rediger planlagt melding"
+  },
+  "folders": {
+    "title": "Mapper",
+    "hint": "Mapper er faner i chattelisten. Du kan ha opptil {{count}}, og de lagres på alle enhetene dine.",
+    "new": "Ny mappe",
+    "edit": "Rediger mappe",
+    "delete": "Slett mappe",
+    "addTo": "Legg til i mappe",
+    "name": "Navn",
+    "namePlaceholder": "For eksempel: Jobb",
+    "emoji": "Mappe-emoji",
+    "noEmoji": "Ingen emoji",
+    "rules": "Chatter i denne mappen",
+    "ruleDirect": "Alle direktechatter",
+    "ruleGroups": "Alle grupper",
+    "ruleUnread": "Bare uleste chatter",
+    "ruleUnreadHint": "Chatter uten uleste meldinger skjules",
+    "ruleMuted": "Ta med dempede chatter",
+    "included": "Chatter som er lagt til",
+    "excluded": "Utelatte chatter",
+    "addChats": "Legg til chatter",
+    "excludeChats": "Utelat chatter",
+    "includeTitle": "Chatter som skal legges til",
+    "excludeTitle": "Chatter som skal utelates",
+    "removeChat": "Fjern",
+    "unknownChat": "Chatten finnes ikke på denne enheten",
+    "noChats": "Ingen chatter",
+    "needName": "Gi mappen et navn.",
+    "needChats": "Slå på en chattype eller legg til chatter.",
+    "limit": "Du kan ha opptil {{count}} mapper.",
+    "moveUp": "Flytt opp",
+    "moveDown": "Flytt ned",
+    "suggested": "Foreslåtte mapper",
+    "archivedHint": "Denne chatten er arkivert: Den vises i mapper igjen når du henter den ut av arkivet.",
+    "preset": {
+      "unread": "Uleste",
+      "direct": "Direkte",
+      "groups": "Grupper"
+    },
+    "presetHint": {
+      "unread": "Chatter med uleste meldinger",
+      "direct": "Dine en-til-en-chatter",
+      "groups": "Alle gruppene dine"
+    }
+  },
+  "calls": {
+    "title": "Anrop",
+    "all": "Alle",
+    "missed": "Tapte",
+    "incoming": "Innkommende",
+    "outgoing": "Utgående",
+    "declined": "Avvist",
+    "empty": "Ingen anrop ennå",
+    "emptyMissed": "Ingen tapte anrop",
+    "start": "Start en samtale",
+    "search": "Søk i kontakter",
+    "inProgress": "Pågår",
+    "callBack": "Ring tilbake",
+    "openChat": "Åpne chat",
+    "delete": "Fjern fra anropsloggen",
+    "clear": "Tøm anropsloggen",
+    "clearBody": "Alle anrop fjernes fra denne listen og fra chattene dine, på alle enhetene dine.",
+    "missedFrom": "Tapt anrop fra {{name}}",
+    "missedVideoFrom": "Tapt videoanrop fra {{name}}",
+    "missedCall": "Tapt anrop"
+  },
+  "mediaSettings": {
+    "section": "Medier",
+    "quality": "Kvalitet på bilder og videoer som sendes",
+    "standard": "Standard",
+    "high": "Høy",
+    "qualityHint": "Høy kvalitet sender skarpere, større bilder som tar lengre tid å sende. Posisjon og andre bildedetaljer fjernes alltid.",
+    "autoDownload": "Last ned automatisk",
+    "autoHint": "Ingenting fra meldingsforespørsler lastes ned av seg selv.",
+    "photos": "Bilder",
+    "videos": "Videoer",
+    "voice": "Talemeldinger",
+    "files": "Filer",
+    "wifi": "På wifi",
+    "cellular": "På mobildata",
+    "hd": "HD",
+    "hdOn": "Høy kvalitet: på",
+    "hdOff": "Høy kvalitet: av"
+  },
+  "notifProfiles": {
+    "title": "Varselprofiler",
+    "hint": "Mens en profil er på, kan bare chattene du tillater varsle deg. Slå den på selv, eller gi den en timeplan.",
+    "new": "Ny profil",
+    "edit": "Rediger profil",
+    "delete": "Slett profil",
+    "name": "Navn",
+    "namePlaceholder": "Jobb, Søvn…",
+    "emoji": "Emoji",
+    "needName": "Gi profilen et navn.",
+    "limit": "Du kan ha opptil {{count}} profiler.",
+    "allowed": "Tillatte chatter",
+    "allowedHint": "Meldinger og anrop fra disse chattene varsler deg fortsatt.",
+    "addAllowed": "Legg til chatter",
+    "callsEveryone": "Tillat anrop fra alle",
+    "callsEveryoneHint": "Anrop ringer fra hvem som helst; meldinger forblir stille.",
+    "mentions": "Varsle om @omtaler",
+    "schedule": "Timeplan",
+    "scheduleHint": "Slå på automatisk til faste tider",
+    "start": "Start",
+    "end": "Slutt",
+    "overnight": "Slutter neste dag.",
+    "noDays": "Velg minst én dag.",
+    "everyDay": "Hver dag",
+    "allDay": "Hele dagen",
+    "on": "På",
+    "off": "Av",
+    "turnOn": "Slå på",
+    "turnOff": "Slå av",
+    "turnOnTitle": "Slå på {{name}}",
+    "untilOff": "Til du slår den av",
+    "untilTime": "Til {{time}}",
+    "choice": {
+      "forever": "Til jeg slår den av",
+      "hour": "I 1 time",
+      "schedule": "Til timeplanen slutter"
+    }
+  },
+  "callLink": {
+    "section": "Samtalelenker",
+    "create": "Opprett samtalelenke",
+    "newTitle": "Ny samtalelenke",
+    "name": "Navn",
+    "namePlaceholder": "Teamsamtale",
+    "approval": "Godkjenn nye deltakere",
+    "approvalHint": "De som åpner lenken, venter til en administrator slipper dem inn.",
+    "expiry": "Lenken virker",
+    "expiryChoice": {
+      "never": "Uten sluttdato",
+      "1h": "I 1 time",
+      "1d": "I 1 dag",
+      "7d": "I 7 dager",
+      "30d": "I 30 dager"
+    },
+    "expiresAt": "Virker til {{time}}",
+    "expired": "Utløpt",
+    "hint": "Alle med lenken kan bli med i samtalen, nå eller senere. Opptil {{max}} enheter samtidig.",
+    "share": "Del lenke",
+    "settings": "Innstillinger for samtalelenke",
+    "delete": "Slett samtalelenke",
+    "deleteBody": "Lenken slutter å virke for alle, og samtalelenken forsvinner fra listen din.",
+    "leaveBody": "Samtalelenken forsvinner fra listen din. Du kan bare komme tilbake med lenken.",
+    "resetBody": "Den nåværende lenken slutter å virke. De du avviste, kan spørre igjen med den nye.",
+    "linkOff": "Lenken er slått av",
+    "turnOn": "Lag en ny lenke",
+    "notAdmin": "Bare administratorer ser og deler lenken.",
+    "inCall": "I samtalen: {{count}}",
+    "waitingCount": "Venter på å slippe inn: {{count}}"
+  },
+  "preJoin": {
+    "title": "Bli med i samtalen",
+    "cameraOff": "Kameraet ditt er av",
+    "nobody": "Ingen er i samtalen ennå",
+    "inCall": "I samtalen: {{names}}",
+    "inCallMore": "I samtalen: {{names}} +{{count}}",
+    "full": "Samtalen er full",
+    "waiting": "Venter på at en administrator slipper deg inn…",
+    "denied": "En administrator slapp deg ikke inn.",
+    "start": "Start samtale"
+  },
+  "lobby": {
+    "wants": "{{name}} vil bli med",
+    "many": "Vil bli med: {{count}}",
+    "show": "Vis",
+    "hide": "Skjul",
+    "approve": "Godkjenn",
+    "deny": "Avvis",
+    "approveAll": "Godkjenn alle",
+    "denyAll": "Avvis alle"
+  },
+  "backups": {
+    "title": "Sikkerhetskopier til en mappe",
+    "hint": "En kryptert kopi av chattene, kontaktene, gruppene og innstillingene dine, lagret i en mappe du velger. Bare kontoen din kan åpne den: gjenopprett den når du logger inn på en ny installasjon.",
+    "noFolder": "Ingen mappe valgt",
+    "chooseFolder": "Velg mappe",
+    "iosFolder": "Lagres i Filer-appen, i appens Backups-mappe.",
+    "now": "Sikkerhetskopier nå",
+    "running": "Sikkerhetskopierer… {{percent}} %",
+    "done": "Sikkerhetskopi lagret: {{messages}} meldinger, {{media}} mediefiler.",
+    "last": "Siste sikkerhetskopi: {{date}} ({{size}})",
+    "never": "Ingen sikkerhetskopi ennå.",
+    "failed": "Siste sikkerhetskopiering mislyktes: {{error}}",
+    "auto": "Automatiske sikkerhetskopier",
+    "auto_off": "Av",
+    "auto_daily": "Daglig",
+    "auto_weekly": "Ukentlig",
+    "keep": "Sikkerhetskopier som beholdes",
+    "media": "Ta med bilder og filer",
+    "mediaHint": "Gjør kopien større. Forsvinnende meldinger og meldinger som vises én gang sikkerhetskopieres aldri.",
+    "purge": "Slett med nødpassordet",
+    "purgeHint": "Nødpassordet sletter også kontoens sikkerhetskopier i mappen.",
+    "temporary": "Ingen sikkerhetskopier lages mens midlertidig modus er på.",
+    "restore": "Gjenopprett fra sikkerhetskopi",
+    "restoreHint": "Henter tilbake chattene fra en sikkerhetskopi laget av denne kontoen. Det som allerede er her beholdes, og enheten beholder sine egne sikkerhetsnøkler.",
+    "restoreOffer": "Gjenopprette chattene fra en sikkerhetskopi?",
+    "restoreConfirm": "Gjenopprette sikkerhetskopien fra {{date}}?",
+    "restoring": "Gjenoppretter… {{percent}} %",
+    "restored": "{{messages}} meldinger og {{media}} mediefiler gjenopprettet.",
+    "skip": "Ikke nå",
+    "errWrongAccount": "Denne sikkerhetskopien tilhører en annen konto.",
+    "errCorrupt": "Sikkerhetskopien er skadet eller endret. Ingenting ble gjenopprettet.",
+    "errNotBackup": "Dette er ikke en sikkerhetskopi.",
+    "errFolder": "Mappen for sikkerhetskopier kan ikke brukes. Velg en annen."
   }
 }

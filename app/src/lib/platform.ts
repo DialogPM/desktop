@@ -33,12 +33,13 @@ export interface PickedFile {
   url: string;
 }
 
-export type PickKind = "image" | "media" | "any" | "contacts";
+export type PickKind = "image" | "media" | "any" | "contacts" | "backup";
 
 const EXT: Record<PickKind, string[] | null> = {
   image: ["png", "jpg", "jpeg", "gif", "webp", "bmp", "heic"],
   media: ["png", "jpg", "jpeg", "gif", "webp", "bmp", "heic", "mp4", "mov", "webm", "mkv"],
   contacts: ["vcf", "csv"],
+  backup: ["dlgbackup"],
   any: null,
 };
 
@@ -46,6 +47,7 @@ const ACCEPT: Record<PickKind, string> = {
   image: "image/*",
   media: "image/*,video/*",
   contacts: ".vcf,.csv,text/vcard,text/csv",
+  backup: ".dlgbackup",
   any: "",
 };
 
@@ -187,6 +189,12 @@ export async function pickSavePath(defaultName: string): Promise<string | null> 
     return (await invoke<string | null>("pick_save_path", { defaultName })) ?? null;
   }
   return `browser-download:${defaultName}`;
+}
+
+/** Native folder dialog (desktop only): a token standing for the folder, and its name. */
+export async function pickFolder(): Promise<{ path: string; name: string } | null> {
+  if (!IS_TAURI) return null;
+  return (await invoke<{ path: string; name: string } | null>("pick_folder")) ?? null;
 }
 
 /** Browser fallback download of a URL. */

@@ -27,9 +27,19 @@ function serverOrigins(): string[] {
   return out;
 }
 
+/** Origins of the media servers of large group calls (VITE_WEB_SFU, comma separated; the
+ *  core joins them over HTTP, docs/SFU.md). Media itself goes over WebRTC, which CSP does not
+ *  govern. */
+function sfuOrigins(): string[] {
+  return (process.env.VITE_WEB_SFU || "")
+    .split(/[\s,]+/)
+    .filter(Boolean)
+    .map((s) => new URL(s).origin);
+}
+
 /** The web client's CSP: only this origin's scripts and wasm, only the configured servers. */
 export function webCsp(): string {
-  const connect = ["'self'", ...serverOrigins()];
+  const connect = ["'self'", ...serverOrigins(), ...sfuOrigins()];
   return [
     "default-src 'none'",
     "script-src 'self' 'wasm-unsafe-eval'",
@@ -96,6 +106,13 @@ function webRelease(): Plugin {
         );
         writeFileSync(path, html);
       }
+      // A 404 page, so that the host answers a missing file with 404 and not with the start
+      // page: for a moment after a release, a new script can be asked for before it is there,
+      // and the start page served in its place under /assets/ would be cached for a year.
+      writeFileSync(
+        join(root, "404.html"),
+        '<!doctype html>\n<meta charset="utf-8">\n<title>404</title>\n<p>Not found. <a href="/">Dialog</a></p>\n',
+      );
       writeFileSync(
         join(root, "_headers"),
         [

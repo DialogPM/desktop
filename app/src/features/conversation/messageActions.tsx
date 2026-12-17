@@ -9,9 +9,10 @@ import { Icon } from "../../components/Icon";
 import type { MenuAction } from "../../components/Menus";
 import i18n from "../../i18n";
 import { api } from "../../lib/api";
+import { canReplyPrivately } from "../../lib/mediaSettings";
 import { copyText } from "../../lib/platform";
 import type { Message } from "../../lib/types";
-import { attempt, notifyOk, react, toggleSelect } from "../../store/actions";
+import { attempt, notifyOk, react, replyPrivately, toggleSelect } from "../../store/actions";
 import { getApp, setApp, setComposing, upsertMessage } from "../../store/app";
 import { saveAttachment } from "./attachmentActions";
 import { EditHistoryList } from "./EditHistory";
@@ -32,8 +33,8 @@ export function openReactionPicker(m: Message) {
   });
 }
 
-/** Pin durations offered (seconds): 24 hours, 7 days, 30 days. */
-const PIN_DURATIONS = [86_400, 604_800, 2_592_000] as const;
+/** Pin durations offered (seconds): 24 hours, 7 days, 30 days, until unpinned (0). */
+const PIN_DURATIONS = [86_400, 604_800, 2_592_000, 0] as const;
 
 export function openPinDialog(m: Message) {
   const t = i18n.t.bind(i18n);
@@ -48,6 +49,7 @@ export function openPinDialog(m: Message) {
           { value: String(PIN_DURATIONS[0]), label: t("pin.h24") },
           { value: String(PIN_DURATIONS[1]), label: t("pin.d7") },
           { value: String(PIN_DURATIONS[2]), label: t("pin.d30") },
+          { value: String(PIN_DURATIONS[3]), label: t("pin.forever") },
         ]}
         onConfirm={(v) => void pinMessage(m, Number(v))}
       />
@@ -71,6 +73,11 @@ export function openEditHistory(m: Message) {
 
 export function jumpTo(messageId: string) {
   setApp({ highlightId: messageId });
+}
+
+/** We may pin in this chat (an older core does not say: yes). */
+export function canPin(conversationId: string): boolean {
+  return getApp().conversations[conversationId]?.can_pin !== false;
 }
 
 function canEdit(m: Message): boolean {
@@ -103,6 +110,15 @@ export function messageActions(m: Message, t: TFunction): MenuAction[] {
       // A view-once message is never quoted (the core refuses it).
       hidden: m.deleted || viewOnce,
       onClick: () => setComposing(conversationId, { replyTo: m, editing: null }),
+    },
+    {
+      key: "replyPrivately",
+      label: t("message.replyPrivately"),
+      icon: <Icon name="lock" size={18} />,
+      // A group message of someone else: answered in the direct chat with its author (as a
+      // message request if they do not have us as a contact). Never a view-once message.
+      hidden: !canReplyPrivately(m, getApp().conversations[conversationId]?.kind),
+      onClick: () => void replyPrivately(m),
     },
     {
       key: "copy",
@@ -143,7 +159,8 @@ export function messageActions(m: Message, t: TFunction): MenuAction[] {
       key: "pin",
       label: m.pinned_until ? t("pin.unpin") : t("pin.action"),
       icon: m.pinned_until ? <IconPinnedOff size={18} /> : <Icon name="pin" size={18} />,
-      hidden: m.deleted || m.kind === "system",
+      // Pins are for everyone in the chat: hidden where we may not pin (canPin).
+      hidden: m.deleted || m.kind === "system" || !canPin(conversationId),
       onClick: () => (m.pinned_until ? void pinMessage(m, null) : openPinDialog(m)),
     },
     {

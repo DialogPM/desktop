@@ -200,7 +200,8 @@ fn resolve_request(command: &str, req: &mut Value) -> Result<(), JsValue> {
         Ok(())
     };
     match command {
-        "send_message" => {
+        // A scheduled message is a message too (engine/scheduled.rs).
+        "send_message" | "schedule_message" => {
             if let Some(Value::Array(atts)) = req.get_mut("attachments") {
                 for a in atts {
                     open(a, "path", false)?;
@@ -209,6 +210,15 @@ fn resolve_request(command: &str, req: &mut Value) -> Result<(), JsValue> {
         }
         "set_profile" | "create_group" | "update_group" => open(req, "avatar_path", true)?,
         "import_contacts" => open(req, "path", false)?,
+        // A backup file to restore (engine/backup.rs); the browser has no folder to write
+        // backups to, so none can be set.
+        "local_backup_inspect" | "local_backup_restore" => {
+            if req.get("path").is_none() {
+                return Err(err("invalid_input", "path must be a picked file"));
+            }
+            open(req, "path", false)?
+        }
+        "local_backup_set_settings" | "local_backup_run" => return Err(err("unsupported", "backups to a folder are not available in the browser")),
         "save_attachment" | "export_conversation" | "recording_export" => {
             let Some(Value::String(s)) = req.get("dest_path").cloned() else { return Ok(()) };
             let path = picked(&s, SAVE).ok_or_else(|| err("invalid_input", "dest_path must come from the save dialog"))?;

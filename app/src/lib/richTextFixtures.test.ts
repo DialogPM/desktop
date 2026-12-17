@@ -1,6 +1,7 @@
 // The phone app formats messages with its own parser (mobile/lib/util/rich_text.dart), checked
 // against a list of cases (mobile/test/rich_text_test.dart). This test holds the invite link
-// cases of that list to the desktop parser, so both apps open the same links: a change on one
+// and ||spoiler|| cases of that list to the desktop parser, so both apps open the same links
+// and hide the same text: a change on one
 // side that the other does not follow fails. (The other cases are not compared here: the
 // desktop parser also reads Markdown, which the phone does not.)
 //
@@ -30,12 +31,25 @@ const REQUIRED = [
   `https://dialog.pm/join/#short_and_bad`,
   `https://evil.example/join/#${S}`,
   `two: chatapp://join/${S} https://dialog.pm/join/#${S}`,
+  "a ||secret *b* _c_|| d",
+  "||https://example.org/a_b|| x",
+  "`||code||` and ||x||",
+  "a || b || c",
+  "||a\nb||",
+  "|||a|||",
+  "||a|| ||b|| ||",
+  "||*||",
+  // A spoiler stays hidden whatever its length and however deep it is nested: no bound of
+  // either parser may show it. (After hundreds of spans too: each side's own tests.)
+  `||${"a".repeat(1200)}|| b`,
+  "*_~*_||x||_*~_*",
+  "||secret||\n---",
 ];
 
 describe("formatting cases shared with the phone app", () => {
   const all = JSON.parse(readFileSync(FILE, "utf8")) as Case[];
   for (const text of REQUIRED) if (process.env.UPDATE_FIXTURES && !all.some((c) => c.text === text)) all.push({ text, mentions: [], segs: [], plain: "" });
-  const cases = all.filter((c) => c.text.includes("join/"));
+  const cases = all.filter((c) => c.text.includes("join/") || c.text.includes("||"));
 
   if (process.env.UPDATE_FIXTURES) {
     it("rewrites the list", () => {

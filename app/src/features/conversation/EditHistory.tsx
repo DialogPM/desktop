@@ -7,6 +7,7 @@ import { api } from "../../lib/api";
 import { formatDateTime } from "../../lib/format";
 import { useLocale } from "../../lib/hooks";
 import type { EditVersion } from "../../lib/types";
+import { InlineRichText } from "./MessageBubble";
 
 export function EditHistoryList({ id }: { id: string }) {
   const { t } = useTranslation();
@@ -34,7 +35,8 @@ export function EditHistoryList({ id }: { id: string }) {
             {i === 0 ? ` · ${t("message.editCurrent")}` : ""}
           </Text>
           <Text size="sm" style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }} dir="auto">
-            {v.text}
+            {/* As in the bubble: a ||spoiler|| stays hidden until clicked. */}
+            <InlineRichText text={v.text} />
           </Text>
         </div>
       ))}

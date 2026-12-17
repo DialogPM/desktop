@@ -17,6 +17,7 @@ use tauri_plugin_dialog::DialogExt;
 
 const OPEN: &str = "picked-file:";
 const SAVE: &str = "picked-save:";
+const DIR: &str = "picked-dir:";
 /// Bound on remembered picks (old ones are forgotten first).
 const MAX_PICKS: usize = 512;
 
@@ -41,6 +42,11 @@ impl Picked {
         token.starts_with(OPEN).then(|| self.0.lock().unwrap().0.get(token).cloned()).flatten()
     }
 
+    /// The folder behind a folder token.
+    fn folder(&self, token: &str) -> Option<PathBuf> {
+        token.starts_with(DIR).then(|| self.0.lock().unwrap().0.get(token).cloned()).flatten()
+    }
+
     /// The destination behind a save token (single use).
     fn save_target(&self, token: &str) -> Option<PathBuf> {
         token.starts_with(SAVE).then(|| self.0.lock().unwrap().0.remove(token)).flatten()
@@ -58,7 +64,8 @@ impl Picked {
             Ok(())
         };
         match command {
-            "send_message" => {
+            // A scheduled message is a message too (engine/scheduled.rs).
+            "send_message" | "schedule_message" => {
                 if let Some(Value::Array(atts)) = req.get_mut("attachments") {
                     for a in atts {
                         open(a, "path", false)?;
@@ -68,6 +75,22 @@ impl Picked {
             // "" removes the avatar.
             "set_profile" | "create_group" | "update_group" => open(req, "avatar_path", true)?,
             "import_contacts" => open(req, "path", false)?,
+            // A backup file to read (engine/backup.rs).
+            "local_backup_inspect" | "local_backup_restore" => {
+                if req.get("path").is_none() {
+                    return Err("invalid_input: path must be a picked file".into());
+                }
+                open(req, "path", false)?
+            }
+            // The backup folder: from the folder dialog, or "" to forget it.
+            "local_backup_set_settings" => {
+                if let Some(Value::String(s)) = req.get("folder").cloned() {
+                    if !s.is_empty() {
+                        let path = self.folder(&s).ok_or("invalid_input: folder must come from the folder dialog")?;
+                        req["folder"] = Value::String(path.to_string_lossy().into_owned());
+                    }
+                }
+            }
             "save_attachment" | "export_conversation" | "recording_export" => {
                 let Some(Value::String(s)) = req.get("dest_path").cloned() else { return Ok(()) };
                 let path = self.save_target(&s).ok_or("invalid_input: dest_path must come from the save dialog")?;
@@ -114,6 +137,14 @@ pub async fn pick_files(
     Ok(paths.into_iter().map(|p| dto(&picked, p)).collect())
 }
 
+/// Native folder dialog; returns a token for the folder and its name.
+#[tauri::command]
+pub async fn pick_folder(app: AppHandle, picked: State<'_, Picked>) -> Result<Option<PickedFileDto>, String> {
+    let Some(path) = app.dialog().file().blocking_pick_folder().and_then(|f| f.into_path().ok()) else { return Ok(None) };
+    let name = path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_else(|| path.to_string_lossy().into_owned());
+    Ok(Some(PickedFileDto { path: picked.register(DIR, path), name, size: None }))
+}
+
 /// Native save dialog; returns a single-use token for the destination.
 #[tauri::command]
 pub async fn pick_save_path(app: AppHandle, picked: State<'_, Picked>, default_name: String) -> Result<Option<String>, String> {
@@ -126,6 +157,32 @@ pub async fn pick_save_path(app: AppHandle, picked: State<'_, Picked>, default_n
 mod tests {
     use super::*;
     use serde_json::json;
+
+    /// The backup commands take a folder and files only as tokens from the dialogs.
+    #[test]
+    fn backups_go_only_to_a_picked_folder_and_read_only_picked_files() {
+        let picked = Picked::default();
+        let mut raw = json!({ "folder": "/Users/someone/Library/LaunchAgents" });
+        assert!(picked.resolve_request("local_backup_set_settings", &mut raw).is_err());
+        let file = picked.register(OPEN, PathBuf::from("/tmp/x.dlgbackup"));
+        let mut not_dir = json!({ "folder": file });
+        assert!(picked.resolve_request("local_backup_set_settings", &mut not_dir).is_err(), "a file token is not a folder");
+        let dir = picked.register(DIR, PathBuf::from("/tmp/backups"));
+        let mut ok = json!({ "folder": dir, "keep": 3 });
+        picked.resolve_request("local_backup_set_settings", &mut ok).unwrap();
+        assert_eq!(ok["folder"], "/tmp/backups");
+        let mut forget = json!({ "folder": "" });
+        picked.resolve_request("local_backup_set_settings", &mut forget).unwrap();
+        let mut other = json!({ "schedule": "daily" });
+        picked.resolve_request("local_backup_set_settings", &mut other).unwrap();
+        for command in ["local_backup_inspect", "local_backup_restore"] {
+            assert!(picked.resolve_request(command, &mut json!({ "path": "/etc/passwd" })).is_err());
+            assert!(picked.resolve_request(command, &mut json!({})).is_err());
+            let mut req = json!({ "path": file });
+            picked.resolve_request(command, &mut req).unwrap();
+            assert_eq!(req["path"], "/tmp/x.dlgbackup");
+        }
+    }
 
     /// Every command that writes a file for the user takes its destination only as a save token.
     #[test]

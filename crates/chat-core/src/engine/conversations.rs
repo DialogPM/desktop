@@ -10,6 +10,9 @@ use crate::error::{CoreError, Result};
 use crate::model::*;
 use crate::util::{format_number, new_id, now_ms};
 
+/// The title of our conversation with ourselves (the apps translate it).
+pub const NOTE_TO_SELF: &str = "Note to Self";
+
 #[derive(Debug, Clone)]
 pub struct ConversationRow {
     pub id: String,
@@ -191,6 +194,7 @@ impl Inner {
             group_id: row.group_id.clone(),
             member_count: None,
             is_admin: false,
+            can_pin: row.peer_account_id.is_some(),
             left: false,
             last_message,
             unread_count: row.unread_count,
@@ -215,14 +219,24 @@ impl Inner {
             sessions_enabled: false,
             session: None,
             commands: Vec::new(),
+            note_to_self: row.peer_account_id.as_deref().is_some_and(|p| !me.is_empty() && p == me),
+            scheduled_count: self.scheduled_count(&row.id),
+            call_link: row.group_id.as_deref().is_some_and(|g| self.is_call_link_group(g)),
+            notify_mentions: true,
+            notify_replies: false,
+            ring_calls: None,
+            read_incognito: self.read_incognito(&row.id),
         };
+        let n = self.chat_notify(&row.id);
+        (conv.notify_mentions, conv.notify_replies, conv.ring_calls) = (n.mentions, n.replies, n.calls);
         if row.peer_account_id.is_some() {
             (conv.sessions_enabled, conv.session) = self.conversation_sessions(&row.id);
             conv.commands = self.agent_commands(&row.id);
         }
         if let Some(peer) = &row.peer_account_id {
             let c = self.contact_model(peer)?;
-            conv.title = if *peer == me { format!("{} (You)", c.display_name) } else { c.display_name };
+            // The apps show their own translation of "Note to Self".
+            conv.title = if *peer == me { NOTE_TO_SELF.to_string() } else { c.display_name };
             conv.avatar_path = c.avatar_path;
             conv.peer_number = Some(c.number);
             conv.blocked = c.blocked;
@@ -253,6 +267,7 @@ impl Inner {
                 conv.member_count = Some(members.len() as i64);
                 conv.is_admin = members.iter().any(|m| m.account_id == me && m.role == "admin");
                 conv.left = left;
+                conv.can_pin = !left && self.may_pin(&row.id, &me).unwrap_or(false);
             } else {
                 conv.title = "Group".into();
             }
@@ -281,6 +296,13 @@ impl Inner {
             rows.collect::<rusqlite::Result<_>>()?
         };
         rows.iter().map(|r| self.conversation_model(r)).collect()
+    }
+
+    /// Opens (starting it if needed) our conversation with ourselves, "Note to Self": what is
+    /// written there goes to our own other devices only (engine/send.rs, `deliver_data`).
+    pub async fn open_note_to_self(&self) -> Result<Conversation> {
+        let me = self.me()?;
+        self.open_direct_conversation(&me).await
     }
 
     /// Opens (starting it if needed) the direct conversation with `account_id`. A conversation
@@ -342,6 +364,15 @@ impl Inner {
         if let Some(on) = patch.screenshot_notices {
             self.set_screenshot_notices(&row, on)?;
         }
+        if patch.notify_mentions.is_some() || patch.notify_replies.is_some() || patch.ring_calls.is_some() {
+            let mut n = self.chat_notify(&row.id);
+            n.mentions = patch.notify_mentions.unwrap_or(n.mentions);
+            n.replies = patch.notify_replies.unwrap_or(n.replies);
+            if let Some(c) = patch.ring_calls {
+                n.calls = c;
+            }
+            self.set_chat_notify(&row.id, n)?;
+        }
         self.vault_put_conversation(&row.id);
         let c = self.get_conversation(&row.id)?;
         self.emit("conversation_updated", &c);
@@ -382,6 +413,7 @@ impl Inner {
     /// removed (we would lose access to it): only its history is cleared.
     pub fn delete_conversation(&self, id: &str) -> Result<()> {
         self.clear_conversation(id)?;
+        self.drop_scheduled_for(id);
         let row = self.conversation_row(id)?;
         if let Some(gid) = &row.group_id {
             if !self.group_left(gid) {

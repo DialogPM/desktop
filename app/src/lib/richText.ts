@@ -1,5 +1,5 @@
 // Message text rendering model: WhatsApp-style formatting (*bold*, _italic_, ~strike~,
-// `code`, ```code block```), @mentions (ranges from the message) and links, plus Markdown
+// `code`, ```code block```), ||spoilers|| (hidden until clicked), @mentions (ranges from the message) and links, plus Markdown
 // (parseBlocks: headings, lists, quotes, tables, fenced code with a language, **bold**,
 // [label](url)). Formatting is display-only: the text travels as typed, and no HTML in a message
 // is ever interpreted. Mobile has the WhatsApp-style rules (mobile/lib/util/rich_text.dart).
@@ -14,7 +14,13 @@ export type Seg =
   | { t: "mention"; text: string; accountId: string }
   | { t: "code"; text: string }
   | { t: "pre"; text: string }
-  | { t: "bold" | "italic" | "strike"; children: Seg[] };
+  | { t: "bold" | "italic" | "strike" | "spoiler"; children: Seg[] };
+
+/**
+ * What previews, notifications and quotes show instead of a spoiler: never its text, and
+ * always the same length, so the length of the hidden text is not told either.
+ */
+export const SPOILER_MASK = "•••";
 
 // Mentions and links are replaced by private-use characters before parsing, so formatting
 // markers inside them (e.g. "_" in a URL) are left alone.
@@ -45,10 +51,13 @@ function protect(text: string, mentions: Mention[]): { s: string; tokens: Token[
   }
   for (const m of text.matchAll(URL_RE)) {
     const start = m.index ?? 0;
-    const end = start + m[0].length;
+    // A link ends before "||" (the end of a spoiler around it: "||https://...||").
+    const cut = m[0].indexOf("||");
+    const raw = cut > 0 ? m[0].slice(0, cut) : m[0];
+    const end = start + raw.length;
     if (ranges.some((r) => start < r.end && end > r.start)) continue;
     // Only http(s); look-alike (non-ASCII) hosts are shown in punycode (see safeLink).
-    const link = safeLink(m[0]);
+    const link = safeLink(raw);
     if (!link) continue;
     ranges.push({ start, end, seg: { t: "link", text: link.text, href: link.href, suspicious: link.suspicious } });
   }
@@ -114,12 +123,37 @@ function markdownLink(label: string, tok: Token | undefined, image: boolean): Se
 // take the whole UI down on every start as long as the message is the last one.
 /// Formatted spans per piece; the rest of the piece is shown as plain text.
 const MAX_SPANS = 500;
-/// How far past an opening marker its closing marker is looked for.
+/// How far past an opening marker its closing marker is looked for (not for spoilers).
 const MAX_SPAN_LEN = 1000;
 
-/** The first formatted span of `s`: the plain text before it, the span, and the rest. */
-function firstSpan(s: string, tokens: Token[], depth: number): { before: string; seg: Seg; after: string } | null {
+/**
+ * The first formatted span of `s`: the plain text before it, the span, and the rest.
+ *
+ * Spoilers are held to none of the bounds: a text someone hid must never show because it is
+ * long, deeply nested or comes after many other spans (the phone app hides it in all three
+ * cases, mobile/lib/util/rich_text.dart). With `spoilersOnly` nothing else is looked for.
+ */
+function firstSpan(s: string, tokens: Token[], depth: number, spoilersOnly: boolean): { before: string; seg: Seg; after: string } | null {
+  // Up to where no closing "||" exists (found by an earlier, failed search), so that many
+  // unclosed openers on one line are not each searched to its end.
+  let noSpoilerCloseBefore = 0;
   for (let i = 0; i < s.length; i++) {
+    // ||spoiler||: the same rules as the other marks, with a two-character marker.
+    if (s[i] === "|" && s[i + 1] === "|" && s[i - 1] !== "|" && s[i + 2] && s[i + 2] !== "|" && !isSpace(s[i + 2]) && i + 3 >= noSpoilerCloseBefore) {
+      let j = i + 3;
+      for (; j < s.length - 1; j++) {
+        if (s[j] === "\n") break;
+        if (s[j] === "|" && s[j + 1] === "|" && !isSpace(s[j - 1])) {
+          return {
+            before: s.slice(0, i),
+            seg: { t: "spoiler", children: inline(s.slice(i + 2, j), tokens, depth + 1) },
+            after: s.slice(j + 2),
+          };
+        }
+      }
+      noSpoilerCloseBefore = j;
+    }
+    if (spoilersOnly) continue;
     // Markdown **bold** (and __bold__).
     if ((s[i] === "*" || s[i] === "_") && s[i + 1] === s[i] && !isWordChar(s[i - 1]) && s[i + 2] && !isSpace(s[i + 2])) {
       const limit = Math.min(s.length - 1, i + 3 + MAX_SPAN_LEN);
@@ -168,12 +202,10 @@ function inline(s: string, tokens: Token[], depth: number): Seg[] {
   let rest = s;
   let spans = 0;
   while (rest) {
-    if (depth > 4 || spans >= MAX_SPANS) {
-      out.push(...leaves(rest, tokens));
-      break;
-    }
+    // Past the bounds the rest is plain text, except its spoilers, which stay hidden.
+    const spoilersOnly = depth > 4 || spans >= MAX_SPANS;
     spans++;
-    const md = MD_LINK_RE.exec(rest);
+    const md = spoilersOnly ? null : MD_LINK_RE.exec(rest);
     if (md) {
       const link = markdownLink(restore(md[2], tokens), tokens[md[3].charCodeAt(0) - PH], md[1] === "!");
       if (link) {
@@ -183,7 +215,7 @@ function inline(s: string, tokens: Token[], depth: number): Seg[] {
         continue;
       }
     }
-    const span = firstSpan(rest, tokens, depth);
+    const span = firstSpan(rest, tokens, depth, spoilersOnly);
     if (!span) {
       out.push(...leaves(rest, tokens));
       break;
@@ -233,10 +265,10 @@ function richProtected(s: string, tokens: Token[]): Seg[] {
   return out;
 }
 
-/** Text without formatting markers (previews, notifications, copying). */
+/** Text without formatting markers (previews, notifications, quotes); spoilers stay hidden. */
 export function plainText(text: string, mentions: Mention[] = []): string {
   const flat = (segs: Seg[]): string =>
-    segs.map((g) => ("children" in g ? flat(g.children) : g.text)).join("");
+    segs.map((g) => (g.t === "spoiler" ? SPOILER_MASK : "children" in g ? flat(g.children) : g.text)).join("");
   return guarded(text, () => flat(parseRich(text, mentions)), (t) => t);
 }
 
@@ -262,6 +294,12 @@ const UL_RE = /^\s{0,3}[-*+]\s+(.*)$/;
 const OL_RE = /^\s{0,3}(\d{1,9})[.)]\s+(.*)$/;
 const TABLE_SEP_RE = /^\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)*\|?\s*$/;
 const MAX_TABLE_COLS = 20;
+
+/** Whether a line holds a ||spoiler||: such a line is never cut into table cells, which would show its text. */
+function hasSpoiler(line: string, tokens: Token[]): boolean {
+  const any = (segs: Seg[]): boolean => segs.some((g) => g.t === "spoiler" || ("children" in g && any(g.children)));
+  return line.includes("||") && any(richProtected(line, tokens));
+}
 
 function cells(line: string): string[] {
   let l = line.trim();
@@ -319,7 +357,7 @@ function parseBlocksUnguarded(text: string, mentions: Mention[]): Block[] {
       i++;
       continue;
     }
-    if (line.includes("|") && i + 1 < lines.length && TABLE_SEP_RE.test(lines[i + 1])) {
+    if (line.includes("|") && i + 1 < lines.length && TABLE_SEP_RE.test(lines[i + 1]) && !hasSpoiler(line, tokens)) {
       flush();
       const head = cells(line);
       const align: Align[] = cells(lines[i + 1]).map((c) =>
@@ -327,7 +365,7 @@ function parseBlocksUnguarded(text: string, mentions: Mention[]): Block[] {
       );
       i += 2;
       const rows: Seg[][][] = [];
-      while (i < lines.length && lines[i].includes("|") && lines[i].trim()) {
+      while (i < lines.length && lines[i].includes("|") && lines[i].trim() && !hasSpoiler(lines[i], tokens)) {
         rows.push(cells(lines[i++]).map((c) => richProtected(c, tokens)));
       }
       blocks.push({ t: "table", align, head: head.map((c) => richProtected(c, tokens)), rows });

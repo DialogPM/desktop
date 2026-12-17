@@ -274,6 +274,13 @@ impl Inner {
             data.group_id = Some(group_id.clone());
             self.send_to_group(&group_id, &Content::Data(data), false).await
         } else if let Some(peer) = conv.peer_account_id {
+            let me = self.me()?;
+            if peer == me {
+                // Note to Self: to our own other devices only, as a copy of a sent message
+                // (a plain data message from ourselves is dropped there, engine/receive.rs).
+                let sync = Content::Sync(SyncMessage::Sent { destination: me.clone(), message: data });
+                return self.send_to_account(&me, &sync, false).await;
+            }
             if self.is_blocked(&peer) {
                 return Err(CoreError::new(ErrorCode::Forbidden, "contact is blocked"));
             }
@@ -292,11 +299,8 @@ impl Inner {
                     return to_peer;
                 }
             }
-            let me = self.me()?;
-            if peer != me {
-                let sync = Content::Sync(SyncMessage::Sent { destination: peer, message: data });
-                self.send_to_account(&me, &sync, false).await?;
-            }
+            let sync = Content::Sync(SyncMessage::Sent { destination: peer, message: data });
+            self.send_to_account(&me, &sync, false).await?;
             to_peer
         } else {
             Err(CoreError::internal("conversation has no target"))
@@ -705,17 +709,23 @@ impl Inner {
         if left {
             return Err(CoreError::new(ErrorCode::Forbidden, "you are not a member of this group"));
         }
-        self.send_group_plaintext(group_id, &content.encode(), content_timestamp(content), online).await
+        let received = self.send_group_plaintext(group_id, &content.encode(), content_timestamp(content), online).await?;
+        // The end of a group (engine/group_admin.rs): what the server receives after it is dropped.
+        if matches!(content, Content::GroupEnded { .. }) {
+            self.note_group_end_received(group_id, received);
+        }
+        Ok(())
     }
 
-    /// [`Self::send_to_group`] of an encoded content.
-    async fn send_group_plaintext(&self, group_id: &str, plaintext: &[u8], timestamp: i64, online: bool) -> Result<()> {
+    /// [`Self::send_to_group`] of an encoded content. Returns when the server received it (its
+    /// clock; 0: not sent to anyone, or the server did not say).
+    async fn send_group_plaintext(&self, group_id: &str, plaintext: &[u8], timestamp: i64, online: bool) -> Result<i64> {
         let mut refresh = false;
         for _ in 0..5 {
             let dist = self.distribution_id(group_id)?;
             let recipients = self.group_recipients(group_id, refresh).await?;
             if recipients.is_empty() {
-                return Ok(()); // alone in the group
+                return Ok(0); // alone in the group
             }
             if online {
                 // Ephemeral messages never trigger key distribution.
@@ -725,7 +735,7 @@ impl Inner {
                     |r| r.get(0),
                 )?;
                 if (shared as usize) < recipients.len() {
-                    return Ok(());
+                    return Ok(0);
                 }
             } else {
                 self.distribute_sender_key(group_id, dist, &recipients).await?;
@@ -743,7 +753,7 @@ impl Inner {
                 recipients: recipients.clone(),
             };
             match self.put_group_messages_any(group_id, &req).await {
-                Ok(_) => return Ok(()),
+                Ok(resp) => return Ok(resp["server_timestamp"].as_i64().unwrap_or(0)),
                 Err(ApiErrorOrNet::Api(e)) if e.status == 409 || e.status == 410 => {
                     if let Ok(stale) = serde_json::from_value::<Vec<RecipientDto>>(e.body["stale"].clone()) {
                         for d in stale {
@@ -753,7 +763,7 @@ impl Inner {
                     refresh = true;
                     if online {
                         let _ = self.group_recipients(group_id, true).await;
-                        return Ok(());
+                        return Ok(0);
                     }
                 }
                 Err(ApiErrorOrNet::Api(e)) if e.status == 403 => {
@@ -866,7 +876,13 @@ impl Inner {
         data["group_id"] = serde_json::json!(group_id);
         let ts = data["sent_at"].as_i64().unwrap_or_else(now_ms);
         let plaintext = crate::crypto::pad(&serde_json::to_vec(&data)?);
-        self.send_group_plaintext(group_id, &plaintext, ts, false).await
+        self.send_group_plaintext(group_id, &plaintext, ts, false).await.map(|_| ())
+    }
+
+    /// TEST ONLY: sends any content to a group over its sender key, as a member running a
+    /// modified client would (an admin's message from someone who is not one).
+    pub async fn insecure_send_group_content(&self, group_id: &str, content: &Content) -> Result<()> {
+        self.send_group_plaintext(group_id, &content.encode(), now_ms(), false).await.map(|_| ())
     }
 
     /// TEST ONLY: sends a data message pairwise to one account (any group id in it), as a

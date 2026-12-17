@@ -158,6 +158,12 @@ export interface Conversation {
   group_id: string | null;
   member_count: number | null;
   is_admin: boolean;
+  /**
+   * We may pin messages here for everyone (crates/chat-core/src/engine/marks.rs): any direct
+   * chat; a group we are in, unless only admins edit its info and we are not one. Absent from
+   * older cores: treat as true.
+   */
+  can_pin?: boolean;
   /** true when we are no longer a member of the group */
   left: boolean;
   last_message: MessagePreview | null;
@@ -185,7 +191,8 @@ export interface Conversation {
    * Until accepted nothing is downloaded or acknowledged and calls do not ring.
    */
   accepted: boolean;
-  /** Direct chats: the peer is in our contacts (calls with anyone else are relayed). */
+  /** Direct chats: the peer is in our contacts (calls with anyone else are relayed when the
+   *  server says so, see CallSettings.relay_strangers). */
   peer_is_contact: boolean;
   /** Direct chats: the peer's verified official badge label (see Contact.official); null for groups. */
   official?: string | null;
@@ -215,6 +222,43 @@ export interface Conversation {
    * bots keep theirs in `bot.commands`. Absent with an older core.
    */
   commands?: BotCommand[];
+  /**
+   * Our conversation with ourselves ("Note to Self"): its messages go to our own linked
+   * devices only; no receipts, typing or calls. Absent with an older core.
+   */
+  note_to_self?: boolean;
+  /** Messages scheduled here from this device (features/conversation/Scheduled). */
+  scheduled_count?: number;
+  /** The group is a call link: listed with the calls (features/calls/CallLinks), not among the
+   *  chats. Absent with an older core. */
+  call_link?: boolean;
+  /** While muted, @mentions of us still notify (absent with an older core: true). */
+  notify_mentions?: boolean;
+  /** While muted, replies to our messages still notify. */
+  notify_replies?: boolean;
+  /** While muted, calls ring or not; null = as before (direct calls ring, group calls do not). */
+  ring_calls?: boolean | null;
+  /** Reading without receipts is on (this device only): opening the chat marks nothing read. */
+  read_incognito?: boolean;
+}
+
+/** A message scheduled to be sent later, kept on the device that scheduled it. */
+export interface ScheduledMessage {
+  id: string;
+  conversation_id: string;
+  /** When it goes (ms). */
+  send_at: number;
+  text: string | null;
+  mentions: Mention[];
+  reply_to: string | null;
+  attachments: { kind: string; file_name: string; mime: string; size: number }[];
+  has_location: boolean;
+  /** Shared contact cards. */
+  contacts: number;
+  view_once: boolean;
+  /** Why it could not go when due; it waits for the user. */
+  error: string | null;
+  created_at: number;
 }
 
 export type SessionTitleSource = "auto" | "agent" | "user";
@@ -261,6 +305,47 @@ export interface Attachment {
   progress: number | null;
   /** Set (ms) when the media retention erased it: show a placeholder, offer no actions. */
   expired_at?: number | null;
+  /** Asked of our other devices (request_attachment_from_devices): waiting, or none had it. */
+  backfill?: "requested" | "unavailable" | null;
+}
+
+/** Local backups to a folder (engine/backup.rs). */
+export interface LocalBackupSettings {
+  /** Where backups are written (shown only); null until chosen. */
+  folder: string | null;
+  schedule: "off" | "daily" | "weekly";
+  /** Backups kept in the folder (1..10). */
+  keep: number;
+  include_media: boolean;
+  /** The emergency password deletes this account's backups in the folder. */
+  purge_on_emergency: boolean;
+  last_backup_at: number | null;
+  last_file: string | null;
+  last_size: number | null;
+  /** Error code of the last failed backup. */
+  last_error: string | null;
+}
+
+export interface LocalBackupResult {
+  path: string;
+  file_name: string;
+  size: number;
+  created_at: number;
+  messages: number;
+  media: number;
+}
+
+export interface LocalBackupProgress {
+  phase: "backup" | "verify" | "restore";
+  done: number;
+  total: number;
+}
+
+export interface RestoreResult {
+  records: number;
+  messages: number;
+  media: number;
+  media_skipped: number;
 }
 
 /** A contact card shared in a message. `name` is the person's own profile name. */
@@ -305,6 +390,10 @@ export interface QuotedMessage {
   text: string | null;
   /** thumbnail of the first attachment, if any */
   thumbnail: string | null;
+  /** Reply privately: the quoted message was written in this group (absent from older cores). */
+  group_id?: string | null;
+  /** That group's name, only while we are a member and have the message there. */
+  group_name?: string | null;
 }
 
 export type SystemEventType =
@@ -322,11 +411,15 @@ export type SystemEventType =
   | "group_admin_revoked"
   | "group_member_joined_link"
   | "group_history_cleared"
+  /** An admin ended the group for good. */
+  | "group_ended"
   | "disappearing_changed"
   /** Someone took a screenshot or recorded the screen. value: "screenshot" | "recording". */
   | "screen_captured"
   /** value: "on" | "off". */
   | "screenshot_notices_changed"
+  /** Someone pinned a message for everyone. value: the pinned message's id. */
+  | "message_pinned"
   | "identity_changed"
   | "contact_joined"
   | "call"
@@ -383,6 +476,8 @@ export interface Message {
   mentions: Mention[];
   /** We are mentioned. */
   mentions_me: boolean;
+  /** An incoming reply to one of our messages (absent with an older core). */
+  replies_to_me?: boolean;
   /** Pinned in its chat (this device only) until this time (ms). */
   pinned_until: number | null;
   /** Starred (this device only, for a week). */
@@ -423,6 +518,8 @@ export interface Message {
   poll?: PollView | null;
   /** Deleted for everyone by a group admin, not by its author: the admin's name ("You" for us). */
   deleted_by?: string | null;
+  /** Groups: the sender's member label ("🎤 Host"). */
+  sender_label?: string | null;
   /**
    * A live location (features/conversation/LiveLocation.tsx): `location` is its latest
    * position, null once it ended without the sender leaving the last one. Absent otherwise.
@@ -543,6 +640,8 @@ export interface GroupSettings {
   hide_members: boolean;
   /** "first_name": profile name required, only its first word is shown (no account numbers). */
   member_names: "number" | "first_name";
+  /** Only admins set member labels (otherwise every member sets their own). */
+  labels_admins_only?: boolean;
 }
 
 export interface GroupMember {
@@ -556,6 +655,16 @@ export interface GroupMember {
   verified?: boolean;
   /** Verified official badge label as this device holds it for the contact (ours for is_me). */
   official?: string | null;
+  /** The member's label in this group ("🎤 Host"). */
+  label?: string | null;
+}
+
+/** Who ended a group, and when. */
+export interface GroupEnd {
+  by: string;
+  /** "You" when it was us. */
+  by_name: string;
+  at: number;
 }
 
 export interface GroupInfo {
@@ -584,6 +693,8 @@ export interface GroupInfo {
   join_requests: number;
   /** Set when the group is a scheduled conference. */
   conference?: Conference | null;
+  /** Set once an admin ended the group: nobody sends to it anymore. */
+  ended?: GroupEnd | null;
 }
 
 /** Who may record a conference's call. */
@@ -624,6 +735,36 @@ export interface ConferencePreview {
   /** The link no longer lets people in. */
   ended: boolean;
   full: boolean;
+  max_people: number;
+}
+
+/** A call link: a room for a call that is not tied to a chat, joined with its link
+ *  (crates/chat-core/src/engine/call_links.rs). Times are UTC milliseconds. */
+export interface CallLink {
+  conversation_id: string;
+  group_id: string;
+  name: string;
+  /** The link (admins, while it works). */
+  link: string | null;
+  link_on: boolean;
+  /** "Approve new participants". */
+  approval: boolean;
+  expires_at: number | null;
+  expired: boolean;
+  created_by: string;
+  mine: boolean;
+  admin: boolean;
+  member_count: number;
+  max_people: number;
+  /** People waiting to be let in (admins). */
+  join_requests: number;
+}
+
+/** What a link says about its call link before joining. */
+export interface CallLinkPreview {
+  expires_at: number | null;
+  /** The link no longer lets anyone in (expired or deleted). */
+  ended: boolean;
   max_people: number;
 }
 
@@ -674,6 +815,8 @@ export interface InvitePreview {
   conversation_id: string | null;
   /** The link leads to a scheduled conference. */
   conference?: ConferencePreview | null;
+  /** The link leads to a call link (its call rather than a chat). */
+  call_link?: CallLinkPreview | null;
 }
 
 export interface JoinResult {
@@ -760,9 +903,35 @@ export interface CallSettings {
   allow_calls: boolean;
   /** Every call goes through the TURN relay only, hiding our IP address (default off). */
   relay_only: boolean;
+  /** "Use less data for calls": always, only on mobile data (the default), never. */
+  low_data: "always" | "mobile" | "never";
+  /** Not ours to set: the server's operator has calls with people who are not our contacts go
+   *  through the TURN relay only (default off; absent from an older core). */
+  relay_strangers?: boolean;
 }
 
 /** Media retention period (crates/chat-core/src/engine/retention.rs), synced to our devices. */
+/** When one kind of received media is downloaded by itself: on Wi-Fi (always, on a computer) and on mobile data. */
+export interface AutoRule {
+  wifi: boolean;
+  cellular: boolean;
+}
+
+export type AutoMediaKind = "photos" | "videos" | "voice" | "files";
+
+/** Media quality when sending and auto-download rules (synced to our other devices). */
+export interface MediaSettings {
+  high_quality: boolean;
+  auto_download: Record<AutoMediaKind, AutoRule>;
+  /** This device is on mobile data (phones only). */
+  metered: boolean;
+}
+
+export interface MediaSettingsPatch {
+  high_quality?: boolean;
+  auto_download?: Partial<Record<AutoMediaKind, Partial<AutoRule>>>;
+}
+
 export interface MediaRetention {
   /** One of `options` (1, 7, 14, 30); 30 is the default and the longest allowed. */
   days: number;
@@ -776,6 +945,78 @@ export interface MediaRetention {
  * Default disappearing timer (crates/chat-core/src/engine/default_timer.rs), synced to our
  * devices: chats we start and groups we create get it from the start.
  */
+/** A chat folder (crates/chat-core/src/engine/chat_folders.rs): a tab of the chat list. */
+export interface ChatFolder {
+  /** UUID. */
+  id: string;
+  /** Empty only for a preset that keeps its translated name. */
+  name: string;
+  emoji?: string | null;
+  /** "unread" | "direct" | "groups" when made from a suggestion. */
+  preset?: string | null;
+  /** Every direct chat. */
+  direct: boolean;
+  /** Every group. */
+  groups: boolean;
+  /** Only chats with unread messages. */
+  unread_only: boolean;
+  /** Muted chats too (false: left out). */
+  muted: boolean;
+  /** Chats picked one by one: "peer:<account id>" / "group:<group id>". */
+  include: string[];
+  /** Chats left out whatever the rules say. */
+  exclude: string[];
+}
+
+/** When a notification profile turns on by itself (local time). */
+export interface ProfileSchedule {
+  enabled: boolean;
+  /** 0 = Monday … 6 = Sunday. */
+  days: number[];
+  /** Minutes of the day; an end before the start runs past midnight; equal = the whole day. */
+  start: number;
+  end: number;
+}
+
+/** A notification profile (crates/chat-core/src/engine/notification_profiles.rs). */
+export interface NotificationProfile {
+  /** UUID. */
+  id: string;
+  name: string;
+  emoji?: string | null;
+  /** Chats whose messages and calls still notify: "peer:<account id>" / "group:<group id>". */
+  allowed: string[];
+  /** Calls from anyone still ring. */
+  calls_from_everyone: boolean;
+  /** @mentions still notify. */
+  mentions: boolean;
+  schedule?: ProfileSchedule | null;
+}
+
+export interface ActiveProfile {
+  id: string;
+  /** When it goes off by itself (ms); PROFILE_FOREVER (or more) = when turned off. */
+  until: number;
+  /** Turned on by the user (false: by its schedule). */
+  manual: boolean;
+}
+
+export interface NotificationProfiles {
+  profiles: NotificationProfile[];
+  active: ActiveProfile | null;
+  /** Per profile with a schedule: the end of its current or next window (ms). */
+  schedule_ends: Record<string, number>;
+  max: number;
+}
+
+export interface ChatFolders {
+  folders: ChatFolder[];
+  /** The most folders allowed. */
+  max: number;
+  /** Never changed: the account has the starting folders (Unread, Groups). */
+  untouched: boolean;
+}
+
 export interface DefaultDisappearing {
   /** One of `options` (seconds); 0 = off (the default). */
   seconds: number;
@@ -874,6 +1115,8 @@ export interface OutgoingAttachment {
   waveform?: number[];
   width?: number;
   height?: number;
+  /** Photos: high (true) or standard (false) quality instead of the media setting (the HD button). */
+  hd?: boolean;
 }
 
 export interface SendMessageRequest {
@@ -901,6 +1144,11 @@ export interface ConversationSettingsPatch {
   disappearing_seconds?: number;
   /** Direct chats: either side; groups: admins. */
   screenshot_notices?: boolean;
+  /** Exceptions while muted (crates/chat-core/src/engine/chat_alerts.rs). */
+  notify_mentions?: boolean;
+  notify_replies?: boolean;
+  /** null = back to the default. */
+  ring_calls?: boolean | null;
 }
 
 export interface CreateGroupRequest {
@@ -965,6 +1213,38 @@ export interface FoundAccount {
   via_alias?: string | null;
   /** The display name the account gave that alias (`display_name` is then this name). */
   alias_name?: string | null;
+}
+
+/**
+ * A row of the call log (Calls tab; crates/chat-core/src/engine/call_log.rs): one call, or
+ * several consecutive ones with the same chat, direction and kind (`count`).
+ */
+export interface CallLogEntry {
+  /** Message id of the newest call of the row (its entry in the chat). */
+  id: string;
+  /** Every call of the row, newest first. */
+  message_ids: string[];
+  conversation_id: string;
+  group: boolean;
+  peer_account_id: string | null;
+  direction: "incoming" | "outgoing" | "missed" | "declined";
+  /** The newest call's status as recorded ("answered", "missed", "busy"...; "" for a group call). */
+  status: string;
+  video: boolean;
+  at: number;
+  duration_ms: number;
+  count: number;
+  /** A missed call of the row was not seen yet. */
+  unseen: boolean;
+}
+
+/** A call nobody answered on any of our devices (for the system notification). */
+export interface MissedCallEvent {
+  conversation_id: string;
+  account_id: string;
+  call_id: string;
+  video: boolean;
+  at: number;
 }
 
 /**

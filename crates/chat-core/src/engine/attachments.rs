@@ -16,7 +16,7 @@ use crate::sanitize;
 const MAX_ATTACHMENT: usize = 100 * 1024 * 1024;
 const AVATAR_DIM: u32 = 512;
 
-fn safe_extension(file_name: &str, mime: &str) -> String {
+pub(super) fn safe_extension(file_name: &str, mime: &str) -> String {
     let from_name = Path::new(file_name)
         .extension()
         .and_then(|e| e.to_str())
@@ -120,9 +120,11 @@ impl Inner {
         let (mut width, mut height, mut thumbnail) = (a.width, a.height, None);
         let mut file_name = sanitize_file_name(&a.file_name);
         if kind == "image" {
-            // Never the original bytes: metadata (EXIF GPS, ...) is removed here.
+            // Never the original bytes: metadata (EXIF GPS, ...) is removed here, in both
+            // qualities (engine/media_settings.rs).
+            let high = a.hd.unwrap_or_else(|| self.send_high_quality());
             let processed = crate::platform::rt::spawn_blocking(move || {
-                let p = sanitize::process_outgoing_image(&data);
+                let p = sanitize::process_outgoing_image_q(&data, high);
                 (data, p)
             })
             .await
@@ -283,7 +285,7 @@ impl Inner {
         Ok(())
     }
 
-    fn set_attachment_state(&self, message_id: &str, att_id: &str, state: &str, path: Option<String>) -> Result<()> {
+    pub(super) fn set_attachment_state(&self, message_id: &str, att_id: &str, state: &str, path: Option<String>) -> Result<()> {
         if let Some(row) = self.message_row(message_id)? {
             let mut atts = row.attachments;
             for a in atts.iter_mut().filter(|a| a.id == att_id) {

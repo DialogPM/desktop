@@ -25,6 +25,24 @@
 // computer (lib/callRecorder.ts mixes the call, the core stores it encrypted). The core tells
 // everyone in the call who records, for as long as they do (`participants[].recording`), also
 // people who join later: `recorders` below, shown the whole time on the call screen.
+//
+// In the call (signals in the core's module docs): raised hands come with the participant list
+// (`participants[].hand`, since when, which orders the queue); reactions float over the
+// sender's tile (lib/callReactions.ts); anyone may ask someone to mute ("mute": that device
+// mutes itself and says who asked; nobody can unmute anyone else); a group admin may remove an
+// account from the call ("remove": its devices leave, the others drop their pairs; the core
+// checks the sender against its own admin list). Joining with AUTO_MUTE_FROM (from the core)
+// or more people already in the call starts muted. The grid or speaker view is our choice,
+// kept on this device; pinning a tile shows it large whatever the view.
+//
+// Large calls (`info.sfu`, crates/chat-core/src/engine/group_calls.rs): no pairs, one connection
+// to the media server (lib/sfuLink.ts) that carries our voice and video out and everyone
+// else's in, every frame end-to-end encrypted (lib/frameCrypto.ts) with the keys the core hands
+// out (`group_call_key`). Everything else (hands, reactions, mute requests, removal, recording,
+// camera and screen announcements) stays on the core's encrypted signaling as in a mesh call.
+// The screen tells the media server which videos it shows and how large
+// (`setGroupVisibleTiles`): only those are sent, each in the layer the tile needs. An app that
+// cannot encrypt frames does not join a large call.
 
 import { BRAND_NAME } from "../brand";
 import { notifications } from "@mantine/notifications";
@@ -32,18 +50,29 @@ import { create } from "zustand";
 import i18n from "../i18n";
 import { api, parseError } from "../lib/api";
 import { getAppearance } from "../lib/appearance";
-import type { GroupCallInfo, GroupCallPairKind, GroupCallParticipant, GroupCallSignalEvent } from "../lib/backend";
+import type { GroupCallInfo, GroupCallKeyEvent, GroupCallPairKind, GroupCallParticipant, GroupCallSignalEvent } from "../lib/backend";
+import { FrameCrypto, frameEncryptionSupported } from "../lib/frameCrypto";
+import { SfuLink } from "../lib/sfuLink";
 import { CALL_CAPS, peerSupportsCamera } from "../lib/callCamera";
-import { cleanCandidate, MAX_REMOTE_ICE, validSdp } from "../lib/callChecks";
-import { blockedByCallSettings, callsAllowed, relayCandidate, relayOnly } from "../lib/callSettings";
+import { cleanCandidate, cleanReaction, isSingleEmoji, MAX_REMOTE_ICE, validSdp } from "../lib/callChecks";
+import { burstOk, clearReactions, LOWER_HAND_AFTER_MS, nextSpeaker, showReaction, SpeakingTracker } from "../lib/callReactions";
+import { blockedByCallSettings, callsAllowed, lowData, relayCandidate, relayOnly } from "../lib/callSettings";
 import { blobToBase64, showNotification } from "../lib/platform";
 import { CallMix, PartWriter, recorderMime, type RecordingMode, type RecordingSink, type RecordingSource } from "../lib/callRecorder";
 import type { RecordingRule } from "../lib/types";
 import { startRingtone } from "../lib/sounds";
 import { getApp } from "./app";
-import { callMovedTo, callMoveLeft, callsSupported, hasTurn, iceServers, localMedia, screenShareSupported, useCall } from "./calls";
+import { AUDIO, callMovedTo, callMoveLeft, callsSupported, deviceFallbackNotice, hasTurn, iceServers, localMedia, screenShareSupported, useCall } from "./calls";
+import { applySpeaker, onDeviceChange, openDevice, replaceDeviceTrack, speakerAfterChange, trackDeviceGone, useDevicePrefs, watchDevices, type MediaDeviceEntry } from "../lib/mediaDevices";
 import { audioSenders, CallVoiceFx, useCallAudioPrefs, type VoiceEffect } from "../lib/voiceFx";
-import { prioritizeAudio, tuned } from "../lib/callAudio";
+import { AudioBitrate, onCellular, peerBitrateCap, prioritizeAudio, QualityMeter, tuned, videoBudget, type SenderCaps } from "../lib/callAudio";
+import { preferVideoCodecs, VideoAdapter } from "../lib/callVideo";
+
+/** Groups with more members than this start large calls (through the media server, when the
+ *  server has one and this app can encrypt frames). */
+export const LARGE_CALL_GROUP_SIZE = 6;
+/** How often a lost connection to the media server is rebuilt before giving up. */
+const SFU_RETRIES = 3;
 
 /** Above this many participants the UI suggests audio only (each pair carries its own video). */
 export const VIDEO_SUGGESTED_MAX = 4;
@@ -72,8 +101,20 @@ export interface GroupPeer {
   /** Their video is their screen, not their camera. */
   screenOn: boolean;
   connected: boolean;
+  /** The pair was connected and went down: being restored ("Reconnecting…" on the tile). */
+  reconnecting?: boolean;
   speaking: boolean;
+  /** Their hand is raised, since (orders the queue); null: down. */
+  hand: number | null;
+  /** Large call: their app cannot take part (needs an update). */
+  outdated?: boolean;
 }
+
+/** Everyone the same size, or the active speaker (or a pinned tile) large. */
+export type GroupCallLayout = "grid" | "speaker";
+
+/** Our own tile among the peers' keys (pinning, reactions, the active speaker). */
+export const ME = "me";
 
 export interface GroupCallUi {
   conversationId: string;
@@ -95,6 +136,9 @@ export interface GroupCallUi {
   cameraStarting: boolean;
   /** We are sharing our screen (its video replaces the camera's on the wire). */
   screenOn: boolean;
+  /** The video we send to someone is at a lower resolution / frame rate (their connection or
+   *  ours, lib/callVideo.ts). */
+  videoReduced: boolean;
   localStream: MediaStream | null;
   speaking: boolean;
   peers: Record<string, GroupPeer>;
@@ -110,6 +154,19 @@ export interface GroupCallUi {
   recording: { mode: RecordingMode; startedAt: number } | null;
   /** Our recording is starting or being saved. */
   recordingBusy: boolean;
+  /** Our hand is raised, since; null: down. */
+  hand: number | null;
+  /** We have spoken a while with our hand up: "Lower your hand?". */
+  lowerHandAsk: boolean;
+  /** We are a group admin: we may remove someone from the call. */
+  canRemove: boolean;
+  layout: GroupCallLayout;
+  /** The tile shown large, whatever speaks (a peer's key or ME); null: none. */
+  pinned: string | null;
+  /** The peer the speaker view shows large (switched with some delay, lib/callReactions.ts). */
+  activeSpeaker: string | null;
+  /** A large call through the media server. */
+  sfu: boolean;
 }
 
 interface GroupCallStore {
@@ -157,6 +214,13 @@ interface Pair {
   relay: boolean;
   /** The other side shows a camera turned on during a voice call (its offer / answer said so). */
   camera: boolean;
+  meter: QualityMeter;
+  /** The voice's bitrate to this peer, lowered while the connection is weak. */
+  audioRate: AudioBitrate;
+  /** The step of the video we send to this peer (lib/callVideo.ts). */
+  video: VideoAdapter;
+  /** The connection in use goes through the TURN relay (from the stats). */
+  relayed: boolean;
 }
 
 interface Session {
@@ -171,11 +235,42 @@ interface Session {
   retries: Map<string, number>;
   heartbeat: number;
   stats: number;
+  quality: number;
   stopSound: (() => void) | null;
   ended: boolean;
   fx: CallVoiceFx;
   /** Our recording of this call, while it runs. */
   rec: { mix: CallMix; writer: PartWriter; conversationId: string } | null;
+  /** Our recent reactions (the core's limit, applied before sending). */
+  reactionTimes: number[];
+  /** Who has been speaking since when (speaker view, the hand hint). */
+  speakers: SpeakingTracker;
+  /** "Lower your hand?" was asked for the hand that is up now. */
+  handAsked: boolean;
+  /** The output everyone's voice plays on (null: the system's default). */
+  speaker: string | null;
+  /** Large call: the media server connection and the keys. */
+  sfu: SfuState | null;
+}
+
+interface SfuState {
+  crypto: FrameCrypto;
+  link: SfuLink | null;
+  /** Our tag on the media server (from the core). */
+  tag: string;
+  /** Tag -> peer key, from the participant list. */
+  byTag: Map<string, string>;
+  /** What arrived per tag (it may arrive before the participant list names the tag). */
+  streams: Map<string, MediaStream>;
+  /** Voice of each tag. */
+  audios: Map<string, HTMLAudioElement>;
+  /** Received track id -> tag (who speaks, from the stats). */
+  tracks: Map<string, string>;
+  /** Tiles shown now: peer key -> height in device pixels. */
+  view: Record<string, number>;
+  switchTimer: number;
+  retries: number;
+  reconnectTimer: number;
 }
 
 let session: Session | null = null;
@@ -238,8 +333,9 @@ function newPair(accountId: string, deviceId: number, relay: boolean): Pair | nu
   if (!s?.stream || !s.servers || !s.me) return null;
   const key = keyOf(accountId, deviceId);
   // Pairs with people who are not our contacts, and every pair with our relay-only setting on,
-  // go through the relay only (no IP address leak), like one-to-one calls. Without a TURN
-  // server a stranger's pair goes direct (relay-only calls are refused in `enter`).
+  // go through the relay only (no IP address leak), like one-to-one calls, whatever the
+  // setting says. Without a TURN server a stranger's pair does not connect (the core sends
+  // relay candidates only to them; relay-only calls are refused in `enter`).
   let iceTransportPolicy: RTCIceTransportPolicy = "all";
   if (relay || relayOnly()) {
     if (hasTurn(s.servers)) iceTransportPolicy = "relay";
@@ -258,6 +354,7 @@ function newPair(accountId: string, deviceId: number, relay: boolean): Pair | nu
   else if (offerer) pc.addTransceiver("video", { direction: "sendrecv", streams: [s.stream] });
   const audio = new Audio();
   audio.autoplay = true;
+  void applySpeaker(audio, s.speaker);
   const pair: Pair = {
     key,
     accountId,
@@ -275,6 +372,10 @@ function newPair(accountId: string, deviceId: number, relay: boolean): Pair | nu
     offerer,
     relay,
     camera: false,
+    meter: new QualityMeter(),
+    audioRate: new AudioBitrate(),
+    video: new VideoAdapter(),
+    relayed: false,
   };
   pc.onicecandidate = (e) => {
     if (!e.candidate || session !== s || s.pairs.get(key) !== pair) return;
@@ -306,14 +407,15 @@ function newPair(accountId: string, deviceId: number, relay: boolean): Pair | nu
       pair.disconnectTimer = 0;
       window.clearTimeout(pair.restartTimer);
       pair.restartTimer = 0;
-      setPeer(key, { connected: true });
-      void prioritizeAudio(pc);
+      setPeer(key, { connected: true, reconnecting: false });
+      void prioritizeAudio(pc, capsOf(pair), { step: pair.video.step });
       // A one-to-one call with this person that is being moved here is over now.
       callMovedTo(s.conversationId, accountId);
     } else if (state === "disconnected" || state === "failed") {
       // An ICE restart first (the offerer makes it, the other side waits for it); the pair is
       // rebuilt if it is still down after the grace period.
-      setPeer(key, { connected: false });
+      const was = useGroupCall.getState().call?.peers[key];
+      setPeer(key, { connected: false, reconnecting: !!(was?.connected || was?.reconnecting) });
       if (!pair.disconnectTimer) pair.disconnectTimer = window.setTimeout(() => rebuildPair(pair), DISCONNECT_GRACE_MS);
       if (pair.offerer) {
         window.clearTimeout(pair.restartTimer);
@@ -341,6 +443,7 @@ function newPair(accountId: string, deviceId: number, relay: boolean): Pair | nu
                 screenOn: st.call.peers[key]?.screenOn ?? false,
                 connected: false,
                 speaking: false,
+                hand: st.call.peers[key]?.hand ?? null,
               },
             },
           },
@@ -364,6 +467,7 @@ async function restartPair(pair: Pair) {
   }
   pair.lastRestart = Date.now();
   try {
+    preferVideoCodecs(pair.pc);
     const offer = tuned(await pair.pc.createOffer({ iceRestart: true }));
     if (session !== s || s.pairs.get(pair.key) !== pair) return;
     await pair.pc.setLocalDescription(offer);
@@ -392,6 +496,7 @@ async function answerRestart(s: Session, pair: Pair, sdp: string): Promise<boole
   pair.remoteIceCount = 0;
   try {
     await pair.pc.setRemoteDescription({ type: "offer", sdp });
+    preferVideoCodecs(pair.pc);
     const answer = tuned(await pair.pc.createAnswer());
     if (session !== s || s.pairs.get(pair.key) !== pair) return true;
     await pair.pc.setLocalDescription(answer);
@@ -463,6 +568,7 @@ function announceMedia(pair: Pair) {
 
 async function makeOffer(pair: Pair) {
   const s = session;
+  preferVideoCodecs(pair.pc);
   const offer = tuned(await pair.pc.createOffer());
   await pair.pc.setLocalDescription(offer);
   if (session !== s || s?.pairs.get(pair.key) !== pair) return;
@@ -484,6 +590,10 @@ function syncParticipants(info: GroupCallInfo) {
   const me = info.participants.find((p) => p.me);
   if (me) s.me = { accountId: me.account_id, deviceId: me.device_id };
   if (!s.me) return;
+  if (s.sfu) {
+    syncSfuParticipants(s, info);
+    return;
+  }
   const present = new Set<string>();
   for (const p of info.participants) {
     if (p.me) continue;
@@ -507,10 +617,45 @@ function syncParticipants(info: GroupCallInfo) {
       const key = keyOf(p.account_id, p.device_id);
       if (p.me || peers[key]) continue;
       const { name, avatar } = peerName(p.account_id, info.conversation_id);
-      peers[key] = { key, accountId: p.account_id, deviceId: p.device_id, name, avatar, stream: null, cameraOn: info.video, screenOn: false, connected: false, speaking: false };
+      peers[key] = { key, accountId: p.account_id, deviceId: p.device_id, name, avatar, stream: null, cameraOn: info.video, screenOn: false, connected: false, speaking: false, hand: null };
     }
-    return { call: { ...st.call, peers } };
+    // A pinned tile that left is not pinned anymore.
+    const pinned = st.call.pinned !== null && st.call.pinned !== ME && !peers[st.call.pinned] ? null : st.call.pinned;
+    return { call: { ...st.call, peers, pinned } };
   });
+}
+
+/** Raised hands from the core's participant list; says once when someone else raises one.
+ *  `quiet`: hands that were up before we joined are not announced. */
+function applyHands(info: GroupCallInfo, quiet = false) {
+  const call = useGroupCall.getState().call;
+  if (!call || info.call_id !== call.callId) return;
+  const hands = new Map<string, number>();
+  let mine: number | null = null;
+  for (const p of info.participants) {
+    if (typeof p.hand !== "number") continue;
+    if (p.me) mine = p.hand;
+    else hands.set(keyOf(p.account_id, p.device_id), p.hand);
+  }
+  const canRemove = info.can_remove ?? false;
+  const raised: string[] = [];
+  useGroupCall.setState((st) => {
+    if (!st.call) return st;
+    let changed = st.call.hand !== mine || st.call.canRemove !== canRemove;
+    const peers = { ...st.call.peers };
+    for (const [k, p] of Object.entries(peers)) {
+      const hand = hands.get(k) ?? null;
+      if (p.hand === hand) continue;
+      if (hand !== null && p.hand === null) raised.push(p.name || i18n.t("common.someone"));
+      peers[k] = { ...p, hand };
+      changed = true;
+    }
+    if (!changed) return st;
+    return { call: { ...st.call, peers, hand: mine, canRemove, lowerHandAsk: mine === null ? false : st.call.lowerHandAsk } };
+  });
+  if (mine === null && session) session.handAsked = false;
+  if (quiet || call.phase !== "active") return;
+  for (const name of raised) notifications.show({ message: `✋ ${i18n.t("groupCall.handRaised", { name })}` });
 }
 
 function stopSound() {
@@ -531,7 +676,9 @@ function cleanup() {
   }
   window.clearInterval(s.heartbeat);
   window.clearInterval(s.stats);
+  window.clearInterval(s.quality);
   for (const pair of [...s.pairs.values()]) closePair(pair);
+  closeSfu(s);
   s.fx.stop();
   s.stream?.getTracks().forEach((t) => t.stop());
   s.screen?.getTracks().forEach((t) => {
@@ -540,10 +687,12 @@ function cleanup() {
   });
   s.screen = null;
   session = null;
+  clearReactions();
   useGroupCall.setState({ call: null });
 }
 
 function newSession(conversationId: string, callId: string): Session {
+  watchDevices();
   const s: Session = {
     conversationId,
     callId,
@@ -555,12 +704,18 @@ function newSession(conversationId: string, callId: string): Session {
     retries: new Map(),
     heartbeat: 0,
     stats: 0,
+    quality: 0,
     stopSound: null,
     ended: false,
     rec: null,
+    reactionTimes: [],
+    speakers: new SpeakingTracker(),
+    handAsked: false,
+    speaker: useDevicePrefs.getState().speaker,
+    sfu: null,
     fx: new CallVoiceFx(
       () => s.stream?.getAudioTracks()[0],
-      () => [...s.pairs.values()].flatMap((p) => audioSenders(p.pc)),
+      () => [...[...s.pairs.values()].flatMap((p) => audioSenders(p.pc)), ...(s.sfu?.link ? [s.sfu.link.audio] : [])],
     ),
   };
   return s;
@@ -583,6 +738,7 @@ function uiFor(info: GroupCallInfo, phase: GroupCallUi["phase"]): GroupCallUi {
     cameraOn: info.video,
     cameraStarting: false,
     screenOn: false,
+    videoReduced: false,
     localStream: null,
     speaking: false,
     peers: {},
@@ -593,7 +749,24 @@ function uiFor(info: GroupCallInfo, phase: GroupCallUi["phase"]): GroupCallUi {
     canRecord: info.can_record ?? false,
     recording: null,
     recordingBusy: false,
+    hand: null,
+    lowerHandAsk: false,
+    canRemove: info.can_remove ?? false,
+    layout: savedLayout(),
+    pinned: null,
+    activeSpeaker: null,
+    sfu: info.sfu ?? false,
   };
+}
+
+const LAYOUT_KEY = "chatapp-group-call-layout";
+
+function savedLayout(): GroupCallLayout {
+  try {
+    return localStorage.getItem(LAYOUT_KEY) === "speaker" ? "speaker" : "grid";
+  } catch {
+    return "grid";
+  }
 }
 
 /** Who says they record, from the core's participant list. */
@@ -622,18 +795,64 @@ function applyRecorders(info: GroupCallInfo) {
   }
 }
 
+const QUALITY_MS = 2_000;
+
+/** The bitrate limits towards one peer (each peer gets its own copy of what we send): the
+ *  voice under congestion, "use less data for calls" and the relay, like one-to-one calls. */
+function capsOf(pair: Pair): SenderCaps {
+  return { audio: pair.audioRate.bitrate, total: peerBitrateCap(lowData(), onCellular(), pair.relay || relayOnly() || pair.relayed) };
+}
+
+/** Every QUALITY_MS: each connected peer's quality adjusts the bitrates sent to it, and the
+ *  resolution / frame rate of the video it gets from us (each pair on its own: one weak
+ *  connection does not lower what the others see). A changed setting or network counts at the
+ *  next check too. */
+async function checkQuality(s: Session) {
+  // Large call: one connection; the media server adapts what each receiver gets.
+  if (s.sfu) {
+    await s.sfu.link?.setLowData(sfuLowData());
+    return;
+  }
+  let reduced = false;
+  for (const pair of [...s.pairs.values()]) {
+    if (session !== s || pair.pc.connectionState !== "connected") continue;
+    try {
+      const q = await pair.meter.sample(pair.pc);
+      pair.relayed = q.relayed;
+      pair.audioRate.update(q.level);
+      const caps = capsOf(pair);
+      const call = useGroupCall.getState().call;
+      if (call && (call.cameraOn || call.screenOn)) pair.video.update(q, videoBudget(caps));
+      else pair.video.idle();
+      reduced ||= !!call && (call.cameraOn || call.screenOn) && pair.video.reduced;
+      await prioritizeAudio(pair.pc, caps, { step: pair.video.step });
+    } catch {
+      // Closed meanwhile.
+    }
+  }
+  const call = useGroupCall.getState().call;
+  if (session === s && call && call.videoReduced !== reduced) setCall({ videoReduced: reduced });
+}
+
 /** Audio levels from the stats: who is speaking right now. */
 async function pollSpeaking(s: Session) {
   const call = useGroupCall.getState().call;
   if (!call || session !== s) return;
   const speaking: Record<string, boolean> = {};
   let me = false;
-  for (const pair of s.pairs.values()) {
+  const conns: { pc: RTCPeerConnection; key: (r: { trackIdentifier?: string }) => string | undefined }[] = [...s.pairs.values()].map((pair) => ({
+    pc: pair.pc,
+    key: () => pair.key,
+  }));
+  const sfu = s.sfu;
+  if (sfu?.link) conns.push({ pc: sfu.link.pc, key: (r) => sfu.byTag.get(sfu.tracks.get(r.trackIdentifier ?? "") ?? "") });
+  for (const c of conns) {
     try {
-      const stats = await pair.pc.getStats();
-      stats.forEach((r: RTCStats & { kind?: string; audioLevel?: number }) => {
+      const stats = await c.pc.getStats();
+      stats.forEach((r: RTCStats & { kind?: string; audioLevel?: number; trackIdentifier?: string }) => {
         if (r.kind !== "audio" || typeof r.audioLevel !== "number") return;
-        if (r.type === "inbound-rtp") speaking[pair.key] = r.audioLevel > SPEAKING_LEVEL;
+        const key = r.type === "inbound-rtp" ? c.key(r) : undefined;
+        if (key) speaking[key] = (speaking[key] ?? false) || r.audioLevel > SPEAKING_LEVEL;
         if (r.type === "media-source" && r.audioLevel > SPEAKING_LEVEL) me = true;
       });
     } catch {
@@ -641,23 +860,36 @@ async function pollSpeaking(s: Session) {
     }
   }
   if (session !== s) return;
+  const now = Date.now();
+  const talking = Object.keys(speaking).filter((k) => speaking[k]);
+  if (me && !call.muted) talking.push(ME);
+  s.speakers.update(talking, now);
+  // Speaking a while with our hand up: the hand was probably for this.
+  let ask = false;
+  if (call.hand !== null && !s.handAsked && s.speakers.streak(ME, now) >= LOWER_HAND_AFTER_MS) {
+    s.handAsked = true;
+    ask = true;
+  }
   useGroupCall.setState((st) => {
     if (!st.call) return st;
-    let changed = st.call.speaking !== (me && !st.call.muted);
+    let changed = st.call.speaking !== (me && !st.call.muted) || ask;
     const peers = { ...st.call.peers };
     for (const [k, p] of Object.entries(peers)) {
-      const now = speaking[k] ?? false;
-      if (p.speaking !== now) {
-        peers[k] = { ...p, speaking: now };
+      const on = speaking[k] ?? false;
+      if (p.speaking !== on) {
+        peers[k] = { ...p, speaking: on };
         changed = true;
       }
     }
-    return changed ? { call: { ...st.call, peers, speaking: me && !st.call.muted } } : st;
+    const activeSpeaker = nextSpeaker(st.call.activeSpeaker, s.speakers, new Set(Object.keys(peers)), now);
+    if (activeSpeaker !== st.call.activeSpeaker) changed = true;
+    if (!changed) return st;
+    return { call: { ...st.call, peers, speaking: me && !st.call.muted, activeSpeaker, lowerHandAsk: ask || st.call.lowerHandAsk } };
   });
 }
 
 /** Microphone (and camera), ICE servers, then into the call through the core. */
-async function enter(s: Session, conversationId: string, video: boolean, join: () => Promise<GroupCallInfo>) {
+async function enter(s: Session, conversationId: string, video: boolean, join: () => Promise<GroupCallInfo>, muted = false) {
   const stream = await localMedia(video);
   if (session !== s) {
     stream?.getTracks().forEach((t) => t.stop());
@@ -668,6 +900,11 @@ async function enter(s: Session, conversationId: string, video: boolean, join: (
     return;
   }
   s.stream = stream;
+  // Muted on the pre-join screen (features/calls/PreJoin.tsx): we come in muted.
+  if (muted) {
+    stream.getAudioTracks().forEach((t) => (t.enabled = false));
+    setCall({ muted: true });
+  }
   // The noise reduction setting applies from the start (before any peer connection).
   if (useCallAudioPrefs.getState().denoise) await setGroupVoiceEffect({ denoise: true });
   setCall({ localStream: stream, cameraOn: stream.getVideoTracks().length > 0 });
@@ -686,8 +923,9 @@ async function enter(s: Session, conversationId: string, video: boolean, join: (
     console.warn("group call join failed", e);
     // A conference that is not open yet (or was cancelled) says so.
     const code = parseError(e).code;
-    const known = code === "conference_not_open" || code === "conference_cancelled";
-    notifications.show({ color: "red", message: i18n.t(known ? `errors.${code}` : "groupCall.joinFailed") });
+    const known = code === "conference_not_open" || code === "conference_cancelled" || code === "call_link_ended";
+    const large = useGroupCall.getState().ongoing[conversationId]?.sfu && !frameEncryptionSupported();
+    notifications.show({ color: "red", message: i18n.t(large ? "groupCall.large.unsupported" : known ? `errors.${code}` : "groupCall.joinFailed") });
     cleanup();
     return;
   }
@@ -711,7 +949,289 @@ async function enter(s: Session, conversationId: string, video: boolean, join: (
     void api.groupCallHeartbeat({ conversation_id: conversationId }).catch(() => undefined);
   }, HEARTBEAT_MS);
   s.stats = window.setInterval(() => void pollSpeaking(s), STATS_MS);
+  s.quality = window.setInterval(() => void checkQuality(s), QUALITY_MS);
+  if (info.sfu) {
+    setCall({ sfu: true, maxParticipants: info.max_participants });
+    if (!(await startSfu(s, info))) return;
+  }
   syncParticipants(info);
+  applyHands(info, true);
+  // A crowded call: one more open microphone is mostly noise.
+  const others = info.participants.filter((p) => !p.me).length;
+  if (info.auto_mute_from && others >= info.auto_mute_from && !useGroupCall.getState().call?.muted) {
+    toggleGroupMute();
+    notifications.show({ message: i18n.t("groupCall.autoMuted") });
+  }
+}
+
+// --- large calls (media server) -------------------------------------------------------------
+
+/** "Use less data for calls" applies now (always, or on a cellular network). */
+function sfuLowData(): boolean {
+  const l = lowData();
+  return l === "always" || (l === "mobile" && onCellular());
+}
+
+/** Our video for the media server: the screen while we share it, else the camera (if any). */
+function sfuVideoTrack(s: Session): MediaStreamTrack | null {
+  return s.screen?.getVideoTracks()[0] ?? s.stream?.getVideoTracks()[0] ?? null;
+}
+
+/** Frame encryption, the keys we have, then the connection to the media server. False when
+ *  that failed (the call was left). */
+async function startSfu(s: Session, info: GroupCallInfo): Promise<boolean> {
+  let crypto: FrameCrypto;
+  try {
+    crypto = new FrameCrypto();
+  } catch (e) {
+    console.warn("frame encryption unavailable", e);
+    notifications.show({ color: "orange", autoClose: 12_000, message: i18n.t("groupCall.large.unsupported") });
+    void leaveGroupCall();
+    return false;
+  }
+  s.sfu = { crypto, link: null, tag: "", byTag: new Map(), streams: new Map(), audios: new Map(), tracks: new Map(), view: {}, switchTimer: 0, retries: 0, reconnectTimer: 0 };
+  try {
+    for (const k of await api.groupCallKeys({ conversation_id: info.conversation_id })) applyKey(s, k);
+  } catch (e) {
+    console.warn("sfu: keys", e);
+  }
+  if (session !== s) return false;
+  return connectSfu(s);
+}
+
+async function connectSfu(s: Session): Promise<boolean> {
+  const sfu = s.sfu;
+  if (!sfu || !s.stream) return false;
+  try {
+    const mic = s.stream.getAudioTracks()[0];
+    const conversationId = s.conversationId;
+    const link = await SfuLink.connect({
+      join: async (offer) => {
+        const r = await api.groupCallSfuJoin({ conversation_id: conversationId, offer });
+        sfu.tag = r.tag;
+        return r.answer;
+      },
+      servers: s.servers ?? [],
+      relay: relayOnly() && hasTurn(s.servers ?? []),
+      stream: s.stream,
+      // What the others hear: with a voice effect on, the processed voice.
+      audio: mic ? s.fx.outgoing(mic) : null,
+      video: sfuVideoTrack(s),
+      lowData: sfuLowData(),
+      crypto: sfu.crypto,
+      cb: {
+        onTrack: (tag, track, stream) => sfuTrack(s, tag, track, stream),
+        onSpeakers: () => undefined,
+        onState: (state) => sfuState(s, state),
+      },
+    });
+    if (session !== s || s.sfu !== sfu) {
+      link.close();
+      return false;
+    }
+    sfu.link = link;
+    applySfuView(s);
+    return true;
+  } catch (e) {
+    console.warn("sfu: connect", e);
+    if (session !== s || s.sfu !== sfu) return false;
+    // Our previous connection is still known there for a few seconds: try again later.
+    const code = parseError(e).code;
+    if (code === "conflict" && sfu.retries < SFU_RETRIES) {
+      sfu.retries++;
+      sfu.reconnectTimer = window.setTimeout(() => void connectSfu(s), 8_000);
+      return true;
+    }
+    const full = code === "conference_full";
+    notifications.show({ color: "red", message: i18n.t(full ? "groupCall.bannerFull" : "groupCall.large.connectFailed") });
+    void leaveGroupCall();
+    return false;
+  }
+}
+
+/** A track from the media server: the voice plays, the video goes on the sender's tile. */
+function sfuTrack(s: Session, tag: string, track: MediaStreamTrack, stream: MediaStream) {
+  const sfu = s.sfu;
+  if (!sfu || session !== s) return;
+  sfu.streams.set(tag, stream);
+  sfu.tracks.set(track.id, tag);
+  if (track.kind === "audio") {
+    let audio = sfu.audios.get(tag);
+    if (!audio) {
+      audio = new Audio();
+      audio.autoplay = true;
+      void applySpeaker(audio, s.speaker);
+      sfu.audios.set(tag, audio);
+    }
+    if (audio.srcObject !== stream) {
+      audio.srcObject = stream;
+      void audio.play().catch((err: unknown) => console.warn("group call audio playback", err));
+    }
+  }
+  const key = sfu.byTag.get(tag);
+  if (key) setPeer(key, { stream, connected: true, reconnecting: false });
+}
+
+function sfuState(s: Session, state: "connected" | "disconnected" | "failed") {
+  const sfu = s.sfu;
+  if (!sfu || session !== s) return;
+  window.clearTimeout(sfu.reconnectTimer);
+  if (state === "connected") {
+    sfu.retries = 0;
+    for (const key of sfu.byTag.values()) setPeer(key, { reconnecting: false });
+    return;
+  }
+  // "disconnected" often comes back by itself; "failed" does not.
+  sfu.reconnectTimer = window.setTimeout(() => reconnectSfu(s), state === "failed" ? 0 : 10_000);
+}
+
+/** A new connection to the media server (same tag, a new token). */
+function reconnectSfu(s: Session) {
+  const sfu = s.sfu;
+  if (!sfu || session !== s) return;
+  if (sfu.retries >= SFU_RETRIES) {
+    notifications.show({ color: "red", message: i18n.t("groupCall.large.connectFailed") });
+    void leaveGroupCall();
+    return;
+  }
+  sfu.retries++;
+  sfu.link?.close();
+  sfu.link = null;
+  for (const a of sfu.audios.values()) a.srcObject = null;
+  sfu.audios.clear();
+  sfu.streams.clear();
+  sfu.tracks.clear();
+  for (const key of sfu.byTag.values()) setPeer(key, { stream: null, connected: false, reconnecting: true });
+  sfu.reconnectTimer = window.setTimeout(() => void connectSfu(s), 1_500);
+}
+
+function closeSfu(s: Session) {
+  const sfu = s.sfu;
+  if (!sfu) return;
+  s.sfu = null;
+  window.clearTimeout(sfu.switchTimer);
+  window.clearTimeout(sfu.reconnectTimer);
+  sfu.link?.close();
+  for (const a of sfu.audios.values()) a.srcObject = null;
+  sfu.crypto.close();
+}
+
+/** Large call: tiles from the participant list (tag -> person), the voices of who left stop. */
+function syncSfuParticipants(s: Session, info: GroupCallInfo) {
+  const sfu = s.sfu;
+  if (!sfu) return;
+  const byTag = new Map<string, string>();
+  const present = new Map<string, GroupCallParticipant>();
+  for (const p of info.participants) {
+    if (p.me) continue;
+    const key = keyOf(p.account_id, p.device_id);
+    present.set(key, p);
+    if (p.tag) byTag.set(p.tag, key);
+  }
+  sfu.byTag = byTag;
+  for (const [tag, audio] of [...sfu.audios.entries()]) {
+    if (byTag.has(tag)) continue;
+    audio.srcObject = null;
+    sfu.audios.delete(tag);
+    sfu.streams.delete(tag);
+    sfu.crypto.forget(tag);
+  }
+  const before = useGroupCall.getState().call?.peers ?? {};
+  const newcomers: GroupCallParticipant[] = [];
+  useGroupCall.setState((st) => {
+    if (!st.call) return st;
+    const peers: Record<string, GroupPeer> = {};
+    for (const [key, p] of present) {
+      const stream = p.tag ? (sfu.streams.get(p.tag) ?? null) : null;
+      const old = st.call.peers[key];
+      if (!old) newcomers.push(p);
+      const { name, avatar } = old ?? peerName(p.account_id, info.conversation_id);
+      peers[key] = {
+        ...(old ?? { key, accountId: p.account_id, deviceId: p.device_id, cameraOn: info.video, screenOn: false, speaking: false, hand: null }),
+        name,
+        avatar,
+        stream: stream ?? old?.stream ?? null,
+        connected: !!stream || (old?.connected ?? false),
+        outdated: p.outdated ?? false,
+      };
+    }
+    const pinned = st.call.pinned !== null && st.call.pinned !== ME && !peers[st.call.pinned] ? null : st.call.pinned;
+    return { call: { ...st.call, peers, pinned } };
+  });
+  // What our video is, for who just came (the defaults: camera on in a video call, no screen).
+  const call = useGroupCall.getState().call;
+  if (call) {
+    for (const p of newcomers) {
+      if (before[keyOf(p.account_id, p.device_id)] || p.outdated) continue;
+      const media: Record<string, boolean>[] = [];
+      if (call.video && !call.cameraOn) media.push({ camera: false });
+      if (!call.video && call.cameraOn) media.push({ camera: true });
+      if (call.screenOn) media.push({ screen: true });
+      for (const data of media) signalPeer(s, p.account_id, p.device_id, "media", data);
+    }
+  }
+  applySfuView(s);
+}
+
+function signalPeer(s: Session, accountId: string, deviceId: number, kind: GroupCallPairKind, data: unknown) {
+  void api
+    .groupCallSignal({ conversation_id: s.conversationId, call_id: s.callId, account_id: accountId, device_id: deviceId, kind, data })
+    .catch((e: unknown) => console.warn(`group call signal ${kind} failed`, e));
+}
+
+/** Tells everyone in the call what our video is now (pairs, or every participant of a large
+ *  call). */
+function announceAll(s: Session, data: { camera?: boolean; screen?: boolean }) {
+  if (!s.sfu) {
+    for (const pair of s.pairs.values()) void signal(pair, "media", data);
+    return;
+  }
+  const call = useGroupCall.getState().call;
+  for (const p of Object.values(call?.peers ?? {})) {
+    if (!p.outdated) signalPeer(s, p.accountId, p.deviceId, "media", data);
+  }
+}
+
+/** The videos the screen shows now and how tall (device pixels), by peer key: in a large call
+ *  only those are sent to us, each in the layer its tile needs. */
+export function setGroupVisibleTiles(view: Record<string, number>) {
+  const s = session;
+  if (!s?.sfu) return;
+  s.sfu.view = view;
+  applySfuView(s);
+}
+
+function applySfuView(s: Session) {
+  const sfu = s.sfu;
+  if (!sfu?.link) return;
+  const tiles: Record<string, number> = {};
+  for (const [tag, key] of sfu.byTag) {
+    const h = sfu.view[key];
+    if (h) tiles[tag] = h;
+  }
+  sfu.link.setView(tiles);
+}
+
+function applyKey(s: Session, k: GroupCallKeyEvent) {
+  const sfu = s.sfu;
+  if (!sfu) return;
+  if (!k.me) {
+    sfu.crypto.setKey(k.tag, k.index, k.key);
+    return;
+  }
+  // Our own key: the others get it at the same moment; a replaced key is used a little later,
+  // once they had time to receive it.
+  sfu.crypto.setKey("self", k.index, k.key);
+  window.clearTimeout(sfu.switchTimer);
+  if (k.switch_in_ms > 0) sfu.switchTimer = window.setTimeout(() => sfu.crypto.setSendIndex(k.index), k.switch_in_ms);
+  else sfu.crypto.setSendIndex(k.index);
+}
+
+/** A media key from the core (`group_call_key`). */
+export function handleGroupCallKey(k: GroupCallKeyEvent) {
+  const s = session;
+  if (!s?.sfu || s.conversationId !== k.conversation_id || (s.callId && s.callId !== k.call_id)) return;
+  applyKey(s, k);
 }
 
 // --- public actions ---------------------------------------------------------------------
@@ -727,12 +1247,16 @@ function canCall(moving = false): boolean {
 }
 
 /** Starts a call in a group conversation (or joins the one in progress). */
-export async function startGroupCall(conversationId: string, opts: { video?: boolean; moving?: boolean } = {}) {
+export async function startGroupCall(conversationId: string, opts: { video?: boolean; moving?: boolean; muted?: boolean; large?: boolean } = {}) {
   const conv = getApp().conversations[conversationId];
   if (!conv || conv.kind !== "group" || !canCall(opts.moving)) return;
   const ongoing = useGroupCall.getState().ongoing[conversationId];
   if (ongoing && !ongoing.ended) return joinGroupCall(conversationId, opts);
   const video = opts.video === true;
+  // A large call for a large group (or when asked), if this app can encrypt frames; the core
+  // falls back to a mesh call when the server has no media server.
+  const members = getApp().groups[conversationId]?.members.length ?? 0;
+  const sfu = frameEncryptionSupported() && (opts.large === true || members > LARGE_CALL_GROUP_SIZE);
   session = newSession(conversationId, "");
   const s = session;
   useGroupCall.setState({
@@ -753,11 +1277,11 @@ export async function startGroupCall(conversationId: string, opts: { video?: boo
       "joining",
     ),
   });
-  await enter(s, conversationId, video, () => api.groupCallStart({ conversation_id: conversationId, video }));
+  await enter(s, conversationId, video, () => api.groupCallStart({ conversation_id: conversationId, video, sfu }), opts.muted);
 }
 
 /** Joins the call in progress in a group conversation (from the banner or the ring screen). */
-export async function joinGroupCall(conversationId: string, opts: { video?: boolean; moving?: boolean } = {}) {
+export async function joinGroupCall(conversationId: string, opts: { video?: boolean; moving?: boolean; muted?: boolean } = {}) {
   const current = useGroupCall.getState().call;
   const ringing = current?.phase === "incoming" && current.conversationId === conversationId;
   if (ringing && !callsAllowed()) {
@@ -771,13 +1295,23 @@ export async function joinGroupCall(conversationId: string, opts: { video?: bool
     if (ringing) cleanup();
     return;
   }
+  if (info.sfu && !frameEncryptionSupported()) {
+    // No frame encryption here: joining would show the media server our voice and video.
+    notifications.show({ color: "orange", autoClose: 12_000, message: i18n.t("groupCall.large.unsupported") });
+    if (ringing) await declineGroupCall();
+    return;
+  }
   const video = opts.video ?? info.video;
   if (ringing) stopSound();
   else session = newSession(conversationId, info.call_id);
   const s = session!;
   useGroupCall.setState({ call: { ...uiFor(info, "joining"), video: info.video } });
-  await enter(s, conversationId, video, () =>
-    api.groupCallJoin({ conversation_id: conversationId, call_id: info.call_id, video }),
+  await enter(
+    s,
+    conversationId,
+    video,
+    () => api.groupCallJoin({ conversation_id: conversationId, call_id: info.call_id, video, sfu_capable: frameEncryptionSupported() }),
+    opts.muted,
   );
 }
 
@@ -833,7 +1367,9 @@ async function startGroupCamera() {
   setCall({ cameraStarting: true });
   let camera: MediaStream;
   try {
-    camera = await navigator.mediaDevices.getUserMedia({ video: CAMERA });
+    const opened = await openDevice("video", CAMERA, useDevicePrefs.getState().camera);
+    camera = opened.stream;
+    if (opened.fellBack) deviceFallbackNotice();
   } catch (e) {
     console.warn("camera unavailable for group call", e);
     if (session === s) {
@@ -852,6 +1388,11 @@ async function startGroupCamera() {
   // back to it.
   s.stream.addTrack(track);
   setCall({ cameraStarting: false, cameraOn: true, localStream: s.stream });
+  if (s.sfu) {
+    if (!s.screen) await s.sfu.link?.video.replaceTrack(track).catch((e: unknown) => console.warn("sfu: camera", e));
+    announceAll(s, { camera: true });
+    return;
+  }
   let missed = 0;
   for (const pair of [...s.pairs.values()]) {
     // While our screen is shared it keeps the wire; the camera follows when sharing stops.
@@ -873,8 +1414,91 @@ export function toggleGroupCamera() {
   const cameraOn = !call.cameraOn;
   track.enabled = cameraOn;
   setCall({ cameraOn });
-  for (const pair of session.pairs.values()) void signal(pair, "media", { camera: cameraOn });
+  announceAll(session, { camera: cameraOn });
 }
+
+/** Uses another microphone (null: the default) for the rest of the call, towards everyone;
+ *  `remember` saves it for later calls. The voice effects follow it; no renegotiation. */
+export async function switchGroupMicrophone(deviceId: string | null, remember = true) {
+  const s = session;
+  if (!s?.stream || s.ended) return;
+  const stream = s.stream;
+  const swapped = await replaceDeviceTrack(stream, "audio", AUDIO, deviceId, () => session === s && !s.ended && s.stream === stream);
+  if (!swapped) {
+    if (session === s) notifications.show({ color: "red", message: i18n.t("voice.micError") });
+    return;
+  }
+  // Saved once it works (a device that cannot be opened is not kept as the choice).
+  if (remember && !swapped.fellBack) useDevicePrefs.getState().setPref("mic", deviceId);
+  swapped.next.enabled = !useGroupCall.getState().call?.muted;
+  try {
+    // Every pair's audio sender gets the new microphone (or its processed track).
+    await s.fx.micChanged();
+  } catch (e) {
+    console.warn("group call: new microphone", e);
+  }
+  if (session !== s) return;
+  setCall({ localStream: stream, voiceEffect: s.fx.effect, denoise: s.fx.denoise });
+  if (swapped.fellBack) deviceFallbackNotice();
+}
+
+/** Uses another camera (null: the default) while ours is on, for every pair (not while the
+ *  screen is shared: the camera is back on the wire when sharing stops). */
+export async function switchGroupCamera(deviceId: string | null, remember = true) {
+  const s = session;
+  if (!s?.stream || s.ended || s.stream.getVideoTracks().length === 0) return;
+  const stream = s.stream;
+  const swapped = await replaceDeviceTrack(stream, "video", CAMERA, deviceId, () => session === s && !s.ended && s.stream === stream && stream.getVideoTracks().length > 0);
+  if (!swapped) {
+    if (session === s) notifications.show({ color: "orange", message: i18n.t("call.cameraError") });
+    return;
+  }
+  // Saved once it works (a device that cannot be opened is not kept as the choice).
+  if (remember && !swapped.fellBack) useDevicePrefs.getState().setPref("camera", deviceId);
+  if (!s.screen && swapped.prev && s.sfu?.link?.video.track === swapped.prev) {
+    await s.sfu.link.video.replaceTrack(swapped.next).catch((e: unknown) => console.warn("sfu: new camera", e));
+  }
+  if (!s.screen && swapped.prev) {
+    for (const pair of [...s.pairs.values()]) {
+      const tx = videoSection(pair);
+      if (tx?.sender.track === swapped.prev) await tx.sender.replaceTrack(swapped.next).catch((e: unknown) => console.warn("group call: new camera", e));
+    }
+  }
+  if (session !== s) return;
+  setCall({ localStream: stream });
+  if (swapped.fellBack) deviceFallbackNotice();
+}
+
+/** Plays everyone's voice on another output (null: the default; only where the webview can). */
+export async function switchGroupSpeaker(deviceId: string | null, remember = true) {
+  if (remember) useDevicePrefs.getState().setPref("speaker", deviceId);
+  const s = session;
+  if (!s || s.ended) return;
+  s.speaker = deviceId;
+  await Promise.all([...[...s.pairs.values()].map((p) => p.audio), ...(s.sfu ? [...s.sfu.audios.values()] : [])].map((a) => applySpeaker(a, deviceId)));
+}
+
+/** A device was plugged in or out during the call (see store/calls.ts `devicesChanged`). */
+function groupDevicesChanged(devices: MediaDeviceEntry[]) {
+  const s = session;
+  if (!s?.stream || s.ended) return;
+  const mic = s.stream.getAudioTracks()[0];
+  if (mic && trackDeviceGone(devices, "audioinput", mic)) {
+    notifications.show({ color: "orange", message: i18n.t("call.devices.micGone") });
+    void switchGroupMicrophone(null, false);
+  }
+  const cam = s.stream.getVideoTracks()[0];
+  if (cam && trackDeviceGone(devices, "videoinput", cam)) {
+    notifications.show({ color: "orange", message: i18n.t("call.devices.cameraGone") });
+    void switchGroupCamera(null, false);
+  }
+  const next = speakerAfterChange(devices, s.speaker, useDevicePrefs.getState().speaker);
+  if (next !== undefined) {
+    if (s.speaker && next === null) notifications.show({ color: "orange", message: i18n.t("call.devices.speakerGone") });
+    void switchGroupSpeaker(next, false);
+  }
+}
+onDeviceChange(groupDevicesChanged);
 
 const SCREEN: MediaTrackConstraints = { frameRate: { ideal: 15, max: 30 } };
 const CAMERA: MediaTrackConstraints = { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 }, facingMode: "user" };
@@ -926,6 +1550,11 @@ export async function startGroupScreenShare() {
     if (session === s && s.screen === stream) void stopGroupScreenShare();
   };
   setCall({ screenOn: true });
+  if (s.sfu) {
+    await s.sfu.link?.video.replaceTrack(track).catch((e: unknown) => console.warn("sfu: screen", e));
+    announceAll(s, { screen: true });
+    return;
+  }
   let missed = 0;
   for (const pair of [...s.pairs.values()]) {
     if (await sendVideo(pair, track)) void signal(pair, "media", { screen: true });
@@ -949,6 +1578,11 @@ export async function stopGroupScreenShare() {
   setCall({ screenOn: false });
   if (s.ended) return;
   const camera = s.stream?.getVideoTracks()[0] ?? null;
+  if (s.sfu) {
+    await s.sfu.link?.video.replaceTrack(camera).catch((e: unknown) => console.warn("sfu: camera back", e));
+    announceAll(s, { screen: false });
+    return;
+  }
   for (const pair of [...s.pairs.values()]) {
     if (await sendVideo(pair, camera)) void signal(pair, "media", { screen: false });
   }
@@ -973,7 +1607,8 @@ function recordingSources(s: Session): RecordingSource[] {
     },
   ];
   for (const p of Object.values(call.peers)) {
-    const voice = s.pairs.get(p.key)?.audio.srcObject;
+    const tag = s.sfu ? [...s.sfu.byTag.entries()].find(([, k]) => k === p.key)?.[0] : undefined;
+    const voice = (tag !== undefined ? s.sfu?.audios.get(tag) : s.pairs.get(p.key)?.audio)?.srcObject;
     const hasVideo = !!p.stream && p.stream.getVideoTracks().length > 0 && (p.cameraOn || p.screenOn);
     out.push({
       key: p.key,
@@ -1127,7 +1762,10 @@ export function handleGroupCall(info: GroupCallInfo) {
       void joinGroupCall(info.conversation_id, { video });
       return;
     }
-    if (call.phase === "active") syncParticipants(info);
+    if (call.phase === "active") {
+      syncParticipants(info);
+      applyHands(info);
+    }
     applyRecorders(info);
     return;
   }
@@ -1161,6 +1799,8 @@ export async function handleGroupCallSignal(ev: GroupCallSignalEvent) {
   const s = session;
   const call = useGroupCall.getState().call;
   if (!s || !call || call.phase !== "active" || ev.call_id !== s.callId || !s.me) return;
+  // A large call has no peer-to-peer connections.
+  if (s.sfu && (ev.kind === "offer" || ev.kind === "answer" || ev.kind === "ice" || ev.kind === "hangup")) return;
   const key = keyOf(ev.account_id, ev.device_id);
   let pair = s.pairs.get(key);
   switch (ev.kind) {
@@ -1179,6 +1819,7 @@ export async function handleGroupCallSignal(ev: GroupCallSignalEvent) {
       pair.camera = peerSupportsCamera(ev.data);
       await pair.pc.setRemoteDescription({ type: "offer", sdp });
       openVideoSection(pair);
+      preferVideoCodecs(pair.pc);
       const answer = tuned(await pair.pc.createAnswer());
       await pair.pc.setLocalDescription(answer);
       if (session !== s || s.pairs.get(key) !== pair) return;
@@ -1231,5 +1872,121 @@ export async function handleGroupCallSignal(ev: GroupCallSignalEvent) {
       // The other side lost the connection and is still in the call: offer again.
       if (pair.offerer && ev.data?.reason === "restart") reoffer(s, pair);
       return;
+    case "react": {
+      const emoji = cleanReaction(ev.data);
+      if (emoji && call.peers[key]) showReaction(key, emoji);
+      return;
+    }
+    case "mute": {
+      // Asked to mute: we do (nothing can unmute us) and say who asked.
+      const peer = call.peers[key];
+      if (!peer) return;
+      if (!call.muted) toggleGroupMute();
+      notifications.show({ message: i18n.t("groupCall.mutedBy", { name: peer.name || i18n.t("common.someone") }) });
+      return;
+    }
+    case "remove": {
+      // A group admin (the core checked) removed someone: us, or the core drops their devices.
+      const target = typeof ev.data?.account_id === "string" ? ev.data.account_id : null;
+      if (!target) return;
+      const someone = i18n.t("common.someone");
+      if (target === s.me.accountId) {
+        const by = peerName(ev.account_id, s.conversationId).name || someone;
+        notifications.show({ color: "orange", autoClose: 10_000, message: i18n.t("groupCall.removedBy", { name: by }) });
+        const conversationId = s.conversationId;
+        cleanup();
+        callMoveLeft(conversationId);
+        return;
+      }
+      if (ev.account_id === s.me.accountId) return;
+      notifications.show({ message: i18n.t("groupCall.removed", { name: peerName(target, s.conversationId).name || someone }) });
+      return;
+    }
   }
+}
+
+// --- hands, reactions, moderation, layout -----------------------------------------------------
+
+/** A signal of ours to the whole call (not to one pair). */
+function callAction(s: Session, kind: "hand" | "react" | "remove", data: unknown, accountId?: string) {
+  return api.groupCallSignal({
+    conversation_id: s.conversationId,
+    call_id: s.callId,
+    account_id: accountId ?? s.me?.accountId ?? "",
+    device_id: s.me?.deviceId ?? 0,
+    kind,
+    data,
+  });
+}
+
+/** Raises or lowers our hand. */
+export function toggleGroupHand() {
+  const s = session;
+  const call = useGroupCall.getState().call;
+  if (!s || !call || s.ended || call.phase !== "active") return;
+  const up = call.hand === null;
+  const before = call.hand;
+  s.handAsked = false;
+  setCall({ hand: up ? Date.now() : null, lowerHandAsk: false });
+  callAction(s, "hand", { up }).catch((e: unknown) => {
+    console.warn("group call: hand", e);
+    if (session === s) setCall({ hand: before });
+  });
+}
+
+/** "Lower your hand?" answered "no": not asked again for this hand. */
+export function dismissLowerHand() {
+  setCall({ lowerHandAsk: false });
+}
+
+/** Sends an emoji reaction to everyone in the call; it floats over our tile too. Beyond the
+ *  core's limit nothing is sent. */
+export function sendGroupReaction(emoji: string) {
+  const s = session;
+  const call = useGroupCall.getState().call;
+  if (!s || !call || s.ended || call.phase !== "active" || !isSingleEmoji(emoji)) return;
+  if (!burstOk(s.reactionTimes, Date.now())) return;
+  showReaction(ME, emoji);
+  callAction(s, "react", { emoji }).catch((e: unknown) => console.warn("group call: reaction", e));
+}
+
+/** Asks one participant to mute (their app mutes and says who asked). */
+export function askGroupMute(key: string) {
+  const s = session;
+  const peer = useGroupCall.getState().call?.peers[key];
+  if (!s || !peer) return;
+  void api
+    .groupCallSignal({ conversation_id: s.conversationId, call_id: s.callId, account_id: peer.accountId, device_id: peer.deviceId, kind: "mute", data: {} })
+    .catch((e: unknown) => {
+      console.warn("group call: ask to mute", e);
+      notifications.show({ color: "red", message: i18n.t("errors.title") });
+    });
+}
+
+/** A group admin removes a person (every device of theirs) from the call. */
+export async function removeFromGroupCall(accountId: string) {
+  const s = session;
+  const call = useGroupCall.getState().call;
+  if (!s || !call || !call.canRemove || accountId === s.me?.accountId) return;
+  try {
+    await callAction(s, "remove", null, accountId);
+  } catch (e) {
+    console.warn("group call: remove", e);
+    notifications.show({ color: "red", message: i18n.t("errors.title") });
+  }
+}
+
+/** Grid or speaker view, kept on this device for the next calls. */
+export function setGroupLayout(layout: GroupCallLayout) {
+  setCall({ layout, ...(layout === "grid" ? { pinned: null } : {}) });
+  try {
+    localStorage.setItem(LAYOUT_KEY, layout);
+  } catch {
+    // Private mode: for this call only.
+  }
+}
+
+/** Shows one tile large (null: none); for this call only. */
+export function pinGroupTile(key: string | null) {
+  setCall({ pinned: key });
 }

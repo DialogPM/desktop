@@ -140,6 +140,30 @@ export class CallVoiceFx {
     return true;
   }
 
+  /** The microphone was switched to another device (lib/mediaDevices.ts): the effects take the
+   *  new one as their input, or the new microphone goes out as it is. No renegotiation. */
+  async micChanged(): Promise<void> {
+    const mic = this.mic();
+    if (!mic) return;
+    const old = this.live;
+    if (old && this.processing) {
+      try {
+        this.live = await LiveVoiceFx.create(mic, this.effect, this.denoise);
+      } catch (e) {
+        // Without the effects the new microphone still goes out.
+        console.warn("voice effect on the new microphone", e);
+        this.live = null;
+        this.effect = "none";
+        this.denoise = false;
+      }
+    } else {
+      this.live = null;
+    }
+    const track = this.processing && this.live ? this.live.track : mic;
+    await Promise.all(this.senders().map((s) => (s.track === track ? undefined : s.replaceTrack(track))));
+    old?.stop();
+  }
+
   stop() {
     this.live?.stop();
     this.live = null;

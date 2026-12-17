@@ -59,7 +59,8 @@
     "not_supported": "Det här finns inte i den här versionen än.",
     "invalid": "Kontrollera det du angav och försök igen.",
     "keystore_unavailable": "Lösenordet kan inte kommas ihåg: systemet saknar en nyckelringstjänst som kan förvara nyckeln säkert. Inget sparades.",
-    "key_mismatch": "Säkerhetsnyckeln stämmer inte med den som servern anger för det här kontot, så kontakten lades inte till. Be personen visa dig sin egen kod, ansikte mot ansikte."
+    "key_mismatch": "Säkerhetsnyckeln stämmer inte med den som servern anger för det här kontot, så kontakten lades inte till. Be personen visa dig sin egen kod, ansikte mot ansikte.",
+    "call_link_ended": "Den här samtalslänken fungerar inte längre."
   },
   "connection": {
     "connecting": "Ansluter…",
@@ -148,7 +149,11 @@
     "screenshotNoticesOn": "{{actor}} aktiverade aviseringar om skärmbilder",
     "screenshotNoticesOnYou": "Du aktiverade aviseringar om skärmbilder",
     "screenshotNoticesOff": "{{actor}} inaktiverade aviseringar om skärmbilder",
-    "screenshotNoticesOffYou": "Du inaktiverade aviseringar om skärmbilder"
+    "screenshotNoticesOffYou": "Du inaktiverade aviseringar om skärmbilder",
+    "messagePinned": "{{actor}} fäste ett meddelande",
+    "messagePinnedYou": "Du fäste ett meddelande",
+    "groupEnded": "{{actor}} avslutade gruppen",
+    "groupEndedYou": "Du avslutade gruppen"
   },
   "disappearing": {
     "title": "Försvinnande meddelanden",
@@ -320,7 +325,8 @@
       "unread": "Inga olästa chattar",
       "groups": "Du är inte med i några grupper än",
       "archived": "Inga arkiverade chattar",
-      "requests": "Inga meddelandeförfrågningar"
+      "requests": "Inga meddelandeförfrågningar",
+      "folder": "Inga chattar i den här mappen"
     }
   },
   "chat": {
@@ -399,7 +405,22 @@
       "left": "Du kan inte skicka meddelanden till den här gruppen eftersom du inte längre är medlem.",
       "admins": "Bara administratörer kan skicka meddelanden till den här gruppen."
     },
-    "searchIn": "Sök i chatten"
+    "searchIn": "Sök i chatten",
+    "exceptions": {
+      "title": "Undantag för aviseringar",
+      "hint": "Den här chatten är avstängd. Du kan fortfarande aviseras om:",
+      "mentions": "Avisera mig för @omnämnanden",
+      "replies": "Avisera om svar på mina meddelanden",
+      "calls": "Ring vid samtal"
+    },
+    "incognito": {
+      "turnOn": "Läs utan läskvitton",
+      "turnOff": "Slå av",
+      "menuOff": "Sluta läsa utan läskvitton",
+      "peek": "Titta",
+      "banner": "Läser utan läskvitton",
+      "bannerHint": "Inga läskvitton skickas och chatten förblir oläst på dina andra enheter tills du slår av det här eller svarar."
+    }
   },
   "composer": {
     "placeholder": "Skriv ett meddelande",
@@ -493,7 +514,15 @@
     "maskMasked": "Anonymiserad",
     "fxSection": "Rösteffekter",
     "fxTry": "Hör effekterna på din röst",
-    "fxTryHint": "Spela in 5 sekunder och lyssna sedan på varje effekt. Provet skickas inte och sparas inte. Välj effekter med ✨ när du spelar in ett röstmeddelande eller under ett samtal."
+    "fxTryHint": "Spela in 5 sekunder och lyssna sedan på varje effekt. Provet skickas inte och sparas inte. Välj effekter med ✨ när du spelar in ett röstmeddelande eller under ett samtal.",
+    "pauseRecording": "Pausa inspelningen",
+    "resumeRecording": "Återuppta inspelningen",
+    "paused": "Pausad",
+    "review": "Stoppa och lyssna",
+    "discard": "Radera inspelningen",
+    "draft": "Inspelat röstmeddelande, inte skickat ännu",
+    "slideToLock": "Dra uppåt för att låsa",
+    "slideToCancel": "Dra åt vänster för att avbryta"
   },
   "message": {
     "deleted": "Det här meddelandet har raderats",
@@ -545,7 +574,16 @@
     "accountGone": "Det här kontot finns inte längre. Meddelandet kan inte levereras.",
     "deletedByAdmin": "Raderat av en administratör ({{name}})",
     "deletedByYouAsAdmin": "Du raderade det här meddelandet som administratör",
-    "adminDeleteHint": "Som administratör raderar du andras meddelanden för alla medlemmar. Medlemmar med en äldre version av appen kan fortfarande se dem."
+    "adminDeleteHint": "Som administratör raderar du andras meddelanden för alla medlemmar. Medlemmar med en äldre version av appen kan fortfarande se dem.",
+    "showSpoiler": "Visa dold text",
+    "replyPrivately": "Svara privat",
+    "privateReplyYours": "Svar på ditt meddelande i {{group}}",
+    "privateReplyTo": "Privat svar på ett meddelande i {{group}}",
+    "backfillTitle": "Finns inte längre på servern",
+    "backfillBody": "Filen kan inte längre laddas ner från servern. En annan av dina enheter som fortfarande har den kan skicka den igen, totalsträckskrypterad.",
+    "backfillAsk": "Begär från mina andra enheter",
+    "backfillRequested": "Dina andra enheter har tillfrågats…",
+    "backfillUnavailable": "Ingen av dina andra enheter har den här filen."
   },
   "lightbox": {
     "zoomIn": "Zooma in",
@@ -691,7 +729,25 @@
       "title": "Lämna ”{{name}}”?",
       "body": "Du får inte längre meddelanden från den här gruppen. Chatthistoriken finns kvar på den här enheten.",
       "confirm": "Lämna gruppen"
-    }
+    },
+    "label": {
+      "set": "Ange etikett",
+      "title": "Medlemsetikett",
+      "hint": "En emoji och några ord bredvid namnet i den här gruppen.",
+      "remove": "Ta bort etikett"
+    },
+    "labelsAdminsOnly": "Bara administratörer anger etiketter",
+    "labelsAdminsOnlyHint": "Annars anger varje medlem sin egen etikett.",
+    "end": {
+      "action": "Avsluta gruppen",
+      "hint": "Ingen kan skicka meddelanden längre. Det går inte att ångra.",
+      "title": "Avsluta den här gruppen?",
+      "body": "Ingen kan längre skicka meddelanden i ”{{group}}”, och dess inbjudningslänk slutar fungera. Medlemmarna kan fortfarande läsa och radera den. Det går inte att ångra."
+    },
+    "removeDeleteMessages": "Radera även hens meddelanden",
+    "removeDeleteMessagesHint": "Allt {{name}} skickade till den här gruppen raderas för alla.",
+    "endedBy": "Gruppen avslutades av {{name}}",
+    "endedByYou": "Du avslutade den här gruppen"
   },
   "info": {
     "media": "Media och dokument",
@@ -1028,8 +1084,13 @@
       "title": "Samtal",
       "allow": "Tillåt samtal",
       "allowHint": "Röst- och videosamtal, även gruppsamtal. När det är av ringer samtal inte på någon av dina enheter och den som ringer ser att du inte tar emot samtal.",
-      "relayOnly": "Samtal bara via servern för {{appName}} (döljer din IP-adress)",
-      "relayOnlyHint": "Direkta samtal är snabbare, men den andra personens enhet kan få veta din IP-adress. Vidarebefordrade samtal döljer den men kan ha något sämre kvalitet."
+      "relayOnly": "Vidarebefordra alltid samtal via relä (alla kontakter)",
+      "relayOnlyHint": "Direkta samtal är snabbare, men den andra personens enhet kan få veta din IP-adress. Vidarebefordrade samtal döljer den men kan ha något sämre kvalitet.",
+      "lowData": "Använd mindre data för samtal",
+      "lowData_always": "Alltid",
+      "lowData_mobile": "På mobildata",
+      "lowData_never": "Aldrig",
+      "lowDataHint": "Sänker samtalskvaliteten för att spara data. ”På mobildata” sparar bara när en telefon inte är på wifi; datorer använder då normal kvalitet. Gäller på alla dina enheter."
     },
     "bots": {
       "title": "Bottar",
@@ -1147,7 +1208,8 @@
       "declinedByYou": "Du avvisade röstsamtalet",
       "busy": "Upptaget",
       "failed": "Samtalet kunde inte kopplas upp",
-      "notAccepted": "Samtal tas inte emot"
+      "notAccepted": "Samtal tas inte emot",
+      "dropped": "Samtalet bröts · {{duration}}"
     },
     "videoTitle": "Videosamtal",
     "incomingVideo": "Inkommande videosamtal…",
@@ -1175,6 +1237,8 @@
     "shareScreen": "Dela skärm",
     "stopSharing": "Sluta dela",
     "askScreen": "Be om skärmen",
+    "pip": "Bild-i-bild",
+    "pipExit": "Avsluta bild-i-bild",
     "askedScreen": "Har bett {{name}} att dela sin skärm…",
     "screenRequest": "{{name}} ber om att få se din skärm",
     "screenRequestShare": "Dela",
@@ -1188,7 +1252,8 @@
       "weak": "Svag anslutning",
       "mine": "Din anslutning är svag: din röst kan brytas upp",
       "peer": "Anslutningen för {{name}} verkar svag",
-      "cameraStopped": "Din kamera stängdes av automatiskt så att rösten förblir tydlig (svag anslutning). Du kan slå på den igen."
+      "cameraStopped": "Din kamera stängdes av automatiskt så att rösten förblir tydlig (svag anslutning). Du kan slå på den igen.",
+      "videoReduced": "Låg bandbredd — videokvaliteten sänkt"
     },
     "feedback": {
       "title": "Betygsätt samtalskvaliteten",
@@ -1207,7 +1272,57 @@
         "blurry": "Bilden var otydlig",
         "dropped": "Samtalet avslutades av sig självt",
         "slow": "Tog lång tid att ansluta"
-      }
+      },
+      "includeStats": "Bifoga tekniska samtalsstatistik",
+      "includeStatsHint": "Bara anslutningsvärden (fördröjning, förlorade paket, kodek). Inga namn, telefonnummer eller IP-adresser."
+    },
+    "reactions": "Reaktioner",
+    "moreEmoji": "Fler emojier",
+    "devices": {
+      "button": "Enheter",
+      "microphone": "Mikrofon",
+      "camera": "Kamera",
+      "speaker": "Högtalare",
+      "default": "Systemstandard",
+      "micN": "Mikrofon {{n}}",
+      "cameraN": "Kamera {{n}}",
+      "speakerN": "Högtalare {{n}}",
+      "switchCamera": "Byt kamera",
+      "fallback": "Den valda enheten är inte tillgänglig. Standardenheten används.",
+      "micGone": "Mikrofonen kopplades från. Standardmikrofonen används.",
+      "cameraGone": "Kameran kopplades från. Standardkameran används.",
+      "speakerGone": "Högtalaren kopplades från. Standardhögtalaren används.",
+      "notConnected": "Sparad enhet (inte ansluten)",
+      "namesHint": "Enhetsnamnen visas när du ger åtkomst till mikrofonen eller kameran, till exempel genom att testa dem nedan.",
+      "testMic": "Testa mikrofonen",
+      "stopTest": "Stoppa testet",
+      "micLevel": "Mikrofonnivå",
+      "previewCamera": "Förhandsgranska kameran",
+      "stopPreview": "Stoppa förhandsgranskningen",
+      "testSpeaker": "Spela testljud",
+      "speakerSystem": "Samtal använder högtalaren som valts i systemets ljudinställningar."
+    },
+    "reconnecting": "Återansluter…",
+    "switchedToMobile": "Bytte till mobildata",
+    "stats": {
+      "title": "Samtalsstatistik",
+      "none": "Inga samtal på den här enheten sedan appen öppnades.",
+      "hint": "Från ditt senaste samtal på den här enheten. Finns bara i minnet, sparas aldrig.",
+      "duration": "Längd",
+      "rtt": "Tur och retur (median / 90 %)",
+      "jitter": "Jitter (median / 90 %)",
+      "loss": "Paketförlust (median / 90 %)",
+      "freezes": "Bildfrysningar",
+      "relayed": "Via relä",
+      "yes": "Ja",
+      "no": "Nej",
+      "codecs": "Kodekar",
+      "end": "Hur det slutade",
+      "end_local": "Du lade på",
+      "end_remote": "Den andra lade på",
+      "end_dropped": "Anslutningen förlorades",
+      "end_failed": "Kunde inte ansluta",
+      "videoAdapt": "Videokvaliteten sänktes"
     }
   },
   "kt": {
@@ -1406,18 +1521,20 @@
     "bold": "Fet",
     "italic": "Kursiv",
     "strike": "Genomstruken",
-    "mono": "Fast bredd"
+    "mono": "Fast bredd",
+    "spoiler": "Spoiler"
   },
   "pin": {
     "action": "Fäst",
     "unpin": "Lossa",
     "pinned": "Fäst",
     "title": "Fäst hur länge?",
-    "hint": "Fästa meddelanden finns bara på den här enheten. En chatt kan ha upp till 3; om du fäster ett till ersätts det äldsta.",
+    "hint": "Alla i den här chatten ser fästa meddelanden. En chatt kan ha upp till 3; fäster du ett till ersätter det det äldsta.",
     "confirm": "Fäst",
     "h24": "24 timmar",
     "d7": "7 dagar",
     "d30": "30 dagar",
+    "forever": "Tills jag lossar det",
     "bar": "Fäst meddelande",
     "barCount": "Fäst meddelande {{index}} av {{count}}"
   },
@@ -1427,7 +1544,7 @@
     "starred": "Stjärnmärkt",
     "title": "Stjärnmärkta meddelanden",
     "empty": "Inga stjärnmärkta meddelanden",
-    "emptyHint": "Stjärnmärk ett meddelande för att hitta det här. Stjärnor finns bara på den här enheten och försvinner efter 7 dagar."
+    "emptyHint": "Stjärnmärk ett meddelande för att hitta det här. Stjärnor är privata: bara dina egna enheter ser dem."
   },
   "invite": {
     "publicTitle": "Offentlig grupp",
@@ -1518,6 +1635,36 @@
       "joined": "Gruppsamtal · {{duration}}",
       "startedByYou": "Du startade ett gruppsamtal",
       "missed": "{{actor}} startade ett gruppsamtal"
+    },
+    "raiseHand": "Räck upp handen",
+    "lowerHand": "Sänk handen",
+    "handRaised": "{{name}} räckte upp handen",
+    "raisedHands": "Uppräckta händer ({{count}})",
+    "lowerHandAsk": "Du pratar. Sänka handen?",
+    "layoutGrid": "Rutnät",
+    "layoutSpeaker": "Talare",
+    "pin": "Fäst",
+    "unpin": "Lossa",
+    "askMute": "Be om att stänga av ljudet",
+    "mutedBy": "{{name}} stängde av ditt ljud",
+    "removeFromCall": "Ta bort från samtalet",
+    "removeConfirm": "Ta bort {{name}} från samtalet? Personen kan inte ansluta igen.",
+    "removedBy": "{{name}} tog bort dig från samtalet",
+    "removed": "{{name}} togs bort från samtalet",
+    "removedBanner": "Du togs bort från samtalet",
+    "autoMuted": "Många är med i samtalet, så du anslöt med ljudet avstängt.",
+    "large": {
+      "start": "Stort gruppsamtal",
+      "badge": "Stort samtal",
+      "hint": "Upp till {{max}} personer via serverns mediarelä. Röst och video förblir end-to-end-krypterade: reläet har aldrig nycklarna.",
+      "unsupported": "Det här är ett stort samtal. Varje ljud- och videoruta måste krypteras på enheten, och det kan den här appen inte göra på det här systemet. Gå med från mobilappen eller en annan dator, eller uppdatera appen.",
+      "outdated": "Behöver uppdatera appen för att delta",
+      "connectFailed": "Kunde inte ansluta till samtalets mediarelä.",
+      "page": "{{page}} / {{pages}}",
+      "prevPage": "Föregående sida",
+      "nextPage": "Nästa sida",
+      "speakerView": "Talarvy",
+      "gridView": "Rutnätsvy"
     }
   },
   "viewOnce": {
@@ -2316,5 +2463,234 @@
     "corrupt": "Filen kom inte fram oskadd och togs bort. Be om att få den skickad igen.",
     "speedLimit": "Hastighetsgräns",
     "speedNone": "Ingen gräns"
+  },
+  "noteToSelf": {
+    "title": "Anteckning till mig själv",
+    "hint": "Anteckningar, filer och röstmeddelanden till dig själv, på alla dina enheter"
+  },
+  "scheduled": {
+    "sendLater": "Skicka senare",
+    "inOneHour": "Om 1 timme",
+    "tonight": "I kväll kl. {{time}}",
+    "tomorrow": "I morgon kl. {{time}}",
+    "custom": "Välj datum och tid",
+    "schedule": "Schemalägg",
+    "bar": "Schemalagda meddelanden ({{count}})",
+    "title": "Schemalagda meddelanden",
+    "deviceOnly": "Sparas krypterade på den här enheten och skickas därifrån vid vald tid medan appen är öppen. Om appen är stängd då skickas meddelandet så snart du öppnar den.",
+    "sendNow": "Skicka nu",
+    "sendsAt": "Skickas {{when}}",
+    "failed": "Inte skickat: {{error}}",
+    "attachments": "Bilagor: {{count}}",
+    "pastTime": "Välj en tid i framtiden",
+    "scheduledFor": "Schemalagt till {{when}}",
+    "editTitle": "Redigera schemalagt meddelande"
+  },
+  "folders": {
+    "title": "Mappar",
+    "hint": "Mappar är flikar i chattlistan. Du kan ha upp till {{count}}, och de sparas på alla dina enheter.",
+    "new": "Ny mapp",
+    "edit": "Redigera mapp",
+    "delete": "Ta bort mapp",
+    "addTo": "Lägg till i mapp",
+    "name": "Namn",
+    "namePlaceholder": "Till exempel: Jobb",
+    "emoji": "Mappens emoji",
+    "noEmoji": "Ingen emoji",
+    "rules": "Chattar i den här mappen",
+    "ruleDirect": "Alla direktchattar",
+    "ruleGroups": "Alla grupper",
+    "ruleUnread": "Endast olästa chattar",
+    "ruleUnreadHint": "Chattar utan olästa meddelanden döljs",
+    "ruleMuted": "Inkludera chattar med avstängda aviseringar",
+    "included": "Tillagda chattar",
+    "excluded": "Uteslutna chattar",
+    "addChats": "Lägg till chattar",
+    "excludeChats": "Uteslut chattar",
+    "includeTitle": "Chattar att lägga till",
+    "excludeTitle": "Chattar att utesluta",
+    "removeChat": "Ta bort",
+    "unknownChat": "Chatten finns inte på den här enheten",
+    "noChats": "Inga chattar",
+    "needName": "Ge mappen ett namn.",
+    "needChats": "Slå på en chattyp eller lägg till chattar.",
+    "limit": "Du kan ha upp till {{count}} mappar.",
+    "moveUp": "Flytta upp",
+    "moveDown": "Flytta ned",
+    "suggested": "Föreslagna mappar",
+    "archivedHint": "Den här chatten är arkiverad: den visas i mappar igen när du avarkiverar den.",
+    "preset": {
+      "unread": "Olästa",
+      "direct": "Direkt",
+      "groups": "Grupper"
+    },
+    "presetHint": {
+      "unread": "Chattar med olästa meddelanden",
+      "direct": "Dina en-till-en-chattar",
+      "groups": "Alla dina grupper"
+    }
+  },
+  "calls": {
+    "title": "Samtal",
+    "all": "Alla",
+    "missed": "Missade",
+    "incoming": "Inkommande",
+    "outgoing": "Utgående",
+    "declined": "Avvisat",
+    "empty": "Inga samtal än",
+    "emptyMissed": "Inga missade samtal",
+    "start": "Starta ett samtal",
+    "search": "Sök kontakter",
+    "inProgress": "Pågår",
+    "callBack": "Ring tillbaka",
+    "openChat": "Öppna chatten",
+    "delete": "Ta bort från samtalslistan",
+    "clear": "Rensa samtalslistan",
+    "clearBody": "Alla samtal tas bort från den här listan och från dina chattar, på alla dina enheter.",
+    "missedFrom": "Missat samtal från {{name}}",
+    "missedVideoFrom": "Missat videosamtal från {{name}}",
+    "missedCall": "Missat samtal"
+  },
+  "mediaSettings": {
+    "section": "Media",
+    "quality": "Kvalitet på foton och videor som skickas",
+    "standard": "Standard",
+    "high": "Hög",
+    "qualityHint": "Hög kvalitet skickar skarpare, större foton som tar längre tid att skicka. Plats och andra fotouppgifter tas alltid bort.",
+    "autoDownload": "Hämta automatiskt",
+    "autoHint": "Inget i meddelandeförfrågningar hämtas av sig självt.",
+    "photos": "Foton",
+    "videos": "Videor",
+    "voice": "Röstmeddelanden",
+    "files": "Filer",
+    "wifi": "På wifi",
+    "cellular": "På mobildata",
+    "hd": "HD",
+    "hdOn": "Hög kvalitet: på",
+    "hdOff": "Hög kvalitet: av"
+  },
+  "notifProfiles": {
+    "title": "Aviseringsprofiler",
+    "hint": "När en profil är på kan bara de chattar du tillåter avisera dig. Slå på den själv eller ge den ett schema.",
+    "new": "Ny profil",
+    "edit": "Redigera profil",
+    "delete": "Ta bort profil",
+    "name": "Namn",
+    "namePlaceholder": "Jobb, Sömn…",
+    "emoji": "Emoji",
+    "needName": "Ge profilen ett namn.",
+    "limit": "Du kan ha upp till {{count}} profiler.",
+    "allowed": "Tillåtna chattar",
+    "allowedHint": "Meddelanden och samtal från de här chattarna aviserar dig fortfarande.",
+    "addAllowed": "Lägg till chattar",
+    "callsEveryone": "Tillåt samtal från alla",
+    "callsEveryoneHint": "Samtal ringer från vem som helst; meddelanden förblir tysta.",
+    "mentions": "Avisera för @omnämnanden",
+    "schedule": "Schema",
+    "scheduleHint": "Slå på automatiskt vid bestämda tider",
+    "start": "Start",
+    "end": "Slut",
+    "overnight": "Slutar nästa dag.",
+    "noDays": "Välj minst en dag.",
+    "everyDay": "Varje dag",
+    "allDay": "Hela dagen",
+    "on": "På",
+    "off": "Av",
+    "turnOn": "Slå på",
+    "turnOff": "Slå av",
+    "turnOnTitle": "Slå på {{name}}",
+    "untilOff": "Tills du slår av den",
+    "untilTime": "Till {{time}}",
+    "choice": {
+      "forever": "Tills jag slår av den",
+      "hour": "I 1 timme",
+      "schedule": "Tills schemat slutar"
+    }
+  },
+  "callLink": {
+    "section": "Samtalslänkar",
+    "create": "Skapa samtalslänk",
+    "newTitle": "Ny samtalslänk",
+    "name": "Namn",
+    "namePlaceholder": "Teamsamtal",
+    "approval": "Godkänn nya deltagare",
+    "approvalHint": "De som öppnar länken väntar tills en administratör släpper in dem.",
+    "expiry": "Länken gäller",
+    "expiryChoice": {
+      "never": "Utan slutdatum",
+      "1h": "I 1 timme",
+      "1d": "I 1 dag",
+      "7d": "I 7 dagar",
+      "30d": "I 30 dagar"
+    },
+    "expiresAt": "Gäller till {{time}}",
+    "expired": "Har gått ut",
+    "hint": "Alla med länken kan gå med i samtalet, nu eller senare. Upp till {{max}} enheter samtidigt.",
+    "share": "Dela länk",
+    "settings": "Inställningar för samtalslänk",
+    "delete": "Ta bort samtalslänk",
+    "deleteBody": "Länken slutar fungera för alla och samtalslänken försvinner från din lista.",
+    "leaveBody": "Samtalslänken försvinner från din lista. Du kan bara komma tillbaka med dess länk.",
+    "resetBody": "Den nuvarande länken slutar fungera. De du nekade kan be igen med den nya.",
+    "linkOff": "Länken är avstängd",
+    "turnOn": "Skapa en ny länk",
+    "notAdmin": "Bara administratörer ser och delar länken.",
+    "inCall": "I samtalet: {{count}}",
+    "waitingCount": "Väntar på att komma in: {{count}}"
+  },
+  "preJoin": {
+    "title": "Gå med i samtalet",
+    "cameraOff": "Din kamera är avstängd",
+    "nobody": "Ingen är i samtalet än",
+    "inCall": "I samtalet: {{names}}",
+    "inCallMore": "I samtalet: {{names}} +{{count}}",
+    "full": "Samtalet är fullt",
+    "waiting": "Väntar på att en administratör släpper in dig…",
+    "denied": "En administratör släppte inte in dig.",
+    "start": "Starta samtal"
+  },
+  "lobby": {
+    "wants": "{{name}} vill gå med",
+    "many": "Vill gå med: {{count}}",
+    "show": "Visa",
+    "hide": "Dölj",
+    "approve": "Godkänn",
+    "deny": "Neka",
+    "approveAll": "Godkänn alla",
+    "denyAll": "Neka alla"
+  },
+  "backups": {
+    "title": "Säkerhetskopior till en mapp",
+    "hint": "En krypterad kopia av dina chattar, kontakter, grupper och inställningar, sparad i en mapp du väljer. Bara ditt konto kan öppna den: återställ den när du loggar in på en ny installation.",
+    "noFolder": "Ingen mapp vald",
+    "chooseFolder": "Välj mapp",
+    "iosFolder": "Sparas i appen Filer, i appens mapp Backups.",
+    "now": "Säkerhetskopiera nu",
+    "running": "Säkerhetskopierar… {{percent}} %",
+    "done": "Säkerhetskopia sparad: {{messages}} meddelanden, {{media}} mediefiler.",
+    "last": "Senaste säkerhetskopia: {{date}} ({{size}})",
+    "never": "Ingen säkerhetskopia än.",
+    "failed": "Den senaste säkerhetskopieringen misslyckades: {{error}}",
+    "auto": "Automatiska säkerhetskopior",
+    "auto_off": "Av",
+    "auto_daily": "Dagligen",
+    "auto_weekly": "Varje vecka",
+    "keep": "Säkerhetskopior som sparas",
+    "media": "Ta med foton och filer",
+    "mediaHint": "Gör kopian större. Försvinnande meddelanden och meddelanden som visas en gång säkerhetskopieras aldrig.",
+    "purge": "Radera med nödlösenordet",
+    "purgeHint": "Nödlösenordet raderar även kontots säkerhetskopior i mappen.",
+    "temporary": "Inga säkerhetskopior görs medan tillfälligt läge är på.",
+    "restore": "Återställ från säkerhetskopia",
+    "restoreHint": "Hämtar tillbaka chattarna från en säkerhetskopia som kontot gjort. Det som redan finns här behålls och enheten behåller sina egna säkerhetsnycklar.",
+    "restoreOffer": "Återställa chattarna från en säkerhetskopia?",
+    "restoreConfirm": "Återställa säkerhetskopian från {{date}}?",
+    "restoring": "Återställer… {{percent}} %",
+    "restored": "{{messages}} meddelanden och {{media}} mediefiler återställda.",
+    "skip": "Inte nu",
+    "errWrongAccount": "Den här säkerhetskopian tillhör ett annat konto.",
+    "errCorrupt": "Säkerhetskopian är skadad eller har ändrats. Inget återställdes.",
+    "errNotBackup": "Det här är ingen säkerhetskopia.",
+    "errFolder": "Mappen för säkerhetskopior kan inte användas. Välj en annan."
   }
 }

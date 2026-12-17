@@ -59,7 +59,8 @@
     "not_supported": "Dit is nog niet beschikbaar in deze versie.",
     "invalid": "Controleer wat je hebt ingevuld en probeer het opnieuw.",
     "keystore_unavailable": "Het wachtwoord kan niet worden onthouden: dit systeem heeft geen sleutelopslagdienst om de sleutel veilig te bewaren. Er is niets opgeslagen.",
-    "key_mismatch": "De beveiligingssleutel komt niet overeen met de sleutel die de server voor dit account geeft, dus het contact is niet toegevoegd. Vraag de persoon om je de eigen code persoonlijk te laten zien."
+    "key_mismatch": "De beveiligingssleutel komt niet overeen met de sleutel die de server voor dit account geeft, dus het contact is niet toegevoegd. Vraag de persoon om je de eigen code persoonlijk te laten zien.",
+    "call_link_ended": "Deze gesprekslink werkt niet meer."
   },
   "connection": {
     "connecting": "Verbinden…",
@@ -148,7 +149,11 @@
     "screenshotNoticesOn": "{{actor}} heeft screenshotmeldingen aangezet",
     "screenshotNoticesOnYou": "Je hebt screenshotmeldingen aangezet",
     "screenshotNoticesOff": "{{actor}} heeft screenshotmeldingen uitgezet",
-    "screenshotNoticesOffYou": "Je hebt screenshotmeldingen uitgezet"
+    "screenshotNoticesOffYou": "Je hebt screenshotmeldingen uitgezet",
+    "messagePinned": "{{actor}} heeft een bericht vastgezet",
+    "messagePinnedYou": "Je hebt een bericht vastgezet",
+    "groupEnded": "{{actor}} heeft de groep beëindigd",
+    "groupEndedYou": "Je hebt de groep beëindigd"
   },
   "disappearing": {
     "title": "Verdwijnende berichten",
@@ -320,7 +325,8 @@
       "unread": "Geen ongelezen chats",
       "groups": "Je zit nog in geen enkele groep",
       "archived": "Geen gearchiveerde chats",
-      "requests": "Geen berichtverzoeken"
+      "requests": "Geen berichtverzoeken",
+      "folder": "Geen chats in deze map"
     }
   },
   "chat": {
@@ -399,7 +405,22 @@
       "left": "Je kunt geen berichten naar deze groep sturen omdat je geen lid meer bent.",
       "admins": "Alleen beheerders kunnen berichten naar deze groep sturen."
     },
-    "searchIn": "Zoeken in chat"
+    "searchIn": "Zoeken in chat",
+    "exceptions": {
+      "title": "Uitzonderingen voor meldingen",
+      "hint": "Deze chat is gedempt. Je kunt toch meldingen krijgen voor:",
+      "mentions": "Meld me bij @vermeldingen",
+      "replies": "Melden bij antwoorden op mijn berichten",
+      "calls": "Laten overgaan bij gesprekken"
+    },
+    "incognito": {
+      "turnOn": "Lezen zonder leesbevestigingen",
+      "turnOff": "Uitzetten",
+      "menuOff": "Stoppen met lezen zonder leesbevestigingen",
+      "peek": "Even kijken",
+      "banner": "Lezen zonder leesbevestigingen",
+      "bannerHint": "Er worden geen leesbevestigingen verstuurd en de chat blijft ongelezen op je andere apparaten totdat je dit uitzet of antwoordt."
+    }
   },
   "composer": {
     "placeholder": "Typ een bericht",
@@ -493,7 +514,15 @@
     "maskMasked": "Geanonimiseerd",
     "fxSection": "Stemeffecten",
     "fxTry": "Hoor de effecten op je stem",
-    "fxTryHint": "Neem 5 seconden op en luister daarna naar elk effect. Het fragment wordt niet verzonden of opgeslagen. Kies effecten met ✨ tijdens het opnemen van een spraakbericht of tijdens een oproep."
+    "fxTryHint": "Neem 5 seconden op en luister daarna naar elk effect. Het fragment wordt niet verzonden of opgeslagen. Kies effecten met ✨ tijdens het opnemen van een spraakbericht of tijdens een oproep.",
+    "pauseRecording": "Opname pauzeren",
+    "resumeRecording": "Opname hervatten",
+    "paused": "Gepauzeerd",
+    "review": "Stoppen en beluisteren",
+    "discard": "Opname verwijderen",
+    "draft": "Opgenomen spraakbericht, nog niet verzonden",
+    "slideToLock": "Schuif omhoog om te vergrendelen",
+    "slideToCancel": "Schuif naar links om te annuleren"
   },
   "message": {
     "deleted": "Dit bericht is verwijderd",
@@ -545,7 +574,16 @@
     "accountGone": "Dit account bestaat niet meer. Het bericht kan niet worden afgeleverd.",
     "deletedByAdmin": "Verwijderd door een beheerder ({{name}})",
     "deletedByYouAsAdmin": "Je hebt dit bericht als beheerder verwijderd",
-    "adminDeleteHint": "Als beheerder verwijder je berichten van anderen voor alle leden. Leden met een oudere versie van de app zien ze misschien nog."
+    "adminDeleteHint": "Als beheerder verwijder je berichten van anderen voor alle leden. Leden met een oudere versie van de app zien ze misschien nog.",
+    "showSpoiler": "Verborgen tekst tonen",
+    "replyPrivately": "Privé antwoorden",
+    "privateReplyYours": "Antwoord op je bericht in {{group}}",
+    "privateReplyTo": "Privéantwoord op een bericht in {{group}}",
+    "backfillTitle": "Niet meer op de server",
+    "backfillBody": "Dit bestand kan niet meer van de server worden gedownload. Een ander apparaat van je dat het nog heeft kan het opnieuw sturen, end-to-end versleuteld.",
+    "backfillAsk": "Opvragen bij mijn andere apparaten",
+    "backfillRequested": "Je andere apparaten zijn gevraagd…",
+    "backfillUnavailable": "Geen van je andere apparaten heeft dit bestand."
   },
   "lightbox": {
     "zoomIn": "Inzoomen",
@@ -691,7 +729,25 @@
       "title": "“{{name}}” verlaten?",
       "body": "Je ontvangt geen berichten meer van deze groep. De chatgeschiedenis blijft op dit apparaat staan.",
       "confirm": "Groep verlaten"
-    }
+    },
+    "label": {
+      "set": "Label instellen",
+      "title": "Ledenlabel",
+      "hint": "Een emoji en een paar woorden naast de naam in deze groep.",
+      "remove": "Label verwijderen"
+    },
+    "labelsAdminsOnly": "Alleen beheerders stellen labels in",
+    "labelsAdminsOnlyHint": "Anders stelt elk lid een eigen label in.",
+    "end": {
+      "action": "Groep beëindigen",
+      "hint": "Niemand kan nog berichten sturen. Dit kan niet ongedaan worden gemaakt.",
+      "title": "Deze groep beëindigen?",
+      "body": "Niemand kan nog berichten sturen in ‘{{group}}’ en de uitnodigingslink werkt niet meer. Leden kunnen de groep nog lezen en verwijderen. Dit kan niet ongedaan worden gemaakt."
+    },
+    "removeDeleteMessages": "Ook hun berichten verwijderen",
+    "removeDeleteMessagesHint": "Alles wat {{name}} naar deze groep stuurde, wordt voor iedereen verwijderd.",
+    "endedBy": "Deze groep is beëindigd door {{name}}",
+    "endedByYou": "Je hebt deze groep beëindigd"
   },
   "info": {
     "media": "Media en documenten",
@@ -1028,8 +1084,13 @@
       "title": "Oproepen",
       "allow": "Oproepen toestaan",
       "allowHint": "Spraak- en video-oproepen, inclusief groepsoproepen. Als dit uit staat, gaan oproepen op geen van je apparaten over en zien bellers dat je geen oproepen accepteert.",
-      "relayOnly": "Oproepen alleen via de {{appName}}-server (verbergt je IP-adres)",
-      "relayOnlyHint": "Directe oproepen zijn sneller, maar het apparaat van de ander kan je IP-adres te weten komen. Doorgestuurde oproepen verbergen het, maar kunnen een iets lagere kwaliteit hebben."
+      "relayOnly": "Gesprekken altijd via relay (alle contacten)",
+      "relayOnlyHint": "Directe oproepen zijn sneller, maar het apparaat van de ander kan je IP-adres te weten komen. Doorgestuurde oproepen verbergen het, maar kunnen een iets lagere kwaliteit hebben.",
+      "lowData": "Minder data gebruiken voor gesprekken",
+      "lowData_always": "Altijd",
+      "lowData_mobile": "Op mobiele data",
+      "lowData_never": "Nooit",
+      "lowDataHint": "Verlaagt de gesprekskwaliteit om data te besparen. ‘Op mobiele data’ bespaart alleen als een telefoon niet op wifi zit; computers gebruiken dan normale kwaliteit. Geldt op al je apparaten."
     },
     "bots": {
       "title": "Bots",
@@ -1147,7 +1208,8 @@
       "declinedByYou": "Je hebt de spraakoproep geweigerd",
       "busy": "Bezet",
       "failed": "De oproep kon niet worden verbonden",
-      "notAccepted": "Oproepen worden niet geaccepteerd"
+      "notAccepted": "Oproepen worden niet geaccepteerd",
+      "dropped": "Gesprek weggevallen · {{duration}}"
     },
     "videoTitle": "Video-oproep",
     "incomingVideo": "Inkomende video-oproep…",
@@ -1175,6 +1237,8 @@
     "shareScreen": "Scherm delen",
     "stopSharing": "Delen stoppen",
     "askScreen": "Om scherm vragen",
+    "pip": "Beeld in beeld",
+    "pipExit": "Beeld in beeld sluiten",
     "askedScreen": "{{name}} is gevraagd het scherm te delen…",
     "screenRequest": "{{name}} vraagt om je scherm te zien",
     "screenRequestShare": "Delen",
@@ -1188,7 +1252,8 @@
       "weak": "Zwakke verbinding",
       "mine": "Je verbinding is zwak: je stem kan haperen",
       "peer": "De verbinding van {{name}} lijkt zwak",
-      "cameraStopped": "Je camera is automatisch gestopt zodat het geluid helder blijft (zwakke verbinding). Je kunt hem weer aanzetten."
+      "cameraStopped": "Je camera is automatisch gestopt zodat het geluid helder blijft (zwakke verbinding). Je kunt hem weer aanzetten.",
+      "videoReduced": "Weinig bandbreedte — videokwaliteit verlaagd"
     },
     "feedback": {
       "title": "Beoordeel de gesprekskwaliteit",
@@ -1207,7 +1272,57 @@
         "blurry": "Beeld was onscherp",
         "dropped": "Gesprek werd vanzelf beëindigd",
         "slow": "Verbinden duurde lang"
-      }
+      },
+      "includeStats": "Technische gespreksstatistieken meesturen",
+      "includeStatsHint": "Alleen verbindingsgegevens (vertraging, verloren pakketten, codec). Geen namen, telefoonnummers of IP-adressen."
+    },
+    "reactions": "Reacties",
+    "moreEmoji": "Meer emoji",
+    "devices": {
+      "button": "Apparaten",
+      "microphone": "Microfoon",
+      "camera": "Camera",
+      "speaker": "Luidspreker",
+      "default": "Systeemstandaard",
+      "micN": "Microfoon {{n}}",
+      "cameraN": "Camera {{n}}",
+      "speakerN": "Luidspreker {{n}}",
+      "switchCamera": "Wissel van camera",
+      "fallback": "Het gekozen apparaat is niet beschikbaar. Het standaardapparaat wordt gebruikt.",
+      "micGone": "Microfoon losgekoppeld. De standaardmicrofoon wordt gebruikt.",
+      "cameraGone": "Camera losgekoppeld. De standaardcamera wordt gebruikt.",
+      "speakerGone": "Luidspreker losgekoppeld. De standaardluidspreker wordt gebruikt.",
+      "notConnected": "Opgeslagen apparaat (niet verbonden)",
+      "namesHint": "Apparaatnamen verschijnen zodra je toegang tot de microfoon of camera geeft, bijvoorbeeld door ze hieronder te testen.",
+      "testMic": "Microfoon testen",
+      "stopTest": "Test stoppen",
+      "micLevel": "Microfoonniveau",
+      "previewCamera": "Cameravoorbeeld",
+      "stopPreview": "Voorbeeld stoppen",
+      "testSpeaker": "Testgeluid afspelen",
+      "speakerSystem": "Gesprekken gebruiken de luidspreker die in de geluidsinstellingen van je systeem is gekozen."
+    },
+    "reconnecting": "Opnieuw verbinden…",
+    "switchedToMobile": "Overgeschakeld naar mobiele data",
+    "stats": {
+      "title": "Gespreksstatistieken",
+      "none": "Geen gesprek op dit apparaat sinds de app is geopend.",
+      "hint": "Van je laatste gesprek op dit apparaat. Alleen in het geheugen, nooit opgeslagen.",
+      "duration": "Duur",
+      "rtt": "Retourtijd (mediaan / 90%)",
+      "jitter": "Jitter (mediaan / 90%)",
+      "loss": "Pakketverlies (mediaan / 90%)",
+      "freezes": "Bevriezingen van het beeld",
+      "relayed": "Via de relay",
+      "yes": "Ja",
+      "no": "Nee",
+      "codecs": "Codecs",
+      "end": "Hoe het eindigde",
+      "end_local": "Jij hing op",
+      "end_remote": "De ander hing op",
+      "end_dropped": "Verbinding verbroken",
+      "end_failed": "Kon geen verbinding maken",
+      "videoAdapt": "Videokwaliteit verlaagd"
     }
   },
   "kt": {
@@ -1406,18 +1521,20 @@
     "bold": "Vet",
     "italic": "Cursief",
     "strike": "Doorhalen",
-    "mono": "Monospace"
+    "mono": "Monospace",
+    "spoiler": "Spoiler"
   },
   "pin": {
     "action": "Vastzetten",
     "unpin": "Losmaken",
     "pinned": "Vastgezet",
     "title": "Hoelang vastzetten?",
-    "hint": "Vastgezette berichten blijven alleen op dit apparaat. Een chat kan er maximaal 3 hebben; als je er nog een vastzet, vervangt die het oudste.",
+    "hint": "Iedereen in deze chat ziet vastgezette berichten. Een chat kan er maximaal 3 hebben; als je er nog een vastzet, vervangt die de oudste.",
     "confirm": "Vastzetten",
     "h24": "24 uur",
     "d7": "7 dagen",
     "d30": "30 dagen",
+    "forever": "Tot je het losmaakt",
     "bar": "Vastgezet bericht",
     "barCount": "Vastgezet bericht {{index}} van {{count}}"
   },
@@ -1427,7 +1544,7 @@
     "starred": "Met ster",
     "title": "Berichten met ster",
     "empty": "Geen berichten met ster",
-    "emptyHint": "Geef een bericht een ster om het hier terug te vinden. Sterren blijven alleen op dit apparaat en verlopen na 7 dagen."
+    "emptyHint": "Geef een bericht een ster om het hier terug te vinden. Sterren zijn privé: alleen je eigen apparaten zien ze."
   },
   "invite": {
     "publicTitle": "Openbare groep",
@@ -1518,6 +1635,36 @@
       "joined": "Groepsoproep · {{duration}}",
       "startedByYou": "Je hebt een groepsoproep gestart",
       "missed": "{{actor}} heeft een groepsoproep gestart"
+    },
+    "raiseHand": "Hand opsteken",
+    "lowerHand": "Hand laten zakken",
+    "handRaised": "{{name}} heeft een hand opgestoken",
+    "raisedHands": "Opgestoken handen ({{count}})",
+    "lowerHandAsk": "Je bent aan het woord. Hand laten zakken?",
+    "layoutGrid": "Raster",
+    "layoutSpeaker": "Spreker",
+    "pin": "Vastzetten",
+    "unpin": "Losmaken",
+    "askMute": "Vragen om te dempen",
+    "mutedBy": "{{name}} heeft je gedempt",
+    "removeFromCall": "Uit gesprek verwijderen",
+    "removeConfirm": "{{name}} uit dit gesprek verwijderen? Diegene kan er niet meer aan deelnemen.",
+    "removedBy": "{{name}} heeft je uit het gesprek verwijderd",
+    "removed": "{{name}} is uit het gesprek verwijderd",
+    "removedBanner": "Je bent uit dit gesprek verwijderd",
+    "autoMuted": "Er zijn veel mensen in dit gesprek, dus je bent gedempt binnengekomen.",
+    "large": {
+      "start": "Groot groepsgesprek",
+      "badge": "Groot gesprek",
+      "hint": "Tot {{max}} mensen via de mediarelay van de server. Spraak en video blijven end-to-end versleuteld: de relay heeft nooit de sleutels.",
+      "unsupported": "Dit is een groot gesprek. Elk audio- en videoframe moet op het apparaat worden versleuteld, en dat kan deze app op dit systeem niet. Neem deel via de telefoonapp of een andere computer, of werk de app bij.",
+      "outdated": "Heeft een app-update nodig om mee te doen",
+      "connectFailed": "Kan geen verbinding maken met de mediarelay van het gesprek.",
+      "page": "{{page}} / {{pages}}",
+      "prevPage": "Vorige pagina",
+      "nextPage": "Volgende pagina",
+      "speakerView": "Sprekersweergave",
+      "gridView": "Rasterweergave"
     }
   },
   "viewOnce": {
@@ -2316,5 +2463,234 @@
     "corrupt": "Het bestand is niet heel aangekomen en is verwijderd. Vraag om het opnieuw te sturen.",
     "speedLimit": "Snelheidslimiet",
     "speedNone": "Geen limiet"
+  },
+  "noteToSelf": {
+    "title": "Notitie aan mezelf",
+    "hint": "Notities, bestanden en spraakberichten voor jezelf, op al je apparaten"
+  },
+  "scheduled": {
+    "sendLater": "Later versturen",
+    "inOneHour": "Over 1 uur",
+    "tonight": "Vanavond om {{time}}",
+    "tomorrow": "Morgen om {{time}}",
+    "custom": "Kies datum en tijd",
+    "schedule": "Inplannen",
+    "bar": "Ingeplande berichten ({{count}})",
+    "title": "Ingeplande berichten",
+    "deviceOnly": "Versleuteld bewaard op dit apparaat en op het gekozen tijdstip vanaf hier verstuurd zolang de app open is. Is de app dan gesloten, dan gaat het bericht zodra je hem opent.",
+    "sendNow": "Nu versturen",
+    "sendsAt": "Wordt {{when}} verstuurd",
+    "failed": "Niet verstuurd: {{error}}",
+    "attachments": "Bijlagen: {{count}}",
+    "pastTime": "Kies een tijd in de toekomst",
+    "scheduledFor": "Ingepland voor {{when}}",
+    "editTitle": "Ingepland bericht bewerken"
+  },
+  "folders": {
+    "title": "Mappen",
+    "hint": "Mappen zijn tabbladen in je chatlijst. Je kunt er maximaal {{count}} hebben, en ze blijven bewaard op al je apparaten.",
+    "new": "Nieuwe map",
+    "edit": "Map bewerken",
+    "delete": "Map verwijderen",
+    "addTo": "Toevoegen aan map",
+    "name": "Naam",
+    "namePlaceholder": "Bijvoorbeeld: Werk",
+    "emoji": "Emoji van map",
+    "noEmoji": "Geen emoji",
+    "rules": "Chats in deze map",
+    "ruleDirect": "Alle privéchats",
+    "ruleGroups": "Alle groepen",
+    "ruleUnread": "Alleen ongelezen chats",
+    "ruleUnreadHint": "Chats zonder ongelezen berichten worden verborgen",
+    "ruleMuted": "Gedempte chats meenemen",
+    "included": "Toegevoegde chats",
+    "excluded": "Uitgesloten chats",
+    "addChats": "Chats toevoegen",
+    "excludeChats": "Chats uitsluiten",
+    "includeTitle": "Toe te voegen chats",
+    "excludeTitle": "Uit te sluiten chats",
+    "removeChat": "Verwijderen",
+    "unknownChat": "Chat niet op dit apparaat",
+    "noChats": "Geen chats",
+    "needName": "Geef de map een naam.",
+    "needChats": "Zet een chattype aan of voeg chats toe.",
+    "limit": "Je kunt maximaal {{count}} mappen hebben.",
+    "moveUp": "Omhoog",
+    "moveDown": "Omlaag",
+    "suggested": "Voorgestelde mappen",
+    "archivedHint": "Deze chat is gearchiveerd: hij verschijnt weer in mappen zodra je hem uit het archief haalt.",
+    "preset": {
+      "unread": "Ongelezen",
+      "direct": "Privé",
+      "groups": "Groepen"
+    },
+    "presetHint": {
+      "unread": "Chats met ongelezen berichten",
+      "direct": "Je één-op-één-chats",
+      "groups": "Al je groepen"
+    }
+  },
+  "calls": {
+    "title": "Gesprekken",
+    "all": "Alle",
+    "missed": "Gemist",
+    "incoming": "Inkomend",
+    "outgoing": "Uitgaand",
+    "declined": "Geweigerd",
+    "empty": "Nog geen gesprekken",
+    "emptyMissed": "Geen gemiste gesprekken",
+    "start": "Gesprek starten",
+    "search": "Contacten zoeken",
+    "inProgress": "Bezig",
+    "callBack": "Terugbellen",
+    "openChat": "Chat openen",
+    "delete": "Verwijderen uit gesprekslijst",
+    "clear": "Gesprekslijst wissen",
+    "clearBody": "Alle gesprekken worden uit deze lijst en uit je chats verwijderd, op al je apparaten.",
+    "missedFrom": "Gemiste oproep van {{name}}",
+    "missedVideoFrom": "Gemiste videoproep van {{name}}",
+    "missedCall": "Gemiste oproep"
+  },
+  "mediaSettings": {
+    "section": "Media",
+    "quality": "Kwaliteit van verzonden foto's en video's",
+    "standard": "Standaard",
+    "high": "Hoog",
+    "qualityHint": "Hoge kwaliteit verstuurt scherpere, grotere foto's die langer duren om te versturen. Locatie en andere fotogegevens worden altijd verwijderd.",
+    "autoDownload": "Automatisch downloaden",
+    "autoHint": "Niets uit berichtverzoeken wordt vanzelf gedownload.",
+    "photos": "Foto's",
+    "videos": "Video's",
+    "voice": "Spraakberichten",
+    "files": "Bestanden",
+    "wifi": "Via wifi",
+    "cellular": "Via mobiele data",
+    "hd": "HD",
+    "hdOn": "Hoge kwaliteit: aan",
+    "hdOff": "Hoge kwaliteit: uit"
+  },
+  "notifProfiles": {
+    "title": "Meldingsprofielen",
+    "hint": "Zolang een profiel aan staat, kunnen alleen de toegestane chats je een melding sturen. Zet het zelf aan of geef het een schema.",
+    "new": "Nieuw profiel",
+    "edit": "Profiel bewerken",
+    "delete": "Profiel verwijderen",
+    "name": "Naam",
+    "namePlaceholder": "Werk, Slapen…",
+    "emoji": "Emoji",
+    "needName": "Geef het profiel een naam.",
+    "limit": "Je kunt maximaal {{count}} profielen hebben.",
+    "allowed": "Toegestane chats",
+    "allowedHint": "Berichten en gesprekken van deze chats geven je nog steeds een melding.",
+    "addAllowed": "Chats toevoegen",
+    "callsEveryone": "Gesprekken van iedereen toestaan",
+    "callsEveryoneHint": "Gesprekken van iedereen gaan over; berichten blijven stil.",
+    "mentions": "Melden bij @vermeldingen",
+    "schedule": "Schema",
+    "scheduleHint": "Automatisch aanzetten op vaste tijden",
+    "start": "Start",
+    "end": "Einde",
+    "overnight": "Eindigt de volgende dag.",
+    "noDays": "Kies minstens één dag.",
+    "everyDay": "Elke dag",
+    "allDay": "De hele dag",
+    "on": "Aan",
+    "off": "Uit",
+    "turnOn": "Aanzetten",
+    "turnOff": "Uitzetten",
+    "turnOnTitle": "{{name}} aanzetten",
+    "untilOff": "Tot je het uitzet",
+    "untilTime": "Tot {{time}}",
+    "choice": {
+      "forever": "Tot ik het uitzet",
+      "hour": "1 uur lang",
+      "schedule": "Tot het schema eindigt"
+    }
+  },
+  "callLink": {
+    "section": "Gesprekslinks",
+    "create": "Gesprekslink maken",
+    "newTitle": "Nieuwe gesprekslink",
+    "name": "Naam",
+    "namePlaceholder": "Teamgesprek",
+    "approval": "Nieuwe deelnemers goedkeuren",
+    "approvalHint": "Wie de link opent, wacht tot een beheerder hem binnenlaat.",
+    "expiry": "Link werkt",
+    "expiryChoice": {
+      "never": "Zonder einddatum",
+      "1h": "1 uur lang",
+      "1d": "1 dag lang",
+      "7d": "7 dagen lang",
+      "30d": "30 dagen lang"
+    },
+    "expiresAt": "Werkt tot {{time}}",
+    "expired": "Verlopen",
+    "hint": "Iedereen met de link kan aan het gesprek deelnemen, nu of later. Tot {{max}} apparaten tegelijk.",
+    "share": "Link delen",
+    "settings": "Instellingen van de gesprekslink",
+    "delete": "Gesprekslink verwijderen",
+    "deleteBody": "De link werkt voor niemand meer en de gesprekslink verdwijnt uit je lijst.",
+    "leaveBody": "De gesprekslink verdwijnt uit je lijst. Je kunt alleen met de link terugkomen.",
+    "resetBody": "De huidige link werkt niet meer. Wie je hebt geweigerd, kan het opnieuw vragen met de nieuwe.",
+    "linkOff": "De link staat uit",
+    "turnOn": "Nieuwe link maken",
+    "notAdmin": "Alleen beheerders zien en delen de link.",
+    "inCall": "In het gesprek: {{count}}",
+    "waitingCount": "Wachten op toegang: {{count}}"
+  },
+  "preJoin": {
+    "title": "Deelnemen aan gesprek",
+    "cameraOff": "Je camera staat uit",
+    "nobody": "Er is nog niemand in het gesprek",
+    "inCall": "In het gesprek: {{names}}",
+    "inCallMore": "In het gesprek: {{names}} +{{count}}",
+    "full": "Het gesprek is vol",
+    "waiting": "Wachten tot een beheerder je binnenlaat…",
+    "denied": "Een beheerder heeft je niet binnengelaten.",
+    "start": "Gesprek starten"
+  },
+  "lobby": {
+    "wants": "{{name}} wil deelnemen",
+    "many": "Willen deelnemen: {{count}}",
+    "show": "Tonen",
+    "hide": "Verbergen",
+    "approve": "Toelaten",
+    "deny": "Weigeren",
+    "approveAll": "Iedereen toelaten",
+    "denyAll": "Iedereen weigeren"
+  },
+  "backups": {
+    "title": "Back-ups naar een map",
+    "hint": "Een versleutelde kopie van je chats, contacten, groepen en instellingen, opgeslagen in een map die je kiest. Alleen jouw account kan hem openen: zet hem terug wanneer je inlogt op een nieuwe installatie.",
+    "noFolder": "Geen map gekozen",
+    "chooseFolder": "Map kiezen",
+    "iosFolder": "Opgeslagen in de app Bestanden, in de map Backups van deze app.",
+    "now": "Nu back-up maken",
+    "running": "Back-up maken… {{percent}}%",
+    "done": "Back-up opgeslagen: {{messages}} berichten, {{media}} mediabestanden.",
+    "last": "Laatste back-up: {{date}} ({{size}})",
+    "never": "Nog geen back-up.",
+    "failed": "De laatste back-up is mislukt: {{error}}",
+    "auto": "Automatische back-ups",
+    "auto_off": "Uit",
+    "auto_daily": "Dagelijks",
+    "auto_weekly": "Wekelijks",
+    "keep": "Te bewaren back-ups",
+    "media": "Foto's en bestanden meenemen",
+    "mediaHint": "Maakt de back-up groter. Verdwijnende en eenmalig zichtbare berichten worden nooit opgeslagen.",
+    "purge": "Verwijderen met het noodwachtwoord",
+    "purgeHint": "Het noodwachtwoord verwijdert ook de back-ups van dit account in de map.",
+    "temporary": "Er worden geen back-ups gemaakt zolang de tijdelijke modus aan staat.",
+    "restore": "Terugzetten uit back-upbestand",
+    "restoreHint": "Haalt de chats terug uit een back-up van dit account. Wat hier al staat blijft, en dit apparaat houdt zijn eigen beveiligingssleutels.",
+    "restoreOffer": "Je chats terugzetten uit een back-up?",
+    "restoreConfirm": "De back-up van {{date}} terugzetten?",
+    "restoring": "Terugzetten… {{percent}}%",
+    "restored": "{{messages}} berichten en {{media}} mediabestanden teruggezet.",
+    "skip": "Niet nu",
+    "errWrongAccount": "Deze back-up hoort bij een ander account.",
+    "errCorrupt": "Het back-upbestand is beschadigd of gewijzigd. Er is niets teruggezet.",
+    "errNotBackup": "Dit is geen back-upbestand.",
+    "errFolder": "De back-upmap kan niet worden gebruikt. Kies een andere."
   }
 }

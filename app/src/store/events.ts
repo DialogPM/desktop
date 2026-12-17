@@ -8,8 +8,11 @@ import { api, onEvent, type Unlisten } from "../lib/api";
 import { getAppearance } from "../lib/appearance";
 import { applyCallSettings } from "../lib/callSettings";
 import { applyDnd, dndActive } from "../lib/dnd";
+import { activeProfile, applyProfiles, callNotifies, messageNotifies } from "../lib/notificationProfiles";
 import { applyMediaCheck, applyMediaRetention } from "../lib/mediaRetention";
+import { applyMediaSettings } from "../lib/mediaSettings";
 import { applyDefaultTimer } from "../lib/defaultTimer";
+import { applyChatFolders } from "../lib/chatFolders";
 import { isMuted } from "../lib/format";
 import { previewText } from "../lib/messageText";
 import { promptPreview } from "../features/prompts/promptText";
@@ -19,11 +22,13 @@ import { setAppBadge, showNotification } from "../lib/platform";
 import { playInChat, playIncoming } from "../lib/sounds";
 import { openConversation, openNotices, reloadConversations } from "./actions";
 import { applyNotice, applyNoticesUnread, markNoticesRead, useNotices } from "./notices";
+import { applyCallEntriesDeleted, applyCallLogChanged } from "./callLog";
+import { isCallEntryId, missedCallNotification } from "../lib/callLog";
 import { serverName } from "./selectors";
-import type { ConferenceReminder, Notice } from "../lib/types";
+import type { ConferenceReminder, MissedCallEvent, Notice } from "../lib/types";
 import { handleCallSignal } from "./calls";
 import { handleTransferSignal, initTransfers, restoreTransfers } from "./transfers";
-import { handleGroupCall, handleGroupCallSignal } from "./groupCalls";
+import { handleGroupCall, handleGroupCallKey, handleGroupCallSignal } from "./groupCalls";
 import { applyAssistantSettings, applyAssistantState } from "../features/assistant/store";
 import { messageInView } from "../features/sessions/sessionLogic";
 import { sessionsChanged } from "../features/sessions/store";
@@ -151,6 +156,31 @@ function onConferenceReminder(r: ConferenceReminder) {
   else void showNotification(BRAND_NAME, title);
 }
 
+/**
+ * A call nobody answered on any of our devices: a system notification "Missed call from Ana",
+ * silenced like a message by do not disturb and a muted chat, and without the name when
+ * notification preview is off. Nothing while the Calls tab is in front (it lists it).
+ */
+function onMissedCall(ev: MissedCallEvent) {
+  const s = getApp();
+  const conv = s.conversations[ev.conversation_id];
+  if (windowFocused() && s.sidebar === "calls") return;
+  const n = missedCallNotification(
+    ev,
+    {
+      name: conv?.title ?? s.contacts[ev.account_id]?.display_name ?? null,
+      // A muted chat whose calls do not ring, or a notification profile that does not allow it.
+      muted: !callNotifies(conv, { dnd: false, profile: activeProfile() }),
+      dnd: dndActive(),
+      notify: getNotifyPrefs().desktop,
+      preview: getAppearance().notifPreview,
+      brand: BRAND_NAME,
+    },
+    i18n.t.bind(i18n),
+  );
+  if (n) void showNotification(n.title, n.body);
+}
+
 export function startEventBridge(): () => void {
   const subs: Promise<Unlisten>[] = [
     onEvent("conversation_updated", (c) => later(() => upsertConversation(c))),
@@ -161,9 +191,10 @@ export function startEventBridge(): () => void {
       const s = getApp();
       const prefs = getNotifyPrefs();
       const conv = s.conversations[ev.conversation_id];
-      // Muted chats still notify when we are @mentioned (like WhatsApp).
-      // Do not disturb silences everything (the message still arrives and counts as unread).
-      const muted = dndActive() || (!!conv && isMuted(conv) && !ev.message.mentions_me);
+      // Do not disturb silences everything (the message still arrives and counts as unread);
+      // muted chats keep their exceptions (@mentions, replies to us); a notification profile
+      // lets only its chats through (lib/notificationProfiles.ts).
+      const muted = !messageNotifies(conv, ev.message, { dnd: dndActive(), profile: activeProfile() });
       // With sessions on, a message of another session than the one open is announced like one
       // of another chat and stays unread (features/sessions).
       const active = s.activeId === ev.conversation_id && messageInView(ev.message, conv);
@@ -187,7 +218,15 @@ export function startEventBridge(): () => void {
       const title = conv?.kind === "group" ? `${m.sender_name} @ ${conv.title}` : (conv?.title ?? m.sender_name);
       void showNotification(title, body);
     })),
-    onEvent("message_deleted", (p) => later(() => removeMessage(p.conversation_id, p.message_id))),
+    onEvent("message_deleted", (p) =>
+      later(() => {
+        removeMessage(p.conversation_id, p.message_id);
+        // A call deleted in its chat or expired with the chat's timer leaves the call log.
+        if (isCallEntryId(p.message_id)) applyCallEntriesDeleted([p.message_id]);
+      }),
+    ),
+    onEvent("call_log", (p) => later(() => applyCallLogChanged(p.unseen))),
+    onEvent("missed_call", (p) => later(() => onMissedCall(p))),
     onEvent("typing", (p) => {
       const key = `${p.conversation_id}/${p.account_id}`;
       window.clearTimeout(typingTimers.get(key));
@@ -207,10 +246,13 @@ export function startEventBridge(): () => void {
     onEvent("contact_updated", upsertContact),
     onEvent("profile_updated", (profile) => setApp({ profile })),
     onEvent("dnd_changed", (p) => applyDnd(p.until)),
+    onEvent("notification_profiles_changed", (p) => applyProfiles(p)),
     onEvent("call_settings_changed", applyCallSettings),
     onEvent("media_retention_changed", applyMediaRetention),
+    onEvent("media_settings_changed", applyMediaSettings),
     onEvent("media_check", applyMediaCheck),
     onEvent("default_disappearing_changed", applyDefaultTimer),
+    onEvent("chat_folders_changed", applyChatFolders),
     onEvent("devices_changed", () => setApp((s) => ({ devicesVersion: s.devicesVersion + 1 }))),
     onEvent("pins_changed", () => setApp((s) => ({ pinsVersion: s.pinsVersion + 1 }))),
     onEvent("sessions_changed", (p) => later(() => sessionsChanged(p.conversation_id))),
@@ -233,6 +275,7 @@ export function startEventBridge(): () => void {
     initTransfers(),
     onEvent("group_call", (p) => handleGroupCall(p)),
     onEvent("group_call_signal", (p) => void handleGroupCallSignal(p)),
+    onEvent("group_call_key", (p) => handleGroupCallKey(p)),
     onEvent("conference_reminder", (p) => later(() => onConferenceReminder(p))),
     onEvent("identity_conflict", (p) => {
       // Shown once per session and account; the conversation keeps a permanent notice.

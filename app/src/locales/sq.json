@@ -59,7 +59,8 @@
     "not_supported": "Kjo nuk ofrohet ende në këtë version.",
     "invalid": "Kontrollo çfarë fute dhe provo sërish.",
     "keystore_unavailable": "Fjalëkalimi nuk mund të mbahet mend: ky sistem nuk ka shërbim depozitimi çelësash për ta ruajtur çelësin në mënyrë të sigurt. Nuk u ruajt asgjë.",
-    "key_mismatch": "Çelësi i sigurisë nuk përputhet me atë që jep serveri për këtë llogari, ndaj kontakti nuk u shtua. Kërkoji personit të të tregojë kodin e vet, ballë për ballë."
+    "key_mismatch": "Çelësi i sigurisë nuk përputhet me atë që jep serveri për këtë llogari, ndaj kontakti nuk u shtua. Kërkoji personit të të tregojë kodin e vet, ballë për ballë.",
+    "call_link_ended": "Kjo lidhje telefonate nuk funksionon më."
   },
   "connection": {
     "connecting": "Po lidhet…",
@@ -148,7 +149,11 @@
     "screenshotNoticesOn": "{{actor}} aktivizoi njoftimet për pamjet e ekranit",
     "screenshotNoticesOnYou": "Aktivizove njoftimet për pamjet e ekranit",
     "screenshotNoticesOff": "{{actor}} çaktivizoi njoftimet për pamjet e ekranit",
-    "screenshotNoticesOffYou": "Çaktivizove njoftimet për pamjet e ekranit"
+    "screenshotNoticesOffYou": "Çaktivizove njoftimet për pamjet e ekranit",
+    "messagePinned": "{{actor}} fiksoi një mesazh",
+    "messagePinnedYou": "Fiksove një mesazh",
+    "groupEnded": "{{actor}} e përfundoi grupin",
+    "groupEndedYou": "E përfunduat grupin"
   },
   "disappearing": {
     "title": "Mesazhe që zhduken",
@@ -320,7 +325,8 @@
       "unread": "Asnjë bisedë e palexuar",
       "groups": "Nuk je ende në asnjë grup",
       "archived": "Asnjë bisedë e arkivuar",
-      "requests": "Asnjë kërkesë për mesazh"
+      "requests": "Asnjë kërkesë për mesazh",
+      "folder": "Asnjë bisedë në këtë dosje"
     }
   },
   "chat": {
@@ -399,7 +405,22 @@
       "left": "Nuk mund t'i dërgosh mesazhe këtij grupi sepse nuk je më anëtar.",
       "admins": "Vetëm administratorët mund të dërgojnë mesazhe në këtë grup."
     },
-    "searchIn": "Kërko në bisedë"
+    "searchIn": "Kërko në bisedë",
+    "exceptions": {
+      "title": "Përjashtimet e njoftimeve",
+      "hint": "Kjo bisedë është e heshtur. Mund të njoftohesh ende për:",
+      "mentions": "Më njofto për @përmendjet",
+      "replies": "Njofto për përgjigjet ndaj mesazheve të mia",
+      "calls": "Bie zilja për thirrjet"
+    },
+    "incognito": {
+      "turnOn": "Lexo pa konfirmim leximi",
+      "turnOff": "Çaktivizo",
+      "menuOff": "Ndalo leximin pa konfirmim leximi",
+      "peek": "Hidhi një sy",
+      "banner": "Duke lexuar pa konfirmim leximi",
+      "bannerHint": "Nuk dërgohen konfirmime leximi dhe biseda mbetet e palexuar në pajisjet e tua të tjera derisa ta çaktivizosh ose të përgjigjesh."
+    }
   },
   "composer": {
     "placeholder": "Shkruaj një mesazh",
@@ -493,7 +514,15 @@
     "maskMasked": "I anonimizuar",
     "fxSection": "Efektet e zërit",
     "fxTry": "Dëgjo efektet mbi zërin tënd",
-    "fxTryHint": "Regjistro 5 sekonda, pastaj dëgjo çdo efekt. Mostra nuk dërgohet e nuk ruhet. Zgjidh efektet me ✨ gjatë regjistrimit të një mesazhi zanor ose gjatë një thirrjeje."
+    "fxTryHint": "Regjistro 5 sekonda, pastaj dëgjo çdo efekt. Mostra nuk dërgohet e nuk ruhet. Zgjidh efektet me ✨ gjatë regjistrimit të një mesazhi zanor ose gjatë një thirrjeje.",
+    "pauseRecording": "Pauzo regjistrimin",
+    "resumeRecording": "Vazhdo regjistrimin",
+    "paused": "Në pauzë",
+    "review": "Ndalo dhe dëgjo",
+    "discard": "Fshi regjistrimin",
+    "draft": "Mesazh zanor i regjistruar, ende i padërguar",
+    "slideToLock": "Rrëshqit lart për ta kyçur",
+    "slideToCancel": "Rrëshqit majtas për ta anuluar"
   },
   "message": {
     "deleted": "Ky mesazh u fshi",
@@ -545,7 +574,16 @@
     "accountGone": "Kjo llogari nuk ekziston më. Mesazhi nuk mund të dorëzohet.",
     "deletedByAdmin": "Fshirë nga një administrator ({{name}})",
     "deletedByYouAsAdmin": "E fshive këtë mesazh si administrator",
-    "adminDeleteHint": "Si administrator, mesazhet e të tjerëve i fshin për çdo anëtar. Anëtarët me version më të vjetër të aplikacionit mund t'i shohin ende."
+    "adminDeleteHint": "Si administrator, mesazhet e të tjerëve i fshin për çdo anëtar. Anëtarët me version më të vjetër të aplikacionit mund t'i shohin ende.",
+    "showSpoiler": "Shfaq tekstin e fshehur",
+    "replyPrivately": "Përgjigju privatisht",
+    "privateReplyYours": "Përgjigje mesazhit tënd në {{group}}",
+    "privateReplyTo": "Përgjigje private për një mesazh në {{group}}",
+    "backfillTitle": "Nuk është më në server",
+    "backfillBody": "Ky skedar nuk mund të shkarkohet më nga serveri. Një pajisje tjetër e jotja që e ka ende mund ta dërgojë përsëri, e enkriptuar skaj më skaj.",
+    "backfillAsk": "Kërkoje nga pajisjet e mia të tjera",
+    "backfillRequested": "U pyetën pajisjet e tua të tjera…",
+    "backfillUnavailable": "Asnjë nga pajisjet e tua të tjera nuk e ka këtë skedar."
   },
   "lightbox": {
     "zoomIn": "Zmadho",
@@ -691,7 +729,25 @@
       "title": "Të dalësh nga “{{name}}”?",
       "body": "Nuk do të marrësh më mesazhe nga ky grup. Historia e bisedës mbetet në këtë pajisje.",
       "confirm": "Dil nga grupi"
-    }
+    },
+    "label": {
+      "set": "Vendos etiketën",
+      "title": "Etiketa e anëtarit",
+      "hint": "Një emoji dhe disa fjalë pranë emrit në këtë grup.",
+      "remove": "Hiq etiketën"
+    },
+    "labelsAdminsOnly": "Vetëm adminët vendosin etiketa",
+    "labelsAdminsOnlyHint": "Përndryshe çdo anëtar vendos etiketën e vet.",
+    "end": {
+      "action": "Përfundo grupin",
+      "hint": "Askush nuk do të mund të dërgojë më mesazhe. Kjo nuk zhbëhet.",
+      "title": "Të përfundohet ky grup?",
+      "body": "Askush nuk do të mund të dërgojë më mesazhe në “{{group}}” dhe lidhja e ftesës nuk do të funksionojë. Anëtarët mund ta lexojnë dhe ta fshijnë ende. Kjo nuk zhbëhet."
+    },
+    "removeDeleteMessages": "Fshi edhe mesazhet e tij",
+    "removeDeleteMessagesHint": "Gjithçka që {{name}} dërgoi në këtë grup fshihet për të gjithë.",
+    "endedBy": "Ky grup u përfundua nga {{name}}",
+    "endedByYou": "E përfunduat këtë grup"
   },
   "info": {
     "media": "Media dhe dokumente",
@@ -1028,8 +1084,13 @@
       "title": "Thirrjet",
       "allow": "Lejo thirrjet",
       "allowHint": "Thirrjet zanore dhe me video, përfshirë thirrjet në grup. Kur janë joaktive, thirrjet nuk bien në asnjë pajisje dhe telefonuesit shohin që nuk pranon thirrje.",
-      "relayOnly": "Thirrjet vetëm përmes serverit të {{appName}} (fsheh adresën tënde IP)",
-      "relayOnlyHint": "Thirrjet e drejtpërdrejta janë më të shpejta, por pajisja e personit tjetër mund ta mësojë adresën tënde IP. Thirrjet e përcjella e fshehin, por mund të kenë cilësi pak më të ulët."
+      "relayOnly": "Kalo gjithmonë thirrjet përmes relesë (të gjithë kontaktet)",
+      "relayOnlyHint": "Thirrjet e drejtpërdrejta janë më të shpejta, por pajisja e personit tjetër mund ta mësojë adresën tënde IP. Thirrjet e përcjella e fshehin, por mund të kenë cilësi pak më të ulët.",
+      "lowData": "Përdor më pak të dhëna për thirrjet",
+      "lowData_always": "Gjithmonë",
+      "lowData_mobile": "Me të dhëna celulare",
+      "lowData_never": "Asnjëherë",
+      "lowDataHint": "Ul cilësinë e thirrjeve për të kursyer të dhëna. “Me të dhëna celulare” kursen vetëm kur telefoni nuk është në Wi-Fi; kompjuterët atëherë përdorin cilësinë normale. Vlen në të gjitha pajisjet e tua."
     },
     "bots": {
       "title": "Botët",
@@ -1147,7 +1208,8 @@
       "declinedByYou": "E refuzove thirrjen zanore",
       "busy": "I zënë",
       "failed": "Thirrja nuk u lidh dot",
-      "notAccepted": "Thirrjet nuk pranohen"
+      "notAccepted": "Thirrjet nuk pranohen",
+      "dropped": "Thirrja u ndërpre · {{duration}}"
     },
     "videoTitle": "Thirrje me video",
     "incomingVideo": "Thirrje me video hyrëse…",
@@ -1175,6 +1237,8 @@
     "shareScreen": "Ndaj ekranin",
     "stopSharing": "Ndalo ndarjen",
     "askScreen": "Kërko ekranin",
+    "pip": "Figurë në figurë",
+    "pipExit": "Dil nga figura në figurë",
     "askedScreen": "I kërkove {{name}} të ndajë ekranin…",
     "screenRequest": "{{name}} kërkon të shohë ekranin tënd",
     "screenRequestShare": "Ndaj",
@@ -1188,7 +1252,8 @@
       "weak": "Lidhje e dobët",
       "mine": "Lidhja jote është e dobët: zëri mund të ndërpritet",
       "peer": "Lidhja e {{name}} duket e dobët",
-      "cameraStopped": "Kamera jote u ndal automatikisht që zëri të mbetet i qartë (lidhje e dobët). Mund ta riaktivizosh."
+      "cameraStopped": "Kamera jote u ndal automatikisht që zëri të mbetet i qartë (lidhje e dobët). Mund ta riaktivizosh.",
+      "videoReduced": "Brez i ulët — cilësia e videos u ul"
     },
     "feedback": {
       "title": "Vlerëso cilësinë e thirrjes",
@@ -1207,7 +1272,57 @@
         "blurry": "Pamja ishte e paqartë",
         "dropped": "Thirrja u mbyll vetë",
         "slow": "Lidhja zgjati shumë"
-      }
+      },
+      "includeStats": "Përfshi statistikat teknike të thirrjes",
+      "includeStatsHint": "Vetëm shifra të lidhjes (vonesa, paketa të humbura, kodek). Pa emra, numra telefoni apo adresa IP."
+    },
+    "reactions": "Reagime",
+    "moreEmoji": "Më shumë emoji",
+    "devices": {
+      "button": "Pajisjet",
+      "microphone": "Mikrofoni",
+      "camera": "Kamera",
+      "speaker": "Altoparlanti",
+      "default": "Parazgjedhja e sistemit",
+      "micN": "Mikrofoni {{n}}",
+      "cameraN": "Kamera {{n}}",
+      "speakerN": "Altoparlanti {{n}}",
+      "switchCamera": "Ndërro kamerën",
+      "fallback": "Pajisja e zgjedhur nuk është e disponueshme. Po përdoret ajo e parazgjedhur.",
+      "micGone": "Mikrofoni u shkëput. Po përdoret mikrofoni i parazgjedhur.",
+      "cameraGone": "Kamera u shkëput. Po përdoret kamera e parazgjedhur.",
+      "speakerGone": "Altoparlanti u shkëput. Po përdoret altoparlanti i parazgjedhur.",
+      "notConnected": "Pajisje e ruajtur (e palidhur)",
+      "namesHint": "Emrat e pajisjeve shfaqen sapo të lejoni qasjen te mikrofoni ose kamera, për shembull duke i provuar më poshtë.",
+      "testMic": "Provo mikrofonin",
+      "stopTest": "Ndalo provën",
+      "micLevel": "Niveli i mikrofonit",
+      "previewCamera": "Parapamja e kamerës",
+      "stopPreview": "Ndalo parapamjen",
+      "testSpeaker": "Luaj tingull prove",
+      "speakerSystem": "Thirrjet përdorin altoparlantin e zgjedhur në cilësimet e zërit të sistemit."
+    },
+    "reconnecting": "Po rilidhet…",
+    "switchedToMobile": "Kaloi te të dhënat celulare",
+    "stats": {
+      "title": "Statistikat e thirrjes",
+      "none": "Asnjë thirrje në këtë pajisje që kur u hap aplikacioni.",
+      "hint": "Nga thirrja jote e fundit në këtë pajisje. Mbahen vetëm në memorie, nuk ruhen kurrë.",
+      "duration": "Kohëzgjatja",
+      "rtt": "Vajtje-ardhje (mesorja / 90%)",
+      "jitter": "Xhiteri (mesorja / 90%)",
+      "loss": "Humbja e paketave (mesorja / 90%)",
+      "freezes": "Ngrirje të videos",
+      "relayed": "Përmes relesë",
+      "yes": "Po",
+      "no": "Jo",
+      "codecs": "Kodekët",
+      "end": "Si përfundoi",
+      "end_local": "E mbylle ti",
+      "end_remote": "E mbylli personi tjetër",
+      "end_dropped": "Lidhja humbi",
+      "end_failed": "Nuk u lidh dot",
+      "videoAdapt": "Cilësia e videos u ul"
     }
   },
   "kt": {
@@ -1406,18 +1521,20 @@
     "bold": "I trashë",
     "italic": "I pjerrët",
     "strike": "I hequr vizë",
-    "mono": "Monospace"
+    "mono": "Monospace",
+    "spoiler": "Spoiler"
   },
   "pin": {
     "action": "Fikso",
     "unpin": "Hiq fiksimin",
     "pinned": "I fiksuar",
     "title": "Për sa kohë të fiksohet?",
-    "hint": "Fiksimet mbeten vetëm në këtë pajisje. Një bisedë mund të ketë deri në 3; fiksimi i një tjetri zëvendëson më të vjetrin.",
+    "hint": "Të gjithë në këtë bisedë i shohin mesazhet e fiksuara. Një bisedë mund të ketë deri në 3; fiksimi i një tjetri zëvendëson më të vjetrin.",
     "confirm": "Fikso",
     "h24": "24 orë",
     "d7": "7 ditë",
     "d30": "30 ditë",
+    "forever": "Derisa ta heq fiksimin",
     "bar": "Mesazh i fiksuar",
     "barCount": "Mesazhi i fiksuar {{index}} nga {{count}}"
   },
@@ -1427,7 +1544,7 @@
     "starred": "Me yll",
     "title": "Mesazhet me yll",
     "empty": "Asnjë mesazh me yll",
-    "emptyHint": "Shëno një mesazh me yll për ta gjetur këtu. Yjet mbeten vetëm në këtë pajisje dhe skadojnë pas 7 ditësh."
+    "emptyHint": "Shëno me yll një mesazh për ta gjetur këtu. Yjet janë privatë: i shohin vetëm pajisjet e tua."
   },
   "invite": {
     "publicTitle": "Grup publik",
@@ -1518,6 +1635,36 @@
       "joined": "Thirrje në grup · {{duration}}",
       "startedByYou": "Nise një thirrje në grup",
       "missed": "{{actor}} nisi një thirrje në grup"
+    },
+    "raiseHand": "Ngri dorën",
+    "lowerHand": "Ul dorën",
+    "handRaised": "{{name}} ngriti dorën",
+    "raisedHands": "Duar të ngritura ({{count}})",
+    "lowerHandAsk": "Po flisni. Ta ulni dorën?",
+    "layoutGrid": "Rrjetë",
+    "layoutSpeaker": "Folësi",
+    "pin": "Fikso",
+    "unpin": "Hiq fiksimin",
+    "askMute": "Kërko heshtjen",
+    "mutedBy": "{{name}} ju heshti",
+    "removeFromCall": "Hiq nga thirrja",
+    "removeConfirm": "Ta heqësh {{name}} nga kjo thirrje? Nuk do të mund t'i bashkohet më.",
+    "removedBy": "{{name}} ju hoqi nga thirrja",
+    "removed": "{{name}} u hoq nga thirrja",
+    "removedBanner": "U hoqët nga kjo thirrje",
+    "autoMuted": "Ka shumë njerëz në këtë thirrje, ndaj u bashkuat të heshtur.",
+    "large": {
+      "start": "Thirrje e madhe grupi",
+      "badge": "Thirrje e madhe",
+      "hint": "Deri në {{max}} persona përmes transmetuesit të medias së serverit. Zëri dhe videoja mbeten të enkriptuara nga skaji në skaj: transmetuesi nuk i ka kurrë çelësat.",
+      "unsupported": "Kjo është një thirrje e madhe. Kërkon që çdo kuadër audio dhe video të enkriptohet në pajisje, gjë që ky aplikacion nuk mund ta bëjë në këtë sistem. Bashkohu nga aplikacioni i telefonit ose nga një kompjuter tjetër, ose përditëso aplikacionin.",
+      "outdated": "Duhet përditësim i aplikacionit për të marrë pjesë",
+      "connectFailed": "Nuk u arrit lidhja me transmetuesin e medias së thirrjes.",
+      "page": "{{page}} / {{pages}}",
+      "prevPage": "Faqja e mëparshme",
+      "nextPage": "Faqja tjetër",
+      "speakerView": "Pamja e folësit",
+      "gridView": "Pamja rrjetë"
     }
   },
   "viewOnce": {
@@ -2316,5 +2463,234 @@
     "corrupt": "Skedari nuk mbërriti i plotë dhe u hoq. Kërko që të dërgohet sërish.",
     "speedLimit": "Kufiri i shpejtësisë",
     "speedNone": "Pa kufi"
+  },
+  "noteToSelf": {
+    "title": "Shënim për veten",
+    "hint": "Shënime, skedarë dhe mesazhe zanore për veten, në të gjitha pajisjet e tua"
+  },
+  "scheduled": {
+    "sendLater": "Dërgo më vonë",
+    "inOneHour": "Pas 1 ore",
+    "tonight": "Sonte në {{time}}",
+    "tomorrow": "Nesër në {{time}}",
+    "custom": "Zgjidh datën dhe orën",
+    "schedule": "Planifiko",
+    "bar": "Mesazhe të planifikuara ({{count}})",
+    "title": "Mesazhe të planifikuara",
+    "deviceOnly": "Ruhen të enkriptuara në këtë pajisje dhe dërgohen prej saj në orën e zgjedhur, ndërsa aplikacioni është i hapur. Nëse aplikacioni është i mbyllur atëherë, mesazhi niset sapo ta hapësh.",
+    "sendNow": "Dërgo tani",
+    "sendsAt": "Dërgohet {{when}}",
+    "failed": "Nuk u dërgua: {{error}}",
+    "attachments": "Bashkëngjitje: {{count}}",
+    "pastTime": "Zgjidh një orë në të ardhmen",
+    "scheduledFor": "Planifikuar për {{when}}",
+    "editTitle": "Ndrysho mesazhin e planifikuar"
+  },
+  "folders": {
+    "title": "Dosjet",
+    "hint": "Dosjet janë skeda në listën e bisedave. Mund të kesh deri në {{count}} dhe ato ruhen në të gjitha pajisjet e tua.",
+    "new": "Dosje e re",
+    "edit": "Redakto dosjen",
+    "delete": "Fshi dosjen",
+    "addTo": "Shto në dosje",
+    "name": "Emri",
+    "namePlaceholder": "Për shembull: Puna",
+    "emoji": "Emoji e dosjes",
+    "noEmoji": "Pa emoji",
+    "rules": "Bisedat në këtë dosje",
+    "ruleDirect": "Të gjitha bisedat private",
+    "ruleGroups": "Të gjitha grupet",
+    "ruleUnread": "Vetëm bisedat e palexuara",
+    "ruleUnreadHint": "Bisedat pa mesazhe të palexuara fshihen",
+    "ruleMuted": "Përfshi bisedat e heshtura",
+    "included": "Bisedat e shtuara",
+    "excluded": "Bisedat e përjashtuara",
+    "addChats": "Shto biseda",
+    "excludeChats": "Përjashto biseda",
+    "includeTitle": "Bisedat për t'u shtuar",
+    "excludeTitle": "Bisedat për t'u përjashtuar",
+    "removeChat": "Hiq",
+    "unknownChat": "Biseda nuk është në këtë pajisje",
+    "noChats": "Asnjë bisedë",
+    "needName": "Jepi dosjes një emër.",
+    "needChats": "Aktivizo një lloj bisede ose shto biseda.",
+    "limit": "Mund të kesh deri në {{count}} dosje.",
+    "moveUp": "Lëviz lart",
+    "moveDown": "Lëviz poshtë",
+    "suggested": "Dosje të sugjeruara",
+    "archivedHint": "Kjo bisedë është e arkivuar: do të shfaqet sërish në dosje kur ta çarkivosh.",
+    "preset": {
+      "unread": "Të palexuara",
+      "direct": "Private",
+      "groups": "Grupet"
+    },
+    "presetHint": {
+      "unread": "Bisedat me mesazhe të palexuara",
+      "direct": "Bisedat e tua një me një",
+      "groups": "Të gjitha grupet e tua"
+    }
+  },
+  "calls": {
+    "title": "Thirrjet",
+    "all": "Të gjitha",
+    "missed": "Të humbura",
+    "incoming": "Hyrëse",
+    "outgoing": "Dalëse",
+    "declined": "E refuzuar",
+    "empty": "Ende nuk ka thirrje",
+    "emptyMissed": "Nuk ka thirrje të humbura",
+    "start": "Nis një thirrje",
+    "search": "Kërko kontakte",
+    "inProgress": "Në vazhdim",
+    "callBack": "Ktheji thirrjen",
+    "openChat": "Hap bisedën",
+    "delete": "Hiq nga regjistri i thirrjeve",
+    "clear": "Pastro regjistrin e thirrjeve",
+    "clearBody": "Të gjitha thirrjet hiqen nga kjo listë dhe nga bisedat e tua, në të gjitha pajisjet e tua.",
+    "missedFrom": "Thirrje e humbur nga {{name}}",
+    "missedVideoFrom": "Thirrje video e humbur nga {{name}}",
+    "missedCall": "Thirrje e humbur"
+  },
+  "mediaSettings": {
+    "section": "Media",
+    "quality": "Cilësia e fotove dhe videove kur dërgohen",
+    "standard": "Standarde",
+    "high": "E lartë",
+    "qualityHint": "Cilësia e lartë dërgon foto më të qarta dhe më të mëdha, që marrin më shumë kohë për t'u dërguar. Vendndodhja dhe detajet e tjera të fotos hiqen gjithmonë.",
+    "autoDownload": "Shkarkim automatik",
+    "autoHint": "Asgjë nga kërkesat për mesazh nuk shkarkohet vetë.",
+    "photos": "Foto",
+    "videos": "Video",
+    "voice": "Mesazhe zanore",
+    "files": "Skedarë",
+    "wifi": "Në Wi-Fi",
+    "cellular": "Me të dhëna celulare",
+    "hd": "HD",
+    "hdOn": "Cilësi e lartë: aktive",
+    "hdOff": "Cilësi e lartë: joaktive"
+  },
+  "notifProfiles": {
+    "title": "Profilet e njoftimeve",
+    "hint": "Kur një profil është aktiv, vetëm bisedat që lejon ti mund të të njoftojnë. Aktivizoje vetë ose jepi një orar.",
+    "new": "Profil i ri",
+    "edit": "Ndrysho profilin",
+    "delete": "Fshi profilin",
+    "name": "Emri",
+    "namePlaceholder": "Puna, Gjumi…",
+    "emoji": "Emoji",
+    "needName": "Jepi profilit një emër.",
+    "limit": "Mund të kesh deri në {{count}} profile.",
+    "allowed": "Bisedat e lejuara",
+    "allowedHint": "Mesazhet dhe thirrjet nga këto biseda do të të njoftojnë ende.",
+    "addAllowed": "Shto biseda",
+    "callsEveryone": "Lejo thirrjet nga të gjithë",
+    "callsEveryoneHint": "Thirrjet bien nga këdo; mesazhet mbeten në heshtje.",
+    "mentions": "Njofto për @përmendjet",
+    "schedule": "Orari",
+    "scheduleHint": "Aktivizo automatikisht në orare të caktuara",
+    "start": "Fillimi",
+    "end": "Fundi",
+    "overnight": "Mbaron një ditë më pas.",
+    "noDays": "Zgjidh të paktën një ditë.",
+    "everyDay": "Çdo ditë",
+    "allDay": "Gjithë ditën",
+    "on": "Aktiv",
+    "off": "Joaktiv",
+    "turnOn": "Aktivizo",
+    "turnOff": "Çaktivizo",
+    "turnOnTitle": "Aktivizo {{name}}",
+    "untilOff": "Deri sa ta çaktivizosh",
+    "untilTime": "Deri në {{time}}",
+    "choice": {
+      "forever": "Deri sa ta çaktivizoj",
+      "hour": "Për 1 orë",
+      "schedule": "Deri sa të mbarojë orari"
+    }
+  },
+  "callLink": {
+    "section": "Lidhje telefonatash",
+    "create": "Krijo lidhje telefonate",
+    "newTitle": "Lidhje e re telefonate",
+    "name": "Emri",
+    "namePlaceholder": "Telefonatë ekipi",
+    "approval": "Mirato pjesëmarrësit e rinj",
+    "approvalHint": "Kush hap lidhjen pret derisa një administrator ta lërë të hyjë.",
+    "expiry": "Lidhja vlen",
+    "expiryChoice": {
+      "never": "Pa datë mbarimi",
+      "1h": "Për 1 orë",
+      "1d": "Për 1 ditë",
+      "7d": "Për 7 ditë",
+      "30d": "Për 30 ditë"
+    },
+    "expiresAt": "Vlen deri më {{time}}",
+    "expired": "Ka skaduar",
+    "hint": "Kushdo me lidhjen mund të hyjë në telefonatë, tani ose më vonë. Deri në {{max}} pajisje njëherësh.",
+    "share": "Ndaj lidhjen",
+    "settings": "Cilësimet e lidhjes së telefonatës",
+    "delete": "Fshi lidhjen e telefonatës",
+    "deleteBody": "Lidhja nuk funksionon më për askënd dhe lidhja e telefonatës largohet nga lista jote.",
+    "leaveBody": "Lidhja e telefonatës largohet nga lista jote. Mund të kthehesh vetëm me lidhjen e saj.",
+    "resetBody": "Lidhja aktuale nuk funksionon më. Ata që refuzove mund të kërkojnë sërish me të renë.",
+    "linkOff": "Lidhja është e fikur",
+    "turnOn": "Krijo lidhje të re",
+    "notAdmin": "Vetëm administratorët e shohin dhe e ndajnë lidhjen.",
+    "inCall": "Në telefonatë: {{count}}",
+    "waitingCount": "Presin të hyjnë: {{count}}"
+  },
+  "preJoin": {
+    "title": "Hyr në telefonatë",
+    "cameraOff": "Kamera jote është e fikur",
+    "nobody": "Ende nuk ka njeri në telefonatë",
+    "inCall": "Në telefonatë: {{names}}",
+    "inCallMore": "Në telefonatë: {{names}} +{{count}}",
+    "full": "Telefonata është plot",
+    "waiting": "Po pret që një administrator të të lërë të hysh…",
+    "denied": "Një administrator nuk të la të hysh.",
+    "start": "Nis telefonatën"
+  },
+  "lobby": {
+    "wants": "{{name}} dëshiron të hyjë",
+    "many": "Duan të hyjnë: {{count}}",
+    "show": "Shfaq",
+    "hide": "Fshih",
+    "approve": "Mirato",
+    "deny": "Refuzo",
+    "approveAll": "Mirato të gjithë",
+    "denyAll": "Refuzo të gjithë"
+  },
+  "backups": {
+    "title": "Kopje rezervë në një dosje",
+    "hint": "Një kopje e enkriptuar e bisedave, kontakteve, grupeve dhe cilësimeve, e ruajtur në një dosje që zgjedh ti. Vetëm llogaria jote mund ta hapë: riktheje kur hyn në një instalim të ri.",
+    "noFolder": "Asnjë dosje e zgjedhur",
+    "chooseFolder": "Zgjidh dosjen",
+    "iosFolder": "Ruhen në aplikacionin Skedarët, në dosjen Backups të këtij aplikacioni.",
+    "now": "Bëj kopje tani",
+    "running": "Duke bërë kopjen… {{percent}}%",
+    "done": "Kopja u ruajt: {{messages}} mesazhe, {{media}} skedarë media.",
+    "last": "Kopja e fundit: {{date}} ({{size}})",
+    "never": "Ende asnjë kopje.",
+    "failed": "Kopja e fundit dështoi: {{error}}",
+    "auto": "Kopje automatike",
+    "auto_off": "Joaktive",
+    "auto_daily": "Çdo ditë",
+    "auto_weekly": "Çdo javë",
+    "keep": "Kopje për t'u mbajtur",
+    "media": "Përfshi foto dhe skedarë",
+    "mediaHint": "Kopja bëhet më e madhe. Mesazhet që zhduken dhe ato për një shikim nuk kopjohen kurrë.",
+    "purge": "Fshi me fjalëkalimin e urgjencës",
+    "purgeHint": "Fjalëkalimi i urgjencës fshin edhe kopjet e kësaj llogarie në dosje.",
+    "temporary": "Nuk bëhen kopje kur modaliteti i përkohshëm është aktiv.",
+    "restore": "Rikthe nga skedari i kopjes",
+    "restoreHint": "Rikthen bisedat nga një kopje e bërë nga kjo llogari. Çfarë është këtu mbetet, dhe pajisja ruan çelësat e saj të sigurisë.",
+    "restoreOffer": "Të rikthehen bisedat nga një kopje?",
+    "restoreConfirm": "Të rikthehet kopja e datës {{date}}?",
+    "restoring": "Duke rikthyer… {{percent}}%",
+    "restored": "U rikthyen {{messages}} mesazhe dhe {{media}} skedarë media.",
+    "skip": "Jo tani",
+    "errWrongAccount": "Kjo kopje i përket një llogarie tjetër.",
+    "errCorrupt": "Skedari i kopjes është i dëmtuar ose është ndryshuar. Nuk u rikthye asgjë.",
+    "errNotBackup": "Ky nuk është skedar kopjeje rezervë.",
+    "errFolder": "Dosja e kopjeve nuk mund të përdoret. Zgjidh një tjetër."
   }
 }

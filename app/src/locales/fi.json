@@ -59,7 +59,8 @@
     "not_supported": "Tämä ei ole vielä käytettävissä tässä versiossa.",
     "invalid": "Tarkista syöttämäsi tiedot ja yritä uudelleen.",
     "keystore_unavailable": "Salasanaa ei voi muistaa: tässä järjestelmässä ei ole avainsäilöpalvelua, jossa avain pysyisi turvassa. Mitään ei tallennettu.",
-    "key_mismatch": "Suojausavain ei vastaa avainta, jonka palvelin antaa tälle tilille, joten yhteystietoa ei lisätty. Pyydä henkilöä näyttämään oma koodinsa kasvotusten."
+    "key_mismatch": "Suojausavain ei vastaa avainta, jonka palvelin antaa tälle tilille, joten yhteystietoa ei lisätty. Pyydä henkilöä näyttämään oma koodinsa kasvotusten.",
+    "call_link_ended": "Tämä puhelulinkki ei enää toimi."
   },
   "connection": {
     "connecting": "Yhdistetään…",
@@ -148,7 +149,11 @@
     "screenshotNoticesOn": "{{actor}} otti kuvakaappausilmoitukset käyttöön",
     "screenshotNoticesOnYou": "Otit kuvakaappausilmoitukset käyttöön",
     "screenshotNoticesOff": "{{actor}} poisti kuvakaappausilmoitukset käytöstä",
-    "screenshotNoticesOffYou": "Poistit kuvakaappausilmoitukset käytöstä"
+    "screenshotNoticesOffYou": "Poistit kuvakaappausilmoitukset käytöstä",
+    "messagePinned": "{{actor}} kiinnitti viestin",
+    "messagePinnedYou": "Kiinnitit viestin",
+    "groupEnded": "{{actor}} lopetti ryhmän",
+    "groupEndedYou": "Lopetit ryhmän"
   },
   "disappearing": {
     "title": "Katoavat viestit",
@@ -320,7 +325,8 @@
       "unread": "Ei lukemattomia keskusteluja",
       "groups": "Et ole vielä missään ryhmässä",
       "archived": "Ei arkistoituja keskusteluja",
-      "requests": "Ei viestipyyntöjä"
+      "requests": "Ei viestipyyntöjä",
+      "folder": "Tässä kansiossa ei ole keskusteluja"
     }
   },
   "chat": {
@@ -399,7 +405,22 @@
       "left": "Et voi lähettää viestejä tähän ryhmään, koska et ole enää jäsen.",
       "admins": "Vain ylläpitäjät voivat lähettää viestejä tähän ryhmään."
     },
-    "searchIn": "Hae keskustelusta"
+    "searchIn": "Hae keskustelusta",
+    "exceptions": {
+      "title": "Ilmoitusten poikkeukset",
+      "hint": "Tämä keskustelu on mykistetty. Voit silti saada ilmoituksen:",
+      "mentions": "Ilmoita minulle @maininnoista",
+      "replies": "Ilmoita vastauksista viesteihini",
+      "calls": "Soita puheluista"
+    },
+    "incognito": {
+      "turnOn": "Lue ilman lukukuittauksia",
+      "turnOff": "Poista käytöstä",
+      "menuOff": "Lopeta lukeminen ilman lukukuittauksia",
+      "peek": "Kurkista",
+      "banner": "Luetaan ilman lukukuittauksia",
+      "bannerHint": "Lukukuittauksia ei lähetetä, ja keskustelu pysyy lukemattomana muilla laitteillasi, kunnes poistat tämän käytöstä tai vastaat."
+    }
   },
   "composer": {
     "placeholder": "Kirjoita viesti",
@@ -493,7 +514,15 @@
     "maskMasked": "Anonymisoitu",
     "fxSection": "Ääniefektit",
     "fxTry": "Kuuntele efektit omalla äänelläsi",
-    "fxTryHint": "Nauhoita 5 sekuntia ja kuuntele sitten jokainen efekti. Näytettä ei lähetetä eikä tallenneta. Valitse efektit ✨-painikkeella ääniviestiä nauhoittaessasi tai puhelun aikana."
+    "fxTryHint": "Nauhoita 5 sekuntia ja kuuntele sitten jokainen efekti. Näytettä ei lähetetä eikä tallenneta. Valitse efektit ✨-painikkeella ääniviestiä nauhoittaessasi tai puhelun aikana.",
+    "pauseRecording": "Keskeytä nauhoitus",
+    "resumeRecording": "Jatka nauhoitusta",
+    "paused": "Tauolla",
+    "review": "Pysäytä ja kuuntele",
+    "discard": "Poista nauhoitus",
+    "draft": "Nauhoitettu ääniviesti, ei vielä lähetetty",
+    "slideToLock": "Lukitse liu'uttamalla ylös",
+    "slideToCancel": "Peruuta liu'uttamalla vasemmalle"
   },
   "message": {
     "deleted": "Tämä viesti poistettiin",
@@ -545,7 +574,16 @@
     "accountGone": "Tätä tiliä ei ole enää olemassa. Viestiä ei voi toimittaa.",
     "deletedByAdmin": "Ylläpitäjän poistama ({{name}})",
     "deletedByYouAsAdmin": "Poistit tämän viestin ylläpitäjänä",
-    "adminDeleteHint": "Ylläpitäjänä poistat muiden viestejä kaikilta jäseniltä. Jäsenet, joilla on sovelluksen vanha versio, voivat yhä nähdä ne."
+    "adminDeleteHint": "Ylläpitäjänä poistat muiden viestejä kaikilta jäseniltä. Jäsenet, joilla on sovelluksen vanha versio, voivat yhä nähdä ne.",
+    "showSpoiler": "Näytä piilotettu teksti",
+    "replyPrivately": "Vastaa yksityisesti",
+    "privateReplyYours": "Vastaus viestiisi ryhmässä {{group}}",
+    "privateReplyTo": "Yksityinen vastaus viestiin ryhmässä {{group}}",
+    "backfillTitle": "Ei enää palvelimella",
+    "backfillBody": "Tätä tiedostoa ei voi enää ladata palvelimelta. Jokin muu laitteesi, jolla se vielä on, voi lähettää sen uudelleen päästä päähän salattuna.",
+    "backfillAsk": "Pyydä muilta laitteiltani",
+    "backfillRequested": "Muilta laitteiltasi kysyttiin…",
+    "backfillUnavailable": "Millään muulla laitteellasi ei ole tätä tiedostoa."
   },
   "lightbox": {
     "zoomIn": "Lähennä",
@@ -691,7 +729,25 @@
       "title": "Poistutaanko ryhmästä ”{{name}}”?",
       "body": "Et saa enää viestejä tästä ryhmästä. Keskusteluhistoria säilyy tällä laitteella.",
       "confirm": "Poistu ryhmästä"
-    }
+    },
+    "label": {
+      "set": "Aseta tunniste",
+      "title": "Jäsenen tunniste",
+      "hint": "Emoji ja muutama sana nimen vieressä tässä ryhmässä.",
+      "remove": "Poista tunniste"
+    },
+    "labelsAdminsOnly": "Vain ylläpitäjät asettavat tunnisteet",
+    "labelsAdminsOnlyHint": "Muuten jokainen jäsen asettaa oman tunnisteensa.",
+    "end": {
+      "action": "Lopeta ryhmä",
+      "hint": "Kukaan ei voi enää lähettää viestejä. Tätä ei voi perua.",
+      "title": "Lopetetaanko tämä ryhmä?",
+      "body": "Kukaan ei voi enää lähettää viestejä ryhmään ”{{group}}”, eikä sen kutsulinkki toimi. Jäsenet voivat yhä lukea ja poistaa sen. Tätä ei voi perua."
+    },
+    "removeDeleteMessages": "Poista myös hänen viestinsä",
+    "removeDeleteMessagesHint": "Kaikki, mitä {{name}} lähetti tähän ryhmään, poistetaan kaikilta.",
+    "endedBy": "{{name}} lopetti tämän ryhmän",
+    "endedByYou": "Lopetit tämän ryhmän"
   },
   "info": {
     "media": "Media ja asiakirjat",
@@ -1028,8 +1084,13 @@
       "title": "Puhelut",
       "allow": "Salli puhelut",
       "allowHint": "Ääni- ja videopuhelut, myös ryhmäpuhelut. Kun asetus on pois, puhelut eivät soi millään laitteellasi ja soittajat näkevät, ettet ota vastaan puheluita.",
-      "relayOnly": "Puhelut vain palvelimen {{appName}} kautta (piilottaa IP-osoitteesi)",
-      "relayOnlyHint": "Suorat puhelut ovat nopeampia, mutta toisen osapuolen laite voi saada selville IP-osoitteesi. Välitetyt puhelut piilottavat sen, mutta laatu voi olla hieman heikompi."
+      "relayOnly": "Välitä puhelut aina releen kautta (kaikki yhteystiedot)",
+      "relayOnlyHint": "Suorat puhelut ovat nopeampia, mutta toisen osapuolen laite voi saada selville IP-osoitteesi. Välitetyt puhelut piilottavat sen, mutta laatu voi olla hieman heikompi.",
+      "lowData": "Käytä vähemmän dataa puheluissa",
+      "lowData_always": "Aina",
+      "lowData_mobile": "Mobiilidatalla",
+      "lowData_never": "Ei koskaan",
+      "lowDataHint": "Laskee puhelun laatua datan säästämiseksi. ”Mobiilidatalla” säästää vain, kun puhelin ei ole Wi-Fi-verkossa; tietokoneet käyttävät silloin normaalia laatua. Koskee kaikkia laitteitasi."
     },
     "bots": {
       "title": "Botit",
@@ -1147,7 +1208,8 @@
       "declinedByYou": "Hylkäsit äänipuhelun",
       "busy": "Varattu",
       "failed": "Puhelua ei voitu yhdistää",
-      "notAccepted": "Puheluita ei oteta vastaan"
+      "notAccepted": "Puheluita ei oteta vastaan",
+      "dropped": "Puhelu katkesi · {{duration}}"
     },
     "videoTitle": "Videopuhelu",
     "incomingVideo": "Saapuva videopuhelu…",
@@ -1175,6 +1237,8 @@
     "shareScreen": "Jaa näyttö",
     "stopSharing": "Lopeta jakaminen",
     "askScreen": "Pyydä näyttöä",
+    "pip": "Kuva kuvassa",
+    "pipExit": "Poistu kuva kuvassa -tilasta",
     "askedScreen": "Pyysit käyttäjää {{name}} jakamaan näyttönsä…",
     "screenRequest": "{{name}} pyytää nähdä näyttösi",
     "screenRequestShare": "Jaa",
@@ -1188,7 +1252,8 @@
       "weak": "Heikko yhteys",
       "mine": "Yhteytesi on heikko: äänesi voi katkeilla",
       "peer": "Käyttäjän {{name}} yhteys vaikuttaa heikolta",
-      "cameraStopped": "Kamerasi pysähtyi automaattisesti, jotta ääni pysyy selkeänä (heikko yhteys). Voit kytkeä sen takaisin päälle."
+      "cameraStopped": "Kamerasi pysähtyi automaattisesti, jotta ääni pysyy selkeänä (heikko yhteys). Voit kytkeä sen takaisin päälle.",
+      "videoReduced": "Vähän kaistaa — videon laatua laskettu"
     },
     "feedback": {
       "title": "Arvioi puhelun laatu",
@@ -1207,7 +1272,57 @@
         "blurry": "Kuva oli epäselvä",
         "dropped": "Puhelu katkesi itsestään",
         "slow": "Yhdistäminen kesti kauan"
-      }
+      },
+      "includeStats": "Liitä puhelun tekniset tilastot",
+      "includeStatsHint": "Vain yhteyden lukuja (viive, kadonneet paketit, koodekki). Ei nimiä, puhelinnumeroita eikä IP-osoitteita."
+    },
+    "reactions": "Reaktiot",
+    "moreEmoji": "Lisää emojeja",
+    "devices": {
+      "button": "Laitteet",
+      "microphone": "Mikrofoni",
+      "camera": "Kamera",
+      "speaker": "Kaiutin",
+      "default": "Järjestelmän oletus",
+      "micN": "Mikrofoni {{n}}",
+      "cameraN": "Kamera {{n}}",
+      "speakerN": "Kaiutin {{n}}",
+      "switchCamera": "Vaihda kameraa",
+      "fallback": "Valittu laite ei ole käytettävissä. Käytetään oletuslaitetta.",
+      "micGone": "Mikrofoni irrotettiin. Käytetään oletusmikrofonia.",
+      "cameraGone": "Kamera irrotettiin. Käytetään oletuskameraa.",
+      "speakerGone": "Kaiutin irrotettiin. Käytetään oletuskaiutinta.",
+      "notConnected": "Tallennettu laite (ei yhdistetty)",
+      "namesHint": "Laitteiden nimet näkyvät, kun sallit mikrofonin tai kameran käytön, esimerkiksi testaamalla niitä alla.",
+      "testMic": "Testaa mikrofonia",
+      "stopTest": "Lopeta testi",
+      "micLevel": "Mikrofonin taso",
+      "previewCamera": "Kameran esikatselu",
+      "stopPreview": "Lopeta esikatselu",
+      "testSpeaker": "Toista testiääni",
+      "speakerSystem": "Puhelut käyttävät järjestelmän ääniasetuksissa valittua kaiutinta."
+    },
+    "reconnecting": "Yhdistetään uudelleen…",
+    "switchedToMobile": "Vaihdettu mobiilidataan",
+    "stats": {
+      "title": "Puhelun tilastot",
+      "none": "Ei puheluita tällä laitteella sovelluksen avaamisen jälkeen.",
+      "hint": "Viimeisimmästä puhelustasi tällä laitteella. Vain muistissa, ei koskaan tallenneta.",
+      "duration": "Kesto",
+      "rtt": "Edestakainen viive (mediaani / 90 %)",
+      "jitter": "Värinä (mediaani / 90 %)",
+      "loss": "Pakettihäviö (mediaani / 90 %)",
+      "freezes": "Kuvan jäätymiset",
+      "relayed": "Releen kautta",
+      "yes": "Kyllä",
+      "no": "Ei",
+      "codecs": "Koodekit",
+      "end": "Miten päättyi",
+      "end_local": "Lopetit puhelun",
+      "end_remote": "Toinen osapuoli lopetti",
+      "end_dropped": "Yhteys katkesi",
+      "end_failed": "Yhteyttä ei saatu",
+      "videoAdapt": "Videon laatua laskettu"
     }
   },
   "kt": {
@@ -1406,18 +1521,20 @@
     "bold": "Lihavointi",
     "italic": "Kursiivi",
     "strike": "Yliviivaus",
-    "mono": "Tasalevyinen"
+    "mono": "Tasalevyinen",
+    "spoiler": "Spoileri"
   },
   "pin": {
     "action": "Kiinnitä",
     "unpin": "Irrota",
     "pinned": "Kiinnitetty",
     "title": "Kuinka pitkäksi aikaa?",
-    "hint": "Kiinnitykset säilyvät vain tällä laitteella. Keskustelussa voi olla enintään 3; uuden kiinnittäminen korvaa vanhimman.",
+    "hint": "Kaikki tämän keskustelun jäsenet näkevät kiinnitetyt viestit. Keskustelussa voi olla enintään 3; uuden kiinnittäminen korvaa vanhimman.",
     "confirm": "Kiinnitä",
     "h24": "24 tuntia",
     "d7": "7 päivää",
     "d30": "30 päivää",
+    "forever": "Kunnes irrotan",
     "bar": "Kiinnitetty viesti",
     "barCount": "Kiinnitetty viesti {{index}}/{{count}}"
   },
@@ -1427,7 +1544,7 @@
     "starred": "Tähdellä merkitty",
     "title": "Tähdellä merkityt viestit",
     "empty": "Ei tähdellä merkittyjä viestejä",
-    "emptyHint": "Merkitse viesti tähdellä, niin löydät sen täältä. Tähdet säilyvät vain tällä laitteella ja vanhenevat 7 päivän kuluttua."
+    "emptyHint": "Lisää viestiin tähti, niin löydät sen täältä. Tähdet ovat yksityisiä: vain omat laitteesi näkevät ne."
   },
   "invite": {
     "publicTitle": "Julkinen ryhmä",
@@ -1518,6 +1635,36 @@
       "joined": "Ryhmäpuhelu · {{duration}}",
       "startedByYou": "Aloitit ryhmäpuhelun",
       "missed": "{{actor}} aloitti ryhmäpuhelun"
+    },
+    "raiseHand": "Nosta käsi",
+    "lowerHand": "Laske käsi",
+    "handRaised": "{{name}} nosti käden",
+    "raisedHands": "Nostetut kädet ({{count}})",
+    "lowerHandAsk": "Puhut parhaillaan. Lasketaanko käsi?",
+    "layoutGrid": "Ruudukko",
+    "layoutSpeaker": "Puhuja",
+    "pin": "Kiinnitä",
+    "unpin": "Irrota",
+    "askMute": "Pyydä mykistämään",
+    "mutedBy": "{{name}} mykisti sinut",
+    "removeFromCall": "Poista puhelusta",
+    "removeConfirm": "Poistetaanko {{name}} tästä puhelusta? Hän ei voi liittyä siihen uudelleen.",
+    "removedBy": "{{name}} poisti sinut puhelusta",
+    "removed": "{{name}} poistettiin puhelusta",
+    "removedBanner": "Sinut poistettiin tästä puhelusta",
+    "autoMuted": "Puhelussa on paljon ihmisiä, joten liityit mykistettynä.",
+    "large": {
+      "start": "Suuri ryhmäpuhelu",
+      "badge": "Suuri puhelu",
+      "hint": "Enintään {{max}} henkilöä palvelimen mediavälittimen kautta. Ääni ja video pysyvät päästä päähän salattuina: välittimellä ei koskaan ole avaimia.",
+      "unsupported": "Tämä on suuri puhelu. Siinä jokainen ääni- ja videokehys on salattava laitteella, eikä tämä sovellus pysty siihen tässä järjestelmässä. Liity puhelinsovelluksesta tai toiselta tietokoneelta tai päivitä sovellus.",
+      "outdated": "Tarvitsee sovelluspäivityksen osallistuakseen",
+      "connectFailed": "Yhteyttä puhelun mediavälittimeen ei saatu.",
+      "page": "{{page}} / {{pages}}",
+      "prevPage": "Edellinen sivu",
+      "nextPage": "Seuraava sivu",
+      "speakerView": "Puhujanäkymä",
+      "gridView": "Ruudukkonäkymä"
     }
   },
   "viewOnce": {
@@ -2316,5 +2463,234 @@
     "corrupt": "Tiedosto ei tullut perille ehjänä, ja se poistettiin. Pyydä lähettämään se uudelleen.",
     "speedLimit": "Nopeusrajoitus",
     "speedNone": "Ei rajoitusta"
+  },
+  "noteToSelf": {
+    "title": "Muistiinpano itselle",
+    "hint": "Muistiinpanoja, tiedostoja ja ääniviestejä itsellesi, kaikilla laitteillasi"
+  },
+  "scheduled": {
+    "sendLater": "Lähetä myöhemmin",
+    "inOneHour": "1 tunnin kuluttua",
+    "tonight": "Tänä iltana klo {{time}}",
+    "tomorrow": "Huomenna klo {{time}}",
+    "custom": "Valitse päivä ja aika",
+    "schedule": "Ajasta",
+    "bar": "Ajastetut viestit ({{count}})",
+    "title": "Ajastetut viestit",
+    "deviceOnly": "Säilytetään salattuna tällä laitteella ja lähetetään siltä valittuna aikana, kun sovellus on auki. Jos sovellus on silloin suljettu, viesti lähtee heti kun avaat sen.",
+    "sendNow": "Lähetä nyt",
+    "sendsAt": "Lähtee {{when}}",
+    "failed": "Ei lähetetty: {{error}}",
+    "attachments": "Liitteet: {{count}}",
+    "pastTime": "Valitse tuleva aika",
+    "scheduledFor": "Ajastettu: {{when}}",
+    "editTitle": "Muokkaa ajastettua viestiä"
+  },
+  "folders": {
+    "title": "Kansiot",
+    "hint": "Kansiot ovat välilehtiä keskustelulistassasi. Voit luoda enintään {{count}} kansiota, ja ne säilyvät kaikilla laitteillasi.",
+    "new": "Uusi kansio",
+    "edit": "Muokkaa kansiota",
+    "delete": "Poista kansio",
+    "addTo": "Lisää kansioon",
+    "name": "Nimi",
+    "namePlaceholder": "Esimerkiksi: Työ",
+    "emoji": "Kansion emoji",
+    "noEmoji": "Ei emojia",
+    "rules": "Tämän kansion keskustelut",
+    "ruleDirect": "Kaikki yksityiskeskustelut",
+    "ruleGroups": "Kaikki ryhmät",
+    "ruleUnread": "Vain lukemattomat keskustelut",
+    "ruleUnreadHint": "Keskustelut, joissa ei ole lukemattomia viestejä, piilotetaan",
+    "ruleMuted": "Sisällytä mykistetyt keskustelut",
+    "included": "Lisätyt keskustelut",
+    "excluded": "Pois jätetyt keskustelut",
+    "addChats": "Lisää keskusteluja",
+    "excludeChats": "Jätä keskusteluja pois",
+    "includeTitle": "Lisättävät keskustelut",
+    "excludeTitle": "Pois jätettävät keskustelut",
+    "removeChat": "Poista",
+    "unknownChat": "Keskustelu ei ole tällä laitteella",
+    "noChats": "Ei keskusteluja",
+    "needName": "Anna kansiolle nimi.",
+    "needChats": "Ota käyttöön keskustelutyyppi tai lisää keskusteluja.",
+    "limit": "Voit luoda enintään {{count}} kansiota.",
+    "moveUp": "Siirrä ylös",
+    "moveDown": "Siirrä alas",
+    "suggested": "Ehdotetut kansiot",
+    "archivedHint": "Tämä keskustelu on arkistoitu: se näkyy kansioissa taas, kun poistat arkistoinnin.",
+    "preset": {
+      "unread": "Lukemattomat",
+      "direct": "Yksityiset",
+      "groups": "Ryhmät"
+    },
+    "presetHint": {
+      "unread": "Keskustelut, joissa on lukemattomia viestejä",
+      "direct": "Kahdenkeskiset keskustelusi",
+      "groups": "Kaikki ryhmäsi"
+    }
+  },
+  "calls": {
+    "title": "Puhelut",
+    "all": "Kaikki",
+    "missed": "Vastaamattomat",
+    "incoming": "Saapuva",
+    "outgoing": "Lähtevä",
+    "declined": "Hylätty",
+    "empty": "Ei vielä puheluita",
+    "emptyMissed": "Ei vastaamattomia puheluita",
+    "start": "Aloita puhelu",
+    "search": "Hae yhteystietoja",
+    "inProgress": "Käynnissä",
+    "callBack": "Soita takaisin",
+    "openChat": "Avaa keskustelu",
+    "delete": "Poista puheluhistoriasta",
+    "clear": "Tyhjennä puheluhistoria",
+    "clearBody": "Kaikki puhelut poistetaan tästä luettelosta ja keskusteluistasi kaikilla laitteillasi.",
+    "missedFrom": "Vastaamaton puhelu: {{name}}",
+    "missedVideoFrom": "Vastaamaton videopuhelu: {{name}}",
+    "missedCall": "Vastaamaton puhelu"
+  },
+  "mediaSettings": {
+    "section": "Media",
+    "quality": "Lähetettävien kuvien ja videoiden laatu",
+    "standard": "Normaali",
+    "high": "Korkea",
+    "qualityHint": "Korkea laatu lähettää terävämpiä ja suurempia kuvia, joiden lähettäminen kestää kauemmin. Sijainti ja muut kuvan tiedot poistetaan aina.",
+    "autoDownload": "Lataa automaattisesti",
+    "autoHint": "Viestipyyntöjen sisältöä ei ladata automaattisesti.",
+    "photos": "Kuvat",
+    "videos": "Videot",
+    "voice": "Ääniviestit",
+    "files": "Tiedostot",
+    "wifi": "Wi-Fi-yhteydellä",
+    "cellular": "Mobiilidatalla",
+    "hd": "HD",
+    "hdOn": "Korkea laatu: päällä",
+    "hdOff": "Korkea laatu: pois"
+  },
+  "notifProfiles": {
+    "title": "Ilmoitusprofiilit",
+    "hint": "Kun profiili on päällä, vain sallimasi keskustelut voivat ilmoittaa sinulle. Ota se käyttöön itse tai anna sille aikataulu.",
+    "new": "Uusi profiili",
+    "edit": "Muokkaa profiilia",
+    "delete": "Poista profiili",
+    "name": "Nimi",
+    "namePlaceholder": "Työ, Uni…",
+    "emoji": "Emoji",
+    "needName": "Anna profiilille nimi.",
+    "limit": "Voit luoda enintään {{count}} profiilia.",
+    "allowed": "Sallitut keskustelut",
+    "allowedHint": "Näiden keskustelujen viestit ja puhelut ilmoittavat sinulle edelleen.",
+    "addAllowed": "Lisää keskusteluja",
+    "callsEveryone": "Salli puhelut kaikilta",
+    "callsEveryoneHint": "Puhelut soivat keneltä tahansa; viestit pysyvät hiljaisina.",
+    "mentions": "Ilmoita @maininnoista",
+    "schedule": "Aikataulu",
+    "scheduleHint": "Ota käyttöön automaattisesti asetettuina aikoina",
+    "start": "Alkaa",
+    "end": "Päättyy",
+    "overnight": "Päättyy seuraavana päivänä.",
+    "noDays": "Valitse vähintään yksi päivä.",
+    "everyDay": "Joka päivä",
+    "allDay": "Koko päivän",
+    "on": "Päällä",
+    "off": "Pois",
+    "turnOn": "Ota käyttöön",
+    "turnOff": "Poista käytöstä",
+    "turnOnTitle": "Ota {{name}} käyttöön",
+    "untilOff": "Kunnes poistat sen käytöstä",
+    "untilTime": "Klo {{time}} asti",
+    "choice": {
+      "forever": "Kunnes poistan sen käytöstä",
+      "hour": "1 tunnin ajan",
+      "schedule": "Kunnes aikataulu päättyy"
+    }
+  },
+  "callLink": {
+    "section": "Puhelulinkit",
+    "create": "Luo puhelulinkki",
+    "newTitle": "Uusi puhelulinkki",
+    "name": "Nimi",
+    "namePlaceholder": "Tiimin puhelu",
+    "approval": "Hyväksy uudet osallistujat",
+    "approvalHint": "Linkin avaajat odottavat, kunnes ylläpitäjä päästää heidät sisään.",
+    "expiry": "Linkki toimii",
+    "expiryChoice": {
+      "never": "Ilman päättymispäivää",
+      "1h": "1 tunnin",
+      "1d": "1 päivän",
+      "7d": "7 päivää",
+      "30d": "30 päivää"
+    },
+    "expiresAt": "Toimii {{time}} asti",
+    "expired": "Vanhentunut",
+    "hint": "Kuka tahansa, jolla on linkki, voi liittyä puheluun nyt tai myöhemmin. Enintään {{max}} laitetta kerralla.",
+    "share": "Jaa linkki",
+    "settings": "Puhelulinkin asetukset",
+    "delete": "Poista puhelulinkki",
+    "deleteBody": "Linkki lakkaa toimimasta kaikilta, ja puhelulinkki poistuu luettelostasi.",
+    "leaveBody": "Puhelulinkki poistuu luettelostasi. Voit palata vain sen linkillä.",
+    "resetBody": "Nykyinen linkki lakkaa toimimasta. Hylkäämäsi voivat pyytää uudelleen uudella linkillä.",
+    "linkOff": "Linkki on pois päältä",
+    "turnOn": "Luo uusi linkki",
+    "notAdmin": "Vain ylläpitäjät näkevät ja jakavat linkin.",
+    "inCall": "Puhelussa: {{count}}",
+    "waitingCount": "Odottaa pääsyä: {{count}}"
+  },
+  "preJoin": {
+    "title": "Liity puheluun",
+    "cameraOff": "Kamerasi on pois päältä",
+    "nobody": "Puhelussa ei ole vielä ketään",
+    "inCall": "Puhelussa: {{names}}",
+    "inCallMore": "Puhelussa: {{names}} +{{count}}",
+    "full": "Puhelu on täynnä",
+    "waiting": "Odotetaan, että ylläpitäjä päästää sinut sisään…",
+    "denied": "Ylläpitäjä ei päästänyt sinua sisään.",
+    "start": "Aloita puhelu"
+  },
+  "lobby": {
+    "wants": "{{name}} haluaa liittyä",
+    "many": "Haluavat liittyä: {{count}}",
+    "show": "Näytä",
+    "hide": "Piilota",
+    "approve": "Hyväksy",
+    "deny": "Hylkää",
+    "approveAll": "Hyväksy kaikki",
+    "denyAll": "Hylkää kaikki"
+  },
+  "backups": {
+    "title": "Varmuuskopiot kansioon",
+    "hint": "Salattu kopio keskusteluistasi, yhteystiedoistasi, ryhmistäsi ja asetuksistasi valitsemaasi kansioon. Vain tilisi voi avata sen: palauta se, kun kirjaudut uuteen asennukseen.",
+    "noFolder": "Kansiota ei ole valittu",
+    "chooseFolder": "Valitse kansio",
+    "iosFolder": "Tallennetaan Tiedostot-appiin, tämän apin Backups-kansioon.",
+    "now": "Varmuuskopioi nyt",
+    "running": "Varmuuskopioidaan… {{percent}} %",
+    "done": "Varmuuskopio tallennettu: {{messages}} viestiä, {{media}} mediatiedostoa.",
+    "last": "Viimeisin varmuuskopio: {{date}} ({{size}})",
+    "never": "Ei vielä varmuuskopioita.",
+    "failed": "Viimeisin varmuuskopio epäonnistui: {{error}}",
+    "auto": "Automaattiset varmuuskopiot",
+    "auto_off": "Pois",
+    "auto_daily": "Päivittäin",
+    "auto_weekly": "Viikoittain",
+    "keep": "Säilytettävät varmuuskopiot",
+    "media": "Sisällytä kuvat ja tiedostot",
+    "mediaHint": "Kasvattaa varmuuskopiota. Katoavia ja kerran katsottavia viestejä ei koskaan varmuuskopioida.",
+    "purge": "Poista hätäsalasanalla",
+    "purgeHint": "Hätäsalasana poistaa myös tämän tilin varmuuskopiot kansiosta.",
+    "temporary": "Varmuuskopioita ei tehdä tilapäistilan ollessa päällä.",
+    "restore": "Palauta varmuuskopiotiedostosta",
+    "restoreHint": "Tuo takaisin tämän tilin tekemän varmuuskopion keskustelut. Täällä jo oleva säilyy, ja laite pitää omat suojausavaimensa.",
+    "restoreOffer": "Palautetaanko keskustelut varmuuskopiosta?",
+    "restoreConfirm": "Palautetaanko {{date}} tehty varmuuskopio?",
+    "restoring": "Palautetaan… {{percent}} %",
+    "restored": "Palautettiin {{messages}} viestiä ja {{media}} mediatiedostoa.",
+    "skip": "Ei nyt",
+    "errWrongAccount": "Tämä varmuuskopio kuuluu toiselle tilille.",
+    "errCorrupt": "Varmuuskopiotiedosto on vioittunut tai sitä on muutettu. Mitään ei palautettu.",
+    "errNotBackup": "Tämä ei ole varmuuskopiotiedosto.",
+    "errFolder": "Varmuuskopiokansiota ei voi käyttää. Valitse toinen."
   }
 }

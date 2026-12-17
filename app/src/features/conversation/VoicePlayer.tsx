@@ -6,6 +6,8 @@ import { Icon } from "../../components/Icon";
 import { formatDuration } from "../../lib/format";
 import { useMediaSrc } from "../../lib/media";
 import type { Attachment, Message } from "../../lib/types";
+import { nextVoiceId } from "../../lib/voiceQueue";
+import { getApp } from "../../store/app";
 import { downloadAttachment } from "./attachmentActions";
 
 const SPEEDS = [1, 1.5, 2];
@@ -13,6 +15,11 @@ const BARS = 34;
 
 /** Only one voice note plays at a time. */
 let playing: HTMLAudioElement | null = null;
+
+// Continuous playback (lib/voiceQueue.ts): the players on screen, by message id, and the voice
+// messages played in this run of the app. The speed carries over to the next message.
+const players = new Map<string, (speed: number) => void>();
+const played = new Set<string>();
 
 function resample(wave: number[] | null, n: number): number[] {
   if (!wave || wave.length === 0) return Array.from({ length: n }, () => 0.3);
@@ -41,6 +48,7 @@ export function Waveform({ wave, progress, onSeek }: { wave: number[] | null; pr
   );
 }
 
+/** A voice message in a bubble; when it ends, the next unplayed voice message plays on its own. */
 export function VoicePlayer({ message, a }: { message: Message; a: Attachment }) {
   const { t } = useTranslation();
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -49,6 +57,7 @@ export function VoicePlayer({ message, a }: { message: Message; a: Attachment })
   const [duration, setDuration] = useState((a.duration_ms ?? 0) / 1000);
   const [speed, setSpeed] = useState(1);
   const src = useMediaSrc(a.local_path, a.mime);
+  const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = audioRef.current;
@@ -60,20 +69,45 @@ export function VoicePlayer({ message, a }: { message: Message; a: Attachment })
     };
   }, []);
 
+  const start = (rate: number) => {
+    const el = audioRef.current;
+    if (!el) return;
+    if (playing && playing !== el) playing.pause();
+    playing = el;
+    played.add(message.id);
+    el.playbackRate = rate;
+    el.play().catch((e: unknown) => {
+      console.warn("voice playback failed", e);
+      setPlaying(false);
+    });
+  };
+
+  // Reachable by the message before this one when it ends (only once the audio is loaded).
+  useEffect(() => {
+    if (!src) return;
+    const play = (rate: number) => {
+      setSpeed(rate);
+      rootRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      start(rate);
+    };
+    players.set(message.id, play);
+    return () => {
+      if (players.get(message.id) === play) players.delete(message.id);
+    };
+  });
+
+  const playNext = () => {
+    const s = getApp();
+    const ids = s.convMessages[message.conversation_id]?.ids ?? [];
+    const next = nextVoiceId(ids, s.messages, message.id, played);
+    if (next) players.get(next)?.(speed);
+  };
+
   const toggle = () => {
     const el = audioRef.current;
     if (!el) return;
-    if (el.paused) {
-      if (playing && playing !== el) playing.pause();
-      playing = el;
-      el.playbackRate = speed;
-      el.play().catch((e: unknown) => {
-        console.warn("voice playback failed", e);
-        setPlaying(false);
-      });
-    } else {
-      el.pause();
-    }
+    if (el.paused) start(speed);
+    else el.pause();
   };
 
   const cycleSpeed = () => {
@@ -85,7 +119,7 @@ export function VoicePlayer({ message, a }: { message: Message; a: Attachment })
   const progress = duration > 0 ? time / duration : 0;
 
   return (
-    <div className="voice" onClick={(e) => e.stopPropagation()}>
+    <div className="voice" ref={rootRef} onClick={(e) => e.stopPropagation()}>
       {!src ? (
         a.download_state === "downloading" ? (
           <span className="voice-play">
@@ -133,6 +167,8 @@ export function VoicePlayer({ message, a }: { message: Message; a: Attachment })
           onEnded={() => {
             setPlaying(false);
             setTime(0);
+            if (playing === audioRef.current) playing = null;
+            playNext();
           }}
           onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
           onLoadedMetadata={(e) => {

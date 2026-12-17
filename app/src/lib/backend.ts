@@ -2,6 +2,7 @@
 // Every command that takes input receives a single `req` object whose fields are snake_case.
 // This file is the contract with `app/src-tauri/src/commands.rs`.
 
+import type { CallSummary } from "./callStats";
 import { invoke, listen, type UnlistenFn } from "./ipc";
 import { reportIfMissingCommand } from "./staleBinary";
 import type { UpdateStatus } from "./updater";
@@ -30,8 +31,20 @@ import type {
   Conversation,
   ConversationSettingsPatch,
   CallSettings,
+  CallLogEntry,
+  MissedCallEvent,
   MediaCheck,
   MediaRetention,
+  LocalBackupSettings,
+  LocalBackupResult,
+  LocalBackupProgress,
+  RestoreResult,
+  MediaSettings,
+  MediaSettingsPatch,
+  ChatFolders,
+  ChatFolder,
+  NotificationProfile,
+  NotificationProfiles,
   DefaultDisappearing,
   DndState,
   CreateGroupRequest,
@@ -40,6 +53,7 @@ import type {
   UsernameLink,
   GroupBan,
   GroupInfo,
+  CallLink,
   Conference,
   ConferenceReminder,
   Recording,
@@ -57,6 +71,7 @@ import type {
   LoggedOutEvent,
   Mention,
   Message,
+  ScheduledMessage,
   Notice,
   NoticeList,
   MessageDeletedEvent,
@@ -214,6 +229,10 @@ export const backend = {
   getCallSettings: () => call<CallSettings>("get_call_settings"),
   /** Absent fields stay as they are. */
   setCallSettings: (req: Partial<CallSettings>) => call<CallSettings>("set_call_settings", req),
+  /** Photo quality when sending and auto-download rules (synced to our other devices). */
+  getMediaSettings: () => call<MediaSettings>("get_media_settings"),
+  /** Absent fields stay as they are. */
+  setMediaSettings: (req: MediaSettingsPatch) => call<MediaSettings>("set_media_settings", req),
   /** Media retention period (1, 7, 14 or 30 days; synced to our other devices). */
   getMediaRetention: () => call<MediaRetention>("get_media_retention"),
   /** Applies at once: older media is erased. Other values are refused. */
@@ -222,6 +241,22 @@ export const backend = {
   getDefaultDisappearing: () => call<DefaultDisappearing>("get_default_disappearing"),
   /** One of the offered timers; existing chats keep their own. Other values are refused. */
   setDefaultDisappearing: (req: { seconds: number }) => call<DefaultDisappearing>("set_default_disappearing", req),
+  /** Chat folders (tabs of the chat list; synced to our other devices). */
+  getChatFolders: () => call<ChatFolders>("get_chat_folders"),
+  /** Replaces the whole list, in its order. Too many folders or a bad one are refused. */
+  setChatFolders: (req: { folders: ChatFolder[] }) => call<ChatFolders>("set_chat_folders", req),
+  /** Notification profiles (synced to our other devices). */
+  getNotificationProfiles: () => call<NotificationProfiles>("get_notification_profiles"),
+  /** Replaces the whole list, in its order. Too many profiles or a bad one are refused. */
+  setNotificationProfiles: (req: { profiles: NotificationProfile[] }) => call<NotificationProfiles>("set_notification_profiles", req),
+  /**
+   * Turns a profile on until `until` (ms; PROFILE_FOREVER = until turned off; -1 = until the end
+   * of its schedule), or every profile off (`profile_id` null).
+   */
+  setNotificationProfileActive: (req: { profile_id: string | null; until: number }) =>
+    call<NotificationProfiles>("set_notification_profile_active", req),
+  /** Reading a chat without read receipts (this device only). */
+  setReadIncognito: (req: { conversation_id: string; on: boolean }) => call<void>("set_read_incognito", req),
   /** Removes stray and too old media files now. */
   runMediaCheck: () => call<MediaCheck>("run_media_check"),
   /** Last time (ms) a UI reminder was shown, from the encrypted local database. */
@@ -371,6 +406,8 @@ export const backend = {
   /** Opens (or creates) the direct conversation with an account. */
   openDirectConversation: (req: { account_id: string }) =>
     call<Conversation>("open_direct_conversation", req),
+  /** Opens (or creates) "Note to Self": messages to our own linked devices only. */
+  openNoteToSelf: () => call<Conversation>("open_note_to_self"),
   /** Accepts a message request, or joins a group we were added to by a stranger. */
   acceptConversation: (req: { conversation_id: string }) =>
     call<Conversation>("accept_conversation", req),
@@ -402,6 +439,14 @@ export const backend = {
   getMessages: (req: { conversation_id: string; before?: number; limit?: number; session_id?: string }) =>
     call<Message[]>("get_messages", req),
   sendMessage: (req: SendMessageRequest) => call<Message>("send_message", req),
+  /** Schedules a message to be sent from this device at `send_at` (ms); kept here until then. */
+  scheduleMessage: (req: SendMessageRequest & { send_at: number }) => call<ScheduledMessage>("schedule_message", req),
+  listScheduledMessages: (req: { conversation_id: string }) => call<ScheduledMessage[]>("list_scheduled_messages", req),
+  /** Changes the time and/or the text; absent fields stay. */
+  updateScheduledMessage: (req: { id: string; send_at?: number; text?: string }) =>
+    call<ScheduledMessage>("update_scheduled_message", req),
+  sendScheduledNow: (req: { id: string }) => call<Message>("send_scheduled_now", req),
+  deleteScheduledMessage: (req: { id: string }) => call<void>("delete_scheduled_message", req),
   editMessage: (req: { message_id: string; text: string; mentions?: Mention[] }) => call<Message>("edit_message", req),
   deleteMessage: (req: { message_id: string; for_everyone: boolean }) =>
     call<void>("delete_message", req),
@@ -433,6 +478,15 @@ export const backend = {
   // --- voice calls (signaling only; media is WebRTC in the UI) ---
   callSignal: (req: CallSignalRequest) => call<void>("call_signal", req),
   recordCall: (req: RecordCallRequest) => call<void>("record_call", req),
+  // The call log of the Calls tab (engine/call_log.rs). `quiet`: an older core has none.
+  callLog: (req: { filter?: "all" | "missed"; limit?: number }) => call<CallLogEntry[]>("call_log", req, true),
+  callLogUnseen: () => call<{ unseen: number }>("call_log_unseen", undefined, true),
+  /** The Calls tab was opened: missed calls so far are seen (on our other devices too). */
+  callLogMarkSeen: () => call<{ unseen: number }>("call_log_mark_seen", undefined, true),
+  /** Deletes calls from the log and from their chats, on all our devices. */
+  callLogDelete: (req: { message_ids: string[] }) => call<void>("call_log_delete", req, true),
+  /** Deletes every call from the log and from the chats, on all our devices. */
+  callLogClear: () => call<void>("call_log_clear", undefined, true),
   // Direct file transfers (store/transfers.ts): signaling and the entry in the conversation.
   fileTransferOffer: (req: { conversation_id: string; files: { name: string; size: number }[]; direct_ok?: boolean }) =>
     call<{ transfer_id: string; message_id: string }>("file_transfer_offer", req),
@@ -444,16 +498,25 @@ export const backend = {
   /**
    * How a call was (store/callFeedback.ts): 1-5 stars and, for a low rating, what went wrong
    * (cut, echo, silent, delay, noise, frozen, blurry, dropped, slow). Anonymous: nothing about
-   * the call or the peer is sent.
+   * the call or the peer is sent. `stats`: the call's technical statistics, only when the
+   * person ticked "Include technical call statistics" (lib/callStats.ts; no identifiers).
    */
-  callFeedback: (req: { stars: number; video: boolean; issues: string[]; version?: string }) =>
+  callFeedback: (req: { stars: number; video: boolean; issues: string[]; version?: string; stats?: CallSummary }) =>
     call<void>("call_feedback", req, true),
 
   // --- group calls (full mesh; signaling only, see crates/chat-core/src/engine/group_calls.rs) ---
   /** Starts a call in a group conversation and rings the members (joins the running call if there is one). */
-  groupCallStart: (req: { conversation_id: string; video: boolean }) => call<GroupCallInfo>("group_call_start", req),
-  groupCallJoin: (req: { conversation_id: string; call_id: string; video: boolean }) =>
+  /** `sfu`: a large call through the media server, if the server has one. */
+  groupCallStart: (req: { conversation_id: string; video: boolean; sfu?: boolean }) => call<GroupCallInfo>("group_call_start", req),
+  /** `sfu_capable`: this app encrypts frames (lib/frameCrypto.ts); needed for large calls. */
+  groupCallJoin: (req: { conversation_id: string; call_id: string; video: boolean; sfu_capable?: boolean }) =>
     call<GroupCallInfo>("group_call_join", req),
+  /** Large calls: the media server's address, an admission token and our stream tag. */
+  groupCallSfu: (req: { conversation_id: string }) => call<GroupCallSfuAccess>("group_call_sfu", req),
+  /** Large calls: the core joins the media server with our SDP offer and returns its answer. */
+  groupCallSfuJoin: (req: { conversation_id: string; offer: string }) => call<{ answer: string; tag: string }>("group_call_sfu_join", req),
+  /** Large calls: every media key known now (ours and the others'). */
+  groupCallKeys: (req: { conversation_id: string }) => call<GroupCallKeyEvent[]>("group_call_keys", req),
   groupCallLeave: (req: { conversation_id: string }) => call<void>("group_call_leave", req),
   /** Stops ringing here and on our other devices. */
   groupCallDecline: (req: { conversation_id: string }) => call<void>("group_call_decline", req),
@@ -461,6 +524,8 @@ export const backend = {
   groupCallHeartbeat: (req: { conversation_id: string }) => call<void>("group_call_heartbeat", req),
   /** The call in progress in a group conversation, if any. */
   groupCallState: (req: { conversation_id: string }) => call<GroupCallInfo | null>("group_call_state", req),
+  /** Every group call in progress (the Calls tab offers to join them). */
+  groupCallsActive: () => call<GroupCallInfo[]>("group_calls_active", undefined, true),
   /** WebRTC signaling to one participant (offers only to larger (account, device) pairs). */
   groupCallSignal: (req: GroupCallSignalRequest) => call<void>("group_call_signal", req),
   /**
@@ -480,6 +545,22 @@ export const backend = {
   getConference: (req: { conversation_id: string }) => call<Conference | null>("get_conference", req),
   /** Admins: the link stops working and everyone in it sees the conference cancelled. */
   cancelConference: (req: { conversation_id: string }) => call<Conference>("cancel_conference", req),
+
+  // --- call links (crates/chat-core/src/engine/call_links.rs) ---
+  /** Creates the call link's group (only us in it) and its link. */
+  createCallLink: (req: { name: string; approval: boolean; expires_at?: number | null }) => call<CallLink>("create_call_link", req),
+  /** The call links we are in, newest first. */
+  listCallLinks: () => call<CallLink[]>("list_call_links"),
+  getCallLink: (req: { conversation_id: string }) => call<CallLink | null>("get_call_link", req),
+  /** Admins: rename, approval, expiry (`clear_expiry`: it stops expiring). */
+  updateCallLink: (req: { conversation_id: string; name?: string; approval?: boolean; expires_at?: number; clear_expiry?: boolean }) =>
+    call<CallLink>("update_call_link", req),
+  /** Admins: a new link (the old one stops working; whoever we turned away may ask again). */
+  resetCallLink: (req: { conversation_id: string }) => call<CallLink>("reset_call_link", req),
+  /** Admins: false revokes the link, true makes a new one. */
+  setCallLinkOn: (req: { conversation_id: string; on: boolean }) => call<CallLink>("set_call_link_on", req),
+  /** Leaves it (an admin also ends the link for everyone). */
+  deleteCallLink: (req: { conversation_id: string }) => call<void>("delete_call_link", req),
 
   // --- recordings of conference calls, kept encrypted on this device (engine/recordings.rs) ---
   /** Only while this device is in the call and has announced that it records. */
@@ -533,6 +614,30 @@ export const backend = {
     text_name?: string;
     media?: { message_id: string; attachment_id: string; name: string }[];
   }) => call<{ media_exported: number; media_skipped: number }>("export_conversation", req),
+  /**
+   * Asks our other devices for an attachment this device cannot download (gone from the
+   * server, or older than this device): one that has it uploads it again and this device
+   * downloads it. Progress shows on the attachment (`backfill`). Error "rate_limited" when
+   * asked too often.
+   */
+  requestAttachmentFromDevices: (req: { message_id: string; attachment_id: string }) =>
+    call<void>("request_attachment_from_devices", req),
+  // --- local backups (engine/backup.rs) --------------------------------------
+  localBackupSettings: () => call<LocalBackupSettings>("local_backup_settings"),
+  /** `folder`: a token from pickFolder, or "" to forget it. */
+  localBackupSetSettings: (req: {
+    folder?: string;
+    schedule?: LocalBackupSettings["schedule"];
+    keep?: number;
+    include_media?: boolean;
+    purge_on_emergency?: boolean;
+  }) => call<LocalBackupSettings>("local_backup_set_settings", req),
+  /** Writes a backup now. Errors: "backup_no_folder", "backup_temporary_mode", "backup_running", "backup_folder_invalid". */
+  localBackupRun: () => call<LocalBackupResult>("local_backup_run"),
+  /** When a picked backup file was made; "backup_wrong_account" / "not_a_backup" otherwise. */
+  localBackupInspect: (req: { path: string }) => call<{ created_at: number; with_media: boolean }>("local_backup_inspect", req),
+  /** Checks the whole file, then restores its content (never sessions or keys of this device). */
+  localBackupRestore: (req: { path: string }) => call<RestoreResult>("local_backup_restore", req),
   searchMessages: (req: { query: string; conversation_id?: string; limit?: number }) =>
     call<Message[]>("search_messages", req),
   /** Media gallery of a conversation (images/videos/files). */
@@ -549,8 +654,17 @@ export const backend = {
   updateGroup: (req: UpdateGroupRequest) => call<GroupInfo>("update_group", req),
   addGroupMembers: (req: { conversation_id: string; account_ids: string[] }) =>
     call<GroupInfo>("add_group_members", req),
-  removeGroupMember: (req: { conversation_id: string; account_id: string }) =>
+  /** `delete_messages`: also delete everything the member sent to the group, for everyone. */
+  removeGroupMember: (req: { conversation_id: string; account_id: string; delete_messages?: boolean }) =>
     call<GroupInfo>("remove_group_member", req),
+  /** A member's label ("🎤 Host"); null or "" removes it. Our own, or anyone's as an admin. */
+  setMemberLabel: (req: { conversation_id: string; account_id: string; label: string | null }) =>
+    call<GroupInfo>("set_member_label", req),
+  setLabelsAdminsOnly: (req: { conversation_id: string; admins_only: boolean }) => call<GroupInfo>("set_labels_admins_only", req),
+  /** Ends the group for good (admins). */
+  endGroup: (req: { conversation_id: string }) => call<GroupInfo>("end_group", req),
+  /** Leaves an ended group and deletes its chat. */
+  deleteEndedGroup: (req: { conversation_id: string }) => call<void>("delete_ended_group", req),
   setGroupAdmin: (req: { conversation_id: string; account_id: string; admin: boolean }) =>
     call<GroupInfo>("set_group_admin", req),
   leaveGroup: (req: { conversation_id: string }) => call<void>("leave_group", req),
@@ -654,11 +768,14 @@ export interface EventPayloads {
   history_sync: HistorySyncEvent;
   logged_out: LoggedOutEvent;
   message_send_error: MessageSendErrorEvent;
+  /** The scheduled messages of a conversation changed (scheduled, edited, sent or deleted). */
+  scheduled_changed: { conversation_id: string; count: number };
   call_signal: CallSignalEvent;
   file_transfer_signal: FileTransferSignalEvent;
   /** State of a group call (also its end: `ended`). */
   group_call: GroupCallInfo;
   group_call_signal: GroupCallSignalEvent;
+  group_call_key: GroupCallKeyEvent;
   /** A conference we are in starts within ten minutes ("soon") or now ("start"). */
   conference_reminder: ConferenceReminder;
   identity_conflict: IdentityConflictEvent;
@@ -680,8 +797,14 @@ export interface EventPayloads {
   call_settings_changed: CallSettings;
   /** The media retention period changed (here, on another device, or synced). */
   media_retention_changed: MediaRetention;
+  /** Media quality or auto-download rules changed (here, on another device, or synced). */
+  media_settings_changed: MediaSettings;
   /** The default disappearing timer changed (here, on another device, or synced). */
   default_disappearing_changed: DefaultDisappearing;
+  /** The chat folders changed (here, on another device, or synced). */
+  chat_folders_changed: ChatFolders;
+  /** Notification profiles changed, or one turned on or off (by hand, schedule or sync). */
+  notification_profiles_changed: NotificationProfiles;
   /** A media check ran (at start, after each retention pass, or on demand). */
   media_check: MediaCheck;
   /** A signed update of the desktop app is available (only in builds with updates enabled). */
@@ -692,6 +815,16 @@ export interface EventPayloads {
   notice: Notice;
   /** The number of unread notices changed (read or deleted here or on another device). */
   notices_changed: { unread: number };
+  /** The call log changed (a call recorded, deleted, cleared, or missed calls seen here or on another device). */
+  call_log: { unseen: number };
+  /** A call nobody answered on any of our devices was recorded (system notification). */
+  missed_call: MissedCallEvent;
+  /** Local backups: settings or the result of the last backup changed. */
+  local_backup_settings: LocalBackupSettings;
+  /** A backup or restore in progress. */
+  local_backup_progress: LocalBackupProgress;
+  /** A backup was written (on Android the app then copies it to the folder the user picked). */
+  local_backup_done: LocalBackupResult;
   /** Virtual assistant: its settings changed. */
   assistant_settings: AssistantSettings;
   /** Virtual assistant: a conversation's state changed (mode, reason, suggestion, approval). */
@@ -711,7 +844,8 @@ export interface IdentityConflictEvent {
 /** "reoffer": ICE restart of the call in progress (caller -> the device it talks to). */
 /** "renegotiate": a new offer from either side of a call in progress (its media changed, e.g. a
  *  screen shared in a voice call); "screen": a request to share the screen, or its refusal. */
-export type CallSignalKind = "offer" | "answer" | "ice" | "ringing" | "hangup" | "busy" | "media" | "reoffer" | "renegotiate" | "screen" | "move";
+/** "react": an emoji reaction during the call (`{emoji}`), to the device of the call. */
+export type CallSignalKind = "offer" | "answer" | "ice" | "ringing" | "hangup" | "busy" | "media" | "reoffer" | "renegotiate" | "screen" | "move" | "react";
 
 export interface CallSignalRequest {
   /** Peer account (ignored with to_own_devices). */
@@ -735,6 +869,10 @@ export interface RecordCallRequest {
   status: CallRecordStatus;
   duration_ms: number;
   started_at: number;
+  /** An answered call whose connection was lost and did not come back ("Call dropped"). */
+  dropped?: boolean;
+  /** A video call (otherwise the core goes by what the call's offer said). */
+  video?: boolean;
 }
 
 export interface GroupCallParticipant {
@@ -746,6 +884,33 @@ export interface GroupCallParticipant {
   relay: boolean;
   /** This device says it is recording the call. */
   recording?: boolean;
+  /** Its hand is raised, since (ms, this device's clock; orders the queue). */
+  hand?: number | null;
+  /** Large calls: its stream tag on the media server (the stream id of its tracks). */
+  tag?: string;
+  /** Large calls: its app cannot take part (needs an update). */
+  outdated?: boolean;
+}
+
+/** A sender's media key in a large call (crates/chat-core/src/engine/sfu_keys.rs). */
+export interface GroupCallKeyEvent {
+  conversation_id: string;
+  call_id: string;
+  account_id: string;
+  device_id: number;
+  tag: string;
+  /** Base64 of the 32-byte key material. */
+  key: string;
+  index: number;
+  /** Our own key: encrypt with it after `switch_in_ms`. */
+  me: boolean;
+  switch_in_ms: number;
+}
+
+export interface GroupCallSfuAccess {
+  url: string;
+  token: string;
+  tag: string;
 }
 
 export interface GroupCallInfo {
@@ -767,16 +932,28 @@ export interface GroupCallInfo {
   recording_rule?: RecordingRule | null;
   /** The rule lets this account record. */
   can_record?: boolean;
+  /** We are a group admin: we may remove someone from the call. */
+  can_remove?: boolean;
+  /** A group admin removed us from this call: no joining it again. */
+  removed?: boolean;
+  /** Joining with this many others already in the call starts muted. */
+  auto_mute_from?: number;
+  /** A large call through the media server. */
+  sfu?: boolean;
 }
 
-export type GroupCallPairKind = "offer" | "answer" | "ice" | "hangup" | "media";
+/** "mute": asks that device to mute its microphone. */
+export type GroupCallPairKind = "offer" | "answer" | "ice" | "hangup" | "media" | "mute";
+/** To the whole call: "hand" (`{up}`), "react" (`{emoji}`), "remove" (a group admin removes
+ *  `account_id` from the call). */
+export type GroupCallKind = "hand" | "react" | "remove";
 
 export interface GroupCallSignalRequest {
   conversation_id: string;
   call_id: string;
   account_id: string;
   device_id: number;
-  kind: GroupCallPairKind;
+  kind: GroupCallPairKind | GroupCallKind;
   data?: unknown;
 }
 
@@ -786,7 +963,8 @@ export interface GroupCallSignalEvent {
   call_id: string;
   account_id: string;
   device_id: number;
-  kind: GroupCallPairKind;
+  /** Also "react" (`{emoji}`) and "remove" (`{account_id}` was removed by the sender). */
+  kind: GroupCallPairKind | "react" | "remove";
   data: Record<string, unknown> | null;
   relay: boolean;
 }

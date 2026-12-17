@@ -10,6 +10,7 @@
 //!     ├─ HKDF "identity"  → Signal identity key pair (never changes for an account)
 //!     ├─ HKDF "recovery"  → Ed25519 key pair proving seed ownership to the server
 //!     ├─ HKDF "vault"     → AES-256-GCM key for the encrypted server vault
+//!     ├─ HKDF "local-backup" → key of the backup files written to a folder (backup_format.rs)
 //!     └─ HKDF "profile"   → profile key shared with contacts (encrypts name/about/avatar)
 //!
 //! password ── Argon2id(salt, m, t, p) → 64 bytes = auth_key (to server) || wrap_key (local only)
@@ -239,6 +240,8 @@ pub struct AccountKeys {
     pub profile_key: [u8; 32],
     /// Encrypts device names stored on the server (only the account's devices can read them).
     pub device_name_key: [u8; 32],
+    /// Opens local backup files (backup_format.rs, engine/backup.rs).
+    pub backup_key: [u8; 32],
 }
 
 impl AccountKeys {
@@ -254,6 +257,7 @@ impl AccountKeys {
             vault_key: hkdf32(&secret.0, "chatapp/vault"),
             profile_key: hkdf32(&secret.0, "chatapp/profile"),
             device_name_key: hkdf32(&secret.0, "chatapp/device-name"),
+            backup_key: hkdf32(&secret.0, "chatapp/local-backup"),
         })
     }
 
@@ -739,6 +743,7 @@ mod tests {
         assert_eq!(a.vault_key, b.vault_key);
         assert_ne!(a.vault_key, a.profile_key);
         assert_ne!(a.device_name_key, a.vault_key);
+        assert_ne!(a.backup_key, a.vault_key);
     }
 
     #[test]

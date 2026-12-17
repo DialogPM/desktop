@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { afterCall, ASK_EVERY_MS, INITIAL_ASK_STATE, issuesFor, type AskState } from "./callFeedback";
+import { afterCall, askAfterTrouble, ASK_AFTER_TROUBLE_MS, ASK_EVERY_MS, INITIAL_ASK_STATE, issuesFor, type AskState } from "./callFeedback";
 
 const HOUR = 60 * 60 * 1000;
 const T0 = 1_800_000_000_000;
@@ -56,5 +56,15 @@ describe("call feedback: issues", () => {
   it("offers the picture issues only for a video call", () => {
     expect(issuesFor(false)).toEqual(["cut", "echo", "silent", "delay", "noise", "dropped", "slow"]);
     expect(issuesFor(true)).toEqual(["cut", "echo", "silent", "delay", "noise", "dropped", "slow", "frozen", "blurry"]);
+  });
+});
+
+describe("call feedback: after a failed or dropped call", () => {
+  it("asks the first time, then at most once a day", () => {
+    expect(askAfterTrouble(null, T0)).toBe(true);
+    expect(askAfterTrouble(T0, T0 + HOUR)).toBe(false);
+    expect(askAfterTrouble(T0, T0 + ASK_AFTER_TROUBLE_MS)).toBe(true);
+    // A clock set back does not silence it for good.
+    expect(askAfterTrouble(T0 + ASK_AFTER_TROUBLE_MS, T0)).toBe(true);
   });
 });

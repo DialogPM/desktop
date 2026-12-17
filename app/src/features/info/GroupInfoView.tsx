@@ -1,6 +1,6 @@
-import { Loader, Menu, Modal, Tooltip } from "@mantine/core";
+import { Checkbox, Loader, Menu, Modal, Tooltip } from "@mantine/core";
 import { modals } from "@mantine/modals";
-import { IconCrown, IconLink, IconShieldOff, IconUserMinus } from "@tabler/icons-react";
+import { IconCrown, IconFlag, IconLink, IconShieldOff, IconTag, IconUserMinus } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { TextAreaField, TextField, ToggleRow } from "../../components/Field";
@@ -18,7 +18,7 @@ import { setApp, upsertConversation, useApp } from "../../store/app";
 import { ContactPicker } from "../chats/ContactPicker";
 import { openGroupBans, openInviteLink, openJoinRequests } from "../groups/InviteDialogs";
 import { GroupTypePicker, groupTypeOf, presetRules } from "../groups/groupTypes";
-import { confirmDeleteChat, confirmLeaveGroup } from "../chats/dialogs";
+import { confirmDeleteChat, confirmDeleteEnded, confirmLeaveGroup } from "../chats/dialogs";
 import { ChatToggles, DangerRow, InfoActions, MediaSection, Sect } from "./common";
 import { useCommonActions } from "./infoActions";
 import type { InfoView } from "./InfoPanel";
@@ -126,12 +126,89 @@ function CloneGroupModal({ group, onClose }: { group: GroupInfo; onClose: () => 
   );
 }
 
+/** A member's label ("🎤 Host"): an emoji and a few words (the core cleans and cuts it). */
+function LabelForm({ group, m }: { group: GroupInfo; m: GroupMember }) {
+  const { t } = useTranslation();
+  const [value, setValue] = useState(m.label ?? "");
+  const save = (label: string | null) => {
+    modals.closeAll();
+    void attempt(async () => storeGroup(await api.setMemberLabel({ conversation_id: group.conversation_id, account_id: m.account_id, label })));
+  };
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+      <div className="hint">{t("group.label.hint")}</div>
+      <TextField label={t("group.label.title")} value={value} onChange={(e) => setValue(e.currentTarget.value)} maxLength={40} data-autofocus />
+      <div className="dialog-actions">
+        {m.label && (
+          <button type="button" className="btn btn-secondary" style={{ marginInlineEnd: "auto" }} onClick={() => save(null)}>
+            {t("group.label.remove")}
+          </button>
+        )}
+        <button type="button" className="btn btn-secondary" onClick={() => modals.closeAll()}>
+          {t("common.cancel")}
+        </button>
+        <button type="button" className="btn btn-primary" disabled={!value.trim()} onClick={() => save(value.trim())}>
+          {t("common.save")}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function openLabel(group: GroupInfo, m: GroupMember) {
+  modals.open({ title: i18n.t("group.label.title"), children: <LabelForm group={group} m={m} /> });
+}
+
+/** Removing a member, optionally with everything they sent to the group. */
+function RemoveMemberForm({ group, m, name }: { group: GroupInfo; m: GroupMember; name: string }) {
+  const { t } = useTranslation();
+  const [withMessages, setWithMessages] = useState(false);
+  const remove = () => {
+    modals.closeAll();
+    void attempt(async () =>
+      storeGroup(await api.removeGroupMember({ conversation_id: group.conversation_id, account_id: m.account_id, delete_messages: withMessages })),
+    );
+  };
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+      <div className="hint" style={{ fontSize: 14 }}>
+        {t("group.removeBody", { name, group: group.name })}
+      </div>
+      <Checkbox
+        data-remove-messages
+        checked={withMessages}
+        onChange={(e) => setWithMessages(e.currentTarget.checked)}
+        label={t("group.removeDeleteMessages")}
+        description={t("group.removeDeleteMessagesHint", { name })}
+      />
+      <div className="dialog-actions">
+        <button type="button" className="btn btn-secondary" onClick={() => modals.closeAll()}>
+          {t("common.cancel")}
+        </button>
+        <button type="button" className="btn btn-danger" onClick={remove}>
+          {t("common.remove")}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function confirmEndGroup(group: GroupInfo) {
+  modals.openConfirmModal({
+    title: i18n.t("group.end.title"),
+    children: <div className="hint" style={{ fontSize: 14 }}>{i18n.t("group.end.body", { group: group.name })}</div>,
+    labels: { confirm: i18n.t("group.end.action"), cancel: i18n.t("common.cancel") },
+    confirmProps: { color: "red" },
+    onConfirm: () => void attempt(async () => storeGroup(await api.endGroup({ conversation_id: group.conversation_id }))),
+  });
+}
+
 /** The core names members without a known profile name "Member" in first-name groups. */
 export function memberName(name: string, t: (k: string) => string): string {
   return name === "Member" ? t("groupRules.unnamed") : name;
 }
 
-function MemberRow({ m, group, amAdmin }: { m: GroupMember; group: GroupInfo; amAdmin: boolean }) {
+function MemberRow({ m, group, amAdmin, live }: { m: GroupMember; group: GroupInfo; amAdmin: boolean; live: boolean }) {
   const { t } = useTranslation();
   const contact = useApp((s) => s.contacts[m.account_id]);
   const profile = useApp((s) => s.profile);
@@ -147,12 +224,15 @@ function MemberRow({ m, group, amAdmin }: { m: GroupMember; group: GroupInfo; am
       : contact?.about || formatAccountNumber(m.number);
   const cid = group.conversation_id;
 
+  // Labels: anyone's as an admin, our own unless only admins set them.
+  const canLabel = live && (amAdmin || (m.is_me && !group.settings.labels_admins_only));
   const row = (
-    <button type="button" className="member-row" disabled={m.is_me}>
+    <button type="button" className="member-row" disabled={m.is_me && !canLabel}>
       <UserAvatar name={avatarName} path={avatarPath} seed={m.is_me ? "me" : m.account_id} size={40} />
       <div className="flex1">
         <div className="member-name name-badges">
           <span className="truncate">{name}</span>
+          {m.label && <span className="member-label">{m.label}</span>}
           {/* Verified by our core only (member list, else our contact or own profile); never from the group. */}
           <OfficialBadge label={m.official !== undefined ? m.official : m.is_me ? profile?.official : contact?.official} />
         </div>
@@ -166,7 +246,20 @@ function MemberRow({ m, group, amAdmin }: { m: GroupMember; group: GroupInfo; am
       )}
     </button>
   );
-  if (m.is_me) return row;
+  const labelItem = canLabel && (
+    <Menu.Item leftSection={<IconTag size={17} />} onClick={() => openLabel(group, m)}>
+      {t("group.label.set")}
+    </Menu.Item>
+  );
+  if (m.is_me) {
+    if (!canLabel) return row;
+    return (
+      <Menu position="bottom-end" withinPortal width={250}>
+        <Menu.Target>{row}</Menu.Target>
+        <Menu.Dropdown>{labelItem}</Menu.Dropdown>
+      </Menu>
+    );
+  }
 
   return (
     <Menu position="bottom-end" withinPortal width={250}>
@@ -177,6 +270,7 @@ function MemberRow({ m, group, amAdmin }: { m: GroupMember; group: GroupInfo; am
             {t("group.messageMember", { name })}
           </Menu.Item>
         )}
+        {labelItem}
         {amAdmin && (
           <>
             <Menu.Item
@@ -188,15 +282,7 @@ function MemberRow({ m, group, amAdmin }: { m: GroupMember; group: GroupInfo; am
             <Menu.Item
               color="red"
               leftSection={<IconUserMinus size={17} />}
-              onClick={() =>
-                modals.openConfirmModal({
-                  title: i18n.t("group.removeTitle", { name }),
-                  children: <div className="hint" style={{ fontSize: 14 }}>{i18n.t("group.removeBody", { name, group: group.name })}</div>,
-                  labels: { confirm: i18n.t("common.remove"), cancel: i18n.t("common.cancel") },
-                  confirmProps: { color: "red" },
-                  onConfirm: () => void attempt(async () => storeGroup(await api.removeGroupMember({ conversation_id: cid, account_id: m.account_id }))),
-                })
-              }
+              onClick={() => modals.open({ title: i18n.t("group.removeTitle", { name }), children: <RemoveMemberForm group={group} m={m} name={name} /> })}
             >
               {t("group.remove")}
             </Menu.Item>
@@ -222,8 +308,9 @@ export function GroupInfoView({ conv, onView }: { conv: Conversation; onView: (v
 
   if (!group) return <Loader m="xl" />;
 
-  const amAdmin = group.my_role === "admin" && !conv.left;
-  const canEdit = !conv.left && (amAdmin || !group.settings.only_admins_edit);
+  const ended = !!group.ended;
+  const amAdmin = group.my_role === "admin" && !conv.left && !ended;
+  const canEdit = !conv.left && !ended && (amAdmin || !group.settings.only_admins_edit);
   const members = group.members
     .slice()
     .sort((a, b) => Number(b.is_me) - Number(a.is_me) || Number(b.role === "admin") - Number(a.role === "admin") || a.display_name.localeCompare(b.display_name));
@@ -335,6 +422,14 @@ export function GroupInfoView({ conv, onView }: { conv: Conversation; onView: (v
             on={!group.settings.hide_members}
             onToggle={() => void update({ conversation_id: conv.id, settings: { hide_members: !group.settings.hide_members } })}
           />
+          <ToggleRow
+            label={t("group.labelsAdminsOnly")}
+            sub={t("group.labelsAdminsOnlyHint")}
+            on={!!group.settings.labels_admins_only}
+            onToggle={() =>
+              void attempt(async () => storeGroup(await api.setLabelsAdminsOnly({ conversation_id: conv.id, admins_only: !group.settings.labels_admins_only })))
+            }
+          />
           <button type="button" className="row" onClick={() => openInviteLink(conv.id)}>
             <span className="ic" style={{ display: "flex", color: "var(--muted)" }}>
               <IconLink size={19} />
@@ -396,7 +491,7 @@ export function GroupInfoView({ conv, onView }: { conv: Conversation; onView: (v
           </button>
         )}
         {members.map((m) => (
-          <MemberRow key={m.account_id} m={m} group={group} amAdmin={amAdmin} />
+          <MemberRow key={m.account_id} m={m} group={group} amAdmin={amAdmin} live={!conv.left && !ended} />
         ))}
       </Sect>
 
@@ -412,7 +507,22 @@ export function GroupInfoView({ conv, onView }: { conv: Conversation; onView: (v
             </div>
           </button>
         )}
-        {!conv.left ? (
+        {amAdmin && !group.conference && (
+          <button type="button" className="row" data-end-group onClick={() => confirmEndGroup(group)}>
+            <span className="ic" style={{ display: "flex", color: "var(--danger)" }}>
+              <IconFlag size={19} />
+            </span>
+            <div className="flex1">
+              <div className="row-title" style={{ color: "var(--danger)" }}>
+                {t("group.end.action")}
+              </div>
+              <div className="row-sub">{t("group.end.hint")}</div>
+            </div>
+          </button>
+        )}
+        {ended && !conv.left ? (
+          <DangerRow icon={<Icon name="trash" size={19} />} label={t("chat.delete.action")} onClick={() => confirmDeleteEnded(conv)} />
+        ) : !conv.left ? (
           <DangerRow icon={<Icon name="logout" size={19} />} label={t("group.leave.action")} onClick={() => confirmLeaveGroup(conv)} />
         ) : (
           <DangerRow icon={<Icon name="trash" size={19} />} label={t("chat.delete.action")} onClick={() => confirmDeleteChat(conv)} />

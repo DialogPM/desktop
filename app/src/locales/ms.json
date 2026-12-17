@@ -59,7 +59,8 @@
     "not_supported": "Ini belum tersedia dalam versi ini.",
     "invalid": "Semak apa yang anda masukkan dan cuba lagi.",
     "keystore_unavailable": "Kata laluan tidak dapat diingati: sistem ini tiada perkhidmatan stor kunci untuk menyimpan kunci dengan selamat. Tiada apa-apa yang disimpan.",
-    "key_mismatch": "Kunci keselamatan tidak sepadan dengan kunci yang diberikan oleh pelayan untuk akaun ini, jadi kenalan tidak ditambah. Minta orang itu menunjukkan kod mereka sendiri, secara bersemuka."
+    "key_mismatch": "Kunci keselamatan tidak sepadan dengan kunci yang diberikan oleh pelayan untuk akaun ini, jadi kenalan tidak ditambah. Minta orang itu menunjukkan kod mereka sendiri, secara bersemuka.",
+    "call_link_ended": "Pautan panggilan ini tidak berfungsi lagi."
   },
   "connection": {
     "connecting": "Menyambung…",
@@ -146,7 +147,11 @@
     "screenshotNoticesOn": "{{actor}} menghidupkan notis tangkapan skrin",
     "screenshotNoticesOnYou": "Anda menghidupkan notis tangkapan skrin",
     "screenshotNoticesOff": "{{actor}} mematikan notis tangkapan skrin",
-    "screenshotNoticesOffYou": "Anda mematikan notis tangkapan skrin"
+    "screenshotNoticesOffYou": "Anda mematikan notis tangkapan skrin",
+    "messagePinned": "{{actor}} menyemat mesej",
+    "messagePinnedYou": "Anda menyemat mesej",
+    "groupEnded": "{{actor}} menamatkan kumpulan",
+    "groupEndedYou": "Anda menamatkan kumpulan"
   },
   "disappearing": {
     "title": "Mesej hilang",
@@ -317,7 +322,8 @@
       "unread": "Tiada sembang belum dibaca",
       "groups": "Anda belum menyertai mana-mana kumpulan",
       "archived": "Tiada sembang diarkibkan",
-      "requests": "Tiada permintaan mesej"
+      "requests": "Tiada permintaan mesej",
+      "folder": "Tiada sembang dalam folder ini"
     }
   },
   "chat": {
@@ -396,7 +402,22 @@
       "left": "Anda tidak boleh menghantar mesej kepada kumpulan ini kerana anda bukan lagi ahli.",
       "admins": "Hanya pentadbir boleh menghantar mesej kepada kumpulan ini."
     },
-    "searchIn": "Cari dalam sembang"
+    "searchIn": "Cari dalam sembang",
+    "exceptions": {
+      "title": "Pengecualian pemberitahuan",
+      "hint": "Sembang ini diredam. Anda masih boleh dimaklumkan untuk:",
+      "mentions": "Beritahu saya untuk @sebutan",
+      "replies": "Beritahu untuk balasan kepada mesej saya",
+      "calls": "Berdering untuk panggilan"
+    },
+    "incognito": {
+      "turnOn": "Baca tanpa resit baca",
+      "turnOff": "Matikan",
+      "menuOff": "Berhenti membaca tanpa resit baca",
+      "peek": "Intai",
+      "banner": "Membaca tanpa resit baca",
+      "bannerHint": "Tiada resit baca dihantar dan sembang kekal belum dibaca pada peranti anda yang lain sehingga anda mematikannya atau membalas."
+    }
   },
   "composer": {
     "placeholder": "Taip mesej",
@@ -490,7 +511,15 @@
     "maskMasked": "Disamarkan",
     "fxSection": "Kesan suara",
     "fxTry": "Dengar kesan pada suara anda",
-    "fxTryHint": "Rakam 5 saat, kemudian dengar setiap kesan. Sampel tidak dihantar atau disimpan. Pilih kesan dengan ✨ semasa merakam mesej suara atau semasa panggilan."
+    "fxTryHint": "Rakam 5 saat, kemudian dengar setiap kesan. Sampel tidak dihantar atau disimpan. Pilih kesan dengan ✨ semasa merakam mesej suara atau semasa panggilan.",
+    "pauseRecording": "Jeda rakaman",
+    "resumeRecording": "Sambung rakaman",
+    "paused": "Dijeda",
+    "review": "Henti dan dengar",
+    "discard": "Padam rakaman",
+    "draft": "Mesej suara dirakam, belum dihantar",
+    "slideToLock": "Leret ke atas untuk mengunci",
+    "slideToCancel": "Leret ke kiri untuk membatalkan"
   },
   "message": {
     "deleted": "Mesej ini telah dipadam",
@@ -538,7 +567,16 @@
     "accountGone": "Akaun ini tidak lagi wujud. Mesej tidak dapat dihantar.",
     "deletedByAdmin": "Dipadam oleh pentadbir ({{name}})",
     "deletedByYouAsAdmin": "Anda memadam mesej ini sebagai pentadbir",
-    "adminDeleteHint": "Sebagai pentadbir, anda memadam mesej orang lain untuk setiap ahli. Ahli yang menggunakan versi apl yang lebih lama mungkin masih melihatnya."
+    "adminDeleteHint": "Sebagai pentadbir, anda memadam mesej orang lain untuk setiap ahli. Ahli yang menggunakan versi apl yang lebih lama mungkin masih melihatnya.",
+    "showSpoiler": "Tunjukkan teks tersembunyi",
+    "replyPrivately": "Balas secara peribadi",
+    "privateReplyYours": "Membalas mesej anda dalam {{group}}",
+    "privateReplyTo": "Balasan peribadi kepada mesej dalam {{group}}",
+    "backfillTitle": "Tiada lagi di pelayan",
+    "backfillBody": "Fail ini tidak boleh dimuat turun dari pelayan lagi. Peranti anda yang lain yang masih memilikinya boleh menghantarnya semula, tersulit hujung ke hujung.",
+    "backfillAsk": "Minta daripada peranti saya yang lain",
+    "backfillRequested": "Peranti anda yang lain telah ditanya…",
+    "backfillUnavailable": "Tiada peranti anda yang lain mempunyai fail ini."
   },
   "lightbox": {
     "zoomIn": "Zum masuk",
@@ -680,7 +718,25 @@
       "title": "Keluar daripada “{{name}}”?",
       "body": "Anda tidak akan menerima mesej daripada kumpulan ini lagi. Sejarah sembang kekal pada peranti ini.",
       "confirm": "Keluar kumpulan"
-    }
+    },
+    "label": {
+      "set": "Tetapkan label",
+      "title": "Label ahli",
+      "hint": "Emoji dan beberapa perkataan di sebelah nama dalam kumpulan ini.",
+      "remove": "Buang label"
+    },
+    "labelsAdminsOnly": "Hanya admin menetapkan label",
+    "labelsAdminsOnlyHint": "Jika tidak, setiap ahli menetapkan label sendiri.",
+    "end": {
+      "action": "Tamatkan kumpulan",
+      "hint": "Tiada sesiapa boleh menghantar mesej lagi. Ini tidak boleh dibuat asal.",
+      "title": "Tamatkan kumpulan ini?",
+      "body": "Tiada sesiapa boleh menghantar mesej dalam “{{group}}” lagi, dan pautan jemputannya berhenti berfungsi. Ahli masih boleh membaca dan memadamnya. Ini tidak boleh dibuat asal."
+    },
+    "removeDeleteMessages": "Padam juga mesejnya",
+    "removeDeleteMessagesHint": "Semua yang dihantar {{name}} ke kumpulan ini dipadam untuk semua orang.",
+    "endedBy": "Kumpulan ini telah ditamatkan oleh {{name}}",
+    "endedByYou": "Anda menamatkan kumpulan ini"
   },
   "info": {
     "media": "Media dan dokumen",
@@ -1013,8 +1069,13 @@
       "title": "Panggilan",
       "allow": "Benarkan panggilan",
       "allowHint": "Panggilan suara dan video, termasuk panggilan kumpulan. Apabila dimatikan, panggilan tidak berdering pada mana-mana peranti anda dan pemanggil melihat bahawa anda tidak menerima panggilan.",
-      "relayOnly": "Panggilan hanya melalui pelayan {{appName}} (menyembunyikan alamat IP anda)",
-      "relayOnlyHint": "Panggilan terus lebih pantas, tetapi peranti orang lain boleh mengetahui alamat IP anda. Panggilan melalui geganti menyembunyikannya tetapi kualitinya mungkin sedikit rendah."
+      "relayOnly": "Sentiasa geganti panggilan (semua kenalan)",
+      "relayOnlyHint": "Panggilan terus lebih pantas, tetapi peranti orang lain boleh mengetahui alamat IP anda. Panggilan melalui geganti menyembunyikannya tetapi kualitinya mungkin sedikit rendah.",
+      "lowData": "Guna kurang data untuk panggilan",
+      "lowData_always": "Sentiasa",
+      "lowData_mobile": "Semasa data mudah alih",
+      "lowData_never": "Tidak sekali-kali",
+      "lowDataHint": "Menurunkan kualiti panggilan untuk menjimatkan data. “Semasa data mudah alih” hanya berjimat apabila telefon tidak bersambung ke Wi-Fi; komputer kemudian menggunakan kualiti biasa. Terpakai pada semua peranti anda."
     },
     "bots": {
       "title": "Bot",
@@ -1132,7 +1193,8 @@
       "declinedByYou": "Anda menolak panggilan suara",
       "busy": "Sibuk",
       "failed": "Panggilan tidak dapat disambungkan",
-      "notAccepted": "Panggilan tidak diterima"
+      "notAccepted": "Panggilan tidak diterima",
+      "dropped": "Panggilan terputus · {{duration}}"
     },
     "videoTitle": "Panggilan video",
     "incomingVideo": "Panggilan video masuk…",
@@ -1160,6 +1222,8 @@
     "shareScreen": "Kongsi skrin",
     "stopSharing": "Henti berkongsi",
     "askScreen": "Minta skrin",
+    "pip": "Gambar dalam gambar",
+    "pipExit": "Keluar daripada gambar dalam gambar",
     "askedScreen": "Meminta {{name}} berkongsi skrin mereka…",
     "screenRequest": "{{name}} meminta untuk melihat skrin anda",
     "screenRequestShare": "Kongsi",
@@ -1173,7 +1237,8 @@
       "weak": "Sambungan lemah",
       "mine": "Sambungan anda lemah: suara anda mungkin terputus-putus",
       "peer": "Sambungan {{name}} kelihatan lemah",
-      "cameraStopped": "Kamera anda berhenti secara automatik supaya suara kekal jelas (sambungan lemah). Anda boleh menghidupkannya semula."
+      "cameraStopped": "Kamera anda berhenti secara automatik supaya suara kekal jelas (sambungan lemah). Anda boleh menghidupkannya semula.",
+      "videoReduced": "Lebar jalur rendah — kualiti video dikurangkan"
     },
     "feedback": {
       "title": "Nilai kualiti panggilan",
@@ -1192,7 +1257,57 @@
         "blurry": "Gambar tidak jelas",
         "dropped": "Panggilan tamat dengan sendirinya",
         "slow": "Lambat bersambung"
-      }
+      },
+      "includeStats": "Sertakan statistik teknikal panggilan",
+      "includeStatsHint": "Hanya angka sambungan (kelewatan, paket hilang, codec). Tiada nama, nombor telefon atau alamat IP."
+    },
+    "reactions": "Reaksi",
+    "moreEmoji": "Lagi emoji",
+    "devices": {
+      "button": "Peranti",
+      "microphone": "Mikrofon",
+      "camera": "Kamera",
+      "speaker": "Pembesar suara",
+      "default": "Lalai sistem",
+      "micN": "Mikrofon {{n}}",
+      "cameraN": "Kamera {{n}}",
+      "speakerN": "Pembesar suara {{n}}",
+      "switchCamera": "Tukar kamera",
+      "fallback": "Peranti yang dipilih tidak tersedia. Peranti lalai digunakan.",
+      "micGone": "Mikrofon terputus. Mikrofon lalai digunakan.",
+      "cameraGone": "Kamera terputus. Kamera lalai digunakan.",
+      "speakerGone": "Pembesar suara terputus. Pembesar suara lalai digunakan.",
+      "notConnected": "Peranti disimpan (tidak disambungkan)",
+      "namesHint": "Nama peranti muncul selepas anda membenarkan akses kepada mikrofon atau kamera, contohnya dengan mengujinya di bawah.",
+      "testMic": "Uji mikrofon",
+      "stopTest": "Hentikan ujian",
+      "micLevel": "Tahap mikrofon",
+      "previewCamera": "Pratonton kamera",
+      "stopPreview": "Hentikan pratonton",
+      "testSpeaker": "Mainkan bunyi ujian",
+      "speakerSystem": "Panggilan menggunakan pembesar suara yang dipilih dalam tetapan bunyi sistem."
+    },
+    "reconnecting": "Menyambung semula…",
+    "switchedToMobile": "Bertukar kepada data mudah alih",
+    "stats": {
+      "title": "Statistik panggilan",
+      "none": "Tiada panggilan pada peranti ini sejak apl dibuka.",
+      "hint": "Daripada panggilan terakhir anda pada peranti ini. Disimpan dalam memori sahaja, tidak pernah disimpan kekal.",
+      "duration": "Tempoh",
+      "rtt": "Pergi balik (median / 90%)",
+      "jitter": "Jitter (median / 90%)",
+      "loss": "Kehilangan paket (median / 90%)",
+      "freezes": "Video beku",
+      "relayed": "Melalui geganti",
+      "yes": "Ya",
+      "no": "Tidak",
+      "codecs": "Codec",
+      "end": "Bagaimana ia tamat",
+      "end_local": "Anda menamatkan",
+      "end_remote": "Pihak lain menamatkan",
+      "end_dropped": "Sambungan terputus",
+      "end_failed": "Tidak dapat menyambung",
+      "videoAdapt": "Kualiti video dikurangkan"
     }
   },
   "kt": {
@@ -1391,18 +1506,20 @@
     "bold": "Tebal",
     "italic": "Condong",
     "strike": "Garis lorek",
-    "mono": "Monospace"
+    "mono": "Monospace",
+    "spoiler": "Spoiler"
   },
   "pin": {
     "action": "Semat",
     "unpin": "Nyahsemat",
     "pinned": "Disemat",
     "title": "Semat untuk berapa lama?",
-    "hint": "Semat kekal pada peranti ini sahaja. Sesuatu sembang boleh mempunyai sehingga 3; menyemat satu lagi menggantikan yang paling lama.",
+    "hint": "Semua orang dalam sembang ini melihat mesej yang disematkan. Satu sembang boleh mempunyai sehingga 3; menyemat satu lagi menggantikan yang paling lama.",
     "confirm": "Semat",
     "h24": "24 jam",
     "d7": "7 hari",
     "d30": "30 hari",
+    "forever": "Sehingga dinyahsemat",
     "bar": "Mesej disemat",
     "barCount": "Mesej disemat {{index}} daripada {{count}}"
   },
@@ -1412,7 +1529,7 @@
     "starred": "Berbintang",
     "title": "Mesej berbintang",
     "empty": "Tiada mesej berbintang",
-    "emptyHint": "Bintangkan mesej untuk menemuinya di sini. Bintang kekal pada peranti ini sahaja dan tamat tempoh selepas 7 hari."
+    "emptyHint": "Bintangkan mesej untuk menemuinya di sini. Bintang adalah peribadi: hanya peranti anda sendiri yang melihatnya."
   },
   "invite": {
     "publicTitle": "Kumpulan awam",
@@ -1501,6 +1618,36 @@
       "joined": "Panggilan kumpulan · {{duration}}",
       "startedByYou": "Anda memulakan panggilan kumpulan",
       "missed": "{{actor}} memulakan panggilan kumpulan"
+    },
+    "raiseHand": "Angkat tangan",
+    "lowerHand": "Turunkan tangan",
+    "handRaised": "{{name}} mengangkat tangan",
+    "raisedHands": "Tangan diangkat ({{count}})",
+    "lowerHandAsk": "Anda sedang bercakap. Turunkan tangan?",
+    "layoutGrid": "Grid",
+    "layoutSpeaker": "Penceramah",
+    "pin": "Sematkan",
+    "unpin": "Nyahsemat",
+    "askMute": "Minta untuk senyap",
+    "mutedBy": "{{name}} menyenyapkan anda",
+    "removeFromCall": "Keluarkan daripada panggilan",
+    "removeConfirm": "Keluarkan {{name}} daripada panggilan ini? Dia tidak boleh menyertainya semula.",
+    "removedBy": "{{name}} mengeluarkan anda daripada panggilan",
+    "removed": "{{name}} telah dikeluarkan daripada panggilan",
+    "removedBanner": "Anda telah dikeluarkan daripada panggilan ini",
+    "autoMuted": "Ramai orang dalam panggilan ini, jadi anda menyertai dalam keadaan senyap.",
+    "large": {
+      "start": "Panggilan kumpulan besar",
+      "badge": "Panggilan besar",
+      "hint": "Sehingga {{max}} orang melalui geganti media pelayan. Suara dan video kekal disulitkan hujung ke hujung: geganti tidak pernah memegang kuncinya.",
+      "unsupported": "Ini panggilan besar. Setiap bingkai audio dan video perlu disulitkan pada peranti, dan aplikasi ini tidak dapat melakukannya pada sistem ini. Sertai daripada aplikasi telefon atau komputer lain, atau kemas kini aplikasi.",
+      "outdated": "Perlu kemas kini aplikasi untuk menyertai",
+      "connectFailed": "Tidak dapat bersambung ke geganti media panggilan.",
+      "page": "{{page}} / {{pages}}",
+      "prevPage": "Halaman sebelumnya",
+      "nextPage": "Halaman seterusnya",
+      "speakerView": "Paparan penceramah",
+      "gridView": "Paparan grid"
     }
   },
   "viewOnce": {
@@ -2287,5 +2434,234 @@
     "corrupt": "Fail tidak tiba dengan lengkap dan telah dialih keluar. Minta ia dihantar semula.",
     "speedLimit": "Had kelajuan",
     "speedNone": "Tiada had"
+  },
+  "noteToSelf": {
+    "title": "Nota untuk Diri Sendiri",
+    "hint": "Nota, fail dan mesej suara untuk diri anda, pada semua peranti anda"
+  },
+  "scheduled": {
+    "sendLater": "Hantar kemudian",
+    "inOneHour": "Dalam 1 jam",
+    "tonight": "Malam ini pada {{time}}",
+    "tomorrow": "Esok pada {{time}}",
+    "custom": "Pilih tarikh dan masa",
+    "schedule": "Jadualkan",
+    "bar": "Mesej berjadual ({{count}})",
+    "title": "Mesej berjadual",
+    "deviceOnly": "Disimpan secara tersulit pada peranti ini dan dihantar daripadanya pada masa yang dipilih semasa apl dibuka. Jika apl ditutup pada masa itu, mesej dihantar sebaik sahaja anda membukanya.",
+    "sendNow": "Hantar sekarang",
+    "sendsAt": "Dihantar {{when}}",
+    "failed": "Tidak dihantar: {{error}}",
+    "attachments": "Lampiran: {{count}}",
+    "pastTime": "Pilih masa pada masa hadapan",
+    "scheduledFor": "Dijadualkan untuk {{when}}",
+    "editTitle": "Edit mesej berjadual"
+  },
+  "folders": {
+    "title": "Folder",
+    "hint": "Folder ialah tab dalam senarai sembang anda. Anda boleh ada sehingga {{count}} folder, dan ia disimpan pada semua peranti anda.",
+    "new": "Folder baharu",
+    "edit": "Edit folder",
+    "delete": "Padam folder",
+    "addTo": "Tambah ke folder",
+    "name": "Nama",
+    "namePlaceholder": "Contohnya: Kerja",
+    "emoji": "Emoji folder",
+    "noEmoji": "Tiada emoji",
+    "rules": "Sembang dalam folder ini",
+    "ruleDirect": "Semua sembang peribadi",
+    "ruleGroups": "Semua kumpulan",
+    "ruleUnread": "Hanya sembang belum dibaca",
+    "ruleUnreadHint": "Sembang tanpa mesej belum dibaca disembunyikan",
+    "ruleMuted": "Sertakan sembang diredam",
+    "included": "Sembang ditambah",
+    "excluded": "Sembang dikecualikan",
+    "addChats": "Tambah sembang",
+    "excludeChats": "Kecualikan sembang",
+    "includeTitle": "Sembang untuk ditambah",
+    "excludeTitle": "Sembang untuk dikecualikan",
+    "removeChat": "Alih keluar",
+    "unknownChat": "Sembang tiada pada peranti ini",
+    "noChats": "Tiada sembang",
+    "needName": "Beri nama kepada folder.",
+    "needChats": "Hidupkan satu jenis sembang atau tambah sembang.",
+    "limit": "Anda boleh ada sehingga {{count}} folder.",
+    "moveUp": "Alih ke atas",
+    "moveDown": "Alih ke bawah",
+    "suggested": "Folder dicadangkan",
+    "archivedHint": "Sembang ini diarkibkan: ia akan muncul semula dalam folder selepas anda menyaharkibkannya.",
+    "preset": {
+      "unread": "Belum dibaca",
+      "direct": "Peribadi",
+      "groups": "Kumpulan"
+    },
+    "presetHint": {
+      "unread": "Sembang dengan mesej belum dibaca",
+      "direct": "Sembang seorang-dengan-seorang anda",
+      "groups": "Semua kumpulan anda"
+    }
+  },
+  "calls": {
+    "title": "Panggilan",
+    "all": "Semua",
+    "missed": "Tidak dijawab",
+    "incoming": "Masuk",
+    "outgoing": "Keluar",
+    "declined": "Ditolak",
+    "empty": "Belum ada panggilan",
+    "emptyMissed": "Tiada panggilan tidak dijawab",
+    "start": "Mulakan panggilan",
+    "search": "Cari kenalan",
+    "inProgress": "Sedang berlangsung",
+    "callBack": "Panggil semula",
+    "openChat": "Buka sembang",
+    "delete": "Alih keluar daripada log panggilan",
+    "clear": "Kosongkan log panggilan",
+    "clearBody": "Semua panggilan dialih keluar daripada senarai ini dan daripada sembang anda, pada semua peranti anda.",
+    "missedFrom": "Panggilan tidak dijawab daripada {{name}}",
+    "missedVideoFrom": "Panggilan video tidak dijawab daripada {{name}}",
+    "missedCall": "Panggilan tidak dijawab"
+  },
+  "mediaSettings": {
+    "section": "Media",
+    "quality": "Kualiti foto dan video semasa menghantar",
+    "standard": "Standard",
+    "high": "Tinggi",
+    "qualityHint": "Kualiti tinggi menghantar foto yang lebih tajam dan besar, yang mengambil masa lebih lama untuk dihantar. Lokasi dan butiran foto lain sentiasa dibuang.",
+    "autoDownload": "Muat turun automatik",
+    "autoHint": "Tiada apa-apa dalam permintaan mesej dimuat turun dengan sendirinya.",
+    "photos": "Foto",
+    "videos": "Video",
+    "voice": "Mesej suara",
+    "files": "Fail",
+    "wifi": "Melalui Wi-Fi",
+    "cellular": "Melalui data mudah alih",
+    "hd": "HD",
+    "hdOn": "Kualiti tinggi: hidup",
+    "hdOff": "Kualiti tinggi: mati"
+  },
+  "notifProfiles": {
+    "title": "Profil pemberitahuan",
+    "hint": "Semasa profil dihidupkan, hanya sembang yang anda benarkan boleh memberi pemberitahuan. Hidupkan sendiri atau beri jadual.",
+    "new": "Profil baharu",
+    "edit": "Edit profil",
+    "delete": "Padam profil",
+    "name": "Nama",
+    "namePlaceholder": "Kerja, Tidur…",
+    "emoji": "Emoji",
+    "needName": "Berikan nama kepada profil.",
+    "limit": "Anda boleh ada sehingga {{count}} profil.",
+    "allowed": "Sembang dibenarkan",
+    "allowedHint": "Mesej dan panggilan daripada sembang ini masih akan memberitahu anda.",
+    "addAllowed": "Tambah sembang",
+    "callsEveryone": "Benarkan panggilan daripada semua orang",
+    "callsEveryoneHint": "Panggilan daripada sesiapa sahaja berdering; mesej kekal senyap.",
+    "mentions": "Beritahu untuk @sebutan",
+    "schedule": "Jadual",
+    "scheduleHint": "Hidupkan secara automatik pada masa yang ditetapkan",
+    "start": "Mula",
+    "end": "Tamat",
+    "overnight": "Tamat pada hari berikutnya.",
+    "noDays": "Pilih sekurang-kurangnya satu hari.",
+    "everyDay": "Setiap hari",
+    "allDay": "Sepanjang hari",
+    "on": "Hidup",
+    "off": "Mati",
+    "turnOn": "Hidupkan",
+    "turnOff": "Matikan",
+    "turnOnTitle": "Hidupkan {{name}}",
+    "untilOff": "Sehingga anda matikannya",
+    "untilTime": "Sehingga {{time}}",
+    "choice": {
+      "forever": "Sehingga saya matikannya",
+      "hour": "Selama 1 jam",
+      "schedule": "Sehingga jadual tamat"
+    }
+  },
+  "callLink": {
+    "section": "Pautan panggilan",
+    "create": "Cipta pautan panggilan",
+    "newTitle": "Pautan panggilan baharu",
+    "name": "Nama",
+    "namePlaceholder": "Panggilan pasukan",
+    "approval": "Luluskan peserta baharu",
+    "approvalHint": "Mereka yang membuka pautan menunggu sehingga pentadbir membenarkan mereka masuk.",
+    "expiry": "Pautan sah",
+    "expiryChoice": {
+      "never": "Tanpa tarikh tamat",
+      "1h": "Selama 1 jam",
+      "1d": "Selama 1 hari",
+      "7d": "Selama 7 hari",
+      "30d": "Selama 30 hari"
+    },
+    "expiresAt": "Sah sehingga {{time}}",
+    "expired": "Tamat tempoh",
+    "hint": "Sesiapa yang ada pautan boleh menyertai panggilan, sekarang atau kemudian. Sehingga {{max}} peranti serentak.",
+    "share": "Kongsi pautan",
+    "settings": "Tetapan pautan panggilan",
+    "delete": "Padam pautan panggilan",
+    "deleteBody": "Pautan berhenti berfungsi untuk semua orang dan pautan panggilan keluar daripada senarai anda.",
+    "leaveBody": "Pautan panggilan keluar daripada senarai anda. Anda hanya boleh kembali dengan pautannya.",
+    "resetBody": "Pautan semasa berhenti berfungsi. Mereka yang anda tolak boleh meminta semula dengan yang baharu.",
+    "linkOff": "Pautan dimatikan",
+    "turnOn": "Cipta pautan baharu",
+    "notAdmin": "Hanya pentadbir melihat dan berkongsi pautan.",
+    "inCall": "Dalam panggilan: {{count}}",
+    "waitingCount": "Menunggu untuk masuk: {{count}}"
+  },
+  "preJoin": {
+    "title": "Sertai panggilan",
+    "cameraOff": "Kamera anda dimatikan",
+    "nobody": "Belum ada sesiapa dalam panggilan",
+    "inCall": "Dalam panggilan: {{names}}",
+    "inCallMore": "Dalam panggilan: {{names}} +{{count}}",
+    "full": "Panggilan penuh",
+    "waiting": "Menunggu pentadbir membenarkan anda masuk…",
+    "denied": "Pentadbir tidak membenarkan anda masuk.",
+    "start": "Mulakan panggilan"
+  },
+  "lobby": {
+    "wants": "{{name}} mahu menyertai",
+    "many": "Mahu menyertai: {{count}}",
+    "show": "Tunjukkan",
+    "hide": "Sembunyikan",
+    "approve": "Luluskan",
+    "deny": "Tolak",
+    "approveAll": "Luluskan semua",
+    "denyAll": "Tolak semua"
+  },
+  "backups": {
+    "title": "Sandaran ke folder",
+    "hint": "Salinan tersulit sembang, kenalan, kumpulan dan tetapan anda, disimpan dalam folder pilihan anda. Hanya akaun anda boleh membukanya: pulihkan apabila log masuk pada pemasangan baharu.",
+    "noFolder": "Tiada folder dipilih",
+    "chooseFolder": "Pilih folder",
+    "iosFolder": "Disimpan dalam app Fail, dalam folder Backups app ini.",
+    "now": "Sandarkan sekarang",
+    "running": "Menyandarkan… {{percent}}%",
+    "done": "Sandaran disimpan: {{messages}} mesej, {{media}} fail media.",
+    "last": "Sandaran terakhir: {{date}} ({{size}})",
+    "never": "Belum ada sandaran.",
+    "failed": "Sandaran terakhir gagal: {{error}}",
+    "auto": "Sandaran automatik",
+    "auto_off": "Mati",
+    "auto_daily": "Harian",
+    "auto_weekly": "Mingguan",
+    "keep": "Sandaran yang disimpan",
+    "media": "Sertakan foto dan fail",
+    "mediaHint": "Sandaran menjadi lebih besar. Mesej hilang dan lihat sekali tidak pernah disandarkan.",
+    "purge": "Padam dengan kata laluan kecemasan",
+    "purgeHint": "Kata laluan kecemasan turut memadam sandaran akaun ini dalam folder.",
+    "temporary": "Tiada sandaran semasa mod sementara dihidupkan.",
+    "restore": "Pulihkan daripada fail sandaran",
+    "restoreHint": "Mengembalikan sembang daripada sandaran yang dibuat akaun ini. Yang sudah ada dikekalkan, dan peranti ini menyimpan kunci keselamatannya sendiri.",
+    "restoreOffer": "Pulihkan sembang daripada sandaran?",
+    "restoreConfirm": "Pulihkan sandaran bertarikh {{date}}?",
+    "restoring": "Memulihkan… {{percent}}%",
+    "restored": "{{messages}} mesej dan {{media}} fail media dipulihkan.",
+    "skip": "Bukan sekarang",
+    "errWrongAccount": "Sandaran ini milik akaun lain.",
+    "errCorrupt": "Fail sandaran rosak atau telah diubah. Tiada apa-apa dipulihkan.",
+    "errNotBackup": "Ini bukan fail sandaran.",
+    "errFolder": "Folder sandaran tidak boleh digunakan. Pilih yang lain."
   }
 }

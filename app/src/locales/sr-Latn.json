@@ -59,7 +59,8 @@
     "not_supported": "Ovo još nije dostupno u ovoj verziji.",
     "invalid": "Proverite šta ste uneli i pokušajte ponovo.",
     "keystore_unavailable": "Lozinka ne može da se zapamti: ovaj sistem nema uslugu za bezbedno čuvanje ključeva. Ništa nije sačuvano.",
-    "key_mismatch": "Bezbednosni ključ se ne poklapa sa onim koji server daje za ovaj nalog, pa kontakt nije dodat. Zamolite osobu da vam lično pokaže svoj kod."
+    "key_mismatch": "Bezbednosni ključ se ne poklapa sa onim koji server daje za ovaj nalog, pa kontakt nije dodat. Zamolite osobu da vam lično pokaže svoj kod.",
+    "call_link_ended": "Ovaj link za poziv više ne radi."
   },
   "connection": {
     "connecting": "Povezivanje…",
@@ -150,7 +151,11 @@
     "screenshotNoticesOn": "{{actor}} je uključio/la obaveštenja o snimcima ekrana",
     "screenshotNoticesOnYou": "Uključili ste obaveštenja o snimcima ekrana",
     "screenshotNoticesOff": "{{actor}} je isključio/la obaveštenja o snimcima ekrana",
-    "screenshotNoticesOffYou": "Isključili ste obaveštenja o snimcima ekrana"
+    "screenshotNoticesOffYou": "Isključili ste obaveštenja o snimcima ekrana",
+    "messagePinned": "{{actor}} je zakačio/la poruku",
+    "messagePinnedYou": "Zakačili ste poruku",
+    "groupEnded": "{{actor}} je završio/la grupu",
+    "groupEndedYou": "Završili ste grupu"
   },
   "disappearing": {
     "title": "Nestajuće poruke",
@@ -323,7 +328,8 @@
       "unread": "Nema nepročitanih ćaskanja",
       "groups": "Još niste ni u jednoj grupi",
       "archived": "Nema arhiviranih ćaskanja",
-      "requests": "Nema zahteva za poruke"
+      "requests": "Nema zahteva za poruke",
+      "folder": "Nema ćaskanja u ovoj fascikli"
     }
   },
   "chat": {
@@ -402,7 +408,22 @@
       "left": "Ne možete da šaljete poruke ovoj grupi jer više niste član.",
       "admins": "Samo administratori mogu da šalju poruke ovoj grupi."
     },
-    "searchIn": "Pretraži u ćaskanju"
+    "searchIn": "Pretraži u ćaskanju",
+    "exceptions": {
+      "title": "Izuzeci za obaveštenja",
+      "hint": "Ovo ćaskanje je utišano. I dalje možete dobijati obaveštenja za:",
+      "mentions": "Obaveštavaj me za @pominjanja",
+      "replies": "Obaveštavaj za odgovore na moje poruke",
+      "calls": "Zvoni za pozive"
+    },
+    "incognito": {
+      "turnOn": "Čitaj bez potvrda o čitanju",
+      "turnOff": "Isključi",
+      "menuOff": "Prestani da čitaš bez potvrda o čitanju",
+      "peek": "Zaviri",
+      "banner": "Čitanje bez potvrda o čitanju",
+      "bannerHint": "Potvrde o čitanju se ne šalju, a ćaskanje ostaje nepročitano na vašim drugim uređajima dok ovo ne isključite ili ne odgovorite."
+    }
   },
   "composer": {
     "placeholder": "Napišite poruku",
@@ -496,7 +517,15 @@
     "maskMasked": "Anonimizovano",
     "fxSection": "Glasovni efekti",
     "fxTry": "Poslušajte efekte na svom glasu",
-    "fxTryHint": "Snimite 5 sekundi, pa poslušajte svaki efekat. Uzorak se ne šalje i ne čuva. Efekte birate pomoću ✨ dok snimate glasovnu poruku ili tokom poziva."
+    "fxTryHint": "Snimite 5 sekundi, pa poslušajte svaki efekat. Uzorak se ne šalje i ne čuva. Efekte birate pomoću ✨ dok snimate glasovnu poruku ili tokom poziva.",
+    "pauseRecording": "Pauziraj snimanje",
+    "resumeRecording": "Nastavi snimanje",
+    "paused": "Pauzirano",
+    "review": "Zaustavi i preslušaj",
+    "discard": "Izbriši snimak",
+    "draft": "Snimljena glasovna poruka, još nije poslata",
+    "slideToLock": "Prevucite nagore za zaključavanje",
+    "slideToCancel": "Prevucite levo za otkazivanje"
   },
   "message": {
     "deleted": "Ova poruka je izbrisana",
@@ -552,7 +581,16 @@
     "accountGone": "Ovaj nalog više ne postoji. Poruka ne može da se isporuči.",
     "deletedByAdmin": "Izbrisao administrator ({{name}})",
     "deletedByYouAsAdmin": "Izbrisali ste ovu poruku kao administrator",
-    "adminDeleteHint": "Kao administrator, tuđe poruke brišete za sve članove. Članovi sa starijom verzijom aplikacije možda će ih i dalje videti."
+    "adminDeleteHint": "Kao administrator, tuđe poruke brišete za sve članove. Članovi sa starijom verzijom aplikacije možda će ih i dalje videti.",
+    "showSpoiler": "Prikaži skriveni tekst",
+    "replyPrivately": "Odgovori privatno",
+    "privateReplyYours": "Odgovor na tvoju poruku u grupi {{group}}",
+    "privateReplyTo": "Privatni odgovor na poruku u grupi {{group}}",
+    "backfillTitle": "Više nije na serveru",
+    "backfillBody": "Ova datoteka više ne može da se preuzme sa servera. Drugi vaš uređaj koji je još ima može da je ponovo pošalje, šifrovano s kraja na kraj.",
+    "backfillAsk": "Zatraži od mojih drugih uređaja",
+    "backfillRequested": "Vaši drugi uređaji su upitani…",
+    "backfillUnavailable": "Nijedan od vaših drugih uređaja nema ovu datoteku."
   },
   "lightbox": {
     "zoomIn": "Uvećaj",
@@ -702,7 +740,25 @@
       "title": "Napustiti „{{name}}”?",
       "body": "Više nećete primati poruke iz ove grupe. Istorija ćaskanja ostaje na ovom uređaju.",
       "confirm": "Napusti grupu"
-    }
+    },
+    "label": {
+      "set": "Postavi oznaku",
+      "title": "Oznaka člana",
+      "hint": "Emodži i nekoliko reči pored imena u ovoj grupi.",
+      "remove": "Ukloni oznaku"
+    },
+    "labelsAdminsOnly": "Samo administratori postavljaju oznake",
+    "labelsAdminsOnlyHint": "Inače svaki član postavlja svoju oznaku.",
+    "end": {
+      "action": "Završi grupu",
+      "hint": "Niko više neće moći da šalje poruke. Ovo se ne može opozvati.",
+      "title": "Završiti ovu grupu?",
+      "body": "Niko više neće moći da šalje poruke u „{{group}}”, a link za pozivnicu prestaje da radi. Članovi i dalje mogu da je čitaju i obrišu. Ovo se ne može opozvati."
+    },
+    "removeDeleteMessages": "Obriši i njegove poruke",
+    "removeDeleteMessagesHint": "Sve što je {{name}} poslao/la u ovu grupu briše se za sve.",
+    "endedBy": "Ovu grupu je završio/la {{name}}",
+    "endedByYou": "Završili ste ovu grupu"
   },
   "info": {
     "media": "Mediji i dokumenti",
@@ -1043,8 +1099,13 @@
       "title": "Pozivi",
       "allow": "Dozvoli pozive",
       "allowHint": "Glasovni i video pozivi, uključujući grupne. Kada je isključeno, pozivi ne zvone ni na jednom vašem uređaju, a pozivaoci vide da ne primate pozive.",
-      "relayOnly": "Pozivi samo preko servera {{appName}} (skriva vašu IP adresu)",
-      "relayOnlyHint": "Direktni pozivi su brži, ali uređaj druge osobe može da sazna vašu IP adresu. Prosleđeni pozivi je skrivaju, ali kvalitet može biti malo slabiji."
+      "relayOnly": "Uvek prenosi pozive preko releja (svi kontakti)",
+      "relayOnlyHint": "Direktni pozivi su brži, ali uređaj druge osobe može da sazna vašu IP adresu. Prosleđeni pozivi je skrivaju, ali kvalitet može biti malo slabiji.",
+      "lowData": "Koristi manje podataka za pozive",
+      "lowData_always": "Uvek",
+      "lowData_mobile": "Na mobilnim podacima",
+      "lowData_never": "Nikad",
+      "lowDataHint": "Smanjuje kvalitet poziva radi uštede podataka. „Na mobilnim podacima” štedi samo dok telefon nije na Wi-Fi mreži; računari tada koriste normalan kvalitet. Važi na svim tvojim uređajima."
     },
     "bots": {
       "title": "Botovi",
@@ -1162,7 +1223,8 @@
       "declinedByYou": "Odbili ste glasovni poziv",
       "busy": "Zauzeto",
       "failed": "Poziv nije mogao da se uspostavi",
-      "notAccepted": "Pozivi se ne primaju"
+      "notAccepted": "Pozivi se ne primaju",
+      "dropped": "Poziv je prekinut · {{duration}}"
     },
     "videoTitle": "Video poziv",
     "incomingVideo": "Dolazni video poziv…",
@@ -1190,6 +1252,8 @@
     "shareScreen": "Deli ekran",
     "stopSharing": "Zaustavi deljenje",
     "askScreen": "Zatraži ekran",
+    "pip": "Slika u slici",
+    "pipExit": "Izađi iz slike u slici",
     "askedScreen": "Zatražili ste od: {{name}} da podeli ekran…",
     "screenRequest": "{{name}} traži da vidi vaš ekran",
     "screenRequestShare": "Deli",
@@ -1203,7 +1267,8 @@
       "weak": "Slaba veza",
       "mine": "Vaša veza je slaba: glas može da se prekida",
       "peer": "Veza osobe {{name}} izgleda slaba",
-      "cameraStopped": "Kamera je automatski isključena da bi glas ostao jasan (slaba veza). Možete ponovo da je uključite."
+      "cameraStopped": "Kamera je automatski isključena da bi glas ostao jasan (slaba veza). Možete ponovo da je uključite.",
+      "videoReduced": "Slab protok — kvalitet videa smanjen"
     },
     "feedback": {
       "title": "Ocenite kvalitet poziva",
@@ -1222,7 +1287,57 @@
         "blurry": "Slika nije bila jasna",
         "dropped": "Poziv se sam prekinuo",
         "slow": "Sporo povezivanje"
-      }
+      },
+      "includeStats": "Uključi tehničku statistiku poziva",
+      "includeStatsHint": "Samo podaci o vezi (kašnjenje, izgubljeni paketi, kodek). Bez imena, brojeva telefona i IP adresa."
+    },
+    "reactions": "Reakcije",
+    "moreEmoji": "Još emodžija",
+    "devices": {
+      "button": "Uređaji",
+      "microphone": "Mikrofon",
+      "camera": "Kamera",
+      "speaker": "Zvučnik",
+      "default": "Podrazumevano (sistem)",
+      "micN": "Mikrofon {{n}}",
+      "cameraN": "Kamera {{n}}",
+      "speakerN": "Zvučnik {{n}}",
+      "switchCamera": "Promeni kameru",
+      "fallback": "Izabrani uređaj nije dostupan. Koristi se podrazumevani.",
+      "micGone": "Mikrofon je isključen. Koristi se podrazumevani mikrofon.",
+      "cameraGone": "Kamera je isključena. Koristi se podrazumevana kamera.",
+      "speakerGone": "Zvučnik je isključen. Koristi se podrazumevani zvučnik.",
+      "notConnected": "Sačuvan uređaj (nije povezan)",
+      "namesHint": "Nazivi uređaja se pojavljuju kada dozvolite pristup mikrofonu ili kameri, na primer kada ih isprobate ispod.",
+      "testMic": "Isprobaj mikrofon",
+      "stopTest": "Zaustavi test",
+      "micLevel": "Nivo mikrofona",
+      "previewCamera": "Pregled kamere",
+      "stopPreview": "Zaustavi pregled",
+      "testSpeaker": "Pusti probni zvuk",
+      "speakerSystem": "Pozivi koriste zvučnik izabran u podešavanjima zvuka sistema."
+    },
+    "reconnecting": "Ponovno povezivanje…",
+    "switchedToMobile": "Prebačeno na mobilne podatke",
+    "stats": {
+      "title": "Statistika poziva",
+      "none": "Nema poziva na ovom uređaju otkako je aplikacija otvorena.",
+      "hint": "Iz vašeg poslednjeg poziva na ovom uređaju. Samo u memoriji, nikada se ne čuva.",
+      "duration": "Trajanje",
+      "rtt": "Vreme odziva (medijana / 90%)",
+      "jitter": "Džiter (medijana / 90%)",
+      "loss": "Gubitak paketa (medijana / 90%)",
+      "freezes": "Zamrzavanja slike",
+      "relayed": "Preko releja",
+      "yes": "Da",
+      "no": "Ne",
+      "codecs": "Kodeci",
+      "end": "Kako se završio",
+      "end_local": "Vi ste prekinuli",
+      "end_remote": "Druga osoba je prekinula",
+      "end_dropped": "Veza je izgubljena",
+      "end_failed": "Povezivanje nije uspelo",
+      "videoAdapt": "Smanjen kvalitet videa"
     }
   },
   "kt": {
@@ -1421,18 +1536,20 @@
     "bold": "Podebljano",
     "italic": "Kurziv",
     "strike": "Precrtano",
-    "mono": "Fiksna širina"
+    "mono": "Fiksna širina",
+    "spoiler": "Spojler"
   },
   "pin": {
     "action": "Zakači",
     "unpin": "Otkači",
     "pinned": "Zakačeno",
     "title": "Koliko dugo da bude zakačeno?",
-    "hint": "Zakačene poruke ostaju samo na ovom uređaju. Ćaskanje može da ih ima najviše 3; kačenje nove zamenjuje najstariju.",
+    "hint": "Svi u ovom razgovoru vide zakačene poruke. Razgovor može imati najviše 3; kačenje još jedne zamenjuje najstariju.",
     "confirm": "Zakači",
     "h24": "24 sata",
     "d7": "7 dana",
     "d30": "30 dana",
+    "forever": "Dok je ne otkačim",
     "bar": "Zakačena poruka",
     "barCount": "Zakačena poruka {{index}} od {{count}}"
   },
@@ -1442,7 +1559,7 @@
     "starred": "Sa zvezdicom",
     "title": "Poruke sa zvezdicom",
     "empty": "Nema poruka sa zvezdicom",
-    "emptyHint": "Označite poruku zvezdicom da biste je pronašli ovde. Zvezdice ostaju samo na ovom uređaju i ističu posle 7 dana."
+    "emptyHint": "Označite poruku zvezdicom da biste je pronašli ovde. Zvezdice su privatne: vide ih samo vaši uređaji."
   },
   "invite": {
     "publicTitle": "Javna grupa",
@@ -1535,6 +1652,36 @@
       "joined": "Grupni poziv · {{duration}}",
       "startedByYou": "Započeli ste grupni poziv",
       "missed": "{{actor}} je započeo/la grupni poziv"
+    },
+    "raiseHand": "Podigni ruku",
+    "lowerHand": "Spusti ruku",
+    "handRaised": "{{name}} je podigao/la ruku",
+    "raisedHands": "Podignute ruke ({{count}})",
+    "lowerHandAsk": "Govorite. Spustiti ruku?",
+    "layoutGrid": "Mreža",
+    "layoutSpeaker": "Govornik",
+    "pin": "Zakači",
+    "unpin": "Otkači",
+    "askMute": "Zatraži isključivanje mikrofona",
+    "mutedBy": "{{name}} vam je isključio/la mikrofon",
+    "removeFromCall": "Ukloni iz poziva",
+    "removeConfirm": "Ukloniti {{name}} iz ovog poziva? Neće moći ponovo da mu se pridruži.",
+    "removedBy": "{{name}} vas je uklonio/la iz poziva",
+    "removed": "{{name}} je uklonjen/a iz poziva",
+    "removedBanner": "Uklonjeni ste iz ovog poziva",
+    "autoMuted": "U pozivu je mnogo ljudi, pa ste se pridružili sa isključenim mikrofonom.",
+    "large": {
+      "start": "Veliki grupni poziv",
+      "badge": "Veliki poziv",
+      "hint": "Do {{max}} osoba preko medijskog releja servera. Glas i video ostaju šifrovani s kraja na kraj: relej nikada nema ključeve.",
+      "unsupported": "Ovo je veliki poziv. Zahteva da se svaki audio i video kadar šifruje na uređaju, što ova aplikacija ne može na ovom sistemu. Pridružite se iz aplikacije za telefon ili sa drugog računara, ili ažurirajte aplikaciju.",
+      "outdated": "Potrebno je ažuriranje aplikacije za učešće",
+      "connectFailed": "Povezivanje sa medijskim relejem poziva nije uspelo.",
+      "page": "{{page}} / {{pages}}",
+      "prevPage": "Prethodna stranica",
+      "nextPage": "Sledeća stranica",
+      "speakerView": "Prikaz govornika",
+      "gridView": "Prikaz mreže"
     }
   },
   "viewOnce": {
@@ -2345,5 +2492,234 @@
     "corrupt": "Fajl nije stigao ceo i uklonjen je. Zatražite da se ponovo pošalje.",
     "speedLimit": "Ograničenje brzine",
     "speedNone": "Bez ograničenja"
+  },
+  "noteToSelf": {
+    "title": "Beleška za sebe",
+    "hint": "Beleške, fajlovi i glasovne poruke za sebe, na svim vašim uređajima"
+  },
+  "scheduled": {
+    "sendLater": "Pošalji kasnije",
+    "inOneHour": "Za 1 sat",
+    "tonight": "Večeras u {{time}}",
+    "tomorrow": "Sutra u {{time}}",
+    "custom": "Izaberi datum i vreme",
+    "schedule": "Zakaži",
+    "bar": "Zakazane poruke ({{count}})",
+    "title": "Zakazane poruke",
+    "deviceOnly": "Čuvaju se šifrovane na ovom uređaju i šalju sa njega u izabrano vreme dok je aplikacija otvorena. Ako je aplikacija tada zatvorena, poruka odlazi čim je otvorite.",
+    "sendNow": "Pošalji sada",
+    "sendsAt": "Šalje se {{when}}",
+    "failed": "Nije poslato: {{error}}",
+    "attachments": "Prilozi: {{count}}",
+    "pastTime": "Izaberite vreme u budućnosti",
+    "scheduledFor": "Zakazano za {{when}}",
+    "editTitle": "Izmeni zakazanu poruku"
+  },
+  "folders": {
+    "title": "Fascikle",
+    "hint": "Fascikle su kartice u listi ćaskanja. Možete imati najviše {{count}}, a čuvaju se na svim vašim uređajima.",
+    "new": "Nova fascikla",
+    "edit": "Izmeni fasciklu",
+    "delete": "Izbriši fasciklu",
+    "addTo": "Dodaj u fasciklu",
+    "name": "Naziv",
+    "namePlaceholder": "Na primer: Posao",
+    "emoji": "Emodži fascikle",
+    "noEmoji": "Bez emodžija",
+    "rules": "Ćaskanja u ovoj fascikli",
+    "ruleDirect": "Sva direktna ćaskanja",
+    "ruleGroups": "Sve grupe",
+    "ruleUnread": "Samo nepročitana ćaskanja",
+    "ruleUnreadHint": "Ćaskanja bez nepročitanih poruka su skrivena",
+    "ruleMuted": "Uključi ćaskanja sa isključenim obaveštenjima",
+    "included": "Dodata ćaskanja",
+    "excluded": "Izostavljena ćaskanja",
+    "addChats": "Dodaj ćaskanja",
+    "excludeChats": "Izostavi ćaskanja",
+    "includeTitle": "Ćaskanja za dodavanje",
+    "excludeTitle": "Ćaskanja za izostavljanje",
+    "removeChat": "Ukloni",
+    "unknownChat": "Ćaskanje nije na ovom uređaju",
+    "noChats": "Nema ćaskanja",
+    "needName": "Dajte fascikli naziv.",
+    "needChats": "Uključite vrstu ćaskanja ili dodajte ćaskanja.",
+    "limit": "Možete imati najviše {{count}} fascikli.",
+    "moveUp": "Pomeri nagore",
+    "moveDown": "Pomeri nadole",
+    "suggested": "Predložene fascikle",
+    "archivedHint": "Ovo ćaskanje je arhivirano: ponovo će se prikazati u fasciklama kada ga vratite iz arhive.",
+    "preset": {
+      "unread": "Nepročitano",
+      "direct": "Direktna",
+      "groups": "Grupe"
+    },
+    "presetHint": {
+      "unread": "Ćaskanja sa nepročitanim porukama",
+      "direct": "Vaša ćaskanja jedan na jedan",
+      "groups": "Sve vaše grupe"
+    }
+  },
+  "calls": {
+    "title": "Pozivi",
+    "all": "Svi",
+    "missed": "Propušteni",
+    "incoming": "Dolazni",
+    "outgoing": "Odlazni",
+    "declined": "Odbijen",
+    "empty": "Još nema poziva",
+    "emptyMissed": "Nema propuštenih poziva",
+    "start": "Započni poziv",
+    "search": "Pretraži kontakte",
+    "inProgress": "U toku",
+    "callBack": "Uzvrati poziv",
+    "openChat": "Otvori razgovor",
+    "delete": "Ukloni iz liste poziva",
+    "clear": "Obriši listu poziva",
+    "clearBody": "Svi pozivi se uklanjaju sa ove liste i iz tvojih razgovora, na svim tvojim uređajima.",
+    "missedFrom": "Propušten poziv od {{name}}",
+    "missedVideoFrom": "Propušten video poziv od {{name}}",
+    "missedCall": "Propušten poziv"
+  },
+  "mediaSettings": {
+    "section": "Mediji",
+    "quality": "Kvalitet slanja fotografija i video zapisa",
+    "standard": "Standardni",
+    "high": "Visoki",
+    "qualityHint": "Visoki kvalitet šalje oštrije i veće fotografije kojima slanje traje duže. Lokacija i ostali podaci fotografije se uvek uklanjaju.",
+    "autoDownload": "Automatsko preuzimanje",
+    "autoHint": "Ništa iz zahteva za poruke se ne preuzima samo.",
+    "photos": "Fotografije",
+    "videos": "Video zapisi",
+    "voice": "Glasovne poruke",
+    "files": "Datoteke",
+    "wifi": "Na Wi-Fi mreži",
+    "cellular": "Na mobilnim podacima",
+    "hd": "HD",
+    "hdOn": "Visoki kvalitet: uključen",
+    "hdOff": "Visoki kvalitet: isključen"
+  },
+  "notifProfiles": {
+    "title": "Profili obaveštenja",
+    "hint": "Dok je profil uključen, obaveštavati vas mogu samo ćaskanja koja dozvolite. Uključite ga sami ili mu podesite raspored.",
+    "new": "Novi profil",
+    "edit": "Izmeni profil",
+    "delete": "Obriši profil",
+    "name": "Naziv",
+    "namePlaceholder": "Posao, Spavanje…",
+    "emoji": "Emodži",
+    "needName": "Dajte profilu naziv.",
+    "limit": "Možete imati najviše {{count}} profila.",
+    "allowed": "Dozvoljena ćaskanja",
+    "allowedHint": "Poruke i pozivi iz ovih ćaskanja i dalje će vas obaveštavati.",
+    "addAllowed": "Dodaj ćaskanja",
+    "callsEveryone": "Dozvoli pozive od svih",
+    "callsEveryoneHint": "Pozivi zvone od bilo koga; poruke ostaju tihe.",
+    "mentions": "Obaveštavaj za @pominjanja",
+    "schedule": "Raspored",
+    "scheduleHint": "Automatski uključi u zadato vreme",
+    "start": "Početak",
+    "end": "Kraj",
+    "overnight": "Završava se sledećeg dana.",
+    "noDays": "Izaberite bar jedan dan.",
+    "everyDay": "Svaki dan",
+    "allDay": "Ceo dan",
+    "on": "Uključeno",
+    "off": "Isključeno",
+    "turnOn": "Uključi",
+    "turnOff": "Isključi",
+    "turnOnTitle": "Uključi profil {{name}}",
+    "untilOff": "Dok ga ne isključite",
+    "untilTime": "Do {{time}}",
+    "choice": {
+      "forever": "Dok ga ne isključim",
+      "hour": "1 sat",
+      "schedule": "Dok se raspored ne završi"
+    }
+  },
+  "callLink": {
+    "section": "Linkovi za pozive",
+    "create": "Napravi link za poziv",
+    "newTitle": "Novi link za poziv",
+    "name": "Naziv",
+    "namePlaceholder": "Timski poziv",
+    "approval": "Odobravaj nove učesnike",
+    "approvalHint": "Ko otvori link, čeka dok ga administrator ne pusti unutra.",
+    "expiry": "Link važi",
+    "expiryChoice": {
+      "never": "Bez datuma završetka",
+      "1h": "1 sat",
+      "1d": "1 dan",
+      "7d": "7 dana",
+      "30d": "30 dana"
+    },
+    "expiresAt": "Važi do {{time}}",
+    "expired": "Istekao",
+    "hint": "Svako ko ima link može da se pridruži pozivu, sada ili kasnije. Najviše {{max}} uređaja odjednom.",
+    "share": "Podeli link",
+    "settings": "Podešavanja linka za poziv",
+    "delete": "Izbriši link za poziv",
+    "deleteBody": "Link prestaje da radi za sve, a link za poziv nestaje sa tvoje liste.",
+    "leaveBody": "Link za poziv nestaje sa tvoje liste. Vratiti se možeš samo pomoću njegovog linka.",
+    "resetBody": "Trenutni link prestaje da radi. Odbijeni mogu ponovo da zatraže pomoću novog.",
+    "linkOff": "Link je isključen",
+    "turnOn": "Napravi novi link",
+    "notAdmin": "Samo administratori vide i dele link.",
+    "inCall": "U pozivu: {{count}}",
+    "waitingCount": "Čeka ulaz: {{count}}"
+  },
+  "preJoin": {
+    "title": "Pridruži se pozivu",
+    "cameraOff": "Tvoja kamera je isključena",
+    "nobody": "U pozivu još nema nikoga",
+    "inCall": "U pozivu: {{names}}",
+    "inCallMore": "U pozivu: {{names}} +{{count}}",
+    "full": "Poziv je pun",
+    "waiting": "Čekaš da te administrator pusti unutra…",
+    "denied": "Administrator te nije pustio unutra.",
+    "start": "Započni poziv"
+  },
+  "lobby": {
+    "wants": "{{name}} želi da se pridruži",
+    "many": "Žele da se pridruže: {{count}}",
+    "show": "Prikaži",
+    "hide": "Sakrij",
+    "approve": "Odobri",
+    "deny": "Odbij",
+    "approveAll": "Odobri sve",
+    "denyAll": "Odbij sve"
+  },
+  "backups": {
+    "title": "Rezervne kopije u fasciklu",
+    "hint": "Šifrovana kopija vaših razgovora, kontakata, grupa i podešavanja sačuvana u fascikli koju izaberete. Otvoriti je može samo vaš nalog: vratite je kad se prijavite na novoj instalaciji.",
+    "noFolder": "Fascikla nije izabrana",
+    "chooseFolder": "Izaberi fasciklu",
+    "iosFolder": "Čuvaju se u aplikaciji Datoteke, u fascikli Backups ove aplikacije.",
+    "now": "Napravi kopiju sada",
+    "running": "Pravljenje kopije… {{percent}}%",
+    "done": "Kopija sačuvana: {{messages}} poruka, {{media}} medijskih datoteka.",
+    "last": "Poslednja kopija: {{date}} ({{size}})",
+    "never": "Još nema kopija.",
+    "failed": "Poslednja kopija nije uspela: {{error}}",
+    "auto": "Automatske kopije",
+    "auto_off": "Isključeno",
+    "auto_daily": "Dnevno",
+    "auto_weekly": "Nedeljno",
+    "keep": "Broj čuvanih kopija",
+    "media": "Uključi fotografije i datoteke",
+    "mediaHint": "Kopija postaje veća. Nestajuće poruke i poruke za jedno gledanje se nikad ne kopiraju.",
+    "purge": "Obriši lozinkom za hitne slučajeve",
+    "purgeHint": "Lozinka za hitne slučajeve briše i kopije ovog naloga u fascikli.",
+    "temporary": "Dok je privremeni režim uključen, kopije se ne prave.",
+    "restore": "Vrati iz datoteke kopije",
+    "restoreHint": "Vraća razgovore iz kopije koju je napravio ovaj nalog. Ono što je već ovde ostaje, a uređaj zadržava sopstvene bezbednosne ključeve.",
+    "restoreOffer": "Vratiti razgovore iz kopije?",
+    "restoreConfirm": "Vratiti kopiju od {{date}}?",
+    "restoring": "Vraćanje… {{percent}}%",
+    "restored": "Vraćeno {{messages}} poruka i {{media}} medijskih datoteka.",
+    "skip": "Ne sada",
+    "errWrongAccount": "Ova kopija pripada drugom nalogu.",
+    "errCorrupt": "Datoteka kopije je oštećena ili izmenjena. Ništa nije vraćeno.",
+    "errNotBackup": "Ovo nije datoteka rezervne kopije.",
+    "errFolder": "Fascikla za kopije ne može da se koristi. Izaberite drugu."
   }
 }

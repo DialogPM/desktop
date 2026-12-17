@@ -1,0 +1,70 @@
+/* The Calls tab (CallsPane.tsx). */
+
+.call-log {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.call-log-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-right: calc(var(--row-mx) + 6px);
+}
+
+.call-log-item > .row {
+  flex: 1;
+  min-width: 0;
+  margin-right: 0;
+}
+
+.call-log-item .row-static {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 10px calc(var(--row-mx) + var(--row-px));
+  min-height: 60px;
+}
+
+.call-log-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.call-log-sub {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.call-log-dir {
+  display: flex;
+  color: var(--accent-text);
+}
+
+.call-log-item[data-missed="true"] .call-log-dir,
+.call-log-item[data-missed="true"] .row-title {
+  color: var(--danger);
+}
+
+.call-log-item[data-unseen="true"] .row-title {
+  font-weight: 700;
+}
+
+.call-log-time {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.call-log-actions {
+  display: flex;
+  gap: 2px;
+  flex-shrink: 0;
+}

@@ -12,6 +12,13 @@ use crate::error::{CoreError, ErrorCode, Result};
 
 /// Largest JSON response body accepted from the server (attachments stream separately).
 const MAX_RESPONSE_BYTES: usize = 16 << 20;
+/// The media server's answer to a join (an SDP answer in JSON) is read up to this size.
+const SFU_JOIN_MAX_BYTES: usize = 256 * 1024;
+
+/// Whether `more` bytes still fit after `have` under `cap` (bodies read piece by piece).
+fn fits_cap(have: usize, more: usize, cap: usize) -> bool {
+    have.checked_add(more).is_some_and(|n| n <= cap)
+}
 
 #[derive(Clone)]
 pub struct ApiClient {
@@ -97,6 +104,10 @@ pub struct ServerInfoDto {
     pub phone_verification_enabled: bool,
     pub max_attachment_bytes: i64,
     pub max_devices: i64,
+    /// The operator's setting: calls with people who are not our contacts go through the TURN
+    /// relay only (engine/call_settings.rs). Absent on older servers: off.
+    #[serde(default)]
+    pub calls_relay_strangers: bool,
     /// Public key that signs the sender certificates of sealed messages.
     #[serde(default)]
     pub sealed_sender_trust_root: Option<String>,
@@ -583,6 +594,36 @@ impl ApiClient {
         self.get("/v1/info").await
     }
 
+    /// Joins a large call at the media server (`POST {sfu}/v1/join`, server-sfu/src/server.rs):
+    /// anonymous (the admission token is in the body; our account token never goes there), at
+    /// most 256 KiB back. The HTTP status and the media server's error code on failure.
+    pub async fn sfu_join(&self, sfu_url: &str, body: &Value) -> std::result::Result<Value, (u16, String)> {
+        use futures_util::StreamExt;
+        let url = format!("{}/v1/join", sfu_url.trim_end_matches('/'));
+        let resp = self.tiles_http.post(url).json(body).send().await.map_err(|e| (0, format!("network: {e}")))?;
+        let status = resp.status().as_u16();
+        // Read with the cap: the body is never held whole before it is measured (the media
+        // server is another machine than our server, and may be anyone's).
+        if resp.content_length().is_some_and(|n| n > SFU_JOIN_MAX_BYTES as u64) {
+            return Err((status, "too_large".into()));
+        }
+        let mut stream = resp.bytes_stream();
+        let mut bytes = Vec::new();
+        while let Some(chunk) = stream.next().await {
+            let chunk = chunk.map_err(|e| (status, format!("network: {e}")))?;
+            if !fits_cap(bytes.len(), chunk.len(), SFU_JOIN_MAX_BYTES) {
+                return Err((status, "too_large".into()));
+            }
+            bytes.extend_from_slice(&chunk);
+        }
+        let v: Value = serde_json::from_slice(&bytes).unwrap_or(Value::Null);
+        if !(200..300).contains(&status) {
+            let code = v.get("error").and_then(Value::as_str).unwrap_or("unavailable").chars().take(32).collect();
+            return Err((status, code));
+        }
+        Ok(v)
+    }
+
     /// One map tile (PNG) through the server's tile cache (engine/maps.rs): anonymous (no
     /// token, a connection pool of its own), at most 1 MiB.
     pub async fn map_tile(&self, z: u8, x: u32, y: u32) -> Result<Vec<u8>> {
@@ -712,5 +753,20 @@ impl ApiClient {
             self.base.clone()
         };
         format!("{base}/v1/ws")
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Bodies read piece by piece stop at their cap, whatever the pieces' sizes.
+    #[test]
+    fn capped_bodies() {
+        assert!(fits_cap(0, SFU_JOIN_MAX_BYTES, SFU_JOIN_MAX_BYTES));
+        assert!(!fits_cap(1, SFU_JOIN_MAX_BYTES, SFU_JOIN_MAX_BYTES));
+        assert!(!fits_cap(SFU_JOIN_MAX_BYTES, 1, SFU_JOIN_MAX_BYTES));
+        assert!(fits_cap(SFU_JOIN_MAX_BYTES - 1, 1, SFU_JOIN_MAX_BYTES));
+        assert!(!fits_cap(usize::MAX, 2, SFU_JOIN_MAX_BYTES));
     }
 }

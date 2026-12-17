@@ -9,12 +9,14 @@ import i18n from "../i18n";
 import { api } from "./api";
 import type { CallSettings } from "./types";
 
-export const DEFAULT_CALL_SETTINGS: CallSettings = { allow_calls: true, relay_only: false };
+export const DEFAULT_CALL_SETTINGS: CallSettings = { allow_calls: true, relay_only: false, low_data: "mobile", relay_strangers: false };
 
 export const useCallSettings = create<CallSettings>(() => ({ ...DEFAULT_CALL_SETTINGS }));
 
 export function applyCallSettings(s: CallSettings) {
-  useCallSettings.setState({ allow_calls: s.allow_calls, relay_only: s.relay_only });
+  // An older core has no "less data" setting: the default.
+  // An older core, or a server that does not ask for it: calls with strangers are not relayed.
+  useCallSettings.setState({ allow_calls: s.allow_calls, relay_only: s.relay_only, low_data: s.low_data ?? "mobile", relay_strangers: s.relay_strangers === true });
 }
 
 export function callsAllowed(): boolean {
@@ -24,6 +26,17 @@ export function callsAllowed(): boolean {
 /** Every call of ours goes through the TURN relay only. */
 export function relayOnly(): boolean {
   return useCallSettings.getState().relay_only;
+}
+
+/** The server's operator has calls with people who are not our contacts go through the TURN
+ *  relay only (the core's `relay_strangers`, from the server's settings; off by default). */
+export function relayStrangers(): boolean {
+  return useCallSettings.getState().relay_strangers === true;
+}
+
+/** "Use less data for calls" (applied by the call stores as bitrate caps). */
+export function lowData(): CallSettings["low_data"] {
+  return useCallSettings.getState().low_data;
 }
 
 export async function setCallSettings(patch: Partial<CallSettings>) {

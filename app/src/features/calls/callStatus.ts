@@ -23,6 +23,7 @@ export function statusText(call: CallState, elapsed: number, t: (k: string) => s
     case "connecting":
       return t("call.connecting");
     case "active":
-      return formatDuration(elapsed);
+      // The connection went down: "Reconnecting…" until it is back (or the call drops).
+      return call.reconnecting ? t("call.reconnecting") : formatDuration(elapsed);
   }
 }

@@ -1,7 +1,9 @@
 import { BotBadge } from "../bots/BotBadge";
 import { useCallSettings } from "../../lib/callSettings";
 import { startCall, useCall } from "../../store/calls";
-import { startGroupCall, useGroupCall, VIDEO_SUGGESTED_MAX } from "../../store/groupCalls";
+import { frameEncryptionSupported } from "../../lib/frameCrypto";
+import { LARGE_CALL_GROUP_SIZE, useGroupCall, VIDEO_SUGGESTED_MAX } from "../../store/groupCalls";
+import { openPreJoin } from "../calls/PreJoin";
 import { Tooltip } from "@mantine/core";
 import { useDebouncedValue } from "@mantine/hooks";
 import { useEffect, useRef, useState } from "react";
@@ -117,6 +119,9 @@ export function ChatHeader({ conv }: { conv: Conversation }) {
   const callsOff = !useCallSettings((s) => s.allow_calls);
   const callLabel = (label: string) => (callsOff ? t("call.callsOffHint") : label);
   const bigGroup = (conv.member_count ?? 0) > VIDEO_SUGGESTED_MAX;
+  // A large call on request in smaller groups (larger ones get one anyway), where this app can
+  // encrypt frames; a server without a media server makes it an ordinary call.
+  const largeCallable = groupCallable && !mobile && frameEncryptionSupported() && (conv.member_count ?? 0) <= LARGE_CALL_GROUP_SIZE;
   const setSearch = useChatSearch((s) => s.setSearch);
   const setSearching = (on: boolean) => setSearch(on ? conv.id : null);
   // Aliases (direct chats): which alias of ours they found us by, else the alias of theirs
@@ -140,7 +145,7 @@ export function ChatHeader({ conv }: { conv: Conversation }) {
       ) : sessions ? (
         <div className="chat-head-main session-head-main">
           <button type="button" className="session-head-avatar" onClick={() => setApp({ infoOpen: true })} aria-label={t("contact.info")}>
-            <UserAvatar name={conv.title} path={conv.avatar_path} seed={conv.id} size={40} />
+            <UserAvatar name={conv.title} path={conv.avatar_path} seed={conv.id} size={40} note={!!conv.note_to_self} />
           </button>
           <div className="session-head-text">
             <button type="button" className="session-head-peer" onClick={() => setApp({ infoOpen: true })} aria-label={t("contact.info")}>
@@ -166,7 +171,7 @@ export function ChatHeader({ conv }: { conv: Conversation }) {
           onClick={() => setApp({ infoOpen: true })}
           aria-label={conv.kind === "group" ? t("group.info") : t("contact.info")}
         >
-          <UserAvatar name={conv.title} path={conv.avatar_path} seed={conv.id} size={42} group={conv.kind === "group"} bot={!!conv.bot} />
+          <UserAvatar name={conv.title} path={conv.avatar_path} seed={conv.id} size={42} group={conv.kind === "group"} bot={!!conv.bot} note={!!conv.note_to_self} />
           <div style={{ minWidth: 0 }}>
             <div className="chat-head-name">
               <span className="truncate">{conv.title}</span>
@@ -214,7 +219,7 @@ export function ChatHeader({ conv }: { conv: Conversation }) {
           <>
             {sessions && <SessionActions conv={conv} />}
             {conv.kind === "direct" && conv.assistant_mode && <AssistantHeaderPill mode={conv.assistant_mode} />}
-            {conv.kind === "direct" && conv.peer_account_id && !conv.blocked && !conv.bot && (
+            {conv.kind === "direct" && conv.peer_account_id && !conv.blocked && !conv.bot && !conv.note_to_self && (
               <Tooltip label={callLabel(t("call.start"))}>
                 <button
                   type="button"
@@ -230,7 +235,7 @@ export function ChatHeader({ conv }: { conv: Conversation }) {
                 </button>
               </Tooltip>
             )}
-            {conv.kind === "direct" && conv.peer_account_id && !conv.blocked && !conv.bot && (
+            {conv.kind === "direct" && conv.peer_account_id && !conv.blocked && !conv.bot && !conv.note_to_self && (
               <Tooltip label={callLabel(t("call.startVideo"))}>
                 <button
                   type="button"
@@ -253,7 +258,7 @@ export function ChatHeader({ conv }: { conv: Conversation }) {
                   className="icon-btn"
                   data-size="40"
                   data-tone="muted"
-                  onClick={() => void startGroupCall(conv.id)}
+                  onClick={() => openPreJoin(conv.id)}
                   disabled={inCall}
                   aria-disabled={callsOff}
                   aria-label={t("groupCall.start")}
@@ -269,12 +274,29 @@ export function ChatHeader({ conv }: { conv: Conversation }) {
                   className="icon-btn"
                   data-size="40"
                   data-tone="muted"
-                  onClick={() => void startGroupCall(conv.id, { video: true })}
+                  onClick={() => openPreJoin(conv.id, { video: true })}
                   disabled={inCall}
                   aria-disabled={callsOff}
                   aria-label={t("groupCall.startVideo")}
                 >
                   <Icon name="video" size={20} />
+                </button>
+              </Tooltip>
+            )}
+            {largeCallable && (
+              <Tooltip label={callLabel(t("groupCall.large.start"))}>
+                <button
+                  type="button"
+                  className="icon-btn"
+                  data-size="40"
+                  data-tone="muted"
+                  data-testid="start-large-call"
+                  onClick={() => openPreJoin(conv.id, { video: true, large: true })}
+                  disabled={inCall}
+                  aria-disabled={callsOff}
+                  aria-label={t("groupCall.large.start")}
+                >
+                  <Icon name="users" size={20} />
                 </button>
               </Tooltip>
             )}

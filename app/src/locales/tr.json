@@ -59,7 +59,8 @@
     "not_supported": "Bu özellik bu sürümde henüz kullanılamıyor.",
     "invalid": "Girdiklerini kontrol edip tekrar dene.",
     "keystore_unavailable": "Parola hatırlanamıyor: bu sistemde anahtarı güvenle saklayacak bir anahtar deposu hizmeti yok. Hiçbir şey kaydedilmedi.",
-    "key_mismatch": "Güvenlik anahtarı, sunucunun bu hesap için verdiği anahtarla eşleşmiyor; bu yüzden kişi eklenmedi. Kişiden kendi kodunu size yüz yüze göstermesini isteyin."
+    "key_mismatch": "Güvenlik anahtarı, sunucunun bu hesap için verdiği anahtarla eşleşmiyor; bu yüzden kişi eklenmedi. Kişiden kendi kodunu size yüz yüze göstermesini isteyin.",
+    "call_link_ended": "Bu arama bağlantısı artık çalışmıyor."
   },
   "connection": {
     "connecting": "Bağlanıyor…",
@@ -148,7 +149,11 @@
     "screenshotNoticesOn": "{{actor}} ekran görüntüsü bildirimlerini açtı",
     "screenshotNoticesOnYou": "Ekran görüntüsü bildirimlerini açtınız",
     "screenshotNoticesOff": "{{actor}} ekran görüntüsü bildirimlerini kapattı",
-    "screenshotNoticesOffYou": "Ekran görüntüsü bildirimlerini kapattınız"
+    "screenshotNoticesOffYou": "Ekran görüntüsü bildirimlerini kapattınız",
+    "messagePinned": "{{actor}} bir mesajı sabitledi",
+    "messagePinnedYou": "Bir mesajı sabitlediniz",
+    "groupEnded": "{{actor}} grubu sonlandırdı",
+    "groupEndedYou": "Grubu sonlandırdınız"
   },
   "disappearing": {
     "title": "Süreli mesajlar",
@@ -320,7 +325,8 @@
       "unread": "Okunmamış sohbet yok",
       "groups": "Henüz hiçbir grupta değilsiniz",
       "archived": "Arşivlenmiş sohbet yok",
-      "requests": "Mesaj isteği yok"
+      "requests": "Mesaj isteği yok",
+      "folder": "Bu klasörde sohbet yok"
     }
   },
   "chat": {
@@ -399,7 +405,22 @@
       "left": "Artık üye olmadığınız için bu gruba mesaj gönderemezsiniz.",
       "admins": "Bu gruba yalnızca yöneticiler mesaj gönderebilir."
     },
-    "searchIn": "Sohbette ara"
+    "searchIn": "Sohbette ara",
+    "exceptions": {
+      "title": "Bildirim istisnaları",
+      "hint": "Bu sohbet sessize alındı. Yine de şunlar için bildirim alabilirsin:",
+      "mentions": "@bahsetmeler için bildir",
+      "replies": "Mesajlarıma verilen yanıtlar için bildir",
+      "calls": "Aramalarda çal"
+    },
+    "incognito": {
+      "turnOn": "Okundu bilgisi olmadan oku",
+      "turnOff": "Kapat",
+      "menuOff": "Okundu bilgisi olmadan okumayı bırak",
+      "peek": "Göz at",
+      "banner": "Okundu bilgisi olmadan okuyorsun",
+      "bannerHint": "Okundu bilgisi gönderilmez ve sohbet, bunu kapatana ya da yanıtlayana kadar diğer cihazlarında okunmamış kalır."
+    }
   },
   "composer": {
     "placeholder": "Bir mesaj yazın",
@@ -493,7 +514,15 @@
     "maskMasked": "Anonimleştirilmiş",
     "fxSection": "Ses efektleri",
     "fxTry": "Efektleri kendi sesinizde dinleyin",
-    "fxTryHint": "5 saniye kaydedin, ardından her efekti dinleyin. Örnek gönderilmez veya kaydedilmez. Sesli mesaj kaydederken veya arama sırasında ✨ ile efekt seçin."
+    "fxTryHint": "5 saniye kaydedin, ardından her efekti dinleyin. Örnek gönderilmez veya kaydedilmez. Sesli mesaj kaydederken veya arama sırasında ✨ ile efekt seçin.",
+    "pauseRecording": "Kaydı duraklat",
+    "resumeRecording": "Kayda devam et",
+    "paused": "Duraklatıldı",
+    "review": "Durdur ve dinle",
+    "discard": "Kaydı sil",
+    "draft": "Kaydedilmiş sesli mesaj, henüz gönderilmedi",
+    "slideToLock": "Kilitlemek için yukarı kaydır",
+    "slideToCancel": "İptal etmek için sola kaydır"
   },
   "message": {
     "deleted": "Bu mesaj silindi",
@@ -545,7 +574,16 @@
     "accountGone": "Bu hesap artık mevcut değil. Mesaj iletilemez.",
     "deletedByAdmin": "Bir yönetici sildi ({{name}})",
     "deletedByYouAsAdmin": "Bu mesajı yönetici olarak sildiniz",
-    "adminDeleteHint": "Yönetici olarak başkalarının mesajlarını tüm üyeler için silersiniz. Uygulamanın eski sürümünü kullanan üyeler bunları görmeye devam edebilir."
+    "adminDeleteHint": "Yönetici olarak başkalarının mesajlarını tüm üyeler için silersiniz. Uygulamanın eski sürümünü kullanan üyeler bunları görmeye devam edebilir.",
+    "showSpoiler": "Gizli metni göster",
+    "replyPrivately": "Özelden yanıtla",
+    "privateReplyYours": "{{group}} grubundaki mesajına yanıt",
+    "privateReplyTo": "{{group}} grubundaki bir mesaja özel yanıt",
+    "backfillTitle": "Artık sunucuda değil",
+    "backfillBody": "Bu dosya artık sunucudan indirilemiyor. Hâlâ ona sahip olan diğer cihazlarından biri onu uçtan uca şifreli olarak yeniden gönderebilir.",
+    "backfillAsk": "Diğer cihazlarımdan iste",
+    "backfillRequested": "Diğer cihazlarına soruldu…",
+    "backfillUnavailable": "Diğer cihazlarının hiçbirinde bu dosya yok."
   },
   "lightbox": {
     "zoomIn": "Yakınlaştır",
@@ -691,7 +729,25 @@
       "title": "“{{name}}” grubundan çıkılsın mı?",
       "body": "Artık bu gruptan mesaj almayacaksınız. Sohbet geçmişi bu cihazda kalır.",
       "confirm": "Gruptan çık"
-    }
+    },
+    "label": {
+      "set": "Etiket belirle",
+      "title": "Üye etiketi",
+      "hint": "Bu grupta adın yanında gösterilen bir emoji ve birkaç kelime.",
+      "remove": "Etiketi kaldır"
+    },
+    "labelsAdminsOnly": "Etiketleri yalnızca yöneticiler belirler",
+    "labelsAdminsOnlyHint": "Aksi halde her üye kendi etiketini belirler.",
+    "end": {
+      "action": "Grubu sonlandır",
+      "hint": "Artık kimse mesaj gönderemez. Bu işlem geri alınamaz.",
+      "title": "Bu grup sonlandırılsın mı?",
+      "body": "“{{group}}” grubunda artık kimse mesaj gönderemeyecek ve davet bağlantısı çalışmayacak. Üyeler grubu yine de okuyup silebilir. Bu işlem geri alınamaz."
+    },
+    "removeDeleteMessages": "Mesajlarını da sil",
+    "removeDeleteMessagesHint": "{{name}} kişisinin bu gruba gönderdiği her şey herkes için silinir.",
+    "endedBy": "Bu grup {{name}} tarafından sonlandırıldı",
+    "endedByYou": "Bu grubu sonlandırdınız"
   },
   "info": {
     "media": "Medya ve belgeler",
@@ -1028,8 +1084,13 @@
       "title": "Aramalar",
       "allow": "Aramalara izin ver",
       "allowHint": "Grup aramaları dahil sesli ve görüntülü aramalar. Kapalıyken aramalar hiçbir cihazınızda çalmaz ve arayanlar arama kabul etmediğinizi görür.",
-      "relayOnly": "Aramalar yalnızca {{appName}} sunucusu üzerinden (IP adresinizi gizler)",
-      "relayOnlyHint": "Doğrudan aramalar daha hızlıdır, ancak karşı tarafın cihazı IP adresinizi öğrenebilir. Aktarılan aramalar onu gizler ancak kalitesi biraz daha düşük olabilir."
+      "relayOnly": "Aramaları her zaman aktarıcı üzerinden yap (tüm kişiler)",
+      "relayOnlyHint": "Doğrudan aramalar daha hızlıdır, ancak karşı tarafın cihazı IP adresinizi öğrenebilir. Aktarılan aramalar onu gizler ancak kalitesi biraz daha düşük olabilir.",
+      "lowData": "Aramalarda daha az veri kullan",
+      "lowData_always": "Her zaman",
+      "lowData_mobile": "Mobil veride",
+      "lowData_never": "Asla",
+      "lowDataHint": "Veri tasarrufu için arama kalitesini düşürür. “Mobil veride” yalnızca telefon Wi-Fi’de değilken tasarruf eder; bilgisayarlar bu durumda normal kaliteyi kullanır. Tüm cihazlarında geçerlidir."
     },
     "bots": {
       "title": "Botlar",
@@ -1147,7 +1208,8 @@
       "declinedByYou": "Sesli aramayı reddettiniz",
       "busy": "Meşgul",
       "failed": "Arama bağlanamadı",
-      "notAccepted": "Aramalar kabul edilmiyor"
+      "notAccepted": "Aramalar kabul edilmiyor",
+      "dropped": "Arama kesildi · {{duration}}"
     },
     "videoTitle": "Görüntülü arama",
     "incomingVideo": "Gelen görüntülü arama…",
@@ -1175,6 +1237,8 @@
     "shareScreen": "Ekranı paylaş",
     "stopSharing": "Paylaşımı durdur",
     "askScreen": "Ekran iste",
+    "pip": "Resim içinde resim",
+    "pipExit": "Resim içinde resimden çık",
     "askedScreen": "{{name}} kişisinden ekranını paylaşması istendi…",
     "screenRequest": "{{name}} ekranınızı görmek istiyor",
     "screenRequestShare": "Paylaş",
@@ -1188,7 +1252,8 @@
       "weak": "Zayıf bağlantı",
       "mine": "Bağlantınız zayıf: sesiniz kesilebilir",
       "peer": "{{name}} kişisinin bağlantısı zayıf görünüyor",
-      "cameraStopped": "Sesin net kalması için kameranız otomatik olarak durduruldu (zayıf bağlantı). Tekrar açabilirsiniz."
+      "cameraStopped": "Sesin net kalması için kameranız otomatik olarak durduruldu (zayıf bağlantı). Tekrar açabilirsiniz.",
+      "videoReduced": "Düşük bant genişliği — video kalitesi düşürüldü"
     },
     "feedback": {
       "title": "Arama kalitesini değerlendirin",
@@ -1207,7 +1272,57 @@
         "blurry": "Görüntü net değildi",
         "dropped": "Arama kendiliğinden kapandı",
         "slow": "Bağlanması uzun sürdü"
-      }
+      },
+      "includeStats": "Teknik arama istatistiklerini ekle",
+      "includeStatsHint": "Yalnızca bağlantı değerleri (gecikme, kayıp paketler, codec). İsim, telefon numarası veya IP adresi yok."
+    },
+    "reactions": "Tepkiler",
+    "moreEmoji": "Daha fazla emoji",
+    "devices": {
+      "button": "Cihazlar",
+      "microphone": "Mikrofon",
+      "camera": "Kamera",
+      "speaker": "Hoparlör",
+      "default": "Sistem varsayılanı",
+      "micN": "Mikrofon {{n}}",
+      "cameraN": "Kamera {{n}}",
+      "speakerN": "Hoparlör {{n}}",
+      "switchCamera": "Kamerayı değiştir",
+      "fallback": "Seçilen cihaz kullanılamıyor. Varsayılan cihaz kullanılıyor.",
+      "micGone": "Mikrofonun bağlantısı kesildi. Varsayılan mikrofon kullanılıyor.",
+      "cameraGone": "Kameranın bağlantısı kesildi. Varsayılan kamera kullanılıyor.",
+      "speakerGone": "Hoparlörün bağlantısı kesildi. Varsayılan hoparlör kullanılıyor.",
+      "notConnected": "Kayıtlı cihaz (bağlı değil)",
+      "namesHint": "Cihaz adları, mikrofona veya kameraya erişime izin verdiğinizde görünür; örneğin aşağıda test ederek.",
+      "testMic": "Mikrofonu test et",
+      "stopTest": "Testi durdur",
+      "micLevel": "Mikrofon seviyesi",
+      "previewCamera": "Kamera önizlemesi",
+      "stopPreview": "Önizlemeyi durdur",
+      "testSpeaker": "Test sesi çal",
+      "speakerSystem": "Aramalar, sistem ses ayarlarında seçilen hoparlörü kullanır."
+    },
+    "reconnecting": "Yeniden bağlanıyor…",
+    "switchedToMobile": "Mobil veriye geçildi",
+    "stats": {
+      "title": "Arama istatistikleri",
+      "none": "Uygulama açıldığından beri bu cihazda arama yok.",
+      "hint": "Bu cihazdaki son aramanızdan. Yalnızca bellekte tutulur, asla kaydedilmez.",
+      "duration": "Süre",
+      "rtt": "Gidiş-dönüş (medyan / %90)",
+      "jitter": "Jitter (medyan / %90)",
+      "loss": "Paket kaybı (medyan / %90)",
+      "freezes": "Görüntü donmaları",
+      "relayed": "Aktarıcı üzerinden",
+      "yes": "Evet",
+      "no": "Hayır",
+      "codecs": "Codec'ler",
+      "end": "Nasıl sona erdi",
+      "end_local": "Siz kapattınız",
+      "end_remote": "Karşı taraf kapattı",
+      "end_dropped": "Bağlantı koptu",
+      "end_failed": "Bağlanılamadı",
+      "videoAdapt": "Video kalitesi düşürüldü"
     }
   },
   "kt": {
@@ -1406,18 +1521,20 @@
     "bold": "Kalın",
     "italic": "İtalik",
     "strike": "Üstü çizili",
-    "mono": "Eş aralıklı"
+    "mono": "Eş aralıklı",
+    "spoiler": "Spoiler"
   },
   "pin": {
     "action": "Sabitle",
     "unpin": "Sabitlemeyi kaldır",
     "pinned": "Sabitlendi",
     "title": "Ne kadar süreyle sabitlensin?",
-    "hint": "Sabitlemeler yalnızca bu cihazda kalır. Bir sohbette en fazla 3 tane olabilir; yenisini sabitlemek en eskisinin yerini alır.",
+    "hint": "Bu sohbetteki herkes sabitlenmiş mesajları görür. Bir sohbette en fazla 3 tane olabilir; bir tane daha sabitlemek en eskisinin yerini alır.",
     "confirm": "Sabitle",
     "h24": "24 saat",
     "d7": "7 gün",
     "d30": "30 gün",
+    "forever": "Sabitlemeyi kaldırana kadar",
     "bar": "Sabitlenmiş mesaj",
     "barCount": "Sabitlenmiş mesaj {{index}}/{{count}}"
   },
@@ -1427,7 +1544,7 @@
     "starred": "Yıldızlı",
     "title": "Yıldızlı mesajlar",
     "empty": "Yıldızlı mesaj yok",
-    "emptyHint": "Bir mesajı burada bulmak için yıldızlayın. Yıldızlar yalnızca bu cihazda kalır ve 7 gün sonra sona erer."
+    "emptyHint": "Burada bulmak için bir mesajı yıldızlayın. Yıldızlar özeldir: yalnızca kendi cihazlarınız görür."
   },
   "invite": {
     "publicTitle": "Herkese açık grup",
@@ -1518,6 +1635,36 @@
       "joined": "Grup araması · {{duration}}",
       "startedByYou": "Bir grup araması başlattınız",
       "missed": "{{actor}} bir grup araması başlattı"
+    },
+    "raiseHand": "El kaldır",
+    "lowerHand": "Eli indir",
+    "handRaised": "{{name}} el kaldırdı",
+    "raisedHands": "Kaldırılan eller ({{count}})",
+    "lowerHandAsk": "Konuşuyorsunuz. Elinizi indirmek ister misiniz?",
+    "layoutGrid": "Izgara",
+    "layoutSpeaker": "Konuşmacı",
+    "pin": "Sabitle",
+    "unpin": "Sabitlemeyi kaldır",
+    "askMute": "Sesini kapatmasını iste",
+    "mutedBy": "{{name}} sesinizi kapattı",
+    "removeFromCall": "Aramadan çıkar",
+    "removeConfirm": "{{name}} bu aramadan çıkarılsın mı? Aramaya tekrar katılamaz.",
+    "removedBy": "{{name}} sizi aramadan çıkardı",
+    "removed": "{{name}} aramadan çıkarıldı",
+    "removedBanner": "Bu aramadan çıkarıldınız",
+    "autoMuted": "Bu aramada çok kişi var, bu yüzden sesiniz kapalı katıldınız.",
+    "large": {
+      "start": "Büyük grup araması",
+      "badge": "Büyük arama",
+      "hint": "Sunucunun medya aktarıcısı üzerinden {{max}} kişiye kadar. Ses ve görüntü uçtan uca şifreli kalır: aktarıcı anahtarlara asla sahip olmaz.",
+      "unsupported": "Bu büyük bir arama. Her ses ve görüntü karesinin cihazda şifrelenmesi gerekir; bu uygulama bunu bu sistemde yapamaz. Telefon uygulamasından ya da başka bir bilgisayardan katılın veya uygulamayı güncelleyin.",
+      "outdated": "Katılmak için uygulama güncellemesi gerekiyor",
+      "connectFailed": "Aramanın medya aktarıcısına bağlanılamadı.",
+      "page": "{{page}} / {{pages}}",
+      "prevPage": "Önceki sayfa",
+      "nextPage": "Sonraki sayfa",
+      "speakerView": "Konuşmacı görünümü",
+      "gridView": "Izgara görünümü"
     }
   },
   "viewOnce": {
@@ -2316,5 +2463,234 @@
     "corrupt": "Dosya sağlam ulaşmadı ve silindi. Yeniden gönderilmesini iste.",
     "speedLimit": "Hız sınırı",
     "speedNone": "Sınır yok"
+  },
+  "noteToSelf": {
+    "title": "Kendime not",
+    "hint": "Kendin için notlar, dosyalar ve sesli mesajlar, tüm cihazlarında"
+  },
+  "scheduled": {
+    "sendLater": "Sonra gönder",
+    "inOneHour": "1 saat sonra",
+    "tonight": "Bu akşam {{time}}",
+    "tomorrow": "Yarın {{time}}",
+    "custom": "Tarih ve saat seç",
+    "schedule": "Zamanla",
+    "bar": "Zamanlanmış mesajlar ({{count}})",
+    "title": "Zamanlanmış mesajlar",
+    "deviceOnly": "Bu cihazda şifreli olarak saklanır ve uygulama açıkken seçilen saatte buradan gönderilir. O sırada uygulama kapalıysa mesaj, uygulamayı açar açmaz gider.",
+    "sendNow": "Şimdi gönder",
+    "sendsAt": "Gönderim: {{when}}",
+    "failed": "Gönderilemedi: {{error}}",
+    "attachments": "Ekler: {{count}}",
+    "pastTime": "Gelecekte bir saat seç",
+    "scheduledFor": "{{when}} için zamanlandı",
+    "editTitle": "Zamanlanmış mesajı düzenle"
+  },
+  "folders": {
+    "title": "Klasörler",
+    "hint": "Klasörler, sohbet listenizdeki sekmelerdir. En fazla {{count}} klasörünüz olabilir ve tüm cihazlarınızda saklanır.",
+    "new": "Yeni klasör",
+    "edit": "Klasörü düzenle",
+    "delete": "Klasörü sil",
+    "addTo": "Klasöre ekle",
+    "name": "Ad",
+    "namePlaceholder": "Örneğin: İş",
+    "emoji": "Klasör emojisi",
+    "noEmoji": "Emoji yok",
+    "rules": "Bu klasördeki sohbetler",
+    "ruleDirect": "Tüm birebir sohbetler",
+    "ruleGroups": "Tüm gruplar",
+    "ruleUnread": "Yalnızca okunmamış sohbetler",
+    "ruleUnreadHint": "Okunmamış mesajı olmayan sohbetler gizlenir",
+    "ruleMuted": "Sessize alınmış sohbetleri dahil et",
+    "included": "Eklenen sohbetler",
+    "excluded": "Hariç tutulan sohbetler",
+    "addChats": "Sohbet ekle",
+    "excludeChats": "Sohbetleri hariç tut",
+    "includeTitle": "Eklenecek sohbetler",
+    "excludeTitle": "Hariç tutulacak sohbetler",
+    "removeChat": "Kaldır",
+    "unknownChat": "Bu cihazda olmayan sohbet",
+    "noChats": "Sohbet yok",
+    "needName": "Klasöre bir ad verin.",
+    "needChats": "Bir sohbet türünü açın veya sohbet ekleyin.",
+    "limit": "En fazla {{count}} klasörünüz olabilir.",
+    "moveUp": "Yukarı taşı",
+    "moveDown": "Aşağı taşı",
+    "suggested": "Önerilen klasörler",
+    "archivedHint": "Bu sohbet arşivlenmiş: arşivden çıkardığınızda klasörlerde yeniden görünür.",
+    "preset": {
+      "unread": "Okunmamış",
+      "direct": "Birebir",
+      "groups": "Gruplar"
+    },
+    "presetHint": {
+      "unread": "Okunmamış mesajı olan sohbetler",
+      "direct": "Birebir sohbetleriniz",
+      "groups": "Tüm gruplarınız"
+    }
+  },
+  "calls": {
+    "title": "Aramalar",
+    "all": "Tümü",
+    "missed": "Cevapsız",
+    "incoming": "Gelen",
+    "outgoing": "Giden",
+    "declined": "Reddedildi",
+    "empty": "Henüz arama yok",
+    "emptyMissed": "Cevapsız arama yok",
+    "start": "Arama başlat",
+    "search": "Kişilerde ara",
+    "inProgress": "Devam ediyor",
+    "callBack": "Geri ara",
+    "openChat": "Sohbeti aç",
+    "delete": "Arama kaydından kaldır",
+    "clear": "Arama kaydını temizle",
+    "clearBody": "Tüm aramalar bu listeden ve sohbetlerinden, tüm cihazlarında kaldırılır.",
+    "missedFrom": "{{name}} adlı kişiden cevapsız arama",
+    "missedVideoFrom": "{{name}} adlı kişiden cevapsız görüntülü arama",
+    "missedCall": "Cevapsız arama"
+  },
+  "mediaSettings": {
+    "section": "Medya",
+    "quality": "Gönderilen fotoğraf ve video kalitesi",
+    "standard": "Standart",
+    "high": "Yüksek",
+    "qualityHint": "Yüksek kalite daha net ve büyük fotoğraflar gönderir, gönderimi daha uzun sürer. Konum ve diğer fotoğraf bilgileri her zaman kaldırılır.",
+    "autoDownload": "Otomatik indir",
+    "autoHint": "Mesaj isteklerindeki hiçbir şey kendiliğinden indirilmez.",
+    "photos": "Fotoğraflar",
+    "videos": "Videolar",
+    "voice": "Sesli mesajlar",
+    "files": "Dosyalar",
+    "wifi": "Wi-Fi'da",
+    "cellular": "Mobil veride",
+    "hd": "HD",
+    "hdOn": "Yüksek kalite: açık",
+    "hdOff": "Yüksek kalite: kapalı"
+  },
+  "notifProfiles": {
+    "title": "Bildirim profilleri",
+    "hint": "Bir profil açıkken yalnızca izin verdiğin sohbetler sana bildirim gönderebilir. Kendin aç ya da bir zamanlama ver.",
+    "new": "Yeni profil",
+    "edit": "Profili düzenle",
+    "delete": "Profili sil",
+    "name": "Ad",
+    "namePlaceholder": "İş, Uyku…",
+    "emoji": "Emoji",
+    "needName": "Profile bir ad ver.",
+    "limit": "En fazla {{count}} profilin olabilir.",
+    "allowed": "İzin verilen sohbetler",
+    "allowedHint": "Bu sohbetlerden gelen mesaj ve aramalar sana yine de bildirim gönderir.",
+    "addAllowed": "Sohbet ekle",
+    "callsEveryone": "Herkesten gelen aramalara izin ver",
+    "callsEveryoneHint": "Aramalar herkesten çalar; mesajlar sessiz kalır.",
+    "mentions": "@bahsetmeler için bildir",
+    "schedule": "Zamanlama",
+    "scheduleHint": "Belirlenen saatlerde otomatik olarak aç",
+    "start": "Başlangıç",
+    "end": "Bitiş",
+    "overnight": "Ertesi gün biter.",
+    "noDays": "En az bir gün seç.",
+    "everyDay": "Her gün",
+    "allDay": "Tüm gün",
+    "on": "Açık",
+    "off": "Kapalı",
+    "turnOn": "Aç",
+    "turnOff": "Kapat",
+    "turnOnTitle": "{{name}} profilini aç",
+    "untilOff": "Sen kapatana kadar",
+    "untilTime": "{{time}} saatine kadar",
+    "choice": {
+      "forever": "Ben kapatana kadar",
+      "hour": "1 saat boyunca",
+      "schedule": "Zamanlama bitene kadar"
+    }
+  },
+  "callLink": {
+    "section": "Arama bağlantıları",
+    "create": "Arama bağlantısı oluştur",
+    "newTitle": "Yeni arama bağlantısı",
+    "name": "Ad",
+    "namePlaceholder": "Ekip araması",
+    "approval": "Yeni katılımcıları onayla",
+    "approvalHint": "Bağlantıyı açanlar bir yönetici onları içeri alana kadar bekler.",
+    "expiry": "Bağlantı geçerli",
+    "expiryChoice": {
+      "never": "Bitiş tarihi olmadan",
+      "1h": "1 saat boyunca",
+      "1d": "1 gün boyunca",
+      "7d": "7 gün boyunca",
+      "30d": "30 gün boyunca"
+    },
+    "expiresAt": "{{time}} tarihine kadar geçerli",
+    "expired": "Süresi doldu",
+    "hint": "Bağlantıya sahip herkes aramaya şimdi ya da daha sonra katılabilir. Aynı anda en fazla {{max}} cihaz.",
+    "share": "Bağlantıyı paylaş",
+    "settings": "Arama bağlantısı ayarları",
+    "delete": "Arama bağlantısını sil",
+    "deleteBody": "Bağlantı herkes için çalışmayı bırakır ve arama bağlantısı listenden çıkar.",
+    "leaveBody": "Arama bağlantısı listenden çıkar. Yalnızca bağlantısıyla geri dönebilirsin.",
+    "resetBody": "Mevcut bağlantı çalışmayı bırakır. Reddettiğin kişiler yenisiyle tekrar isteyebilir.",
+    "linkOff": "Bağlantı kapalı",
+    "turnOn": "Yeni bağlantı oluştur",
+    "notAdmin": "Bağlantıyı yalnızca yöneticiler görür ve paylaşır.",
+    "inCall": "Aramada: {{count}}",
+    "waitingCount": "Girmeyi bekleyen: {{count}}"
+  },
+  "preJoin": {
+    "title": "Aramaya katıl",
+    "cameraOff": "Kameran kapalı",
+    "nobody": "Aramada henüz kimse yok",
+    "inCall": "Aramada: {{names}}",
+    "inCallMore": "Aramada: {{names}} +{{count}}",
+    "full": "Arama dolu",
+    "waiting": "Bir yöneticinin seni içeri almasını bekliyorsun…",
+    "denied": "Bir yönetici seni içeri almadı.",
+    "start": "Aramayı başlat"
+  },
+  "lobby": {
+    "wants": "{{name}} katılmak istiyor",
+    "many": "Katılmak isteyen: {{count}}",
+    "show": "Göster",
+    "hide": "Gizle",
+    "approve": "Onayla",
+    "deny": "Reddet",
+    "approveAll": "Tümünü onayla",
+    "denyAll": "Tümünü reddet"
+  },
+  "backups": {
+    "title": "Bir klasöre yedekler",
+    "hint": "Sohbetlerinin, kişilerinin, gruplarının ve ayarlarının seçtiğin bir klasöre kaydedilen şifreli kopyası. Yalnızca hesabın açabilir: yeni bir kurulumda giriş yaptığında geri yükle.",
+    "noFolder": "Klasör seçilmedi",
+    "chooseFolder": "Klasör seç",
+    "iosFolder": "Dosyalar uygulamasında, bu uygulamanın Backups klasörüne kaydedilir.",
+    "now": "Şimdi yedekle",
+    "running": "Yedekleniyor… %{{percent}}",
+    "done": "Yedek kaydedildi: {{messages}} mesaj, {{media}} medya dosyası.",
+    "last": "Son yedek: {{date}} ({{size}})",
+    "never": "Henüz yedek yok.",
+    "failed": "Son yedekleme başarısız oldu: {{error}}",
+    "auto": "Otomatik yedekler",
+    "auto_off": "Kapalı",
+    "auto_daily": "Günlük",
+    "auto_weekly": "Haftalık",
+    "keep": "Saklanacak yedekler",
+    "media": "Fotoğrafları ve dosyaları dahil et",
+    "mediaHint": "Yedeği büyütür. Kaybolan ve tek görüntülemelik mesajlar asla yedeklenmez.",
+    "purge": "Acil durum parolasıyla sil",
+    "purgeHint": "Acil durum parolası bu hesabın klasördeki yedeklerini de siler.",
+    "temporary": "Geçici mod açıkken yedek alınmaz.",
+    "restore": "Yedek dosyasından geri yükle",
+    "restoreHint": "Bu hesabın aldığı bir yedekteki sohbetleri geri getirir. Burada olanlar korunur ve bu cihaz kendi güvenlik anahtarlarını saklar.",
+    "restoreOffer": "Sohbetlerin bir yedekten geri yüklensin mi?",
+    "restoreConfirm": "{{date}} tarihli yedek geri yüklensin mi?",
+    "restoring": "Geri yükleniyor… %{{percent}}",
+    "restored": "{{messages}} mesaj ve {{media}} medya dosyası geri yüklendi.",
+    "skip": "Şimdi değil",
+    "errWrongAccount": "Bu yedek başka bir hesaba ait.",
+    "errCorrupt": "Yedek dosyası bozuk veya değiştirilmiş. Hiçbir şey geri yüklenmedi.",
+    "errNotBackup": "Bu bir yedek dosyası değil.",
+    "errFolder": "Yedek klasörü kullanılamıyor. Başka birini seç."
   }
 }

@@ -10,7 +10,10 @@ import { pickedPath, pickFiles } from "../../lib/platform";
 import type { ContactImportResult } from "../../lib/types";
 import { attempt, reloadContacts } from "../../store/actions";
 import { setApp, useApp } from "../../store/app";
+import { MediaSettingsBlock } from "./MediaSettingsBlock";
 import { WipeAllCard } from "./WipeAllCard";
+import { BackupsCard } from "./BackupsCard";
+import { FoldersSettings } from "../chats/folders";
 import i18n from "../../i18n";
 
 /**
@@ -65,10 +68,15 @@ export function ChatsSection() {
 
   return (
     <>
-      <div className="sub-label">{t("settings.chats.backup")}</div>
+      <FoldersSettings />
+      <div className="sub-label" style={{ marginTop: 8 }}>
+        {t("settings.chats.backup")}
+      </div>
       <div className="list-card">
         <ToggleRow icon={<Icon name="lock" size={19} />} label={t("settings.chats.backupLabel")} sub={t("settings.chats.backupHint")} on={backup} onToggle={() => void toggleBackup(!backup)} />
       </div>
+      <BackupsCard />
+      <MediaSettingsBlock />
       <div className="sub-label" style={{ marginTop: 8 }}>
         {t("settings.chats.import")}
       </div>

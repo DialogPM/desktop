@@ -13,6 +13,7 @@ import { getApp, useApp } from "../../store/app";
 import { saveAttachment } from "./attachmentActions";
 import { canSendEdited, isEditableImage, sendEditedImage } from "./editedImage";
 import { ImageAnnotator } from "./ImageAnnotator";
+import { InlineRichText } from "./MessageBubble";
 import { isImage, useLightbox } from "./uiStore";
 
 const MIN_ZOOM = 1;
@@ -184,7 +185,11 @@ function LightboxInner() {
             </>
           )}
         </div>
-        {caption && <div className="lightbox-caption">{caption}</div>}
+        {caption && (
+          <div className="lightbox-caption">
+            <InlineRichText text={caption} mentions={message.mentions} />
+          </div>
+        )}
       </div>
     </Portal>
   );

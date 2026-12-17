@@ -1,10 +1,15 @@
 // Normalized application state, kept up to date by core events (see events.ts).
 
+import i18n from "i18next";
 import { create } from "zustand";
 import { useAppLock } from "../lib/appLock";
 import { applyCallSettings, DEFAULT_CALL_SETTINGS } from "../lib/callSettings";
+import { applyMediaSettings, DEFAULT_MEDIA_SETTINGS } from "../lib/mediaSettings";
 import { applyDnd } from "../lib/dnd";
+import { applyProfiles, EMPTY_PROFILES } from "../lib/notificationProfiles";
 import { resetNotices } from "./notices";
+import { resetCallLog } from "./callLog";
+import { useVoiceDrafts } from "../features/conversation/uiStore";
 import { messageInView, viewKey } from "../features/sessions/sessionLogic";
 import type {
   AccountDetails,
@@ -21,8 +26,9 @@ import type {
   ServerInfo,
 } from "../lib/types";
 
-export type ChatFilter = "all" | "unread" | "groups" | "archived" | "requests";
-export type SidebarView = "chats" | "settings" | "new_chat" | "new_group" | "starred" | "notices";
+/** "folder:<id>": a chat folder (lib/chatFolders.ts). */
+export type ChatFilter = "all" | "archived" | "requests" | `folder:${string}`;
+export type SidebarView = "chats" | "settings" | "new_chat" | "new_group" | "starred" | "notices" | "calls" | "new_call";
 export type SettingsSection =
   | "profile"
   | "account"
@@ -135,7 +141,25 @@ export const setApp = useApp.setState;
 // pure state updaters
 // ---------------------------------------------------------------------------
 
-export function upsertConversation(c: Conversation) {
+/**
+ * "Note to Self" carries the core's English title: shown in the app's language everywhere
+ * (list, header, search, forward dialogs).
+ */
+export function localizeConversation(c: Conversation): Conversation {
+  return c.note_to_self ? { ...c, title: i18n.t("noteToSelf.title") } : c;
+}
+
+/** All conversations by id, localized (see localizeConversation). */
+export function conversationMap(list: Conversation[]): Record<string, Conversation> {
+  return Object.fromEntries(list.map((c) => [c.id, localizeConversation(c)]));
+}
+
+i18n.on?.("languageChanged", () =>
+  setApp((s) => ({ conversations: conversationMap(Object.values(s.conversations)) })),
+);
+
+export function upsertConversation(conv: Conversation) {
+  const c = localizeConversation(conv);
   setApp((s) => {
     const conversations = { ...s.conversations, [c.id]: c };
     // Sessions turned on or off, or another session opened: the loaded messages belong to the
@@ -252,6 +276,10 @@ export function resetSession() {
   setApp({ ...initialData });
   useAppLock.setState({ enabled: false, locked: false });
   applyDnd(0);
+  applyProfiles(EMPTY_PROFILES);
   applyCallSettings(DEFAULT_CALL_SETTINGS);
+  applyMediaSettings(DEFAULT_MEDIA_SETTINGS);
   resetNotices();
+  resetCallLog();
+  useVoiceDrafts.setState({ byConv: {} });
 }

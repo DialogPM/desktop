@@ -315,3 +315,57 @@
   font-weight: 600;
   cursor: pointer;
 }
+
+/* Chat folders (features/chats/folders.tsx): "+" after the tabs, rows in Settings and the editor. */
+.chip.chip-add {
+  padding: 0 10px;
+}
+
+.folder-row,
+.folder-chat-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  min-height: 48px;
+}
+
+.folder-row .ic {
+  width: 24px;
+  display: flex;
+  justify-content: center;
+  font-size: 18px;
+  color: var(--muted);
+}
+
+.folder-row-name {
+  border: 0;
+  background: none;
+  padding: 0;
+  text-align: start;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.folder-chat-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.folder-picker-list {
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+.folder-emoji-btn {
+  width: 42px;
+  height: 36px;
+  padding: 0;
+  justify-content: center;
+  font-size: 20px;
+}

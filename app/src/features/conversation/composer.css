@@ -509,3 +509,29 @@
 .fx-item svg {
   color: var(--accent-text);
 }
+
+/* Recording paused (VoiceRecorder): the last levels stay, dimmed. */
+.live-wave[data-paused] {
+  opacity: 0.45;
+}
+
+/* A recorded voice message waiting to be sent (VoiceDraftBar). */
+.voice-draft {
+  padding-left: 6px;
+}
+.voice-draft .waveform {
+  flex: 1;
+  min-width: 0;
+}
+.voice-draft-play {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  cursor: pointer;
+}

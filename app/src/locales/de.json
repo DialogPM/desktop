@@ -59,7 +59,8 @@
     "not_supported": "Das ist in dieser Version noch nicht verfügbar.",
     "invalid": "Überprüfe deine Eingaben und versuche es erneut.",
     "keystore_unavailable": "Das Passwort kann nicht gemerkt werden: Dieses System hat keinen Schlüsselspeicherdienst, in dem der Schlüssel sicher aufbewahrt werden kann. Es wurde nichts gespeichert.",
-    "key_mismatch": "Der Sicherheitsschlüssel stimmt nicht mit dem überein, den der Server für dieses Konto angibt. Der Kontakt wurde daher nicht hinzugefügt. Bitte die Person, dir ihren eigenen Code persönlich zu zeigen."
+    "key_mismatch": "Der Sicherheitsschlüssel stimmt nicht mit dem überein, den der Server für dieses Konto angibt. Der Kontakt wurde daher nicht hinzugefügt. Bitte die Person, dir ihren eigenen Code persönlich zu zeigen.",
+    "call_link_ended": "Dieser Anruflink funktioniert nicht mehr."
   },
   "connection": {
     "connecting": "Verbinden…",
@@ -148,7 +149,11 @@
     "screenshotNoticesOn": "{{actor}} hat Screenshot-Hinweise eingeschaltet",
     "screenshotNoticesOnYou": "Du hast Screenshot-Hinweise eingeschaltet",
     "screenshotNoticesOff": "{{actor}} hat Screenshot-Hinweise ausgeschaltet",
-    "screenshotNoticesOffYou": "Du hast Screenshot-Hinweise ausgeschaltet"
+    "screenshotNoticesOffYou": "Du hast Screenshot-Hinweise ausgeschaltet",
+    "messagePinned": "{{actor}} hat eine Nachricht angeheftet",
+    "messagePinnedYou": "Du hast eine Nachricht angeheftet",
+    "groupEnded": "{{actor}} hat die Gruppe beendet",
+    "groupEndedYou": "Du hast die Gruppe beendet"
   },
   "disappearing": {
     "title": "Selbstlöschende Nachrichten",
@@ -320,7 +325,8 @@
       "unread": "Keine ungelesenen Chats",
       "groups": "Du bist noch in keiner Gruppe",
       "archived": "Keine archivierten Chats",
-      "requests": "Keine Nachrichtenanfragen"
+      "requests": "Keine Nachrichtenanfragen",
+      "folder": "Keine Chats in diesem Ordner"
     }
   },
   "chat": {
@@ -399,7 +405,22 @@
       "left": "Du kannst keine Nachrichten an diese Gruppe senden, weil du kein Mitglied mehr bist.",
       "admins": "Nur Admins können Nachrichten an diese Gruppe senden."
     },
-    "searchIn": "Im Chat suchen"
+    "searchIn": "Im Chat suchen",
+    "exceptions": {
+      "title": "Ausnahmen für Benachrichtigungen",
+      "hint": "Dieser Chat ist stummgeschaltet. Du kannst trotzdem benachrichtigt werden bei:",
+      "mentions": "Bei @Erwähnungen benachrichtigen",
+      "replies": "Bei Antworten auf meine Nachrichten benachrichtigen",
+      "calls": "Bei Anrufen klingeln"
+    },
+    "incognito": {
+      "turnOn": "Ohne Lesebestätigung lesen",
+      "turnOff": "Deaktivieren",
+      "menuOff": "Nicht mehr ohne Lesebestätigung lesen",
+      "peek": "Reinschauen",
+      "banner": "Lesen ohne Lesebestätigung",
+      "bannerHint": "Es werden keine Lesebestätigungen gesendet und der Chat bleibt auf deinen anderen Geräten ungelesen, bis du dies deaktivierst oder antwortest."
+    }
   },
   "composer": {
     "placeholder": "Nachricht schreiben",
@@ -493,7 +514,15 @@
     "maskMasked": "Anonymisiert",
     "fxSection": "Stimmeffekte",
     "fxTry": "Hör dir die Effekte mit deiner Stimme an",
-    "fxTryHint": "Nimm 5 Sekunden auf und hör dir dann jeden Effekt an. Die Probe wird weder gesendet noch gespeichert. Wähle Effekte mit ✨ während der Aufnahme einer Sprachnachricht oder während eines Anrufs."
+    "fxTryHint": "Nimm 5 Sekunden auf und hör dir dann jeden Effekt an. Die Probe wird weder gesendet noch gespeichert. Wähle Effekte mit ✨ während der Aufnahme einer Sprachnachricht oder während eines Anrufs.",
+    "pauseRecording": "Aufnahme pausieren",
+    "resumeRecording": "Aufnahme fortsetzen",
+    "paused": "Pausiert",
+    "review": "Stoppen und anhören",
+    "discard": "Aufnahme löschen",
+    "draft": "Aufgenommene Sprachnachricht, noch nicht gesendet",
+    "slideToLock": "Zum Sperren nach oben schieben",
+    "slideToCancel": "Zum Abbrechen nach links schieben"
   },
   "message": {
     "deleted": "Diese Nachricht wurde gelöscht",
@@ -545,7 +574,16 @@
     "accountGone": "Dieses Konto existiert nicht mehr. Die Nachricht kann nicht zugestellt werden.",
     "deletedByAdmin": "Von einem Admin gelöscht ({{name}})",
     "deletedByYouAsAdmin": "Du hast diese Nachricht als Admin gelöscht",
-    "adminDeleteHint": "Als Admin löschst du Nachrichten anderer für alle Mitglieder. Mitglieder mit einer älteren App-Version sehen sie eventuell weiterhin."
+    "adminDeleteHint": "Als Admin löschst du Nachrichten anderer für alle Mitglieder. Mitglieder mit einer älteren App-Version sehen sie eventuell weiterhin.",
+    "showSpoiler": "Verborgenen Text anzeigen",
+    "replyPrivately": "Privat antworten",
+    "privateReplyYours": "Antwort auf deine Nachricht in {{group}}",
+    "privateReplyTo": "Private Antwort auf eine Nachricht in {{group}}",
+    "backfillTitle": "Nicht mehr auf dem Server",
+    "backfillBody": "Diese Datei kann nicht mehr vom Server geladen werden. Ein anderes deiner Geräte, das sie noch hat, kann sie erneut senden, Ende-zu-Ende-verschlüsselt.",
+    "backfillAsk": "Von meinen anderen Geräten anfordern",
+    "backfillRequested": "Deine anderen Geräte wurden gefragt…",
+    "backfillUnavailable": "Keines deiner anderen Geräte hat diese Datei."
   },
   "lightbox": {
     "zoomIn": "Vergrößern",
@@ -691,7 +729,25 @@
       "title": "„{{name}}“ verlassen?",
       "body": "Du erhältst keine Nachrichten mehr aus dieser Gruppe. Der Chatverlauf bleibt auf diesem Gerät.",
       "confirm": "Gruppe verlassen"
-    }
+    },
+    "label": {
+      "set": "Label festlegen",
+      "title": "Mitglieder-Label",
+      "hint": "Ein Emoji und ein paar Wörter neben dem Namen in dieser Gruppe.",
+      "remove": "Label entfernen"
+    },
+    "labelsAdminsOnly": "Nur Admins legen Labels fest",
+    "labelsAdminsOnlyHint": "Sonst legt jedes Mitglied sein eigenes Label fest.",
+    "end": {
+      "action": "Gruppe beenden",
+      "hint": "Niemand kann mehr Nachrichten senden. Das kann nicht rückgängig gemacht werden.",
+      "title": "Diese Gruppe beenden?",
+      "body": "In „{{group}}“ kann niemand mehr Nachrichten senden, und der Einladungslink funktioniert nicht mehr. Mitglieder können sie weiterhin lesen und löschen. Das kann nicht rückgängig gemacht werden."
+    },
+    "removeDeleteMessages": "Auch die Nachrichten löschen",
+    "removeDeleteMessagesHint": "Alles, was {{name}} in diese Gruppe gesendet hat, wird für alle gelöscht.",
+    "endedBy": "Diese Gruppe wurde von {{name}} beendet",
+    "endedByYou": "Du hast diese Gruppe beendet"
   },
   "info": {
     "media": "Medien und Dokumente",
@@ -1028,8 +1084,13 @@
       "title": "Anrufe",
       "allow": "Anrufe erlauben",
       "allowHint": "Sprach- und Videoanrufe, einschließlich Gruppenanrufen. Wenn deaktiviert, klingeln Anrufe auf keinem deiner Geräte und Anrufende sehen, dass du keine Anrufe annimmst.",
-      "relayOnly": "Anrufe nur über den {{appName}}-Server (verbirgt deine IP-Adresse)",
-      "relayOnlyHint": "Direkte Anrufe sind schneller, aber das Gerät der anderen Person kann deine IP-Adresse erfahren. Weitergeleitete Anrufe verbergen sie, haben aber eventuell eine etwas geringere Qualität."
+      "relayOnly": "Anrufe immer über Relay leiten (alle Kontakte)",
+      "relayOnlyHint": "Direkte Anrufe sind schneller, aber das Gerät der anderen Person kann deine IP-Adresse erfahren. Weitergeleitete Anrufe verbergen sie, haben aber eventuell eine etwas geringere Qualität.",
+      "lowData": "Weniger Daten für Anrufe verwenden",
+      "lowData_always": "Immer",
+      "lowData_mobile": "Bei mobilen Daten",
+      "lowData_never": "Nie",
+      "lowDataHint": "Senkt die Anrufqualität, um Daten zu sparen. „Bei mobilen Daten“ spart nur, solange ein Telefon nicht im WLAN ist; Computer nutzen dann normale Qualität. Gilt auf all deinen Geräten."
     },
     "bots": {
       "title": "Bots",
@@ -1147,7 +1208,8 @@
       "declinedByYou": "Du hast den Sprachanruf abgelehnt",
       "busy": "Besetzt",
       "failed": "Der Anruf konnte nicht verbunden werden",
-      "notAccepted": "Anrufe nicht angenommen"
+      "notAccepted": "Anrufe nicht angenommen",
+      "dropped": "Anruf abgebrochen · {{duration}}"
     },
     "videoTitle": "Videoanruf",
     "incomingVideo": "Eingehender Videoanruf…",
@@ -1175,6 +1237,8 @@
     "shareScreen": "Bildschirm teilen",
     "stopSharing": "Teilen beenden",
     "askScreen": "Bildschirm anfragen",
+    "pip": "Bild im Bild",
+    "pipExit": "Bild im Bild beenden",
     "askedScreen": "{{name}} wurde gebeten, den Bildschirm zu teilen…",
     "screenRequest": "{{name}} möchte deinen Bildschirm sehen",
     "screenRequestShare": "Teilen",
@@ -1188,7 +1252,8 @@
       "weak": "Schwache Verbindung",
       "mine": "Deine Verbindung ist schwach: Deine Stimme kann abbrechen",
       "peer": "Die Verbindung von {{name}} scheint schwach zu sein",
-      "cameraStopped": "Deine Kamera wurde automatisch angehalten, damit die Stimme klar bleibt (schwache Verbindung). Du kannst sie wieder einschalten."
+      "cameraStopped": "Deine Kamera wurde automatisch angehalten, damit die Stimme klar bleibt (schwache Verbindung). Du kannst sie wieder einschalten.",
+      "videoReduced": "Geringe Bandbreite – Videoqualität verringert"
     },
     "feedback": {
       "title": "Anrufqualität bewerten",
@@ -1207,7 +1272,57 @@
         "blurry": "Bild war unscharf",
         "dropped": "Anruf endete von selbst",
         "slow": "Verbindungsaufbau dauerte lange"
-      }
+      },
+      "includeStats": "Technische Anrufstatistiken mitsenden",
+      "includeStatsHint": "Nur Verbindungswerte (Verzögerung, verlorene Pakete, Codec). Keine Namen, Telefonnummern oder IP-Adressen."
+    },
+    "reactions": "Reaktionen",
+    "moreEmoji": "Weitere Emojis",
+    "devices": {
+      "button": "Geräte",
+      "microphone": "Mikrofon",
+      "camera": "Kamera",
+      "speaker": "Lautsprecher",
+      "default": "Systemstandard",
+      "micN": "Mikrofon {{n}}",
+      "cameraN": "Kamera {{n}}",
+      "speakerN": "Lautsprecher {{n}}",
+      "switchCamera": "Kamera wechseln",
+      "fallback": "Das gewählte Gerät ist nicht verfügbar. Das Standardgerät wird verwendet.",
+      "micGone": "Mikrofon getrennt. Das Standardmikrofon wird verwendet.",
+      "cameraGone": "Kamera getrennt. Die Standardkamera wird verwendet.",
+      "speakerGone": "Lautsprecher getrennt. Der Standardlautsprecher wird verwendet.",
+      "notConnected": "Gespeichertes Gerät (nicht verbunden)",
+      "namesHint": "Gerätenamen erscheinen, sobald du den Zugriff auf Mikrofon oder Kamera erlaubst, zum Beispiel durch einen Test unten.",
+      "testMic": "Mikrofon testen",
+      "stopTest": "Test beenden",
+      "micLevel": "Mikrofonpegel",
+      "previewCamera": "Kameravorschau",
+      "stopPreview": "Vorschau beenden",
+      "testSpeaker": "Testton abspielen",
+      "speakerSystem": "Anrufe nutzen den in den Toneinstellungen des Systems gewählten Lautsprecher."
+    },
+    "reconnecting": "Verbindung wird wiederhergestellt…",
+    "switchedToMobile": "Zu mobilen Daten gewechselt",
+    "stats": {
+      "title": "Anrufstatistiken",
+      "none": "Seit dem Öffnen der App kein Anruf auf diesem Gerät.",
+      "hint": "Von deinem letzten Anruf auf diesem Gerät. Nur im Arbeitsspeicher, nie gespeichert.",
+      "duration": "Dauer",
+      "rtt": "Umlaufzeit (Median / 90 %)",
+      "jitter": "Jitter (Median / 90 %)",
+      "loss": "Paketverlust (Median / 90 %)",
+      "freezes": "Bildaussetzer",
+      "relayed": "Über das Relay",
+      "yes": "Ja",
+      "no": "Nein",
+      "codecs": "Codecs",
+      "end": "Wie er endete",
+      "end_local": "Du hast aufgelegt",
+      "end_remote": "Die andere Person hat aufgelegt",
+      "end_dropped": "Verbindung verloren",
+      "end_failed": "Verbindung nicht möglich",
+      "videoAdapt": "Videoqualität verringert"
     }
   },
   "kt": {
@@ -1406,18 +1521,20 @@
     "bold": "Fett",
     "italic": "Kursiv",
     "strike": "Durchgestrichen",
-    "mono": "Monospace"
+    "mono": "Monospace",
+    "spoiler": "Spoiler"
   },
   "pin": {
     "action": "Anheften",
     "unpin": "Loslösen",
     "pinned": "Angeheftet",
     "title": "Wie lange anheften?",
-    "hint": "Angeheftete Nachrichten bleiben nur auf diesem Gerät. Ein Chat kann bis zu 3 haben; wenn du eine weitere anheftest, wird die älteste ersetzt.",
+    "hint": "Alle in diesem Chat sehen angeheftete Nachrichten. Ein Chat kann bis zu 3 haben; wenn du eine weitere anheftest, wird die älteste ersetzt.",
     "confirm": "Anheften",
     "h24": "24 Stunden",
     "d7": "7 Tage",
     "d30": "30 Tage",
+    "forever": "Bis zum Lösen",
     "bar": "Angeheftete Nachricht",
     "barCount": "Angeheftete Nachricht {{index}} von {{count}}"
   },
@@ -1427,7 +1544,7 @@
     "starred": "Markiert",
     "title": "Markierte Nachrichten",
     "empty": "Keine markierten Nachrichten",
-    "emptyHint": "Markiere eine Nachricht mit einem Stern, um sie hier zu finden. Sterne bleiben nur auf diesem Gerät und laufen nach 7 Tagen ab."
+    "emptyHint": "Markiere eine Nachricht mit einem Stern, um sie hier zu finden. Sterne sind privat: Nur deine eigenen Geräte sehen sie."
   },
   "invite": {
     "publicTitle": "Öffentliche Gruppe",
@@ -1518,6 +1635,36 @@
       "joined": "Gruppenanruf · {{duration}}",
       "startedByYou": "Du hast einen Gruppenanruf gestartet",
       "missed": "{{actor}} hat einen Gruppenanruf gestartet"
+    },
+    "raiseHand": "Hand heben",
+    "lowerHand": "Hand senken",
+    "handRaised": "{{name}} hat die Hand gehoben",
+    "raisedHands": "Gehobene Hände ({{count}})",
+    "lowerHandAsk": "Du sprichst gerade. Hand senken?",
+    "layoutGrid": "Raster",
+    "layoutSpeaker": "Sprecher",
+    "pin": "Anheften",
+    "unpin": "Lösen",
+    "askMute": "Bitten, stumm zu schalten",
+    "mutedBy": "{{name}} hat dich stummgeschaltet",
+    "removeFromCall": "Aus dem Anruf entfernen",
+    "removeConfirm": "{{name}} aus diesem Anruf entfernen? Die Person kann ihm nicht wieder beitreten.",
+    "removedBy": "{{name}} hat dich aus dem Anruf entfernt",
+    "removed": "{{name}} wurde aus dem Anruf entfernt",
+    "removedBanner": "Du wurdest aus diesem Anruf entfernt",
+    "autoMuted": "Viele Personen sind im Anruf, daher bist du stummgeschaltet beigetreten.",
+    "large": {
+      "start": "Großer Gruppenanruf",
+      "badge": "Großer Anruf",
+      "hint": "Bis zu {{max}} Personen über das Medien-Relay des Servers. Sprache und Video bleiben Ende-zu-Ende-verschlüsselt: Das Relay hat nie die Schlüssel.",
+      "unsupported": "Dies ist ein großer Anruf. Er erfordert, dass jeder Audio- und Videoframe auf dem Gerät verschlüsselt wird, was diese App auf diesem System nicht kann. Tritt über die Handy-App oder einen anderen Computer bei oder aktualisiere die App.",
+      "outdated": "Braucht ein App-Update, um teilzunehmen",
+      "connectFailed": "Keine Verbindung zum Medien-Relay des Anrufs möglich.",
+      "page": "{{page}} / {{pages}}",
+      "prevPage": "Vorherige Seite",
+      "nextPage": "Nächste Seite",
+      "speakerView": "Sprecheransicht",
+      "gridView": "Rasteransicht"
     }
   },
   "viewOnce": {
@@ -2316,5 +2463,234 @@
     "corrupt": "Die Datei ist nicht unversehrt angekommen und wurde gelöscht. Bitte darum, dass sie noch einmal gesendet wird.",
     "speedLimit": "Geschwindigkeitslimit",
     "speedNone": "Kein Limit"
+  },
+  "noteToSelf": {
+    "title": "Notiz an mich",
+    "hint": "Notizen, Dateien und Sprachnachrichten für dich, auf all deinen Geräten"
+  },
+  "scheduled": {
+    "sendLater": "Später senden",
+    "inOneHour": "In 1 Stunde",
+    "tonight": "Heute Abend um {{time}}",
+    "tomorrow": "Morgen um {{time}}",
+    "custom": "Datum und Uhrzeit wählen",
+    "schedule": "Planen",
+    "bar": "Geplante Nachrichten ({{count}})",
+    "title": "Geplante Nachrichten",
+    "deviceOnly": "Verschlüsselt auf diesem Gerät gespeichert und zur gewählten Zeit von hier gesendet, solange die App geöffnet ist. Ist die App dann geschlossen, wird die Nachricht gesendet, sobald du sie öffnest.",
+    "sendNow": "Jetzt senden",
+    "sendsAt": "Wird {{when}} gesendet",
+    "failed": "Nicht gesendet: {{error}}",
+    "attachments": "Anhänge: {{count}}",
+    "pastTime": "Wähle eine Zeit in der Zukunft",
+    "scheduledFor": "Geplant für {{when}}",
+    "editTitle": "Geplante Nachricht bearbeiten"
+  },
+  "folders": {
+    "title": "Ordner",
+    "hint": "Ordner sind Tabs in deiner Chatliste. Du kannst bis zu {{count}} haben, und sie bleiben auf all deinen Geräten erhalten.",
+    "new": "Neuer Ordner",
+    "edit": "Ordner bearbeiten",
+    "delete": "Ordner löschen",
+    "addTo": "Zu Ordner hinzufügen",
+    "name": "Name",
+    "namePlaceholder": "Zum Beispiel: Arbeit",
+    "emoji": "Ordner-Emoji",
+    "noEmoji": "Kein Emoji",
+    "rules": "Chats in diesem Ordner",
+    "ruleDirect": "Alle Einzelchats",
+    "ruleGroups": "Alle Gruppen",
+    "ruleUnread": "Nur ungelesene Chats",
+    "ruleUnreadHint": "Chats ohne ungelesene Nachrichten werden ausgeblendet",
+    "ruleMuted": "Stummgeschaltete Chats einbeziehen",
+    "included": "Hinzugefügte Chats",
+    "excluded": "Ausgeschlossene Chats",
+    "addChats": "Chats hinzufügen",
+    "excludeChats": "Chats ausschließen",
+    "includeTitle": "Hinzuzufügende Chats",
+    "excludeTitle": "Auszuschließende Chats",
+    "removeChat": "Entfernen",
+    "unknownChat": "Chat nicht auf diesem Gerät",
+    "noChats": "Keine Chats",
+    "needName": "Gib dem Ordner einen Namen.",
+    "needChats": "Aktiviere einen Chattyp oder füge Chats hinzu.",
+    "limit": "Du kannst bis zu {{count}} Ordner haben.",
+    "moveUp": "Nach oben",
+    "moveDown": "Nach unten",
+    "suggested": "Vorgeschlagene Ordner",
+    "archivedHint": "Dieser Chat ist archiviert: Er erscheint wieder in Ordnern, sobald du ihn aus dem Archiv holst.",
+    "preset": {
+      "unread": "Ungelesen",
+      "direct": "Einzelchats",
+      "groups": "Gruppen"
+    },
+    "presetHint": {
+      "unread": "Chats mit ungelesenen Nachrichten",
+      "direct": "Deine Einzelchats",
+      "groups": "Alle deine Gruppen"
+    }
+  },
+  "calls": {
+    "title": "Anrufe",
+    "all": "Alle",
+    "missed": "Verpasst",
+    "incoming": "Eingehend",
+    "outgoing": "Ausgehend",
+    "declined": "Abgelehnt",
+    "empty": "Noch keine Anrufe",
+    "emptyMissed": "Keine verpassten Anrufe",
+    "start": "Anruf starten",
+    "search": "Kontakte suchen",
+    "inProgress": "Läuft",
+    "callBack": "Zurückrufen",
+    "openChat": "Chat öffnen",
+    "delete": "Aus der Anrufliste entfernen",
+    "clear": "Anrufliste leeren",
+    "clearBody": "Alle Anrufe werden aus dieser Liste und aus deinen Chats entfernt, auf allen deinen Geräten.",
+    "missedFrom": "Verpasster Anruf von {{name}}",
+    "missedVideoFrom": "Verpasster Videoanruf von {{name}}",
+    "missedCall": "Verpasster Anruf"
+  },
+  "mediaSettings": {
+    "section": "Medien",
+    "quality": "Qualität gesendeter Fotos und Videos",
+    "standard": "Standard",
+    "high": "Hoch",
+    "qualityHint": "Hohe Qualität sendet schärfere, größere Fotos, deren Versand länger dauert. Standort und andere Fotodetails werden immer entfernt.",
+    "autoDownload": "Automatisch herunterladen",
+    "autoHint": "Aus Nachrichtenanfragen wird nichts automatisch heruntergeladen.",
+    "photos": "Fotos",
+    "videos": "Videos",
+    "voice": "Sprachnachrichten",
+    "files": "Dateien",
+    "wifi": "Im WLAN",
+    "cellular": "Mit mobilen Daten",
+    "hd": "HD",
+    "hdOn": "Hohe Qualität: an",
+    "hdOff": "Hohe Qualität: aus"
+  },
+  "notifProfiles": {
+    "title": "Benachrichtigungsprofile",
+    "hint": "Solange ein Profil aktiv ist, können dich nur die erlaubten Chats benachrichtigen. Aktiviere es selbst oder lege einen Zeitplan fest.",
+    "new": "Neues Profil",
+    "edit": "Profil bearbeiten",
+    "delete": "Profil löschen",
+    "name": "Name",
+    "namePlaceholder": "Arbeit, Schlafen…",
+    "emoji": "Emoji",
+    "needName": "Gib dem Profil einen Namen.",
+    "limit": "Du kannst bis zu {{count}} Profile haben.",
+    "allowed": "Erlaubte Chats",
+    "allowedHint": "Nachrichten und Anrufe aus diesen Chats benachrichtigen dich weiterhin.",
+    "addAllowed": "Chats hinzufügen",
+    "callsEveryone": "Anrufe von allen erlauben",
+    "callsEveryoneHint": "Anrufe klingeln von allen; Nachrichten bleiben stumm.",
+    "mentions": "Bei @Erwähnungen benachrichtigen",
+    "schedule": "Zeitplan",
+    "scheduleHint": "Zu festgelegten Zeiten automatisch aktivieren",
+    "start": "Beginn",
+    "end": "Ende",
+    "overnight": "Endet am nächsten Tag.",
+    "noDays": "Wähle mindestens einen Tag.",
+    "everyDay": "Jeden Tag",
+    "allDay": "Ganztägig",
+    "on": "An",
+    "off": "Aus",
+    "turnOn": "Aktivieren",
+    "turnOff": "Deaktivieren",
+    "turnOnTitle": "{{name}} aktivieren",
+    "untilOff": "Bis du es deaktivierst",
+    "untilTime": "Bis {{time}}",
+    "choice": {
+      "forever": "Bis ich es deaktiviere",
+      "hour": "Für 1 Stunde",
+      "schedule": "Bis der Zeitplan endet"
+    }
+  },
+  "callLink": {
+    "section": "Anruflinks",
+    "create": "Anruflink erstellen",
+    "newTitle": "Neuer Anruflink",
+    "name": "Name",
+    "namePlaceholder": "Team-Anruf",
+    "approval": "Neue Teilnehmer bestätigen",
+    "approvalHint": "Wer den Link öffnet, wartet, bis ein Admin ihn hereinlässt.",
+    "expiry": "Link gültig",
+    "expiryChoice": {
+      "never": "Ohne Enddatum",
+      "1h": "Für 1 Stunde",
+      "1d": "Für 1 Tag",
+      "7d": "Für 7 Tage",
+      "30d": "Für 30 Tage"
+    },
+    "expiresAt": "Gültig bis {{time}}",
+    "expired": "Abgelaufen",
+    "hint": "Jeder mit dem Link kann am Anruf teilnehmen, jetzt oder später. Bis zu {{max}} Geräte gleichzeitig.",
+    "share": "Link teilen",
+    "settings": "Einstellungen des Anruflinks",
+    "delete": "Anruflink löschen",
+    "deleteBody": "Der Link funktioniert für niemanden mehr und der Anruflink verschwindet aus deiner Liste.",
+    "leaveBody": "Der Anruflink verschwindet aus deiner Liste. Zurück kommst du nur mit seinem Link.",
+    "resetBody": "Der aktuelle Link funktioniert nicht mehr. Abgewiesene können mit dem neuen erneut fragen.",
+    "linkOff": "Der Link ist aus",
+    "turnOn": "Neuen Link erstellen",
+    "notAdmin": "Nur Admins sehen und teilen den Link.",
+    "inCall": "Im Anruf: {{count}}",
+    "waitingCount": "Warten auf Einlass: {{count}}"
+  },
+  "preJoin": {
+    "title": "Am Anruf teilnehmen",
+    "cameraOff": "Deine Kamera ist aus",
+    "nobody": "Noch niemand im Anruf",
+    "inCall": "Im Anruf: {{names}}",
+    "inCallMore": "Im Anruf: {{names}} +{{count}}",
+    "full": "Der Anruf ist voll",
+    "waiting": "Warten, bis ein Admin dich hereinlässt…",
+    "denied": "Ein Admin hat dich nicht hereingelassen.",
+    "start": "Anruf starten"
+  },
+  "lobby": {
+    "wants": "{{name}} möchte teilnehmen",
+    "many": "Möchten teilnehmen: {{count}}",
+    "show": "Anzeigen",
+    "hide": "Ausblenden",
+    "approve": "Zulassen",
+    "deny": "Ablehnen",
+    "approveAll": "Alle zulassen",
+    "denyAll": "Alle ablehnen"
+  },
+  "backups": {
+    "title": "Backups in einen Ordner",
+    "hint": "Eine verschlüsselte Kopie deiner Chats, Kontakte, Gruppen und Einstellungen in einem Ordner deiner Wahl. Nur dein Konto kann sie öffnen: Stelle sie wieder her, wenn du dich auf einer neuen Installation anmeldest.",
+    "noFolder": "Kein Ordner gewählt",
+    "chooseFolder": "Ordner wählen",
+    "iosFolder": "In der Dateien-App gespeichert, im Ordner Backups dieser App.",
+    "now": "Jetzt sichern",
+    "running": "Sicherung läuft… {{percent}} %",
+    "done": "Backup gespeichert: {{messages}} Nachrichten, {{media}} Mediendateien.",
+    "last": "Letztes Backup: {{date}} ({{size}})",
+    "never": "Noch kein Backup.",
+    "failed": "Das letzte Backup ist fehlgeschlagen: {{error}}",
+    "auto": "Automatische Backups",
+    "auto_off": "Aus",
+    "auto_daily": "Täglich",
+    "auto_weekly": "Wöchentlich",
+    "keep": "Aufbewahrte Backups",
+    "media": "Fotos und Dateien einschließen",
+    "mediaHint": "Macht das Backup größer. Selbstlöschende und Einmal-Ansicht-Nachrichten werden nie gesichert.",
+    "purge": "Mit dem Notfallpasswort löschen",
+    "purgeHint": "Das Notfallpasswort löscht auch die Backups dieses Kontos im Ordner.",
+    "temporary": "Im temporären Modus werden keine Backups erstellt.",
+    "restore": "Aus Backup-Datei wiederherstellen",
+    "restoreHint": "Holt die Chats aus einem Backup dieses Kontos zurück. Was schon hier ist, bleibt erhalten, und dieses Gerät behält seine eigenen Sicherheitsschlüssel.",
+    "restoreOffer": "Chats aus einem Backup wiederherstellen?",
+    "restoreConfirm": "Das Backup vom {{date}} wiederherstellen?",
+    "restoring": "Wiederherstellung… {{percent}} %",
+    "restored": "{{messages}} Nachrichten und {{media}} Mediendateien wiederhergestellt.",
+    "skip": "Nicht jetzt",
+    "errWrongAccount": "Dieses Backup gehört zu einem anderen Konto.",
+    "errCorrupt": "Die Backup-Datei ist beschädigt oder wurde verändert. Es wurde nichts wiederhergestellt.",
+    "errNotBackup": "Das ist keine Backup-Datei.",
+    "errFolder": "Der Backup-Ordner kann nicht verwendet werden. Wähle einen anderen."
   }
 }

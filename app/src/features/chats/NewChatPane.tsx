@@ -10,7 +10,7 @@ import { UserAvatar } from "../../components/UserAvatar";
 import { api, parseError } from "../../lib/api";
 import { formatAccountNumber } from "../../lib/format";
 import type { Contact } from "../../lib/types";
-import { errorText, openDirect, openSettings } from "../../store/actions";
+import { errorText, openDirect, openNoteToSelf, openSettings } from "../../store/actions";
 import { setApp, upsertContact } from "../../store/app";
 import { useSortedContacts } from "../../store/selectors";
 import { accountQueryKind } from "./accountLookup";
@@ -36,6 +36,26 @@ export function ContactRow({ c, onClick, right }: { c: Contact; onClick: () => v
         </span>
       )}
       {right}
+    </button>
+  );
+}
+
+/** Whether a search matches "Note to Self" (in the app's language, or in English). */
+export function matchesNoteToSelf(query: string, title: string): boolean {
+  const q = query.trim().toLowerCase();
+  return !!q && (title.toLowerCase().includes(q) || "note to self".includes(q));
+}
+
+/** "Note to Self": a conversation with ourselves, synced to our own linked devices only. */
+export function NoteToSelfRow({ onClick }: { onClick: () => void }) {
+  const { t } = useTranslation();
+  return (
+    <button type="button" className="row" onClick={onClick}>
+      <UserAvatar name={t("noteToSelf.title")} seed="note-to-self" size={44} note />
+      <div className="flex1">
+        <div className="row-title">{t("noteToSelf.title")}</div>
+        <div className="row-sub truncate">{t("noteToSelf.hint")}</div>
+      </div>
     </button>
   );
 }
@@ -92,6 +112,9 @@ export function NewChatPane() {
       </div>
       <div className="pane-scroll" style={{ paddingBottom: 12 }}>
         {query && <AccountLookupRow query={query.trim()} onOpened={() => setQuery("")} />}
+        {(!query || matchesNoteToSelf(query, t("noteToSelf.title"))) && (
+          <NoteToSelfRow onClick={() => void openNoteToSelf()} />
+        )}
         {!query && (
           <>
             {action(<Icon name="users" size={21} />, t("newGroup.title"), null, () => setApp({ sidebar: "new_group" }))}

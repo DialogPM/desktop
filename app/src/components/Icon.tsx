@@ -45,6 +45,8 @@ const ICONS = {
   camera: ["M3 8h4l2-3h6l2 3h4v12H3z", "M12 10a3.5 3.5 0 1 0 0 7a3.5 3.5 0 0 0 0-7z"],
   // Disappearing messages (badge on chat avatars, like other messengers).
   timer: ["M12 3a9 9 0 1 1-8.6 6.3", "*M4.6 6.4h0", "*M7.6 3.9h0", "M12 8v4.5l3 1.8"],
+  // Note to Self (our conversation with ourselves).
+  bookmark: ["M6 3h12v18l-6-4.5L6 21z"],
   clock: ["M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18z", "M12 7v5l3 2"],
   chevron: ["M9 6l6 6-6 6"],
   moon: ["M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"],
@@ -64,6 +66,7 @@ const ICONS = {
   smartphone: ["M7 2h10v20H7z", "*M12 18h0"],
   terminal: ["M4 17l6-5-6-5", "M12 19h8"],
   screen: ["M3 5h18v12H3z", "M8 21h8", "M12 17v4"],
+  pip: ["M3 5h18v14H3z", "#M12.5 12h6.5v5h-6.5z"],
   key: ["M8 15a4 4 0 1 0 0-8a4 4 0 0 0 0 8z", "M12 11h9", "M18 11v3", "M21 11v2"],
   palette: [
     "M12 3a9 9 0 0 0 0 18c1.4 0 2-1 2-2 0-1.5-1-1.8-1-3 0-1 .8-2 2-2h2a4 4 0 0 0 4-4c0-4-4-7-9-7z",

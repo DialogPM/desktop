@@ -21,7 +21,6 @@ use crate::util::now_ms;
 
 /// Images and voice notes up to this size are downloaded automatically (accepted
 /// conversations only, see engine/requests.rs).
-pub(super) const AUTO_DOWNLOAD_MAX: i64 = 16 * 1024 * 1024;
 /// Delete-for-everyone is accepted for messages up to this age.
 const DELETE_WINDOW_MS: i64 = 2 * 24 * 3600 * 1000 + 3600 * 1000;
 /// Edits are accepted for messages up to this age.
@@ -147,10 +146,10 @@ impl Inner {
                 if from_me {
                     // Our own message, received as a group member on another device.
                     if dm.group_id.is_some() {
-                        self.handle_data(&me, env.source_device, dm, true).await?;
+                        self.handle_data(&me, env.source_device, dm, true, env.server_timestamp).await?;
                     }
                 } else {
-                    self.handle_data(&env.source_account, env.source_device, dm, false).await?;
+                    self.handle_data(&env.source_account, env.source_device, dm, false, env.server_timestamp).await?;
                 }
             }
             Content::Receipt { kind, ids } => {
@@ -218,6 +217,23 @@ impl Inner {
             Content::GroupHistoryCleared { group_id, before } => {
                 if env.kind == 7 && env.group_id.as_deref() == Some(group_id.as_str()) {
                     self.on_group_history_cleared(&group_id, &env.source_account, before)?;
+                }
+            }
+            // Group admin tools (engine/group_admin.rs): to the group, or pairwise from an admin
+            // to a member who joined (labels only). The sender is checked there.
+            Content::GroupLabels { group_id, labels, admins_only, rule_at } => {
+                if env.kind != 7 || env.group_id.as_deref() == Some(group_id.as_str()) {
+                    self.on_group_labels(&env.source_account, &group_id, labels, admins_only, rule_at)?;
+                }
+            }
+            Content::GroupEnded { group_id, at } => {
+                if env.kind == 7 && env.group_id.as_deref() == Some(group_id.as_str()) {
+                    self.on_group_ended(&env.source_account, &group_id, at, env.server_timestamp)?;
+                }
+            }
+            Content::GroupMemberMessagesDeleted { group_id, account, before } => {
+                if env.kind == 7 && env.group_id.as_deref() == Some(group_id.as_str()) {
+                    self.on_member_messages_deleted(&env.source_account, &group_id, &account, before)?;
                 }
             }
             Content::Call(signal) if signal.group_id.is_some() => {
@@ -404,11 +420,20 @@ impl Inner {
             SyncMessage::ViewOnceOpened { sender, id } => self.apply_view_once_opened_sync(&sender, &id),
             SyncMessage::ProfileKey { key } => self.apply_profile_key_sync(&key).await,
             SyncMessage::Sessions { peer, state } => self.apply_sessions_sync(&peer, state),
+            // Stars and "delete for me" (engine/marks.rs, engine/wipe.rs).
+            SyncMessage::Starred { sender, id, starred } => self.apply_star_sync(&sender, &id, starred),
+            SyncMessage::DeletedForMe { entries } => self.apply_deleted_for_me_sync(&entries),
+            SyncMessage::ClearedForMe { peer, group_id, before, remove } => self.apply_cleared_for_me_sync(peer.as_deref(), group_id.as_deref(), before, remove),
+            SyncMessage::CallLog { seen_at, cleared_at, deleted } => self.apply_call_log_sync(seen_at, cleared_at, deleted),
+            // Attachments asked of our other devices (engine/attachment_backfill.rs).
+            SyncMessage::AttachmentRequest { sender, id, attachment } => self.on_attachment_request(sender, id, attachment),
+            SyncMessage::AttachmentReupload { sender, id, attachment, upload } => self.on_attachment_reupload(sender, id, attachment, upload),
         }
     }
 
-    /// Handles a data message from `sender` (another account, or ourselves via a group).
-    async fn handle_data(self: &Rc<Self>, sender: &str, device: u32, dm: DataMessage, outgoing: bool) -> Result<()> {
+    /// Handles a data message from `sender` (another account, or ourselves via a group), in an
+    /// envelope the server received at `received` (its clock; 0: unknown).
+    async fn handle_data(self: &Rc<Self>, sender: &str, device: u32, dm: DataMessage, outgoing: bool, received: i64) -> Result<()> {
         // Sender-chosen ids become file names (attachments) and row keys: UUIDs only.
         let targets_ok = dm.quote.as_deref().is_none_or(crate::util::is_id)
             && dm.delete.as_deref().is_none_or(crate::util::is_id)
@@ -448,7 +473,7 @@ impl Inner {
                         }
                     }
                 };
-                self.apply_data(&conv_id, sender, device, dm, outgoing)
+                self.apply_data_received(&conv_id, sender, device, dm, outgoing, received)
             }
             None => self.handle_data_in_direct(sender, device, sender, dm, outgoing).await,
         }
@@ -470,12 +495,33 @@ impl Inner {
     }
 
     /// Applies a data message to a conversation (new message or modification).
-    pub(super) fn apply_data(self: &Rc<Self>, conv_id: &str, sender: &str, device: u32, mut dm: DataMessage, outgoing: bool) -> Result<()> {
+    pub(super) fn apply_data(self: &Rc<Self>, conv_id: &str, sender: &str, device: u32, dm: DataMessage, outgoing: bool) -> Result<()> {
+        self.apply_data_received(conv_id, sender, device, dm, outgoing, 0)
+    }
+
+    /// [`Self::apply_data`] for a message out of an envelope the server received at `received`
+    /// (its clock, milliseconds; 0: unknown, the moment it is applied counts).
+    pub(super) fn apply_data_received(
+        self: &Rc<Self>,
+        conv_id: &str,
+        sender: &str,
+        device: u32,
+        mut dm: DataMessage,
+        outgoing: bool,
+        received: i64,
+    ) -> Result<()> {
         let now = now_ms();
         // Senders choose `sent_at`; never let it lie far in the future (list ordering).
         dm.sent_at = dm.sent_at.min(now + 5 * 60_000);
         if !limit_incoming(&mut dm) {
             log::warn!("dropping malformed message from {sender}");
+            return Ok(());
+        }
+        // A group that ended (engine/group_admin.rs) takes nothing from after its end: no
+        // message, and no change to the messages in it (reactions, edits, deletions, pins,
+        // votes, everything below). Judged by the server's time, not the sender's `sent_at`.
+        if self.closed_by_end(conv_id, dm.sent_at, received) {
+            log::warn!("dropping a message from {sender}: its group has ended");
             return Ok(());
         }
         if let Some(reaction) = &dm.reaction {
@@ -539,6 +585,10 @@ impl Inner {
         // Live locations (engine/live_location.rs): a position or the end changes the message.
         if let Some(u) = &dm.live_update {
             return self.apply_live_update(conv_id, sender, &dm.id, u, dm.sent_at);
+        }
+        // Shared pins (engine/marks.rs): not a message, only a notice of it.
+        if let Some(p) = &dm.pin {
+            return self.apply_pin(conv_id, sender, &dm.id, p, dm.sent_at);
         }
         // Polls (engine/polls.rs): a vote or a close changes the poll's message.
         if let Some(v) = &dm.poll_vote {
@@ -632,19 +682,26 @@ impl Inner {
             .iter()
             .enumerate()
             .filter(|(_, a)| {
-                let kind_ok = if dm.view_once {
-                    !outgoing && super::view_once::valid_view_once_kind(&a.kind)
+                // View-once media is always fetched (it is shown once, from here); the rest by
+                // the auto-download rules (engine/media_settings.rs).
+                let wanted = if dm.view_once {
+                    !outgoing && super::view_once::valid_view_once_kind(&a.kind) && a.size <= super::media_settings::AUTO_DOWNLOAD_MAX
                 } else {
-                    a.kind == "image" || a.kind == "voice"
+                    self.auto_download_allowed(&a.kind, a.size)
                 };
                 // Delivered after the retention limit: stored erased, nothing to fetch.
-                accepted && kind_ok && a.size <= AUTO_DOWNLOAD_MAX && !self.media_past_retention(dm.sent_at, now)
+                accepted && wanted && !self.media_past_retention(dm.sent_at, now)
             })
             .map(|(i, _)| format!("{}-{i}", dm.id))
             .collect();
         let id = dm.id.clone();
         if self.message_row(&id)?.is_some() {
             return Ok(()); // already here (the insert below would ignore it)
+        }
+        // A late copy of our own message (from another of our devices) that an admin deleted
+        // with all of our messages stays deleted; `insert_message` checks the others' copies.
+        if outgoing && self.deleted_with_member(conv_id, sender, dm.sent_at) {
+            return Ok(());
         }
         let session_id = self.session_for_received(conv_id, dm.session.as_ref(), outgoing, &id)?;
         let inserted = self.insert_message(NewMessage {
@@ -691,6 +748,10 @@ impl Inner {
         }
         if let Some(prompt) = &dm.prompt {
             self.store_prompt(&id, prompt)?;
+        }
+        // Reply privately (engine/private_replies.rs), checked by `limit_incoming`.
+        if let Some(pq) = &dm.private_quote {
+            self.store_private_quote(&id, pq)?;
         }
         if let Some(poll) = &dm.poll {
             self.store_poll(&id, conv_id, poll)?;
@@ -889,10 +950,19 @@ pub(super) fn limit_incoming(dm: &mut DataMessage) -> bool {
     if !super::polls::limit_poll_fields(dm) {
         return false;
     }
+    if dm.pin.as_ref().is_some_and(|p| !crate::sanitize::is_valid_pin(p)) {
+        return false;
+    }
     if !super::sessions::limit_session_fields(dm) {
         return false;
     }
     super::agent_control::limit_control_fields(dm);
+    // Reply privately (engine/private_replies.rs): a group reference that does not hold goes,
+    // the message stays an ordinary reply.
+    let (direct, quote) = (dm.group_id.is_none(), dm.quote.clone());
+    if dm.private_quote.as_mut().is_some_and(|pq| !crate::sanitize::sanitize_private_quote(pq, direct, quote.as_deref())) {
+        dm.private_quote = None;
+    }
     dm.attachments.truncate(MAX_ATTACHMENTS);
     dm.expire_timer = dm.expire_timer.clamp(0, 10 * 365 * 24 * 3600);
     if let Some(loc) = dm.location.as_mut() {

@@ -443,6 +443,54 @@ END;
 -- 32: public groups (engine/invites.rs): the name (@name) under which the group's admins
 -- published its invite link, as the server reports it; NULL for a private group.
 ALTER TABLE groups ADD COLUMN public_name TEXT;
+"#, r#"
+-- 33: scheduled messages (engine/scheduled.rs), kept on the device that scheduled them until
+-- they are sent. `payload_json`: the request without its attachments; `attachments_json`: the
+-- attachments already stored (StoredAttachment list) under the id the message will have.
+-- `error`: why it could not go when due (it then waits for the user).
+CREATE TABLE scheduled_messages (
+    id               TEXT PRIMARY KEY,
+    conversation_id  TEXT NOT NULL,
+    send_at          INTEGER NOT NULL,
+    payload_json     TEXT NOT NULL,
+    attachments_json TEXT NOT NULL DEFAULT '[]',
+    error            TEXT,
+    created_at       INTEGER NOT NULL
+);
+CREATE INDEX scheduled_messages_conversation ON scheduled_messages (conversation_id, send_at);
+"#, r#"
+-- 34: the call log (engine/call_log.rs) is read from the call entries of every chat, newest
+-- first; the expression is the one of its query.
+CREATE INDEX messages_calls ON messages(sent_at)
+ WHERE kind = 'system' AND json_extract(system_json, '$.type') IN ('call', 'group_call');
+"#, r#"
+-- 35: group admin tools (engine/group_admin.rs). Member labels: one row per member that has
+-- (or had) one; an empty label is a removal kept for ordering (`set_at`, the setter's clock).
+-- `labels_admins_only`: only admins set labels (else every member sets their own), as of
+-- `labels_rule_at`. `ended_by` / `ended_at`: an admin ended the group for good.
+CREATE TABLE group_labels (
+    group_id   TEXT NOT NULL,
+    account_id TEXT NOT NULL,
+    label      TEXT NOT NULL,
+    set_by     TEXT NOT NULL,
+    set_at     INTEGER NOT NULL,
+    PRIMARY KEY (group_id, account_id)
+);
+ALTER TABLE groups ADD COLUMN labels_admins_only INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE groups ADD COLUMN labels_rule_at INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE groups ADD COLUMN ended_by TEXT;
+ALTER TABLE groups ADD COLUMN ended_at INTEGER;
+"#, r#"
+-- 36: private replies (engine/private_replies.rs): the group of the message a direct message
+-- quotes, and the quoted text it carried (shown when that message is not here).
+CREATE TABLE private_quotes (
+    message_id TEXT PRIMARY KEY,
+    group_id   TEXT NOT NULL,
+    quote_text TEXT
+);
+CREATE TRIGGER private_quotes_message_gone AFTER DELETE ON messages BEGIN
+    DELETE FROM private_quotes WHERE message_id = OLD.id;
+END;
 "#];
 
 pub struct Db {
@@ -458,6 +506,26 @@ impl Db {
         conn.execute_batch("PRAGMA cipher_memory_security = ON;")?;
         conn.execute_batch(&format!("PRAGMA key = \"x'{}'\";", hex::encode(key)))?;
         Self::init(conn)
+    }
+
+    /// Tests of upgrades: a database as an older version of the app left it, with only the
+    /// first `version` migrations applied (version 32 is the app 0.2.23).
+    #[cfg(all(test, not(target_arch = "wasm32")))]
+    pub(crate) fn create_at_version(path: &Path, key: &[u8; 32], version: usize) -> Result<Self> {
+        let conn = Connection::open(path)?;
+        conn.execute_batch(&format!("PRAGMA key = \"x'{}'\";", hex::encode(key)))?;
+        conn.execute_batch("PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; CREATE TABLE schema_version (v INTEGER NOT NULL);")?;
+        for m in &MIGRATIONS[..version] {
+            conn.execute_batch(m)?;
+        }
+        conn.execute("INSERT INTO schema_version (v) VALUES (?1)", params![version as i64])?;
+        Ok(Self { conn })
+    }
+
+    /// The schema version this build migrates to.
+    #[cfg(test)]
+    pub(crate) fn latest_version() -> usize {
+        MIGRATIONS.len()
     }
 
     /// Whether this database lives only in memory (nothing on disk).

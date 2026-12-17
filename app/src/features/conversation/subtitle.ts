@@ -14,6 +14,8 @@ export function useSubtitle(conv: Conversation): { text: string; accent: boolean
   const group = useApp((s) => s.groups[conv.id]);
   const names = typing ? Object.values(typing).map((x) => x.name) : [];
 
+  // Note to Self: no presence or typing of our own, what it is instead.
+  if (conv.note_to_self) return { text: t("noteToSelf.hint"), accent: false };
   if (names.length) {
     if (conv.kind === "direct") return { text: conv.peer_assistant ? t("assistant.peer.typing") : t("presence.typing"), accent: true };
     if (names.length === 1) return { text: t("presence.typingName", { name: names[0] }), accent: true };

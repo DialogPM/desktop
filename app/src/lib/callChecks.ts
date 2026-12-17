@@ -2,7 +2,8 @@
 // crates/chat-core/src/engine/call_checks.rs (the core already drops what fails these; this is
 // the second line of defense): at most one audio and one video section over UDP/TLS/RTP/SAVPF,
 // no data channels, a single SHA-256 DTLS fingerprint, a=setup present, ≤16 KB; ICE candidates
-// capped and reduced to the fields WebRTC needs.
+// capped and reduced to the fields WebRTC needs. Codec lines (VP8, VP9, H.264, AV1, H.265 and
+// their fmtp) pass as long as the size and line limits hold (lib/callVideo.ts orders them).
 
 export const MAX_SDP_BYTES = 16 * 1024;
 const MAX_SDP_LINE = 2048;
@@ -158,4 +159,55 @@ export function cleanCandidate(c: unknown): RTCIceCandidateInit | null {
     out.usernameFragment = o.usernameFragment;
   }
   return out;
+}
+
+// --- reactions in a call -------------------------------------------------------------------
+
+/** Longest reaction accepted (crates/chat-core/src/sanitize.rs MAX_REACTION_BYTES). */
+const MAX_REACTION_BYTES = 32;
+
+function isEmojiBase(c: number): boolean {
+  return (
+    [0xa9, 0xae, 0x203c, 0x2049, 0x2122, 0x2139, 0x3030, 0x303d, 0x3297, 0x3299, 0x2934, 0x2935].includes(c) ||
+    (c >= 0x2194 && c <= 0x21aa) ||
+    (c >= 0x231a && c <= 0x23ff) ||
+    c === 0x24c2 ||
+    (c >= 0x25a0 && c <= 0x25ff) ||
+    (c >= 0x2600 && c <= 0x27bf) ||
+    (c >= 0x2b00 && c <= 0x2bff) ||
+    (c >= 0x1f000 && c <= 0x1f1e5) ||
+    (c >= 0x1f200 && c <= 0x1faff)
+  );
+}
+
+const isRegional = (c: number) => c >= 0x1f1e6 && c <= 0x1f1ff;
+
+/** Whether `s` is exactly one emoji, by the core's rule (sanitize.rs `is_single_emoji`): a
+ *  ZWJ sequence, a flag, a keycap, with skin tone / variation selector / tag sequence. */
+export function isSingleEmoji(s: string): boolean {
+  if (s.length === 0 || byteLength(s) > MAX_REACTION_BYTES) return false;
+  const cps = [...s].map((c) => c.codePointAt(0)!);
+  if (cps.some(isRegional)) return cps.length === 2 && cps.every(isRegional);
+  const first = cps[0];
+  if ((first >= 0x30 && first <= 0x39) || first === 0x23 || first === 0x2a) {
+    return (cps.length === 2 && cps[1] === 0x20e3) || (cps.length === 3 && cps[1] === 0xfe0f && cps[2] === 0x20e3);
+  }
+  return s.split("‍").every((part) => {
+    const p = [...part].map((c) => c.codePointAt(0)!);
+    if (p.length === 0 || !isEmojiBase(p[0])) return false;
+    let tags = false;
+    for (const c of p.slice(1)) {
+      if (!tags && (c === 0xfe0e || c === 0xfe0f || c === 0x20e3 || (c >= 0x1f3fb && c <= 0x1f3ff))) continue;
+      if (c >= 0xe0020 && c <= 0xe007e) tags = true;
+      else if (c === 0xe007f && tags) tags = false;
+      else return false;
+    }
+    return !tags;
+  });
+}
+
+/** The emoji of a reaction signal (`{emoji}`), or null when it is not exactly one emoji. */
+export function cleanReaction(data: Record<string, unknown> | null | undefined): string | null {
+  const e = data?.emoji;
+  return typeof e === "string" && isSingleEmoji(e) ? e : null;
 }

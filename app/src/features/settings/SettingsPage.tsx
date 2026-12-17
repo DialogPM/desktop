@@ -1,4 +1,6 @@
 import { BRAND_NAME } from "../../brand";
+import { CallDevices } from "./CallDevices";
+import { CallStatsRow } from "./CallStatsSection";
 import { Menu, Text } from "@mantine/core";
 import { IconMoonStars } from "@tabler/icons-react";
 import { modals } from "@mantine/modals";
@@ -41,6 +43,7 @@ import { setDefaultTimer, useDefaultTimer } from "../../lib/defaultTimer";
 import { DISAPPEARING_OPTIONS, disappearingLabel } from "../../lib/messageText";
 import { dndUntilText, setDnd, useDnd } from "../../lib/dnd";
 import { openDndDialog } from "./dndDialog";
+import { ProfilesSettings } from "./profiles";
 import { maskVoice, recordSample, useVoiceMask, VOICE_MASK_AVAILABLE } from "../../lib/voiceMask";
 import { bytesToBase64, encodeWav } from "../../lib/wav";
 import { applyEffect, useCallAudioPrefs, VOICE_EFFECT_EMOJI, VOICE_EFFECTS, type VoiceEffect } from "../../lib/voiceFx";
@@ -361,6 +364,7 @@ function PrivacySection() {
       <DefaultTimerPrivacy />
       <MediaRetentionPrivacy />
       <CallsPrivacy />
+      <CallDevices />
       {VOICE_MASK_AVAILABLE && <VoiceMaskPrivacy />}
       <BlockedRow />
     </>
@@ -411,6 +415,7 @@ function NotificationsSection() {
           {t("dnd.change")}
         </button>
       )}
+      <ProfilesSettings />
       <div className="list-card">
         <PrivacyRow label={t("settings.notifications.desktop")} sub={t("settings.notifications.desktopHint")} on={prefs.desktop} onToggle={() => void toggleDesktop()} />
         <PrivacyRow label={t("settings.notifications.sound")} sub={t("settings.notifications.soundHint")} on={prefs.sound} onToggle={() => prefs.set({ sound: !prefs.sound })} />
@@ -576,11 +581,13 @@ function MediaRetentionPrivacy() {
   );
 }
 
-/** Settings → Privacy → Calls: allow calls, relay-only calls (synced to our other devices). */
+/** Settings → Privacy → Calls: allow calls, relay-only calls, use less data for calls (synced to
+ *  our other devices). */
 function CallsPrivacy() {
   const { t } = useTranslation();
   const allow = useCallSettings((s) => s.allow_calls);
   const relay = useCallSettings((s) => s.relay_only);
+  const lowData = useCallSettings((s) => s.low_data);
   const denoise = useCallAudioPrefs((s) => s.denoise);
   const setDenoise = useCallAudioPrefs((s) => s.setDenoise);
   return (
@@ -599,9 +606,31 @@ function CallsPrivacy() {
         />
         {VOICE_MASK_AVAILABLE && <PrivacyRow label={t("voiceFx.denoiseSetting")} sub={t("voiceFx.denoiseHint")} on={denoise} onToggle={() => setDenoise(!denoise)} />}
       </div>
+      <div className="sub-label" style={{ marginTop: 8 }}>
+        {t("settings.calls.lowData")}
+      </div>
+      <div className="seg" role="radiogroup" aria-label={t("settings.calls.lowData")}>
+        {LOW_DATA.map((v) => (
+          <button
+            type="button"
+            key={v}
+            role="radio"
+            aria-checked={lowData === v}
+            data-active={lowData === v}
+            disabled={!allow}
+            onClick={() => void attempt(() => setCallSettings({ low_data: v }))}
+          >
+            {t(`settings.calls.lowData_${v}`)}
+          </button>
+        ))}
+      </div>
+      <div className="hint">{t("settings.calls.lowDataHint")}</div>
+      <CallStatsRow />
     </>
   );
 }
+
+const LOW_DATA = ["always", "mobile", "never"] as const;
 
 const SAMPLE_MS = 5000;
 

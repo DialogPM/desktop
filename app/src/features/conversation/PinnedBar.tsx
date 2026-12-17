@@ -7,7 +7,7 @@ import type { Conversation, Message } from "../../lib/types";
 import { useApp } from "../../store/app";
 import { jumpTo, pinMessage } from "./messageActions";
 
-/** The chat's pinned messages (this device only): click to jump and cycle through them. */
+/** The chat's pinned messages (the same for everyone in it): click to jump and cycle through them. */
 export function PinnedBar({ conv }: { conv: Conversation }) {
   const { t } = useTranslation();
   const version = useApp((s) => s.pinsVersion);
@@ -60,9 +60,11 @@ export function PinnedBar({ conv }: { conv: Conversation }) {
           </span>
         </span>
       </button>
-      <button type="button" className="icon-btn" data-tone="muted" onClick={() => void pinMessage(live, null)} aria-label={t("pin.unpin")}>
-        <Icon name="x" size={18} />
-      </button>
+      {conv.can_pin !== false && (
+        <button type="button" className="icon-btn" data-tone="muted" onClick={() => void pinMessage(live, null)} aria-label={t("pin.unpin")}>
+          <Icon name="x" size={18} />
+        </button>
+      )}
     </div>
   );
 }

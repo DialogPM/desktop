@@ -109,8 +109,8 @@ export function MainLayout() {
       tabbar = true;
     } else if (sidebar !== "chats") {
       pane = <Sidebar />;
-      // Notices are one of the tabs.
-      tabbar = sidebar === "notices";
+      // Notices and calls are tabs.
+      tabbar = sidebar === "notices" || sidebar === "calls";
     }
     else if (active && infoOpen) pane = <InfoPanel conversationId={active} />;
     else if (active) pane = <ConversationView key={active} conversationId={active} />;

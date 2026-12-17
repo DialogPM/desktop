@@ -3,7 +3,7 @@ import { PromptCard } from "../prompts/PromptCard";
 import { PollCard } from "../polls/PollCard";
 import { TransferCard } from "../transfers/TransferCard";
 import { startCall } from "../../store/calls";
-import { startGroupCall } from "../../store/groupCalls";
+import { openPreJoin } from "../calls/PreJoin";
 import { ContactCards } from "./ContactCards";
 import { Popover } from "@mantine/core";
 import { IconBan, IconStarFilled } from "@tabler/icons-react";
@@ -19,7 +19,7 @@ import i18n from "../../i18n";
 import { hueFor } from "../../lib/appearance";
 import { api } from "../../lib/api";
 import { formatTime, isEmojiOnly, mapsUrl } from "../../lib/format";
-import { parseBlocks, type Seg } from "../../lib/richText";
+import { parseBlocks, parseRich, plainText, type Seg } from "../../lib/richText";
 import { MarkdownBlocks } from "./Markdown";
 import { useLocale, useLongPress } from "../../lib/hooks";
 import { kindLabel, systemText } from "../../lib/messageText";
@@ -27,7 +27,7 @@ import { openExternal } from "../../lib/platform";
 import type { Mention, Message, QuotedMessage, Reaction } from "../../lib/types";
 import { attempt, react, toggleSelect } from "../../store/actions";
 import { upsertMessage, useApp } from "../../store/app";
-import { ExpiredMedia, FileCard, ImageGrid, VideoAttachment } from "./Attachments";
+import { BackfillNote, ExpiredMedia, FileCard, ImageGrid, VideoAttachment } from "./Attachments";
 import { jumpTo, messageActions, openReactionPicker } from "./messageActions";
 import { isExpiredAttachment, isImage, isVideo } from "./uiStore";
 import { VoicePlayer } from "./VoicePlayer";
@@ -105,9 +105,45 @@ function Segs({ segs, me }: { segs: Seg[]; me?: string }) {
                 <Segs segs={g.children} me={me} />
               </s>
             );
+          case "spoiler":
+            return (
+              <Spoiler key={i}>
+                <Segs segs={g.children} me={me} />
+              </Spoiler>
+            );
         }
       })}
     </>
+  );
+}
+
+/**
+ * ||Hidden text||: covered until clicked (the click only reveals it, it never opens a link in
+ * it). Revealed for as long as the bubble is shown; never remembered.
+ */
+function Spoiler({ children }: { children: React.ReactNode }) {
+  const [shown, setShown] = useState(false);
+  if (shown) return <span className="spoiler">{children}</span>;
+  const reveal = (e: React.SyntheticEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setShown(true);
+  };
+  return (
+    <span
+      className="spoiler"
+      data-hidden
+      role="button"
+      tabIndex={0}
+      aria-label={i18n.t("message.showSpoiler")}
+      title={i18n.t("message.showSpoiler")}
+      onClickCapture={reveal}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") reveal(e);
+      }}
+    >
+      {children}
+    </span>
   );
 }
 
@@ -120,11 +156,22 @@ function RichText({ text, mentions }: { text: string; mentions?: Mention[] }) {
   return <MarkdownBlocks blocks={blocks} inline={(segs) => <Segs segs={segs} me={me} />} />;
 }
 
+/**
+ * A message text outside its bubble (a photo's caption in the viewer, a version in the edit
+ * history): the same marks, links and ||spoilers|| (hidden until clicked), without Markdown blocks.
+ */
+export function InlineRichText({ text, mentions }: { text: string; mentions?: Mention[] }) {
+  const me = useApp((s) => s.details?.account.account_id);
+  const segs = useMemo(() => parseRich(text, mentions ?? []), [text, mentions]);
+  return <Segs segs={segs} me={me} />;
+}
+
 /** Quoted message inside a bubble (or above the composer). */
 export function QuoteBlock({ q, onClick }: { q: QuotedMessage; onClick?: () => void }) {
   const { t } = useTranslation();
   const you = q.sender_name === "You";
-  const text = q.text || kindLabel(q.kind, t) || "";
+  // Without formatting markers, and never the text of a spoiler.
+  const text = (q.text ? plainText(q.text) : "") || kindLabel(q.kind, t) || "";
   return (
     <div
       className="reply-block"
@@ -139,7 +186,14 @@ export function QuoteBlock({ q, onClick }: { q: QuotedMessage; onClick?: () => v
       }
     >
       <div style={{ flex: 1, minWidth: 0 }}>
-        <div className="reply-who">{you ? t("common.you") : q.sender_name}</div>
+        {/* Reply privately: where the quoted message was written (only while we are in that group). */}
+        {q.group_name && (
+          <div className="reply-text" style={{ fontSize: 11.5, opacity: 0.8 }}>
+            {you ? t("message.privateReplyYours", { group: q.group_name }) : t("message.privateReplyTo", { group: q.group_name })}
+          </div>
+        )}
+        {/* No author: a private quote of a message that is not on this device. */}
+        {(you || q.sender_name) && <div className="reply-who">{you ? t("common.you") : q.sender_name}</div>}
         <div className="reply-text">{text}</div>
       </div>
       {q.thumbnail && <img className="reply-thumb" src={q.thumbnail} alt="" />}
@@ -381,10 +435,11 @@ export const MessageRow = memo(function MessageRow({ id, first, group, selecting
     if (isAssistantSystem(m.system.type)) return <AssistantSystemRow m={m} />;
     if (m.system.type === "group_call") {
       // Group call history: tap to call the group.
-      const missed = !/"joined":true/.test(m.system.value ?? "");
+      // Not missed when one of our devices joined it, or when we declined it.
+      const missed = !/"(joined|declined)":true/.test(m.system.value ?? "");
       return (
         <div className="sys-row" style={{ paddingBottom: 6 }}>
-          <button type="button" className="sys-note sys-call" data-missed={missed} onClick={() => void startGroupCall(m.conversation_id)}>
+          <button type="button" className="sys-note sys-call" data-missed={missed} onClick={() => openPreJoin(m.conversation_id)}>
             <span>
               <Icon name="users" size={13} />
             </span>
@@ -402,6 +457,20 @@ export const MessageRow = memo(function MessageRow({ id, first, group, selecting
           <button type="button" className="sys-note sys-call" data-missed={missed} onClick={() => void startCall(m.conversation_id)}>
             <span>
               <Icon name="phone" size={13} />
+            </span>
+            <span>{systemText(m.system, t)}</span>
+          </button>
+        </div>
+      );
+    }
+    if (m.system.type === "message_pinned" && m.system.value) {
+      // "Ana pinned a message": tap to go to it.
+      const target = m.system.value;
+      return (
+        <div className="sys-row" style={{ paddingBottom: 6 }}>
+          <button type="button" className="sys-note sys-call" onClick={() => jumpTo(target)}>
+            <span>
+              <Icon name="pin" size={13} />
             </span>
             <span>{systemText(m.system, t)}</span>
           </button>
@@ -467,7 +536,7 @@ export const MessageRow = memo(function MessageRow({ id, first, group, selecting
     // View-once media: a placeholder, never the media itself (ViewOnceBubble.tsx).
     body = (
       <>
-        {m.reply_to && <QuoteBlock q={m.reply_to} onClick={selecting ? undefined : () => jumpTo(m.reply_to!.id)} />}
+        {m.reply_to && <QuoteBlock q={m.reply_to} onClick={selecting || m.reply_to.group_id ? undefined : () => jumpTo(m.reply_to!.id)} />}
         <ViewOnceBody m={m} selecting={selecting} />
         <div className="bpad">
           <Meta m={m} />
@@ -479,7 +548,7 @@ export const MessageRow = memo(function MessageRow({ id, first, group, selecting
       <>
         {m.reply_to && (
           <div className={media ? "bpad" : undefined}>
-            <QuoteBlock q={m.reply_to} onClick={selecting ? undefined : () => jumpTo(m.reply_to!.id)} />
+            <QuoteBlock q={m.reply_to} onClick={selecting || m.reply_to.group_id ? undefined : () => jumpTo(m.reply_to!.id)} />
           </div>
         )}
         {images.length > 0 && <ImageGrid message={m} attachments={images} locale={i18n.language} />}
@@ -495,6 +564,13 @@ export const MessageRow = memo(function MessageRow({ id, first, group, selecting
         {files.map((a) => (
           <FileCard key={a.id} message={m} a={a} />
         ))}
+        {m.attachments.some((a) => a.backfill && !a.local_path) && (
+          <div className="bpad">
+            {m.attachments.map((a) => (
+              <BackfillNote key={a.id} message={m} a={a} />
+            ))}
+          </div>
+        )}
         {m.kind === "location" && (m.location || m.live_location) && <LocationBody m={m} />}
         {m.contacts.length > 0 && <ContactCards messageId={m.id} contacts={m.contacts} />}
         {m.prompt ? (
@@ -550,6 +626,7 @@ export const MessageRow = memo(function MessageRow({ id, first, group, selecting
           {showName && (
             <div className="bubble-sender name-color bpad" style={{ ["--h" as string]: hueFor(m.sender_account_id) }}>
               {m.sender_name}
+              <SenderLabel m={m} />
             </div>
           )}
           {m.forwarded && !m.deleted && (
@@ -611,3 +688,12 @@ export const MessageRow = memo(function MessageRow({ id, first, group, selecting
     </div>
   );
 });
+
+/** The sender's member label in a group ("🎤 Host"): the group's current list when it is
+ * loaded (labels change), else the one that came with the message. */
+function SenderLabel({ m }: { m: Message }) {
+  const live = useApp((s) => s.groups[m.conversation_id]?.members.find((x) => x.account_id === m.sender_account_id)?.label);
+  const label = live !== undefined ? live : m.sender_label;
+  if (!label) return null;
+  return <span className="member-label">{label}</span>;
+}

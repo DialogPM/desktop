@@ -59,7 +59,8 @@
     "not_supported": "Ez ebben a verzióban még nem érhető el.",
     "invalid": "Ellenőrizd a megadott adatokat, és próbáld újra.",
     "keystore_unavailable": "A jelszót nem lehet megjegyezni: ezen a rendszeren nincs kulcstároló szolgáltatás, amely biztonságban őrizné a kulcsot. Semmi sem lett mentve.",
-    "key_mismatch": "A biztonsági kulcs nem egyezik azzal, amelyet a szerver ehhez a fiókhoz ad, ezért a partner nem lett hozzáadva. Kérd meg az illetőt, hogy személyesen mutassa meg a saját kódját."
+    "key_mismatch": "A biztonsági kulcs nem egyezik azzal, amelyet a szerver ehhez a fiókhoz ad, ezért a partner nem lett hozzáadva. Kérd meg az illetőt, hogy személyesen mutassa meg a saját kódját.",
+    "call_link_ended": "Ez a híváslink már nem működik."
   },
   "connection": {
     "connecting": "Kapcsolódás…",
@@ -148,7 +149,11 @@
     "screenshotNoticesOn": "{{actor}} bekapcsolta a képernyőkép-értesítéseket",
     "screenshotNoticesOnYou": "Bekapcsoltad a képernyőkép-értesítéseket",
     "screenshotNoticesOff": "{{actor}} kikapcsolta a képernyőkép-értesítéseket",
-    "screenshotNoticesOffYou": "Kikapcsoltad a képernyőkép-értesítéseket"
+    "screenshotNoticesOffYou": "Kikapcsoltad a képernyőkép-értesítéseket",
+    "messagePinned": "{{actor}} kitűzött egy üzenetet",
+    "messagePinnedYou": "Kitűztél egy üzenetet",
+    "groupEnded": "{{actor}} lezárta a csoportot",
+    "groupEndedYou": "Lezártad a csoportot"
   },
   "disappearing": {
     "title": "Eltűnő üzenetek",
@@ -320,7 +325,8 @@
       "unread": "Nincs olvasatlan csevegés",
       "groups": "Még egy csoportnak sem vagy tagja",
       "archived": "Nincs archivált csevegés",
-      "requests": "Nincs üzenetkérés"
+      "requests": "Nincs üzenetkérés",
+      "folder": "Nincs csevegés ebben a mappában"
     }
   },
   "chat": {
@@ -399,7 +405,22 @@
       "left": "Nem küldhetsz üzenetet ebbe a csoportba, mert már nem vagy tagja.",
       "admins": "Ebbe a csoportba csak adminok küldhetnek üzenetet."
     },
-    "searchIn": "Keresés a csevegésben"
+    "searchIn": "Keresés a csevegésben",
+    "exceptions": {
+      "title": "Értesítési kivételek",
+      "hint": "Ez a csevegés némítva van. Ezekről továbbra is kaphatsz értesítést:",
+      "mentions": "Értesítés @említésekről",
+      "replies": "Értesítés a saját üzeneteimre adott válaszokról",
+      "calls": "Csengés híváskor"
+    },
+    "incognito": {
+      "turnOn": "Olvasás visszaigazolás nélkül",
+      "turnOff": "Kikapcsolás",
+      "menuOff": "Olvasás visszaigazolás nélkül leállítása",
+      "peek": "Betekintés",
+      "banner": "Olvasás visszaigazolás nélkül",
+      "bannerHint": "Nem küldünk olvasási visszaigazolást, és a csevegés olvasatlan marad a többi eszközödön, amíg ezt ki nem kapcsolod vagy nem válaszolsz."
+    }
   },
   "composer": {
     "placeholder": "Írj üzenetet",
@@ -493,7 +514,15 @@
     "maskMasked": "Anonimizált",
     "fxSection": "Hangeffektusok",
     "fxTry": "Hallgasd meg az effektusokat a saját hangodon",
-    "fxTryHint": "Vegyél fel 5 másodpercet, majd hallgasd meg az összes effektust. A mintát nem küldjük el és nem mentjük. Effektust a ✨ gombbal választhatsz hangüzenet felvétele vagy hívás közben."
+    "fxTryHint": "Vegyél fel 5 másodpercet, majd hallgasd meg az összes effektust. A mintát nem küldjük el és nem mentjük. Effektust a ✨ gombbal választhatsz hangüzenet felvétele vagy hívás közben.",
+    "pauseRecording": "Felvétel szüneteltetése",
+    "resumeRecording": "Felvétel folytatása",
+    "paused": "Szüneteltetve",
+    "review": "Leállítás és meghallgatás",
+    "discard": "Felvétel törlése",
+    "draft": "Felvett hangüzenet, még nincs elküldve",
+    "slideToLock": "Csúsztasd felfelé a zároláshoz",
+    "slideToCancel": "Csúsztasd balra a megszakításhoz"
   },
   "message": {
     "deleted": "Ez az üzenet törölve lett",
@@ -545,7 +574,16 @@
     "accountGone": "Ez a fiók már nem létezik. Az üzenetet nem lehet kézbesíteni.",
     "deletedByAdmin": "Egy admin törölte ({{name}})",
     "deletedByYouAsAdmin": "Adminként törölted ezt az üzenetet",
-    "adminDeleteHint": "Adminként mások üzeneteit minden tagnál törlöd. Az app régebbi verzióját használó tagok még láthatják őket."
+    "adminDeleteHint": "Adminként mások üzeneteit minden tagnál törlöd. Az app régebbi verzióját használó tagok még láthatják őket.",
+    "showSpoiler": "Rejtett szöveg megjelenítése",
+    "replyPrivately": "Privát válasz",
+    "privateReplyYours": "Válasz az üzenetedre itt: {{group}}",
+    "privateReplyTo": "Privát válasz egy üzenetre itt: {{group}}",
+    "backfillTitle": "Már nincs a szerveren",
+    "backfillBody": "Ez a fájl már nem tölthető le a szerverről. Egy másik eszközöd, amelyen még megvan, újra elküldheti végpontok közötti titkosítással.",
+    "backfillAsk": "Kérés a többi eszközömtől",
+    "backfillRequested": "Megkérdeztük a többi eszközödet…",
+    "backfillUnavailable": "Egyik másik eszközödön sincs meg ez a fájl."
   },
   "lightbox": {
     "zoomIn": "Nagyítás",
@@ -691,7 +729,25 @@
       "title": "Kilépsz innen: „{{name}}”?",
       "body": "Többé nem kapsz üzeneteket ebből a csoportból. A csevegési előzmények ezen az eszközön maradnak.",
       "confirm": "Kilépés a csoportból"
-    }
+    },
+    "label": {
+      "set": "Címke beállítása",
+      "title": "Tagcímke",
+      "hint": "Egy emoji és néhány szó a név mellett ebben a csoportban.",
+      "remove": "Címke eltávolítása"
+    },
+    "labelsAdminsOnly": "Csak adminok állíthatnak címkét",
+    "labelsAdminsOnlyHint": "Különben minden tag a saját címkéjét állítja be.",
+    "end": {
+      "action": "Csoport lezárása",
+      "hint": "Senki nem küldhet többé üzenetet. Nem vonható vissza.",
+      "title": "Lezárod ezt a csoportot?",
+      "body": "A(z) „{{group}}” csoportba senki nem küldhet többé üzenetet, és a meghívó link nem működik. A tagok továbbra is olvashatják és törölhetik. Nem vonható vissza."
+    },
+    "removeDeleteMessages": "Az üzeneteit is töröld",
+    "removeDeleteMessagesHint": "Mindent, amit {{name}} ebbe a csoportba küldött, mindenkinél törlünk.",
+    "endedBy": "A csoportot {{name}} lezárta",
+    "endedByYou": "Lezártad ezt a csoportot"
   },
   "info": {
     "media": "Média és dokumentumok",
@@ -1028,8 +1084,13 @@
       "title": "Hívások",
       "allow": "Hívások engedélyezése",
       "allowHint": "Hang- és videohívások, csoportos hívásokkal együtt. Kikapcsolva a hívások egyik eszközödön sem csengenek, és a hívók látják, hogy nem fogadsz hívásokat.",
-      "relayOnly": "Hívások csak a(z) {{appName}} szerveren keresztül (elrejti az IP-címedet)",
-      "relayOnlyHint": "A közvetlen hívások gyorsabbak, de a másik fél eszköze megtudhatja az IP-címedet. A továbbított hívások elrejtik, de a minőségük kissé gyengébb lehet."
+      "relayOnly": "Hívások mindig továbbítón át (minden ismerős)",
+      "relayOnlyHint": "A közvetlen hívások gyorsabbak, de a másik fél eszköze megtudhatja az IP-címedet. A továbbított hívások elrejtik, de a minőségük kissé gyengébb lehet.",
+      "lowData": "Kevesebb adat használata hívásokhoz",
+      "lowData_always": "Mindig",
+      "lowData_mobile": "Mobilneten",
+      "lowData_never": "Soha",
+      "lowDataHint": "Az adatforgalom csökkentéséhez rontja a hívásminőséget. A „Mobilneten” csak akkor takarékoskodik, ha a telefon nincs Wi-Fi-n; a számítógépek ilyenkor normál minőséget használnak. Minden eszközödre vonatkozik."
     },
     "bots": {
       "title": "Botok",
@@ -1147,7 +1208,8 @@
       "declinedByYou": "Elutasítottad a hanghívást",
       "busy": "Foglalt",
       "failed": "A hívást nem sikerült létrehozni",
-      "notAccepted": "Hívásokat nem fogad"
+      "notAccepted": "Hívásokat nem fogad",
+      "dropped": "A hívás megszakadt · {{duration}}"
     },
     "videoTitle": "Videohívás",
     "incomingVideo": "Bejövő videohívás…",
@@ -1175,6 +1237,8 @@
     "shareScreen": "Képernyő megosztása",
     "stopSharing": "Megosztás leállítása",
     "askScreen": "Képernyő kérése",
+    "pip": "Kép a képben",
+    "pipExit": "Kilépés a kép a képben módból",
     "askedScreen": "Képernyőmegosztást kértél tőle: {{name}}…",
     "screenRequest": "{{name}} szeretné látni a képernyődet",
     "screenRequestShare": "Megosztás",
@@ -1188,7 +1252,8 @@
       "weak": "Gyenge kapcsolat",
       "mine": "Gyenge a kapcsolatod: a hangod akadozhat",
       "peer": "{{name}} kapcsolata gyengének tűnik",
-      "cameraStopped": "A kamerád automatikusan leállt, hogy a hang tiszta maradjon (gyenge kapcsolat). Visszakapcsolhatod."
+      "cameraStopped": "A kamerád automatikusan leállt, hogy a hang tiszta maradjon (gyenge kapcsolat). Visszakapcsolhatod.",
+      "videoReduced": "Kis sávszélesség — a videó minősége csökkentve"
     },
     "feedback": {
       "title": "Értékeld a hívás minőségét",
@@ -1207,7 +1272,57 @@
         "blurry": "Nem volt tiszta a kép",
         "dropped": "A hívás magától megszakadt",
         "slow": "Lassú kapcsolódás"
-      }
+      },
+      "includeStats": "A hívás technikai statisztikáinak csatolása",
+      "includeStatsHint": "Csak a kapcsolat adatai (késleltetés, elveszett csomagok, kodek). Nevek, telefonszámok és IP-címek nélkül."
+    },
+    "reactions": "Reakciók",
+    "moreEmoji": "További emojik",
+    "devices": {
+      "button": "Eszközök",
+      "microphone": "Mikrofon",
+      "camera": "Kamera",
+      "speaker": "Hangszóró",
+      "default": "Rendszer alapértelmezése",
+      "micN": "{{n}}. mikrofon",
+      "cameraN": "{{n}}. kamera",
+      "speakerN": "{{n}}. hangszóró",
+      "switchCamera": "Kameraváltás",
+      "fallback": "A választott eszköz nem érhető el. Az alapértelmezett van használatban.",
+      "micGone": "A mikrofon le lett választva. Az alapértelmezett mikrofon van használatban.",
+      "cameraGone": "A kamera le lett választva. Az alapértelmezett kamera van használatban.",
+      "speakerGone": "A hangszóró le lett választva. Az alapértelmezett hangszóró van használatban.",
+      "notConnected": "Mentett eszköz (nincs csatlakoztatva)",
+      "namesHint": "Az eszközök neve akkor jelenik meg, ha engedélyezed a mikrofon vagy a kamera használatát, például lent kipróbálva őket.",
+      "testMic": "Mikrofon tesztelése",
+      "stopTest": "Teszt leállítása",
+      "micLevel": "Mikrofonszint",
+      "previewCamera": "Kamera előnézete",
+      "stopPreview": "Előnézet leállítása",
+      "testSpeaker": "Tesztjel lejátszása",
+      "speakerSystem": "A hívások a rendszer hangbeállításaiban választott hangszórót használják."
+    },
+    "reconnecting": "Újracsatlakozás…",
+    "switchedToMobile": "Átváltva mobiladatra",
+    "stats": {
+      "title": "Hívásstatisztika",
+      "none": "Az alkalmazás megnyitása óta nem volt hívás ezen az eszközön.",
+      "hint": "Az ezen az eszközön folytatott utolsó hívásodból. Csak a memóriában, sosem mentjük.",
+      "duration": "Időtartam",
+      "rtt": "Körbejárási idő (medián / 90%)",
+      "jitter": "Jitter (medián / 90%)",
+      "loss": "Csomagvesztés (medián / 90%)",
+      "freezes": "Képkimaradások",
+      "relayed": "Továbbítón át",
+      "yes": "Igen",
+      "no": "Nem",
+      "codecs": "Kodekek",
+      "end": "Hogyan ért véget",
+      "end_local": "Te tetted le",
+      "end_remote": "A másik fél tette le",
+      "end_dropped": "Megszakadt a kapcsolat",
+      "end_failed": "Nem sikerült kapcsolódni",
+      "videoAdapt": "Csökkentett videóminőség"
     }
   },
   "kt": {
@@ -1406,18 +1521,20 @@
     "bold": "Félkövér",
     "italic": "Dőlt",
     "strike": "Áthúzott",
-    "mono": "Rögzített szélességű"
+    "mono": "Rögzített szélességű",
+    "spoiler": "Spoiler"
   },
   "pin": {
     "action": "Kitűzés",
     "unpin": "Kitűzés megszüntetése",
     "pinned": "Kitűzve",
     "title": "Mennyi időre tűzöd ki?",
-    "hint": "A kitűzések csak ezen az eszközön maradnak meg. Egy csevegésben legfeljebb 3 lehet; egy újabb kitűzése a legrégebbit váltja fel.",
+    "hint": "A csevegésben mindenki látja a kitűzött üzeneteket. Egy csevegésben legfeljebb 3 lehet; egy újabb kitűzése a legrégebbit cseréli le.",
     "confirm": "Kitűzés",
     "h24": "24 óra",
     "d7": "7 nap",
     "d30": "30 nap",
+    "forever": "Amíg fel nem oldom",
     "bar": "Kitűzött üzenet",
     "barCount": "Kitűzött üzenet: {{index}} / {{count}}"
   },
@@ -1427,7 +1544,7 @@
     "starred": "Csillagozott",
     "title": "Csillagozott üzenetek",
     "empty": "Nincsenek csillagozott üzenetek",
-    "emptyHint": "Csillagozz meg egy üzenetet, hogy itt megtaláld. A csillagok csak ezen az eszközön maradnak meg, és 7 nap után lejárnak."
+    "emptyHint": "Csillagozz meg egy üzenetet, hogy itt megtaláld. A csillagok privátak: csak a saját eszközeid látják őket."
   },
   "invite": {
     "publicTitle": "Nyilvános csoport",
@@ -1518,6 +1635,36 @@
       "joined": "Csoportos hívás · {{duration}}",
       "startedByYou": "Csoportos hívást indítottál",
       "missed": "{{actor}} csoportos hívást indított"
+    },
+    "raiseHand": "Kéz felemelése",
+    "lowerHand": "Kéz leengedése",
+    "handRaised": "{{name}} feltette a kezét",
+    "raisedHands": "Felemelt kezek ({{count}})",
+    "lowerHandAsk": "Éppen beszélsz. Leengeded a kezed?",
+    "layoutGrid": "Rács",
+    "layoutSpeaker": "Előadó",
+    "pin": "Kitűzés",
+    "unpin": "Kitűzés megszüntetése",
+    "askMute": "Némítás kérése",
+    "mutedBy": "{{name}} lenémított",
+    "removeFromCall": "Eltávolítás a hívásból",
+    "removeConfirm": "Eltávolítod {{name}} felhasználót a hívásból? Nem csatlakozhat újra.",
+    "removedBy": "{{name}} eltávolított a hívásból",
+    "removed": "{{name}} el lett távolítva a hívásból",
+    "removedBanner": "Eltávolítottak ebből a hívásból",
+    "autoMuted": "Sokan vannak a hívásban, ezért némítva csatlakoztál.",
+    "large": {
+      "start": "Nagy csoportos hívás",
+      "badge": "Nagy hívás",
+      "hint": "Legfeljebb {{max}} fő a szerver médiatovábbítóján keresztül. A hang és a videó végpontok közötti titkosítású marad: a továbbító soha nem kapja meg a kulcsokat.",
+      "unsupported": "Ez egy nagy hívás. Minden hang- és videókockát az eszközön kell titkosítani, amire ez az alkalmazás ezen a rendszeren nem képes. Csatlakozz a telefonos alkalmazásból vagy egy másik számítógépről, vagy frissítsd az alkalmazást.",
+      "outdated": "Alkalmazásfrissítés kell a részvételhez",
+      "connectFailed": "Nem sikerült csatlakozni a hívás médiatovábbítójához.",
+      "page": "{{page}} / {{pages}}",
+      "prevPage": "Előző oldal",
+      "nextPage": "Következő oldal",
+      "speakerView": "Beszélő nézet",
+      "gridView": "Rácsnézet"
     }
   },
   "viewOnce": {
@@ -2316,5 +2463,234 @@
     "corrupt": "A fájl nem érkezett meg épen, ezért eltávolítottuk. Kérd, hogy küldjék el újra.",
     "speedLimit": "Sebességkorlát",
     "speedNone": "Nincs korlát"
+  },
+  "noteToSelf": {
+    "title": "Jegyzet magamnak",
+    "hint": "Jegyzetek, fájlok és hangüzenetek magadnak, az összes eszközödön"
+  },
+  "scheduled": {
+    "sendLater": "Küldés később",
+    "inOneHour": "1 óra múlva",
+    "tonight": "Ma este {{time}}-kor",
+    "tomorrow": "Holnap {{time}}-kor",
+    "custom": "Dátum és idő kiválasztása",
+    "schedule": "Ütemezés",
+    "bar": "Ütemezett üzenetek ({{count}})",
+    "title": "Ütemezett üzenetek",
+    "deviceOnly": "Titkosítva tárolódnak ezen az eszközön, és innen mennek el a választott időpontban, amíg az alkalmazás nyitva van. Ha az alkalmazás akkor zárva van, az üzenet azonnal elmegy, amint megnyitod.",
+    "sendNow": "Küldés most",
+    "sendsAt": "Küldés: {{when}}",
+    "failed": "Nem ment el: {{error}}",
+    "attachments": "Mellékletek: {{count}}",
+    "pastTime": "Válassz jövőbeli időpontot",
+    "scheduledFor": "Ütemezve: {{when}}",
+    "editTitle": "Ütemezett üzenet szerkesztése"
+  },
+  "folders": {
+    "title": "Mappák",
+    "hint": "A mappák lapok a csevegéslistádban. Legfeljebb {{count}} lehet belőlük, és minden eszközödön megmaradnak.",
+    "new": "Új mappa",
+    "edit": "Mappa szerkesztése",
+    "delete": "Mappa törlése",
+    "addTo": "Hozzáadás mappához",
+    "name": "Név",
+    "namePlaceholder": "Például: Munka",
+    "emoji": "Mappa emojija",
+    "noEmoji": "Nincs emoji",
+    "rules": "Csevegések ebben a mappában",
+    "ruleDirect": "Minden közvetlen csevegés",
+    "ruleGroups": "Minden csoport",
+    "ruleUnread": "Csak olvasatlan csevegések",
+    "ruleUnreadHint": "Az olvasatlan üzenet nélküli csevegések rejtve maradnak",
+    "ruleMuted": "Némított csevegésekkel együtt",
+    "included": "Hozzáadott csevegések",
+    "excluded": "Kihagyott csevegések",
+    "addChats": "Csevegések hozzáadása",
+    "excludeChats": "Csevegések kihagyása",
+    "includeTitle": "Hozzáadandó csevegések",
+    "excludeTitle": "Kihagyandó csevegések",
+    "removeChat": "Eltávolítás",
+    "unknownChat": "A csevegés nincs ezen az eszközön",
+    "noChats": "Nincs csevegés",
+    "needName": "Adj nevet a mappának.",
+    "needChats": "Kapcsolj be egy csevegéstípust, vagy adj hozzá csevegéseket.",
+    "limit": "Legfeljebb {{count}} mappád lehet.",
+    "moveUp": "Feljebb",
+    "moveDown": "Lejjebb",
+    "suggested": "Javasolt mappák",
+    "archivedHint": "Ez a csevegés archivált: a mappákban akkor jelenik meg újra, ha visszavonod az archiválást.",
+    "preset": {
+      "unread": "Olvasatlan",
+      "direct": "Közvetlen",
+      "groups": "Csoportok"
+    },
+    "presetHint": {
+      "unread": "Olvasatlan üzenetet tartalmazó csevegések",
+      "direct": "Kétszemélyes csevegéseid",
+      "groups": "Minden csoportod"
+    }
+  },
+  "calls": {
+    "title": "Hívások",
+    "all": "Összes",
+    "missed": "Nem fogadott",
+    "incoming": "Bejövő",
+    "outgoing": "Kimenő",
+    "declined": "Elutasítva",
+    "empty": "Még nincsenek hívások",
+    "emptyMissed": "Nincs nem fogadott hívás",
+    "start": "Hívás indítása",
+    "search": "Névjegyek keresése",
+    "inProgress": "Folyamatban",
+    "callBack": "Visszahívás",
+    "openChat": "Csevegés megnyitása",
+    "delete": "Eltávolítás a hívásnaplóból",
+    "clear": "Hívásnapló törlése",
+    "clearBody": "Minden hívás törlődik erről a listáról és a csevegéseidből, az összes eszközödön.",
+    "missedFrom": "Nem fogadott hívás: {{name}}",
+    "missedVideoFrom": "Nem fogadott videóhívás: {{name}}",
+    "missedCall": "Nem fogadott hívás"
+  },
+  "mediaSettings": {
+    "section": "Média",
+    "quality": "Küldött fotók és videók minősége",
+    "standard": "Normál",
+    "high": "Magas",
+    "qualityHint": "A magas minőség élesebb, nagyobb fotókat küld, amelyek küldése tovább tart. A hely és a fotó egyéb adatai mindig törlődnek.",
+    "autoDownload": "Automatikus letöltés",
+    "autoHint": "Az üzenetkérelmekből semmi sem töltődik le magától.",
+    "photos": "Fotók",
+    "videos": "Videók",
+    "voice": "Hangüzenetek",
+    "files": "Fájlok",
+    "wifi": "Wi-Fi-n",
+    "cellular": "Mobiladat-kapcsolaton",
+    "hd": "HD",
+    "hdOn": "Magas minőség: be",
+    "hdOff": "Magas minőség: ki"
+  },
+  "notifProfiles": {
+    "title": "Értesítési profilok",
+    "hint": "Amíg egy profil be van kapcsolva, csak az általad engedélyezett csevegések értesíthetnek. Kapcsold be magad, vagy adj neki ütemezést.",
+    "new": "Új profil",
+    "edit": "Profil szerkesztése",
+    "delete": "Profil törlése",
+    "name": "Név",
+    "namePlaceholder": "Munka, Alvás…",
+    "emoji": "Emoji",
+    "needName": "Adj nevet a profilnak.",
+    "limit": "Legfeljebb {{count}} profilod lehet.",
+    "allowed": "Engedélyezett csevegések",
+    "allowedHint": "Az ezekből a csevegésekből érkező üzenetek és hívások továbbra is értesítenek.",
+    "addAllowed": "Csevegések hozzáadása",
+    "callsEveryone": "Hívások engedélyezése mindenkitől",
+    "callsEveryoneHint": "A hívások bárkitől csörögnek; az üzenetek némák maradnak.",
+    "mentions": "Értesítés @említésekről",
+    "schedule": "Ütemezés",
+    "scheduleHint": "Automatikus bekapcsolás megadott időpontokban",
+    "start": "Kezdés",
+    "end": "Befejezés",
+    "overnight": "Másnap ér véget.",
+    "noDays": "Válassz legalább egy napot.",
+    "everyDay": "Minden nap",
+    "allDay": "Egész nap",
+    "on": "Be",
+    "off": "Ki",
+    "turnOn": "Bekapcsolás",
+    "turnOff": "Kikapcsolás",
+    "turnOnTitle": "{{name}} bekapcsolása",
+    "untilOff": "Amíg ki nem kapcsolod",
+    "untilTime": "Eddig: {{time}}",
+    "choice": {
+      "forever": "Amíg ki nem kapcsolom",
+      "hour": "1 órára",
+      "schedule": "Az ütemezés végéig"
+    }
+  },
+  "callLink": {
+    "section": "Híváslinkek",
+    "create": "Híváslink létrehozása",
+    "newTitle": "Új híváslink",
+    "name": "Név",
+    "namePlaceholder": "Csapathívás",
+    "approval": "Új résztvevők jóváhagyása",
+    "approvalHint": "Aki megnyitja a linket, addig vár, amíg egy adminisztrátor be nem engedi.",
+    "expiry": "A link érvényes",
+    "expiryChoice": {
+      "never": "Lejárat nélkül",
+      "1h": "1 órán át",
+      "1d": "1 napig",
+      "7d": "7 napig",
+      "30d": "30 napig"
+    },
+    "expiresAt": "Érvényes eddig: {{time}}",
+    "expired": "Lejárt",
+    "hint": "Bárki, akinél ott a link, csatlakozhat a híváshoz most vagy később. Egyszerre legfeljebb {{max}} eszköz.",
+    "share": "Link megosztása",
+    "settings": "Híváslink beállításai",
+    "delete": "Híváslink törlése",
+    "deleteBody": "A link senkinek sem működik tovább, és a híváslink eltűnik a listádból.",
+    "leaveBody": "A híváslink eltűnik a listádból. Csak a linkjével térhetsz vissza.",
+    "resetBody": "A jelenlegi link nem működik tovább. Akiket elutasítottál, az újjal ismét kérhetik.",
+    "linkOff": "A link ki van kapcsolva",
+    "turnOn": "Új link készítése",
+    "notAdmin": "Csak az adminisztrátorok látják és osztják meg a linket.",
+    "inCall": "A hívásban: {{count}}",
+    "waitingCount": "Belépésre vár: {{count}}"
+  },
+  "preJoin": {
+    "title": "Csatlakozás a híváshoz",
+    "cameraOff": "A kamerád ki van kapcsolva",
+    "nobody": "Még senki sincs a hívásban",
+    "inCall": "A hívásban: {{names}}",
+    "inCallMore": "A hívásban: {{names}} +{{count}}",
+    "full": "A hívás megtelt",
+    "waiting": "Várakozás, hogy egy adminisztrátor beengedjen…",
+    "denied": "Egy adminisztrátor nem engedett be.",
+    "start": "Hívás indítása"
+  },
+  "lobby": {
+    "wants": "{{name}} csatlakozni szeretne",
+    "many": "Csatlakoznának: {{count}}",
+    "show": "Mutasd",
+    "hide": "Elrejtés",
+    "approve": "Beengedés",
+    "deny": "Elutasítás",
+    "approveAll": "Mindenki beengedése",
+    "denyAll": "Mindenki elutasítása"
+  },
+  "backups": {
+    "title": "Biztonsági mentés mappába",
+    "hint": "A csevegéseid, névjegyeid, csoportjaid és beállításaid titkosított másolata egy általad választott mappában. Csak a fiókod nyithatja meg: állítsd vissza, amikor egy új telepítésen bejelentkezel.",
+    "noFolder": "Nincs kiválasztott mappa",
+    "chooseFolder": "Mappa kiválasztása",
+    "iosFolder": "A Fájlok appban, ennek az appnak a Backups mappájában tárolódik.",
+    "now": "Mentés most",
+    "running": "Mentés… {{percent}}%",
+    "done": "Mentés elmentve: {{messages}} üzenet, {{media}} médiafájl.",
+    "last": "Utolsó mentés: {{date}} ({{size}})",
+    "never": "Még nincs mentés.",
+    "failed": "Az utolsó mentés sikertelen: {{error}}",
+    "auto": "Automatikus mentések",
+    "auto_off": "Ki",
+    "auto_daily": "Naponta",
+    "auto_weekly": "Hetente",
+    "keep": "Megőrzött mentések",
+    "media": "Fotók és fájlok is",
+    "mediaHint": "Nagyobb lesz a mentés. Az eltűnő és egyszer megtekinthető üzenetek sosem kerülnek mentésbe.",
+    "purge": "Törlés vészjelszóval",
+    "purgeHint": "A vészjelszó a fiók mappában lévő mentéseit is törli.",
+    "temporary": "Ideiglenes módban nem készül mentés.",
+    "restore": "Visszaállítás mentésfájlból",
+    "restoreHint": "Visszahozza a fiók által készített mentés csevegéseit. Ami már itt van, megmarad, és az eszköz megtartja saját biztonsági kulcsait.",
+    "restoreOffer": "Visszaállítod a csevegéseket egy mentésből?",
+    "restoreConfirm": "Visszaállítod a(z) {{date}} mentést?",
+    "restoring": "Visszaállítás… {{percent}}%",
+    "restored": "{{messages}} üzenet és {{media}} médiafájl visszaállítva.",
+    "skip": "Most nem",
+    "errWrongAccount": "Ez a mentés egy másik fiókhoz tartozik.",
+    "errCorrupt": "A mentésfájl sérült vagy módosították. Semmi sem lett visszaállítva.",
+    "errNotBackup": "Ez nem mentésfájl.",
+    "errFolder": "A mentési mappa nem használható. Válassz másikat."
   }
 }

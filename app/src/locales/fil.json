@@ -59,7 +59,8 @@
     "not_supported": "Hindi pa ito available sa bersyong ito.",
     "invalid": "Tingnan ang inilagay mo at subukang muli.",
     "keystore_unavailable": "Hindi matandaan ang password: walang keystore service ang system na ito para ligtas na itago ang key. Walang na-save.",
-    "key_mismatch": "Hindi tugma ang susi sa seguridad sa ibinibigay ng server para sa account na ito, kaya hindi naidagdag ang contact. Hilingin sa tao na ipakita sa iyo nang personal ang sarili niyang code."
+    "key_mismatch": "Hindi tugma ang susi sa seguridad sa ibinibigay ng server para sa account na ito, kaya hindi naidagdag ang contact. Hilingin sa tao na ipakita sa iyo nang personal ang sarili niyang code.",
+    "call_link_ended": "Hindi na gumagana ang call link na ito."
   },
   "connection": {
     "connecting": "Kumokonekta…",
@@ -148,7 +149,11 @@
     "screenshotNoticesOn": "In-on ni {{actor}} ang abiso sa screenshot",
     "screenshotNoticesOnYou": "In-on mo ang abiso sa screenshot",
     "screenshotNoticesOff": "In-off ni {{actor}} ang abiso sa screenshot",
-    "screenshotNoticesOffYou": "In-off mo ang abiso sa screenshot"
+    "screenshotNoticesOffYou": "In-off mo ang abiso sa screenshot",
+    "messagePinned": "Nag-pin si {{actor}} ng mensahe",
+    "messagePinnedYou": "Nag-pin ka ng mensahe",
+    "groupEnded": "Tinapos ni {{actor}} ang grupo",
+    "groupEndedYou": "Tinapos mo ang grupo"
   },
   "disappearing": {
     "title": "Nawawalang mensahe",
@@ -320,7 +325,8 @@
       "unread": "Walang hindi pa nababasang chat",
       "groups": "Wala ka pa sa anumang grupo",
       "archived": "Walang naka-archive na chat",
-      "requests": "Walang kahilingan sa mensahe"
+      "requests": "Walang kahilingan sa mensahe",
+      "folder": "Walang chat sa folder na ito"
     }
   },
   "chat": {
@@ -399,7 +405,22 @@
       "left": "Hindi ka makakapagpadala ng mensahe sa grupong ito dahil hindi ka na miyembro.",
       "admins": "Mga admin lang ang makakapagpadala ng mensahe sa grupong ito."
     },
-    "searchIn": "Maghanap sa chat"
+    "searchIn": "Maghanap sa chat",
+    "exceptions": {
+      "title": "Mga exception sa notification",
+      "hint": "Naka-mute ang chat na ito. Maaari ka pa ring ma-notify para sa:",
+      "mentions": "I-notify ako para sa mga @mention",
+      "replies": "Mag-notify para sa mga reply sa mga mensahe ko",
+      "calls": "Tumunog para sa mga tawag"
+    },
+    "incognito": {
+      "turnOn": "Magbasa nang walang read receipt",
+      "turnOff": "I-off",
+      "menuOff": "Ihinto ang pagbabasa nang walang read receipt",
+      "peek": "Silip",
+      "banner": "Nagbabasa nang walang read receipt",
+      "bannerHint": "Walang read receipt na ipinapadala at mananatiling hindi pa nababasa ang chat sa iba mong device hanggang i-off mo ito o sumagot ka."
+    }
   },
   "composer": {
     "placeholder": "Mag-type ng mensahe",
@@ -493,7 +514,15 @@
     "maskMasked": "Itinago",
     "fxSection": "Mga effect sa boses",
     "fxTry": "Pakinggan ang mga effect sa iyong boses",
-    "fxTryHint": "Mag-record nang 5 segundo, saka pakinggan ang bawat effect. Hindi ipinapadala o sine-save ang sample. Pumili ng mga effect gamit ang ✨ habang nagre-record ng voice message o habang may tawag."
+    "fxTryHint": "Mag-record nang 5 segundo, saka pakinggan ang bawat effect. Hindi ipinapadala o sine-save ang sample. Pumili ng mga effect gamit ang ✨ habang nagre-record ng voice message o habang may tawag.",
+    "pauseRecording": "I-pause ang pag-record",
+    "resumeRecording": "Ituloy ang pag-record",
+    "paused": "Naka-pause",
+    "review": "Itigil at pakinggan",
+    "discard": "Burahin ang recording",
+    "draft": "Na-record na voice message, hindi pa naipapadala",
+    "slideToLock": "I-slide pataas para i-lock",
+    "slideToCancel": "I-slide pakaliwa para kanselahin"
   },
   "message": {
     "deleted": "Na-delete ang mensaheng ito",
@@ -545,7 +574,16 @@
     "accountGone": "Wala na ang account na ito. Hindi maihahatid ang mensahe.",
     "deletedByAdmin": "Na-delete ng isang admin ({{name}})",
     "deletedByYouAsAdmin": "Na-delete mo ang mensaheng ito bilang admin",
-    "adminDeleteHint": "Bilang admin, ang pag-delete mo ng mensahe ng ibang tao ay para sa bawat miyembro. Maaaring makita pa rin ito ng mga miyembrong may lumang bersyon ng app."
+    "adminDeleteHint": "Bilang admin, ang pag-delete mo ng mensahe ng ibang tao ay para sa bawat miyembro. Maaaring makita pa rin ito ng mga miyembrong may lumang bersyon ng app.",
+    "showSpoiler": "Ipakita ang nakatagong teksto",
+    "replyPrivately": "Sumagot nang pribado",
+    "privateReplyYours": "Sagot sa mensahe mo sa {{group}}",
+    "privateReplyTo": "Pribadong sagot sa isang mensahe sa {{group}}",
+    "backfillTitle": "Wala na sa server",
+    "backfillBody": "Hindi na ma-download ang file na ito mula sa server. Ang isa mo pang device na mayroon pa nito ay maaaring ipadala ulit ito, naka-encrypt end-to-end.",
+    "backfillAsk": "Hilingin sa iba ko pang device",
+    "backfillRequested": "Tinanong na ang iba mong device…",
+    "backfillUnavailable": "Wala sa iba mong device ang may file na ito."
   },
   "lightbox": {
     "zoomIn": "Mag-zoom in",
@@ -691,7 +729,25 @@
       "title": "Umalis sa “{{name}}”?",
       "body": "Hindi ka na makakatanggap ng mga mensahe mula sa grupong ito. Mananatili ang history ng chat sa device na ito.",
       "confirm": "Umalis sa grupo"
-    }
+    },
+    "label": {
+      "set": "Itakda ang label",
+      "title": "Label ng miyembro",
+      "hint": "Isang emoji at ilang salita sa tabi ng pangalan sa grupong ito.",
+      "remove": "Alisin ang label"
+    },
+    "labelsAdminsOnly": "Mga admin lang ang nagtatakda ng label",
+    "labelsAdminsOnlyHint": "Kung hindi, bawat miyembro ang nagtatakda ng sariling label.",
+    "end": {
+      "action": "Tapusin ang grupo",
+      "hint": "Wala nang makakapagpadala ng mensahe. Hindi na ito mababawi.",
+      "title": "Tapusin ang grupong ito?",
+      "body": "Wala nang makakapagpadala ng mensahe sa “{{group}}”, at titigil gumana ang invite link nito. Mababasa at mabubura pa rin ito ng mga miyembro. Hindi na ito mababawi."
+    },
+    "removeDeleteMessages": "Burahin din ang mga mensahe niya",
+    "removeDeleteMessagesHint": "Lahat ng ipinadala ni {{name}} sa grupong ito ay buburahin para sa lahat.",
+    "endedBy": "Tinapos ni {{name}} ang grupong ito",
+    "endedByYou": "Tinapos mo ang grupong ito"
   },
   "info": {
     "media": "Media at mga dokumento",
@@ -1028,8 +1084,13 @@
       "title": "Mga Tawag",
       "allow": "Payagan ang mga tawag",
       "allowHint": "Mga voice at video call, kasama ang mga tawag ng grupo. Kapag naka-off, hindi magri-ring ang mga tawag sa alinman sa iyong mga device at makikita ng tumatawag na hindi ka tumatanggap ng tawag.",
-      "relayOnly": "Mga tawag sa pamamagitan lang ng server ng {{appName}} (itinatago ang iyong IP address)",
-      "relayOnlyHint": "Mas mabilis ang mga direktang tawag, pero maaaring malaman ng device ng kausap mo ang iyong IP address. Itinatago ito ng mga relay na tawag pero maaaring bahagyang mas mababa ang kalidad."
+      "relayOnly": "Laging i-relay ang mga tawag (lahat ng contact)",
+      "relayOnlyHint": "Mas mabilis ang mga direktang tawag, pero maaaring malaman ng device ng kausap mo ang iyong IP address. Itinatago ito ng mga relay na tawag pero maaaring bahagyang mas mababa ang kalidad.",
+      "lowData": "Gumamit ng mas kaunting data sa mga tawag",
+      "lowData_always": "Palagi",
+      "lowData_mobile": "Kapag mobile data",
+      "lowData_never": "Hindi kailanman",
+      "lowDataHint": "Binababa ang kalidad ng tawag para makatipid ng data. Ang “Kapag mobile data” ay nagtitipid lang kapag wala sa Wi-Fi ang telepono; normal na kalidad naman ang gamit ng mga computer. Nalalapat sa lahat ng iyong device."
     },
     "bots": {
       "title": "Mga Bot",
@@ -1147,7 +1208,8 @@
       "declinedByYou": "Tinanggihan mo ang voice call",
       "busy": "Abala",
       "failed": "Hindi makakonekta ang tawag",
-      "notAccepted": "Hindi tumatanggap ng tawag"
+      "notAccepted": "Hindi tumatanggap ng tawag",
+      "dropped": "Naputol ang tawag · {{duration}}"
     },
     "videoTitle": "Video call",
     "incomingVideo": "Papasok na video call…",
@@ -1175,6 +1237,8 @@
     "shareScreen": "Ibahagi ang screen",
     "stopSharing": "Ihinto ang pagbabahagi",
     "askScreen": "Hilingin ang screen",
+    "pip": "Picture in picture",
+    "pipExit": "Lumabas sa picture in picture",
     "askedScreen": "Hiniling kay {{name}} na ibahagi ang kanyang screen…",
     "screenRequest": "Gustong makita ni {{name}} ang iyong screen",
     "screenRequestShare": "Ibahagi",
@@ -1188,7 +1252,8 @@
       "weak": "Mahinang koneksyon",
       "mine": "Mahina ang iyong koneksyon: maaaring maputol-putol ang iyong boses",
       "peer": "Mukhang mahina ang koneksyon ni {{name}}",
-      "cameraStopped": "Awtomatikong huminto ang iyong camera para manatiling malinaw ang boses (mahinang koneksyon). Maaari mo itong i-on ulit."
+      "cameraStopped": "Awtomatikong huminto ang iyong camera para manatiling malinaw ang boses (mahinang koneksyon). Maaari mo itong i-on ulit.",
+      "videoReduced": "Mababang bandwidth — ibinaba ang kalidad ng video"
     },
     "feedback": {
       "title": "I-rate ang kalidad ng tawag",
@@ -1207,7 +1272,57 @@
         "blurry": "Malabo ang larawan",
         "dropped": "Kusang natapos ang tawag",
         "slow": "Mabagal kumonekta"
-      }
+      },
+      "includeStats": "Isama ang teknikal na istatistika ng tawag",
+      "includeStatsHint": "Mga numero lang ng koneksyon (delay, nawalang packet, codec). Walang pangalan, numero ng telepono o IP address."
+    },
+    "reactions": "Mga reaksyon",
+    "moreEmoji": "Higit pang emoji",
+    "devices": {
+      "button": "Mga device",
+      "microphone": "Mikropono",
+      "camera": "Camera",
+      "speaker": "Speaker",
+      "default": "Default ng system",
+      "micN": "Mikropono {{n}}",
+      "cameraN": "Camera {{n}}",
+      "speakerN": "Speaker {{n}}",
+      "switchCamera": "Palitan ang camera",
+      "fallback": "Hindi available ang napiling device. Ginagamit ang default.",
+      "micGone": "Nadiskonekta ang mikropono. Ginagamit ang default na mikropono.",
+      "cameraGone": "Nadiskonekta ang camera. Ginagamit ang default na camera.",
+      "speakerGone": "Nadiskonekta ang speaker. Ginagamit ang default na speaker.",
+      "notConnected": "Naka-save na device (hindi nakakonekta)",
+      "namesHint": "Lalabas ang mga pangalan ng device kapag pinayagan mo ang access sa mikropono o camera, halimbawa sa pagsubok sa mga ito sa ibaba.",
+      "testMic": "Subukan ang mikropono",
+      "stopTest": "Itigil ang pagsubok",
+      "micLevel": "Lakas ng mikropono",
+      "previewCamera": "I-preview ang camera",
+      "stopPreview": "Itigil ang preview",
+      "testSpeaker": "Magpatugtog ng test na tunog",
+      "speakerSystem": "Ginagamit ng mga tawag ang speaker na pinili sa mga setting ng tunog ng system."
+    },
+    "reconnecting": "Muling kumokonekta…",
+    "switchedToMobile": "Lumipat sa mobile data",
+    "stats": {
+      "title": "Istatistika ng tawag",
+      "none": "Wala pang tawag sa device na ito mula nang buksan ang app.",
+      "hint": "Mula sa huli mong tawag sa device na ito. Nasa memory lang, hindi kailanman sine-save.",
+      "duration": "Tagal",
+      "rtt": "Round trip (median / 90%)",
+      "jitter": "Jitter (median / 90%)",
+      "loss": "Nawalang packet (median / 90%)",
+      "freezes": "Pag-freeze ng video",
+      "relayed": "Sa pamamagitan ng relay",
+      "yes": "Oo",
+      "no": "Hindi",
+      "codecs": "Mga codec",
+      "end": "Paano natapos",
+      "end_local": "Ibinaba mo",
+      "end_remote": "Ibinaba ng kausap",
+      "end_dropped": "Nawala ang koneksyon",
+      "end_failed": "Hindi makakonekta",
+      "videoAdapt": "Ibinaba ang kalidad ng video"
     }
   },
   "kt": {
@@ -1406,18 +1521,20 @@
     "bold": "Makapal",
     "italic": "Pahilis",
     "strike": "Guhit sa gitna",
-    "mono": "Monospace"
+    "mono": "Monospace",
+    "spoiler": "Spoiler"
   },
   "pin": {
     "action": "I-pin",
     "unpin": "I-unpin",
     "pinned": "Naka-pin",
     "title": "Gaano katagal naka-pin?",
-    "hint": "Sa device na ito lang nananatili ang mga pin. Hanggang 3 ang puwede sa isang chat; papalitan ng bagong pin ang pinakaluma.",
+    "hint": "Nakikita ng lahat sa chat na ito ang mga naka-pin na mensahe. Hanggang 3 ang puwede sa isang chat; kapag nag-pin ng isa pa, papalitan nito ang pinakaluma.",
     "confirm": "I-pin",
     "h24": "24 na oras",
     "d7": "7 araw",
     "d30": "30 araw",
+    "forever": "Hanggang i-unpin",
     "bar": "Naka-pin na mensahe",
     "barCount": "Naka-pin na mensahe {{index}} sa {{count}}"
   },
@@ -1427,7 +1544,7 @@
     "starred": "May bituin",
     "title": "Mga mensaheng may bituin",
     "empty": "Walang mensaheng may bituin",
-    "emptyHint": "Lagyan ng bituin ang isang mensahe para mahanap ito rito. Sa device na ito lang nananatili ang mga bituin at nag-e-expire ang mga ito pagkalipas ng 7 araw."
+    "emptyHint": "Lagyan ng bituin ang mensahe para mahanap ito rito. Pribado ang mga bituin: ang sarili mong mga device lang ang nakakakita."
   },
   "invite": {
     "publicTitle": "Pampublikong grupo",
@@ -1518,6 +1635,36 @@
       "joined": "Tawag ng grupo · {{duration}}",
       "startedByYou": "Nagsimula ka ng tawag ng grupo",
       "missed": "Nagsimula ng tawag ng grupo si {{actor}}"
+    },
+    "raiseHand": "Itaas ang kamay",
+    "lowerHand": "Ibaba ang kamay",
+    "handRaised": "Itinaas ni {{name}} ang kamay",
+    "raisedHands": "Nakataas na kamay ({{count}})",
+    "lowerHandAsk": "Nagsasalita ka. Ibaba ang kamay?",
+    "layoutGrid": "Grid",
+    "layoutSpeaker": "Speaker",
+    "pin": "I-pin",
+    "unpin": "I-unpin",
+    "askMute": "Hilinging mag-mute",
+    "mutedBy": "Na-mute ka ni {{name}}",
+    "removeFromCall": "Alisin sa tawag",
+    "removeConfirm": "Alisin si {{name}} sa tawag na ito? Hindi na siya makakasali ulit.",
+    "removedBy": "Inalis ka ni {{name}} sa tawag",
+    "removed": "Inalis si {{name}} sa tawag",
+    "removedBanner": "Inalis ka sa tawag na ito",
+    "autoMuted": "Maraming tao sa tawag na ito, kaya naka-mute ka nang sumali.",
+    "large": {
+      "start": "Malaking group call",
+      "badge": "Malaking tawag",
+      "hint": "Hanggang {{max}} tao sa pamamagitan ng media relay ng server. Nananatiling end-to-end encrypted ang boses at video: hindi kailanman hawak ng relay ang mga susi.",
+      "unsupported": "Ito ay malaking tawag. Kailangang i-encrypt sa device ang bawat audio at video frame, at hindi ito kaya ng app na ito sa system na ito. Sumali mula sa app sa telepono o sa ibang computer, o i-update ang app.",
+      "outdated": "Kailangang i-update ang app para makasali",
+      "connectFailed": "Hindi makakonekta sa media relay ng tawag.",
+      "page": "{{page}} / {{pages}}",
+      "prevPage": "Nakaraang pahina",
+      "nextPage": "Susunod na pahina",
+      "speakerView": "View ng nagsasalita",
+      "gridView": "Grid view"
     }
   },
   "viewOnce": {
@@ -2316,5 +2463,234 @@
     "corrupt": "Hindi dumating nang buo ang file at inalis ito. Hilinging ipadala itong muli.",
     "speedLimit": "Limitasyon sa bilis",
     "speedNone": "Walang limitasyon"
+  },
+  "noteToSelf": {
+    "title": "Tala para sa Sarili",
+    "hint": "Mga tala, file at voice message para sa iyong sarili, sa lahat ng iyong device"
+  },
+  "scheduled": {
+    "sendLater": "Ipadala mamaya",
+    "inOneHour": "Sa loob ng 1 oras",
+    "tonight": "Mamayang gabi nang {{time}}",
+    "tomorrow": "Bukas nang {{time}}",
+    "custom": "Pumili ng petsa at oras",
+    "schedule": "I-schedule",
+    "bar": "Mga naka-schedule na mensahe ({{count}})",
+    "title": "Mga naka-schedule na mensahe",
+    "deviceOnly": "Naka-encrypt na itinatago sa device na ito at ipinapadala mula rito sa napiling oras habang bukas ang app. Kung sarado ang app sa oras na iyon, ipapadala ang mensahe sa sandaling buksan mo ito.",
+    "sendNow": "Ipadala ngayon",
+    "sendsAt": "Ipapadala {{when}}",
+    "failed": "Hindi naipadala: {{error}}",
+    "attachments": "Mga attachment: {{count}}",
+    "pastTime": "Pumili ng oras sa hinaharap",
+    "scheduledFor": "Naka-schedule sa {{when}}",
+    "editTitle": "I-edit ang naka-schedule na mensahe"
+  },
+  "folders": {
+    "title": "Mga Folder",
+    "hint": "Ang mga folder ay mga tab sa listahan mo ng chat. Puwede kang magkaroon ng hanggang {{count}}, at nase-save ang mga ito sa lahat ng device mo.",
+    "new": "Bagong folder",
+    "edit": "I-edit ang folder",
+    "delete": "I-delete ang folder",
+    "addTo": "Idagdag sa folder",
+    "name": "Pangalan",
+    "namePlaceholder": "Halimbawa: Trabaho",
+    "emoji": "Emoji ng folder",
+    "noEmoji": "Walang emoji",
+    "rules": "Mga chat sa folder na ito",
+    "ruleDirect": "Lahat ng direktang chat",
+    "ruleGroups": "Lahat ng grupo",
+    "ruleUnread": "Mga hindi pa nababasang chat lang",
+    "ruleUnreadHint": "Itinatago ang mga chat na walang hindi pa nababasang mensahe",
+    "ruleMuted": "Isama ang mga naka-mute na chat",
+    "included": "Mga idinagdag na chat",
+    "excluded": "Mga hindi isinamang chat",
+    "addChats": "Magdagdag ng mga chat",
+    "excludeChats": "Huwag isama ang mga chat",
+    "includeTitle": "Mga chat na idaragdag",
+    "excludeTitle": "Mga chat na hindi isasama",
+    "removeChat": "Alisin",
+    "unknownChat": "Wala sa device na ito ang chat",
+    "noChats": "Walang chat",
+    "needName": "Bigyan ng pangalan ang folder.",
+    "needChats": "Mag-on ng uri ng chat o magdagdag ng mga chat.",
+    "limit": "Puwede kang magkaroon ng hanggang {{count}} folder.",
+    "moveUp": "Ilipat pataas",
+    "moveDown": "Ilipat pababa",
+    "suggested": "Mga iminumungkahing folder",
+    "archivedHint": "Naka-archive ang chat na ito: lalabas itong muli sa mga folder kapag na-unarchive mo ito.",
+    "preset": {
+      "unread": "Hindi pa nababasa",
+      "direct": "Direkta",
+      "groups": "Mga Grupo"
+    },
+    "presetHint": {
+      "unread": "Mga chat na may hindi pa nababasang mensahe",
+      "direct": "Ang mga one-on-one chat mo",
+      "groups": "Lahat ng grupo mo"
+    }
+  },
+  "calls": {
+    "title": "Mga tawag",
+    "all": "Lahat",
+    "missed": "Hindi nasagot",
+    "incoming": "Papasok",
+    "outgoing": "Palabas",
+    "declined": "Tinanggihan",
+    "empty": "Wala pang tawag",
+    "emptyMissed": "Walang hindi nasagot na tawag",
+    "start": "Magsimula ng tawag",
+    "search": "Maghanap ng contact",
+    "inProgress": "Kasalukuyang nagaganap",
+    "callBack": "Tumawag pabalik",
+    "openChat": "Buksan ang chat",
+    "delete": "Alisin sa call log",
+    "clear": "I-clear ang call log",
+    "clearBody": "Aalisin ang lahat ng tawag sa listahang ito at sa iyong mga chat, sa lahat ng iyong device.",
+    "missedFrom": "Hindi nasagot na tawag mula kay {{name}}",
+    "missedVideoFrom": "Hindi nasagot na video call mula kay {{name}}",
+    "missedCall": "Hindi nasagot na tawag"
+  },
+  "mediaSettings": {
+    "section": "Media",
+    "quality": "Kalidad ng larawan at video kapag nagpapadala",
+    "standard": "Standard",
+    "high": "Mataas",
+    "qualityHint": "Ang mataas na kalidad ay nagpapadala ng mas malinaw at mas malalaking larawan na mas matagal ipadala. Palaging inaalis ang lokasyon at iba pang detalye ng larawan.",
+    "autoDownload": "Awtomatikong i-download",
+    "autoHint": "Walang anuman sa mga message request ang kusang nada-download.",
+    "photos": "Mga larawan",
+    "videos": "Mga video",
+    "voice": "Mga voice message",
+    "files": "Mga file",
+    "wifi": "Sa Wi-Fi",
+    "cellular": "Sa mobile data",
+    "hd": "HD",
+    "hdOn": "Mataas na kalidad: naka-on",
+    "hdOff": "Mataas na kalidad: naka-off"
+  },
+  "notifProfiles": {
+    "title": "Mga profile ng notification",
+    "hint": "Habang naka-on ang isang profile, mga chat lang na pinayagan mo ang makakapag-notify sa iyo. I-on ito mismo o lagyan ng iskedyul.",
+    "new": "Bagong profile",
+    "edit": "I-edit ang profile",
+    "delete": "Tanggalin ang profile",
+    "name": "Pangalan",
+    "namePlaceholder": "Trabaho, Tulog…",
+    "emoji": "Emoji",
+    "needName": "Bigyan ng pangalan ang profile.",
+    "limit": "Puwede kang magkaroon ng hanggang {{count}} profile.",
+    "allowed": "Mga pinapayagang chat",
+    "allowedHint": "Mag-no-notify pa rin sa iyo ang mga mensahe at tawag mula sa mga chat na ito.",
+    "addAllowed": "Magdagdag ng mga chat",
+    "callsEveryone": "Payagan ang mga tawag mula sa lahat",
+    "callsEveryoneHint": "Tutunog ang mga tawag mula kanino man; mananatiling tahimik ang mga mensahe.",
+    "mentions": "Mag-notify para sa mga @mention",
+    "schedule": "Iskedyul",
+    "scheduleHint": "Awtomatikong mag-on sa mga takdang oras",
+    "start": "Simula",
+    "end": "Wakas",
+    "overnight": "Matatapos sa susunod na araw.",
+    "noDays": "Pumili ng kahit isang araw.",
+    "everyDay": "Araw-araw",
+    "allDay": "Buong araw",
+    "on": "Naka-on",
+    "off": "Naka-off",
+    "turnOn": "I-on",
+    "turnOff": "I-off",
+    "turnOnTitle": "I-on ang {{name}}",
+    "untilOff": "Hanggang i-off mo",
+    "untilTime": "Hanggang {{time}}",
+    "choice": {
+      "forever": "Hanggang i-off ko",
+      "hour": "Sa loob ng 1 oras",
+      "schedule": "Hanggang matapos ang iskedyul"
+    }
+  },
+  "callLink": {
+    "section": "Mga call link",
+    "create": "Gumawa ng call link",
+    "newTitle": "Bagong call link",
+    "name": "Pangalan",
+    "namePlaceholder": "Tawag ng team",
+    "approval": "Aprubahan ang mga bagong kalahok",
+    "approvalHint": "Ang mga nagbukas ng link ay maghihintay hanggang papasukin sila ng isang admin.",
+    "expiry": "Bisa ng link",
+    "expiryChoice": {
+      "never": "Walang petsa ng pagtatapos",
+      "1h": "Sa loob ng 1 oras",
+      "1d": "Sa loob ng 1 araw",
+      "7d": "Sa loob ng 7 araw",
+      "30d": "Sa loob ng 30 araw"
+    },
+    "expiresAt": "May bisa hanggang {{time}}",
+    "expired": "Expired na",
+    "hint": "Sinumang may link ay puwedeng sumali sa tawag, ngayon o mamaya. Hanggang {{max}} device nang sabay-sabay.",
+    "share": "Ibahagi ang link",
+    "settings": "Mga setting ng call link",
+    "delete": "I-delete ang call link",
+    "deleteBody": "Hihinto ang link para sa lahat at aalis ang call link sa listahan mo.",
+    "leaveBody": "Aalis ang call link sa listahan mo. Makakabalik ka lang gamit ang link nito.",
+    "resetBody": "Hihinto ang kasalukuyang link. Puwedeng humiling ulit ang mga tinanggihan mo gamit ang bago.",
+    "linkOff": "Naka-off ang link",
+    "turnOn": "Gumawa ng bagong link",
+    "notAdmin": "Mga admin lang ang nakakakita at nagbabahagi ng link.",
+    "inCall": "Nasa tawag: {{count}}",
+    "waitingCount": "Naghihintay pumasok: {{count}}"
+  },
+  "preJoin": {
+    "title": "Sumali sa tawag",
+    "cameraOff": "Naka-off ang camera mo",
+    "nobody": "Wala pang tao sa tawag",
+    "inCall": "Nasa tawag: {{names}}",
+    "inCallMore": "Nasa tawag: {{names}} +{{count}}",
+    "full": "Puno na ang tawag",
+    "waiting": "Hinihintay na papasukin ka ng isang admin…",
+    "denied": "Hindi ka pinapasok ng isang admin.",
+    "start": "Simulan ang tawag"
+  },
+  "lobby": {
+    "wants": "Gustong sumali ni {{name}}",
+    "many": "Gustong sumali: {{count}}",
+    "show": "Ipakita",
+    "hide": "Itago",
+    "approve": "Aprubahan",
+    "deny": "Tanggihan",
+    "approveAll": "Aprubahan lahat",
+    "denyAll": "Tanggihan lahat"
+  },
+  "backups": {
+    "title": "Mga backup sa isang folder",
+    "hint": "Isang naka-encrypt na kopya ng iyong mga chat, contact, grupo at setting, naka-save sa folder na pipiliin mo. Ang account mo lang ang makakabukas nito: i-restore ito kapag nag-sign in ka sa bagong installation.",
+    "noFolder": "Walang napiling folder",
+    "chooseFolder": "Pumili ng folder",
+    "iosFolder": "Naka-save sa Files app, sa Backups folder ng app na ito.",
+    "now": "Mag-backup ngayon",
+    "running": "Nagba-backup… {{percent}}%",
+    "done": "Na-save ang backup: {{messages}} mensahe, {{media}} media file.",
+    "last": "Huling backup: {{date}} ({{size}})",
+    "never": "Wala pang backup.",
+    "failed": "Nabigo ang huling backup: {{error}}",
+    "auto": "Awtomatikong mga backup",
+    "auto_off": "Naka-off",
+    "auto_daily": "Araw-araw",
+    "auto_weekly": "Lingguhan",
+    "keep": "Bilang ng backup na itatago",
+    "media": "Isama ang mga larawan at file",
+    "mediaHint": "Lalaki ang backup. Hindi kailanman bina-backup ang mga naglalahong mensahe at isang beses lang makikita.",
+    "purge": "Burahin gamit ang emergency password",
+    "purgeHint": "Binubura rin ng emergency password ang mga backup ng account na ito sa folder.",
+    "temporary": "Walang backup habang naka-on ang temporary mode.",
+    "restore": "I-restore mula sa backup file",
+    "restoreHint": "Ibinabalik ang mga chat mula sa backup na ginawa ng account na ito. Mananatili ang nandito na, at itatago ng device na ito ang sarili nitong mga security key.",
+    "restoreOffer": "I-restore ang mga chat mula sa backup?",
+    "restoreConfirm": "I-restore ang backup noong {{date}}?",
+    "restoring": "Nire-restore… {{percent}}%",
+    "restored": "Na-restore ang {{messages}} mensahe at {{media}} media file.",
+    "skip": "Hindi ngayon",
+    "errWrongAccount": "Ang backup na ito ay sa ibang account.",
+    "errCorrupt": "Sira o binago ang backup file. Walang na-restore.",
+    "errNotBackup": "Hindi ito backup file.",
+    "errFolder": "Hindi magamit ang backup folder. Pumili ng iba."
   }
 }

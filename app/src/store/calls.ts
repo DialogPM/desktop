@@ -38,22 +38,27 @@ import { api } from "../lib/api";
 import { getAppearance } from "../lib/appearance";
 import type { CallRecordStatus, CallSignalEvent, CallSignalKind } from "../lib/backend";
 import { CALL_CAPS, callGroupName, cameraPlan, moveTarget, peerSupportsCamera, peerSupportsGroup } from "../lib/callCamera";
-import { cleanCandidate, MAX_REMOTE_ICE, validSdp } from "../lib/callChecks";
-import { blockedByCallSettings, relayCandidate, relayOnly } from "../lib/callSettings";
+import { cleanCandidate, cleanReaction, isSingleEmoji, MAX_REMOTE_ICE, validSdp } from "../lib/callChecks";
+import { burstOk, clearReactions, showReaction } from "../lib/callReactions";
+import { blockedByCallSettings, lowData, relayCandidate, relayOnly, relayStrangers } from "../lib/callSettings";
 import { showNotification } from "../lib/platform";
 import { startRingback, startRingtone } from "../lib/sounds";
 import { audioSenders, CallVoiceFx, useCallAudioPrefs, type VoiceEffect } from "../lib/voiceFx";
-import { prioritizeAudio, QualityMeter, tuned, VIDEO_MIN_BITRATE, type Quality } from "../lib/callAudio";
+import { CallDiagnostics, type CallEnd } from "../lib/callStats";
+import { AudioBitrate, onCellular, peerBitrateCap, prioritizeAudio, QualityMeter, tuned, VIDEO_MIN_BITRATE, videoBudget, type Quality, type SenderCaps } from "../lib/callAudio";
+import { preferVideoCodecs, VideoAdapter } from "../lib/callVideo";
+import { applySpeaker, onDeviceChange, openDevice, refreshDevices, replaceDeviceTrack, speakerAfterChange, trackDeviceGone, useDevicePrefs, watchDevices, withDevice, type MediaDeviceEntry } from "../lib/mediaDevices";
 import { getApp, upsertConversation } from "./app";
 import { callFinished } from "./callFeedback";
 import { inGroupCall, joinGroupCall, leaveGroupCall, refreshGroupCall, startGroupCall, useGroupCall } from "./groupCalls";
 
 /** Unanswered calls stop ringing after this long. */
 const RING_TIMEOUT_MS = 45_000;
-/** A connection that stays down ("disconnected" / "failed") this long is given up. In between,
- *  the caller restarts ICE (a "reoffer"): a network change or a peer whose phone was locked for
- *  a moment should not end the call. */
-const DISCONNECT_GRACE_MS = 30_000;
+/** A connection that stays down ("disconnected" / "failed") this long is given up ("Call
+ *  dropped"). In between, the screen says "Reconnecting…" and the caller restarts ICE (a
+ *  "reoffer"): a network change or a peer whose phone was locked for a moment should not end
+ *  the call. */
+const DISCONNECT_GRACE_MS = 20_000;
 /** "disconnected" often recovers by itself: the restart waits this long first. */
 const RESTART_DELAY_MS = 2_000;
 /** At most one ICE restart this often while the connection is down. */
@@ -88,9 +93,13 @@ export interface CallState {
   denoise: boolean;
   /** Connection quality while active (lib/callAudio.ts). */
   quality: Quality["level"];
+  /** The connection of the call in progress went down and is being restored (ICE restart). */
+  reconnecting: boolean;
   qualityWho: Quality["who"];
   /** Our camera was stopped because the connection could not carry video. */
   autoCameraOff: boolean;
+  /** The video we send is at a lower resolution / frame rate because of the connection. */
+  videoReduced: boolean;
   /** Video call (the caller asked for video). */
   video: boolean;
   /** Our camera is sending. */
@@ -176,8 +185,16 @@ interface Session {
   fx: CallVoiceFx;
   qualityTimer: number;
   meter: QualityMeter;
+  /** The call's statistics (lib/callStats.ts), in memory only. */
+  diag: CallDiagnostics;
+  /** The voice's bitrate, lowered while the connection is weak. */
+  audioRate: AudioBitrate;
+  /** The connection in use goes through the TURN relay (from the stats). */
+  relayed: boolean;
   /** Consecutive samples with too little bandwidth for video. */
   lowBitrate: number;
+  /** The step of the video we send (lib/callVideo.ts). */
+  video: VideoAdapter;
   /** The screen capture while we share it. */
   screen: MediaStream | null;
   /** Our renegotiation offer waits for its answer. */
@@ -186,6 +203,8 @@ interface Session {
   askTimer: number;
   /** The group call this call is being moved into, until we are connected to the peer there. */
   move: { conversationId: string; timer: number } | null;
+  /** The output the peer's voice plays on (null: the system's default). */
+  speaker: string | null;
 }
 
 let session: Session | null = null;
@@ -193,6 +212,10 @@ let session: Session | null = null;
 function newSession(callId: string): Session {
   const audio = new Audio();
   audio.autoplay = true;
+  // The speaker chosen in the settings (lib/mediaDevices.ts; the default where it is gone).
+  const speaker = useDevicePrefs.getState().speaker;
+  void applySpeaker(audio, speaker);
+  watchDevices();
   const s: Session = {
     callId,
     pc: null,
@@ -220,12 +243,17 @@ function newSession(callId: string): Session {
     ),
     qualityTimer: 0,
     meter: new QualityMeter(),
+    diag: new CallDiagnostics(),
+    audioRate: new AudioBitrate(),
+    relayed: false,
     lowBitrate: 0,
+    video: new VideoAdapter(),
     screen: null,
     renegotiatePending: false,
     renegotiateTimer: 0,
     askTimer: 0,
     move: null,
+    speaker,
   };
   return s;
 }
@@ -263,25 +291,46 @@ export async function iceServers(): Promise<RTCIceServer[]> {
   }
 }
 
-const AUDIO: MediaTrackConstraints = { echoCancellation: true, noiseSuppression: true, autoGainControl: true };
-const VIDEO: MediaTrackConstraints = { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 }, facingMode: "user" };
+export const AUDIO: MediaTrackConstraints = { echoCancellation: true, noiseSuppression: true, autoGainControl: true };
+export const VIDEO: MediaTrackConstraints = { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 }, facingMode: "user" };
 
-/** Microphone, plus the camera for a video call. Without a camera the call goes on audio-only. */
+/** The chosen microphone / camera (lib/mediaDevices.ts) was not there: the default is used. */
+export function deviceFallbackNotice() {
+  notifications.show({ color: "orange", message: i18n.t("call.devices.fallback") });
+}
+
+/** Microphone, plus the camera for a video call, on the devices chosen in the settings (the
+ *  default ones when those are not plugged in). Without a camera the call goes on audio-only. */
 export async function localMedia(video: boolean): Promise<MediaStream | null> {
+  const prefs = useDevicePrefs.getState();
   if (video) {
     try {
-      return await navigator.mediaDevices.getUserMedia({ audio: AUDIO, video: VIDEO });
+      try {
+        return await navigator.mediaDevices.getUserMedia({ audio: withDevice(AUDIO, prefs.mic), video: withDevice(VIDEO, prefs.camera) });
+      } catch (e) {
+        // A chosen device that is gone or busy: the default ones (a refused permission stays refused).
+        if (!prefs.mic && !prefs.camera) throw e;
+        if (e instanceof DOMException && e.name === "NotAllowedError") throw e;
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: AUDIO, video: VIDEO });
+        deviceFallbackNotice();
+        return stream;
+      }
     } catch (e) {
       console.warn("camera unavailable for call", e);
       notifications.show({ color: "orange", message: i18n.t("call.cameraError") });
     }
   }
   try {
-    return await navigator.mediaDevices.getUserMedia({ audio: AUDIO });
+    const opened = await openDevice("audio", AUDIO, prefs.mic);
+    if (opened.fellBack) deviceFallbackNotice();
+    return opened.stream;
   } catch (e) {
     console.warn("microphone unavailable for call", e);
     notifications.show({ color: "red", message: i18n.t("voice.micError") });
     return null;
+  } finally {
+    // Names of the devices are known now that a microphone is open (the call screen's menu).
+    void refreshDevices();
   }
 }
 
@@ -299,19 +348,22 @@ export function hasTurn(servers: RTCIceServer[]): boolean {
   return servers.some((srv) => (Array.isArray(srv.urls) ? srv.urls : [srv.urls]).some((u) => /^turns?:/.test(u)));
 }
 
-/** Relay-only calls (our setting) need a TURN server: without one the call is refused. */
+/** Relay-only calls (our setting, or a peer who is not our contact) need a TURN server:
+ *  without one the call is refused rather than revealing our IP address. */
 function relayUnavailable(s: Session, servers: RTCIceServer[]): boolean {
-  if (!s.relayStrict || hasTurn(servers)) return false;
+  if (!(s.relayStrict || s.relay) || hasTurn(servers)) return false;
   notifications.show({ color: "red", message: i18n.t("call.relayUnavailable") });
   return true;
 }
 
 function createPeerConnection(servers: RTCIceServer[], stream: MediaStream): RTCPeerConnection {
   const s = session!;
-  // Calls with someone we have not accepted, and every call with our relay-only setting on, go
-  // through the relay only, so the peer cannot learn our IP address. Without a TURN server a
-  // stranger's call would never connect: it then goes direct (relay-only calls are refused
-  // before getting here, see relayUnavailable).
+  // Every call with our relay-only setting on, and, while the server relays the calls with
+  // strangers (its setting, off by default), calls with someone who is not our contact (a
+  // message request, someone we have not added), go through the relay only, so the peer
+  // cannot learn our IP address. Without a TURN server such calls
+  // are refused before getting here (relayUnavailable); the core also drops any non-relay
+  // candidate we would send (crates/chat-core/src/engine/calls.rs).
   let iceTransportPolicy: RTCIceTransportPolicy = "all";
   if (s.relay || s.relayStrict) {
     if (hasTurn(servers)) iceTransportPolicy = "relay";
@@ -354,15 +406,18 @@ function createPeerConnection(servers: RTCIceServer[], stream: MediaStream): RTC
       s.restartTimer = 0;
       const call = useCall.getState().call;
       if (call && call.phase !== "active") set({ phase: "active", connectedAt: call.connectedAt ?? Date.now() });
-      void prioritizeAudio(pc);
+      if (call?.reconnecting) set({ reconnecting: false });
+      void prioritizeAudio(pc, capsOf(s), { step: s.video.step });
       if (!s.qualityTimer) s.qualityTimer = window.setInterval(() => void checkQuality(s), QUALITY_EVERY_MS);
     } else if (state === "disconnected") {
       connectionLost(s);
+      if (useCall.getState().call?.phase === "active") set({ reconnecting: true });
       window.clearTimeout(s.restartTimer);
       s.restartTimer = window.setTimeout(() => void restartIce(s), RESTART_DELAY_MS);
     } else if (state === "failed") {
       // One more chance (ICE restart) before the call is given up.
       connectionLost(s);
+      if (useCall.getState().call?.phase === "active") set({ reconnecting: true });
       window.clearTimeout(s.restartTimer);
       s.restartTimer = 0;
       void restartIce(s);
@@ -373,21 +428,40 @@ function createPeerConnection(servers: RTCIceServer[], stream: MediaStream): RTC
 
 const QUALITY_EVERY_MS = 2_000;
 
-/** Updates the "weak connection" notice; while our camera is on, stops it when the
- *  connection cannot carry it any more (6 s below VIDEO_MIN_BITRATE), so the voice stays clear. */
+/** The bitrate limits of this call now: the voice under congestion, "use less data for calls"
+ *  and the relay. Applied when connected and again at every quality check (so a changed
+ *  setting or network counts within seconds). */
+function capsOf(s: Session): SenderCaps {
+  return { audio: s.audioRate.bitrate, total: peerBitrateCap(lowData(), onCellular(), s.relay || s.relayed) };
+}
+
+/** Updates the "weak connection" notice; steps the video we send down / up with the connection;
+ *  while our camera is on and already at the lowest step, stops it when the connection cannot
+ *  carry it any more (6 s below VIDEO_MIN_BITRATE), so the voice stays clear. */
 async function checkQuality(s: Session) {
   const pc = s.pc;
   if (session !== s || s.ended || !pc || pc.connectionState !== "connected") return;
   let q: Quality;
   try {
-    q = await s.meter.sample(pc);
+    q = await s.meter.sample(pc, s.diag);
   } catch {
     return;
   }
   const call = useCall.getState().call;
   if (session !== s || !call) return;
   if (call.quality !== q.level || call.qualityWho !== q.who) set({ quality: q.level, qualityWho: q.who });
-  s.lowBitrate = q.outBitrate !== null && q.outBitrate < VIDEO_MIN_BITRATE && q.level !== "good" ? s.lowBitrate + 1 : 0;
+  s.relayed = q.relayed;
+  s.audioRate.update(q.level);
+  const caps = capsOf(s);
+  // The video we send steps down (resolution, frame rate) before the camera is stopped, and
+  // back up once the connection has room again (lib/callVideo.ts).
+  const sending = call.cameraOn || call.screenOn;
+  if (sending) s.video.update(q, videoBudget(caps));
+  else s.video.idle();
+  const reduced = sending && s.video.reduced;
+  if (call.videoReduced !== reduced) set({ videoReduced: reduced });
+  void prioritizeAudio(pc, caps, { step: s.video.step });
+  s.lowBitrate = s.video.atBottom && q.outBitrate !== null && q.outBitrate < VIDEO_MIN_BITRATE && q.level !== "good" ? s.lowBitrate + 1 : 0;
   // While the screen is shared the camera is not on the wire: nothing to stop.
   if (call.cameraOn && !call.screenOn && s.lowBitrate >= 3) {
     s.lowBitrate = 0;
@@ -400,7 +474,7 @@ async function checkQuality(s: Session) {
 function connectionLost(s: Session) {
   if (s.disconnectTimer) return;
   s.disconnectTimer = window.setTimeout(() => {
-    if (session === s) void endCall("failed", true);
+    if (session === s) void endCall("failed", true, undefined, true);
   }, DISCONNECT_GRACE_MS);
 }
 
@@ -422,6 +496,7 @@ async function restartIce(s: Session) {
   }
   s.lastRestart = Date.now();
   try {
+    preferVideoCodecs(pc);
     const offer = tuned(await pc.createOffer({ iceRestart: true }));
     if (session !== s || s.ended) return;
     await pc.setLocalDescription(offer);
@@ -454,6 +529,7 @@ async function renegotiate(s: Session, attempt = 0) {
     return;
   }
   try {
+    preferVideoCodecs(pc);
     const offer = tuned(await pc.createOffer());
     if (session !== s || s.ended) return;
     await pc.setLocalDescription(offer);
@@ -510,16 +586,39 @@ function cleanup() {
   s.pc?.close();
   s.audio.srcObject = null;
   session = null;
+  reactionTimes.length = 0;
+  // A call moving into a group call keeps what floats there.
+  if (!inGroupCall()) clearReactions();
   useCall.setState({ call: null });
 }
 
-/** Ends the current call, records it in the conversation and optionally tells the peer. */
-async function endCall(status: CallRecordStatus, notifyPeer: boolean, reason?: string) {
+/** Our recent reactions, for the same limit the core applies (lib/callReactions.ts). */
+const reactionTimes: number[] = [];
+
+/** Sends an emoji reaction to the peer; it floats over our side of the screen too. Beyond the
+ *  limit nothing is sent. */
+export function sendCallReaction(emoji: string) {
   const call = useCall.getState().call;
-  if (!call || !session || session.ended) return;
+  if (!call || !session || session.peerDevice === null || !inProgress(call) || !isSingleEmoji(emoji)) return;
+  if (!burstOk(reactionTimes, Date.now())) return;
+  showReaction("me", emoji);
+  void signal("react", { emoji });
+}
+
+/** Ends the current call, records it in the conversation and optionally tells the peer.
+ *  `lost`: the connection went down and did not come back (ours or the peer's grace ran out):
+ *  "Call dropped" once it was connected, "could not connect" before. */
+async function endCall(status: CallRecordStatus, notifyPeer: boolean, reason?: string, lost = false) {
+  const call = useCall.getState().call;
+  const s = session;
+  if (!call || !s || s.ended) return;
   if (notifyPeer) await signal("hangup", { reason: reason ?? status });
   const duration = call.connectedAt ? Date.now() - call.connectedAt : 0;
   const finalStatus: CallRecordStatus = call.connectedAt ? "answered" : status;
+  const dropped = lost && call.connectedAt !== null;
+  const end: CallEnd = lost ? (dropped ? "dropped" : "failed") : status === "failed" ? "failed" : notifyPeer ? "local" : "remote";
+  // Statistics only of a call that got as far as connecting (the others have no readings).
+  const stats = call.connectedAt !== null || lost ? s.diag.summary(duration, end, s.video) : null;
   cleanup();
   // Every connected call ends here, whoever hung up: the one place that may ask how it was.
   // A call that goes on as a group call (a person was added) is not over for the user.
@@ -527,6 +626,8 @@ async function endCall(status: CallRecordStatus, notifyPeer: boolean, reason?: s
     video: call.video || call.cameraOn || call.remoteCameraOn,
     connectedMs: duration,
     busy: call.moving || reason === "moved" || inGroupCall(),
+    trouble: lost,
+    stats,
   });
   await api
     .recordCall({
@@ -536,6 +637,8 @@ async function endCall(status: CallRecordStatus, notifyPeer: boolean, reason?: s
       status: finalStatus,
       duration_ms: duration,
       started_at: call.startedAt,
+      dropped,
+      video: call.video,
     })
     .catch((e: unknown) => console.warn("record call failed", e));
 }
@@ -575,8 +678,10 @@ export async function startCall(conversationId: string, opts: { video?: boolean 
       voiceEffect: "none",
       denoise: false,
       quality: "good",
+      reconnecting: false,
       qualityWho: null,
       autoCameraOff: false,
+      videoReduced: false,
       video,
       cameraOn: video,
       remoteCameraOn: video,
@@ -616,6 +721,7 @@ export async function startCall(conversationId: string, opts: { video?: boolean 
   }
   const pc = createPeerConnection(servers, stream);
   s.pc = pc;
+  preferVideoCodecs(pc);
   const offer = tuned(await pc.createOffer());
   await pc.setLocalDescription(offer);
   if (session !== s) return;
@@ -653,6 +759,7 @@ export async function acceptCall() {
   const pc = createPeerConnection(servers, stream);
   s.pc = pc;
   await pc.setRemoteDescription({ type: "offer", sdp: s.offerSdp });
+  preferVideoCodecs(pc);
   const answer = tuned(await pc.createAnswer());
   await pc.setLocalDescription(answer);
   if (session !== s) return;
@@ -700,6 +807,83 @@ export async function setVoiceEffect(change: { effect?: VoiceEffect; denoise?: b
   }
 }
 
+/** Uses another microphone (null: the system's default) for the rest of the call; `remember`
+ *  saves it as the choice for later calls. The voice effects follow it; no renegotiation. */
+export async function switchMicrophone(deviceId: string | null, remember = true) {
+  const s = session;
+  if (!s?.stream || s.ended) return;
+  const stream = s.stream;
+  const swapped = await replaceDeviceTrack(stream, "audio", AUDIO, deviceId, () => session === s && !s.ended && s.stream === stream);
+  if (!swapped) {
+    if (session === s) notifications.show({ color: "red", message: i18n.t("voice.micError") });
+    return;
+  }
+  // Saved once it works (a device that cannot be opened is not kept as the choice).
+  if (remember && !swapped.fellBack) useDevicePrefs.getState().setPref("mic", deviceId);
+  swapped.next.enabled = !useCall.getState().call?.muted;
+  try {
+    await s.fx.micChanged();
+  } catch (e) {
+    console.warn("call: new microphone", e);
+  }
+  if (session !== s) return;
+  set({ localStream: stream, voiceEffect: s.fx.effect, denoise: s.fx.denoise });
+  if (swapped.fellBack) deviceFallbackNotice();
+}
+
+/** Uses another camera (null: the default) while ours is in the call; `remember` saves it. The
+ *  new picture replaces the old one on the call's video sender (not while the screen is shared:
+ *  the camera is back on the wire when sharing stops). */
+export async function switchCamera(deviceId: string | null, remember = true) {
+  const s = session;
+  if (!s?.stream || s.ended || !hasCamera(s.stream)) return;
+  const stream = s.stream;
+  const swapped = await replaceDeviceTrack(stream, "video", VIDEO, deviceId, () => session === s && !s.ended && s.stream === stream && hasCamera(stream));
+  if (!swapped) {
+    if (session === s) notifications.show({ color: "orange", message: i18n.t("call.cameraError") });
+    return;
+  }
+  // Saved once it works (a device that cannot be opened is not kept as the choice).
+  if (remember && !swapped.fellBack) useDevicePrefs.getState().setPref("camera", deviceId);
+  const sender = swapped.prev ? s.pc?.getSenders().find((x) => x.track === swapped.prev) : undefined;
+  if (sender && !s.screen) await sender.replaceTrack(swapped.next).catch((e: unknown) => console.warn("call: new camera", e));
+  if (session !== s) return;
+  set({ localStream: stream });
+  if (swapped.fellBack) deviceFallbackNotice();
+}
+
+/** Plays the peer's voice on another output (null: the default; only where the webview can). */
+export async function switchSpeaker(deviceId: string | null, remember = true) {
+  if (remember) useDevicePrefs.getState().setPref("speaker", deviceId);
+  const s = session;
+  if (!s || s.ended) return;
+  s.speaker = deviceId;
+  await applySpeaker(s.audio, deviceId);
+}
+
+/** A device was plugged in or out during the call: one in use that is gone is replaced by the
+ *  default (and the user told); the chosen speaker plugged back in is used again. */
+function devicesChanged(devices: MediaDeviceEntry[]) {
+  const s = session;
+  if (!s?.stream || s.ended) return;
+  const mic = s.stream.getAudioTracks()[0];
+  if (mic && trackDeviceGone(devices, "audioinput", mic)) {
+    notifications.show({ color: "orange", message: i18n.t("call.devices.micGone") });
+    void switchMicrophone(null, false);
+  }
+  const cam = s.stream.getVideoTracks()[0];
+  if (cam && trackDeviceGone(devices, "videoinput", cam)) {
+    notifications.show({ color: "orange", message: i18n.t("call.devices.cameraGone") });
+    void switchCamera(null, false);
+  }
+  const next = speakerAfterChange(devices, s.speaker, useDevicePrefs.getState().speaker);
+  if (next !== undefined) {
+    if (s.speaker && next === null) notifications.show({ color: "orange", message: i18n.t("call.devices.speakerGone") });
+    void switchSpeaker(next, false);
+  }
+}
+onDeviceChange(devicesChanged);
+
 /** Turns our camera on in a call that has none of ours yet: a voice call (or a video call whose
  *  camera was unavailable at the start). The video section is added to the call's own peer
  *  connection with a "renegotiate" offer; the peer sees the picture and can turn on its own
@@ -716,7 +900,9 @@ async function startCamera() {
   set({ cameraStarting: true });
   let camera: MediaStream;
   try {
-    camera = await navigator.mediaDevices.getUserMedia({ video: VIDEO });
+    const opened = await openDevice("video", VIDEO, useDevicePrefs.getState().camera);
+    camera = opened.stream;
+    if (opened.fellBack) deviceFallbackNotice();
   } catch (e) {
     console.warn("camera unavailable for call", e);
     if (session === s) {
@@ -1037,9 +1223,12 @@ function sdpOf(data: Record<string, unknown> | null): string | null {
   return data.sdp;
 }
 
-/** The peer is not one of our contacts (an older core without the field: unknown, false). */
+/** The call with this peer goes through the relay because they are a stranger: the server
+ *  relays such calls (its setting, off by default; the core applies the same rule to what we
+ *  send) and the peer is not one of our contacts (an older core without the field: unknown,
+ *  false). */
 function strangerPeer(conv: object | undefined): boolean {
-  return (conv as { peer_is_contact?: boolean } | undefined)?.peer_is_contact === false;
+  return relayStrangers() && (conv as { peer_is_contact?: boolean } | undefined)?.peer_is_contact === false;
 }
 
 /** The core asks for a relay-only connection (caller not accepted); missing = false. */
@@ -1131,8 +1320,10 @@ export async function handleCallSignal(ev: CallSignalEvent) {
       voiceEffect: "none",
       denoise: false,
       quality: "good",
+      reconnecting: false,
       qualityWho: null,
       autoCameraOff: false,
+      videoReduced: false,
           video,
           cameraOn: video,
           remoteCameraOn: video,
@@ -1177,7 +1368,7 @@ export async function handleCallSignal(ev: CallSignalEvent) {
         try {
           await s.pc.setRemoteDescription({ type: "answer", sdp });
           // A video sender may be new: voice keeps its priority over it.
-          void prioritizeAudio(s.pc);
+          void prioritizeAudio(s.pc, capsOf(s), { step: s.video.step });
         } catch (e) {
           console.warn("call: renegotiation answer rejected", e);
         }
@@ -1229,6 +1420,7 @@ export async function handleCallSignal(ev: CallSignalEvent) {
       try {
         await yieldToOffer(s, pc);
         await pc.setRemoteDescription({ type: "offer", sdp });
+        preferVideoCodecs(pc);
         const answer = tuned(await pc.createAnswer());
         if (session !== s || s.ended) return;
         await pc.setLocalDescription(answer);
@@ -1254,6 +1446,7 @@ export async function handleCallSignal(ev: CallSignalEvent) {
       try {
         if (!(await yieldToOffer(s, pc))) return;
         await pc.setRemoteDescription({ type: "offer", sdp });
+        preferVideoCodecs(pc);
         const answer = tuned(await pc.createAnswer());
         if (session !== s || s.ended) return;
         await pc.setLocalDescription(answer);
@@ -1263,7 +1456,7 @@ export async function handleCallSignal(ev: CallSignalEvent) {
         console.warn("call: renegotiation offer rejected", e);
         return;
       }
-      void prioritizeAudio(pc);
+      void prioritizeAudio(pc, capsOf(s), { step: s.video.step });
       await applyRemoteIce();
       flushLocalIce();
       return;
@@ -1292,6 +1485,12 @@ export async function handleCallSignal(ev: CallSignalEvent) {
           set({ screenAsked: false });
         }
       }
+      return;
+    }
+    case "react": {
+      if (!current || !s || ev.device_id !== s.peerDevice || !inProgress(current)) return;
+      const emoji = cleanReaction(ev.data);
+      if (emoji) showReaction("peer", emoji);
       return;
     }
     case "screen": {
@@ -1340,6 +1539,11 @@ export async function handleCallSignal(ev: CallSignalEvent) {
         // The callee has not accepted our conversation and our first calls are used up: the
         // call did not ring there. Say why, or it looks like nobody answered.
         notifications.show({ color: "orange", message: i18n.t("call.needPermissionBy", { name: current.peerName }) });
+      }
+      // The peer gave up on a connection that stayed down: dropped for us too.
+      if (reason === "failed" && current.phase !== "incoming" && current.phase !== "outgoing") {
+        await endCall("failed", false, undefined, true);
+        return;
       }
       const status: CallRecordStatus =
         current.direction === "out" ? (reason === "declined" ? "declined" : "missed") : current.phase === "incoming" ? "missed" : "answered";

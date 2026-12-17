@@ -2,7 +2,7 @@
 
 import { create } from "zustand";
 import type { PickedFile } from "../../lib/platform";
-import type { Attachment, Message } from "../../lib/types";
+import type { Attachment, Message, OutgoingAttachment } from "../../lib/types";
 
 export interface LightboxState {
   message: Message | null;
@@ -62,6 +62,27 @@ export const useComposerImages = create<ComposerImagesState>()((set) => ({
       return { byConv };
     }),
 }));
+
+/**
+ * A voice message recorded and stopped but not sent yet (the recorder's "stop and listen"),
+ * per conversation. Kept in memory only, so it survives leaving the chat: never written to
+ * disk, dropped when sent or deleted, at logout and when the app quits.
+ */
+export interface VoiceDraft {
+  att: OutgoingAttachment;
+  viewOnce: boolean;
+}
+
+export const useVoiceDrafts = create<{ byConv: Record<string, VoiceDraft> }>()(() => ({ byConv: {} }));
+
+export function setVoiceDraft(conversationId: string, draft: VoiceDraft | null) {
+  useVoiceDrafts.setState((s) => {
+    const byConv = { ...s.byConv };
+    if (draft) byConv[conversationId] = draft;
+    else delete byConv[conversationId];
+    return { byConv };
+  });
+}
 
 export interface MessageDialogsState {
   forward: string[] | null;

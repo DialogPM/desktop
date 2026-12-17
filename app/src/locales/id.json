@@ -59,7 +59,8 @@
     "not_supported": "Fitur ini belum tersedia di versi ini.",
     "invalid": "Periksa isian Anda dan coba lagi.",
     "keystore_unavailable": "Kata sandi tidak dapat diingat: sistem ini tidak memiliki layanan penyimpanan kunci untuk menyimpan kunci dengan aman. Tidak ada yang disimpan.",
-    "key_mismatch": "Kunci keamanan tidak cocok dengan kunci yang diberikan server untuk akun ini, jadi kontak tidak ditambahkan. Minta orang tersebut menunjukkan kodenya sendiri secara langsung."
+    "key_mismatch": "Kunci keamanan tidak cocok dengan kunci yang diberikan server untuk akun ini, jadi kontak tidak ditambahkan. Minta orang tersebut menunjukkan kodenya sendiri secara langsung.",
+    "call_link_ended": "Tautan panggilan ini tidak berfungsi lagi."
   },
   "connection": {
     "connecting": "Menghubungkan…",
@@ -146,7 +147,11 @@
     "screenshotNoticesOn": "{{actor}} menyalakan pemberitahuan tangkapan layar",
     "screenshotNoticesOnYou": "Anda menyalakan pemberitahuan tangkapan layar",
     "screenshotNoticesOff": "{{actor}} mematikan pemberitahuan tangkapan layar",
-    "screenshotNoticesOffYou": "Anda mematikan pemberitahuan tangkapan layar"
+    "screenshotNoticesOffYou": "Anda mematikan pemberitahuan tangkapan layar",
+    "messagePinned": "{{actor}} menyematkan pesan",
+    "messagePinnedYou": "Anda menyematkan pesan",
+    "groupEnded": "{{actor}} mengakhiri grup",
+    "groupEndedYou": "Anda mengakhiri grup"
   },
   "disappearing": {
     "title": "Pesan sementara",
@@ -317,7 +322,8 @@
       "unread": "Tidak ada chat yang belum dibaca",
       "groups": "Anda belum bergabung di grup mana pun",
       "archived": "Tidak ada chat yang diarsipkan",
-      "requests": "Tidak ada permintaan pesan"
+      "requests": "Tidak ada permintaan pesan",
+      "folder": "Tidak ada chat di folder ini"
     }
   },
   "chat": {
@@ -396,7 +402,22 @@
       "left": "Anda tidak dapat mengirim pesan ke grup ini karena Anda bukan lagi anggota.",
       "admins": "Hanya admin yang dapat mengirim pesan ke grup ini."
     },
-    "searchIn": "Cari di chat"
+    "searchIn": "Cari di chat",
+    "exceptions": {
+      "title": "Pengecualian notifikasi",
+      "hint": "Obrolan ini dibisukan. Anda masih bisa diberi notifikasi untuk:",
+      "mentions": "Beri tahu saya untuk @sebutan",
+      "replies": "Beri notifikasi untuk balasan pesan saya",
+      "calls": "Berdering untuk panggilan"
+    },
+    "incognito": {
+      "turnOn": "Baca tanpa laporan dibaca",
+      "turnOff": "Nonaktifkan",
+      "menuOff": "Berhenti membaca tanpa laporan dibaca",
+      "peek": "Intip",
+      "banner": "Membaca tanpa laporan dibaca",
+      "bannerHint": "Laporan dibaca tidak dikirim dan obrolan tetap belum dibaca di perangkat Anda yang lain sampai Anda menonaktifkannya atau membalas."
+    }
   },
   "composer": {
     "placeholder": "Ketik pesan",
@@ -490,7 +511,15 @@
     "maskMasked": "Dianonimkan",
     "fxSection": "Efek suara",
     "fxTry": "Dengarkan efek pada suara Anda",
-    "fxTryHint": "Rekam 5 detik, lalu dengarkan setiap efek. Sampel tidak dikirim atau disimpan. Pilih efek dengan ✨ saat merekam pesan suara atau selama panggilan."
+    "fxTryHint": "Rekam 5 detik, lalu dengarkan setiap efek. Sampel tidak dikirim atau disimpan. Pilih efek dengan ✨ saat merekam pesan suara atau selama panggilan.",
+    "pauseRecording": "Jeda rekaman",
+    "resumeRecording": "Lanjutkan rekaman",
+    "paused": "Dijeda",
+    "review": "Hentikan dan dengarkan",
+    "discard": "Hapus rekaman",
+    "draft": "Pesan suara terekam, belum dikirim",
+    "slideToLock": "Geser ke atas untuk mengunci",
+    "slideToCancel": "Geser ke kiri untuk membatalkan"
   },
   "message": {
     "deleted": "Pesan ini telah dihapus",
@@ -538,7 +567,16 @@
     "accountGone": "Akun ini sudah tidak ada. Pesan tidak dapat dikirimkan.",
     "deletedByAdmin": "Dihapus oleh admin ({{name}})",
     "deletedByYouAsAdmin": "Anda menghapus pesan ini sebagai admin",
-    "adminDeleteHint": "Sebagai admin, Anda menghapus pesan orang lain untuk semua anggota. Anggota dengan versi aplikasi lama mungkin masih melihatnya."
+    "adminDeleteHint": "Sebagai admin, Anda menghapus pesan orang lain untuk semua anggota. Anggota dengan versi aplikasi lama mungkin masih melihatnya.",
+    "showSpoiler": "Tampilkan teks tersembunyi",
+    "replyPrivately": "Balas secara pribadi",
+    "privateReplyYours": "Membalas pesan Anda di {{group}}",
+    "privateReplyTo": "Balasan pribadi untuk pesan di {{group}}",
+    "backfillTitle": "Tidak ada lagi di server",
+    "backfillBody": "File ini tidak bisa lagi diunduh dari server. Perangkat Anda yang lain yang masih memilikinya dapat mengirimnya lagi, terenkripsi end-to-end.",
+    "backfillAsk": "Minta dari perangkat saya yang lain",
+    "backfillRequested": "Perangkat Anda yang lain sudah ditanya…",
+    "backfillUnavailable": "Tidak ada perangkat Anda yang lain yang memiliki file ini."
   },
   "lightbox": {
     "zoomIn": "Perbesar",
@@ -680,7 +718,25 @@
       "title": "Keluar dari “{{name}}”?",
       "body": "Anda tidak akan lagi menerima pesan dari grup ini. Riwayat chat tetap ada di perangkat ini.",
       "confirm": "Keluar dari grup"
-    }
+    },
+    "label": {
+      "set": "Atur label",
+      "title": "Label anggota",
+      "hint": "Emoji dan beberapa kata di samping nama dalam grup ini.",
+      "remove": "Hapus label"
+    },
+    "labelsAdminsOnly": "Hanya admin yang mengatur label",
+    "labelsAdminsOnlyHint": "Jika tidak, setiap anggota mengatur labelnya sendiri.",
+    "end": {
+      "action": "Akhiri grup",
+      "hint": "Tidak ada yang bisa mengirim pesan lagi. Tidak dapat dibatalkan.",
+      "title": "Akhiri grup ini?",
+      "body": "Tidak ada yang bisa mengirim pesan lagi di “{{group}}”, dan tautan undangannya tidak berfungsi lagi. Anggota masih bisa membaca dan menghapusnya. Tidak dapat dibatalkan."
+    },
+    "removeDeleteMessages": "Hapus juga pesannya",
+    "removeDeleteMessagesHint": "Semua yang dikirim {{name}} ke grup ini dihapus untuk semua orang.",
+    "endedBy": "Grup ini diakhiri oleh {{name}}",
+    "endedByYou": "Anda mengakhiri grup ini"
   },
   "info": {
     "media": "Media dan dokumen",
@@ -1013,8 +1069,13 @@
       "title": "Panggilan",
       "allow": "Izinkan panggilan",
       "allowHint": "Panggilan suara dan video, termasuk panggilan grup. Jika dimatikan, panggilan tidak berdering di perangkat Anda mana pun dan penelepon melihat bahwa Anda tidak menerima panggilan.",
-      "relayOnly": "Panggilan hanya melalui server {{appName}} (menyembunyikan alamat IP Anda)",
-      "relayOnlyHint": "Panggilan langsung lebih cepat, tetapi perangkat lawan bicara dapat mengetahui alamat IP Anda. Panggilan melalui relai menyembunyikannya, tetapi kualitasnya mungkin sedikit lebih rendah."
+      "relayOnly": "Selalu teruskan panggilan lewat relay (semua kontak)",
+      "relayOnlyHint": "Panggilan langsung lebih cepat, tetapi perangkat lawan bicara dapat mengetahui alamat IP Anda. Panggilan melalui relai menyembunyikannya, tetapi kualitasnya mungkin sedikit lebih rendah.",
+      "lowData": "Hemat data untuk panggilan",
+      "lowData_always": "Selalu",
+      "lowData_mobile": "Saat data seluler",
+      "lowData_never": "Tidak pernah",
+      "lowDataHint": "Menurunkan kualitas panggilan untuk menghemat data. “Saat data seluler” hanya berhemat ketika ponsel tidak tersambung ke Wi-Fi; komputer lalu memakai kualitas normal. Berlaku di semua perangkat Anda."
     },
     "bots": {
       "title": "Bot",
@@ -1132,7 +1193,8 @@
       "declinedByYou": "Anda menolak panggilan suara",
       "busy": "Sibuk",
       "failed": "Panggilan tidak dapat tersambung",
-      "notAccepted": "Panggilan tidak diterima"
+      "notAccepted": "Panggilan tidak diterima",
+      "dropped": "Panggilan terputus · {{duration}}"
     },
     "videoTitle": "Panggilan video",
     "incomingVideo": "Panggilan video masuk…",
@@ -1160,6 +1222,8 @@
     "shareScreen": "Bagikan layar",
     "stopSharing": "Berhenti berbagi",
     "askScreen": "Minta layar",
+    "pip": "Gambar dalam gambar",
+    "pipExit": "Keluar dari gambar dalam gambar",
     "askedScreen": "Meminta {{name}} membagikan layarnya…",
     "screenRequest": "{{name}} meminta untuk melihat layar Anda",
     "screenRequestShare": "Bagikan",
@@ -1173,7 +1237,8 @@
       "weak": "Koneksi lemah",
       "mine": "Koneksi Anda lemah: suara Anda mungkin terputus-putus",
       "peer": "Koneksi {{name}} tampaknya lemah",
-      "cameraStopped": "Kamera Anda dihentikan otomatis agar suara tetap jernih (koneksi lemah). Anda dapat menyalakannya lagi."
+      "cameraStopped": "Kamera Anda dihentikan otomatis agar suara tetap jernih (koneksi lemah). Anda dapat menyalakannya lagi.",
+      "videoReduced": "Bandwidth rendah — kualitas video diturunkan"
     },
     "feedback": {
       "title": "Nilai kualitas panggilan",
@@ -1192,7 +1257,57 @@
         "blurry": "Gambar tidak jelas",
         "dropped": "Panggilan berakhir sendiri",
         "slow": "Lama tersambung"
-      }
+      },
+      "includeStats": "Sertakan statistik teknis panggilan",
+      "includeStatsHint": "Hanya angka koneksi (jeda, paket hilang, codec). Tanpa nama, nomor telepon, atau alamat IP."
+    },
+    "reactions": "Reaksi",
+    "moreEmoji": "Emoji lainnya",
+    "devices": {
+      "button": "Perangkat",
+      "microphone": "Mikrofon",
+      "camera": "Kamera",
+      "speaker": "Speaker",
+      "default": "Bawaan sistem",
+      "micN": "Mikrofon {{n}}",
+      "cameraN": "Kamera {{n}}",
+      "speakerN": "Speaker {{n}}",
+      "switchCamera": "Ganti kamera",
+      "fallback": "Perangkat yang dipilih tidak tersedia. Menggunakan perangkat bawaan.",
+      "micGone": "Mikrofon terputus. Menggunakan mikrofon bawaan.",
+      "cameraGone": "Kamera terputus. Menggunakan kamera bawaan.",
+      "speakerGone": "Speaker terputus. Menggunakan speaker bawaan.",
+      "notConnected": "Perangkat tersimpan (tidak terhubung)",
+      "namesHint": "Nama perangkat muncul setelah Anda mengizinkan akses ke mikrofon atau kamera, misalnya dengan mengujinya di bawah.",
+      "testMic": "Uji mikrofon",
+      "stopTest": "Hentikan uji",
+      "micLevel": "Level mikrofon",
+      "previewCamera": "Pratinjau kamera",
+      "stopPreview": "Hentikan pratinjau",
+      "testSpeaker": "Putar suara uji",
+      "speakerSystem": "Panggilan menggunakan speaker yang dipilih di pengaturan suara sistem."
+    },
+    "reconnecting": "Menyambungkan ulang…",
+    "switchedToMobile": "Beralih ke data seluler",
+    "stats": {
+      "title": "Statistik panggilan",
+      "none": "Belum ada panggilan di perangkat ini sejak aplikasi dibuka.",
+      "hint": "Dari panggilan terakhir Anda di perangkat ini. Hanya disimpan di memori, tidak pernah disimpan permanen.",
+      "duration": "Durasi",
+      "rtt": "Pulang-pergi (median / 90%)",
+      "jitter": "Jitter (median / 90%)",
+      "loss": "Paket hilang (median / 90%)",
+      "freezes": "Video membeku",
+      "relayed": "Lewat relay",
+      "yes": "Ya",
+      "no": "Tidak",
+      "codecs": "Codec",
+      "end": "Cara berakhir",
+      "end_local": "Anda menutup",
+      "end_remote": "Pihak lain menutup",
+      "end_dropped": "Koneksi terputus",
+      "end_failed": "Tidak dapat tersambung",
+      "videoAdapt": "Kualitas video diturunkan"
     }
   },
   "kt": {
@@ -1391,18 +1506,20 @@
     "bold": "Tebal",
     "italic": "Miring",
     "strike": "Coret",
-    "mono": "Monospace"
+    "mono": "Monospace",
+    "spoiler": "Spoiler"
   },
   "pin": {
     "action": "Sematkan",
     "unpin": "Lepas sematan",
     "pinned": "Disematkan",
     "title": "Sematkan berapa lama?",
-    "hint": "Sematan hanya tersimpan di perangkat ini. Satu chat dapat memiliki hingga 3; menyematkan yang lain akan menggantikan yang terlama.",
+    "hint": "Semua orang di obrolan ini melihat pesan yang disematkan. Satu obrolan bisa memiliki hingga 3; menyematkan pesan lain akan menggantikan yang paling lama.",
     "confirm": "Sematkan",
     "h24": "24 jam",
     "d7": "7 hari",
     "d30": "30 hari",
+    "forever": "Sampai dilepas",
     "bar": "Pesan disematkan",
     "barCount": "Pesan disematkan {{index}} dari {{count}}"
   },
@@ -1412,7 +1529,7 @@
     "starred": "Berbintang",
     "title": "Pesan berbintang",
     "empty": "Tidak ada pesan berbintang",
-    "emptyHint": "Bintangi pesan untuk menemukannya di sini. Bintang hanya tersimpan di perangkat ini dan kedaluwarsa setelah 7 hari."
+    "emptyHint": "Bintangi pesan untuk menemukannya di sini. Bintang bersifat pribadi: hanya perangkat Anda sendiri yang melihatnya."
   },
   "invite": {
     "publicTitle": "Grup publik",
@@ -1501,6 +1618,36 @@
       "joined": "Panggilan grup · {{duration}}",
       "startedByYou": "Anda memulai panggilan grup",
       "missed": "{{actor}} memulai panggilan grup"
+    },
+    "raiseHand": "Angkat tangan",
+    "lowerHand": "Turunkan tangan",
+    "handRaised": "{{name}} mengangkat tangan",
+    "raisedHands": "Tangan terangkat ({{count}})",
+    "lowerHandAsk": "Anda sedang berbicara. Turunkan tangan?",
+    "layoutGrid": "Kisi",
+    "layoutSpeaker": "Pembicara",
+    "pin": "Sematkan",
+    "unpin": "Lepas sematan",
+    "askMute": "Minta untuk membisukan",
+    "mutedBy": "{{name}} membisukan Anda",
+    "removeFromCall": "Keluarkan dari panggilan",
+    "removeConfirm": "Keluarkan {{name}} dari panggilan ini? Dia tidak bisa bergabung lagi.",
+    "removedBy": "{{name}} mengeluarkan Anda dari panggilan",
+    "removed": "{{name}} dikeluarkan dari panggilan",
+    "removedBanner": "Anda dikeluarkan dari panggilan ini",
+    "autoMuted": "Banyak orang di panggilan ini, jadi Anda bergabung dalam keadaan bisu.",
+    "large": {
+      "start": "Panggilan grup besar",
+      "badge": "Panggilan besar",
+      "hint": "Hingga {{max}} orang melalui relai media server. Suara dan video tetap terenkripsi end-to-end: relai tidak pernah memegang kuncinya.",
+      "unsupported": "Ini panggilan besar. Setiap bingkai audio dan video harus dienkripsi di perangkat, dan aplikasi ini tidak bisa melakukannya di sistem ini. Bergabunglah dari aplikasi ponsel atau komputer lain, atau perbarui aplikasinya.",
+      "outdated": "Perlu pembaruan aplikasi untuk ikut",
+      "connectFailed": "Tidak dapat terhubung ke relai media panggilan.",
+      "page": "{{page}} / {{pages}}",
+      "prevPage": "Halaman sebelumnya",
+      "nextPage": "Halaman berikutnya",
+      "speakerView": "Tampilan pembicara",
+      "gridView": "Tampilan kisi"
     }
   },
   "viewOnce": {
@@ -2287,5 +2434,234 @@
     "corrupt": "File tidak sampai dengan utuh dan telah dihapus. Minta agar dikirim lagi.",
     "speedLimit": "Batas kecepatan",
     "speedNone": "Tanpa batas"
+  },
+  "noteToSelf": {
+    "title": "Catatan untuk Diri Sendiri",
+    "hint": "Catatan, file, dan pesan suara untuk Anda, di semua perangkat Anda"
+  },
+  "scheduled": {
+    "sendLater": "Kirim nanti",
+    "inOneHour": "Dalam 1 jam",
+    "tonight": "Malam ini pukul {{time}}",
+    "tomorrow": "Besok pukul {{time}}",
+    "custom": "Pilih tanggal dan waktu",
+    "schedule": "Jadwalkan",
+    "bar": "Pesan terjadwal ({{count}})",
+    "title": "Pesan terjadwal",
+    "deviceOnly": "Disimpan terenkripsi di perangkat ini dan dikirim dari sini pada waktu yang dipilih selama aplikasi terbuka. Jika aplikasi tertutup saat itu, pesan dikirim begitu Anda membukanya.",
+    "sendNow": "Kirim sekarang",
+    "sendsAt": "Dikirim {{when}}",
+    "failed": "Tidak terkirim: {{error}}",
+    "attachments": "Lampiran: {{count}}",
+    "pastTime": "Pilih waktu di masa depan",
+    "scheduledFor": "Dijadwalkan untuk {{when}}",
+    "editTitle": "Edit pesan terjadwal"
+  },
+  "folders": {
+    "title": "Folder",
+    "hint": "Folder adalah tab di daftar chat Anda. Anda bisa memiliki hingga {{count}}, dan folder disimpan di semua perangkat Anda.",
+    "new": "Folder baru",
+    "edit": "Edit folder",
+    "delete": "Hapus folder",
+    "addTo": "Tambahkan ke folder",
+    "name": "Nama",
+    "namePlaceholder": "Misalnya: Kerja",
+    "emoji": "Emoji folder",
+    "noEmoji": "Tanpa emoji",
+    "rules": "Chat di folder ini",
+    "ruleDirect": "Semua chat pribadi",
+    "ruleGroups": "Semua grup",
+    "ruleUnread": "Hanya chat yang belum dibaca",
+    "ruleUnreadHint": "Chat tanpa pesan yang belum dibaca disembunyikan",
+    "ruleMuted": "Sertakan chat yang dibisukan",
+    "included": "Chat yang ditambahkan",
+    "excluded": "Chat yang dikecualikan",
+    "addChats": "Tambah chat",
+    "excludeChats": "Kecualikan chat",
+    "includeTitle": "Chat yang akan ditambahkan",
+    "excludeTitle": "Chat yang akan dikecualikan",
+    "removeChat": "Hapus",
+    "unknownChat": "Chat tidak ada di perangkat ini",
+    "noChats": "Tidak ada chat",
+    "needName": "Beri nama folder ini.",
+    "needChats": "Aktifkan jenis chat atau tambahkan chat.",
+    "limit": "Anda bisa memiliki hingga {{count}} folder.",
+    "moveUp": "Pindah ke atas",
+    "moveDown": "Pindah ke bawah",
+    "suggested": "Folder yang disarankan",
+    "archivedHint": "Chat ini diarsipkan: chat akan muncul lagi di folder setelah Anda membatalkan arsipnya.",
+    "preset": {
+      "unread": "Belum dibaca",
+      "direct": "Pribadi",
+      "groups": "Grup"
+    },
+    "presetHint": {
+      "unread": "Chat dengan pesan yang belum dibaca",
+      "direct": "Chat empat mata Anda",
+      "groups": "Semua grup Anda"
+    }
+  },
+  "calls": {
+    "title": "Panggilan",
+    "all": "Semua",
+    "missed": "Tak terjawab",
+    "incoming": "Masuk",
+    "outgoing": "Keluar",
+    "declined": "Ditolak",
+    "empty": "Belum ada panggilan",
+    "emptyMissed": "Tidak ada panggilan tak terjawab",
+    "start": "Mulai panggilan",
+    "search": "Cari kontak",
+    "inProgress": "Berlangsung",
+    "callBack": "Panggil balik",
+    "openChat": "Buka obrolan",
+    "delete": "Hapus dari riwayat panggilan",
+    "clear": "Bersihkan riwayat panggilan",
+    "clearBody": "Semua panggilan dihapus dari daftar ini dan dari obrolan Anda, di semua perangkat Anda.",
+    "missedFrom": "Panggilan tak terjawab dari {{name}}",
+    "missedVideoFrom": "Panggilan video tak terjawab dari {{name}}",
+    "missedCall": "Panggilan tak terjawab"
+  },
+  "mediaSettings": {
+    "section": "Media",
+    "quality": "Kualitas foto dan video saat mengirim",
+    "standard": "Standar",
+    "high": "Tinggi",
+    "qualityHint": "Kualitas tinggi mengirim foto yang lebih tajam dan besar, yang butuh waktu lebih lama untuk dikirim. Lokasi dan detail foto lainnya selalu dihapus.",
+    "autoDownload": "Unduh otomatis",
+    "autoHint": "Tidak ada isi permintaan pesan yang terunduh dengan sendirinya.",
+    "photos": "Foto",
+    "videos": "Video",
+    "voice": "Pesan suara",
+    "files": "File",
+    "wifi": "Di Wi-Fi",
+    "cellular": "Di data seluler",
+    "hd": "HD",
+    "hdOn": "Kualitas tinggi: aktif",
+    "hdOff": "Kualitas tinggi: nonaktif"
+  },
+  "notifProfiles": {
+    "title": "Profil notifikasi",
+    "hint": "Saat profil aktif, hanya obrolan yang diizinkan yang dapat memberi Anda notifikasi. Aktifkan sendiri atau beri jadwal.",
+    "new": "Profil baru",
+    "edit": "Ubah profil",
+    "delete": "Hapus profil",
+    "name": "Nama",
+    "namePlaceholder": "Kerja, Tidur…",
+    "emoji": "Emoji",
+    "needName": "Beri nama pada profil.",
+    "limit": "Anda dapat memiliki hingga {{count}} profil.",
+    "allowed": "Obrolan yang diizinkan",
+    "allowedHint": "Pesan dan panggilan dari obrolan ini tetap akan memberi Anda notifikasi.",
+    "addAllowed": "Tambah obrolan",
+    "callsEveryone": "Izinkan panggilan dari semua orang",
+    "callsEveryoneHint": "Panggilan berdering dari siapa pun; pesan tetap senyap.",
+    "mentions": "Beri notifikasi untuk @sebutan",
+    "schedule": "Jadwal",
+    "scheduleHint": "Aktifkan otomatis pada waktu tertentu",
+    "start": "Mulai",
+    "end": "Selesai",
+    "overnight": "Berakhir keesokan harinya.",
+    "noDays": "Pilih setidaknya satu hari.",
+    "everyDay": "Setiap hari",
+    "allDay": "Sepanjang hari",
+    "on": "Aktif",
+    "off": "Nonaktif",
+    "turnOn": "Aktifkan",
+    "turnOff": "Nonaktifkan",
+    "turnOnTitle": "Aktifkan {{name}}",
+    "untilOff": "Sampai Anda menonaktifkannya",
+    "untilTime": "Sampai {{time}}",
+    "choice": {
+      "forever": "Sampai saya menonaktifkannya",
+      "hour": "Selama 1 jam",
+      "schedule": "Sampai jadwal berakhir"
+    }
+  },
+  "callLink": {
+    "section": "Tautan panggilan",
+    "create": "Buat tautan panggilan",
+    "newTitle": "Tautan panggilan baru",
+    "name": "Nama",
+    "namePlaceholder": "Panggilan tim",
+    "approval": "Setujui peserta baru",
+    "approvalHint": "Orang yang membuka tautan menunggu sampai admin mengizinkan mereka masuk.",
+    "expiry": "Tautan berlaku",
+    "expiryChoice": {
+      "never": "Tanpa tanggal akhir",
+      "1h": "Selama 1 jam",
+      "1d": "Selama 1 hari",
+      "7d": "Selama 7 hari",
+      "30d": "Selama 30 hari"
+    },
+    "expiresAt": "Berlaku sampai {{time}}",
+    "expired": "Kedaluwarsa",
+    "hint": "Siapa pun yang punya tautan bisa bergabung ke panggilan, sekarang atau nanti. Hingga {{max}} perangkat sekaligus.",
+    "share": "Bagikan tautan",
+    "settings": "Pengaturan tautan panggilan",
+    "delete": "Hapus tautan panggilan",
+    "deleteBody": "Tautan berhenti berfungsi untuk semua orang dan tautan panggilan keluar dari daftar Anda.",
+    "leaveBody": "Tautan panggilan keluar dari daftar Anda. Anda hanya bisa kembali dengan tautannya.",
+    "resetBody": "Tautan saat ini berhenti berfungsi. Orang yang Anda tolak bisa meminta lagi dengan yang baru.",
+    "linkOff": "Tautan nonaktif",
+    "turnOn": "Buat tautan baru",
+    "notAdmin": "Hanya admin yang melihat dan membagikan tautan.",
+    "inCall": "Dalam panggilan: {{count}}",
+    "waitingCount": "Menunggu masuk: {{count}}"
+  },
+  "preJoin": {
+    "title": "Gabung ke panggilan",
+    "cameraOff": "Kamera Anda mati",
+    "nobody": "Belum ada siapa pun di panggilan",
+    "inCall": "Dalam panggilan: {{names}}",
+    "inCallMore": "Dalam panggilan: {{names}} +{{count}}",
+    "full": "Panggilan penuh",
+    "waiting": "Menunggu admin mengizinkan Anda masuk…",
+    "denied": "Admin tidak mengizinkan Anda masuk.",
+    "start": "Mulai panggilan"
+  },
+  "lobby": {
+    "wants": "{{name}} ingin bergabung",
+    "many": "Ingin bergabung: {{count}}",
+    "show": "Tampilkan",
+    "hide": "Sembunyikan",
+    "approve": "Setujui",
+    "deny": "Tolak",
+    "approveAll": "Setujui semua",
+    "denyAll": "Tolak semua"
+  },
+  "backups": {
+    "title": "Cadangan ke folder",
+    "hint": "Salinan terenkripsi dari obrolan, kontak, grup, dan pengaturan Anda, disimpan di folder pilihan Anda. Hanya akun Anda yang dapat membukanya: pulihkan saat masuk di instalasi baru.",
+    "noFolder": "Belum ada folder dipilih",
+    "chooseFolder": "Pilih folder",
+    "iosFolder": "Disimpan di app File, di folder Backups milik app ini.",
+    "now": "Cadangkan sekarang",
+    "running": "Mencadangkan… {{percent}}%",
+    "done": "Cadangan disimpan: {{messages}} pesan, {{media}} file media.",
+    "last": "Cadangan terakhir: {{date}} ({{size}})",
+    "never": "Belum ada cadangan.",
+    "failed": "Cadangan terakhir gagal: {{error}}",
+    "auto": "Cadangan otomatis",
+    "auto_off": "Mati",
+    "auto_daily": "Harian",
+    "auto_weekly": "Mingguan",
+    "keep": "Cadangan yang disimpan",
+    "media": "Sertakan foto dan file",
+    "mediaHint": "Cadangan jadi lebih besar. Pesan sementara dan sekali lihat tidak pernah dicadangkan.",
+    "purge": "Hapus dengan kata sandi darurat",
+    "purgeHint": "Kata sandi darurat juga menghapus cadangan akun ini di folder.",
+    "temporary": "Tidak ada cadangan selama mode sementara aktif.",
+    "restore": "Pulihkan dari file cadangan",
+    "restoreHint": "Mengembalikan obrolan dari cadangan yang dibuat akun ini. Yang sudah ada tetap disimpan, dan perangkat ini mempertahankan kunci keamanannya sendiri.",
+    "restoreOffer": "Pulihkan obrolan dari cadangan?",
+    "restoreConfirm": "Pulihkan cadangan tanggal {{date}}?",
+    "restoring": "Memulihkan… {{percent}}%",
+    "restored": "{{messages}} pesan dan {{media}} file media dipulihkan.",
+    "skip": "Nanti saja",
+    "errWrongAccount": "Cadangan ini milik akun lain.",
+    "errCorrupt": "File cadangan rusak atau telah diubah. Tidak ada yang dipulihkan.",
+    "errNotBackup": "Ini bukan file cadangan.",
+    "errFolder": "Folder cadangan tidak dapat digunakan. Pilih folder lain."
   }
 }

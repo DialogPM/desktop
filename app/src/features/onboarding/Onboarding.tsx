@@ -88,7 +88,8 @@ export function TopBar({ steps }: { steps?: 0 | 1 | 2 }) {
               {i18n.language.slice(0, 2).toUpperCase()}
             </button>
           </Menu.Target>
-          <Menu.Dropdown>
+          {/* 46 languages do not fit on a screen: the list scrolls inside the menu. */}
+          <Menu.Dropdown style={{ maxHeight: "min(70vh, 460px)", overflowY: "auto", overscrollBehavior: "contain" }}>
             {LANGUAGES.map((l) => (
               <Menu.Item key={l.code} onClick={() => setLanguage(l.code)} rightSection={i18n.language === l.code ? <Icon name="check" size={16} /> : null}>
                 {l.label}

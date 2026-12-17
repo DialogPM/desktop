@@ -5,6 +5,7 @@
 //! same crate is used by the desktop app today and by the mobile apps later.
 
 pub mod api;
+pub mod backup_format;
 pub mod content;
 pub mod crypto;
 pub mod db;

@@ -44,7 +44,7 @@ function ForwardInner({ ids }: { ids: string[] }) {
   const list = useMemo(() => {
     const q = query.trim().toLowerCase();
     return Object.values(conversations)
-      .filter((c) => !c.left && !c.blocked && (!q || c.title.toLowerCase().includes(q)))
+      .filter((c) => !c.left && !c.blocked && !c.call_link && (!q || c.title.toLowerCase().includes(q)))
       .sort((a, b) => (b.last_message?.sent_at ?? b.updated_at) - (a.last_message?.sent_at ?? a.updated_at));
   }, [conversations, query]);
 

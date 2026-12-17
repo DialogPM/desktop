@@ -8,6 +8,7 @@ import { defaultDeviceName } from "../../lib/platform";
 import { enterApp, errorText } from "../../store/actions";
 import { LinkDeviceModal } from "../devices/LinkDeviceModal";
 import { TotpInput } from "../../components/TotpInput";
+import { RestoreOffer } from "../settings/BackupsCard";
 
 export function LoginForm({ serverUrl, onBack, onRecover }: { serverUrl: string; onBack: () => void; onRecover: () => void }) {
   const { t } = useTranslation();
@@ -22,6 +23,8 @@ export function LoginForm({ serverUrl, onBack, onRecover }: { serverUrl: string;
   // The account requires approval of new logins: waiting for one of its devices.
   const [awaitingApproval, setAwaitingApproval] = useState(false);
   const approvalCancelled = useRef(false);
+  // Signed in: a backup file can be restored before the app opens (engine/backup.rs).
+  const [offerRestore, setOfferRestore] = useState(false);
   const valid = number.length === 16 && password.length > 0 && (!needCode || code.length === 6);
 
   const submit = async () => {
@@ -30,7 +33,7 @@ export function LoginForm({ serverUrl, onBack, onRecover }: { serverUrl: string;
     setError(null);
     try {
       await api.login({ server_url: serverUrl, number, password, device_name: defaultDeviceName(), totp: needCode ? code : undefined });
-      await enterApp();
+      setOfferRestore(true);
     } catch (e) {
       if (parseError(e).code === "approval_required") {
         await waitForApproval();
@@ -51,7 +54,8 @@ export function LoginForm({ serverUrl, onBack, onRecover }: { serverUrl: string;
     approvalCancelled.current = false;
     try {
       await api.loginWaitApproval();
-      await enterApp();
+      setAwaitingApproval(false);
+      setOfferRestore(true);
     } catch (e) {
       if (approvalCancelled.current) return;
       const { code: c } = parseError(e);
@@ -68,6 +72,10 @@ export function LoginForm({ serverUrl, onBack, onRecover }: { serverUrl: string;
     setBusy(false);
     setError(null);
   };
+
+  if (offerRestore) {
+    return <RestoreOffer onDone={() => void enterApp()} />;
+  }
 
   if (awaitingApproval) {
     return (

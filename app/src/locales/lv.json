@@ -59,7 +59,8 @@
     "not_supported": "Šajā versijā tas vēl nav pieejams.",
     "invalid": "Pārbaudiet ievadīto un mēģiniet vēlreiz.",
     "keystore_unavailable": "Paroli nevar atcerēties: šajā sistēmā nav atslēgu glabātuves, kur droši glabāt atslēgu. Nekas netika saglabāts.",
-    "key_mismatch": "Drošības atslēga nesakrīt ar to, ko serveris norāda šim kontam, tāpēc kontakts netika pievienots. Palūdziet šim cilvēkam klātienē parādīt jums savu kodu."
+    "key_mismatch": "Drošības atslēga nesakrīt ar to, ko serveris norāda šim kontam, tāpēc kontakts netika pievienots. Palūdziet šim cilvēkam klātienē parādīt jums savu kodu.",
+    "call_link_ended": "Šī zvana saite vairs nedarbojas."
   },
   "connection": {
     "connecting": "Savienojas…",
@@ -150,7 +151,11 @@
     "screenshotNoticesOn": "{{actor}} ieslēdza paziņojumus par ekrānuzņēmumiem",
     "screenshotNoticesOnYou": "Jūs ieslēdzāt paziņojumus par ekrānuzņēmumiem",
     "screenshotNoticesOff": "{{actor}} izslēdza paziņojumus par ekrānuzņēmumiem",
-    "screenshotNoticesOffYou": "Jūs izslēdzāt paziņojumus par ekrānuzņēmumiem"
+    "screenshotNoticesOffYou": "Jūs izslēdzāt paziņojumus par ekrānuzņēmumiem",
+    "messagePinned": "{{actor}} piesprauda ziņojumu",
+    "messagePinnedYou": "Jūs piespraudāt ziņojumu",
+    "groupEnded": "{{actor}} beidza grupu",
+    "groupEndedYou": "Jūs beidzāt grupu"
   },
   "disappearing": {
     "title": "Gaistošās ziņas",
@@ -323,7 +328,8 @@
       "unread": "Nav nelasītu tērzēšanu",
       "groups": "Jūs vēl neesat nevienā grupā",
       "archived": "Nav arhivētu tērzēšanu",
-      "requests": "Nav ziņu pieprasījumu"
+      "requests": "Nav ziņu pieprasījumu",
+      "folder": "Šajā mapē nav tērzēšanu"
     }
   },
   "chat": {
@@ -402,7 +408,22 @@
       "left": "Jūs nevarat sūtīt ziņas šai grupai, jo vairs neesat tās dalībnieks.",
       "admins": "Šai grupai ziņas var sūtīt tikai administratori."
     },
-    "searchIn": "Meklēt tērzēšanā"
+    "searchIn": "Meklēt tērzēšanā",
+    "exceptions": {
+      "title": "Paziņojumu izņēmumi",
+      "hint": "Šī tērzēšana ir izslēgta. Jūs tomēr varat saņemt paziņojumus par:",
+      "mentions": "Paziņot par @pieminējumiem",
+      "replies": "Paziņot par atbildēm uz manām ziņām",
+      "calls": "Zvanīt par zvaniem"
+    },
+    "incognito": {
+      "turnOn": "Lasīt bez apstiprinājumiem",
+      "turnOff": "Izslēgt",
+      "menuOff": "Beigt lasīt bez apstiprinājumiem",
+      "peek": "Ielūkoties",
+      "banner": "Lasīšana bez apstiprinājumiem",
+      "bannerHint": "Izlasīšanas apstiprinājumi netiek sūtīti, un tērzēšana jūsu citās ierīcēs paliek nelasīta, līdz to izslēgsiet vai atbildēsiet."
+    }
   },
   "composer": {
     "placeholder": "Rakstiet ziņu",
@@ -496,7 +517,15 @@
     "maskMasked": "Anonimizēts",
     "fxSection": "Balss efekti",
     "fxTry": "Paklausieties efektus ar savu balsi",
-    "fxTryHint": "Ierakstiet 5 sekundes, tad noklausieties katru efektu. Paraugs netiek ne sūtīts, ne saglabāts. Efektus izvēlieties ar ✨, ierakstot balss ziņu vai zvana laikā."
+    "fxTryHint": "Ierakstiet 5 sekundes, tad noklausieties katru efektu. Paraugs netiek ne sūtīts, ne saglabāts. Efektus izvēlieties ar ✨, ierakstot balss ziņu vai zvana laikā.",
+    "pauseRecording": "Pauzēt ierakstu",
+    "resumeRecording": "Turpināt ierakstu",
+    "paused": "Pauzēts",
+    "review": "Apturēt un noklausīties",
+    "discard": "Dzēst ierakstu",
+    "draft": "Ierakstīta balss ziņa, vēl nav nosūtīta",
+    "slideToLock": "Velciet augšup, lai fiksētu",
+    "slideToCancel": "Velciet pa kreisi, lai atceltu"
   },
   "message": {
     "deleted": "Šī ziņa tika dzēsta",
@@ -552,7 +581,16 @@
     "accountGone": "Šis konts vairs nepastāv. Ziņu nevar piegādāt.",
     "deletedByAdmin": "Dzēsa administrators ({{name}})",
     "deletedByYouAsAdmin": "Jūs kā administrators dzēsāt šo ziņu",
-    "adminDeleteHint": "Kā administrators jūs dzēšat citu ziņas visiem dalībniekiem. Dalībnieki ar vecāku lietotnes versiju tās joprojām var redzēt."
+    "adminDeleteHint": "Kā administrators jūs dzēšat citu ziņas visiem dalībniekiem. Dalībnieki ar vecāku lietotnes versiju tās joprojām var redzēt.",
+    "showSpoiler": "Rādīt paslēpto tekstu",
+    "replyPrivately": "Atbildēt privāti",
+    "privateReplyYours": "Atbilde uz tavu ziņu grupā {{group}}",
+    "privateReplyTo": "Privāta atbilde uz ziņu grupā {{group}}",
+    "backfillTitle": "Vairs nav serverī",
+    "backfillBody": "Šo failu vairs nevar lejupielādēt no servera. Cita tava ierīce, kurā tas vēl ir, var to nosūtīt vēlreiz, šifrētu no gala līdz galam.",
+    "backfillAsk": "Pieprasīt no manām citām ierīcēm",
+    "backfillRequested": "Tavām citām ierīcēm pajautāts…",
+    "backfillUnavailable": "Nevienā no tavām citām ierīcēm šī faila nav."
   },
   "lightbox": {
     "zoomIn": "Tuvināt",
@@ -702,7 +740,25 @@
       "title": "Iziet no “{{name}}”?",
       "body": "Jūs vairs nesaņemsiet ziņas no šīs grupas. Tērzēšanas vēsture paliek šajā ierīcē.",
       "confirm": "Iziet no grupas"
-    }
+    },
+    "label": {
+      "set": "Iestatīt etiķeti",
+      "title": "Dalībnieka etiķete",
+      "hint": "Emocijzīme un daži vārdi blakus vārdam šajā grupā.",
+      "remove": "Noņemt etiķeti"
+    },
+    "labelsAdminsOnly": "Etiķetes iestata tikai administratori",
+    "labelsAdminsOnlyHint": "Citādi katrs dalībnieks iestata savu etiķeti.",
+    "end": {
+      "action": "Beigt grupu",
+      "hint": "Neviens vairs nevarēs sūtīt ziņas. To nevar atsaukt.",
+      "title": "Beigt šo grupu?",
+      "body": "Neviens vairs nevarēs sūtīt ziņas grupā “{{group}}”, un tās uzaicinājuma saite pārstās darboties. Dalībnieki to joprojām var lasīt un dzēst. To nevar atsaukt."
+    },
+    "removeDeleteMessages": "Dzēst arī viņa ziņas",
+    "removeDeleteMessagesHint": "Viss, ko {{name}} nosūtīja šajā grupā, tiek dzēsts visiem.",
+    "endedBy": "Šo grupu beidza {{name}}",
+    "endedByYou": "Jūs beidzāt šo grupu"
   },
   "info": {
     "media": "Multivide un dokumenti",
@@ -1043,8 +1099,13 @@
       "title": "Zvani",
       "allow": "Atļaut zvanus",
       "allowHint": "Balss un video zvani, arī grupu zvani. Kad izslēgts, zvani nezvana nevienā jūsu ierīcē, un zvanītāji redz, ka jūs zvanus nepieņemat.",
-      "relayOnly": "Zvani tikai caur {{appName}} serveri (slēpj jūsu IP adresi)",
-      "relayOnlyHint": "Tiešie zvani ir ātrāki, bet otra cilvēka ierīce var uzzināt jūsu IP adresi. Pārsūtītie zvani to slēpj, bet kvalitāte var būt nedaudz zemāka."
+      "relayOnly": "Vienmēr pārsūtīt zvanus caur releju (visi kontakti)",
+      "relayOnlyHint": "Tiešie zvani ir ātrāki, bet otra cilvēka ierīce var uzzināt jūsu IP adresi. Pārsūtītie zvani to slēpj, bet kvalitāte var būt nedaudz zemāka.",
+      "lowData": "Izmantot mazāk datu zvaniem",
+      "lowData_always": "Vienmēr",
+      "lowData_mobile": "Mobilajos datos",
+      "lowData_never": "Nekad",
+      "lowDataHint": "Samazina zvanu kvalitāti, lai taupītu datus. “Mobilajos datos” taupa tikai tad, kad tālrunis nav Wi-Fi tīklā; datori tad izmanto parasto kvalitāti. Attiecas uz visām jūsu ierīcēm."
     },
     "bots": {
       "title": "Boti",
@@ -1162,7 +1223,8 @@
       "declinedByYou": "Jūs noraidījāt balss zvanu",
       "busy": "Aizņemts",
       "failed": "Zvanu neizdevās savienot",
-      "notAccepted": "Zvani netiek pieņemti"
+      "notAccepted": "Zvani netiek pieņemti",
+      "dropped": "Zvans pārtrūka · {{duration}}"
     },
     "videoTitle": "Video zvans",
     "incomingVideo": "Ienākošs video zvans…",
@@ -1190,6 +1252,8 @@
     "shareScreen": "Kopīgot ekrānu",
     "stopSharing": "Pārtraukt kopīgošanu",
     "askScreen": "Lūgt ekrānu",
+    "pip": "Attēls attēlā",
+    "pipExit": "Iziet no attēla attēlā",
     "askedScreen": "Palūdzāt {{name}} kopīgot ekrānu…",
     "screenRequest": "{{name}} lūdz redzēt jūsu ekrānu",
     "screenRequestShare": "Kopīgot",
@@ -1203,7 +1267,8 @@
       "weak": "Vājš savienojums",
       "mine": "Jūsu savienojums ir vājš: balss var raustīties",
       "peer": "Šķiet, ka {{name}} savienojums ir vājš",
-      "cameraStopped": "Jūsu kamera apstājās automātiski, lai balss paliktu skaidra (vājš savienojums). Varat to atkal ieslēgt."
+      "cameraStopped": "Jūsu kamera apstājās automātiski, lai balss paliktu skaidra (vājš savienojums). Varat to atkal ieslēgt.",
+      "videoReduced": "Zems joslas platums — video kvalitāte samazināta"
     },
     "feedback": {
       "title": "Novērtējiet zvana kvalitāti",
@@ -1222,7 +1287,57 @@
         "blurry": "Attēls bija neskaidrs",
         "dropped": "Zvans beidzās pats",
         "slow": "Lēni savienojās"
-      }
+      },
+      "includeStats": "Pievienot zvana tehnisko statistiku",
+      "includeStatsHint": "Tikai savienojuma rādītāji (aizture, zaudētās paketes, kodeks). Bez vārdiem, tālruņa numuriem vai IP adresēm."
+    },
+    "reactions": "Reakcijas",
+    "moreEmoji": "Vairāk emocijzīmju",
+    "devices": {
+      "button": "Ierīces",
+      "microphone": "Mikrofons",
+      "camera": "Kamera",
+      "speaker": "Skaļrunis",
+      "default": "Sistēmas noklusējums",
+      "micN": "Mikrofons {{n}}",
+      "cameraN": "Kamera {{n}}",
+      "speakerN": "Skaļrunis {{n}}",
+      "switchCamera": "Mainīt kameru",
+      "fallback": "Izvēlētā ierīce nav pieejama. Tiek izmantota noklusējuma ierīce.",
+      "micGone": "Mikrofons atvienots. Tiek izmantots noklusējuma mikrofons.",
+      "cameraGone": "Kamera atvienota. Tiek izmantota noklusējuma kamera.",
+      "speakerGone": "Skaļrunis atvienots. Tiek izmantots noklusējuma skaļrunis.",
+      "notConnected": "Saglabāta ierīce (nav pievienota)",
+      "namesHint": "Ierīču nosaukumi parādās, kad atļaujat piekļuvi mikrofonam vai kamerai, piemēram, tos pārbaudot zemāk.",
+      "testMic": "Pārbaudīt mikrofonu",
+      "stopTest": "Apturēt pārbaudi",
+      "micLevel": "Mikrofona līmenis",
+      "previewCamera": "Kameras priekšskatījums",
+      "stopPreview": "Apturēt priekšskatījumu",
+      "testSpeaker": "Atskaņot testa skaņu",
+      "speakerSystem": "Zvani izmanto skaļruni, kas izvēlēts sistēmas skaņas iestatījumos."
+    },
+    "reconnecting": "Notiek atkārtota savienošana…",
+    "switchedToMobile": "Pārslēgts uz mobilajiem datiem",
+    "stats": {
+      "title": "Zvana statistika",
+      "none": "Kopš lietotnes atvēršanas šajā ierīcē nav bijis zvanu.",
+      "hint": "No jūsu pēdējā zvana šajā ierīcē. Glabājas tikai atmiņā, nekad netiek saglabāta.",
+      "duration": "Ilgums",
+      "rtt": "Turp un atpakaļ laiks (mediāna / 90%)",
+      "jitter": "Džiters (mediāna / 90%)",
+      "loss": "Pakešu zudums (mediāna / 90%)",
+      "freezes": "Video sastingumi",
+      "relayed": "Caur releju",
+      "yes": "Jā",
+      "no": "Nē",
+      "codecs": "Kodeki",
+      "end": "Kā beidzās",
+      "end_local": "Jūs nolikāt",
+      "end_remote": "Otra persona nolika",
+      "end_dropped": "Savienojums zaudēts",
+      "end_failed": "Neizdevās savienoties",
+      "videoAdapt": "Video kvalitāte samazināta"
     }
   },
   "kt": {
@@ -1421,18 +1536,20 @@
     "bold": "Treknraksts",
     "italic": "Slīpraksts",
     "strike": "Pārsvītrots",
-    "mono": "Vienplatuma"
+    "mono": "Vienplatuma",
+    "spoiler": "Spoileris"
   },
   "pin": {
     "action": "Piespraust",
     "unpin": "Atspraust",
     "pinned": "Piesprausts",
     "title": "Uz cik ilgu laiku piespraust?",
-    "hint": "Piespraudumi paliek tikai šajā ierīcē. Tērzēšanā var būt līdz 3; piespraužot vēl vienu, tiek aizstāts vecākais.",
+    "hint": "Visi šajā tērzēšanā redz piespraustos ziņojumus. Tērzēšanā var būt līdz 3; piespraužot vēl vienu, tas aizstāj vecāko.",
     "confirm": "Piespraust",
     "h24": "24 stundas",
     "d7": "7 dienas",
     "d30": "30 dienas",
+    "forever": "Līdz atspraušanai",
     "bar": "Piesprausta ziņa",
     "barCount": "Piesprausta ziņa {{index}} no {{count}}"
   },
@@ -1442,7 +1559,7 @@
     "starred": "Ar zvaigzni",
     "title": "Ziņas ar zvaigzni",
     "empty": "Nav ziņu ar zvaigzni",
-    "emptyHint": "Atzīmējiet ziņu ar zvaigzni, lai to atrastu šeit. Zvaigznes paliek tikai šajā ierīcē un zaudē derīgumu pēc 7 dienām."
+    "emptyHint": "Atzīmējiet ziņojumu ar zvaigzni, lai to atrastu šeit. Zvaigznes ir privātas: tās redz tikai jūsu ierīces."
   },
   "invite": {
     "publicTitle": "Publiska grupa",
@@ -1535,6 +1652,36 @@
       "joined": "Grupas zvans · {{duration}}",
       "startedByYou": "Jūs sākāt grupas zvanu",
       "missed": "{{actor}} sāka grupas zvanu"
+    },
+    "raiseHand": "Pacelt roku",
+    "lowerHand": "Nolaist roku",
+    "handRaised": "{{name}} pacēla roku",
+    "raisedHands": "Paceltās rokas ({{count}})",
+    "lowerHandAsk": "Jūs runājat. Nolaist roku?",
+    "layoutGrid": "Režģis",
+    "layoutSpeaker": "Runātājs",
+    "pin": "Piespraust",
+    "unpin": "Atspraust",
+    "askMute": "Lūgt izslēgt skaņu",
+    "mutedBy": "{{name}} izslēdza jūsu mikrofonu",
+    "removeFromCall": "Noņemt no zvana",
+    "removeConfirm": "Noņemt {{name}} no šī zvana? Viņš vairs nevarēs pievienoties.",
+    "removedBy": "{{name}} noņēma jūs no zvana",
+    "removed": "{{name}} tika noņemts no zvana",
+    "removedBanner": "Jūs tikāt noņemts no šī zvana",
+    "autoMuted": "Zvanā ir daudz cilvēku, tāpēc jūs pievienojāties ar izslēgtu mikrofonu.",
+    "large": {
+      "start": "Liels grupas zvans",
+      "badge": "Liels zvans",
+      "hint": "Līdz {{max}} cilvēkiem caur servera mediju retranslatoru. Balss un video paliek pilnīgi šifrēti: retranslatoram nekad nav atslēgu.",
+      "unsupported": "Šis ir liels zvans. Tam katrs audio un video kadrs jāšifrē ierīcē, bet šī lietotne šajā sistēmā to nespēj. Pievienojies no tālruņa lietotnes vai cita datora, vai atjaunini lietotni.",
+      "outdated": "Lai piedalītos, jāatjaunina lietotne",
+      "connectFailed": "Neizdevās savienoties ar zvana mediju retranslatoru.",
+      "page": "{{page}} / {{pages}}",
+      "prevPage": "Iepriekšējā lapa",
+      "nextPage": "Nākamā lapa",
+      "speakerView": "Runātāja skats",
+      "gridView": "Režģa skats"
     }
   },
   "viewOnce": {
@@ -2345,5 +2492,234 @@
     "corrupt": "Fails nepienāca neskarts un tika noņemts. Palūdziet to nosūtīt vēlreiz.",
     "speedLimit": "Ātruma ierobežojums",
     "speedNone": "Bez ierobežojuma"
+  },
+  "noteToSelf": {
+    "title": "Piezīme sev",
+    "hint": "Piezīmes, faili un balss ziņas sev, visās tavās ierīcēs"
+  },
+  "scheduled": {
+    "sendLater": "Sūtīt vēlāk",
+    "inOneHour": "Pēc 1 stundas",
+    "tonight": "Šovakar plkst. {{time}}",
+    "tomorrow": "Rīt plkst. {{time}}",
+    "custom": "Izvēlies datumu un laiku",
+    "schedule": "Ieplānot",
+    "bar": "Ieplānotās ziņas ({{count}})",
+    "title": "Ieplānotās ziņas",
+    "deviceOnly": "Tiek glabātas šifrētas šajā ierīcē un nosūtītas no tās izvēlētajā laikā, kamēr lietotne ir atvērta. Ja lietotne tobrīd ir aizvērta, ziņa tiek nosūtīta, tiklīdz to atver.",
+    "sendNow": "Sūtīt tagad",
+    "sendsAt": "Tiks sūtīta {{when}}",
+    "failed": "Nav nosūtīta: {{error}}",
+    "attachments": "Pielikumi: {{count}}",
+    "pastTime": "Izvēlies laiku nākotnē",
+    "scheduledFor": "Ieplānota uz {{when}}",
+    "editTitle": "Rediģēt ieplānoto ziņu"
+  },
+  "folders": {
+    "title": "Mapes",
+    "hint": "Mapes ir cilnes jūsu tērzēšanu sarakstā. Varat izveidot līdz {{count}}, un tās tiek saglabātas visās jūsu ierīcēs.",
+    "new": "Jauna mape",
+    "edit": "Rediģēt mapi",
+    "delete": "Dzēst mapi",
+    "addTo": "Pievienot mapei",
+    "name": "Nosaukums",
+    "namePlaceholder": "Piemēram: Darbs",
+    "emoji": "Mapes emocijzīme",
+    "noEmoji": "Bez emocijzīmes",
+    "rules": "Tērzēšanas šajā mapē",
+    "ruleDirect": "Visas tiešās tērzēšanas",
+    "ruleGroups": "Visas grupas",
+    "ruleUnread": "Tikai nelasītās tērzēšanas",
+    "ruleUnreadHint": "Tērzēšanas bez nelasītām ziņām tiek paslēptas",
+    "ruleMuted": "Iekļaut tērzēšanas ar izslēgtiem paziņojumiem",
+    "included": "Pievienotās tērzēšanas",
+    "excluded": "Izslēgtās tērzēšanas",
+    "addChats": "Pievienot tērzēšanas",
+    "excludeChats": "Izslēgt tērzēšanas",
+    "includeTitle": "Pievienojamās tērzēšanas",
+    "excludeTitle": "Izslēdzamās tērzēšanas",
+    "removeChat": "Noņemt",
+    "unknownChat": "Tērzēšana nav šajā ierīcē",
+    "noChats": "Nav tērzēšanu",
+    "needName": "Piešķiriet mapei nosaukumu.",
+    "needChats": "Ieslēdziet tērzēšanas veidu vai pievienojiet tērzēšanas.",
+    "limit": "Varat izveidot līdz {{count}} mapēm.",
+    "moveUp": "Pārvietot augšup",
+    "moveDown": "Pārvietot lejup",
+    "suggested": "Ieteiktās mapes",
+    "archivedHint": "Šī tērzēšana ir arhivēta: tā atkal parādīsies mapēs, kad to atarhivēsiet.",
+    "preset": {
+      "unread": "Nelasītās",
+      "direct": "Tiešās",
+      "groups": "Grupas"
+    },
+    "presetHint": {
+      "unread": "Tērzēšanas ar nelasītām ziņām",
+      "direct": "Jūsu divpusējās tērzēšanas",
+      "groups": "Visas jūsu grupas"
+    }
+  },
+  "calls": {
+    "title": "Zvani",
+    "all": "Visi",
+    "missed": "Neatbildētie",
+    "incoming": "Ienākošs",
+    "outgoing": "Izejošs",
+    "declined": "Noraidīts",
+    "empty": "Vēl nav zvanu",
+    "emptyMissed": "Nav neatbildētu zvanu",
+    "start": "Sākt zvanu",
+    "search": "Meklēt kontaktus",
+    "inProgress": "Notiek",
+    "callBack": "Atzvanīt",
+    "openChat": "Atvērt tērzēšanu",
+    "delete": "Noņemt no zvanu žurnāla",
+    "clear": "Notīrīt zvanu žurnālu",
+    "clearBody": "Visi zvani tiek noņemti no šī saraksta un no tavām tērzēšanām visās tavās ierīcēs.",
+    "missedFrom": "Neatbildēts zvans no {{name}}",
+    "missedVideoFrom": "Neatbildēts videozvans no {{name}}",
+    "missedCall": "Neatbildēts zvans"
+  },
+  "mediaSettings": {
+    "section": "Multivide",
+    "quality": "Sūtāmo fotoattēlu un video kvalitāte",
+    "standard": "Standarta",
+    "high": "Augsta",
+    "qualityHint": "Augsta kvalitāte sūta asākus, lielākus fotoattēlus, kuru sūtīšana aizņem vairāk laika. Atrašanās vieta un citas fotoattēla ziņas vienmēr tiek noņemtas.",
+    "autoDownload": "Automātiska lejupielāde",
+    "autoHint": "Nekas no ziņu pieprasījumiem netiek lejupielādēts automātiski.",
+    "photos": "Fotoattēli",
+    "videos": "Video",
+    "voice": "Balss ziņas",
+    "files": "Faili",
+    "wifi": "Wi-Fi tīklā",
+    "cellular": "Mobilajos datos",
+    "hd": "HD",
+    "hdOn": "Augsta kvalitāte: ieslēgta",
+    "hdOff": "Augsta kvalitāte: izslēgta"
+  },
+  "notifProfiles": {
+    "title": "Paziņojumu profili",
+    "hint": "Kamēr profils ir ieslēgts, paziņot var tikai tērzēšanas, kuras atļausiet. Ieslēdziet to pats vai iestatiet grafiku.",
+    "new": "Jauns profils",
+    "edit": "Rediģēt profilu",
+    "delete": "Dzēst profilu",
+    "name": "Nosaukums",
+    "namePlaceholder": "Darbs, Miegs…",
+    "emoji": "Emocijzīme",
+    "needName": "Dodiet profilam nosaukumu.",
+    "limit": "Var izveidot ne vairāk kā {{count}} profilus.",
+    "allowed": "Atļautās tērzēšanas",
+    "allowedHint": "Ziņas un zvani no šīm tērzēšanām joprojām tiks paziņoti.",
+    "addAllowed": "Pievienot tērzēšanas",
+    "callsEveryone": "Atļaut zvanus no visiem",
+    "callsEveryoneHint": "Zvani skan no jebkura; ziņas paliek klusas.",
+    "mentions": "Paziņot par @pieminējumiem",
+    "schedule": "Grafiks",
+    "scheduleHint": "Automātiski ieslēgt noteiktos laikos",
+    "start": "Sākums",
+    "end": "Beigas",
+    "overnight": "Beidzas nākamajā dienā.",
+    "noDays": "Izvēlieties vismaz vienu dienu.",
+    "everyDay": "Katru dienu",
+    "allDay": "Visu dienu",
+    "on": "Ieslēgts",
+    "off": "Izslēgts",
+    "turnOn": "Ieslēgt",
+    "turnOff": "Izslēgt",
+    "turnOnTitle": "Ieslēgt: {{name}}",
+    "untilOff": "Līdz izslēgšanai",
+    "untilTime": "Līdz {{time}}",
+    "choice": {
+      "forever": "Līdz es izslēgšu",
+      "hour": "1 stundu",
+      "schedule": "Līdz grafika beigām"
+    }
+  },
+  "callLink": {
+    "section": "Zvanu saites",
+    "create": "Izveidot zvana saiti",
+    "newTitle": "Jauna zvana saite",
+    "name": "Nosaukums",
+    "namePlaceholder": "Komandas zvans",
+    "approval": "Apstiprināt jaunus dalībniekus",
+    "approvalHint": "Tie, kas atver saiti, gaida, līdz administrators viņus ielaiž.",
+    "expiry": "Saite darbojas",
+    "expiryChoice": {
+      "never": "Bez beigu datuma",
+      "1h": "1 stundu",
+      "1d": "1 dienu",
+      "7d": "7 dienas",
+      "30d": "30 dienas"
+    },
+    "expiresAt": "Darbojas līdz {{time}}",
+    "expired": "Beigusies",
+    "hint": "Ikviens ar saiti var pievienoties zvanam tagad vai vēlāk. Vienlaikus līdz {{max}} ierīcēm.",
+    "share": "Kopīgot saiti",
+    "settings": "Zvana saites iestatījumi",
+    "delete": "Dzēst zvana saiti",
+    "deleteBody": "Saite pārstāj darboties visiem, un zvana saite pazūd no jūsu saraksta.",
+    "leaveBody": "Zvana saite pazūd no jūsu saraksta. Atgriezties varēsiet tikai ar tās saiti.",
+    "resetBody": "Pašreizējā saite pārstāj darboties. Atteiktie var lūgt vēlreiz ar jauno.",
+    "linkOff": "Saite ir izslēgta",
+    "turnOn": "Izveidot jaunu saiti",
+    "notAdmin": "Saiti redz un kopīgo tikai administratori.",
+    "inCall": "Zvanā: {{count}}",
+    "waitingCount": "Gaida ieeju: {{count}}"
+  },
+  "preJoin": {
+    "title": "Pievienoties zvanam",
+    "cameraOff": "Jūsu kamera ir izslēgta",
+    "nobody": "Zvanā vēl neviena nav",
+    "inCall": "Zvanā: {{names}}",
+    "inCallMore": "Zvanā: {{names}} +{{count}}",
+    "full": "Zvans ir pilns",
+    "waiting": "Gaida, kad administrators jūs ielaidīs…",
+    "denied": "Administrators jūs neielaida.",
+    "start": "Sākt zvanu"
+  },
+  "lobby": {
+    "wants": "{{name}} vēlas pievienoties",
+    "many": "Vēlas pievienoties: {{count}}",
+    "show": "Rādīt",
+    "hide": "Paslēpt",
+    "approve": "Apstiprināt",
+    "deny": "Noraidīt",
+    "approveAll": "Apstiprināt visus",
+    "denyAll": "Noraidīt visus"
+  },
+  "backups": {
+    "title": "Dublējumi mapē",
+    "hint": "Šifrēta tavu tērzēšanu, kontaktu, grupu un iestatījumu kopija tevis izvēlētā mapē. To var atvērt tikai tavs konts: atjauno to, kad pierakstīsies jaunā instalācijā.",
+    "noFolder": "Mape nav izvēlēta",
+    "chooseFolder": "Izvēlēties mapi",
+    "iosFolder": "Saglabā lietotnē Faili, šīs lietotnes mapē Backups.",
+    "now": "Dublēt tagad",
+    "running": "Dublē… {{percent}}%",
+    "done": "Dublējums saglabāts: {{messages}} ziņas, {{media}} multivides faili.",
+    "last": "Pēdējais dublējums: {{date}} ({{size}})",
+    "never": "Vēl nav dublējuma.",
+    "failed": "Pēdējā dublēšana neizdevās: {{error}}",
+    "auto": "Automātiski dublējumi",
+    "auto_off": "Izslēgti",
+    "auto_daily": "Katru dienu",
+    "auto_weekly": "Katru nedēļu",
+    "keep": "Glabājamie dublējumi",
+    "media": "Iekļaut fotoattēlus un failus",
+    "mediaHint": "Dublējums kļūst lielāks. Gaistošās un vienreiz skatāmās ziņas nekad netiek dublētas.",
+    "purge": "Dzēst ar ārkārtas paroli",
+    "purgeHint": "Ārkārtas parole dzēš arī šī konta dublējumus mapē.",
+    "temporary": "Kamēr ieslēgts pagaidu režīms, dublējumi netiek veidoti.",
+    "restore": "Atjaunot no dublējuma faila",
+    "restoreHint": "Atgriež tērzēšanas no šī konta veidota dublējuma. Tas, kas jau ir šeit, paliek, un ierīce patur savas drošības atslēgas.",
+    "restoreOffer": "Atjaunot tērzēšanas no dublējuma?",
+    "restoreConfirm": "Atjaunot {{date}} dublējumu?",
+    "restoring": "Atjauno… {{percent}}%",
+    "restored": "Atjaunotas {{messages}} ziņas un {{media}} multivides faili.",
+    "skip": "Ne tagad",
+    "errWrongAccount": "Šis dublējums pieder citam kontam.",
+    "errCorrupt": "Dublējuma fails ir bojāts vai mainīts. Nekas netika atjaunots.",
+    "errNotBackup": "Šis nav dublējuma fails.",
+    "errFolder": "Dublējumu mapi nevar izmantot. Izvēlies citu."
   }
 }

@@ -59,7 +59,8 @@
     "not_supported": "此版本暂不支持该功能。",
     "invalid": "请检查填写的内容后重试。",
     "keystore_unavailable": "无法记住密码：此系统没有可安全保存密钥的密钥库服务。未保存任何内容。",
-    "key_mismatch": "安全密钥与服务器为此账号提供的密钥不一致，因此未添加该联系人。请对方当面向你出示他自己的二维码。"
+    "key_mismatch": "安全密钥与服务器为此账号提供的密钥不一致，因此未添加该联系人。请对方当面向你出示他自己的二维码。",
+    "call_link_ended": "此通话链接已失效。"
   },
   "connection": {
     "connecting": "正在连接…",
@@ -146,7 +147,11 @@
     "screenshotNoticesOn": "{{actor}} 开启了截屏提示",
     "screenshotNoticesOnYou": "你开启了截屏提示",
     "screenshotNoticesOff": "{{actor}} 关闭了截屏提示",
-    "screenshotNoticesOffYou": "你关闭了截屏提示"
+    "screenshotNoticesOffYou": "你关闭了截屏提示",
+    "messagePinned": "{{actor}} 置顶了一条消息",
+    "messagePinnedYou": "你置顶了一条消息",
+    "groupEnded": "{{actor}} 结束了群组",
+    "groupEndedYou": "你结束了群组"
   },
   "disappearing": {
     "title": "限时消息",
@@ -317,7 +322,8 @@
       "unread": "没有未读聊天",
       "groups": "你还没有加入任何群组",
       "archived": "没有已归档的聊天",
-      "requests": "没有消息请求"
+      "requests": "没有消息请求",
+      "folder": "此文件夹中没有聊天"
     }
   },
   "chat": {
@@ -396,7 +402,22 @@
       "left": "你已不是此群组的成员，无法发送消息。",
       "admins": "仅管理员可以在此群组中发送消息。"
     },
-    "searchIn": "在聊天中搜索"
+    "searchIn": "在聊天中搜索",
+    "exceptions": {
+      "title": "通知例外",
+      "hint": "此聊天已静音。以下情况你仍会收到通知：",
+      "mentions": "有人 @提及我时通知我",
+      "replies": "有人回复我的消息时通知",
+      "calls": "来电时响铃"
+    },
+    "incognito": {
+      "turnOn": "不发送已读回执阅读",
+      "turnOff": "关闭",
+      "menuOff": "停止不发送已读回执阅读",
+      "peek": "偷看",
+      "banner": "正在不发送已读回执阅读",
+      "bannerHint": "不会发送已读回执，在你关闭此模式或回复之前，该聊天在你的其他设备上仍保持未读。"
+    }
   },
   "composer": {
     "placeholder": "输入消息",
@@ -490,7 +511,15 @@
     "maskMasked": "匿名化后",
     "fxSection": "语音特效",
     "fxTry": "试听你的声音加上特效的效果",
-    "fxTryHint": "录制 5 秒，然后试听每种特效。样本不会被发送或保存。录制语音消息或通话时，可通过 ✨ 选择特效。"
+    "fxTryHint": "录制 5 秒，然后试听每种特效。样本不会被发送或保存。录制语音消息或通话时，可通过 ✨ 选择特效。",
+    "pauseRecording": "暂停录音",
+    "resumeRecording": "继续录音",
+    "paused": "已暂停",
+    "review": "停止并试听",
+    "discard": "删除录音",
+    "draft": "已录制的语音消息，尚未发送",
+    "slideToLock": "向上滑动以锁定",
+    "slideToCancel": "向左滑动以取消"
   },
   "message": {
     "deleted": "此消息已被删除",
@@ -538,7 +567,16 @@
     "accountGone": "此账户已不存在。消息无法送达。",
     "deletedByAdmin": "已被管理员删除（{{name}}）",
     "deletedByYouAsAdmin": "你以管理员身份删除了这条消息",
-    "adminDeleteHint": "作为管理员，你会为所有成员删除他人的消息。使用旧版应用的成员可能仍能看到。"
+    "adminDeleteHint": "作为管理员，你会为所有成员删除他人的消息。使用旧版应用的成员可能仍能看到。",
+    "showSpoiler": "显示隐藏的文字",
+    "replyPrivately": "私下回复",
+    "privateReplyYours": "回复你在 {{group}} 中的消息",
+    "privateReplyTo": "私下回复 {{group}} 中的一条消息",
+    "backfillTitle": "服务器上已没有",
+    "backfillBody": "此文件已无法从服务器下载。你的其他仍保有它的设备可以以端到端加密方式再次发送。",
+    "backfillAsk": "向我的其他设备请求",
+    "backfillRequested": "已询问你的其他设备…",
+    "backfillUnavailable": "你的其他设备都没有这个文件。"
   },
   "lightbox": {
     "zoomIn": "放大",
@@ -680,7 +718,25 @@
       "title": "退出“{{name}}”？",
       "body": "你将不再收到此群组的消息。聊天记录会保留在此设备上。",
       "confirm": "退出群组"
-    }
+    },
+    "label": {
+      "set": "设置标签",
+      "title": "成员标签",
+      "hint": "在本群中显示在名字旁的一个表情和几个字。",
+      "remove": "移除标签"
+    },
+    "labelsAdminsOnly": "仅管理员可设置标签",
+    "labelsAdminsOnlyHint": "否则每位成员设置自己的标签。",
+    "end": {
+      "action": "结束群组",
+      "hint": "此后无人能再发送消息。此操作无法撤销。",
+      "title": "结束此群组？",
+      "body": "此后无人能在“{{group}}”中发送消息，其邀请链接也将失效。成员仍可阅读和删除它。此操作无法撤销。"
+    },
+    "removeDeleteMessages": "同时删除其消息",
+    "removeDeleteMessagesHint": "{{name}} 在本群发送的所有内容将为所有人删除。",
+    "endedBy": "此群组已被 {{name}} 结束",
+    "endedByYou": "你结束了此群组"
   },
   "info": {
     "media": "媒体和文档",
@@ -1013,8 +1069,13 @@
       "title": "通话",
       "allow": "允许通话",
       "allowHint": "语音和视频通话，包括群组通话。关闭后，来电不会在你的任何设备上响铃，呼叫方会看到你不接受通话。",
-      "relayOnly": "仅通过 {{appName}} 服务器通话（隐藏你的 IP 地址）",
-      "relayOnlyHint": "直连通话速度更快，但对方的设备可能获知你的 IP 地址。中继通话可以隐藏它，但通话质量可能略有下降。"
+      "relayOnly": "始终通过中继转发通话（所有联系人）",
+      "relayOnlyHint": "直连通话速度更快，但对方的设备可能获知你的 IP 地址。中继通话可以隐藏它，但通话质量可能略有下降。",
+      "lowData": "通话时节省流量",
+      "lowData_always": "始终",
+      "lowData_mobile": "使用移动数据时",
+      "lowData_never": "从不",
+      "lowDataHint": "降低通话质量以节省流量。“使用移动数据时”仅在手机未连接 Wi-Fi 时节省；此时电脑使用正常质量。适用于你的所有设备。"
     },
     "bots": {
       "title": "机器人",
@@ -1132,7 +1193,8 @@
       "declinedByYou": "你拒绝了语音通话",
       "busy": "对方忙线",
       "failed": "通话无法接通",
-      "notAccepted": "对方不接受通话"
+      "notAccepted": "对方不接受通话",
+      "dropped": "通话中断 · {{duration}}"
     },
     "videoTitle": "视频通话",
     "incomingVideo": "视频来电…",
@@ -1160,6 +1222,8 @@
     "shareScreen": "共享屏幕",
     "stopSharing": "停止共享",
     "askScreen": "请求共享屏幕",
+    "pip": "画中画",
+    "pipExit": "退出画中画",
     "askedScreen": "已请求 {{name}} 共享屏幕…",
     "screenRequest": "{{name}} 请求查看你的屏幕",
     "screenRequestShare": "共享",
@@ -1173,7 +1237,8 @@
       "weak": "网络连接较差",
       "mine": "你的网络连接较差：你的声音可能会断断续续",
       "peer": "{{name}} 的网络连接似乎较差",
-      "cameraStopped": "为保持语音清晰，你的摄像头已自动关闭（网络连接较差）。你可以重新开启。"
+      "cameraStopped": "为保持语音清晰，你的摄像头已自动关闭（网络连接较差）。你可以重新开启。",
+      "videoReduced": "带宽不足 — 已降低视频质量"
     },
     "feedback": {
       "title": "为通话质量评分",
@@ -1192,7 +1257,57 @@
         "blurry": "画面不清晰",
         "dropped": "通话自行中断",
         "slow": "连接很慢"
-      }
+      },
+      "includeStats": "附带通话技术统计",
+      "includeStatsHint": "仅连接数据（延迟、丢包、编解码器）。不含姓名、电话号码或 IP 地址。"
+    },
+    "reactions": "表情回应",
+    "moreEmoji": "更多表情",
+    "devices": {
+      "button": "设备",
+      "microphone": "麦克风",
+      "camera": "摄像头",
+      "speaker": "扬声器",
+      "default": "系统默认",
+      "micN": "麦克风 {{n}}",
+      "cameraN": "摄像头 {{n}}",
+      "speakerN": "扬声器 {{n}}",
+      "switchCamera": "切换摄像头",
+      "fallback": "所选设备不可用，正在使用默认设备。",
+      "micGone": "麦克风已断开，正在使用默认麦克风。",
+      "cameraGone": "摄像头已断开，正在使用默认摄像头。",
+      "speakerGone": "扬声器已断开，正在使用默认扬声器。",
+      "notConnected": "已保存的设备（未连接）",
+      "namesHint": "允许访问麦克风或摄像头后（例如在下方测试），即会显示设备名称。",
+      "testMic": "测试麦克风",
+      "stopTest": "停止测试",
+      "micLevel": "麦克风音量",
+      "previewCamera": "预览摄像头",
+      "stopPreview": "停止预览",
+      "testSpeaker": "播放测试音",
+      "speakerSystem": "通话使用系统声音设置中选择的扬声器。"
+    },
+    "reconnecting": "正在重新连接…",
+    "switchedToMobile": "已切换到移动数据",
+    "stats": {
+      "title": "通话统计",
+      "none": "自应用打开以来，此设备上没有通话。",
+      "hint": "来自你在此设备上的上一次通话。仅保存在内存中，从不存储。",
+      "duration": "时长",
+      "rtt": "往返时间（中位数 / 90%）",
+      "jitter": "抖动（中位数 / 90%）",
+      "loss": "丢包率（中位数 / 90%）",
+      "freezes": "视频卡顿",
+      "relayed": "经过中继",
+      "yes": "是",
+      "no": "否",
+      "codecs": "编解码器",
+      "end": "结束方式",
+      "end_local": "你挂断了",
+      "end_remote": "对方挂断了",
+      "end_dropped": "连接中断",
+      "end_failed": "无法连接",
+      "videoAdapt": "视频质量降低"
     }
   },
   "kt": {
@@ -1391,18 +1506,20 @@
     "bold": "粗体",
     "italic": "斜体",
     "strike": "删除线",
-    "mono": "等宽"
+    "mono": "等宽",
+    "spoiler": "剧透"
   },
   "pin": {
     "action": "置顶",
     "unpin": "取消置顶",
     "pinned": "已置顶",
     "title": "置顶多长时间？",
-    "hint": "置顶仅保留在此设备上。每个聊天最多可置顶 3 条；再置顶一条会替换最早的那条。",
+    "hint": "此聊天中的所有人都能看到置顶消息。一个聊天最多可置顶 3 条；再置顶一条会替换最早的一条。",
     "confirm": "置顶",
     "h24": "24 小时",
     "d7": "7 天",
     "d30": "30 天",
+    "forever": "直到取消置顶",
     "bar": "置顶消息",
     "barCount": "置顶消息 {{index}}/{{count}}"
   },
@@ -1412,7 +1529,7 @@
     "starred": "已加星标",
     "title": "星标消息",
     "empty": "没有星标消息",
-    "emptyHint": "为消息加星标后可在此处找到。星标仅保留在此设备上，并在 7 天后过期。"
+    "emptyHint": "为消息加星标即可在此找到它。星标是私密的：只有你自己的设备能看到。"
   },
   "invite": {
     "publicTitle": "公开群组",
@@ -1501,6 +1618,36 @@
       "joined": "群组通话 · {{duration}}",
       "startedByYou": "你发起了群组通话",
       "missed": "{{actor}} 发起了群组通话"
+    },
+    "raiseHand": "举手",
+    "lowerHand": "放下手",
+    "handRaised": "{{name}} 举手了",
+    "raisedHands": "举手 ({{count}})",
+    "lowerHandAsk": "你正在发言。要放下手吗？",
+    "layoutGrid": "网格",
+    "layoutSpeaker": "发言人",
+    "pin": "置顶",
+    "unpin": "取消置顶",
+    "askMute": "请求静音",
+    "mutedBy": "{{name}} 将你静音了",
+    "removeFromCall": "移出通话",
+    "removeConfirm": "将 {{name}} 移出此通话？对方将无法再次加入。",
+    "removedBy": "{{name}} 将你移出了通话",
+    "removed": "{{name}} 已被移出通话",
+    "removedBanner": "你已被移出此通话",
+    "autoMuted": "通话人数较多，你已静音加入。",
+    "large": {
+      "start": "大型群组通话",
+      "badge": "大型通话",
+      "hint": "通过服务器的媒体中继，最多 {{max}} 人。语音和视频仍保持端到端加密：中继永远不会拿到密钥。",
+      "unsupported": "这是一个大型通话。它要求在设备上加密每一帧音频和视频，而此应用在该系统上无法做到。请从手机应用或其他电脑加入，或更新应用。",
+      "outdated": "需要更新应用才能参加",
+      "connectFailed": "无法连接到通话的媒体中继。",
+      "page": "{{page}} / {{pages}}",
+      "prevPage": "上一页",
+      "nextPage": "下一页",
+      "speakerView": "演讲者视图",
+      "gridView": "网格视图"
     }
   },
   "viewOnce": {
@@ -2287,5 +2434,234 @@
     "corrupt": "文件未能完整送达，已被删除。请让对方重新发送。",
     "speedLimit": "速度限制",
     "speedNone": "不限速"
+  },
+  "noteToSelf": {
+    "title": "给自己的备忘",
+    "hint": "给自己的笔记、文件和语音消息，同步到你的所有设备"
+  },
+  "scheduled": {
+    "sendLater": "稍后发送",
+    "inOneHour": "1 小时后",
+    "tonight": "今晚 {{time}}",
+    "tomorrow": "明天 {{time}}",
+    "custom": "选择日期和时间",
+    "schedule": "定时发送",
+    "bar": "定时消息（{{count}}）",
+    "title": "定时消息",
+    "deviceOnly": "加密保存在此设备上，并在应用打开时于所选时间从此设备发送。如果届时应用已关闭，消息会在你打开应用后立即发送。",
+    "sendNow": "立即发送",
+    "sendsAt": "{{when}}发送",
+    "failed": "未发送：{{error}}",
+    "attachments": "附件：{{count}}",
+    "pastTime": "请选择将来的时间",
+    "scheduledFor": "已定于 {{when}} 发送",
+    "editTitle": "编辑定时消息"
+  },
+  "folders": {
+    "title": "文件夹",
+    "hint": "文件夹是聊天列表中的标签页。你最多可以创建 {{count}} 个，并会在你的所有设备上保留。",
+    "new": "新建文件夹",
+    "edit": "编辑文件夹",
+    "delete": "删除文件夹",
+    "addTo": "添加到文件夹",
+    "name": "名称",
+    "namePlaceholder": "例如：工作",
+    "emoji": "文件夹表情",
+    "noEmoji": "无表情",
+    "rules": "此文件夹中的聊天",
+    "ruleDirect": "所有私聊",
+    "ruleGroups": "所有群组",
+    "ruleUnread": "仅未读聊天",
+    "ruleUnreadHint": "隐藏没有未读消息的聊天",
+    "ruleMuted": "包括已静音的聊天",
+    "included": "已添加的聊天",
+    "excluded": "已排除的聊天",
+    "addChats": "添加聊天",
+    "excludeChats": "排除聊天",
+    "includeTitle": "要添加的聊天",
+    "excludeTitle": "要排除的聊天",
+    "removeChat": "移除",
+    "unknownChat": "此设备上没有该聊天",
+    "noChats": "没有聊天",
+    "needName": "请为文件夹命名。",
+    "needChats": "请开启一种聊天类型或添加聊天。",
+    "limit": "你最多可以创建 {{count}} 个文件夹。",
+    "moveUp": "上移",
+    "moveDown": "下移",
+    "suggested": "推荐的文件夹",
+    "archivedHint": "此聊天已归档：取消归档后会重新显示在文件夹中。",
+    "preset": {
+      "unread": "未读",
+      "direct": "私聊",
+      "groups": "群组"
+    },
+    "presetHint": {
+      "unread": "有未读消息的聊天",
+      "direct": "你的一对一聊天",
+      "groups": "你的所有群组"
+    }
+  },
+  "calls": {
+    "title": "通话",
+    "all": "全部",
+    "missed": "未接",
+    "incoming": "呼入",
+    "outgoing": "呼出",
+    "declined": "已拒绝",
+    "empty": "暂无通话",
+    "emptyMissed": "没有未接来电",
+    "start": "发起通话",
+    "search": "搜索联系人",
+    "inProgress": "进行中",
+    "callBack": "回拨",
+    "openChat": "打开聊天",
+    "delete": "从通话记录中删除",
+    "clear": "清空通话记录",
+    "clearBody": "所有通话都会从此列表和你的聊天中删除，在你的所有设备上。",
+    "missedFrom": "来自 {{name}} 的未接来电",
+    "missedVideoFrom": "来自 {{name}} 的未接视频通话",
+    "missedCall": "未接来电"
+  },
+  "mediaSettings": {
+    "section": "媒体",
+    "quality": "发送照片和视频的质量",
+    "standard": "标准",
+    "high": "高",
+    "qualityHint": "高质量会发送更清晰、更大的照片，发送时间更长。位置和其他照片信息始终会被移除。",
+    "autoDownload": "自动下载",
+    "autoHint": "消息请求中的任何内容都不会自动下载。",
+    "photos": "照片",
+    "videos": "视频",
+    "voice": "语音消息",
+    "files": "文件",
+    "wifi": "使用 Wi-Fi 时",
+    "cellular": "使用移动数据时",
+    "hd": "HD",
+    "hdOn": "高质量：开",
+    "hdOff": "高质量：关"
+  },
+  "notifProfiles": {
+    "title": "通知方案",
+    "hint": "方案开启期间，只有你允许的聊天才会通知你。你可以手动开启，也可以设置时间表。",
+    "new": "新建方案",
+    "edit": "编辑方案",
+    "delete": "删除方案",
+    "name": "名称",
+    "namePlaceholder": "工作、睡眠…",
+    "emoji": "表情符号",
+    "needName": "请为方案命名。",
+    "limit": "你最多可以创建 {{count}} 个方案。",
+    "allowed": "允许的聊天",
+    "allowedHint": "这些聊天的消息和来电仍会通知你。",
+    "addAllowed": "添加聊天",
+    "callsEveryone": "允许所有人来电",
+    "callsEveryoneHint": "任何人的来电都会响铃；消息保持静音。",
+    "mentions": "@提及时通知",
+    "schedule": "时间表",
+    "scheduleHint": "在设定的时间自动开启",
+    "start": "开始",
+    "end": "结束",
+    "overnight": "次日结束。",
+    "noDays": "请至少选择一天。",
+    "everyDay": "每天",
+    "allDay": "全天",
+    "on": "开",
+    "off": "关",
+    "turnOn": "开启",
+    "turnOff": "关闭",
+    "turnOnTitle": "开启{{name}}",
+    "untilOff": "直到你关闭",
+    "untilTime": "直到 {{time}}",
+    "choice": {
+      "forever": "直到我关闭",
+      "hour": "1 小时",
+      "schedule": "直到时间表结束"
+    }
+  },
+  "callLink": {
+    "section": "通话链接",
+    "create": "创建通话链接",
+    "newTitle": "新通话链接",
+    "name": "名称",
+    "namePlaceholder": "团队通话",
+    "approval": "批准新参与者",
+    "approvalHint": "打开链接的人需等待管理员让其进入。",
+    "expiry": "链接有效期",
+    "expiryChoice": {
+      "never": "无结束日期",
+      "1h": "1 小时",
+      "1d": "1 天",
+      "7d": "7 天",
+      "30d": "30 天"
+    },
+    "expiresAt": "有效期至 {{time}}",
+    "expired": "已过期",
+    "hint": "任何拥有链接的人都可以现在或稍后加入通话。最多同时 {{max}} 台设备。",
+    "share": "分享链接",
+    "settings": "通话链接设置",
+    "delete": "删除通话链接",
+    "deleteBody": "链接将对所有人失效，通话链接也会从你的列表中移除。",
+    "leaveBody": "通话链接会从你的列表中移除。只有通过它的链接才能回来。",
+    "resetBody": "当前链接将失效。被你拒绝的人可以用新链接再次申请。",
+    "linkOff": "链接已关闭",
+    "turnOn": "创建新链接",
+    "notAdmin": "只有管理员可以查看和分享链接。",
+    "inCall": "通话中：{{count}}",
+    "waitingCount": "等待进入：{{count}}"
+  },
+  "preJoin": {
+    "title": "加入通话",
+    "cameraOff": "你的摄像头已关闭",
+    "nobody": "通话中还没有人",
+    "inCall": "通话中：{{names}}",
+    "inCallMore": "通话中：{{names}} +{{count}}",
+    "full": "通话人数已满",
+    "waiting": "正在等待管理员让你进入…",
+    "denied": "管理员没有让你进入。",
+    "start": "开始通话"
+  },
+  "lobby": {
+    "wants": "{{name}} 想要加入",
+    "many": "想要加入：{{count}}",
+    "show": "显示",
+    "hide": "隐藏",
+    "approve": "批准",
+    "deny": "拒绝",
+    "approveAll": "全部批准",
+    "denyAll": "全部拒绝"
+  },
+  "backups": {
+    "title": "备份到文件夹",
+    "hint": "你的聊天、联系人、群组和设置的加密副本，保存在你选择的文件夹中。只有你的账户能打开它：在新安装上登录时即可恢复。",
+    "noFolder": "未选择文件夹",
+    "chooseFolder": "选择文件夹",
+    "iosFolder": "保存在“文件”应用中本应用的 Backups 文件夹。",
+    "now": "立即备份",
+    "running": "正在备份… {{percent}}%",
+    "done": "备份已保存：{{messages}} 条消息，{{media}} 个媒体文件。",
+    "last": "上次备份：{{date}}（{{size}}）",
+    "never": "尚无备份。",
+    "failed": "上次备份失败：{{error}}",
+    "auto": "自动备份",
+    "auto_off": "关闭",
+    "auto_daily": "每天",
+    "auto_weekly": "每周",
+    "keep": "保留的备份数",
+    "media": "包含照片和文件",
+    "mediaHint": "备份会更大。阅后即焚和一次性查看的消息永远不会被备份。",
+    "purge": "用紧急密码删除",
+    "purgeHint": "输入紧急密码时也会删除文件夹中此账户的备份。",
+    "temporary": "临时模式开启时不会进行备份。",
+    "restore": "从备份文件恢复",
+    "restoreHint": "恢复此账户所做备份中的聊天。此处已有的内容会保留，本设备保留自己的安全密钥。",
+    "restoreOffer": "要从备份恢复聊天吗？",
+    "restoreConfirm": "要恢复 {{date}} 的备份吗？",
+    "restoring": "正在恢复… {{percent}}%",
+    "restored": "已恢复 {{messages}} 条消息和 {{media}} 个媒体文件。",
+    "skip": "以后再说",
+    "errWrongAccount": "此备份属于另一个账户。",
+    "errCorrupt": "备份文件已损坏或被修改。未恢复任何内容。",
+    "errNotBackup": "这不是备份文件。",
+    "errFolder": "无法使用该备份文件夹。请选择其他文件夹。"
   }
 }

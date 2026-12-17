@@ -59,7 +59,8 @@
     "not_supported": "Hiki bado hakipatikani katika toleo hili.",
     "invalid": "Angalia ulichoweka kisha ujaribu tena.",
     "keystore_unavailable": "Nenosiri haliwezi kukumbukwa: mfumo huu hauna huduma ya hifadhi ya funguo ya kuweka ufunguo salama. Hakuna kilichohifadhiwa.",
-    "key_mismatch": "Ufunguo wa usalama haulingani na ule ambao seva inatoa kwa akaunti hii, kwa hiyo mwasiliani hakuongezwa. Mwombe mtu huyo akuonyeshe msimbo wake mwenyewe, ana kwa ana."
+    "key_mismatch": "Ufunguo wa usalama haulingani na ule ambao seva inatoa kwa akaunti hii, kwa hiyo mwasiliani hakuongezwa. Mwombe mtu huyo akuonyeshe msimbo wake mwenyewe, ana kwa ana.",
+    "call_link_ended": "Kiungo hiki cha simu hakifanyi kazi tena."
   },
   "connection": {
     "connecting": "Inaunganisha…",
@@ -148,7 +149,11 @@
     "screenshotNoticesOn": "{{actor}} amewasha arifa za picha za skrini",
     "screenshotNoticesOnYou": "Umewasha arifa za picha za skrini",
     "screenshotNoticesOff": "{{actor}} amezima arifa za picha za skrini",
-    "screenshotNoticesOffYou": "Umezima arifa za picha za skrini"
+    "screenshotNoticesOffYou": "Umezima arifa za picha za skrini",
+    "messagePinned": "{{actor}} amebandika ujumbe",
+    "messagePinnedYou": "Umebandika ujumbe",
+    "groupEnded": "{{actor}} amemaliza kikundi",
+    "groupEndedYou": "Umemaliza kikundi"
   },
   "disappearing": {
     "title": "Ujumbe unaotoweka",
@@ -320,7 +325,8 @@
       "unread": "Hakuna magumzo ambayo hayajasomwa",
       "groups": "Bado huko kwenye kikundi chochote",
       "archived": "Hakuna magumzo kwenye kumbukumbu",
-      "requests": "Hakuna maombi ya ujumbe"
+      "requests": "Hakuna maombi ya ujumbe",
+      "folder": "Hakuna magumzo katika folda hii"
     }
   },
   "chat": {
@@ -399,7 +405,22 @@
       "left": "Huwezi kutuma ujumbe kwenye kikundi hiki kwa sababu wewe si mwanachama tena.",
       "admins": "Wasimamizi pekee wanaweza kutuma ujumbe kwenye kikundi hiki."
     },
-    "searchIn": "Tafuta ndani ya gumzo"
+    "searchIn": "Tafuta ndani ya gumzo",
+    "exceptions": {
+      "title": "Vighairi vya arifa",
+      "hint": "Gumzo hili limenyamazishwa. Bado unaweza kuarifiwa kuhusu:",
+      "mentions": "Niarifu kwa @kutajwa",
+      "replies": "Arifu kuhusu majibu ya ujumbe wangu",
+      "calls": "Lia kwa simu"
+    },
+    "incognito": {
+      "turnOn": "Soma bila taarifa za kusoma",
+      "turnOff": "Zima",
+      "menuOff": "Acha kusoma bila taarifa za kusoma",
+      "peek": "Chungulia",
+      "banner": "Unasoma bila taarifa za kusoma",
+      "bannerHint": "Hakuna taarifa za kusoma zinazotumwa, na gumzo hubaki halijasomwa kwenye vifaa vyako vingine hadi uzime hii au ujibu."
+    }
   },
   "composer": {
     "placeholder": "Andika ujumbe",
@@ -493,7 +514,15 @@
     "maskMasked": "Isiyotambulika",
     "fxSection": "Madoido ya sauti",
     "fxTry": "Sikia madoido kwenye sauti yako",
-    "fxTryHint": "Rekodi sekunde 5, kisha usikilize kila doido. Sampuli haitumwi wala haihifadhiwi. Chagua madoido kwa ✨ unaporekodi ujumbe wa sauti au wakati wa simu."
+    "fxTryHint": "Rekodi sekunde 5, kisha usikilize kila doido. Sampuli haitumwi wala haihifadhiwi. Chagua madoido kwa ✨ unaporekodi ujumbe wa sauti au wakati wa simu.",
+    "pauseRecording": "Sitisha kurekodi",
+    "resumeRecording": "Endelea kurekodi",
+    "paused": "Imesitishwa",
+    "review": "Simamisha na usikilize",
+    "discard": "Futa rekodi",
+    "draft": "Ujumbe wa sauti uliorekodiwa, bado haujatumwa",
+    "slideToLock": "Telezesha juu ili kufunga",
+    "slideToCancel": "Telezesha kushoto ili kughairi"
   },
   "message": {
     "deleted": "Ujumbe huu ulifutwa",
@@ -545,7 +574,16 @@
     "accountGone": "Akaunti hii haipo tena. Ujumbe hauwezi kuwasilishwa.",
     "deletedByAdmin": "Umefutwa na msimamizi ({{name}})",
     "deletedByYouAsAdmin": "Ulifuta ujumbe huu kama msimamizi",
-    "adminDeleteHint": "Kama msimamizi, unafuta ujumbe wa watu wengine kwa kila mwanachama. Wanachama wenye toleo la zamani la programu bado wanaweza kuuona."
+    "adminDeleteHint": "Kama msimamizi, unafuta ujumbe wa watu wengine kwa kila mwanachama. Wanachama wenye toleo la zamani la programu bado wanaweza kuuona.",
+    "showSpoiler": "Onyesha maandishi yaliyofichwa",
+    "replyPrivately": "Jibu faraghani",
+    "privateReplyYours": "Jibu kwa ujumbe wako katika {{group}}",
+    "privateReplyTo": "Jibu la faragha kwa ujumbe katika {{group}}",
+    "backfillTitle": "Haipo tena kwenye seva",
+    "backfillBody": "Faili hii haiwezi tena kupakuliwa kutoka kwenye seva. Kifaa chako kingine ambacho bado kinayo kinaweza kuituma tena, ikiwa imesimbwa mwisho hadi mwisho.",
+    "backfillAsk": "Omba kutoka kwa vifaa vyangu vingine",
+    "backfillRequested": "Vifaa vyako vingine vimeulizwa…",
+    "backfillUnavailable": "Hakuna kifaa chako kingine kilicho na faili hii."
   },
   "lightbox": {
     "zoomIn": "Kuza",
@@ -691,7 +729,25 @@
       "title": "Ungependa kuondoka kwenye “{{name}}”?",
       "body": "Hutapokea tena ujumbe kutoka kwa kikundi hiki. Historia ya gumzo inabaki kwenye kifaa hiki.",
       "confirm": "Ondoka kwenye kikundi"
-    }
+    },
+    "label": {
+      "set": "Weka lebo",
+      "title": "Lebo ya mwanachama",
+      "hint": "Emoji na maneno machache yanayoonyeshwa kando ya jina katika kikundi hiki.",
+      "remove": "Ondoa lebo"
+    },
+    "labelsAdminsOnly": "Wasimamizi pekee huweka lebo",
+    "labelsAdminsOnlyHint": "Vinginevyo kila mwanachama huweka lebo yake.",
+    "end": {
+      "action": "Maliza kikundi",
+      "hint": "Hakuna atakayeweza kutuma ujumbe tena. Haiwezi kutenduliwa.",
+      "title": "Maliza kikundi hiki?",
+      "body": "Hakuna atakayeweza kutuma ujumbe katika “{{group}}” tena, na kiungo chake cha mwaliko kitaacha kufanya kazi. Wanachama bado wanaweza kukisoma na kukifuta. Haiwezi kutenduliwa."
+    },
+    "removeDeleteMessages": "Futa pia ujumbe wake",
+    "removeDeleteMessagesHint": "Kila kitu ambacho {{name}} alituma kwenye kikundi hiki kinafutwa kwa wote.",
+    "endedBy": "Kikundi hiki kilimalizwa na {{name}}",
+    "endedByYou": "Umemaliza kikundi hiki"
   },
   "info": {
     "media": "Midia na hati",
@@ -1028,8 +1084,13 @@
       "title": "Simu",
       "allow": "Ruhusu simu",
       "allowHint": "Simu za sauti na video, zikiwemo simu za vikundi. Ikizimwa, simu hazilii kwenye kifaa chako chochote na wanaopiga wanaona kuwa hupokei simu.",
-      "relayOnly": "Simu kupitia seva ya {{appName}} pekee (huficha anwani yako ya IP)",
-      "relayOnlyHint": "Simu za moja kwa moja ni za kasi zaidi, lakini kifaa cha mtu mwingine kinaweza kujua anwani yako ya IP. Simu zinazopitishwa kwenye seva huificha lakini huenda zikawa na ubora wa chini kidogo."
+      "relayOnly": "Pitisha simu kupitia relei kila wakati (watu wote)",
+      "relayOnlyHint": "Simu za moja kwa moja ni za kasi zaidi, lakini kifaa cha mtu mwingine kinaweza kujua anwani yako ya IP. Simu zinazopitishwa kwenye seva huificha lakini huenda zikawa na ubora wa chini kidogo.",
+      "lowData": "Tumia data kidogo kwa simu",
+      "lowData_always": "Kila mara",
+      "lowData_mobile": "Kwenye data ya simu",
+      "lowData_never": "Kamwe",
+      "lowDataHint": "Hupunguza ubora wa simu ili kuokoa data. “Kwenye data ya simu” huokoa data tu wakati simu haiko kwenye Wi-Fi; kompyuta hutumia ubora wa kawaida wakati huo. Inatumika kwenye vifaa vyako vyote."
     },
     "bots": {
       "title": "Boti",
@@ -1147,7 +1208,8 @@
       "declinedByYou": "Ulikataa simu ya sauti",
       "busy": "Ana shughuli",
       "failed": "Simu haikuweza kuunganishwa",
-      "notAccepted": "Simu hazipokelewi"
+      "notAccepted": "Simu hazipokelewi",
+      "dropped": "Simu imekatika · {{duration}}"
     },
     "videoTitle": "Simu ya video",
     "incomingVideo": "Simu ya video inayoingia…",
@@ -1175,6 +1237,8 @@
     "shareScreen": "Shiriki skrini",
     "stopSharing": "Acha kushiriki",
     "askScreen": "Omba skrini",
+    "pip": "Picha ndani ya picha",
+    "pipExit": "Ondoka kwenye picha ndani ya picha",
     "askedScreen": "Umemwomba {{name}} ashiriki skrini yake…",
     "screenRequest": "{{name}} anaomba kuona skrini yako",
     "screenRequestShare": "Shiriki",
@@ -1188,7 +1252,8 @@
       "weak": "Muunganisho dhaifu",
       "mine": "Muunganisho wako ni dhaifu: sauti yako inaweza kukatika",
       "peer": "Muunganisho wa {{name}} unaonekana dhaifu",
-      "cameraStopped": "Kamera yako ilizimwa kiotomatiki ili sauti ibaki wazi (muunganisho dhaifu). Unaweza kuiwasha tena."
+      "cameraStopped": "Kamera yako ilizimwa kiotomatiki ili sauti ibaki wazi (muunganisho dhaifu). Unaweza kuiwasha tena.",
+      "videoReduced": "Kipimo data kidogo — ubora wa video umepunguzwa"
     },
     "feedback": {
       "title": "Kadiria ubora wa simu",
@@ -1207,7 +1272,57 @@
         "blurry": "Picha haikuwa wazi",
         "dropped": "Simu ilikatika yenyewe",
         "slow": "Ilichelewa kuunganisha"
-      }
+      },
+      "includeStats": "Jumuisha takwimu za kiufundi za simu",
+      "includeStatsHint": "Takwimu za muunganisho tu (ucheleweshaji, pakiti zilizopotea, kodeki). Hakuna majina, nambari za simu wala anwani za IP."
+    },
+    "reactions": "Maoni",
+    "moreEmoji": "Emoji zaidi",
+    "devices": {
+      "button": "Vifaa",
+      "microphone": "Maikrofoni",
+      "camera": "Kamera",
+      "speaker": "Spika",
+      "default": "Chaguo-msingi la mfumo",
+      "micN": "Maikrofoni {{n}}",
+      "cameraN": "Kamera {{n}}",
+      "speakerN": "Spika {{n}}",
+      "switchCamera": "Badilisha kamera",
+      "fallback": "Kifaa ulichochagua hakipatikani. Kifaa chaguo-msingi kinatumika.",
+      "micGone": "Maikrofoni imetenganishwa. Maikrofoni chaguo-msingi inatumika.",
+      "cameraGone": "Kamera imetenganishwa. Kamera chaguo-msingi inatumika.",
+      "speakerGone": "Spika imetenganishwa. Spika chaguo-msingi inatumika.",
+      "notConnected": "Kifaa kilichohifadhiwa (hakijaunganishwa)",
+      "namesHint": "Majina ya vifaa yanaonekana ukiruhusu ufikiaji wa maikrofoni au kamera, kwa mfano kwa kuvijaribu hapa chini.",
+      "testMic": "Jaribu maikrofoni",
+      "stopTest": "Simamisha jaribio",
+      "micLevel": "Kiwango cha maikrofoni",
+      "previewCamera": "Hakiki kamera",
+      "stopPreview": "Simamisha uhakiki",
+      "testSpeaker": "Cheza sauti ya majaribio",
+      "speakerSystem": "Simu hutumia spika iliyochaguliwa katika mipangilio ya sauti ya mfumo."
+    },
+    "reconnecting": "Inaunganisha tena…",
+    "switchedToMobile": "Imebadilishwa kuwa data ya simu",
+    "stats": {
+      "title": "Takwimu za simu",
+      "none": "Hakuna simu kwenye kifaa hiki tangu programu ifunguliwe.",
+      "hint": "Kutoka simu yako ya mwisho kwenye kifaa hiki. Huhifadhiwa kwenye kumbukumbu tu, hazihifadhiwi kamwe.",
+      "duration": "Muda",
+      "rtt": "Muda wa kwenda na kurudi (wastani wa kati / 90%)",
+      "jitter": "Jita (wastani wa kati / 90%)",
+      "loss": "Upotevu wa pakiti (wastani wa kati / 90%)",
+      "freezes": "Video kuganda",
+      "relayed": "Kupitia relei",
+      "yes": "Ndiyo",
+      "no": "Hapana",
+      "codecs": "Kodeki",
+      "end": "Ilivyoisha",
+      "end_local": "Ulikata simu",
+      "end_remote": "Mtu mwingine alikata",
+      "end_dropped": "Muunganisho umepotea",
+      "end_failed": "Imeshindwa kuunganisha",
+      "videoAdapt": "Ubora wa video ulipunguzwa"
     }
   },
   "kt": {
@@ -1406,18 +1521,20 @@
     "bold": "Herufi nzito",
     "italic": "Herufi za mlalo",
     "strike": "Mstari katikati",
-    "mono": "Upana sawa"
+    "mono": "Upana sawa",
+    "spoiler": "Spoiler"
   },
   "pin": {
     "action": "Bandika",
     "unpin": "Bandua",
     "pinned": "Umebandikwa",
     "title": "Ubandike kwa muda gani?",
-    "hint": "Ujumbe uliobandikwa unabaki kwenye kifaa hiki pekee. Gumzo linaweza kuwa na hadi 3; kubandika mwingine kunachukua nafasi ya ule wa zamani zaidi.",
+    "hint": "Kila mtu katika gumzo hili anaona jumbe zilizobandikwa. Gumzo linaweza kuwa na hadi 3; kubandika nyingine kunachukua nafasi ya ya zamani zaidi.",
     "confirm": "Bandika",
     "h24": "Saa 24",
     "d7": "Siku 7",
     "d30": "Siku 30",
+    "forever": "Hadi niiondoe",
     "bar": "Ujumbe uliobandikwa",
     "barCount": "Ujumbe uliobandikwa {{index}} kati ya {{count}}"
   },
@@ -1427,7 +1544,7 @@
     "starred": "Una nyota",
     "title": "Ujumbe wenye nyota",
     "empty": "Hakuna ujumbe wenye nyota",
-    "emptyHint": "Weka nyota kwenye ujumbe ili uupate hapa. Nyota zinabaki kwenye kifaa hiki pekee na zinaisha muda baada ya siku 7."
+    "emptyHint": "Weka nyota kwenye ujumbe ili uupate hapa. Nyota ni za faragha: ni vifaa vyako tu vinavyoziona."
   },
   "invite": {
     "publicTitle": "Kikundi cha umma",
@@ -1518,6 +1635,36 @@
       "joined": "Simu ya kikundi · {{duration}}",
       "startedByYou": "Ulianzisha simu ya kikundi",
       "missed": "{{actor}} alianzisha simu ya kikundi"
+    },
+    "raiseHand": "Inua mkono",
+    "lowerHand": "Shusha mkono",
+    "handRaised": "{{name}} ameinua mkono",
+    "raisedHands": "Mikono iliyoinuliwa ({{count}})",
+    "lowerHandAsk": "Unazungumza. Ushushe mkono?",
+    "layoutGrid": "Gridi",
+    "layoutSpeaker": "Mzungumzaji",
+    "pin": "Bandika",
+    "unpin": "Bandua",
+    "askMute": "Omba anyamaze",
+    "mutedBy": "{{name}} amekunyamazisha",
+    "removeFromCall": "Ondoa kwenye simu",
+    "removeConfirm": "Umwondoe {{name}} kwenye simu hii? Hataweza kujiunga tena.",
+    "removedBy": "{{name}} amekuondoa kwenye simu",
+    "removed": "{{name}} ameondolewa kwenye simu",
+    "removedBanner": "Umeondolewa kwenye simu hii",
+    "autoMuted": "Kuna watu wengi kwenye simu hii, kwa hivyo umejiunga ukiwa umenyamazishwa.",
+    "large": {
+      "start": "Simu kubwa ya kikundi",
+      "badge": "Simu kubwa",
+      "hint": "Hadi watu {{max}} kupitia kipeperushi cha midia cha seva. Sauti na video hubaki zimesimbwa mwisho hadi mwisho: kipeperushi hakina funguo kamwe.",
+      "unsupported": "Hii ni simu kubwa. Inahitaji kila fremu ya sauti na video isimbwe kwenye kifaa, jambo ambalo programu hii haiwezi kufanya kwenye mfumo huu. Jiunge kupitia programu ya simu au kompyuta nyingine, au sasisha programu.",
+      "outdated": "Inahitaji kusasisha programu ili kushiriki",
+      "connectFailed": "Imeshindwa kuunganisha na kipeperushi cha midia cha simu.",
+      "page": "{{page}} / {{pages}}",
+      "prevPage": "Ukurasa uliotangulia",
+      "nextPage": "Ukurasa unaofuata",
+      "speakerView": "Mwonekano wa mzungumzaji",
+      "gridView": "Mwonekano wa gridi"
     }
   },
   "viewOnce": {
@@ -2316,5 +2463,234 @@
     "corrupt": "Faili haikufika ikiwa kamili na imeondolewa. Omba itumwe tena.",
     "speedLimit": "Kikomo cha kasi",
     "speedNone": "Bila kikomo"
+  },
+  "noteToSelf": {
+    "title": "Dokezo kwangu",
+    "hint": "Madokezo, faili na jumbe za sauti kwa ajili yako, kwenye vifaa vyako vyote"
+  },
+  "scheduled": {
+    "sendLater": "Tuma baadaye",
+    "inOneHour": "Baada ya saa 1",
+    "tonight": "Leo usiku saa {{time}}",
+    "tomorrow": "Kesho saa {{time}}",
+    "custom": "Chagua tarehe na saa",
+    "schedule": "Ratibu",
+    "bar": "Jumbe zilizoratibiwa ({{count}})",
+    "title": "Jumbe zilizoratibiwa",
+    "deviceOnly": "Huhifadhiwa kwa usimbaji fiche kwenye kifaa hiki na kutumwa kutoka hapa kwa wakati uliochaguliwa wakati programu iko wazi. Ikiwa programu imefungwa wakati huo, ujumbe hutumwa mara tu unapoifungua.",
+    "sendNow": "Tuma sasa",
+    "sendsAt": "Itatumwa {{when}}",
+    "failed": "Haukutumwa: {{error}}",
+    "attachments": "Viambatisho: {{count}}",
+    "pastTime": "Chagua wakati ujao",
+    "scheduledFor": "Imeratibiwa {{when}}",
+    "editTitle": "Hariri ujumbe ulioratibiwa"
+  },
+  "folders": {
+    "title": "Folda",
+    "hint": "Folda ni vichupo kwenye orodha yako ya magumzo. Unaweza kuwa na hadi {{count}}, na huhifadhiwa kwenye vifaa vyako vyote.",
+    "new": "Folda mpya",
+    "edit": "Hariri folda",
+    "delete": "Futa folda",
+    "addTo": "Ongeza kwenye folda",
+    "name": "Jina",
+    "namePlaceholder": "Kwa mfano: Kazi",
+    "emoji": "Emoji ya folda",
+    "noEmoji": "Bila emoji",
+    "rules": "Magumzo katika folda hii",
+    "ruleDirect": "Magumzo yote ya moja kwa moja",
+    "ruleGroups": "Vikundi vyote",
+    "ruleUnread": "Magumzo ambayo hayajasomwa pekee",
+    "ruleUnreadHint": "Magumzo yasiyo na ujumbe ambao haujasomwa yanafichwa",
+    "ruleMuted": "Jumuisha magumzo yaliyonyamazishwa",
+    "included": "Magumzo yaliyoongezwa",
+    "excluded": "Magumzo yaliyoachwa nje",
+    "addChats": "Ongeza magumzo",
+    "excludeChats": "Acha nje magumzo",
+    "includeTitle": "Magumzo ya kuongeza",
+    "excludeTitle": "Magumzo ya kuacha nje",
+    "removeChat": "Ondoa",
+    "unknownChat": "Gumzo halipo kwenye kifaa hiki",
+    "noChats": "Hakuna magumzo",
+    "needName": "Ipe folda jina.",
+    "needChats": "Washa aina ya gumzo au ongeza magumzo.",
+    "limit": "Unaweza kuwa na hadi folda {{count}}.",
+    "moveUp": "Sogeza juu",
+    "moveDown": "Sogeza chini",
+    "suggested": "Folda zinazopendekezwa",
+    "archivedHint": "Gumzo hili liko kwenye kumbukumbu: litaonekana tena kwenye folda utakapolitoa kwenye kumbukumbu.",
+    "preset": {
+      "unread": "Hayajasomwa",
+      "direct": "Moja kwa moja",
+      "groups": "Vikundi"
+    },
+    "presetHint": {
+      "unread": "Magumzo yenye ujumbe ambao haujasomwa",
+      "direct": "Magumzo yako ya ana kwa ana",
+      "groups": "Vikundi vyako vyote"
+    }
+  },
+  "calls": {
+    "title": "Simu",
+    "all": "Zote",
+    "missed": "Zilizokosa",
+    "incoming": "Inayoingia",
+    "outgoing": "Inayotoka",
+    "declined": "Imekataliwa",
+    "empty": "Bado hakuna simu",
+    "emptyMissed": "Hakuna simu zilizokosa",
+    "start": "Anzisha simu",
+    "search": "Tafuta anwani",
+    "inProgress": "Inaendelea",
+    "callBack": "Piga tena",
+    "openChat": "Fungua gumzo",
+    "delete": "Ondoa kwenye kumbukumbu ya simu",
+    "clear": "Futa kumbukumbu ya simu",
+    "clearBody": "Simu zote zitaondolewa kwenye orodha hii na kwenye gumzo zako, kwenye vifaa vyako vyote.",
+    "missedFrom": "Simu uliyokosa kutoka kwa {{name}}",
+    "missedVideoFrom": "Simu ya video uliyokosa kutoka kwa {{name}}",
+    "missedCall": "Simu uliyokosa"
+  },
+  "mediaSettings": {
+    "section": "Media",
+    "quality": "Ubora wa picha na video unapotuma",
+    "standard": "Kawaida",
+    "high": "Juu",
+    "qualityHint": "Ubora wa juu hutuma picha zilizo wazi zaidi na kubwa zaidi, ambazo huchukua muda zaidi kutumwa. Mahali na maelezo mengine ya picha huondolewa kila wakati.",
+    "autoDownload": "Pakua kiotomatiki",
+    "autoHint": "Hakuna kitu katika maombi ya ujumbe kinachopakuliwa chenyewe.",
+    "photos": "Picha",
+    "videos": "Video",
+    "voice": "Jumbe za sauti",
+    "files": "Faili",
+    "wifi": "Kwenye Wi-Fi",
+    "cellular": "Kwenye data ya simu",
+    "hd": "HD",
+    "hdOn": "Ubora wa juu: umewashwa",
+    "hdOff": "Ubora wa juu: umezimwa"
+  },
+  "notifProfiles": {
+    "title": "Wasifu wa arifa",
+    "hint": "Wasifu unapowashwa, ni magumzo uliyoruhusu pekee yanayoweza kukuarifu. Uwashe mwenyewe au uupe ratiba.",
+    "new": "Wasifu mpya",
+    "edit": "Hariri wasifu",
+    "delete": "Futa wasifu",
+    "name": "Jina",
+    "namePlaceholder": "Kazi, Usingizi…",
+    "emoji": "Emoji",
+    "needName": "Ipe wasifu jina.",
+    "limit": "Unaweza kuwa na hadi wasifu {{count}}.",
+    "allowed": "Magumzo yanayoruhusiwa",
+    "allowedHint": "Ujumbe na simu kutoka kwenye magumzo haya bado zitakuarifu.",
+    "addAllowed": "Ongeza magumzo",
+    "callsEveryone": "Ruhusu simu kutoka kwa kila mtu",
+    "callsEveryoneHint": "Simu hulia kutoka kwa yeyote; ujumbe hubaki kimya.",
+    "mentions": "Arifu kwa @kutajwa",
+    "schedule": "Ratiba",
+    "scheduleHint": "Washa kiotomatiki nyakati zilizowekwa",
+    "start": "Mwanzo",
+    "end": "Mwisho",
+    "overnight": "Huisha siku inayofuata.",
+    "noDays": "Chagua angalau siku moja.",
+    "everyDay": "Kila siku",
+    "allDay": "Siku nzima",
+    "on": "Imewashwa",
+    "off": "Imezimwa",
+    "turnOn": "Washa",
+    "turnOff": "Zima",
+    "turnOnTitle": "Washa {{name}}",
+    "untilOff": "Hadi uuzime",
+    "untilTime": "Hadi {{time}}",
+    "choice": {
+      "forever": "Hadi nitakapouzima",
+      "hour": "Kwa saa 1",
+      "schedule": "Hadi ratiba iishe"
+    }
+  },
+  "callLink": {
+    "section": "Viungo vya simu",
+    "create": "Unda kiungo cha simu",
+    "newTitle": "Kiungo kipya cha simu",
+    "name": "Jina",
+    "namePlaceholder": "Simu ya timu",
+    "approval": "Idhinisha washiriki wapya",
+    "approvalHint": "Wanaofungua kiungo husubiri hadi msimamizi awaruhusu kuingia.",
+    "expiry": "Kiungo kinafanya kazi",
+    "expiryChoice": {
+      "never": "Bila tarehe ya mwisho",
+      "1h": "Kwa saa 1",
+      "1d": "Kwa siku 1",
+      "7d": "Kwa siku 7",
+      "30d": "Kwa siku 30"
+    },
+    "expiresAt": "Kinafanya kazi hadi {{time}}",
+    "expired": "Muda umeisha",
+    "hint": "Yeyote mwenye kiungo anaweza kujiunga na simu, sasa au baadaye. Hadi vifaa {{max}} kwa wakati mmoja.",
+    "share": "Shiriki kiungo",
+    "settings": "Mipangilio ya kiungo cha simu",
+    "delete": "Futa kiungo cha simu",
+    "deleteBody": "Kiungo kinaacha kufanya kazi kwa wote na kiungo cha simu kinaondoka kwenye orodha yako.",
+    "leaveBody": "Kiungo cha simu kinaondoka kwenye orodha yako. Unaweza kurudi kwa kiungo chake tu.",
+    "resetBody": "Kiungo cha sasa kinaacha kufanya kazi. Uliowakataa wanaweza kuomba tena kwa kipya.",
+    "linkOff": "Kiungo kimezimwa",
+    "turnOn": "Unda kiungo kipya",
+    "notAdmin": "Wasimamizi pekee huona na kushiriki kiungo.",
+    "inCall": "Kwenye simu: {{count}}",
+    "waitingCount": "Wanasubiri kuingia: {{count}}"
+  },
+  "preJoin": {
+    "title": "Jiunge na simu",
+    "cameraOff": "Kamera yako imezimwa",
+    "nobody": "Bado hakuna mtu kwenye simu",
+    "inCall": "Kwenye simu: {{names}}",
+    "inCallMore": "Kwenye simu: {{names}} +{{count}}",
+    "full": "Simu imejaa",
+    "waiting": "Unasubiri msimamizi akuruhusu kuingia…",
+    "denied": "Msimamizi hakukuruhusu kuingia.",
+    "start": "Anzisha simu"
+  },
+  "lobby": {
+    "wants": "{{name}} anataka kujiunga",
+    "many": "Wanataka kujiunga: {{count}}",
+    "show": "Onyesha",
+    "hide": "Ficha",
+    "approve": "Idhinisha",
+    "deny": "Kataa",
+    "approveAll": "Idhinisha wote",
+    "denyAll": "Kataa wote"
+  },
+  "backups": {
+    "title": "Nakala rudufu kwenye folda",
+    "hint": "Nakala iliyosimbwa ya gumzo, anwani, vikundi na mipangilio yako, iliyohifadhiwa kwenye folda unayochagua. Akaunti yako pekee inaweza kuifungua: irejeshe unapoingia kwenye usakinishaji mpya.",
+    "noFolder": "Hakuna folda iliyochaguliwa",
+    "chooseFolder": "Chagua folda",
+    "iosFolder": "Huhifadhiwa kwenye programu ya Faili, katika folda ya Backups ya programu hii.",
+    "now": "Hifadhi nakala sasa",
+    "running": "Inahifadhi nakala… {{percent}}%",
+    "done": "Nakala imehifadhiwa: jumbe {{messages}}, faili za midia {{media}}.",
+    "last": "Nakala ya mwisho: {{date}} ({{size}})",
+    "never": "Bado hakuna nakala.",
+    "failed": "Nakala ya mwisho ilishindikana: {{error}}",
+    "auto": "Nakala za kiotomatiki",
+    "auto_off": "Zimezimwa",
+    "auto_daily": "Kila siku",
+    "auto_weekly": "Kila wiki",
+    "keep": "Nakala za kubaki",
+    "media": "Jumuisha picha na faili",
+    "mediaHint": "Nakala inakuwa kubwa zaidi. Jumbe zinazotoweka na za kuonwa mara moja hazihifadhiwi kamwe.",
+    "purge": "Futa kwa nenosiri la dharura",
+    "purgeHint": "Nenosiri la dharura pia hufuta nakala za akaunti hii kwenye folda.",
+    "temporary": "Hakuna nakala zinazofanywa hali ya muda ikiwa imewashwa.",
+    "restore": "Rejesha kutoka faili ya nakala",
+    "restoreHint": "Hurudisha gumzo kutoka nakala iliyofanywa na akaunti hii. Kilichopo hapa kinabaki, na kifaa hiki kinabaki na funguo zake za usalama.",
+    "restoreOffer": "Rejesha gumzo kutoka nakala?",
+    "restoreConfirm": "Rejesha nakala ya {{date}}?",
+    "restoring": "Inarejesha… {{percent}}%",
+    "restored": "Jumbe {{messages}} na faili za midia {{media}} zimerejeshwa.",
+    "skip": "Si sasa",
+    "errWrongAccount": "Nakala hii ni ya akaunti nyingine.",
+    "errCorrupt": "Faili ya nakala imeharibika au imebadilishwa. Hakuna kilichorejeshwa.",
+    "errNotBackup": "Hii si faili ya nakala rudufu.",
+    "errFolder": "Folda ya nakala haiwezi kutumika. Chagua nyingine."
   }
 }

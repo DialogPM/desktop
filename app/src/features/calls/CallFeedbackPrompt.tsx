@@ -1,8 +1,9 @@
 // "Rate the call quality": a small dialog shown now and then after a one-to-one call
 // (store/callFeedback.ts decides when). Stars, and for a low rating what went wrong; the answer
-// is sent without saying who the call was with.
+// is sent without saying who the call was with. The call's technical statistics
+// (lib/callStats.ts) go with it only when "Include technical call statistics" is ticked.
 
-import { Modal } from "@mantine/core";
+import { Checkbox, Modal } from "@mantine/core";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "../../components/Icon";
@@ -28,13 +29,15 @@ export function CallFeedbackPrompt() {
   useEffect(() => closeCallFeedback, []);
 
   if (!pending || inCall) return null;
-  return <Dialog video={pending.video} />;
+  return <Dialog video={pending.video} hasStats={pending.stats !== null} />;
 }
 
 // Mounted per question, so every question starts with nothing chosen.
-function Dialog({ video }: { video: boolean }) {
+function Dialog({ video, hasStats }: { video: boolean; hasStats: boolean }) {
   const { t } = useTranslation();
   const [stars, setStars] = useState(0);
+  // Off unless ticked: the statistics leave only with the person's choice.
+  const [withStats, setWithStats] = useState(false);
   const [issues, setIssues] = useState<CallIssue[]>([]);
   const low = stars >= 1 && stars <= ISSUES_MAX_STARS;
 
@@ -84,6 +87,15 @@ function Dialog({ video }: { video: boolean }) {
             </div>
           </div>
         )}
+        {hasStats && (
+          <Checkbox
+            className="call-fb-stats"
+            label={t("call.feedback.includeStats")}
+            description={t("call.feedback.includeStatsHint")}
+            checked={withStats}
+            onChange={(e) => setWithStats(e.currentTarget.checked)}
+          />
+        )}
         <p className="hint call-fb-privacy">{t("call.feedback.privacy")}</p>
         <div className="dialog-actions">
           <button type="button" className="btn btn-secondary" onClick={closeCallFeedback}>
@@ -93,7 +105,7 @@ function Dialog({ video }: { video: boolean }) {
             type="button"
             className="btn btn-primary"
             disabled={stars === 0}
-            onClick={() => sendCallFeedback(stars, low ? issues : [])}
+            onClick={() => sendCallFeedback(stars, low ? issues : [], withStats)}
           >
             {t("call.feedback.send")}
           </button>

@@ -29,7 +29,8 @@ import type { Conference, RecordingRule } from "../../lib/types";
 import { attempt, errorText, notifyOk, openConversation, reloadConversations } from "../../store/actions";
 import { setApp, useApp } from "../../store/app";
 import { useCall } from "../../store/calls";
-import { startGroupCall, useGroupCall } from "../../store/groupCalls";
+import { useGroupCall } from "../../store/groupCalls";
+import { openPreJoin } from "../calls/PreJoin";
 import { openRecordings } from "./Recordings";
 import "./conferences.css";
 
@@ -404,7 +405,7 @@ export function ConferenceBanner({ conversationId }: { conversationId: string })
             disabled={!startable || busy}
             title={startable ? undefined : status}
             data-testid="conference-start-audio"
-            onClick={() => void startGroupCall(conversationId, { video: false })}
+            onClick={() => openPreJoin(conversationId, { video: false })}
           >
             <Icon name="phone" size={16} />
             {t("conference.start")}
@@ -415,7 +416,7 @@ export function ConferenceBanner({ conversationId }: { conversationId: string })
             disabled={!startable || busy}
             aria-label={t("groupCall.startVideo")}
             title={t("groupCall.startVideo")}
-            onClick={() => void startGroupCall(conversationId, { video: true })}
+            onClick={() => openPreJoin(conversationId, { video: true })}
           >
             <Icon name="video" size={16} />
           </button>

@@ -1,5 +1,6 @@
 // "Rate the call quality": after a one-to-one call the app now and then asks how it was and
-// sends the answer to the server. Here: what can be answered and the rule for when to ask
+// sends the answer to the server; after a call that could not connect or dropped, it asks at
+// most once a day. Here: what can be answered and the rule for when to ask
 // (no state; store/callFeedback.ts keeps the count and opens the dialog).
 
 /** What can be ticked for a low rating; the server accepts exactly these. */
@@ -43,4 +44,14 @@ export function afterCall(state: AskState, now: number): { state: AskState; ask:
   const longAgo = state.askedAt === null || state.askedAt > now || now - state.askedAt >= ASK_EVERY_MS;
   const ask = state.askedAt === null || (calls >= ASK_EVERY_CALLS && longAgo);
   return ask ? { state: { calls: 0, askedAt: now }, ask } : { state: { calls, askedAt: state.askedAt }, ask };
+}
+
+/** After a call that could not connect or dropped, the question comes whatever the count of
+ *  calls, at most this often. */
+export const ASK_AFTER_TROUBLE_MS = 24 * 60 * 60 * 1000;
+
+/** A call that could not connect or dropped has ended at `now`; `askedAt` is when we last
+ *  asked after such a call (null: never). Whether to ask now. */
+export function askAfterTrouble(askedAt: number | null, now: number): boolean {
+  return askedAt === null || askedAt > now || now - askedAt >= ASK_AFTER_TROUBLE_MS;
 }

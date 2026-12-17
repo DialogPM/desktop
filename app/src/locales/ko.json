@@ -59,7 +59,8 @@
     "not_supported": "이 버전에서는 아직 사용할 수 없습니다.",
     "invalid": "입력한 내용을 확인하고 다시 시도하세요.",
     "keystore_unavailable": "비밀번호를 기억할 수 없습니다. 이 시스템에는 키를 안전하게 보관할 키 저장소 서비스가 없습니다. 아무것도 저장되지 않았습니다.",
-    "key_mismatch": "보안 키가 서버가 이 계정에 제공하는 키와 일치하지 않아 연락처를 추가하지 않았습니다. 상대방에게 본인의 코드를 직접 보여 달라고 요청하세요."
+    "key_mismatch": "보안 키가 서버가 이 계정에 제공하는 키와 일치하지 않아 연락처를 추가하지 않았습니다. 상대방에게 본인의 코드를 직접 보여 달라고 요청하세요.",
+    "call_link_ended": "이 통화 링크는 더 이상 작동하지 않습니다."
   },
   "connection": {
     "connecting": "연결 중…",
@@ -146,7 +147,11 @@
     "screenshotNoticesOn": "{{actor}}님이 스크린샷 알림을 켰습니다",
     "screenshotNoticesOnYou": "스크린샷 알림을 켰습니다",
     "screenshotNoticesOff": "{{actor}}님이 스크린샷 알림을 껐습니다",
-    "screenshotNoticesOffYou": "스크린샷 알림을 껐습니다"
+    "screenshotNoticesOffYou": "스크린샷 알림을 껐습니다",
+    "messagePinned": "{{actor}}님이 메시지를 고정했습니다",
+    "messagePinnedYou": "메시지를 고정했습니다",
+    "groupEnded": "{{actor}}님이 그룹을 종료했습니다",
+    "groupEndedYou": "그룹을 종료했습니다"
   },
   "disappearing": {
     "title": "사라지는 메시지",
@@ -317,7 +322,8 @@
       "unread": "읽지 않은 대화가 없습니다",
       "groups": "아직 참여 중인 그룹이 없습니다",
       "archived": "보관된 대화가 없습니다",
-      "requests": "메시지 요청이 없습니다"
+      "requests": "메시지 요청이 없습니다",
+      "folder": "이 폴더에 대화가 없습니다"
     }
   },
   "chat": {
@@ -396,7 +402,22 @@
       "left": "더 이상 멤버가 아니므로 이 그룹에 메시지를 보낼 수 없습니다.",
       "admins": "관리자만 이 그룹에 메시지를 보낼 수 있습니다."
     },
-    "searchIn": "대화에서 검색"
+    "searchIn": "대화에서 검색",
+    "exceptions": {
+      "title": "알림 예외",
+      "hint": "이 대화는 알림이 꺼져 있습니다. 다음 경우에는 알림을 받을 수 있습니다:",
+      "mentions": "@멘션 시 알림",
+      "replies": "내 메시지에 답장이 오면 알림",
+      "calls": "전화 시 벨소리 울림"
+    },
+    "incognito": {
+      "turnOn": "읽음 표시 없이 읽기",
+      "turnOff": "끄기",
+      "menuOff": "읽음 표시 없이 읽기 중지",
+      "peek": "미리 보기",
+      "banner": "읽음 표시 없이 읽는 중",
+      "bannerHint": "읽음 표시가 전송되지 않으며, 이 기능을 끄거나 답장하기 전까지 다른 기기에서도 대화가 읽지 않음으로 유지됩니다."
+    }
   },
   "composer": {
     "placeholder": "메시지 입력",
@@ -490,7 +511,15 @@
     "maskMasked": "익명화됨",
     "fxSection": "음성 효과",
     "fxTry": "내 목소리로 효과 들어 보기",
-    "fxTryHint": "5초간 녹음한 뒤 모든 효과를 들어 보세요. 샘플은 전송되거나 저장되지 않습니다. 음성 메시지를 녹음하거나 통화하는 중에 ✨로 효과를 선택하세요."
+    "fxTryHint": "5초간 녹음한 뒤 모든 효과를 들어 보세요. 샘플은 전송되거나 저장되지 않습니다. 음성 메시지를 녹음하거나 통화하는 중에 ✨로 효과를 선택하세요.",
+    "pauseRecording": "녹음 일시 정지",
+    "resumeRecording": "녹음 재개",
+    "paused": "일시 정지됨",
+    "review": "중지하고 듣기",
+    "discard": "녹음 삭제",
+    "draft": "녹음된 음성 메시지, 아직 보내지 않음",
+    "slideToLock": "위로 밀어서 고정",
+    "slideToCancel": "왼쪽으로 밀어서 취소"
   },
   "message": {
     "deleted": "삭제된 메시지입니다",
@@ -538,7 +567,16 @@
     "accountGone": "이 계정은 더 이상 존재하지 않습니다. 메시지를 전달할 수 없습니다.",
     "deletedByAdmin": "관리자가 삭제함 ({{name}})",
     "deletedByYouAsAdmin": "관리자로서 이 메시지를 삭제했습니다",
-    "adminDeleteHint": "관리자로서 다른 사람의 메시지를 모든 멤버에게서 삭제합니다. 이전 버전의 앱을 쓰는 멤버에게는 계속 보일 수 있습니다."
+    "adminDeleteHint": "관리자로서 다른 사람의 메시지를 모든 멤버에게서 삭제합니다. 이전 버전의 앱을 쓰는 멤버에게는 계속 보일 수 있습니다.",
+    "showSpoiler": "숨겨진 텍스트 보기",
+    "replyPrivately": "개인적으로 답장",
+    "privateReplyYours": "{{group}}에서 보낸 내 메시지에 대한 답장",
+    "privateReplyTo": "{{group}}의 메시지에 대한 개인 답장",
+    "backfillTitle": "서버에 더 이상 없음",
+    "backfillBody": "이 파일은 더 이상 서버에서 다운로드할 수 없습니다. 아직 파일이 있는 내 다른 기기가 종단 간 암호화로 다시 보낼 수 있습니다.",
+    "backfillAsk": "내 다른 기기에 요청",
+    "backfillRequested": "다른 기기에 요청했습니다…",
+    "backfillUnavailable": "다른 기기 중 이 파일을 가진 기기가 없습니다."
   },
   "lightbox": {
     "zoomIn": "확대",
@@ -680,7 +718,25 @@
       "title": "“{{name}}” 그룹을 나갈까요?",
       "body": "이 그룹의 메시지를 더 이상 받지 않습니다. 대화 기록은 이 기기에 남습니다.",
       "confirm": "그룹 나가기"
-    }
+    },
+    "label": {
+      "set": "라벨 설정",
+      "title": "멤버 라벨",
+      "hint": "이 그룹에서 이름 옆에 표시되는 이모지와 몇 단어입니다.",
+      "remove": "라벨 삭제"
+    },
+    "labelsAdminsOnly": "관리자만 라벨 설정",
+    "labelsAdminsOnlyHint": "그렇지 않으면 각 멤버가 자신의 라벨을 설정합니다.",
+    "end": {
+      "action": "그룹 종료",
+      "hint": "더 이상 아무도 메시지를 보낼 수 없습니다. 되돌릴 수 없습니다.",
+      "title": "이 그룹을 종료할까요?",
+      "body": "“{{group}}”에서 더 이상 아무도 메시지를 보낼 수 없고 초대 링크도 작동하지 않습니다. 멤버는 계속 읽고 삭제할 수 있습니다. 되돌릴 수 없습니다."
+    },
+    "removeDeleteMessages": "이 멤버의 메시지도 삭제",
+    "removeDeleteMessagesHint": "{{name}}님이 이 그룹에 보낸 모든 내용이 모두에게서 삭제됩니다.",
+    "endedBy": "{{name}}님이 이 그룹을 종료했습니다",
+    "endedByYou": "이 그룹을 종료했습니다"
   },
   "info": {
     "media": "미디어 및 문서",
@@ -1013,8 +1069,13 @@
       "title": "통화",
       "allow": "통화 허용",
       "allowHint": "그룹 통화를 포함한 음성 및 영상 통화입니다. 끄면 내 모든 기기에서 전화가 울리지 않으며, 발신자에게는 내가 통화를 받지 않는다고 표시됩니다.",
-      "relayOnly": "{{appName}} 서버를 통해서만 통화(내 IP 주소 숨김)",
-      "relayOnlyHint": "직접 연결 통화는 더 빠르지만 상대방 기기가 내 IP 주소를 알 수 있습니다. 중계 통화는 IP 주소를 숨기지만 품질이 약간 낮을 수 있습니다."
+      "relayOnly": "항상 릴레이로 통화 (모든 연락처)",
+      "relayOnlyHint": "직접 연결 통화는 더 빠르지만 상대방 기기가 내 IP 주소를 알 수 있습니다. 중계 통화는 IP 주소를 숨기지만 품질이 약간 낮을 수 있습니다.",
+      "lowData": "통화 시 데이터 절약",
+      "lowData_always": "항상",
+      "lowData_mobile": "모바일 데이터 사용 시",
+      "lowData_never": "사용 안 함",
+      "lowDataHint": "데이터를 절약하기 위해 통화 품질을 낮춥니다. '모바일 데이터 사용 시'는 휴대폰이 Wi-Fi에 연결되지 않았을 때만 절약하며, 이때 컴퓨터는 일반 품질을 사용합니다. 모든 기기에 적용됩니다."
     },
     "bots": {
       "title": "봇",
@@ -1132,7 +1193,8 @@
       "declinedByYou": "음성 통화를 거절했습니다",
       "busy": "통화 중",
       "failed": "통화를 연결할 수 없습니다",
-      "notAccepted": "통화를 받지 않음"
+      "notAccepted": "통화를 받지 않음",
+      "dropped": "통화 끊김 · {{duration}}"
     },
     "videoTitle": "영상 통화",
     "incomingVideo": "영상 통화 수신 중…",
@@ -1160,6 +1222,8 @@
     "shareScreen": "화면 공유",
     "stopSharing": "공유 중지",
     "askScreen": "화면 공유 요청",
+    "pip": "화면 속 화면",
+    "pipExit": "화면 속 화면 종료",
     "askedScreen": "{{name}} 님에게 화면 공유를 요청했습니다…",
     "screenRequest": "{{name}} 님이 내 화면을 보고 싶어 합니다",
     "screenRequestShare": "공유",
@@ -1173,7 +1237,8 @@
       "weak": "연결 상태 약함",
       "mine": "내 연결 상태가 약합니다. 목소리가 끊길 수 있습니다",
       "peer": "{{name}} 님의 연결 상태가 약한 것 같습니다",
-      "cameraStopped": "목소리가 또렷하게 유지되도록 카메라가 자동으로 꺼졌습니다(연결 상태 약함). 다시 켤 수 있습니다."
+      "cameraStopped": "목소리가 또렷하게 유지되도록 카메라가 자동으로 꺼졌습니다(연결 상태 약함). 다시 켤 수 있습니다.",
+      "videoReduced": "대역폭 부족 — 영상 화질을 낮췄습니다"
     },
     "feedback": {
       "title": "통화 품질을 평가해 주세요",
@@ -1192,7 +1257,57 @@
         "blurry": "화면이 흐렸어요",
         "dropped": "통화가 저절로 끊겼어요",
         "slow": "연결이 오래 걸렸어요"
-      }
+      },
+      "includeStats": "통화 기술 통계 포함",
+      "includeStatsHint": "연결 수치만 포함 (지연, 손실 패킷, 코덱). 이름, 전화번호, IP 주소는 없습니다."
+    },
+    "reactions": "반응",
+    "moreEmoji": "이모지 더 보기",
+    "devices": {
+      "button": "기기",
+      "microphone": "마이크",
+      "camera": "카메라",
+      "speaker": "스피커",
+      "default": "시스템 기본값",
+      "micN": "마이크 {{n}}",
+      "cameraN": "카메라 {{n}}",
+      "speakerN": "스피커 {{n}}",
+      "switchCamera": "카메라 전환",
+      "fallback": "선택한 기기를 사용할 수 없습니다. 기본 기기를 사용합니다.",
+      "micGone": "마이크 연결이 끊겼습니다. 기본 마이크를 사용합니다.",
+      "cameraGone": "카메라 연결이 끊겼습니다. 기본 카메라를 사용합니다.",
+      "speakerGone": "스피커 연결이 끊겼습니다. 기본 스피커를 사용합니다.",
+      "notConnected": "저장된 기기(연결되지 않음)",
+      "namesHint": "마이크나 카메라 접근을 허용하면 기기 이름이 표시됩니다. 예를 들어 아래에서 테스트해 보세요.",
+      "testMic": "마이크 테스트",
+      "stopTest": "테스트 중지",
+      "micLevel": "마이크 레벨",
+      "previewCamera": "카메라 미리보기",
+      "stopPreview": "미리보기 중지",
+      "testSpeaker": "테스트 소리 재생",
+      "speakerSystem": "통화는 시스템 사운드 설정에서 선택한 스피커를 사용합니다."
+    },
+    "reconnecting": "다시 연결하는 중…",
+    "switchedToMobile": "모바일 데이터로 전환됨",
+    "stats": {
+      "title": "통화 통계",
+      "none": "앱을 연 이후 이 기기에서 통화가 없습니다.",
+      "hint": "이 기기에서의 마지막 통화 기준. 메모리에만 보관되며 저장되지 않습니다.",
+      "duration": "통화 시간",
+      "rtt": "왕복 시간 (중앙값 / 90%)",
+      "jitter": "지터 (중앙값 / 90%)",
+      "loss": "패킷 손실 (중앙값 / 90%)",
+      "freezes": "영상 멈춤",
+      "relayed": "릴레이 경유",
+      "yes": "예",
+      "no": "아니요",
+      "codecs": "코덱",
+      "end": "종료 방식",
+      "end_local": "내가 끊음",
+      "end_remote": "상대방이 끊음",
+      "end_dropped": "연결 끊김",
+      "end_failed": "연결할 수 없음",
+      "videoAdapt": "영상 화질 낮춤"
     }
   },
   "kt": {
@@ -1391,18 +1506,20 @@
     "bold": "굵게",
     "italic": "기울임꼴",
     "strike": "취소선",
-    "mono": "고정폭"
+    "mono": "고정폭",
+    "spoiler": "스포일러"
   },
   "pin": {
     "action": "고정",
     "unpin": "고정 해제",
     "pinned": "고정됨",
     "title": "얼마 동안 고정할까요?",
-    "hint": "고정은 이 기기에만 유지됩니다. 대화당 최대 3개까지 가능하며, 하나 더 고정하면 가장 오래된 것이 대체됩니다.",
+    "hint": "이 채팅의 모든 사람이 고정된 메시지를 봅니다. 채팅마다 최대 3개까지 고정할 수 있으며, 하나를 더 고정하면 가장 오래된 메시지가 바뀝니다.",
     "confirm": "고정",
     "h24": "24시간",
     "d7": "7일",
     "d30": "30일",
+    "forever": "고정 해제할 때까지",
     "bar": "고정된 메시지",
     "barCount": "고정된 메시지 {{index}}/{{count}}"
   },
@@ -1412,7 +1529,7 @@
     "starred": "별표 표시됨",
     "title": "별표 표시한 메시지",
     "empty": "별표 표시한 메시지가 없습니다",
-    "emptyHint": "메시지에 별표를 표시하면 여기에서 찾을 수 있습니다. 별표는 이 기기에만 유지되며 7일 후 만료됩니다."
+    "emptyHint": "메시지에 별표를 하면 여기에서 찾을 수 있습니다. 별표는 비공개이며 내 기기에서만 보입니다."
   },
   "invite": {
     "publicTitle": "공개 그룹",
@@ -1501,6 +1618,36 @@
       "joined": "그룹 통화 · {{duration}}",
       "startedByYou": "그룹 통화를 시작했습니다",
       "missed": "{{actor}} 님이 그룹 통화를 시작했습니다"
+    },
+    "raiseHand": "손 들기",
+    "lowerHand": "손 내리기",
+    "handRaised": "{{name}}님이 손을 들었습니다",
+    "raisedHands": "손 든 사람 ({{count}})",
+    "lowerHandAsk": "말하고 있습니다. 손을 내릴까요?",
+    "layoutGrid": "그리드",
+    "layoutSpeaker": "발표자",
+    "pin": "고정",
+    "unpin": "고정 해제",
+    "askMute": "음소거 요청",
+    "mutedBy": "{{name}}님이 나를 음소거했습니다",
+    "removeFromCall": "통화에서 내보내기",
+    "removeConfirm": "{{name}}님을 이 통화에서 내보낼까요? 다시 참여할 수 없습니다.",
+    "removedBy": "{{name}}님이 나를 통화에서 내보냈습니다",
+    "removed": "{{name}}님이 통화에서 나갔습니다",
+    "removedBanner": "이 통화에서 내보내졌습니다",
+    "autoMuted": "통화 참여자가 많아 음소거 상태로 참여했습니다.",
+    "large": {
+      "start": "대규모 그룹 통화",
+      "badge": "대규모 통화",
+      "hint": "서버의 미디어 릴레이를 통해 최대 {{max}}명까지. 음성과 영상은 계속 종단 간 암호화됩니다. 릴레이는 키를 절대 갖지 않습니다.",
+      "unsupported": "대규모 통화입니다. 모든 오디오와 영상 프레임을 기기에서 암호화해야 하는데, 이 앱은 이 시스템에서 그렇게 할 수 없습니다. 휴대폰 앱이나 다른 컴퓨터에서 참여하거나 앱을 업데이트하세요.",
+      "outdated": "참여하려면 앱 업데이트가 필요합니다",
+      "connectFailed": "통화의 미디어 릴레이에 연결할 수 없습니다.",
+      "page": "{{page}} / {{pages}}",
+      "prevPage": "이전 페이지",
+      "nextPage": "다음 페이지",
+      "speakerView": "발표자 보기",
+      "gridView": "그리드 보기"
     }
   },
   "viewOnce": {
@@ -2287,5 +2434,234 @@
     "corrupt": "파일이 온전하게 도착하지 않아 삭제되었습니다. 다시 보내 달라고 요청하세요.",
     "speedLimit": "속도 제한",
     "speedNone": "제한 없음"
+  },
+  "noteToSelf": {
+    "title": "나에게 메모",
+    "hint": "나를 위한 메모, 파일, 음성 메시지를 모든 기기에서"
+  },
+  "scheduled": {
+    "sendLater": "나중에 보내기",
+    "inOneHour": "1시간 후",
+    "tonight": "오늘 밤 {{time}}",
+    "tomorrow": "내일 {{time}}",
+    "custom": "날짜와 시간 선택",
+    "schedule": "예약",
+    "bar": "예약 메시지 ({{count}})",
+    "title": "예약 메시지",
+    "deviceOnly": "이 기기에 암호화되어 보관되고, 앱이 열려 있는 동안 선택한 시간에 이 기기에서 전송됩니다. 그때 앱이 닫혀 있으면 앱을 여는 즉시 전송됩니다.",
+    "sendNow": "지금 보내기",
+    "sendsAt": "{{when}} 전송",
+    "failed": "전송 안 됨: {{error}}",
+    "attachments": "첨부 파일: {{count}}",
+    "pastTime": "미래의 시간을 선택하세요",
+    "scheduledFor": "{{when}}에 예약됨",
+    "editTitle": "예약 메시지 편집"
+  },
+  "folders": {
+    "title": "폴더",
+    "hint": "폴더는 대화 목록의 탭입니다. 최대 {{count}}개까지 만들 수 있으며 모든 기기에 유지됩니다.",
+    "new": "새 폴더",
+    "edit": "폴더 편집",
+    "delete": "폴더 삭제",
+    "addTo": "폴더에 추가",
+    "name": "이름",
+    "namePlaceholder": "예: 업무",
+    "emoji": "폴더 이모지",
+    "noEmoji": "이모지 없음",
+    "rules": "이 폴더의 대화",
+    "ruleDirect": "모든 개인 대화",
+    "ruleGroups": "모든 그룹",
+    "ruleUnread": "읽지 않은 대화만",
+    "ruleUnreadHint": "읽지 않은 메시지가 없는 대화는 숨겨집니다",
+    "ruleMuted": "알림 끈 대화 포함",
+    "included": "추가한 대화",
+    "excluded": "제외한 대화",
+    "addChats": "대화 추가",
+    "excludeChats": "대화 제외",
+    "includeTitle": "추가할 대화",
+    "excludeTitle": "제외할 대화",
+    "removeChat": "삭제",
+    "unknownChat": "이 기기에 없는 대화",
+    "noChats": "대화 없음",
+    "needName": "폴더 이름을 입력하세요.",
+    "needChats": "대화 유형을 켜거나 대화를 추가하세요.",
+    "limit": "폴더는 최대 {{count}}개까지 만들 수 있습니다.",
+    "moveUp": "위로 이동",
+    "moveDown": "아래로 이동",
+    "suggested": "추천 폴더",
+    "archivedHint": "보관된 대화입니다. 보관을 해제하면 다시 폴더에 표시됩니다.",
+    "preset": {
+      "unread": "읽지 않음",
+      "direct": "개인",
+      "groups": "그룹"
+    },
+    "presetHint": {
+      "unread": "읽지 않은 메시지가 있는 대화",
+      "direct": "1:1 대화",
+      "groups": "내 모든 그룹"
+    }
+  },
+  "calls": {
+    "title": "통화",
+    "all": "전체",
+    "missed": "부재중",
+    "incoming": "수신",
+    "outgoing": "발신",
+    "declined": "거절됨",
+    "empty": "아직 통화가 없습니다",
+    "emptyMissed": "부재중 통화가 없습니다",
+    "start": "통화 시작",
+    "search": "연락처 검색",
+    "inProgress": "진행 중",
+    "callBack": "다시 걸기",
+    "openChat": "채팅 열기",
+    "delete": "통화 기록에서 삭제",
+    "clear": "통화 기록 지우기",
+    "clearBody": "모든 통화가 이 목록과 채팅에서, 모든 기기에서 삭제됩니다.",
+    "missedFrom": "{{name}}님의 부재중 전화",
+    "missedVideoFrom": "{{name}}님의 부재중 영상 통화",
+    "missedCall": "부재중 전화"
+  },
+  "mediaSettings": {
+    "section": "미디어",
+    "quality": "보낼 때 사진 및 동영상 화질",
+    "standard": "표준",
+    "high": "고화질",
+    "qualityHint": "고화질은 더 선명하고 큰 사진을 보내며 전송 시간이 더 걸립니다. 위치 및 기타 사진 정보는 항상 삭제됩니다.",
+    "autoDownload": "자동 다운로드",
+    "autoHint": "메시지 요청의 내용은 자동으로 다운로드되지 않습니다.",
+    "photos": "사진",
+    "videos": "동영상",
+    "voice": "음성 메시지",
+    "files": "파일",
+    "wifi": "Wi-Fi 사용 시",
+    "cellular": "모바일 데이터 사용 시",
+    "hd": "HD",
+    "hdOn": "고화질: 켜짐",
+    "hdOff": "고화질: 꺼짐"
+  },
+  "notifProfiles": {
+    "title": "알림 프로필",
+    "hint": "프로필이 켜져 있는 동안에는 허용한 대화에서만 알림이 옵니다. 직접 켜거나 일정을 설정할 수 있습니다.",
+    "new": "새 프로필",
+    "edit": "프로필 편집",
+    "delete": "프로필 삭제",
+    "name": "이름",
+    "namePlaceholder": "업무, 수면…",
+    "emoji": "이모지",
+    "needName": "프로필 이름을 입력하세요.",
+    "limit": "프로필은 최대 {{count}}개까지 만들 수 있습니다.",
+    "allowed": "허용된 대화",
+    "allowedHint": "이 대화의 메시지와 전화는 계속 알림이 옵니다.",
+    "addAllowed": "대화 추가",
+    "callsEveryone": "모든 사람의 전화 허용",
+    "callsEveryoneHint": "누구에게서든 전화가 오면 울리고 메시지는 조용합니다.",
+    "mentions": "@멘션 알림",
+    "schedule": "일정",
+    "scheduleHint": "설정한 시간에 자동으로 켜기",
+    "start": "시작",
+    "end": "종료",
+    "overnight": "다음 날 종료됩니다.",
+    "noDays": "요일을 하나 이상 선택하세요.",
+    "everyDay": "매일",
+    "allDay": "하루 종일",
+    "on": "켬",
+    "off": "끔",
+    "turnOn": "켜기",
+    "turnOff": "끄기",
+    "turnOnTitle": "{{name}} 켜기",
+    "untilOff": "직접 끌 때까지",
+    "untilTime": "{{time}}까지",
+    "choice": {
+      "forever": "내가 끌 때까지",
+      "hour": "1시간 동안",
+      "schedule": "일정이 끝날 때까지"
+    }
+  },
+  "callLink": {
+    "section": "통화 링크",
+    "create": "통화 링크 만들기",
+    "newTitle": "새 통화 링크",
+    "name": "이름",
+    "namePlaceholder": "팀 통화",
+    "approval": "새 참가자 승인",
+    "approvalHint": "링크를 연 사람은 관리자가 들여보내 줄 때까지 기다립니다.",
+    "expiry": "링크 유효 기간",
+    "expiryChoice": {
+      "never": "종료일 없음",
+      "1h": "1시간 동안",
+      "1d": "1일 동안",
+      "7d": "7일 동안",
+      "30d": "30일 동안"
+    },
+    "expiresAt": "{{time}}까지 유효",
+    "expired": "만료됨",
+    "hint": "링크가 있는 사람은 누구나 지금이나 나중에 통화에 참여할 수 있습니다. 동시에 최대 {{max}}대 기기.",
+    "share": "링크 공유",
+    "settings": "통화 링크 설정",
+    "delete": "통화 링크 삭제",
+    "deleteBody": "링크가 모두에게 더 이상 작동하지 않으며 통화 링크가 목록에서 사라집니다.",
+    "leaveBody": "통화 링크가 목록에서 사라집니다. 링크로만 다시 돌아올 수 있습니다.",
+    "resetBody": "현재 링크가 더 이상 작동하지 않습니다. 거절한 사람도 새 링크로 다시 요청할 수 있습니다.",
+    "linkOff": "링크가 꺼져 있습니다",
+    "turnOn": "새 링크 만들기",
+    "notAdmin": "관리자만 링크를 보고 공유할 수 있습니다.",
+    "inCall": "통화 중: {{count}}",
+    "waitingCount": "입장 대기: {{count}}"
+  },
+  "preJoin": {
+    "title": "통화 참여",
+    "cameraOff": "카메라가 꺼져 있습니다",
+    "nobody": "아직 통화에 아무도 없습니다",
+    "inCall": "통화 중: {{names}}",
+    "inCallMore": "통화 중: {{names}} +{{count}}",
+    "full": "통화 인원이 가득 찼습니다",
+    "waiting": "관리자가 들여보내 주기를 기다리는 중…",
+    "denied": "관리자가 입장을 허락하지 않았습니다.",
+    "start": "통화 시작"
+  },
+  "lobby": {
+    "wants": "{{name}} 님이 참여하려고 합니다",
+    "many": "참여 요청: {{count}}",
+    "show": "보기",
+    "hide": "숨기기",
+    "approve": "승인",
+    "deny": "거절",
+    "approveAll": "모두 승인",
+    "denyAll": "모두 거절"
+  },
+  "backups": {
+    "title": "폴더에 백업",
+    "hint": "채팅, 연락처, 그룹, 설정의 암호화된 사본을 선택한 폴더에 저장합니다. 내 계정만 열 수 있으며, 새로 설치한 기기에 로그인할 때 복원할 수 있습니다.",
+    "noFolder": "선택한 폴더 없음",
+    "chooseFolder": "폴더 선택",
+    "iosFolder": "파일 앱의 이 앱 Backups 폴더에 저장됩니다.",
+    "now": "지금 백업",
+    "running": "백업 중… {{percent}}%",
+    "done": "백업 저장됨: 메시지 {{messages}}개, 미디어 파일 {{media}}개.",
+    "last": "마지막 백업: {{date}} ({{size}})",
+    "never": "아직 백업이 없습니다.",
+    "failed": "마지막 백업 실패: {{error}}",
+    "auto": "자동 백업",
+    "auto_off": "끔",
+    "auto_daily": "매일",
+    "auto_weekly": "매주",
+    "keep": "보관할 백업 수",
+    "media": "사진 및 파일 포함",
+    "mediaHint": "백업 크기가 커집니다. 사라지는 메시지와 한 번 보기 메시지는 백업되지 않습니다.",
+    "purge": "긴급 비밀번호로 삭제",
+    "purgeHint": "긴급 비밀번호를 입력하면 폴더에 있는 이 계정의 백업도 삭제됩니다.",
+    "temporary": "임시 모드가 켜져 있으면 백업하지 않습니다.",
+    "restore": "백업 파일에서 복원",
+    "restoreHint": "이 계정이 만든 백업에서 채팅을 되돌립니다. 이미 있는 내용은 유지되며 이 기기는 자체 보안 키를 유지합니다.",
+    "restoreOffer": "백업에서 채팅을 복원할까요?",
+    "restoreConfirm": "{{date}} 백업을 복원할까요?",
+    "restoring": "복원 중… {{percent}}%",
+    "restored": "메시지 {{messages}}개와 미디어 파일 {{media}}개를 복원했습니다.",
+    "skip": "나중에",
+    "errWrongAccount": "이 백업은 다른 계정의 것입니다.",
+    "errCorrupt": "백업 파일이 손상되었거나 변경되었습니다. 아무것도 복원되지 않았습니다.",
+    "errNotBackup": "백업 파일이 아닙니다.",
+    "errFolder": "백업 폴더를 사용할 수 없습니다. 다른 폴더를 선택하세요."
   }
 }

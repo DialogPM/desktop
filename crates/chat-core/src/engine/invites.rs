@@ -59,6 +59,9 @@ struct InviteBlob {
     /// The group is a scheduled conference (engine/conferences.rs).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     conference: Option<crate::content::ConferenceMeta>,
+    /// The group is a call link (engine/call_links.rs).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    call_link: Option<crate::content::CallLinkMeta>,
 }
 
 /// The requester introduces themselves to the admins (approval links).
@@ -90,6 +93,8 @@ pub struct InvitePreview {
     pub conversation_id: Option<String>,
     /// The link leads to a scheduled conference.
     pub conference: Option<super::conferences::ConferencePreview>,
+    /// The link leads to a call link (its call rather than a chat).
+    pub call_link: Option<super::call_links::CallLinkPreview>,
 }
 
 /// A public group found by its name ([`Inner::find_public_group`]).
@@ -196,6 +201,7 @@ impl Inner {
             avatar: self.current_group_avatar(gid, &key).await,
             group_key: (!approval).then(|| b64(key)),
             conference: g.conference.clone(),
+            call_link: self.call_link_meta(gid),
         };
         let sealed = crypto::aead_seal(&blob_key, &serde_json::to_vec(&blob)?, BLOB_AAD)?;
         let _: serde_json::Value = self
@@ -242,9 +248,13 @@ impl Inner {
                 Err(e) => return Err(e),
             },
             Some(name) => {
+                self.require_not_ended(&gid)?;
                 let mut g = self.group_row(&gid)?.ok_or_else(|| CoreError::not_found("group"))?;
                 if g.conference.is_some() {
                     return Err(CoreError::invalid("a conference cannot be made public"));
+                }
+                if self.is_call_link_group(&gid) {
+                    return Err(CoreError::invalid("a call link cannot be made public"));
                 }
                 if !g.invite_on || g.invite_secret.is_none() {
                     self.set_group_invite(SetInviteRequest { conversation_id: conv_id.to_string(), enabled: true, approval: None, reset: false }).await?;
@@ -284,7 +294,7 @@ impl Inner {
         let g = self.group_row(gid)?.ok_or_else(|| CoreError::not_found("group"))?;
         let key = self.group_key(gid)?;
         let avatar = self.current_group_avatar(gid, &key).await;
-        let md = crate::content::GroupMetadata { name: g.name, description: g.description, avatar, invite: secret.clone(), conference: g.conference };
+        let md = crate::content::GroupMetadata { name: g.name, description: g.description, avatar, invite: secret.clone(), conference: g.conference, call_link: self.call_link_meta(gid) };
         let _: serde_json::Value = self
             .session()?
             .api
@@ -314,6 +324,7 @@ impl Inner {
                 self.put_invite_secret(&gid, None).await?;
             }
         } else {
+            self.require_not_ended(&gid)?;
             let approval = req.approval.unwrap_or(if g.invite_on { g.invite_approval } else { false });
             let secret = match (&g.invite_secret, req.reset || !g.invite_on) {
                 (Some(s), false) => s.clone(),
@@ -337,6 +348,7 @@ impl Inner {
         let mut blob: InviteBlob = serde_json::from_slice(&plain)?;
         blob.name = crate::sanitize::clean_display_text(&blob.name, 100);
         blob.conference = blob.conference.as_ref().and_then(super::conferences::clean_meta);
+        blob.call_link = blob.call_link.as_ref().and_then(super::call_links::clean_meta);
         if Some(blob.group_id.as_str()) != res["group_id"].as_str() {
             return Err(invalid_link());
         }
@@ -350,8 +362,10 @@ impl Inner {
         let is_member = res["is_member"].as_bool().unwrap_or(false);
         let conversation_id = if is_member { self.conversation_id_for_group(&blob.group_id)? } else { None };
         let member_count = res["member_count"].as_i64().unwrap_or(0);
+        self.note_join_request_state(&blob.group_id, &res)?;
         Ok(InvitePreview {
             conference: blob.conference.as_ref().map(|c| super::conferences::preview_of(c, member_count, now_ms())),
+            call_link: blob.call_link.as_ref().map(|c| super::call_links::preview_of(c, now_ms())),
             group_id: blob.group_id,
             name: blob.name,
             description: blob.description,
@@ -376,6 +390,13 @@ impl Inner {
                 return Err(e);
             }
         }
+        // A call link, until it expires or is deleted (engine/call_links.rs).
+        if let (Some(c), false) = (&blob.call_link, found["is_member"].as_bool().unwrap_or(false)) {
+            if let Some(e) = super::call_links::refusal(c, now_ms()) {
+                return Err(e);
+            }
+        }
+        self.note_join_request_state(&blob.group_id, &found)?;
         let s = self.session()?;
         let intro = Intro { name: self.get_profile()?.name, profile_key: self.profile_key_b64()?, account_id: Some(self.me()?) };
         let intro = crypto::aead_seal(&blob_key, &serde_json::to_vec(&intro)?, INTRO_AAD)?;
@@ -391,6 +412,8 @@ impl Inner {
                 }
                 // The blob's name until the metadata can be read.
                 self.ensure_group_row(&gid)?;
+                // A call link is not listed among the chats from the first moment.
+                self.store_call_link_meta(&gid, blob.call_link.as_ref())?;
                 self.db.borrow().conn.execute(
                     "UPDATE groups SET name = ?2, description = ?3 WHERE group_id = ?1 AND name = ''",
                     params![gid, blob.name, blob.description],
@@ -415,6 +438,7 @@ impl Inner {
             }
             "requested" => {
                 self.db.borrow().kv_set_json(&format!("join_requested:{gid}"), &now_ms())?;
+                self.store_call_link_meta(&gid, blob.call_link.as_ref())?;
             }
             _ => {
                 self.sync_group(&gid, None).await?;
@@ -435,8 +459,24 @@ impl Inner {
             Err(e) if e.code == ErrorCode::NotFound => {}
             Err(e) => return Err(e),
         }
-        self.db.borrow().kv_delete(&format!("join_requested:{group_id}"))?;
+        self.forget_join_request(group_id)
+    }
+
+    /// What the server says of us when a link is looked up: neither in the group nor waiting to
+    /// be let in means a request of ours was turned down (nobody tells the one who asked).
+    fn note_join_request_state(&self, group_id: &str, lookup: &serde_json::Value) -> Result<()> {
+        let waiting = |k: &str| lookup[k].as_bool().unwrap_or(false);
+        if !waiting("is_member") && !waiting("requested") {
+            self.forget_join_request(group_id)?;
+        }
         Ok(())
+    }
+
+    /// We are no longer waiting to be let into the group: neither the request is remembered
+    /// nor the call link its link named when we asked (engine/call_links.rs).
+    fn forget_join_request(&self, group_id: &str) -> Result<()> {
+        self.db.borrow().kv_delete(&format!("join_requested:{group_id}"))?;
+        self.forget_requested_call_link(group_id)
     }
 
     /// Pending requests to join (admins), with the names the requesters gave.
@@ -490,6 +530,7 @@ impl Inner {
     pub async fn approve_join_request(&self, conv_id: &str, account_id: &str) -> Result<GroupInfo> {
         let gid = self.require_group_conv(conv_id)?;
         self.require_admin(&gid)?;
+        self.require_not_ended(&gid)?;
         let _: serde_json::Value =
             self.session()?.api.post(&format!("/v1/groups/{gid}/requests/{account_id}/approve"), &json!({})).await?;
         self.sync_group(&gid, None).await?;
@@ -497,7 +538,11 @@ impl Inner {
         self.attest_added(&gid, &new)?;
         let id = self.broadcast_group_control(&gid, GroupChange::MembersAdded { accounts: new.clone() }, &[])?;
         self.share_profile_key_in_group(&gid, Some(new.clone()))?;
+        self.send_labels_to(&gid, &new)?;
         self.insert_system_message(conv_id, "group_member_added", Some(self.me()?), new, None, Some(format!("grp-{id}")), now_ms())?;
+        // Let in from the lobby of a call in progress (a call link, engine/call_links.rs): they
+        // hear of the call now, so that they join it rather than start another.
+        self.announce_call_to(&gid, account_id).await;
         self.group_info(conv_id)
     }
 
@@ -505,6 +550,8 @@ impl Inner {
         let gid = self.require_group_conv(conv_id)?;
         self.require_admin(&gid)?;
         self.session()?.api.delete::<()>(&format!("/v1/groups/{gid}/requests/{account_id}"), None).await?;
+        // A call link lets them ask again with its next link (engine/call_links.rs).
+        self.note_call_link_denied(&gid, account_id)?;
         self.sync_group(&gid, None).await?;
         self.group_info(conv_id)
     }

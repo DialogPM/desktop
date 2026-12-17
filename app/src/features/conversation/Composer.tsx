@@ -12,7 +12,8 @@ import { collectMentions, filterCandidates, mentionQuery, picksFromMentions, wra
 import { disappearingLabel, kindLabel } from "../../lib/messageText";
 import { pickedFromFile, pickFiles, type PickedFile } from "../../lib/platform";
 import type { Conversation, Mention, OutgoingAttachment } from "../../lib/types";
-import { sendMessage, sendText } from "../../store/actions";
+import { scheduleMessage, sendMessage, sendText } from "../../store/actions";
+import { SendLaterDialog } from "./Scheduled";
 import { getApp, setComposing, useApp } from "../../store/app";
 import { memberName } from "../info/GroupInfoView";
 import { ImageAnnotator } from "./ImageAnnotator";
@@ -24,8 +25,8 @@ import { IconChartBar } from "@tabler/icons-react";
 import { imageAttachment, isImageFile, isVideoFile, rejectTooBig, releasePicked } from "./outgoingMedia";
 import { ShareContactsDialog } from "./ShareContactsDialog";
 import { QuoteBlock } from "./MessageBubble";
-import { useComposerImages, useSendMedia } from "./uiStore";
-import { VoiceRecorder } from "./VoiceRecorder";
+import { setVoiceDraft, useComposerImages, useSendMedia, useVoiceDrafts } from "./uiStore";
+import { VoiceDraftBar, VoiceRecorder } from "./VoiceRecorder";
 import { HandBackButton } from "../assistant/ConversationAssistant";
 import { sessionsOn } from "../sessions/sessionLogic";
 import { commandQuery, matchingCommands } from "../bots/botText";
@@ -52,10 +53,17 @@ export function Composer({ conv }: { conv: Conversation }) {
   const [text, setText] = useState(conv.draft ?? "");
   const [emojiOpen, setEmojiOpen] = useState(false);
   const [recording, setRecording] = useState(false);
+  // A voice message recorded and kept to listen to before sending (kept when the chat is left).
+  const voiceDraft = useVoiceDrafts((s) => s.byConv[conv.id]);
+  const voiceSending = useRef(false);
   const [locationOpen, setLocationOpen] = useState(false);
   const [contactsOpen, setContactsOpen] = useState(false);
   const [pollOpen, setPollOpen] = useState(false);
   const [onceOpen, setOnceOpen] = useState(false);
+  // "Send later" (features/conversation/Scheduled): right-click or long-press on Send.
+  const [laterOpen, setLaterOpen] = useState(false);
+  const longPress = useRef(0);
+  const longPressed = useRef(false);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const lastTyping = useRef(0);
   const typingTimer = useRef(0);
@@ -94,6 +102,9 @@ export function Composer({ conv }: { conv: Conversation }) {
   );
   const cmdCurrent = Math.min(cmdActive, Math.max(cmdItems.length - 1, 0));
   const replyTo = comp?.replyTo ?? null;
+  // "Send later" keeps only the id of the quoted message, which the core looks up in this
+  // chat: a private reply (quoting a message of a group) cannot be scheduled.
+  const canSchedule = !editing && !(replyTo && replyTo.conversation_id !== conv.id);
   // Sessions on and the current session is still empty: its first message becomes its title.
   const firstInSession = useApp((st) => sessionsOn(conv) && !!st.convMessages[conv.id]?.loaded && st.convMessages[conv.id].ids.length === 0);
   // Disappearing messages on: say so where the user types.
@@ -212,6 +223,59 @@ export function Composer({ conv }: { conv: Conversation }) {
     inputRef.current?.focus();
   };
 
+  /** Schedules what is in the composer (text and pasted images) instead of sending it now. */
+  const scheduleAt = async (sendAt: number) => {
+    setLaterOpen(false);
+    const value = text.trim();
+    const imgs = images;
+    if (editing || (!value && !imgs.length)) return;
+    if (imgs.length && rejectTooBig(imgs, t, locale)) return;
+    stopTyping();
+    window.clearTimeout(draftTimer.current);
+    const lead = text.length - text.trimStart().length;
+    const mentions = collectMentions(text, picks)
+      .map((m) => ({ ...m, start: m.start - lead }))
+      .filter((m) => m.start >= 0 && m.start + m.length <= value.length);
+    const attachments: OutgoingAttachment[] = [];
+    for (const f of imgs) attachments.push(await imageAttachment(f));
+    const s = await scheduleMessage({
+      conversation_id: conv.id,
+      text: value || undefined,
+      ...(value && mentions.length ? { mentions } : {}),
+      ...(attachments.length ? { attachments } : {}),
+      send_at: sendAt,
+    });
+    if (!s) return;
+    setText("");
+    setPicks([]);
+    if (imgs.length) {
+      useComposerImages.getState().clear(conv.id);
+      imgs.forEach(releasePicked);
+    }
+    void api.setDraft({ conversation_id: conv.id, draft: null }).catch(() => undefined);
+    inputRef.current?.focus();
+  };
+
+  const laterHandlers = !canSchedule
+    ? {}
+    : {
+        onContextMenu: (e: React.MouseEvent) => {
+          e.preventDefault();
+          setLaterOpen(true);
+        },
+        onPointerDown: (e: React.PointerEvent) => {
+          if (e.pointerType === "mouse") return;
+          longPressed.current = false;
+          window.clearTimeout(longPress.current);
+          longPress.current = window.setTimeout(() => {
+            longPressed.current = true;
+            setLaterOpen(true);
+          }, 500);
+        },
+        onPointerUp: () => window.clearTimeout(longPress.current),
+        onPointerLeave: () => window.clearTimeout(longPress.current),
+      };
+
   // One message with all the images, the text as caption (like SendMediaModal).
   const sendImages = async (files: PickedFile[], caption: string, mentions: Mention[]) => {
     let sent = false;
@@ -319,6 +383,8 @@ export function Composer({ conv }: { conv: Conversation }) {
                   kind: replyTo.kind,
                   text: replyTo.text ?? replyTo.location?.name ?? null,
                   thumbnail: replyTo.attachments[0]?.thumbnail ?? null,
+                  // Reply privately: the group the quoted message comes from.
+                  group_name: replyTo.conversation_id !== conv.id ? (getApp().conversations[replyTo.conversation_id]?.title ?? null) : null,
                 }}
               />
             )
@@ -328,7 +394,7 @@ export function Composer({ conv }: { conv: Conversation }) {
           </button>
         </div>
       )}
-      {images.length > 0 && !editing && !recording && (
+      {images.length > 0 && !editing && !recording && !voiceDraft && (
         <div className="composer-chips" role="list" aria-label={t("composer.pastedImages")}>
           {images.map((f, i) => (
             <div key={f.url} className="composer-chip" role="listitem">
@@ -345,8 +411,26 @@ export function Composer({ conv }: { conv: Conversation }) {
         </div>
       )}
       <div className="composer">
-        {recording ? (
+        {voiceDraft && !recording ? (
+          <VoiceDraftBar
+            draft={voiceDraft}
+            onDelete={() => setVoiceDraft(conv.id, null)}
+            onSend={(d) => {
+              // Kept until it is sent: a refused send (attempt() says why) does not lose the recording.
+              if (voiceSending.current) return;
+              voiceSending.current = true;
+              void sendMessage({ conversation_id: conv.id, attachments: [d.att], ...(d.viewOnce ? { view_once: true } : {}) })
+                .then((m) => {
+                  if (m && useVoiceDrafts.getState().byConv[conv.id]?.att === d.att) setVoiceDraft(conv.id, null);
+                })
+                .finally(() => {
+                  voiceSending.current = false;
+                });
+            }}
+          />
+        ) : recording ? (
           <VoiceRecorder
+            conversationId={conv.id}
             onCancel={() => setRecording(false)}
             onSend={(att, viewOnce) => {
               setRecording(false);
@@ -378,6 +462,11 @@ export function Composer({ conv }: { conv: Conversation }) {
                       { key: "poll", label: t("poll.create"), icon: <IconChartBar size={18} />, onClick: () => setPollOpen(true) },
                       { key: "viewOnce", label: t("viewOnce.text"), icon: <ViewOnceIcon size={18} />, onClick: () => setOnceOpen(true) },
                     ]),
+                // What is written (and the pasted images) goes at a chosen time (also by
+                // right-click or long-press on Send).
+                ...(canSchedule && (text.trim() || images.length)
+                  ? [{ key: "later", label: t("scheduled.sendLater"), icon: <Icon name="clock" size={18} />, onClick: () => setLaterOpen(true) }]
+                  : []),
               ]}
             />
             <div className="composer-field">
@@ -486,7 +575,7 @@ export function Composer({ conv }: { conv: Conversation }) {
                   const mod = e.ctrlKey || e.metaKey;
                   if (mod && !e.altKey) {
                     const k = e.key.toLowerCase();
-                    const mark = k === "b" && !e.shiftKey ? "*" : k === "i" && !e.shiftKey ? "_" : k === "x" && e.shiftKey ? "~" : k === "m" && e.shiftKey ? "`" : null;
+                    const mark = k === "b" && !e.shiftKey ? "*" : k === "i" && !e.shiftKey ? "_" : k === "x" && e.shiftKey ? "~" : k === "m" && e.shiftKey ? "`" : k === "p" && e.shiftKey ? "||" : null;
                     if (mark) {
                       e.preventDefault();
                       format(mark);
@@ -542,7 +631,19 @@ export function Composer({ conv }: { conv: Conversation }) {
             {conv.assistant_mode === "human" && !editing && <HandBackButton conversationId={conv.id} />}
             {text.trim() || editing || images.length ? (
               <Tooltip label={editing ? t("common.save") : t("composer.send")}>
-                <button type="button" className="composer-send" onClick={send} disabled={!text.trim() && (!!editing || !images.length)} aria-label={editing ? t("common.save") : t("composer.send")}>
+                <button
+                  type="button"
+                  className="composer-send"
+                  onClick={() => {
+                    // A long press opened "Send later": not a send as well.
+                    if (longPressed.current) longPressed.current = false;
+                    else send();
+                  }}
+                  {...laterHandlers}
+                  disabled={!text.trim() && (!!editing || !images.length)}
+                  aria-label={editing ? t("common.save") : t("composer.send")}
+                  aria-haspopup={editing ? undefined : "dialog"}
+                >
                   <Icon name={editing ? "check" : "send"} size={19} />
                 </button>
               </Tooltip>
@@ -556,6 +657,7 @@ export function Composer({ conv }: { conv: Conversation }) {
           </>
         )}
       </div>
+      {laterOpen && <SendLaterDialog onPick={(at) => void scheduleAt(at)} onClose={() => setLaterOpen(false)} />}
       {locationOpen && <LocationPicker conversationId={conv.id} onClose={() => setLocationOpen(false)} />}
       {contactsOpen && <ShareContactsDialog conversationId={conv.id} onClose={() => setContactsOpen(false)} />}
       {pollOpen && <CreatePollDialog conversationId={conv.id} onClose={() => setPollOpen(false)} />}

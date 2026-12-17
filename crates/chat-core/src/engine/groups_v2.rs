@@ -401,6 +401,7 @@ impl Inner {
         if let Some(m) = md.as_mut() {
             m.invite = None; // invite links are v1-only until stage 5
             m.conference = None; // and so are conferences
+            m.call_link = None; // and call links
         }
         self.apply_group_state(group_id, &dto, md, true).await
     }
@@ -438,7 +439,7 @@ impl Inner {
 
     pub(super) async fn set_attributes_v2(&self, group_id: &str, md: &GroupMetadata) -> Result<()> {
         let params = self.v2_params(group_id)?;
-        let md = GroupMetadata { invite: None, conference: None, ..md.clone() };
+        let md = GroupMetadata { invite: None, conference: None, call_link: None, ..md.clone() };
         self.v2_modify(group_id, vec![json!({ "type": "modify_attributes", "blob": seal_blob(&params, ATTRIBUTES_TAG, &md)? })]).await
     }
 
@@ -587,7 +588,7 @@ mod tests {
     #[test]
     fn blobs_roundtrip_and_are_typed() {
         let params = secret_params(&crate::crypto::random_bytes::<32>());
-        let md = GroupMetadata { name: "Team".into(), description: "d".into(), avatar: None, invite: None, conference: None };
+        let md = GroupMetadata { name: "Team".into(), description: "d".into(), avatar: None, invite: None, conference: None, call_link: None };
         let sealed = seal_blob(&params, ATTRIBUTES_TAG, &md).unwrap();
         let raw = unb64(&sealed).unwrap();
         assert!(!raw.windows(4).any(|w| w == b"Team"));

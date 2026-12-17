@@ -17,7 +17,13 @@ import type {
   OwnedBot,
   Prompt,
   CallSettings,
+  CallLogEntry,
   MediaRetention,
+  MediaSettings,
+  ChatFolder,
+  ChatFolders,
+  NotificationProfile,
+  NotificationProfiles,
   DefaultDisappearing,
   ConnectionState,
   Contact,
@@ -27,11 +33,13 @@ import type {
   Message,
   MessageStatus,
   ProfileCard,
+  ScheduledMessage,
   SystemEvent,
 } from "../types";
 import { buildDb, DEFAULT_SERVER, formatNumber, ME_ID, MY_NUMBER, newId, preview, type DirectoryEntry, type MockDb } from "./data";
 import { photo, WORDS } from "./media";
 import { discriminatorValid } from "../username";
+import { mergeMediaSettings } from "../mediaSettingsRules";
 import { createAssistantMock } from "./assistant";
 import { createSessionsMock } from "./sessions";
 
@@ -144,11 +152,30 @@ function account(): AccountInfo {
 }
 
 function mockCallSettings(): CallSettings {
-  const fallback: CallSettings = { allow_calls: true, relay_only: false };
+  const fallback: CallSettings = { allow_calls: true, relay_only: false, low_data: "mobile" };
   try {
     return { ...fallback, ...(JSON.parse(localStorage.getItem("mock.callSettings") ?? "{}") as Partial<CallSettings>) };
   } catch {
     return fallback;
+  }
+}
+
+const MOCK_MEDIA_SETTINGS: MediaSettings = {
+  high_quality: false,
+  auto_download: {
+    photos: { wifi: true, cellular: true },
+    videos: { wifi: false, cellular: false },
+    voice: { wifi: true, cellular: true },
+    files: { wifi: false, cellular: false },
+  },
+  metered: false,
+};
+
+function mockMediaSettings(): MediaSettings {
+  try {
+    return { ...MOCK_MEDIA_SETTINGS, ...(JSON.parse(localStorage.getItem("mock.mediaSettings") ?? "{}") as Partial<MediaSettings>) };
+  } catch {
+    return MOCK_MEDIA_SETTINGS;
   }
 }
 
@@ -164,6 +191,42 @@ function mockMediaRetention(): MediaRetention {
 }
 
 const MOCK_TIMER_OPTIONS = [0, 600, 3600, 3 * 3600, 6 * 3600, 12 * 3600, 86400, 7 * 86400, 90 * 86400];
+
+/** Notification profiles; the mock knows only the profile turned on by hand (no schedules). */
+function mockProfiles(): NotificationProfiles {
+  let profiles: NotificationProfile[] = [];
+  let manual: { id: string | null; until: number } = { id: null, until: 0 };
+  try {
+    profiles = JSON.parse(localStorage.getItem("mock.profiles") ?? "[]") as NotificationProfile[];
+    manual = JSON.parse(localStorage.getItem("mock.profileOn") ?? "null") ?? manual;
+  } catch {
+    /* none */
+  }
+  const on = manual.id && manual.until > Date.now() && profiles.some((p) => p.id === manual.id);
+  return { profiles, active: on ? { id: manual.id!, until: manual.until, manual: true } : null, schedule_ends: {}, max: 10 };
+}
+
+function mockChatFolders(): ChatFolders {
+  try {
+    const saved = localStorage.getItem("mock.chatFolders");
+    if (saved) return { folders: JSON.parse(saved) as ChatFolder[], max: 10, untouched: false };
+  } catch {
+    /* none */
+  }
+  // The starting folders of the core (engine/chat_folders.rs): Unread and Groups.
+  const preset = (id: string, p: string): ChatFolder => ({
+    id,
+    name: "",
+    preset: p,
+    direct: p === "unread",
+    groups: true,
+    unread_only: p === "unread",
+    muted: true,
+    include: [],
+    exclude: [],
+  });
+  return { folders: [preset("00000000-0000-4000-8000-0000000f0001", "unread"), preset("00000000-0000-4000-8000-0000000f0002", "groups")], max: 10, untouched: true };
+}
 
 function mockDefaultTimer(): DefaultDisappearing {
   const seconds = Number(localStorage.getItem("mock.defaultTimer") ?? 0);
@@ -863,6 +926,46 @@ function groupConv(id: string): { c: Conversation; g: GroupInfo } {
 }
 
 let mockGroupCall: GroupCallInfo | null = null;
+let mockCallsSeenAt = 0;
+
+/** Call entries of every chat, newest first, one row each (the mock does not group them). */
+function mockCallRows(): CallLogEntry[] {
+  const rows: CallLogEntry[] = [];
+  for (const msgs of data().messages.values()) {
+    for (const m of msgs) {
+      if (m.system?.type !== "call" && m.system?.type !== "group_call") continue;
+      let v: { status?: string; duration_ms?: number; video?: boolean; joined?: boolean } = {};
+      try {
+        v = JSON.parse(m.system.value ?? "{}");
+      } catch {
+        // Unreadable entry: an incoming call.
+      }
+      const c = data().conversations.get(m.conversation_id);
+      const mine = m.system.actor_name === "You";
+      const group = m.system.type === "group_call";
+      const direction: CallLogEntry["direction"] = mine
+        ? "outgoing"
+        : group
+          ? v.joined ? "incoming" : "missed"
+          : v.status === "answered" ? "incoming" : v.status === "declined" ? "declined" : "missed";
+      rows.push({
+        id: m.id,
+        message_ids: [m.id],
+        conversation_id: m.conversation_id,
+        group,
+        peer_account_id: c?.peer_account_id ?? null,
+        direction,
+        status: v.status ?? "",
+        video: !!v.video,
+        at: m.sent_at,
+        duration_ms: v.duration_ms ?? 0,
+        count: 1,
+        unseen: false,
+      });
+    }
+  }
+  return rows.sort((a, b) => b.at - a.at);
+}
 
 function emitGroup(c: Conversation, g: GroupInfo) {
   c.title = g.name;
@@ -990,6 +1093,32 @@ const mockGuard: { duress: string | null; failed: number; settings: GuardSetting
   failed: 0,
   settings: { max_attempts: 0, wipe: "hidden", options: [0, 3, 5, 10, 20], duress_all: false },
   hiddenClose: "bg60",
+};
+
+const mockScheduled = new Map<string, { s: ScheduledMessage; message: Omit<Parameters<Backend["scheduleMessage"]>[0], "send_at"> }>();
+const scheduledTimers = new Map<string, number>();
+
+function scheduledIn(conversationId: string): ScheduledMessage[] {
+  return [...mockScheduled.values()].map((e) => e.s).filter((s) => s.conversation_id === conversationId).sort((a, b) => a.send_at - b.send_at);
+}
+
+function armScheduled(id: string, fire: (id: string) => void) {
+  window.clearTimeout(scheduledTimers.get(id));
+  const e = mockScheduled.get(id);
+  if (!e) return;
+  scheduledTimers.set(id, window.setTimeout(() => fire(id), Math.min(Math.max(e.s.send_at - Date.now(), 0), 2_000_000_000)));
+}
+
+const mockBackup: import("../types").LocalBackupSettings = {
+  folder: null,
+  schedule: "off",
+  keep: 2,
+  include_media: true,
+  purge_on_emergency: false,
+  last_backup_at: null,
+  last_file: null,
+  last_size: null,
+  last_error: null,
 };
 
 export const mockBackend: Backend = {
@@ -1288,6 +1417,17 @@ export const mockBackend: Backend = {
     emit("call_settings_changed", v);
     return v;
   },
+  async getMediaSettings() {
+    await latency();
+    return mockMediaSettings();
+  },
+  async setMediaSettings(req) {
+    await latency();
+    const v = mergeMediaSettings(mockMediaSettings(), req);
+    localStorage.setItem("mock.mediaSettings", JSON.stringify(v));
+    emit("media_settings_changed", v);
+    return v;
+  },
   async getMediaRetention() {
     await latency();
     return mockMediaRetention();
@@ -1298,6 +1438,47 @@ export const mockBackend: Backend = {
     localStorage.setItem("mock.mediaRetention", String(days));
     const v = mockMediaRetention();
     emit("media_retention_changed", v);
+    return v;
+  },
+  async getNotificationProfiles() {
+    await latency();
+    return mockProfiles();
+  },
+  async setNotificationProfiles({ profiles }) {
+    await latency();
+    if (profiles.length > 10) throw new Error("invalid_input: too many profiles");
+    if (profiles.some((p) => !p.name.trim())) throw new Error("invalid_input: invalid profile name");
+    localStorage.setItem("mock.profiles", JSON.stringify(profiles.map((p) => ({ ...p, name: p.name.trim() }))));
+    const v = mockProfiles();
+    emit("notification_profiles_changed", v);
+    return v;
+  },
+  async setNotificationProfileActive({ profile_id, until }) {
+    await latency();
+    if (until === -1) throw new Error("invalid_input: the profile has no schedule");
+    localStorage.setItem("mock.profileOn", JSON.stringify({ id: profile_id, until: profile_id ? until : 0 }));
+    const v = mockProfiles();
+    emit("notification_profiles_changed", v);
+    return v;
+  },
+  async setReadIncognito({ conversation_id, on }) {
+    await latency();
+    const c = conv(conversation_id);
+    c.read_incognito = on;
+    refreshConversation(c);
+  },
+  async getChatFolders() {
+    await latency();
+    return mockChatFolders();
+  },
+  async setChatFolders({ folders }) {
+    await latency();
+    if (folders.length > 10) throw new Error("invalid_input: too many folders");
+    if (folders.some((f) => !f.name.trim() && !f.preset)) throw new Error("invalid_input: a folder needs a name");
+    if (folders.some((f) => !f.direct && !f.groups && f.include.length === 0)) throw new Error("invalid_input: a folder needs chats");
+    localStorage.setItem("mock.chatFolders", JSON.stringify(folders.map((f) => ({ ...f, name: f.name.trim() }))));
+    const v = mockChatFolders();
+    emit("chat_folders_changed", v);
     return v;
   },
   async getDefaultDisappearing() {
@@ -1911,6 +2092,70 @@ export const mockBackend: Backend = {
     emit("conversation_updated", clone(c));
     return clone(c);
   },
+  async openNoteToSelf() {
+    const c = await this.openDirectConversation({ account_id: ME_ID });
+    const stored = conv(c.id);
+    stored.note_to_self = true;
+    stored.title = "Note to Self";
+    stored.disappearing_seconds = 0;
+    refreshConversation(stored);
+    return clone(stored);
+  },
+  // Scheduled messages: kept in memory and sent by a timer (the core keeps them encrypted).
+  async scheduleMessage(req) {
+    await latency();
+    const c = conv(req.conversation_id);
+    if (req.send_at < Date.now() - 300_000) fail("invalid_input", "the scheduled time has passed");
+    if (!req.text?.trim() && !req.attachments?.length) fail("invalid_input", "empty message");
+    const { send_at, ...message } = req;
+    const s: ScheduledMessage = {
+      id: newId(),
+      conversation_id: c.id,
+      send_at,
+      text: req.text?.trim() || null,
+      mentions: req.mentions ?? [],
+      reply_to: req.reply_to ?? null,
+      attachments: (req.attachments ?? []).map((a) => ({ kind: a.kind, file_name: a.file_name, mime: a.mime, size: 1 })),
+      has_location: !!req.location,
+      contacts: req.contact_ids?.length ?? 0,
+      view_once: !!req.view_once,
+      error: null,
+      created_at: Date.now(),
+    };
+    mockScheduled.set(s.id, { s, message });
+    armScheduled(s.id, (id) => void this.sendScheduledNow({ id }));
+    c.scheduled_count = scheduledIn(c.id).length;
+    refreshConversation(c);
+    return clone(s);
+  },
+  async listScheduledMessages(req) {
+    return clone(scheduledIn(req.conversation_id));
+  },
+  async updateScheduledMessage(req) {
+    const e = mockScheduled.get(req.id) ?? fail("not_found", "scheduled message not found");
+    if (req.send_at !== undefined) e.s.send_at = req.send_at;
+    if (req.text !== undefined) e.s.text = req.text.trim() || null;
+    armScheduled(req.id, (id) => void this.sendScheduledNow({ id }));
+    return clone(e.s);
+  },
+  async sendScheduledNow(req) {
+    const e = mockScheduled.get(req.id) ?? fail("not_found", "scheduled message not found");
+    mockScheduled.delete(req.id);
+    window.clearTimeout(scheduledTimers.get(req.id));
+    const m = await this.sendMessage({ ...e.message, text: e.s.text ?? undefined });
+    const c = conv(e.s.conversation_id);
+    c.scheduled_count = scheduledIn(c.id).length;
+    refreshConversation(c);
+    return m;
+  },
+  async deleteScheduledMessage(req) {
+    const e = mockScheduled.get(req.id) ?? fail("not_found", "scheduled message not found");
+    mockScheduled.delete(req.id);
+    window.clearTimeout(scheduledTimers.get(req.id));
+    const c = conv(e.s.conversation_id);
+    c.scheduled_count = scheduledIn(c.id).length;
+    refreshConversation(c);
+  },
   async acceptConversation(req) {
     await latency();
     const c = conv(req.conversation_id);
@@ -2016,6 +2261,7 @@ export const mockBackend: Backend = {
     if (c.blocked) fail("forbidden", "You blocked this contact");
     const g = data().groups.get(c.id);
     if (c.left) fail("forbidden", "You are not a member of this group");
+    if (g?.ended) fail("forbidden", "This group was ended");
     if (g?.settings.only_admins_send && g.my_role !== "admin") fail("forbidden", "Only admins can send messages");
     const now = Date.now();
     const attachments: Attachment[] = (req.attachments ?? []).map((a) => ({
@@ -2211,7 +2457,8 @@ export const mockBackend: Backend = {
   async pinMessage(req) {
     await latency();
     const m = findMessage(req.message_id);
-    m.pinned_until = req.seconds ? Date.now() + req.seconds * 1000 : null;
+    // 0: until unpinned (crates/chat-core/src/engine/marks.rs FOREVER).
+    m.pinned_until = req.seconds == null ? null : req.seconds === 0 ? 253_402_300_799_000 : Date.now() + req.seconds * 1000;
     const pinned = list(m.conversation_id)
       .filter((x) => x.pinned_until && x.pinned_until > Date.now())
       .sort((a, b) => (b === m ? 1 : 0) - (a === m ? 1 : 0));
@@ -2243,6 +2490,7 @@ export const mockBackend: Backend = {
     if (c.bot) fail("invalid_input", "bots receive text messages only");
     const g = data().groups.get(c.id);
     if (c.left) fail("forbidden", "You are not a member of this group");
+    if (g?.ended) fail("forbidden", "This group was ended");
     if (g?.settings.only_admins_send && g.my_role !== "admin") fail("forbidden", "Only admins can send messages");
     const labels = req.options.map((o) => o.trim()).filter(Boolean);
     if (!req.question.trim() || labels.length < 2 || labels.length > 12) fail("invalid_input", "a poll needs a question and 2-12 options");
@@ -2387,6 +2635,7 @@ export const mockBackend: Backend = {
     }
   },
   async markRead(req) {
+    if (data().conversations.get(req.conversation_id)?.read_incognito) return;
     if (data().conversations.has(req.conversation_id)) sessionsMock.markRead(req.conversation_id);
     const c = data().conversations.get(req.conversation_id);
     if (c && c.unread_count > 0) {
@@ -2528,6 +2777,33 @@ export const mockBackend: Backend = {
     }
     return { media_exported: req.media?.length ?? 0, media_skipped: 0 };
   },
+  async requestAttachmentFromDevices() {
+    await latency();
+  },
+  async localBackupSettings() {
+    await latency();
+    return { ...mockBackup };
+  },
+  async localBackupSetSettings(req) {
+    await latency();
+    Object.assign(mockBackup, req, req.folder !== undefined ? { folder: req.folder || null } : {});
+    return { ...mockBackup };
+  },
+  async localBackupRun() {
+    await latency();
+    if (!mockBackup.folder) fail("invalid_input", "backup_no_folder");
+    const created_at = Date.now();
+    Object.assign(mockBackup, { last_backup_at: created_at, last_file: "dialog-backup-preview.dlgbackup", last_size: 1024, last_error: null });
+    return { path: "dialog-backup-preview.dlgbackup", file_name: "dialog-backup-preview.dlgbackup", size: 1024, created_at, messages: 0, media: 0 };
+  },
+  async localBackupInspect() {
+    await latency();
+    return { created_at: Date.now(), with_media: true };
+  },
+  async localBackupRestore() {
+    await latency();
+    return { records: 0, messages: 0, media: 0, media_skipped: 0 };
+  },
   async searchMessages(req) {
     await latency();
     const q = req.query.toLowerCase();
@@ -2657,8 +2933,49 @@ export const mockBackend: Backend = {
     const mem = g.members.find((m) => m.account_id === req.account_id) ?? fail("not_found", "Member not found");
     g.members = g.members.filter((m) => m !== mem);
     addMessage(systemMessage(c.id, { type: "group_member_removed", actor_name: "You", target_names: [mem.display_name], value: null }));
+    if (req.delete_messages) {
+      for (const m of list(c.id).filter((x) => x.sender_account_id === mem.account_id && !x.deleted && x.kind !== "system")) {
+        Object.assign(m, { deleted: true, text: null, attachments: [], deleted_by: "You" });
+        emitMessage(m);
+      }
+    }
     emitGroup(c, g);
     return clone(g);
+  },
+  async setMemberLabel(req) {
+    await latency();
+    const { c, g } = groupConv(req.conversation_id);
+    const mem = g.members.find((m) => m.account_id === req.account_id) ?? fail("not_found", "Member not found");
+    if (!mem.is_me) requireAdmin(g);
+    else if (g.settings.labels_admins_only) requireAdmin(g);
+    mem.label = req.label?.trim() ? req.label.trim() : null;
+    emitGroup(c, g);
+    return clone(g);
+  },
+  async setLabelsAdminsOnly(req) {
+    await latency();
+    const { c, g } = groupConv(req.conversation_id);
+    requireAdmin(g);
+    g.settings.labels_admins_only = req.admins_only;
+    emitGroup(c, g);
+    return clone(g);
+  },
+  async endGroup(req) {
+    await latency();
+    const { c, g } = groupConv(req.conversation_id);
+    requireAdmin(g);
+    g.ended = { by: ME_ID, by_name: "You", at: Date.now() };
+    g.invite_link = null;
+    g.public_name = null;
+    g.public_link = null;
+    addMessage(systemMessage(c.id, { type: "group_ended", actor_name: "You", target_names: [], value: null }));
+    emitGroup(c, g);
+    return clone(g);
+  },
+  async deleteEndedGroup(req) {
+    await latency();
+    await this.leaveGroup({ conversation_id: req.conversation_id });
+    await this.deleteConversation({ conversation_id: req.conversation_id });
   },
   async setGroupAdmin(req) {
     await latency();
@@ -2700,12 +3017,39 @@ export const mockBackend: Backend = {
         type: "call",
         actor_name: req.caller_account_id === ME_ID ? "You" : c.title,
         target_names: [],
-        value: JSON.stringify({ status: req.status, duration_ms: req.duration_ms }),
+        value: JSON.stringify({ status: req.status, duration_ms: req.duration_ms, video: !!req.video }),
       }),
     );
   },
   async getIceServers() {
     return { ice_servers: [], ttl: 0 };
+  },
+  // The call log, from the call entries of the chats (as the core does).
+  async callLog(req) {
+    await latency();
+    const rows = mockCallRows();
+    return rows
+      .filter((r) => req.filter !== "missed" || r.direction === "missed")
+      .map((r) => ({ ...r, unseen: r.direction === "missed" && r.at > mockCallsSeenAt }));
+  },
+  async callLogUnseen() {
+    return { unseen: mockCallRows().filter((r) => r.direction === "missed" && r.at > mockCallsSeenAt).length };
+  },
+  async callLogMarkSeen() {
+    mockCallsSeenAt = Date.now();
+    emit("call_log", { unseen: 0 });
+    return { unseen: 0 };
+  },
+  async callLogDelete(req) {
+    for (const [cid, msgs] of data().messages) {
+      for (const m of msgs) if (req.message_ids.includes(m.id)) emit("message_deleted", { conversation_id: cid, message_id: m.id });
+      data().messages.set(cid, msgs.filter((m) => !req.message_ids.includes(m.id)));
+    }
+    emit("call_log", { unseen: 0 });
+  },
+  async callLogClear() {
+    for (const [cid, msgs] of data().messages) data().messages.set(cid, msgs.filter((m) => m.system?.type !== "call" && m.system?.type !== "group_call"));
+    emit("call_log", { unseen: 0 });
   },
   // Direct file transfers need a real peer: the mock only keeps the entry.
   async fileTransferOffer(req) {
@@ -2786,6 +3130,9 @@ export const mockBackend: Backend = {
     await latency();
   },
   async groupCallHeartbeat() {},
+  async groupCallsActive() {
+    return mockGroupCall ? [clone(mockGroupCall)] : [];
+  },
   async groupCallState(req) {
     return mockGroupCall?.conversation_id === req.conversation_id ? clone(mockGroupCall) : null;
   },
@@ -2804,6 +3151,28 @@ export const mockBackend: Backend = {
   },
   async cancelConference() {
     return fail("forbidden", "Conferences are not available in the demo");
+  },
+  // Call links need a real server too.
+  async createCallLink() {
+    return fail("forbidden", "Call links are not available in the demo");
+  },
+  async listCallLinks() {
+    return [];
+  },
+  async getCallLink() {
+    return null;
+  },
+  async updateCallLink() {
+    return fail("forbidden", "Call links are not available in the demo");
+  },
+  async resetCallLink() {
+    return fail("forbidden", "Call links are not available in the demo");
+  },
+  async setCallLinkOn() {
+    return fail("forbidden", "Call links are not available in the demo");
+  },
+  async deleteCallLink() {
+    return fail("forbidden", "Call links are not available in the demo");
   },
   async recordingBegin() {
     return fail("forbidden", "Recording is not available in the demo");
@@ -2824,6 +3193,16 @@ export const mockBackend: Backend = {
   async recordingExport() {},
   async groupCallSignal() {
     await latency();
+  },
+  // The demo has no media server: its group calls are never large.
+  async groupCallSfu() {
+    return fail("not_found", "not in a large call");
+  },
+  async groupCallSfuJoin() {
+    return fail("not_found", "not in a large call");
+  },
+  async groupCallKeys() {
+    return [];
   },
 };
 

@@ -21,7 +21,7 @@ vi.mock("@mantine/notifications", () => ({ notifications: { show: vi.fn() } }));
 vi.mock("../lib/appearance", () => ({ getAppearance: () => ({ notifPreview: false }) }));
 vi.mock("../lib/platform", () => ({ showNotification: vi.fn(() => Promise.resolve()) }));
 vi.mock("../lib/sounds", () => ({ startRingtone: () => () => undefined, startRingback: () => () => undefined }));
-vi.mock("../lib/callSettings", () => ({ blockedByCallSettings: () => false, relayCandidate: () => true, relayOnly: () => false }));
+vi.mock("../lib/callSettings", () => ({ blockedByCallSettings: () => false, lowData: () => "mobile", relayCandidate: () => true, relayOnly: () => false, relayStrangers: () => false }));
 vi.mock("../lib/callChecks", () => ({ validSdp: () => true, cleanCandidate: () => null, MAX_REMOTE_ICE: 100 }));
 vi.mock("../lib/voiceFx", () => ({
   audioSenders: () => [],

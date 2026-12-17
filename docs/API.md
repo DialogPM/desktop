@@ -39,6 +39,7 @@ Conventions
   "phone_verification_enabled": true,
   "max_attachment_bytes": 104857600,
   "max_devices": 6,
+  "calls_relay_strangers": false,
   "kt_public_key": "base64 (32-byte Ed25519 key)",
   "client_versions": {
     "desktop": {"latest": "0.1.2", "min": "0.1.0"},
@@ -54,6 +55,18 @@ a key is absent when nothing is set. An app older than `latest` offers the updat
 user may postpone it), one older than `min` requires it. The server only announces numbers: the
 apps open their own built-in store or download link and ignore anything that is not a plain
 version.
+
+`calls_relay_strangers` (server-rs) is an admin setting, off by default: when `true`, the apps
+send every call with someone who is not in the user's contacts through the TURN relay only
+(`iceTransportPolicy: "relay"`, and no other candidate leaves the device), so that a stranger
+does not learn the user's IP address; it costs the relay's bandwidth. When `false` or absent
+(an older server) such calls connect like any other. The user's own "relay only" setting is
+separate and always applies. Apps read the value each time they connect.
+
+`sfu_enabled` (server-rs; not shown above, absent means `false`): large group calls go through
+the media server (§ calls, docs/SFU.md). `true` only when a media server is configured
+(`CHATAPP_SFU_URL`) and the admin setting `calls_large_enabled` is on; that setting is off by
+default, so group calls stay peer to peer until the operator turns it on.
 
 `kt_public_key` (server-rs) signs the key transparency tree heads (§19); clients pin it on first
 contact and refuse a change.
@@ -1194,7 +1207,18 @@ three new calls a minute from such a caller are dropped without a trace.
 
 `GET /v1/calls/ice` (auth) → `{ "ice_servers": [RTCIceServer...], "ttl": 43200 }`. TURN
 entries carry short-lived coturn REST credentials (see server/README.md). Empty when the
-server has no TURN/STUN configured.
+server has no TURN/STUN configured. A `turn:` URL configured without a transport is returned
+twice, `?transport=udp` then `?transport=tcp`; with `CHATAPP_TURN_TLS_PORT` every TURN host is
+also returned as `turns:<host>:<port>?transport=tcp` (networks that block UDP or let only HTTPS
+out). One credential covers all of them.
+
+`POST /v1/calls/sfu` (auth) `{ "room": "<32 lower-case hex>" }` → `{ "url": "https://sfu.example",
+"token": "v1.<room>.<expiry>.<nonce>.<mac>", "expires_at": <unix seconds> }`. An admission token
+for the media server of large group calls (docs/SFU.md), valid 10 minutes. The room is an opaque
+id the participants derive from a secret of the call that travels only in their end-to-end
+encrypted signaling; the server stores nothing and learns neither the group nor the call. 404
+when the server has no media server or large calls are turned off in the admin settings
+(`sfu_enabled: false` in `GET /v1/info`); 60 tokens an hour per device.
 
 `POST /v1/calls/feedback` (auth) `{ "stars": 1..5, "video": false, "issues": ["echo"], "version": "0.2.18" }`
 → 204. How a call was, as the person answered when the app asked (the apps ask after a 1:1
@@ -1208,9 +1232,19 @@ rating to the day's totals (table `daily_stats`: by audio or video, by the syste
 device that sent it, by version, by stars, and the issues ticked) and keeps nothing else:
 not the account, not the call, not who was in it. The request is authenticated only so
 that the totals cannot be filled from outside; 12 ratings an hour per device.
+After a call that could not connect or dropped, the apps ask at most once a day as well.
+
+`stats` (optional; only when the person ticked "Include technical call statistics") is a flat
+object measured by the app: `v` (1), `duration_s`, `rtt_p50` / `rtt_p90` (ms), `jitter_p50` /
+`jitter_p90` (ms), `loss_p50` / `loss_p90` (% of received audio packets), `freezes`, `freeze_s`,
+`relayed` (bool), `audio_codec` / `video_codec` (opus, red, pcmu, pcma, g722, vp8, vp9, h264,
+h265, av1), `end` (local, remote, dropped, failed), `samples`. Unknown fields, values out of
+range and unknown names are refused (400). Only ranges are counted, with the kind of call and
+the stars (`cs:<a|v><stars>:<what>:<range>` in `daily_stats`, see server-rs/src/metrics.rs).
 
 Client commands (core): `call_signal`, `record_call` (call history entry in the
-conversation, system event `call` with value `{"status", "duration_ms"}`), `get_ice_servers`,
+conversation, system event `call` with value `{"status", "duration_ms"}`, plus `"dropped": true`
+for an answered call whose connection was lost), `get_ice_servers`,
 `call_feedback`;
 event `call_signal`. An offer older than 60 s on arrival is recorded as a missed call instead
 of ringing.

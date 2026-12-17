@@ -55,8 +55,8 @@ pub(super) struct GroupRow {
     pub(super) description: String,
     avatar_path: Option<String>,
     avatar_id: Option<String>,
-    only_admins_send: bool,
-    only_admins_edit: bool,
+    pub(super) only_admins_send: bool,
+    pub(super) only_admins_edit: bool,
     disappearing_seconds: i64,
     hide_members: bool,
     member_names: String,
@@ -77,6 +77,14 @@ pub(super) struct GroupRow {
 impl GroupRow {
     pub(super) fn is_left(&self) -> bool {
         self.left
+    }
+
+    pub(super) fn join_requests_count(&self) -> i64 {
+        self.join_requests
+    }
+
+    pub(super) fn created_at_ms(&self) -> i64 {
+        self.created_at
     }
 
     pub(super) fn group_key_bytes(&self) -> Option<Vec<u8>> {
@@ -268,6 +276,8 @@ impl Inner {
         };
         if r.is_ok() {
             self.settle_first_contact(group_id)?;
+            // A call link first read from the metadata counts if an attested admin made it.
+            self.settle_call_link_read(group_id)?;
         }
         r
     }
@@ -371,6 +381,9 @@ impl Inner {
                 ],
             )?;
             self.note_conference_change(group_id, old.conference.as_ref(), conference.as_ref())?;
+            // Whether the group is a call link is not for whoever rewrites its metadata to say
+            // (engine/call_links.rs): an ordinary group stays one, a call link stays one.
+            self.note_call_link_read(group_id, md.call_link.as_ref(), old.name.is_empty(), dto.settings.only_admins_edit)?;
             match md.avatar {
                 Some(_) if !accepted => {}
                 Some(a) if old.avatar_id.as_deref() != Some(a.cdn_id.as_str()) || old.avatar_path.is_none() => {
@@ -559,6 +572,11 @@ impl Inner {
         } else {
             self.sync_group(&gid, Some(ctrl.revision)).await?;
         }
+        // A call link's new expiry or its deletion, read from the metadata by that sync, counts
+        // because one of its admins says the metadata changed (engine/call_links.rs).
+        if matches!(ctrl.change, GroupChange::DescriptionChanged) && (sender == me || may_rekey) {
+            self.confirm_call_link_change(&gid)?;
+        }
         if first_contact {
             is_member = self.is_attested_member(&gid, sender);
             self.release_held_sender_keys(&gid).await?;
@@ -589,6 +607,8 @@ impl Inner {
                     if let Some(snapshot) = self.outgoing_snapshot(&gid) {
                         self.send_group_control_to(&gid, GroupChange::Snapshot, &[sender.to_string()], Some(snapshot), None)?;
                     }
+                    // And the member labels (admins only, engine/group_admin.rs).
+                    self.send_labels_to(&gid, &[sender.to_string()])?;
                     // A call in progress (a conference people enter with the link while it
                     // runs): the newcomer hears of it now.
                     self.announce_call_to(&gid, sender).await;
@@ -758,6 +778,7 @@ impl Inner {
             avatar: avatar.as_ref().map(|(_, a)| a.clone()),
             invite: None,
             conference: None,
+            call_link: None,
         };
         let (gid, key) = if v2 {
             self.create_group_v2_on_server(&md, &settings, &members).await?
@@ -820,6 +841,9 @@ impl Inner {
         if g.conference.is_some() {
             return Err(CoreError::invalid("a conference cannot be copied"));
         }
+        if self.call_link_meta(&gid).is_some() {
+            return Err(CoreError::invalid("a call link cannot be copied"));
+        }
         let me = self.me()?;
         let admin = self.my_group_role(&gid)?.as_deref() == Some("admin");
         if g.hide_members && !admin {
@@ -858,6 +882,7 @@ impl Inner {
 
     pub async fn update_group(&self, req: UpdateGroupRequest) -> Result<GroupInfo> {
         let gid = self.require_group_conv(&req.conversation_id)?;
+        self.require_not_ended(&gid)?;
         let g = self.group_row(&gid)?.ok_or_else(|| CoreError::not_found("group"))?;
         let key = self.group_key(&gid)?;
         let api = self.session()?.api.clone();
@@ -900,6 +925,7 @@ impl Inner {
                 avatar: current_avatar,
                 invite: g.invite_secret.clone(),
                 conference: g.conference.clone(),
+                call_link: self.call_link_meta(&gid),
             };
             let mut change = None;
             if let Some(n) = &req.name {
@@ -975,6 +1001,7 @@ impl Inner {
     pub async fn add_group_members(&self, conv_id: &str, account_ids: Vec<String>) -> Result<GroupInfo> {
         let gid = self.require_group_conv(conv_id)?;
         self.require_admin(&gid)?;
+        self.require_not_ended(&gid)?;
         let existing: HashSet<String> = self.group_member_ids(&gid)?.into_iter().collect();
         let new: Vec<String> = account_ids.into_iter().filter(|a| !existing.contains(a)).collect();
         if new.is_empty() {
@@ -993,6 +1020,7 @@ impl Inner {
         self.attest_added(&gid, &new)?;
         let id = self.broadcast_group_control(&gid, GroupChange::MembersAdded { accounts: new.clone() }, &[])?;
         self.share_profile_key_in_group(&gid, Some(new.clone()))?;
+        self.send_labels_to(&gid, &new)?;
         self.insert_system_message(conv_id, "group_member_added", Some(self.me()?), new, None, Some(format!("grp-{id}")), now_ms())?;
         self.group_info(conv_id)
     }
@@ -1030,9 +1058,11 @@ impl Inner {
         // The removed member may know the invite link: it is replaced by a new one. A conference
         // keeps the link its creator handed out (the removed account is banned from joining
         // with it, and the creator can replace the link); its blob still gets the new key.
-        let new_secret = match (&g.conference, g.invite_on) {
-            (Some(_), true) => g.invite_secret.clone(),
-            (None, true) => Some(super::invites::new_invite_secret()),
+        // A call link likewise (engine/call_links.rs).
+        let keeps_link = g.conference.is_some() || self.call_link_meta(&gid).is_some();
+        let new_secret = match (keeps_link, g.invite_on) {
+            (true, true) => g.invite_secret.clone(),
+            (false, true) => Some(super::invites::new_invite_secret()),
             _ => None,
         };
         let md = GroupMetadata {
@@ -1041,6 +1071,7 @@ impl Inner {
             avatar,
             invite: new_secret.clone().or(g.invite_secret),
             conference: g.conference.clone(),
+            call_link: self.call_link_meta(&gid),
         };
         let _: serde_json::Value = api
             .put(
@@ -1146,9 +1177,12 @@ impl Inner {
                 is_me,
                 verified: is_me || self.is_attested_member(&gid, &m.account_id),
                 official: if is_me { self.get_profile()?.official } else { c.official },
+                label: self.member_label(&gid, &m.account_id),
             });
         }
         members.sort_by_key(|m| (!m.is_me, m.role != "admin", m.display_name.to_lowercase()));
+        let labels_admins_only = self.labels_admins_only(&gid);
+        let ended = self.group_end_info(conv_id, &gid);
         Ok(GroupInfo {
             conference: self.conference_of(conv_id, &gid),
             conversation_id: conv_id.to_string(),
@@ -1166,7 +1200,9 @@ impl Inner {
                 disappearing_seconds: g.disappearing_seconds,
                 hide_members: g.hide_members,
                 member_names: g.member_names,
+                labels_admins_only,
             },
+            ended,
             created_by: g.created_by,
             created_at: g.created_at,
             public_link: g.public_name.as_deref().and_then(|n| self.public_group_link(n)),

@@ -1,5 +1,5 @@
 import { modals } from "@mantine/modals";
-import { api } from "../../lib/api";
+import { api, parseError } from "../../lib/api";
 import { isFileDangerous } from "../../lib/fileSafety";
 import { pickSavePath } from "../../lib/platform";
 import type { Attachment, Message } from "../../lib/types";
@@ -19,7 +19,31 @@ export function downloadAttachment(m: Message, a: Attachment) {
     });
     return;
   }
-  void attempt(() => api.downloadAttachment({ message_id: m.id, attachment_id: a.id }));
+  void api.downloadAttachment({ message_id: m.id, attachment_id: a.id }).catch((e: unknown) => {
+    // Gone from the server (or older than this device): another device of ours may have it.
+    if (isGoneFromServer(e)) offerBackfill(m, a);
+    else void attempt(() => Promise.reject(e));
+  });
+}
+
+function isGoneFromServer(e: unknown): boolean {
+  const { code, message } = parseError(e);
+  return code === "not_found" || message.includes("no remote copy");
+}
+
+/** Asks our other devices for an attachment (engine/attachment_backfill.rs). */
+export function requestFromDevices(m: Message, a: Attachment) {
+  void attempt(() => api.requestAttachmentFromDevices({ message_id: m.id, attachment_id: a.id }));
+}
+
+function offerBackfill(m: Message, a: Attachment) {
+  const t = i18n.t.bind(i18n);
+  modals.openConfirmModal({
+    title: t("message.backfillTitle"),
+    children: t("message.backfillBody"),
+    labels: { confirm: t("message.backfillAsk"), cancel: t("common.cancel") },
+    onConfirm: () => requestFromDevices(m, a),
+  });
 }
 
 /** Programs, scripts and installers: asks before saving them (they can harm the computer). */

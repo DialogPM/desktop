@@ -59,7 +59,8 @@
     "not_supported": "Bu imkoniyat bu versiyada hali mavjud emas.",
     "invalid": "Kiritganingizni tekshirib, qayta urining.",
     "keystore_unavailable": "Parolni eslab qolib boʻlmaydi: bu tizimda kalitni xavfsiz saqlaydigan kalitlar ombori xizmati yoʻq. Hech narsa saqlanmadi.",
-    "key_mismatch": "Xavfsizlik kaliti server bu hisob uchun bergan kalitga mos kelmaydi, shuning uchun kontakt qoʻshilmadi. Odamdan oʻz kodini sizga yuzma-yuz koʻrsatishini soʻrang."
+    "key_mismatch": "Xavfsizlik kaliti server bu hisob uchun bergan kalitga mos kelmaydi, shuning uchun kontakt qoʻshilmadi. Odamdan oʻz kodini sizga yuzma-yuz koʻrsatishini soʻrang.",
+    "call_link_ended": "Bu qo‘ng‘iroq havolasi endi ishlamaydi."
   },
   "connection": {
     "connecting": "Ulanmoqda…",
@@ -148,7 +149,11 @@
     "screenshotNoticesOn": "{{actor}} skrinshot haqida xabarnomalarni yoqdi",
     "screenshotNoticesOnYou": "Siz skrinshot haqida xabarnomalarni yoqdingiz",
     "screenshotNoticesOff": "{{actor}} skrinshot haqida xabarnomalarni oʻchirdi",
-    "screenshotNoticesOffYou": "Siz skrinshot haqida xabarnomalarni oʻchirdingiz"
+    "screenshotNoticesOffYou": "Siz skrinshot haqida xabarnomalarni oʻchirdingiz",
+    "messagePinned": "{{actor}} xabarni qadadi",
+    "messagePinnedYou": "Siz xabarni qadadingiz",
+    "groupEnded": "{{actor}} guruhni yakunladi",
+    "groupEndedYou": "Siz guruhni yakunladingiz"
   },
   "disappearing": {
     "title": "Yoʻqoladigan xabarlar",
@@ -320,7 +325,8 @@
       "unread": "Oʻqilmagan chatlar yoʻq",
       "groups": "Siz hali hech qaysi guruhda emassiz",
       "archived": "Arxivlangan chatlar yoʻq",
-      "requests": "Xabar soʻrovlari yoʻq"
+      "requests": "Xabar soʻrovlari yoʻq",
+      "folder": "Bu jildda chatlar yoʻq"
     }
   },
   "chat": {
@@ -399,7 +405,22 @@
       "left": "Bu guruhga xabar yubora olmaysiz, chunki endi uning aʼzosi emassiz.",
       "admins": "Bu guruhga faqat adminlar xabar yubora oladi."
     },
-    "searchIn": "Chatda qidirish"
+    "searchIn": "Chatda qidirish",
+    "exceptions": {
+      "title": "Bildirishnoma istisnolari",
+      "hint": "Bu chat ovozsiz qilingan. Quyidagilar uchun baribir bildirishnoma olishingiz mumkin:",
+      "mentions": "@eslatmalar uchun menga bildirishnoma yuborish",
+      "replies": "Xabarlarimga javoblar uchun bildirishnoma yuborish",
+      "calls": "Qoʻngʻiroqlarda jiringlash"
+    },
+    "incognito": {
+      "turnOn": "Oʻqilgan belgisisiz oʻqish",
+      "turnOff": "Oʻchirish",
+      "menuOff": "Oʻqilgan belgisisiz oʻqishni toʻxtatish",
+      "peek": "Qarab chiqish",
+      "banner": "Oʻqilgan belgisisiz oʻqilmoqda",
+      "bannerHint": "Oʻqilgan belgilari yuborilmaydi va siz buni oʻchirmaguningizcha yoki javob bermaguningizcha chat boshqa qurilmalaringizda oʻqilmagan boʻlib qoladi."
+    }
   },
   "composer": {
     "placeholder": "Xabar yozing",
@@ -493,7 +514,15 @@
     "maskMasked": "Anonim",
     "fxSection": "Ovoz effektlari",
     "fxTry": "Effektlarni oʻz ovozingizda tinglang",
-    "fxTryHint": "5 soniya yozib oling, soʻng har bir effektni tinglang. Namuna yuborilmaydi va saqlanmaydi. Ovozli xabar yozayotganda yoki qoʻngʻiroq paytida effektlarni ✨ orqali tanlang."
+    "fxTryHint": "5 soniya yozib oling, soʻng har bir effektni tinglang. Namuna yuborilmaydi va saqlanmaydi. Ovozli xabar yozayotganda yoki qoʻngʻiroq paytida effektlarni ✨ orqali tanlang.",
+    "pauseRecording": "Yozishni pauza qilish",
+    "resumeRecording": "Yozishni davom ettirish",
+    "paused": "Pauzada",
+    "review": "To‘xtatib tinglash",
+    "discard": "Yozuvni o‘chirish",
+    "draft": "Yozib olingan ovozli xabar, hali yuborilmagan",
+    "slideToLock": "Qulflash uchun yuqoriga suring",
+    "slideToCancel": "Bekor qilish uchun chapga suring"
   },
   "message": {
     "deleted": "Bu xabar oʻchirildi",
@@ -545,7 +574,16 @@
     "accountGone": "Bu hisob endi mavjud emas. Xabarni yetkazib boʻlmaydi.",
     "deletedByAdmin": "Admin tomonidan oʻchirildi ({{name}})",
     "deletedByYouAsAdmin": "Siz bu xabarni admin sifatida oʻchirdingiz",
-    "adminDeleteHint": "Admin sifatida boshqalarning xabarlarini barcha aʼzolar uchun oʻchirasiz. Ilovaning eski versiyasidagi aʼzolar ularni hali ham koʻrishi mumkin."
+    "adminDeleteHint": "Admin sifatida boshqalarning xabarlarini barcha aʼzolar uchun oʻchirasiz. Ilovaning eski versiyasidagi aʼzolar ularni hali ham koʻrishi mumkin.",
+    "showSpoiler": "Yashirin matnni ko‘rsatish",
+    "replyPrivately": "Shaxsan javob berish",
+    "privateReplyYours": "{{group}} guruhidagi xabaringizga javob",
+    "privateReplyTo": "{{group}} guruhidagi xabarga shaxsiy javob",
+    "backfillTitle": "Endi serverda yo‘q",
+    "backfillBody": "Bu faylni endi serverdan yuklab bo‘lmaydi. Uni hali saqlayotgan boshqa qurilmangiz uni oxiridan oxirigacha shifrlangan holda qayta yuborishi mumkin.",
+    "backfillAsk": "Boshqa qurilmalarimdan so‘rash",
+    "backfillRequested": "Boshqa qurilmalaringizdan so‘raldi…",
+    "backfillUnavailable": "Boshqa qurilmalaringizning hech birida bu fayl yo‘q."
   },
   "lightbox": {
     "zoomIn": "Kattalashtirish",
@@ -691,7 +729,25 @@
       "title": "“{{name}}” tark etilsinmi?",
       "body": "Siz endi bu guruhdan xabar olmaysiz. Chat tarixi shu qurilmada qoladi.",
       "confirm": "Guruhni tark etish"
-    }
+    },
+    "label": {
+      "set": "Yorliq qo‘yish",
+      "title": "A’zo yorlig‘i",
+      "hint": "Bu guruhda ism yonida ko‘rinadigan emoji va bir necha so‘z.",
+      "remove": "Yorliqni olib tashlash"
+    },
+    "labelsAdminsOnly": "Yorliqlarni faqat adminlar qo‘yadi",
+    "labelsAdminsOnlyHint": "Aks holda har bir a’zo o‘z yorlig‘ini o‘zi qo‘yadi.",
+    "end": {
+      "action": "Guruhni yakunlash",
+      "hint": "Endi hech kim xabar yubora olmaydi. Buni bekor qilib bo‘lmaydi.",
+      "title": "Bu guruh yakunlansinmi?",
+      "body": "“{{group}}” guruhida endi hech kim xabar yubora olmaydi va taklif havolasi ishlamaydi. A’zolar uni o‘qishi va o‘chirishi mumkin. Buni bekor qilib bo‘lmaydi."
+    },
+    "removeDeleteMessages": "Uning xabarlarini ham o‘chirish",
+    "removeDeleteMessagesHint": "{{name}} bu guruhga yuborgan hamma narsa hamma uchun o‘chiriladi.",
+    "endedBy": "Bu guruhni {{name}} yakunladi",
+    "endedByYou": "Siz bu guruhni yakunladingiz"
   },
   "info": {
     "media": "Media va hujjatlar",
@@ -1028,8 +1084,13 @@
       "title": "Qoʻngʻiroqlar",
       "allow": "Qoʻngʻiroqlarga ruxsat berish",
       "allowHint": "Ovozli va video qoʻngʻiroqlar, jumladan guruh qoʻngʻiroqlari. Oʻchiq boʻlganda qoʻngʻiroqlar hech bir qurilmangizda jiringlamaydi va qoʻngʻiroq qiluvchilar siz qoʻngʻiroq qabul qilmasligingizni koʻradi.",
-      "relayOnly": "Qoʻngʻiroqlar faqat {{appName}} serveri orqali (IP manzilingizni yashiradi)",
-      "relayOnlyHint": "Toʻgʻridan-toʻgʻri qoʻngʻiroqlar tezroq, lekin suhbatdoshingiz qurilmasi IP manzilingizni bilib olishi mumkin. Server orqali qoʻngʻiroqlar uni yashiradi, ammo sifati biroz pastroq boʻlishi mumkin."
+      "relayOnly": "Qo'ng'iroqlarni doim reley orqali o'tkazish (barcha kontaktlar)",
+      "relayOnlyHint": "Toʻgʻridan-toʻgʻri qoʻngʻiroqlar tezroq, lekin suhbatdoshingiz qurilmasi IP manzilingizni bilib olishi mumkin. Server orqali qoʻngʻiroqlar uni yashiradi, ammo sifati biroz pastroq boʻlishi mumkin.",
+      "lowData": "Qo‘ng‘iroqlarda kamroq trafik ishlatish",
+      "lowData_always": "Doim",
+      "lowData_mobile": "Mobil internetda",
+      "lowData_never": "Hech qachon",
+      "lowDataHint": "Trafikni tejash uchun qo‘ng‘iroq sifatini pasaytiradi. “Mobil internetda” faqat telefon Wi-Fi’da bo‘lmaganda tejaydi; bunda kompyuterlar oddiy sifatdan foydalanadi. Barcha qurilmalaringizda amal qiladi."
     },
     "bots": {
       "title": "Botlar",
@@ -1147,7 +1208,8 @@
       "declinedByYou": "Siz ovozli qoʻngʻiroqni rad etdingiz",
       "busy": "Band",
       "failed": "Qoʻngʻiroq ulanmadi",
-      "notAccepted": "Qoʻngʻiroqlar qabul qilinmaydi"
+      "notAccepted": "Qoʻngʻiroqlar qabul qilinmaydi",
+      "dropped": "Qo'ng'iroq uzildi · {{duration}}"
     },
     "videoTitle": "Video qoʻngʻiroq",
     "incomingVideo": "Kiruvchi video qoʻngʻiroq…",
@@ -1175,6 +1237,8 @@
     "shareScreen": "Ekranni ulashish",
     "stopSharing": "Ulashishni toʻxtatish",
     "askScreen": "Ekranni soʻrash",
+    "pip": "Rasm ichida rasm",
+    "pipExit": "Rasm ichida rasmdan chiqish",
     "askedScreen": "{{name}}dan ekranini ulashish soʻraldi…",
     "screenRequest": "{{name}} ekraningizni koʻrishni soʻramoqda",
     "screenRequestShare": "Ulashish",
@@ -1188,7 +1252,8 @@
       "weak": "Aloqa zaif",
       "mine": "Aloqangiz zaif: ovozingiz uzilib qolishi mumkin",
       "peer": "{{name}}ning aloqasi zaif koʻrinadi",
-      "cameraStopped": "Ovoz aniq qolishi uchun kamerangiz avtomatik toʻxtatildi (aloqa zaif). Uni qayta yoqishingiz mumkin."
+      "cameraStopped": "Ovoz aniq qolishi uchun kamerangiz avtomatik toʻxtatildi (aloqa zaif). Uni qayta yoqishingiz mumkin.",
+      "videoReduced": "Tarmoq tezligi past — video sifati pasaytirildi"
     },
     "feedback": {
       "title": "Qoʻngʻiroq sifatini baholang",
@@ -1207,7 +1272,57 @@
         "blurry": "Tasvir noaniq edi",
         "dropped": "Qoʻngʻiroq oʻz-oʻzidan tugadi",
         "slow": "Sekin ulandi"
-      }
+      },
+      "includeStats": "Qo'ng'iroqning texnik statistikasini qo'shish",
+      "includeStatsHint": "Faqat ulanish ko'rsatkichlari (kechikish, yo'qolgan paketlar, kodek). Ism, telefon raqami yoki IP manzil yo'q."
+    },
+    "reactions": "Reaksiyalar",
+    "moreEmoji": "Ko‘proq emoji",
+    "devices": {
+      "button": "Qurilmalar",
+      "microphone": "Mikrofon",
+      "camera": "Kamera",
+      "speaker": "Karnay",
+      "default": "Tizim standarti",
+      "micN": "Mikrofon {{n}}",
+      "cameraN": "Kamera {{n}}",
+      "speakerN": "Karnay {{n}}",
+      "switchCamera": "Kamerani almashtirish",
+      "fallback": "Tanlangan qurilma mavjud emas. Standart qurilma ishlatilmoqda.",
+      "micGone": "Mikrofon uzildi. Standart mikrofon ishlatilmoqda.",
+      "cameraGone": "Kamera uzildi. Standart kamera ishlatilmoqda.",
+      "speakerGone": "Karnay uzildi. Standart karnay ishlatilmoqda.",
+      "notConnected": "Saqlangan qurilma (ulanmagan)",
+      "namesHint": "Qurilma nomlari mikrofon yoki kameraga ruxsat berganingizda chiqadi, masalan, ularni quyida sinab ko‘rganda.",
+      "testMic": "Mikrofonni sinash",
+      "stopTest": "Sinovni to‘xtatish",
+      "micLevel": "Mikrofon darajasi",
+      "previewCamera": "Kamerani oldindan ko‘rish",
+      "stopPreview": "Oldindan ko‘rishni to‘xtatish",
+      "testSpeaker": "Sinov ovozini ijro etish",
+      "speakerSystem": "Qo‘ng‘iroqlar tizim ovoz sozlamalarida tanlangan karnaydan foydalanadi."
+    },
+    "reconnecting": "Qayta ulanmoqda…",
+    "switchedToMobile": "Mobil internetga o'tildi",
+    "stats": {
+      "title": "Qo'ng'iroq statistikasi",
+      "none": "Ilova ochilgandan beri bu qurilmada qo'ng'iroq bo'lmagan.",
+      "hint": "Bu qurilmadagi oxirgi qo'ng'irog'ingizdan. Faqat xotirada saqlanadi, hech qachon yozib qo'yilmaydi.",
+      "duration": "Davomiyligi",
+      "rtt": "Borish-qaytish vaqti (mediana / 90%)",
+      "jitter": "Jitter (mediana / 90%)",
+      "loss": "Paket yo'qotilishi (mediana / 90%)",
+      "freezes": "Video qotishlari",
+      "relayed": "Reley orqali",
+      "yes": "Ha",
+      "no": "Yo'q",
+      "codecs": "Kodeklar",
+      "end": "Qanday tugadi",
+      "end_local": "Siz tugatdingiz",
+      "end_remote": "Suhbatdosh tugatdi",
+      "end_dropped": "Ulanish uzildi",
+      "end_failed": "Ulanib bo'lmadi",
+      "videoAdapt": "Video sifati pasaytirildi"
     }
   },
   "kt": {
@@ -1406,18 +1521,20 @@
     "bold": "Qalin",
     "italic": "Kursiv",
     "strike": "Ustidan chizilgan",
-    "mono": "Monoshrift"
+    "mono": "Monoshrift",
+    "spoiler": "Spoyler"
   },
   "pin": {
     "action": "Qadash",
     "unpin": "Qadashni olib tashlash",
     "pinned": "Qadalgan",
     "title": "Qancha muddatga qadash?",
-    "hint": "Qadalganlar faqat shu qurilmada qoladi. Chatda 3 tagacha boʻlishi mumkin; yana birini qadash eng eskisini almashtiradi.",
+    "hint": "Bu chatdagi hamma qadalgan xabarlarni ko‘radi. Chatda ko‘pi bilan 3 ta bo‘lishi mumkin; yana birini qadash eng eskisining o‘rnini egallaydi.",
     "confirm": "Qadash",
     "h24": "24 soat",
     "d7": "7 kun",
     "d30": "30 kun",
+    "forever": "Qadash bekor qilinguncha",
     "bar": "Qadalgan xabar",
     "barCount": "Qadalgan xabar: {{count}} tadan {{index}}-si"
   },
@@ -1427,7 +1544,7 @@
     "starred": "Saralangan",
     "title": "Saralangan xabarlar",
     "empty": "Saralangan xabarlar yoʻq",
-    "emptyHint": "Xabarni bu yerda topish uchun uni saralang. Yulduzchalar faqat shu qurilmada qoladi va 7 kundan keyin tugaydi."
+    "emptyHint": "Xabarni bu yerda topish uchun saralang. Saralanganlar shaxsiy: ularni faqat o‘z qurilmalaringiz ko‘radi."
   },
   "invite": {
     "publicTitle": "Ommaviy guruh",
@@ -1518,6 +1635,36 @@
       "joined": "Guruh qoʻngʻirogʻi · {{duration}}",
       "startedByYou": "Siz guruh qoʻngʻirogʻini boshladingiz",
       "missed": "{{actor}} guruh qoʻngʻirogʻini boshladi"
+    },
+    "raiseHand": "Qo‘l ko‘tarish",
+    "lowerHand": "Qo‘lni tushirish",
+    "handRaised": "{{name}} qo‘l ko‘tardi",
+    "raisedHands": "Ko‘tarilgan qo‘llar ({{count}})",
+    "lowerHandAsk": "Siz gapiryapsiz. Qo‘lingizni tushirasizmi?",
+    "layoutGrid": "To‘r",
+    "layoutSpeaker": "Ma’ruzachi",
+    "pin": "Qadash",
+    "unpin": "Qadashni bekor qilish",
+    "askMute": "Ovozni o‘chirishni so‘rash",
+    "mutedBy": "{{name}} ovozingizni o‘chirdi",
+    "removeFromCall": "Qo‘ng‘iroqdan chiqarish",
+    "removeConfirm": "{{name}} bu qo‘ng‘iroqdan chiqarilsinmi? U qaytib qo‘shila olmaydi.",
+    "removedBy": "{{name}} sizni qo‘ng‘iroqdan chiqardi",
+    "removed": "{{name}} qo‘ng‘iroqdan chiqarildi",
+    "removedBanner": "Siz bu qo‘ng‘iroqdan chiqarildingiz",
+    "autoMuted": "Qo‘ng‘iroqda odam ko‘p, shuning uchun ovozingiz o‘chirilgan holda qo‘shildingiz.",
+    "large": {
+      "start": "Katta guruh qo'ng'irog'i",
+      "badge": "Katta qo'ng'iroq",
+      "hint": "Server media releyi orqali {{max}} kishigacha. Ovoz va video uchdan-uchgacha shifrlangan bo'lib qoladi: releyda hech qachon kalitlar bo'lmaydi.",
+      "unsupported": "Bu katta qo'ng'iroq. Unda har bir audio va video kadr qurilmada shifrlanishi kerak, bu ilova esa bu tizimda buni qila olmaydi. Telefon ilovasidan yoki boshqa kompyuterdan qo'shiling yoki ilovani yangilang.",
+      "outdated": "Qatnashish uchun ilovani yangilash kerak",
+      "connectFailed": "Qo'ng'iroqning media releyiga ulanib bo'lmadi.",
+      "page": "{{page}} / {{pages}}",
+      "prevPage": "Oldingi sahifa",
+      "nextPage": "Keyingi sahifa",
+      "speakerView": "Ma'ruzachi ko'rinishi",
+      "gridView": "To'r ko'rinishi"
     }
   },
   "viewOnce": {
@@ -2316,5 +2463,234 @@
     "corrupt": "Fayl butun holda yetib kelmadi va olib tashlandi. Uni qayta yuborishni soʻrang.",
     "speedLimit": "Tezlik chegarasi",
     "speedNone": "Cheklovsiz"
+  },
+  "noteToSelf": {
+    "title": "O‘zimga eslatma",
+    "hint": "O‘zingiz uchun eslatmalar, fayllar va ovozli xabarlar, barcha qurilmalaringizda"
+  },
+  "scheduled": {
+    "sendLater": "Keyinroq yuborish",
+    "inOneHour": "1 soatdan keyin",
+    "tonight": "Bugun kechqurun {{time}} da",
+    "tomorrow": "Ertaga {{time}} da",
+    "custom": "Sana va vaqtni tanlang",
+    "schedule": "Rejalashtirish",
+    "bar": "Rejalashtirilgan xabarlar ({{count}})",
+    "title": "Rejalashtirilgan xabarlar",
+    "deviceOnly": "Bu qurilmada shifrlangan holda saqlanadi va ilova ochiq bo‘lganda tanlangan vaqtda shu yerdan yuboriladi. Agar o‘sha paytda ilova yopiq bo‘lsa, xabar uni ochishingiz bilan ketadi.",
+    "sendNow": "Hozir yuborish",
+    "sendsAt": "{{when}} yuboriladi",
+    "failed": "Yuborilmadi: {{error}}",
+    "attachments": "Ilovalar: {{count}}",
+    "pastTime": "Kelajakdagi vaqtni tanlang",
+    "scheduledFor": "{{when}} ga rejalashtirildi",
+    "editTitle": "Rejalashtirilgan xabarni tahrirlash"
+  },
+  "folders": {
+    "title": "Jildlar",
+    "hint": "Jildlar chatlar roʻyxatidagi varaqlardir. Ularni {{count}} tagacha yaratishingiz mumkin va ular barcha qurilmalaringizda saqlanadi.",
+    "new": "Yangi jild",
+    "edit": "Jildni tahrirlash",
+    "delete": "Jildni oʻchirish",
+    "addTo": "Jildga qoʻshish",
+    "name": "Nomi",
+    "namePlaceholder": "Masalan: Ish",
+    "emoji": "Jild emojisi",
+    "noEmoji": "Emojisiz",
+    "rules": "Bu jilddagi chatlar",
+    "ruleDirect": "Barcha shaxsiy chatlar",
+    "ruleGroups": "Barcha guruhlar",
+    "ruleUnread": "Faqat oʻqilmagan chatlar",
+    "ruleUnreadHint": "Oʻqilmagan xabarlari yoʻq chatlar yashiriladi",
+    "ruleMuted": "Ovozsiz chatlarni ham qoʻshish",
+    "included": "Qoʻshilgan chatlar",
+    "excluded": "Chiqarilgan chatlar",
+    "addChats": "Chatlar qoʻshish",
+    "excludeChats": "Chatlarni chiqarish",
+    "includeTitle": "Qoʻshiladigan chatlar",
+    "excludeTitle": "Chiqariladigan chatlar",
+    "removeChat": "Olib tashlash",
+    "unknownChat": "Chat bu qurilmada yoʻq",
+    "noChats": "Chatlar yoʻq",
+    "needName": "Jildga nom bering.",
+    "needChats": "Chat turini yoqing yoki chatlar qoʻshing.",
+    "limit": "{{count}} tagacha jild yaratishingiz mumkin.",
+    "moveUp": "Yuqoriga",
+    "moveDown": "Pastga",
+    "suggested": "Tavsiya etilgan jildlar",
+    "archivedHint": "Bu chat arxivlangan: arxivdan chiqarsangiz, u yana jildlarda koʻrinadi.",
+    "preset": {
+      "unread": "Oʻqilmagan",
+      "direct": "Shaxsiy",
+      "groups": "Guruhlar"
+    },
+    "presetHint": {
+      "unread": "Oʻqilmagan xabarli chatlar",
+      "direct": "Yakkama-yakka chatlaringiz",
+      "groups": "Barcha guruhlaringiz"
+    }
+  },
+  "calls": {
+    "title": "Qo‘ng‘iroqlar",
+    "all": "Hammasi",
+    "missed": "Javobsiz",
+    "incoming": "Kiruvchi",
+    "outgoing": "Chiquvchi",
+    "declined": "Rad etilgan",
+    "empty": "Hali qo‘ng‘iroqlar yo‘q",
+    "emptyMissed": "Javobsiz qo‘ng‘iroqlar yo‘q",
+    "start": "Qo‘ng‘iroq boshlash",
+    "search": "Kontaktlarni qidirish",
+    "inProgress": "Davom etmoqda",
+    "callBack": "Qayta qo‘ng‘iroq qilish",
+    "openChat": "Chatni ochish",
+    "delete": "Qo‘ng‘iroqlar jurnalidan o‘chirish",
+    "clear": "Qo‘ng‘iroqlar jurnalini tozalash",
+    "clearBody": "Barcha qo‘ng‘iroqlar bu ro‘yxatdan va chatlaringizdan, barcha qurilmalaringizda o‘chiriladi.",
+    "missedFrom": "{{name}} dan javobsiz qo‘ng‘iroq",
+    "missedVideoFrom": "{{name}} dan javobsiz video qo‘ng‘iroq",
+    "missedCall": "Javobsiz qo‘ng‘iroq"
+  },
+  "mediaSettings": {
+    "section": "Media",
+    "quality": "Yuboriladigan rasm va videolar sifati",
+    "standard": "Standart",
+    "high": "Yuqori",
+    "qualityHint": "Yuqori sifat aniqroq va kattaroq rasmlarni yuboradi, ularni yuborish ko‘proq vaqt oladi. Joylashuv va rasmning boshqa ma’lumotlari doim olib tashlanadi.",
+    "autoDownload": "Avtomatik yuklab olish",
+    "autoHint": "Xabar so‘rovlaridagi hech narsa o‘zi yuklab olinmaydi.",
+    "photos": "Rasmlar",
+    "videos": "Videolar",
+    "voice": "Ovozli xabarlar",
+    "files": "Fayllar",
+    "wifi": "Wi-Fi orqali",
+    "cellular": "Mobil internet orqali",
+    "hd": "HD",
+    "hdOn": "Yuqori sifat: yoniq",
+    "hdOff": "Yuqori sifat: o‘chiq"
+  },
+  "notifProfiles": {
+    "title": "Bildirishnoma profillari",
+    "hint": "Profil yoqilgan paytda faqat siz ruxsat bergan chatlar sizga bildirishnoma yubora oladi. Uni oʻzingiz yoqing yoki jadval belgilang.",
+    "new": "Yangi profil",
+    "edit": "Profilni tahrirlash",
+    "delete": "Profilni oʻchirish",
+    "name": "Nomi",
+    "namePlaceholder": "Ish, Uyqu…",
+    "emoji": "Emoji",
+    "needName": "Profilga nom bering.",
+    "limit": "Eng koʻp {{count}} ta profil yaratish mumkin.",
+    "allowed": "Ruxsat etilgan chatlar",
+    "allowedHint": "Bu chatlardagi xabarlar va qoʻngʻiroqlar baribir sizga bildirishnoma yuboradi.",
+    "addAllowed": "Chatlar qoʻshish",
+    "callsEveryone": "Hammadan qoʻngʻiroqlarga ruxsat berish",
+    "callsEveryoneHint": "Istalgan odamdan qoʻngʻiroq jiringlaydi; xabarlar sokin qoladi.",
+    "mentions": "@eslatmalar uchun bildirishnoma",
+    "schedule": "Jadval",
+    "scheduleHint": "Belgilangan vaqtlarda avtomatik yoqish",
+    "start": "Boshlanishi",
+    "end": "Tugashi",
+    "overnight": "Ertasi kuni tugaydi.",
+    "noDays": "Kamida bitta kunni tanlang.",
+    "everyDay": "Har kuni",
+    "allDay": "Kun boʻyi",
+    "on": "Yoqilgan",
+    "off": "Oʻchiq",
+    "turnOn": "Yoqish",
+    "turnOff": "Oʻchirish",
+    "turnOnTitle": "{{name}} profilini yoqish",
+    "untilOff": "Oʻzingiz oʻchirguningizcha",
+    "untilTime": "{{time}} gacha",
+    "choice": {
+      "forever": "Oʻzim oʻchirgunimcha",
+      "hour": "1 soatga",
+      "schedule": "Jadval tugaguncha"
+    }
+  },
+  "callLink": {
+    "section": "Qo‘ng‘iroq havolalari",
+    "create": "Qo‘ng‘iroq havolasini yaratish",
+    "newTitle": "Yangi qo‘ng‘iroq havolasi",
+    "name": "Nomi",
+    "namePlaceholder": "Jamoa qo‘ng‘irog‘i",
+    "approval": "Yangi ishtirokchilarni tasdiqlash",
+    "approvalHint": "Havolani ochganlar administrator kiritmaguncha kutadi.",
+    "expiry": "Havola amal qiladi",
+    "expiryChoice": {
+      "never": "Tugash sanasisiz",
+      "1h": "1 soatga",
+      "1d": "1 kunga",
+      "7d": "7 kunga",
+      "30d": "30 kunga"
+    },
+    "expiresAt": "{{time}} gacha amal qiladi",
+    "expired": "Muddati tugagan",
+    "hint": "Havolasi bor har kim qo‘ng‘iroqqa hozir yoki keyinroq qo‘shilishi mumkin. Bir vaqtda {{max}} tagacha qurilma.",
+    "share": "Havolani ulashish",
+    "settings": "Qo‘ng‘iroq havolasi sozlamalari",
+    "delete": "Qo‘ng‘iroq havolasini o‘chirish",
+    "deleteBody": "Havola hamma uchun ishlamay qoladi va qo‘ng‘iroq havolasi ro‘yxatingizdan chiqadi.",
+    "leaveBody": "Qo‘ng‘iroq havolasi ro‘yxatingizdan chiqadi. Faqat uning havolasi bilan qaytishingiz mumkin.",
+    "resetBody": "Joriy havola ishlamay qoladi. Rad etganlaringiz yangisi bilan qayta so‘rashi mumkin.",
+    "linkOff": "Havola o‘chiq",
+    "turnOn": "Yangi havola yaratish",
+    "notAdmin": "Havolani faqat administratorlar ko‘radi va ulashadi.",
+    "inCall": "Qo‘ng‘iroqda: {{count}}",
+    "waitingCount": "Kirishni kutmoqda: {{count}}"
+  },
+  "preJoin": {
+    "title": "Qo‘ng‘iroqqa qo‘shilish",
+    "cameraOff": "Kamerangiz o‘chiq",
+    "nobody": "Qo‘ng‘iroqda hali hech kim yo‘q",
+    "inCall": "Qo‘ng‘iroqda: {{names}}",
+    "inCallMore": "Qo‘ng‘iroqda: {{names}} +{{count}}",
+    "full": "Qo‘ng‘iroq to‘la",
+    "waiting": "Administrator sizni kiritishini kutmoqdasiz…",
+    "denied": "Administrator sizni kiritmadi.",
+    "start": "Qo‘ng‘iroqni boshlash"
+  },
+  "lobby": {
+    "wants": "{{name}} qo‘shilmoqchi",
+    "many": "Qo‘shilmoqchi: {{count}}",
+    "show": "Ko‘rsatish",
+    "hide": "Yashirish",
+    "approve": "Tasdiqlash",
+    "deny": "Rad etish",
+    "approveAll": "Hammasini tasdiqlash",
+    "denyAll": "Hammasini rad etish"
+  },
+  "backups": {
+    "title": "Jildga zaxira nusxalar",
+    "hint": "Chatlar, kontaktlar, guruhlar va sozlamalaringizning siz tanlagan jildda saqlanadigan shifrlangan nusxasi. Uni faqat hisobingiz ocha oladi: yangi o‘rnatishda kirganingizda tiklang.",
+    "noFolder": "Jild tanlanmagan",
+    "chooseFolder": "Jildni tanlash",
+    "iosFolder": "Fayllar ilovasida, ushbu ilovaning Backups jildida saqlanadi.",
+    "now": "Hozir zaxiralash",
+    "running": "Zaxiralanmoqda… {{percent}}%",
+    "done": "Zaxira saqlandi: {{messages}} ta xabar, {{media}} ta media fayl.",
+    "last": "Oxirgi zaxira: {{date}} ({{size}})",
+    "never": "Hali zaxira yo‘q.",
+    "failed": "Oxirgi zaxira bajarilmadi: {{error}}",
+    "auto": "Avtomatik zaxiralar",
+    "auto_off": "O‘chiq",
+    "auto_daily": "Har kuni",
+    "auto_weekly": "Har hafta",
+    "keep": "Saqlanadigan zaxiralar",
+    "media": "Rasm va fayllarni qo‘shish",
+    "mediaHint": "Zaxira kattaroq bo‘ladi. Yo‘qoladigan va bir marta ko‘riladigan xabarlar hech qachon zaxiralanmaydi.",
+    "purge": "Favqulodda parol bilan o‘chirish",
+    "purgeHint": "Favqulodda parol jilddagi ushbu hisob zaxiralarini ham o‘chiradi.",
+    "temporary": "Vaqtinchalik rejim yoniq bo‘lsa, zaxira olinmaydi.",
+    "restore": "Zaxira fayldan tiklash",
+    "restoreHint": "Ushbu hisob yaratgan zaxiradagi chatlarni qaytaradi. Bu yerda bori saqlanadi, qurilma esa o‘z xavfsizlik kalitlarini saqlab qoladi.",
+    "restoreOffer": "Chatlar zaxiradan tiklansinmi?",
+    "restoreConfirm": "{{date}} sanasidagi zaxira tiklansinmi?",
+    "restoring": "Tiklanmoqda… {{percent}}%",
+    "restored": "{{messages}} ta xabar va {{media}} ta media fayl tiklandi.",
+    "skip": "Hozir emas",
+    "errWrongAccount": "Bu zaxira boshqa hisobga tegishli.",
+    "errCorrupt": "Zaxira fayli buzilgan yoki o‘zgartirilgan. Hech narsa tiklanmadi.",
+    "errNotBackup": "Bu zaxira fayli emas.",
+    "errFolder": "Zaxira jildidan foydalanib bo‘lmaydi. Boshqasini tanlang."
   }
 }

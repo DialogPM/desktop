@@ -13,6 +13,7 @@ import { formatConferenceTime, timeZoneLabel } from "../../lib/conference";
 import { formatListTime } from "../../lib/format";
 import { useLocale } from "../../lib/hooks";
 import { INVITE_LINK_RE, publicGroupName } from "../../lib/inviteLinks";
+import { openCallLinkPreJoin } from "../calls/PreJoin";
 import { copyText } from "../../lib/platform";
 import type { GroupBan, GroupInfo, InvitePreview, JoinRequest } from "../../lib/types";
 import { attempt, errorText, notifyError, notifyOk, openConversation, reloadConversations } from "../../store/actions";
@@ -387,6 +388,11 @@ function JoinLinkForm({ initial }: { initial: string }) {
       .previewGroupInvite({ link })
       .then((p) => {
         if (!alive) return;
+        // A call link's link leads to its call: the pre-join screen (and lobby) instead.
+        if (p.call_link) {
+          openCallLinkPreJoin(link, p);
+          return;
+        }
         setPreview(p);
         setRequested(p.requested);
         setError(null);

@@ -5,18 +5,20 @@ import { Icon } from "../../components/Icon";
 import { pickedFromFile } from "../../lib/platform";
 import type { Conversation } from "../../lib/types";
 import { useApp } from "../../store/app";
-import { confirmBlock } from "../chats/dialogs";
+import { confirmBlock, confirmDeleteChat, confirmDeleteEnded } from "../chats/dialogs";
 import { BotFooter, BotLanding } from "../bots/BotConversation";
 import { ChatHeader } from "./ChatHeader";
 import { Composer } from "./Composer";
 import { MessageList } from "./MessageList";
 import { PinnedBar } from "./PinnedBar";
+import { ScheduledBar } from "./Scheduled";
 import { RequestBar } from "./RequestBar";
 import { isRequest } from "./requestActions";
 import { JoinRequestsBanner } from "../groups/InviteDialogs";
 import { GroupCallBanner } from "../calls/GroupCallScreen";
 import { ConferenceBanner } from "../conferences/Conferences";
 import { LiveLocationChatBanner } from "./LiveLocation";
+import { IncognitoBanner } from "./IncognitoBanner";
 import { SelectionBar } from "./SelectionBar";
 import { isImageFile, isVideoFile } from "./outgoingMedia";
 import { useComposerImages, useSendMedia } from "./uiStore";
@@ -29,16 +31,33 @@ import { SessionsPanel } from "../sessions/SessionsPanel";
 import { usePanel, useSessionsUi } from "../sessions/store";
 
 /** Why the composer is replaced by a notice, or null when the user can write. */
-function useWriteBlock(conv: Conversation | undefined): "blocked" | "left" | "admins" | null {
+function useWriteBlock(conv: Conversation | undefined): "blocked" | "left" | "admins" | "ended" | null {
   const blocked = useApp((s) =>
     conv?.peer_account_id ? (s.contacts[conv.peer_account_id]?.blocked ?? conv.blocked) : (conv?.blocked ?? false),
   );
   const onlyAdmins = useApp((s) => (conv ? (s.groups[conv.id]?.settings.only_admins_send ?? false) : false));
+  const ended = useApp((s) => (conv ? !!s.groups[conv.id]?.ended : false));
   if (!conv) return null;
   if (conv.kind === "direct" && blocked) return "blocked";
+  if (conv.kind === "group" && ended) return "ended";
   if (conv.kind === "group" && conv.left) return "left";
   if (conv.kind === "group" && onlyAdmins && !conv.is_admin) return "admins";
   return null;
+}
+
+/** An ended group: who ended it, and deleting it from this device. */
+function EndedBar({ conv }: { conv: Conversation }) {
+  const { t } = useTranslation();
+  const end = useApp((s) => s.groups[conv.id]?.ended);
+  if (!end) return null;
+  return (
+    <div className="composer-blocked" data-ended>
+      <span>{end.by_name === "You" ? t("group.endedByYou") : t("group.endedBy", { name: end.by_name })}</span>
+      <button type="button" className="link-btn" onClick={() => (conv.left ? confirmDeleteChat(conv) : confirmDeleteEnded(conv))}>
+        {t("chat.delete.action")}
+      </button>
+    </div>
+  );
 }
 
 export function ConversationView({ conversationId }: { conversationId: string }) {
@@ -74,7 +93,9 @@ export function ConversationView({ conversationId }: { conversationId: string })
     <div className="conversation">
       {selecting ? <SelectionBar conversationId={conv.id} /> : <ChatHeader conv={conv} />}
       <PinnedBar conv={conv} />
+      <ScheduledBar conv={conv} />
       <LiveLocationChatBanner conversationId={conv.id} />
+      {conv.read_incognito && <IncognitoBanner conversationId={conv.id} />}
       {conv.kind === "group" && !conv.left && <ConferenceBanner conversationId={conv.id} />}
       {conv.kind === "group" && !conv.left && <GroupCallBanner conversationId={conv.id} />}
       {conv.kind === "group" && !conv.left && <JoinRequestsBanner conversationId={conv.id} />}
@@ -87,6 +108,8 @@ export function ConversationView({ conversationId }: { conversationId: string })
       )}
       {conv.bot && !block ? (
         <BotFooter conv={conv} bot={conv.bot} />
+      ) : block === "ended" ? (
+        <EndedBar conv={conv} />
       ) : block ? (
         <div className="composer-blocked">
           <span>{t(`chat.cannotWrite.${block}`)}</span>

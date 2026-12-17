@@ -199,5 +199,8 @@ servers belong behind HTTPS.
   identified. The server also sees the sending IP address and timing.
 * Contact discovery by phone uses plain SHA-256 hashes; phone numbers are low-entropy, so a
   malicious server could reverse them. It is optional and off by default.
-* Video calls and group calls are not implemented (1:1 voice calls are, see API section 16).
+* Group calls are peer to peer (mesh, at most 8 devices) unless the server runs the media
+  server for large calls (docs/SFU.md, up to 50): media there stays end-to-end encrypted
+  frame by frame, but the media server sees who is connected to which room, from which IP
+  address, and the sizes and timing of the (encrypted) streams.
 * The server runs as a single instance (WebSocket routing and presence are in-process).

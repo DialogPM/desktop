@@ -3,7 +3,8 @@
 
 import { Text } from "@mantine/core";
 import { modals } from "@mantine/modals";
-import { IconArchive, IconArchiveOff, IconBan, IconEraser, IconFileExport, IconPinnedOff } from "@tabler/icons-react";
+import { IconArchive, IconArchiveOff, IconBan, IconBellCog, IconEraser, IconEyeOff, IconFileExport, IconFolderPlus, IconPinnedOff } from "@tabler/icons-react";
+import { openAddToFolder } from "./folders";
 import { Icon } from "../../components/Icon";
 import type { TFunction } from "i18next";
 import type { MenuAction } from "../../components/Menus";
@@ -13,7 +14,8 @@ import i18n from "../../i18n";
 import { api } from "../../lib/api";
 import { isMuted } from "../../lib/format";
 import type { Conversation } from "../../lib/types";
-import { attempt, loadMessages, notifyOk, openConversation, patchConversation, setBlocked } from "../../store/actions";
+import { attempt, loadMessages, notifyOk, openConversation, patchConversation, peekConversation, setBlocked, setReadIncognito } from "../../store/actions";
+import { MuteExceptions } from "./MuteExceptions";
 import { getApp, setApp, upsertContact, upsertConversation } from "../../store/app";
 import { openExportChat } from "./exportDialog";
 import { RenameContactForm } from "./RenameContactForm";
@@ -98,6 +100,31 @@ export function openMuteDialog(conv: Conversation) {
   });
 }
 
+/** A muted chat's exceptions: @mentions, replies to us, calls. */
+export function openMuteExceptions(conv: Conversation) {
+  modals.open({ title: i18n.t("chat.exceptions.title"), children: <MuteExceptions conversationId={conv.id} /> });
+}
+
+function incognitoAction(conv: Conversation, t: TFunction): MenuAction {
+  return {
+    key: "incognito",
+    label: conv.read_incognito ? t("chat.incognito.menuOff") : t("chat.incognito.turnOn"),
+    icon: <IconEyeOff size={18} />,
+    hidden: !!conv.note_to_self,
+    onClick: () => void setReadIncognito(conv.id, !conv.read_incognito),
+  };
+}
+
+function exceptionsAction(conv: Conversation, muted: boolean, t: TFunction): MenuAction {
+  return {
+    key: "exceptions",
+    label: t("chat.exceptions.title"),
+    icon: <IconBellCog size={18} />,
+    hidden: !muted,
+    onClick: () => openMuteExceptions(conv),
+  };
+}
+
 export function openDisappearingDialog(conv: Conversation) {
   const t = i18n.t.bind(i18n);
   modals.open({
@@ -110,6 +137,22 @@ export function openDisappearingDialog(conv: Conversation) {
         onConfirm={(v) => void patchConversation(conv.id, { disappearing_seconds: Number(v) })}
       />
     ),
+  });
+}
+
+/** An ended group: the member leaves it and its chat goes from this device. */
+export function confirmDeleteEnded(conv: Conversation) {
+  const t = i18n.t.bind(i18n);
+  modals.openConfirmModal({
+    title: t("chat.delete.title", { name: conv.title }),
+    children: <Text size="sm" c="dimmed">{t("chat.delete.body")}</Text>,
+    labels: { confirm: t("chat.delete.confirm"), cancel: t("common.cancel") },
+    confirmProps: { color: "red" },
+    onConfirm: () =>
+      void attempt(async () => {
+        await api.deleteEndedGroup({ conversation_id: conv.id });
+        if (getApp().activeId === conv.id) setApp({ activeId: null, infoOpen: false });
+      }),
   });
 }
 
@@ -282,17 +325,33 @@ export function listActions(conv: Conversation, t: TFunction): MenuAction[] {
       onClick: () => void patchConversation(conv.id, { pinned: !conv.pinned }),
     },
     {
+      key: "folder",
+      label: t("folders.addTo"),
+      icon: <IconFolderPlus size={18} />,
+      onClick: () => openAddToFolder(conv),
+    },
+    {
       key: "mute",
       label: muted ? t("chat.unmute") : t("chat.muteAction"),
       icon: muted ? <Icon name="bell" size={18} /> : <Icon name="mute" size={18} />,
       onClick: () => (muted ? void patchConversation(conv.id, { muted_until: null }) : openMuteDialog(conv)),
     },
+    exceptionsAction(conv, muted, t),
     sessionsAction(conv, t),
+    {
+      key: "peek",
+      label: t("chat.incognito.peek"),
+      icon: <IconEyeOff size={18} />,
+      hidden: conv.unread_count === 0 || !!conv.note_to_self || !!conv.read_incognito,
+      onClick: () => void peekConversation(conv.id),
+    },
     {
       key: "read",
       label: t("chat.markRead"),
       icon: <Icon name="check" size={18} />,
-      hidden: conv.unread_count === 0,
+      // While reading without receipts the core marks nothing read (that is the mode): the
+      // menu offers "Stop reading without receipts" instead of an action that would do nothing.
+      hidden: conv.unread_count === 0 || !!conv.read_incognito,
       onClick: () => void attempt(() => api.markRead({ conversation_id: conv.id })),
     },
     {
@@ -366,6 +425,8 @@ export function headerActions(conv: Conversation, t: TFunction, blocked: boolean
       icon: muted ? <Icon name="bell" size={18} /> : <Icon name="mute" size={18} />,
       onClick: () => (muted ? void patchConversation(conv.id, { muted_until: null }) : openMuteDialog(conv)),
     },
+    exceptionsAction(conv, muted, t),
+    incognitoAction(conv, t),
     {
       key: "disappearing",
       label: t("disappearing.title"),

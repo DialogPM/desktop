@@ -158,6 +158,9 @@ pub struct Conversation {
     pub group_id: Option<String>,
     pub member_count: Option<i64>,
     pub is_admin: bool,
+    /// We may pin messages here for everyone (engine/marks.rs): any direct chat; a group we
+    /// are in, unless only admins edit its info and we are not one.
+    pub can_pin: bool,
     pub left: bool,
     pub last_message: Option<MessagePreview>,
     pub unread_count: i64,
@@ -204,6 +207,51 @@ pub struct Conversation {
     /// The "/" commands the peer (an agent) offers here (engine/agent_control.rs); empty when
     /// none. A Bot API bot's stay in `bot.commands`.
     pub commands: Vec<BotCommand>,
+    /// Our conversation with ourselves ("Note to Self"): its messages go to our own other
+    /// devices only, never to another account; no receipts, typing or calls.
+    pub note_to_self: bool,
+    /// Messages scheduled here from this device (engine/scheduled.rs).
+    pub scheduled_count: i64,
+    /// The group is a call link (engine/call_links.rs): the apps list it with the calls, not
+    /// among the chats.
+    pub call_link: bool,
+    /// While muted, @mentions of us still notify (engine/chat_alerts.rs).
+    pub notify_mentions: bool,
+    /// While muted, replies to our messages still notify.
+    pub notify_replies: bool,
+    /// While muted, calls ring (true) or not (false); null = as before (direct calls ring,
+    /// group calls do not).
+    pub ring_calls: Option<bool>,
+    /// Reading without receipts is on here (this device only).
+    pub read_incognito: bool,
+}
+
+/// A message scheduled to be sent later from this device (engine/scheduled.rs).
+#[derive(Debug, Clone, Serialize)]
+pub struct ScheduledMessage {
+    pub id: String,
+    pub conversation_id: String,
+    /// When it goes (ms).
+    pub send_at: i64,
+    pub text: Option<String>,
+    pub mentions: Vec<Mention>,
+    pub reply_to: Option<String>,
+    pub attachments: Vec<ScheduledAttachment>,
+    pub has_location: bool,
+    /// Shared contact cards.
+    pub contacts: i64,
+    pub view_once: bool,
+    /// Why it could not be sent when due; it waits for the user to act.
+    pub error: Option<String>,
+    pub created_at: i64,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct ScheduledAttachment {
+    pub kind: String,
+    pub file_name: String,
+    pub mime: String,
+    pub size: i64,
 }
 
 /// A session of a direct conversation (engine/sessions.rs).
@@ -339,6 +387,10 @@ pub struct Attachment {
     pub progress: Option<f32>,
     /// Set when the media was deleted by the 30-day retention (download_state "expired").
     pub expired_at: Option<i64>,
+    /// Asked of our other devices (engine/attachment_backfill.rs): "requested" while waiting
+    /// for them, "unavailable" when none had it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub backfill: Option<String>,
 }
 
 impl From<&StoredAttachment> for Attachment {
@@ -357,6 +409,7 @@ impl From<&StoredAttachment> for Attachment {
             download_state: a.download_state.clone(),
             progress: None,
             expired_at: a.expired_at,
+            backfill: None,
         }
     }
 }
@@ -398,6 +451,12 @@ pub struct QuotedMessage {
     pub kind: String,
     pub text: Option<String>,
     pub thumbnail: Option<String>,
+    /// Reply privately (engine/private_replies.rs): the quoted message was written in this
+    /// group; null for ordinary quotes.
+    pub group_id: Option<String>,
+    /// The name of that group, shown ("replying to ... in <group>") only while we are a member
+    /// of it and have the message there.
+    pub group_name: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -449,6 +508,8 @@ pub struct Message {
     pub mentions: Vec<Mention>,
     /// We are mentioned in this message.
     pub mentions_me: bool,
+    /// An incoming reply to one of our messages.
+    pub replies_to_me: bool,
     /// Pinned in its conversation (this device only) until this time (ms).
     pub pinned_until: Option<i64>,
     /// Starred (this device only, for a week).
@@ -490,6 +551,9 @@ pub struct Message {
     /// it ended without the sender leaving the last one.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub live_location: Option<LiveLocationView>,
+    /// Groups: the sender's member label ("🎤 Host"; engine/group_admin.rs), if any.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sender_label: Option<String>,
 }
 
 /// A live location as the UI sees it (engine/live_location.rs).
@@ -692,6 +756,10 @@ pub struct GroupSettings {
     /// member must have a profile name and only its first word is shown.
     #[serde(default = "default_member_names")]
     pub member_names: String,
+    /// Only admins set member labels; otherwise every member sets their own (admins set
+    /// anyone's). End to end: see engine/group_admin.rs.
+    #[serde(default)]
+    pub labels_admins_only: bool,
 }
 
 fn default_member_names() -> String {
@@ -742,6 +810,17 @@ pub struct GroupMember {
     /// The member's verified official badge label, as this device holds it for the contact
     /// (engine/operator.rs); for ourselves, our own badge.
     pub official: Option<String>,
+    /// The member's label in this group ("🎤 Host"; engine/group_admin.rs), if any.
+    pub label: Option<String>,
+}
+
+/// Who ended a group, and when (engine/group_admin.rs).
+#[derive(Debug, Clone, Serialize)]
+pub struct GroupEnd {
+    pub by: String,
+    /// The admin's name as the group shows it ("You" when it was us).
+    pub by_name: String,
+    pub at: i64,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -773,6 +852,8 @@ pub struct GroupInfo {
     pub join_requests: i64,
     /// Set when the group is a scheduled conference (engine/conferences.rs).
     pub conference: Option<crate::engine::conferences::Conference>,
+    /// Set once an admin ended the group: nobody sends to it anymore (engine/group_admin.rs).
+    pub ended: Option<GroupEnd>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -861,6 +942,10 @@ pub struct OutgoingAttachment {
     pub waveform: Option<Vec<f32>>,
     pub width: Option<i64>,
     pub height: Option<i64>,
+    /// Photos: send in high quality (true) or standard (false) instead of the media setting
+    /// (engine/media_settings.rs); the HD button of the send screen.
+    #[serde(default)]
+    pub hd: Option<bool>,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -917,6 +1002,14 @@ pub struct ConversationSettingsPatch {
     /// groups, admins.
     #[serde(default)]
     pub screenshot_notices: Option<bool>,
+    /// Exceptions while muted (engine/chat_alerts.rs).
+    #[serde(default)]
+    pub notify_mentions: Option<bool>,
+    #[serde(default)]
+    pub notify_replies: Option<bool>,
+    /// Calls while muted; null = back to the default.
+    #[serde(default, deserialize_with = "double_option")]
+    pub ring_calls: Option<Option<bool>>,
 }
 
 #[derive(Debug, Clone, Deserialize)]

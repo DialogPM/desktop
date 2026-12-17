@@ -114,6 +114,8 @@ if (bConf.can_record) fail("B is told it may record");
 
 // --- the creator opens the room; B enters ------------------------------------------------------
 await a.getByTestId("conference-start-audio").click();
+// The pre-join screen (features/calls/PreJoin.tsx) first.
+await a.getByTestId("prejoin-join").click({ timeout: 15_000 });
 await a.locator(".call-screen.gcall").waitFor({ timeout: 30_000 });
 await b.locator(".call-btn[data-tone='accept']").click({ timeout: 30_000 });
 await b.locator(".call-screen.gcall .call-status[data-active='true']").waitFor({ timeout: 30_000 });
@@ -138,6 +140,7 @@ if (shots) await a.screenshot({ path: `${shots}/conference-recording.png` });
 await joinByLink(c, "C");
 // The call in progress is announced to who just joined; C enters from the banner.
 await c.locator("button.join-banner").click({ timeout: 30_000 });
+await c.getByTestId("prejoin-join").click({ timeout: 15_000 });
 await c.locator(".call-screen.gcall .call-status[data-active='true']").waitFor({ timeout: 30_000 });
 await c.getByTestId("recording-bar").waitFor({ timeout: 15_000 });
 step("C, who entered later, sees that the call is being recorded");

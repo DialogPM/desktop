@@ -21,9 +21,13 @@ import {
   declineCall,
   hangUp,
   screenShareSupported,
+  sendCallReaction,
   setVoiceEffect,
   startScreenShare,
   stopScreenShare,
+  switchCamera,
+  switchMicrophone,
+  switchSpeaker,
   toggleCamera,
   toggleMute,
   useCall,
@@ -31,23 +35,40 @@ import {
 } from "../../store/calls";
 import { openCallChat, useCallView } from "../../store/callView";
 import { statusText, useElapsed } from "./callStatus";
+import { DeviceButton, SwitchCameraButton } from "./DeviceButton";
 import { VoiceFxButton } from "./VoiceFxButton";
+import { PipButton } from "./PipButton";
+import { usePictureInPicture } from "./usePictureInPicture";
+import { FloatingReactions, ReactionButton } from "./CallReactions";
 
-/** "Weak connection" notice of an active call (lib/callAudio.ts), and why our camera stopped. */
+/** Reactions of both sides float up from the bottom: the peer's on the left, ours on the right. */
+function CallReactionsLayer() {
+  return (
+    <div className="call-reactions-layer" aria-hidden={false}>
+      <FloatingReactions sender="peer" className="call-reactions-peer" />
+      <FloatingReactions sender="me" className="call-reactions-me" />
+    </div>
+  );
+}
+
+/** "Weak connection" notice of an active call (lib/callAudio.ts), why our camera stopped, and
+ *  that the video we send is reduced (lib/callVideo.ts). */
 function QualityNotice({ call }: { call: CallState }) {
   const { t } = useTranslation();
   if (call.phase !== "active") return null;
   const weak = call.quality !== "good";
-  if (!weak && !call.autoCameraOff) return null;
+  if (!weak && !call.autoCameraOff && !call.videoReduced) return null;
   const text = call.autoCameraOff
     ? t("call.quality.cameraStopped")
-    : call.qualityWho === "me"
+    : call.videoReduced
+      ? t("call.quality.videoReduced")
+      : call.qualityWho === "me"
       ? t("call.quality.mine")
       : call.qualityWho === "peer"
         ? t("call.quality.peer", { name: call.peerName })
         : t("call.quality.weak");
   return (
-    <div className="call-quality" data-level={call.autoCameraOff && !weak ? "poor" : call.quality} role="status">
+    <div className="call-quality" data-level={!weak ? "poor" : call.quality} role="status">
       <span className="call-quality-bars" aria-hidden>
         <i />
         <i data-on={call.quality !== "bad"} />
@@ -59,8 +80,9 @@ function QualityNotice({ call }: { call: CallState }) {
 }
 
 /** Muted <video> bound to a MediaStream (audio plays elsewhere). `version` changes when a track
- *  was added to the same stream: the element is bound again so it picks the track up. */
-export function StreamVideo({ stream, className, mirror, version }: { stream: MediaStream; className: string; mirror?: boolean; version?: number }) {
+ *  was added to the same stream (or replaced: another camera): the element is bound again so it
+ *  picks the track up. */
+export function StreamVideo({ stream, className, mirror, version }: { stream: MediaStream; className: string; mirror?: boolean; version?: number | string }) {
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const el = ref.current;
@@ -202,6 +224,20 @@ function ScreenButton({ call, small }: { call: CallState; small?: boolean }) {
 }
 
 /** Opens the conversation with the peer; the call goes on in the call bar (CallBar.tsx). */
+/** Microphone / camera / speaker of this call (DeviceButton.tsx). */
+function Devices({ call, small }: { call: CallState; small?: boolean }) {
+  return (
+    <DeviceButton
+      stream={call.localStream}
+      onMic={(id) => void switchMicrophone(id)}
+      onCamera={(id) => void switchCamera(id)}
+      onSpeaker={(id) => void switchSpeaker(id)}
+      disabled={!call.localStream}
+      small={small}
+    />
+  );
+}
+
 function ChatButton({ call, small }: { call: CallState; small?: boolean }) {
   const { t } = useTranslation();
   return (
@@ -292,6 +328,7 @@ function VideoCall({ call, elapsed }: { call: CallState; elapsed: number }) {
   // The peer's video is its screen (shown whole, never cropped) or its camera.
   const remoteScreen = remoteTracks && call.remoteScreenOn;
   const remoteVideo = remoteTracks && !remoteScreen && call.remoteCameraOn;
+  const pip = usePictureInPicture(".call-video .call-remote", (remoteScreen || remoteVideo) && call.phase !== "incoming");
   return (
     <div className="call-screen call-video" role="dialog" aria-modal="true" aria-label={t("call.videoTitle")}>
       {remoteScreen ? (
@@ -331,18 +368,25 @@ function VideoCall({ call, elapsed }: { call: CallState; elapsed: number }) {
       </div>
       <ScreenRequest call={call} />
       {/* Our camera is not on the wire while the screen is shared. */}
-      {hasCamera && call.cameraOn && !call.screenOn && <StreamVideo stream={call.localStream!} className="call-local" mirror />}
+      {hasCamera && call.cameraOn && !call.screenOn && (
+        <StreamVideo stream={call.localStream!} className="call-local" mirror version={call.localStream!.getVideoTracks()[0]?.id} />
+      )}
       <div className="call-actions call-video-actions">
         <MuteButton call={call} />
         {/* As soon as our microphone is open, so the voice is already changed when the other side answers. */}
         <VoiceFxButton effect={call.voiceEffect} denoise={call.denoise} onChange={(c) => void setVoiceEffect(c)} disabled={!call.localStream} />
         <CameraButton call={call} />
+        <SwitchCameraButton stream={call.localStream} cameraOn={call.cameraOn && !call.screenOn} onCamera={(id) => void switchCamera(id)} />
+        <Devices call={call} />
         <ScreenButton call={call} />
         <AskScreenButton call={call} />
         <AddPersonButton call={call} />
+        <PipButton pip={pip} />
+        <ReactionButton onReact={sendCallReaction} disabled={call.phase !== "active"} />
         <ChatButton call={call} />
         <EndButton />
       </div>
+      <CallReactionsLayer />
     </div>
   );
 }
@@ -403,12 +447,15 @@ export function CallScreen() {
         {!incoming && (
           <div className="call-actions call-actions-secondary">
             <ChatButton call={call} small />
+            <Devices call={call} small />
             <ScreenButton call={call} small />
             <AskScreenButton call={call} small />
             <AddPersonButton call={call} small />
+            <ReactionButton onReact={sendCallReaction} disabled={call.phase !== "active"} small />
           </div>
         )}
       </div>
+      {!incoming && <CallReactionsLayer />}
     </div>
   );
 }

@@ -7,7 +7,7 @@ import { useLocale } from "../../lib/hooks";
 import { MediaImg } from "../../components/MediaImg";
 import { useMediaSrc } from "../../lib/media";
 import type { Attachment, Message } from "../../lib/types";
-import { downloadAttachment, saveAttachment } from "./attachmentActions";
+import { downloadAttachment, requestFromDevices, saveAttachment } from "./attachmentActions";
 import { useLightbox } from "./uiStore";
 
 function DownloadBadge({ a, onClick }: { a: Attachment; onClick: () => void }) {
@@ -37,6 +37,38 @@ function DownloadBadge({ a, onClick }: { a: Attachment; onClick: () => void }) {
     >
       <IconDownload size={22} />
     </button>
+  );
+}
+
+/**
+ * An attachment asked of our other devices (engine/attachment_backfill.rs): waiting for them,
+ * or none had it (then it can be asked again).
+ */
+export function BackfillNote({ message, a }: { message: Message; a: Attachment }) {
+  const { t } = useTranslation();
+  if (!a.backfill || a.local_path) return null;
+  if (a.backfill === "requested") {
+    return (
+      <div className="hint backfill-note" style={{ fontSize: 12, display: "flex", alignItems: "center", gap: 6 }}>
+        <Loader size={12} />
+        {t("message.backfillRequested")}
+      </div>
+    );
+  }
+  return (
+    <div className="hint backfill-note" style={{ fontSize: 12 }}>
+      {t("message.backfillUnavailable")}{" "}
+      <button
+        type="button"
+        className="link-btn"
+        onClick={(e) => {
+          e.stopPropagation();
+          requestFromDevices(message, a);
+        }}
+      >
+        {t("message.backfillAsk")}
+      </button>
+    </div>
   );
 }
 

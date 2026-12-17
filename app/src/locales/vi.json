@@ -59,7 +59,8 @@
     "not_supported": "Tính năng này chưa có trong phiên bản này.",
     "invalid": "Kiểm tra thông tin đã nhập và thử lại.",
     "keystore_unavailable": "Không thể ghi nhớ mật khẩu: hệ thống này không có dịch vụ kho khóa để giữ khóa an toàn. Chưa lưu gì cả.",
-    "key_mismatch": "Khóa bảo mật không khớp với khóa mà máy chủ cung cấp cho tài khoản này, nên liên hệ chưa được thêm. Hãy nhờ người đó cho bạn xem mã của chính họ, trực tiếp."
+    "key_mismatch": "Khóa bảo mật không khớp với khóa mà máy chủ cung cấp cho tài khoản này, nên liên hệ chưa được thêm. Hãy nhờ người đó cho bạn xem mã của chính họ, trực tiếp.",
+    "call_link_ended": "Liên kết cuộc gọi này không còn hoạt động."
   },
   "connection": {
     "connecting": "Đang kết nối…",
@@ -146,7 +147,11 @@
     "screenshotNoticesOn": "{{actor}} đã bật thông báo chụp màn hình",
     "screenshotNoticesOnYou": "Bạn đã bật thông báo chụp màn hình",
     "screenshotNoticesOff": "{{actor}} đã tắt thông báo chụp màn hình",
-    "screenshotNoticesOffYou": "Bạn đã tắt thông báo chụp màn hình"
+    "screenshotNoticesOffYou": "Bạn đã tắt thông báo chụp màn hình",
+    "messagePinned": "{{actor}} đã ghim một tin nhắn",
+    "messagePinnedYou": "Bạn đã ghim một tin nhắn",
+    "groupEnded": "{{actor}} đã kết thúc nhóm",
+    "groupEndedYou": "Bạn đã kết thúc nhóm"
   },
   "disappearing": {
     "title": "Tin nhắn tự hủy",
@@ -317,7 +322,8 @@
       "unread": "Không có cuộc trò chuyện chưa đọc",
       "groups": "Bạn chưa tham gia nhóm nào",
       "archived": "Không có cuộc trò chuyện đã lưu trữ",
-      "requests": "Không có yêu cầu nhắn tin"
+      "requests": "Không có yêu cầu nhắn tin",
+      "folder": "Không có cuộc trò chuyện nào trong thư mục này"
     }
   },
   "chat": {
@@ -396,7 +402,22 @@
       "left": "Bạn không thể gửi tin nhắn tới nhóm này vì bạn không còn là thành viên.",
       "admins": "Chỉ quản trị viên mới được gửi tin nhắn tới nhóm này."
     },
-    "searchIn": "Tìm trong cuộc trò chuyện"
+    "searchIn": "Tìm trong cuộc trò chuyện",
+    "exceptions": {
+      "title": "Ngoại lệ thông báo",
+      "hint": "Cuộc trò chuyện này đã tắt thông báo. Bạn vẫn có thể được thông báo khi:",
+      "mentions": "Thông báo cho tôi khi được @nhắc đến",
+      "replies": "Thông báo khi có người trả lời tin nhắn của tôi",
+      "calls": "Đổ chuông khi có cuộc gọi"
+    },
+    "incognito": {
+      "turnOn": "Đọc mà không báo đã đọc",
+      "turnOff": "Tắt",
+      "menuOff": "Dừng đọc không báo đã đọc",
+      "peek": "Xem lén",
+      "banner": "Đang đọc không báo đã đọc",
+      "bannerHint": "Không có thông báo đã đọc nào được gửi và cuộc trò chuyện vẫn chưa đọc trên các thiết bị khác của bạn cho đến khi bạn tắt chế độ này hoặc trả lời."
+    }
   },
   "composer": {
     "placeholder": "Nhập tin nhắn",
@@ -490,7 +511,15 @@
     "maskMasked": "Đã ẩn danh",
     "fxSection": "Hiệu ứng giọng nói",
     "fxTry": "Nghe thử các hiệu ứng trên giọng của bạn",
-    "fxTryHint": "Ghi âm 5 giây rồi nghe từng hiệu ứng. Bản ghi mẫu không được gửi hay lưu lại. Chọn hiệu ứng bằng ✨ khi đang ghi tin nhắn thoại hoặc trong cuộc gọi."
+    "fxTryHint": "Ghi âm 5 giây rồi nghe từng hiệu ứng. Bản ghi mẫu không được gửi hay lưu lại. Chọn hiệu ứng bằng ✨ khi đang ghi tin nhắn thoại hoặc trong cuộc gọi.",
+    "pauseRecording": "Tạm dừng ghi âm",
+    "resumeRecording": "Tiếp tục ghi âm",
+    "paused": "Đã tạm dừng",
+    "review": "Dừng và nghe lại",
+    "discard": "Xóa bản ghi âm",
+    "draft": "Tin nhắn thoại đã ghi, chưa gửi",
+    "slideToLock": "Vuốt lên để khóa",
+    "slideToCancel": "Vuốt sang trái để hủy"
   },
   "message": {
     "deleted": "Tin nhắn này đã bị xóa",
@@ -538,7 +567,16 @@
     "accountGone": "Tài khoản này không còn tồn tại. Không thể gửi tin nhắn.",
     "deletedByAdmin": "Đã bị quản trị viên xóa ({{name}})",
     "deletedByYouAsAdmin": "Bạn đã xóa tin nhắn này với tư cách quản trị viên",
-    "adminDeleteHint": "Với tư cách quản trị viên, bạn xóa tin nhắn của người khác cho mọi thành viên. Thành viên dùng phiên bản ứng dụng cũ có thể vẫn thấy chúng."
+    "adminDeleteHint": "Với tư cách quản trị viên, bạn xóa tin nhắn của người khác cho mọi thành viên. Thành viên dùng phiên bản ứng dụng cũ có thể vẫn thấy chúng.",
+    "showSpoiler": "Hiện văn bản bị ẩn",
+    "replyPrivately": "Trả lời riêng",
+    "privateReplyYours": "Trả lời tin nhắn của bạn trong {{group}}",
+    "privateReplyTo": "Trả lời riêng một tin nhắn trong {{group}}",
+    "backfillTitle": "Không còn trên máy chủ",
+    "backfillBody": "Không thể tải tệp này từ máy chủ nữa. Một thiết bị khác của bạn vẫn còn tệp có thể gửi lại, được mã hóa đầu cuối.",
+    "backfillAsk": "Yêu cầu từ các thiết bị khác của tôi",
+    "backfillRequested": "Đã hỏi các thiết bị khác của bạn…",
+    "backfillUnavailable": "Không thiết bị nào khác của bạn có tệp này."
   },
   "lightbox": {
     "zoomIn": "Phóng to",
@@ -680,7 +718,25 @@
       "title": "Rời “{{name}}”?",
       "body": "Bạn sẽ không còn nhận tin nhắn từ nhóm này. Lịch sử trò chuyện vẫn nằm trên thiết bị này.",
       "confirm": "Rời nhóm"
-    }
+    },
+    "label": {
+      "set": "Đặt nhãn",
+      "title": "Nhãn thành viên",
+      "hint": "Một emoji và vài từ hiển thị cạnh tên trong nhóm này.",
+      "remove": "Xóa nhãn"
+    },
+    "labelsAdminsOnly": "Chỉ quản trị viên đặt nhãn",
+    "labelsAdminsOnlyHint": "Nếu không, mỗi thành viên tự đặt nhãn của mình.",
+    "end": {
+      "action": "Kết thúc nhóm",
+      "hint": "Không ai có thể gửi tin nhắn nữa. Không thể hoàn tác.",
+      "title": "Kết thúc nhóm này?",
+      "body": "Không ai có thể gửi tin nhắn trong “{{group}}” nữa và liên kết mời sẽ ngừng hoạt động. Thành viên vẫn có thể đọc và xóa nhóm. Không thể hoàn tác."
+    },
+    "removeDeleteMessages": "Xóa cả tin nhắn của họ",
+    "removeDeleteMessagesHint": "Mọi thứ {{name}} đã gửi vào nhóm này sẽ bị xóa với tất cả mọi người.",
+    "endedBy": "Nhóm này đã bị {{name}} kết thúc",
+    "endedByYou": "Bạn đã kết thúc nhóm này"
   },
   "info": {
     "media": "Phương tiện và tài liệu",
@@ -1013,8 +1069,13 @@
       "title": "Cuộc gọi",
       "allow": "Cho phép cuộc gọi",
       "allowHint": "Cuộc gọi thoại và video, kể cả cuộc gọi nhóm. Khi tắt, cuộc gọi không đổ chuông trên bất kỳ thiết bị nào của bạn và người gọi sẽ thấy bạn không nhận cuộc gọi.",
-      "relayOnly": "Chỉ gọi qua máy chủ {{appName}} (ẩn địa chỉ IP của bạn)",
-      "relayOnlyHint": "Cuộc gọi trực tiếp nhanh hơn, nhưng thiết bị của người kia có thể biết địa chỉ IP của bạn. Cuộc gọi chuyển tiếp qua máy chủ ẩn địa chỉ này nhưng chất lượng có thể thấp hơn một chút."
+      "relayOnly": "Luôn chuyển tiếp cuộc gọi qua relay (mọi liên hệ)",
+      "relayOnlyHint": "Cuộc gọi trực tiếp nhanh hơn, nhưng thiết bị của người kia có thể biết địa chỉ IP của bạn. Cuộc gọi chuyển tiếp qua máy chủ ẩn địa chỉ này nhưng chất lượng có thể thấp hơn một chút.",
+      "lowData": "Dùng ít dữ liệu hơn cho cuộc gọi",
+      "lowData_always": "Luôn luôn",
+      "lowData_mobile": "Khi dùng dữ liệu di động",
+      "lowData_never": "Không bao giờ",
+      "lowDataHint": "Giảm chất lượng cuộc gọi để tiết kiệm dữ liệu. “Khi dùng dữ liệu di động” chỉ tiết kiệm khi điện thoại không dùng Wi-Fi; khi đó máy tính dùng chất lượng bình thường. Áp dụng trên mọi thiết bị của bạn."
     },
     "bots": {
       "title": "Bot",
@@ -1132,7 +1193,8 @@
       "declinedByYou": "Bạn đã từ chối cuộc gọi thoại",
       "busy": "Máy bận",
       "failed": "Cuộc gọi không kết nối được",
-      "notAccepted": "Không nhận cuộc gọi"
+      "notAccepted": "Không nhận cuộc gọi",
+      "dropped": "Cuộc gọi bị rớt · {{duration}}"
     },
     "videoTitle": "Cuộc gọi video",
     "incomingVideo": "Cuộc gọi video đến…",
@@ -1160,6 +1222,8 @@
     "shareScreen": "Chia sẻ màn hình",
     "stopSharing": "Dừng chia sẻ",
     "askScreen": "Yêu cầu xem màn hình",
+    "pip": "Hình trong hình",
+    "pipExit": "Thoát hình trong hình",
     "askedScreen": "Đã yêu cầu {{name}} chia sẻ màn hình…",
     "screenRequest": "{{name}} muốn xem màn hình của bạn",
     "screenRequestShare": "Chia sẻ",
@@ -1173,7 +1237,8 @@
       "weak": "Kết nối yếu",
       "mine": "Kết nối của bạn yếu: giọng nói của bạn có thể bị ngắt quãng",
       "peer": "Kết nối của {{name}} có vẻ yếu",
-      "cameraStopped": "Camera của bạn đã tự động tắt để giữ giọng nói rõ ràng (kết nối yếu). Bạn có thể bật lại."
+      "cameraStopped": "Camera của bạn đã tự động tắt để giữ giọng nói rõ ràng (kết nối yếu). Bạn có thể bật lại.",
+      "videoReduced": "Băng thông thấp — đã giảm chất lượng video"
     },
     "feedback": {
       "title": "Đánh giá chất lượng cuộc gọi",
@@ -1192,7 +1257,57 @@
         "blurry": "Hình ảnh không rõ",
         "dropped": "Cuộc gọi tự kết thúc",
         "slow": "Kết nối chậm"
-      }
+      },
+      "includeStats": "Kèm thống kê kỹ thuật của cuộc gọi",
+      "includeStatsHint": "Chỉ số liệu kết nối (độ trễ, gói bị mất, codec). Không có tên, số điện thoại hay địa chỉ IP."
+    },
+    "reactions": "Biểu cảm",
+    "moreEmoji": "Thêm emoji",
+    "devices": {
+      "button": "Thiết bị",
+      "microphone": "Micrô",
+      "camera": "Camera",
+      "speaker": "Loa",
+      "default": "Mặc định của hệ thống",
+      "micN": "Micrô {{n}}",
+      "cameraN": "Camera {{n}}",
+      "speakerN": "Loa {{n}}",
+      "switchCamera": "Đổi camera",
+      "fallback": "Thiết bị đã chọn không khả dụng. Đang dùng thiết bị mặc định.",
+      "micGone": "Micrô đã bị ngắt. Đang dùng micrô mặc định.",
+      "cameraGone": "Camera đã bị ngắt. Đang dùng camera mặc định.",
+      "speakerGone": "Loa đã bị ngắt. Đang dùng loa mặc định.",
+      "notConnected": "Thiết bị đã lưu (chưa kết nối)",
+      "namesHint": "Tên thiết bị sẽ hiện khi bạn cho phép truy cập micrô hoặc camera, ví dụ bằng cách thử chúng bên dưới.",
+      "testMic": "Thử micrô",
+      "stopTest": "Dừng thử",
+      "micLevel": "Mức micrô",
+      "previewCamera": "Xem trước camera",
+      "stopPreview": "Dừng xem trước",
+      "testSpeaker": "Phát âm thanh thử",
+      "speakerSystem": "Cuộc gọi dùng loa được chọn trong cài đặt âm thanh của hệ thống."
+    },
+    "reconnecting": "Đang kết nối lại…",
+    "switchedToMobile": "Đã chuyển sang dữ liệu di động",
+    "stats": {
+      "title": "Thống kê cuộc gọi",
+      "none": "Chưa có cuộc gọi nào trên thiết bị này kể từ khi mở ứng dụng.",
+      "hint": "Từ cuộc gọi gần nhất của bạn trên thiết bị này. Chỉ giữ trong bộ nhớ, không bao giờ được lưu.",
+      "duration": "Thời lượng",
+      "rtt": "Khứ hồi (trung vị / 90%)",
+      "jitter": "Jitter (trung vị / 90%)",
+      "loss": "Mất gói (trung vị / 90%)",
+      "freezes": "Video bị đứng hình",
+      "relayed": "Qua relay",
+      "yes": "Có",
+      "no": "Không",
+      "codecs": "Codec",
+      "end": "Kết thúc thế nào",
+      "end_local": "Bạn đã gác máy",
+      "end_remote": "Người kia đã gác máy",
+      "end_dropped": "Mất kết nối",
+      "end_failed": "Không thể kết nối",
+      "videoAdapt": "Đã giảm chất lượng video"
     }
   },
   "kt": {
@@ -1391,18 +1506,20 @@
     "bold": "Đậm",
     "italic": "Nghiêng",
     "strike": "Gạch ngang",
-    "mono": "Đơn cách"
+    "mono": "Đơn cách",
+    "spoiler": "Spoiler"
   },
   "pin": {
     "action": "Ghim",
     "unpin": "Bỏ ghim",
     "pinned": "Đã ghim",
     "title": "Ghim trong bao lâu?",
-    "hint": "Tin ghim chỉ nằm trên thiết bị này. Mỗi cuộc trò chuyện có tối đa 3 tin ghim; ghim thêm sẽ thay tin cũ nhất.",
+    "hint": "Mọi người trong cuộc trò chuyện này đều thấy tin nhắn được ghim. Mỗi cuộc trò chuyện có tối đa 3; ghim thêm tin nhắn sẽ thay thế tin cũ nhất.",
     "confirm": "Ghim",
     "h24": "24 giờ",
     "d7": "7 ngày",
     "d30": "30 ngày",
+    "forever": "Đến khi bỏ ghim",
     "bar": "Tin nhắn đã ghim",
     "barCount": "Tin nhắn đã ghim {{index}} / {{count}}"
   },
@@ -1412,7 +1529,7 @@
     "starred": "Đã gắn sao",
     "title": "Tin nhắn gắn sao",
     "empty": "Không có tin nhắn gắn sao",
-    "emptyHint": "Gắn sao một tin nhắn để tìm lại ở đây. Dấu sao chỉ nằm trên thiết bị này và hết hạn sau 7 ngày."
+    "emptyHint": "Gắn sao cho tin nhắn để tìm lại ở đây. Dấu sao là riêng tư: chỉ các thiết bị của bạn nhìn thấy."
   },
   "invite": {
     "publicTitle": "Nhóm công khai",
@@ -1501,6 +1618,36 @@
       "joined": "Cuộc gọi nhóm · {{duration}}",
       "startedByYou": "Bạn đã bắt đầu cuộc gọi nhóm",
       "missed": "{{actor}} đã bắt đầu cuộc gọi nhóm"
+    },
+    "raiseHand": "Giơ tay",
+    "lowerHand": "Hạ tay",
+    "handRaised": "{{name}} đã giơ tay",
+    "raisedHands": "Đang giơ tay ({{count}})",
+    "lowerHandAsk": "Bạn đang nói. Hạ tay xuống?",
+    "layoutGrid": "Lưới",
+    "layoutSpeaker": "Người nói",
+    "pin": "Ghim",
+    "unpin": "Bỏ ghim",
+    "askMute": "Yêu cầu tắt tiếng",
+    "mutedBy": "{{name}} đã tắt tiếng bạn",
+    "removeFromCall": "Xóa khỏi cuộc gọi",
+    "removeConfirm": "Xóa {{name}} khỏi cuộc gọi này? Họ sẽ không thể tham gia lại.",
+    "removedBy": "{{name}} đã xóa bạn khỏi cuộc gọi",
+    "removed": "{{name}} đã bị xóa khỏi cuộc gọi",
+    "removedBanner": "Bạn đã bị xóa khỏi cuộc gọi này",
+    "autoMuted": "Cuộc gọi có nhiều người nên bạn tham gia ở chế độ tắt tiếng.",
+    "large": {
+      "start": "Cuộc gọi nhóm lớn",
+      "badge": "Cuộc gọi lớn",
+      "hint": "Tối đa {{max}} người qua bộ chuyển tiếp phương tiện của máy chủ. Giọng nói và video vẫn được mã hóa đầu cuối: bộ chuyển tiếp không bao giờ có khóa.",
+      "unsupported": "Đây là cuộc gọi lớn. Cuộc gọi cần mã hóa từng khung âm thanh và video ngay trên thiết bị, điều mà ứng dụng này không làm được trên hệ thống này. Hãy tham gia từ ứng dụng điện thoại hoặc máy tính khác, hoặc cập nhật ứng dụng.",
+      "outdated": "Cần cập nhật ứng dụng để tham gia",
+      "connectFailed": "Không thể kết nối tới bộ chuyển tiếp phương tiện của cuộc gọi.",
+      "page": "{{page}} / {{pages}}",
+      "prevPage": "Trang trước",
+      "nextPage": "Trang sau",
+      "speakerView": "Chế độ người nói",
+      "gridView": "Chế độ lưới"
     }
   },
   "viewOnce": {
@@ -2287,5 +2434,234 @@
     "corrupt": "Tệp đến nơi không còn nguyên vẹn nên đã bị xóa. Hãy nhờ gửi lại.",
     "speedLimit": "Giới hạn tốc độ",
     "speedNone": "Không giới hạn"
+  },
+  "noteToSelf": {
+    "title": "Ghi chú cho bản thân",
+    "hint": "Ghi chú, tệp và tin nhắn thoại cho chính bạn, trên mọi thiết bị của bạn"
+  },
+  "scheduled": {
+    "sendLater": "Gửi sau",
+    "inOneHour": "Sau 1 giờ",
+    "tonight": "Tối nay lúc {{time}}",
+    "tomorrow": "Ngày mai lúc {{time}}",
+    "custom": "Chọn ngày và giờ",
+    "schedule": "Lên lịch",
+    "bar": "Tin nhắn đã lên lịch ({{count}})",
+    "title": "Tin nhắn đã lên lịch",
+    "deviceOnly": "Được lưu mã hóa trên thiết bị này và gửi từ đây vào thời điểm đã chọn khi ứng dụng đang mở. Nếu lúc đó ứng dụng đã đóng, tin nhắn sẽ được gửi ngay khi bạn mở nó.",
+    "sendNow": "Gửi ngay",
+    "sendsAt": "Gửi {{when}}",
+    "failed": "Chưa gửi: {{error}}",
+    "attachments": "Tệp đính kèm: {{count}}",
+    "pastTime": "Hãy chọn một thời điểm trong tương lai",
+    "scheduledFor": "Đã lên lịch vào {{when}}",
+    "editTitle": "Sửa tin nhắn đã lên lịch"
+  },
+  "folders": {
+    "title": "Thư mục",
+    "hint": "Thư mục là các tab trong danh sách trò chuyện. Bạn có thể có tối đa {{count}} thư mục và chúng được giữ trên mọi thiết bị của bạn.",
+    "new": "Thư mục mới",
+    "edit": "Sửa thư mục",
+    "delete": "Xóa thư mục",
+    "addTo": "Thêm vào thư mục",
+    "name": "Tên",
+    "namePlaceholder": "Ví dụ: Công việc",
+    "emoji": "Emoji của thư mục",
+    "noEmoji": "Không có emoji",
+    "rules": "Cuộc trò chuyện trong thư mục này",
+    "ruleDirect": "Tất cả cuộc trò chuyện riêng",
+    "ruleGroups": "Tất cả nhóm",
+    "ruleUnread": "Chỉ cuộc trò chuyện chưa đọc",
+    "ruleUnreadHint": "Ẩn các cuộc trò chuyện không có tin nhắn chưa đọc",
+    "ruleMuted": "Bao gồm cuộc trò chuyện đã tắt thông báo",
+    "included": "Cuộc trò chuyện đã thêm",
+    "excluded": "Cuộc trò chuyện bị loại trừ",
+    "addChats": "Thêm cuộc trò chuyện",
+    "excludeChats": "Loại trừ cuộc trò chuyện",
+    "includeTitle": "Cuộc trò chuyện cần thêm",
+    "excludeTitle": "Cuộc trò chuyện cần loại trừ",
+    "removeChat": "Gỡ bỏ",
+    "unknownChat": "Cuộc trò chuyện không có trên thiết bị này",
+    "noChats": "Không có cuộc trò chuyện",
+    "needName": "Hãy đặt tên cho thư mục.",
+    "needChats": "Hãy bật một loại cuộc trò chuyện hoặc thêm cuộc trò chuyện.",
+    "limit": "Bạn có thể có tối đa {{count}} thư mục.",
+    "moveUp": "Di chuyển lên",
+    "moveDown": "Di chuyển xuống",
+    "suggested": "Thư mục gợi ý",
+    "archivedHint": "Cuộc trò chuyện này đã được lưu trữ: nó sẽ xuất hiện lại trong thư mục khi bạn bỏ lưu trữ.",
+    "preset": {
+      "unread": "Chưa đọc",
+      "direct": "Riêng tư",
+      "groups": "Nhóm"
+    },
+    "presetHint": {
+      "unread": "Cuộc trò chuyện có tin nhắn chưa đọc",
+      "direct": "Các cuộc trò chuyện một-một của bạn",
+      "groups": "Tất cả nhóm của bạn"
+    }
+  },
+  "calls": {
+    "title": "Cuộc gọi",
+    "all": "Tất cả",
+    "missed": "Gọi nhỡ",
+    "incoming": "Gọi đến",
+    "outgoing": "Gọi đi",
+    "declined": "Đã từ chối",
+    "empty": "Chưa có cuộc gọi nào",
+    "emptyMissed": "Không có cuộc gọi nhỡ",
+    "start": "Bắt đầu cuộc gọi",
+    "search": "Tìm danh bạ",
+    "inProgress": "Đang diễn ra",
+    "callBack": "Gọi lại",
+    "openChat": "Mở cuộc trò chuyện",
+    "delete": "Xóa khỏi nhật ký cuộc gọi",
+    "clear": "Xóa nhật ký cuộc gọi",
+    "clearBody": "Mọi cuộc gọi sẽ bị xóa khỏi danh sách này và khỏi các cuộc trò chuyện, trên tất cả thiết bị của bạn.",
+    "missedFrom": "Cuộc gọi nhỡ từ {{name}}",
+    "missedVideoFrom": "Cuộc gọi video nhỡ từ {{name}}",
+    "missedCall": "Cuộc gọi nhỡ"
+  },
+  "mediaSettings": {
+    "section": "Phương tiện",
+    "quality": "Chất lượng ảnh và video khi gửi",
+    "standard": "Tiêu chuẩn",
+    "high": "Cao",
+    "qualityHint": "Chất lượng cao gửi ảnh sắc nét và lớn hơn, mất nhiều thời gian gửi hơn. Vị trí và các chi tiết khác của ảnh luôn bị xóa.",
+    "autoDownload": "Tự động tải xuống",
+    "autoHint": "Không có gì trong yêu cầu nhắn tin tự tải xuống.",
+    "photos": "Ảnh",
+    "videos": "Video",
+    "voice": "Tin nhắn thoại",
+    "files": "Tệp",
+    "wifi": "Khi dùng Wi-Fi",
+    "cellular": "Khi dùng dữ liệu di động",
+    "hd": "HD",
+    "hdOn": "Chất lượng cao: bật",
+    "hdOff": "Chất lượng cao: tắt"
+  },
+  "notifProfiles": {
+    "title": "Hồ sơ thông báo",
+    "hint": "Khi một hồ sơ đang bật, chỉ những cuộc trò chuyện bạn cho phép mới có thể thông báo cho bạn. Hãy tự bật hoặc đặt lịch tự động.",
+    "new": "Hồ sơ mới",
+    "edit": "Sửa hồ sơ",
+    "delete": "Xóa hồ sơ",
+    "name": "Tên",
+    "namePlaceholder": "Công việc, Ngủ…",
+    "emoji": "Biểu tượng cảm xúc",
+    "needName": "Hãy đặt tên cho hồ sơ.",
+    "limit": "Bạn có thể có tối đa {{count}} hồ sơ.",
+    "allowed": "Cuộc trò chuyện được phép",
+    "allowedHint": "Tin nhắn và cuộc gọi từ các cuộc trò chuyện này vẫn thông báo cho bạn.",
+    "addAllowed": "Thêm cuộc trò chuyện",
+    "callsEveryone": "Cho phép cuộc gọi từ mọi người",
+    "callsEveryoneHint": "Cuộc gọi từ bất kỳ ai đều đổ chuông; tin nhắn vẫn im lặng.",
+    "mentions": "Thông báo khi được @nhắc đến",
+    "schedule": "Lịch",
+    "scheduleHint": "Tự động bật vào những thời điểm đã đặt",
+    "start": "Bắt đầu",
+    "end": "Kết thúc",
+    "overnight": "Kết thúc vào ngày hôm sau.",
+    "noDays": "Hãy chọn ít nhất một ngày.",
+    "everyDay": "Mỗi ngày",
+    "allDay": "Cả ngày",
+    "on": "Bật",
+    "off": "Tắt",
+    "turnOn": "Bật",
+    "turnOff": "Tắt",
+    "turnOnTitle": "Bật {{name}}",
+    "untilOff": "Cho đến khi bạn tắt",
+    "untilTime": "Đến {{time}}",
+    "choice": {
+      "forever": "Cho đến khi tôi tắt",
+      "hour": "Trong 1 giờ",
+      "schedule": "Cho đến khi lịch kết thúc"
+    }
+  },
+  "callLink": {
+    "section": "Liên kết cuộc gọi",
+    "create": "Tạo liên kết cuộc gọi",
+    "newTitle": "Liên kết cuộc gọi mới",
+    "name": "Tên",
+    "namePlaceholder": "Cuộc gọi nhóm làm việc",
+    "approval": "Duyệt người tham gia mới",
+    "approvalHint": "Người mở liên kết sẽ chờ cho đến khi quản trị viên cho vào.",
+    "expiry": "Thời hạn liên kết",
+    "expiryChoice": {
+      "never": "Không có ngày kết thúc",
+      "1h": "Trong 1 giờ",
+      "1d": "Trong 1 ngày",
+      "7d": "Trong 7 ngày",
+      "30d": "Trong 30 ngày"
+    },
+    "expiresAt": "Có hiệu lực đến {{time}}",
+    "expired": "Đã hết hạn",
+    "hint": "Bất kỳ ai có liên kết đều có thể tham gia cuộc gọi, ngay bây giờ hoặc sau này. Tối đa {{max}} thiết bị cùng lúc.",
+    "share": "Chia sẻ liên kết",
+    "settings": "Cài đặt liên kết cuộc gọi",
+    "delete": "Xóa liên kết cuộc gọi",
+    "deleteBody": "Liên kết ngừng hoạt động với mọi người và liên kết cuộc gọi rời khỏi danh sách của bạn.",
+    "leaveBody": "Liên kết cuộc gọi rời khỏi danh sách của bạn. Bạn chỉ có thể quay lại bằng liên kết của nó.",
+    "resetBody": "Liên kết hiện tại ngừng hoạt động. Những người bạn đã từ chối có thể xin lại bằng liên kết mới.",
+    "linkOff": "Liên kết đang tắt",
+    "turnOn": "Tạo liên kết mới",
+    "notAdmin": "Chỉ quản trị viên thấy và chia sẻ liên kết.",
+    "inCall": "Trong cuộc gọi: {{count}}",
+    "waitingCount": "Đang chờ vào: {{count}}"
+  },
+  "preJoin": {
+    "title": "Tham gia cuộc gọi",
+    "cameraOff": "Camera của bạn đang tắt",
+    "nobody": "Chưa có ai trong cuộc gọi",
+    "inCall": "Trong cuộc gọi: {{names}}",
+    "inCallMore": "Trong cuộc gọi: {{names}} +{{count}}",
+    "full": "Cuộc gọi đã đầy",
+    "waiting": "Đang chờ quản trị viên cho bạn vào…",
+    "denied": "Quản trị viên đã không cho bạn vào.",
+    "start": "Bắt đầu cuộc gọi"
+  },
+  "lobby": {
+    "wants": "{{name}} muốn tham gia",
+    "many": "Muốn tham gia: {{count}}",
+    "show": "Hiện",
+    "hide": "Ẩn",
+    "approve": "Duyệt",
+    "deny": "Từ chối",
+    "approveAll": "Duyệt tất cả",
+    "denyAll": "Từ chối tất cả"
+  },
+  "backups": {
+    "title": "Sao lưu vào thư mục",
+    "hint": "Bản sao được mã hóa của các cuộc trò chuyện, danh bạ, nhóm và cài đặt, lưu trong thư mục bạn chọn. Chỉ tài khoản của bạn mở được: khôi phục khi đăng nhập trên bản cài đặt mới.",
+    "noFolder": "Chưa chọn thư mục",
+    "chooseFolder": "Chọn thư mục",
+    "iosFolder": "Lưu trong ứng dụng Tệp, trong thư mục Backups của ứng dụng này.",
+    "now": "Sao lưu ngay",
+    "running": "Đang sao lưu… {{percent}}%",
+    "done": "Đã lưu bản sao: {{messages}} tin nhắn, {{media}} tệp đa phương tiện.",
+    "last": "Bản sao gần nhất: {{date}} ({{size}})",
+    "never": "Chưa có bản sao nào.",
+    "failed": "Lần sao lưu gần nhất thất bại: {{error}}",
+    "auto": "Sao lưu tự động",
+    "auto_off": "Tắt",
+    "auto_daily": "Hằng ngày",
+    "auto_weekly": "Hằng tuần",
+    "keep": "Số bản sao giữ lại",
+    "media": "Kèm ảnh và tệp",
+    "mediaHint": "Bản sao sẽ lớn hơn. Tin nhắn tự hủy và xem một lần không bao giờ được sao lưu.",
+    "purge": "Xóa bằng mật khẩu khẩn cấp",
+    "purgeHint": "Mật khẩu khẩn cấp cũng xóa các bản sao của tài khoản này trong thư mục.",
+    "temporary": "Không sao lưu khi chế độ tạm thời đang bật.",
+    "restore": "Khôi phục từ tệp sao lưu",
+    "restoreHint": "Đưa lại các cuộc trò chuyện từ bản sao do tài khoản này tạo. Những gì đã có ở đây được giữ lại, và thiết bị này giữ khóa bảo mật riêng.",
+    "restoreOffer": "Khôi phục cuộc trò chuyện từ bản sao?",
+    "restoreConfirm": "Khôi phục bản sao ngày {{date}}?",
+    "restoring": "Đang khôi phục… {{percent}}%",
+    "restored": "Đã khôi phục {{messages}} tin nhắn và {{media}} tệp đa phương tiện.",
+    "skip": "Để sau",
+    "errWrongAccount": "Bản sao này thuộc tài khoản khác.",
+    "errCorrupt": "Tệp sao lưu bị hỏng hoặc đã bị thay đổi. Không có gì được khôi phục.",
+    "errNotBackup": "Đây không phải tệp sao lưu.",
+    "errFolder": "Không thể dùng thư mục sao lưu. Hãy chọn thư mục khác."
   }
 }

@@ -9,12 +9,16 @@ import { loadHiddenClose } from "../lib/hiddenClose";
 import { takeJustOpened } from "../lib/profiles";
 import { loadCallSettings } from "../lib/callSettings";
 import { loadMediaRetention } from "../lib/mediaRetention";
+import { loadMediaSettings } from "../lib/mediaSettings";
 import { loadDefaultTimer } from "../lib/defaultTimer";
+import { loadChatFolders } from "../lib/chatFolders";
 import { loadDnd } from "../lib/dnd";
+import { loadProfiles } from "../lib/notificationProfiles";
 import { loadNotices } from "./notices";
+import { loadCallLog } from "./callLog";
 import { ensureNotificationPermission } from "../lib/platform";
 import { viewKey } from "../features/sessions/sessionLogic";
-import type { Conversation, ConversationSettingsPatch, LoggedOutEvent, Mention, Message } from "../lib/types";
+import type { ConversationSettingsPatch, LoggedOutEvent, Mention, Message } from "../lib/types";
 import {
   addMessagePage,
   getApp,
@@ -24,6 +28,7 @@ import {
   setConvLoading,
   upsertContact,
   upsertConversation,
+  conversationMap,
   upsertMessage,
   type SettingsSection,
 } from "./app";
@@ -91,18 +96,22 @@ export async function loadSession() {
     // A connection event that arrived while we waited is newer than this answer.
     ...(connectionEventCount() === eventsBefore ? { connection } : {}),
     contacts: Object.fromEntries(contacts.map((c) => [c.account_id, c])),
-    conversations: Object.fromEntries(conversations.map((c) => [c.id, c])),
+    conversations: conversationMap(conversations),
   });
   api
     .checkServer(details.account.server_url)
     .then((serverInfo) => setApp({ serverInfo }))
     .catch(() => undefined);
   void loadDnd();
+  void loadProfiles();
   void loadCallSettings();
   void loadMediaRetention();
+  void loadMediaSettings();
   void loadDefaultTimer();
+  void loadChatFolders();
   void loadHiddenClose();
   void loadNotices();
+  void loadCallLog();
   void ensureNotificationPermission();
 }
 
@@ -133,9 +142,18 @@ export function signedOut(reason: LoggedOutEvent["reason"] | null) {
 // navigation
 // ---------------------------------------------------------------------------
 
+/** The chat opened with "Peek" (read without receipts until it is left), if any. */
+let peekedId: string | null = null;
+
 export function openConversation(id: string | null) {
   const s = getApp();
   if (s.activeId === id) return;
+  // Leaving a peeked chat ends its reading without receipts; it stays unread.
+  if (peekedId && peekedId !== id) {
+    const left = peekedId;
+    peekedId = null;
+    void api.setReadIncognito({ conversation_id: left, on: false }).catch(() => undefined);
+  }
   setApp({ activeId: id, infoOpen: false, selection: null, highlightId: null });
   if (!id) return;
   const c = s.conversations[id];
@@ -147,8 +165,45 @@ export function openConversation(id: string | null) {
   if (c?.kind === "group") void loadGroup(id);
 }
 
+/**
+ * Peek: opens a chat without sending read receipts or marking it read on our other devices;
+ * leaving it ends that (a chat already read without receipts keeps the mode).
+ */
+export async function peekConversation(id: string) {
+  const c = getApp().conversations[id];
+  if (!c) return;
+  if (!c.read_incognito) {
+    const ok = await attempt(async () => {
+      await api.setReadIncognito({ conversation_id: id, on: true });
+      return true;
+    });
+    if (!ok) return;
+    upsertConversation({ ...c, read_incognito: true });
+  }
+  if (getApp().activeId !== id) openConversation(id);
+  if (!c.read_incognito) peekedId = id;
+}
+
+/** Reading without receipts on or off; turned off in the open chat, the chat is read now. */
+export async function setReadIncognito(id: string, on: boolean) {
+  const ok = await attempt(async () => {
+    await api.setReadIncognito({ conversation_id: id, on });
+    return true;
+  });
+  if (!ok) return;
+  if (peekedId === id) peekedId = null;
+  const c = getApp().conversations[id];
+  if (c) upsertConversation({ ...c, read_incognito: on });
+  if (!on && getApp().activeId === id) void api.markRead({ conversation_id: id }).catch(() => undefined);
+}
+
 export function openSettings(section: SettingsSection | null = null) {
   setApp({ sidebar: "settings", settingsSection: section });
+}
+
+/** The Calls tab (a pane of the sidebar). */
+export function openCalls() {
+  setApp({ sidebar: "calls", settingsSection: null });
 }
 
 /** Notices from the server operator (a pane of the sidebar, like starred messages). */
@@ -158,6 +213,25 @@ export function openNotices() {
 
 export async function openDirect(accountId: string) {
   const c = await attempt(() => api.openDirectConversation({ account_id: accountId }));
+  if (!c) return;
+  upsertConversation(c);
+  setApp({ sidebar: "chats", chatFilter: c.archived ? "archived" : getApp().chatFilter === "archived" ? "all" : getApp().chatFilter });
+  openConversation(c.id);
+}
+
+/** Reply privately: opens the direct chat with the author of a group message, quoting it. */
+export async function replyPrivately(m: Message) {
+  const c = await attempt(() => api.openDirectConversation({ account_id: m.sender_account_id }));
+  if (!c) return;
+  upsertConversation(c);
+  setApp({ sidebar: "chats", chatFilter: c.archived ? "archived" : getApp().chatFilter === "archived" ? "all" : getApp().chatFilter });
+  openConversation(c.id);
+  setComposing(c.id, { replyTo: m, editing: null });
+}
+
+/** Opens "Note to Self", our conversation with ourselves (linked devices only). */
+export async function openNoteToSelf() {
+  const c = await attempt(() => api.openNoteToSelf());
   if (!c) return;
   upsertConversation(c);
   setApp({ sidebar: "chats", chatFilter: c.archived ? "archived" : getApp().chatFilter === "archived" ? "all" : getApp().chatFilter });
@@ -237,6 +311,15 @@ export async function sendMessage(req: Parameters<typeof api.sendMessage>[0]) {
   return m;
 }
 
+/** Schedules a message (features/conversation/Scheduled); the quoted message as for sending. */
+export async function scheduleMessage(req: Parameters<typeof api.scheduleMessage>[0]) {
+  const comp = getApp().composing[req.conversation_id];
+  const reply_to = req.reply_to ?? comp?.replyTo?.id;
+  const s = await attempt(() => api.scheduleMessage({ ...req, reply_to }));
+  if (s) setComposing(req.conversation_id, { replyTo: null });
+  return s;
+}
+
 export async function react(m: Message, emoji: string | null) {
   const res = await attempt(() => api.react({ message_id: m.id, emoji }));
   if (res) upsertMessage(res);
@@ -276,7 +359,7 @@ export async function setBlocked(accountId: string, blocked: boolean) {
 
 export async function reloadConversations() {
   const list = await attempt(() => api.listConversations());
-  if (list) setApp({ conversations: Object.fromEntries(list.map((c: Conversation) => [c.id, c])) });
+  if (list) setApp({ conversations: conversationMap(list) });
 }
 
 // ---------------------------------------------------------------------------
@@ -303,6 +386,10 @@ export function goBack(): boolean {
     if (s.settingsSection === "blocked") setApp({ settingsSection: "privacy" });
     else if (s.settingsSection && window.matchMedia("(max-width: 767px)").matches) setApp({ settingsSection: null });
     else setApp({ sidebar: "chats", settingsSection: null });
+    return true;
+  }
+  if (s.sidebar === "new_call") {
+    setApp({ sidebar: "calls" });
     return true;
   }
   if (s.sidebar !== "chats") {

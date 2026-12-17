@@ -124,6 +124,8 @@ export function systemText(s: SystemEvent, t: TFunction): string {
       return t("system.adminRevoked", { actor, targets });
     case "group_history_cleared":
       return t(you ? "system.historyClearedYou" : "system.historyCleared", { actor });
+    case "group_ended":
+      return t(you ? "system.groupEndedYou" : "system.groupEnded", { actor });
     case "disappearing_changed": {
       const secs = Number(s.value ?? 0);
       return secs
@@ -138,6 +140,8 @@ export function systemText(s: SystemEvent, t: TFunction): string {
       return s.value === "off"
         ? t(you ? "system.screenshotNoticesOffYou" : "system.screenshotNoticesOff", { actor })
         : t(you ? "system.screenshotNoticesOnYou" : "system.screenshotNoticesOn", { actor });
+    case "message_pinned":
+      return t(you ? "system.messagePinnedYou" : "system.messagePinned", { actor });
     case "identity_changed":
       return t("system.identityChanged", { actor });
     case "contact_joined":
@@ -190,16 +194,19 @@ function callText(value: string | null, outgoing: boolean, t: TFunction): string
   let status = "missed";
   let duration = 0;
   try {
-    const v = JSON.parse(value ?? "{}") as { status?: string; duration_ms?: number };
+    const v = JSON.parse(value ?? "{}") as { status?: string; duration_ms?: number; dropped?: boolean };
     status = v.status ?? status;
     duration = v.duration_ms ?? 0;
+    // An answered call whose connection was lost: "Call dropped · 1:05".
+    if (status === "answered" && v.dropped === true) status = "dropped";
   } catch {
     // Unknown format: show it as a missed call.
   }
-  if (status === "answered") {
+  if (status === "answered" || status === "dropped") {
     const mins = Math.floor(duration / 60_000);
     const secs = Math.floor((duration % 60_000) / 1000);
     const length = `${mins}:${String(secs).padStart(2, "0")}`;
+    if (status === "dropped") return t("call.history.dropped", { duration: length });
     return t(outgoing ? "call.history.outgoing" : "call.history.incoming", { duration: length });
   }
   if (outgoing) {

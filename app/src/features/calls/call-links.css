@@ -1,0 +1,146 @@
+/* Call links (CallLinks.tsx), the pre-join screen (PreJoin.tsx) and the lobby requests in a
+   group call's screen (LobbyRequests.tsx). */
+.call-link-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent-soft, var(--sunk));
+  color: var(--accent, var(--ink));
+}
+
+.call-link-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.call-link-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.call-link-rename {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.call-link-rename > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.call-link-people {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 32vh;
+  overflow-y: auto;
+}
+
+.call-link-person {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* the pre-join screen */
+.prejoin {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.prejoin-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #111418;
+  color: #fff;
+}
+
+.prejoin-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Like a mirror, as in the call. */
+  transform: scaleX(-1);
+}
+
+.prejoin-off {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.prejoin-off .hint {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.prejoin-controls {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.prejoin-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.prejoin-title {
+  font-size: 18px;
+  font-weight: 650;
+}
+
+/* people waiting to be let in, in the call screen */
+.lobby {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: min(560px, 92vw);
+  margin: 8px auto 0;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: rgba(20, 24, 30, 0.88);
+  color: #fff;
+  font-size: 14px;
+}
+
+.lobby-head,
+.lobby-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.lobby .link-btn {
+  color: #fff;
+}
+
+.lobby-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 30vh;
+  overflow-y: auto;
+}

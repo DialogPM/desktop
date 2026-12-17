@@ -1,6 +1,6 @@
 import { Tooltip } from "@mantine/core";
 import { useDebouncedValue } from "@mantine/hooks";
-import { IconArchive, IconLink, IconMoonStars, IconStar } from "@tabler/icons-react";
+import { IconArchive, IconBellCog, IconLink, IconMoonStars, IconStar } from "@tabler/icons-react";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Virtuoso } from "react-virtuoso";
@@ -12,25 +12,29 @@ import { formatListTime } from "../../lib/format";
 import { useIsMobile, useLocale } from "../../lib/hooks";
 import { isolate, previewText } from "../../lib/messageText";
 import type { Conversation, Message } from "../../lib/types";
-import { openConversation, openNotices, openSettings } from "../../store/actions";
+import { openConversation, openNoteToSelf, openNotices, openSettings } from "../../store/actions";
 import { setApp, useApp, type ChatFilter } from "../../store/app";
 import { accountQueryKind } from "./accountLookup";
 import { AccountLookupRow } from "./AccountLookupRow";
 import { ChatListItem } from "./ChatListItem";
 import { ConvOfficialBadge } from "./ConvOfficialBadge";
 import { openMyQr } from "./MyQrModal";
-import { NewChatPane } from "./NewChatPane";
+import { matchesNoteToSelf, NewChatPane, NoteToSelfRow } from "./NewChatPane";
 import { NewGroupPane } from "./NewGroupPane";
 import { StarredPane } from "./StarredPane";
 import { NoticesPane } from "../notices/NoticesPane";
+import { CallsPane, NewCallPane } from "../calls/CallsPane";
 import { useNotices } from "../../store/notices";
 import { openJoinLink } from "../groups/InviteDialogs";
 import { openConferences, openNewConference } from "../conferences/Conferences";
 import { isRequest } from "../conversation/requestActions";
 import { isEmptyChat } from "./emptyChat";
 import { dndUntilText, useDnd } from "../../lib/dnd";
+import { activeProfile, profileUntilText, useProfiles } from "../../lib/notificationProfiles";
 import { toggleDnd } from "../settings/dndDialog";
 import { TransferBar } from "../transfers/TransferBar";
+import { folderName, folderOfFilter, folderUnread, inFolder, useChatFolders } from "../../lib/chatFolders";
+import { openFolderEditor } from "./folders";
 
 /** Left pane: the chat list, or the "new chat" / "new group" flows. */
 export function Sidebar() {
@@ -39,6 +43,8 @@ export function Sidebar() {
   if (sidebar === "new_group") return <NewGroupPane />;
   if (sidebar === "starred") return <StarredPane />;
   if (sidebar === "notices") return <NoticesPane />;
+  if (sidebar === "calls") return <CallsPane />;
+  if (sidebar === "new_call") return <NewCallPane />;
   return <ChatsPane />;
 }
 
@@ -59,48 +65,69 @@ function ChatsPane() {
   const filter = useApp((s) => s.chatFilter);
   const temporary = useApp((s) => s.temporaryMode);
   const dndUntil = useDnd((s) => s.until);
+  const profiles = useProfiles();
+  const onProfile = activeProfile(profiles);
   const noticesSupported = useNotices((s) => s.supported);
   const [query, setQuery] = useState("");
   const q = query.trim().toLowerCase();
 
   // A direct chat with nothing in it (opened and never written to, emptied by its timer or by
   // a delete from the other side) is not listed until it has a message; the open one stays.
+  // A call link's group is listed with the calls instead (features/calls/CallLinks.tsx).
   const shown = useMemo(
-    () => Object.values(conversations).filter((c) => c.id === activeId || !isEmptyChat(c)),
+    () => Object.values(conversations).filter((c) => c.id === activeId || (!isEmptyChat(c) && !c.call_link)),
     [conversations, activeId],
   );
+
+  const { folders, max: maxFolders } = useChatFolders();
+  // A filter left pointing to a folder removed (here or on another device) shows everything.
+  const folder = folderOfFilter(filter, folders);
+  const current: ChatFilter = filter.startsWith("folder:") && !folder ? "all" : filter;
 
   const counts = useMemo(() => {
     const all = shown;
     return {
       archived: all.filter((c) => c.archived).length,
-      unread: all.filter((c) => !c.archived && c.unread_count > 0).length,
       requests: all.filter(isRequest).length,
     };
   }, [shown]);
+  const folderCounts = useMemo(() => {
+    const now = Date.now();
+    return Object.fromEntries(folders.map((f) => [f.id, folderUnread(f, shown, now)]));
+  }, [folders, shown]);
 
   const list = useMemo(() => {
     // A search still finds them.
-    const all = q ? Object.values(conversations) : shown;
-    let out: Conversation[];
+    const all = q ? Object.values(conversations).filter((c) => !c.call_link) : shown;
     const digits = /^[\d\s-]+$/.test(q) ? q.replace(/\D/g, "") : "";
-    if (q) out = all.filter((c) => c.title.toLowerCase().includes(q) || (!!digits && !!c.peer_number?.includes(digits)));
-    else if (filter === "archived") out = all.filter((c) => c.archived);
-    else if (filter === "unread") out = all.filter((c) => !c.archived && c.unread_count > 0);
-    else if (filter === "groups") out = all.filter((c) => !c.archived && c.kind === "group");
-    else if (filter === "requests") out = all.filter(isRequest);
-    else out = all.filter((c) => !c.archived);
+    // Note to Self is found by its name in English too, and comes first.
+    if (q)
+      return sortConversations(
+        all.filter((c) => c.title.toLowerCase().includes(q) || (c.note_to_self && "note to self".includes(q)) || (!!digits && !!c.peer_number?.includes(digits))),
+      ).sort((a, b) => Number(!!b.note_to_self) - Number(!!a.note_to_self));
+    let out: Conversation[];
+    if (current === "archived") out = all.filter((c) => c.archived);
+    else if (current === "requests") out = all.filter(isRequest);
+    else if (folder) {
+      const now = Date.now();
+      out = all.filter((c) => inFolder(folder, c, now));
+    } else out = all.filter((c) => !c.archived);
     return sortConversations(out);
-  }, [conversations, shown, filter, q]);
+  }, [conversations, shown, current, folder, q]);
 
-  const filters: { key: ChatFilter; count?: number }[] = [
-    { key: "all" },
-    { key: "unread", count: counts.unread },
-    { key: "groups" },
-    { key: "archived", count: counts.archived },
+  // "All", the user's folders (lib/chatFolders.ts; the starting ones are Unread and Groups),
+  // then Archived.
+  const filters: { key: ChatFilter; label: string; count?: number }[] = [
+    { key: "all", label: t("chats.filter.all") },
+    ...folders.map((f) => ({
+      key: `folder:${f.id}` as ChatFilter,
+      label: `${f.emoji ? `${f.emoji} ` : ""}${folderName(f, t)}`,
+      count: folderCounts[f.id],
+    })),
+    { key: "archived", label: t("chats.filter.archived"), count: counts.archived },
   ];
   // Message requests get their own filter while there are any (they also stay in "all").
-  if (counts.requests > 0 || filter === "requests") filters.splice(1, 0, { key: "requests", count: counts.requests });
+  if (counts.requests > 0 || current === "requests") filters.splice(1, 0, { key: "requests", label: t("chats.filter.requests"), count: counts.requests });
 
   return (
     <>
@@ -119,6 +146,14 @@ function ChatsPane() {
               <button type="button" className="dnd-pill" onClick={() => openSettings("notifications")} aria-label={t("dnd.on")}>
                 <IconMoonStars size={13} />
                 {t("dnd.badge")}
+              </button>
+            </Tooltip>
+          )}
+          {onProfile && profiles.active && (
+            <Tooltip label={`${t("notifProfiles.on")} · ${profileUntilText(profiles.active.until)}`}>
+              <button type="button" className="dnd-pill" onClick={() => openSettings("notifications")} aria-label={`${t("notifProfiles.on")}: ${onProfile.name}`}>
+                {onProfile.emoji ?? <IconBellCog size={13} />}
+                {onProfile.name}
               </button>
             </Tooltip>
           )}
@@ -148,6 +183,9 @@ function ChatsPane() {
                 icon: <IconMoonStars size={18} />,
                 onClick: toggleDnd,
               },
+              ...(profiles.profiles.length > 0 || onProfile
+                ? [{ key: "profiles", label: t("notifProfiles.title"), icon: <IconBellCog size={18} />, onClick: () => openSettings("notifications") }]
+                : []),
               { key: "starred", label: t("star.title"), icon: <IconStar size={18} />, onClick: () => setApp({ sidebar: "starred" }) },
               ...(noticesSupported ? [{ key: "notices", label: t("notices.title"), icon: <Icon name="bell" size={18} />, onClick: openNotices }] : []),
               {
@@ -180,20 +218,33 @@ function ChatsPane() {
       </div>
       {!q && (
         <div className="filters" role="tablist">
-          {filters.map(({ key, count }) => (
+          {filters.map(({ key, label, count }) => (
             <button
               type="button"
               key={key}
               role="tab"
-              aria-selected={filter === key}
+              aria-selected={current === key}
               className="chip"
-              data-active={filter === key}
+              data-active={current === key}
               onClick={() => setApp({ chatFilter: key })}
+              onContextMenu={(e) => {
+                const f = folderOfFilter(key, folders);
+                if (!f) return;
+                e.preventDefault();
+                openFolderEditor(f);
+              }}
             >
-              {t(`chats.filter.${key}`)}
+              {label}
               {!!count && <span className="chip-count">{count}</span>}
             </button>
           ))}
+          {folders.length < maxFolders && (
+            <Tooltip label={t("folders.new")}>
+              <button type="button" className="chip chip-add" onClick={() => openFolderEditor()} aria-label={t("folders.new")}>
+                <Icon name="plus" size={15} />
+              </button>
+            </Tooltip>
+          )}
         </div>
       )}
       {q && <div style={{ height: 8 }} />}
@@ -201,7 +252,7 @@ function ChatsPane() {
         {q ? (
           <SearchResults query={q} raw={query.trim()} conversations={list} activeId={activeId} onClear={() => setQuery("")} />
         ) : list.length === 0 ? (
-          <EmptyList filter={filter} />
+          <EmptyList filter={current} />
         ) : (
           <Virtuoso
             style={{ height: "100%" }}
@@ -231,7 +282,7 @@ function EmptyList({ filter }: { filter: ChatFilter }) {
   const { t } = useTranslation();
   return (
     <div className="list-empty">
-      <span>{t(`chats.empty.${filter}`)}</span>
+      <span>{t(filter.startsWith("folder:") ? "chats.empty.folder" : `chats.empty.${filter}`)}</span>
       {filter !== "all" && (
         <button type="button" className="link-btn" onClick={() => setApp({ chatFilter: "all" })}>
           {t("chats.showAll")}
@@ -278,6 +329,15 @@ function SearchResults({
   return (
     <div className="pane-scroll" style={{ height: "100%" }}>
       <AccountLookupRow query={raw} onOpened={onClear} />
+      {/* Never written to yet: offered at the top, like in "New chat". */}
+      {matchesNoteToSelf(query, t("noteToSelf.title")) && !conversations.some((c) => c.note_to_self) && (
+        <NoteToSelfRow
+          onClick={() => {
+            onClear();
+            void openNoteToSelf();
+          }}
+        />
+      )}
       {conversations.length > 0 && <div className="section-label">{t("chats.searchChats")}</div>}
       {conversations.map((c) => (
         <ChatListItem key={c.id} conv={c} active={c.id === activeId} />
@@ -296,7 +356,7 @@ function SearchResults({
               setApp({ highlightId: m.id });
             }}
           >
-            <UserAvatar name={c.title} path={c.avatar_path} seed={c.id} size={50} group={c.kind === "group"} />
+            <UserAvatar name={c.title} path={c.avatar_path} seed={c.id} size={50} group={c.kind === "group"} note={!!c.note_to_self} />
             <div className="chat-row-body">
               <div className="chat-row-top">
                 <span className="chat-row-name">{c.title}</span>

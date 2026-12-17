@@ -132,10 +132,36 @@ impl Inner {
         .ctx("media migration task")?
     }
 
-    /// Every media path still referenced by a message, a contact, a group or our profile.
+    /// Every media path still referenced by a message, a scheduled message, a contact, a group
+    /// or our profile.
     fn referenced_media(&self) -> Result<HashSet<PathBuf>> {
         let mut out = self.referenced_message_media()?;
+        out.extend(self.referenced_scheduled_media()?);
         out.extend(self.referenced_avatars()?);
+        Ok(out)
+    }
+
+    /// Media paths of the attachments of scheduled messages (engine/scheduled.rs): stored when
+    /// the message is scheduled, up to a year before it becomes a message. They are in use, and
+    /// not message media yet: no retention period runs for them.
+    pub(super) fn referenced_scheduled_media(&self) -> Result<HashSet<PathBuf>> {
+        let db = self.db.borrow();
+        let mut out = HashSet::new();
+        let mut attachments: Vec<String> = Vec::new();
+        for table in ["main.scheduled_messages", "temp.scheduled_messages"] {
+            let sql = format!("SELECT attachments_json FROM {table} WHERE attachments_json IS NOT NULL AND attachments_json != '[]'");
+            // No temp table outside the temporary mode.
+            if let Ok(mut st) = db.conn.prepare(&sql) {
+                let rows: Vec<String> = st.query_map([], |r| r.get(0))?.collect::<rusqlite::Result<_>>()?;
+                attachments.extend(rows);
+            }
+        }
+        for json in attachments {
+            // A row that does not parse must not cost the files of the others.
+            if let Ok(list) = serde_json::from_str::<Vec<crate::model::StoredAttachment>>(&json) {
+                out.extend(list.into_iter().filter_map(|a| a.local_path).map(PathBuf::from));
+            }
+        }
         Ok(out)
     }
 
