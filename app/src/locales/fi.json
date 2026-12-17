@@ -249,6 +249,7 @@
       "subtitle": "Nämä 24 sanaa näytetään vain kerran. Kirjoita ne muistiin järjestyksessä ja säilytä turvallisessa paikassa verkon ulkopuolella.",
       "warning": "Jos unohdat salasanasi tai menetät kaikki laitteesi, palautuslause on ainoa tapa päästä takaisin tilillesi. Kuka tahansa, jolla se on, voi ottaa tilisi haltuunsa. Älä koskaan jaa sitä.",
       "savedIt": "Kirjoitin 24 sanaa muistiin turvalliseen paikkaan",
+      "replaced": "Vanha palautuslauseesi ei enää toimi. Kirjoita nämä 24 uutta sanaa muistiin: tästä lähtien vain niillä voi palauttaa tilisi.",
       "wordN": "Sana nro {{n}}",
       "enter": "Siirry sovellukseen",
       "ready": "Tilisi on valmis",
@@ -922,7 +923,19 @@
         "el": "kreikka",
         "hu": "unkari",
         "lv": "latvia",
-        "am": "amhara"
+        "am": "amhara",
+        "th": "thai",
+        "he": "heprea",
+        "sw": "swahili",
+        "fil": "filipino",
+        "ta": "tamili",
+        "sv": "ruotsi",
+        "da": "tanska",
+        "nb": "norja",
+        "sk": "slovakki",
+        "sr-Latn": "serbia",
+        "kk": "kazakki",
+        "te": "telugu"
       }
     },
     "about": {

@@ -1050,13 +1050,16 @@ function relayRequested(ev: CallSignalEvent): boolean {
 export async function handleCallSignal(ev: CallSignalEvent) {
   const call = useCall.getState().call;
   const s = session;
-  const current = call && s && call.callId === ev.call_id ? call : null;
+  const sameId = call && s && call.callId === ev.call_id ? call : null;
 
   if (ev.from_me) {
     // Answered or declined on another of our devices: stop ringing here.
-    if (current?.phase === "incoming" && (ev.kind === "hangup" || ev.kind === "answer")) cleanup();
+    if (sameId?.phase === "incoming" && (ev.kind === "hangup" || ev.kind === "answer")) cleanup();
     return;
   }
+  // A signal belongs to the call only when the call's peer sent it: the call id is not a secret
+  // (the server sees it), so another account that learned it must not answer or end the call.
+  const current = sameId?.peerAccountId === ev.account_id ? sameId : null;
 
   switch (ev.kind) {
     case "offer": {

@@ -252,6 +252,7 @@
       "subtitle": "Aceste 24 de cuvinte sunt afișate o singură dată. Notează-le în ordine și păstrează-le într-un loc sigur, offline.",
       "warning": "Dacă îți uiți parola sau pierzi toate dispozitivele, fraza de recuperare este singura cale de a reveni în cont. Oricine o deține îți poate prelua contul. Nu o împărtăși niciodată.",
       "savedIt": "Am notat cele 24 de cuvinte într-un loc sigur",
+      "replaced": "Vechea frază de recuperare nu mai funcționează. Notează aceste 24 de cuvinte noi: de acum doar ele îți pot recupera contul.",
       "wordN": "Cuvântul nr. {{n}}",
       "enter": "Intră în aplicație",
       "ready": "Contul tău e gata",
@@ -936,7 +937,19 @@
         "el": "Greacă",
         "hu": "Maghiară",
         "lv": "Letonă",
-        "am": "Amharică"
+        "am": "Amharică",
+        "th": "Thailandeză",
+        "he": "Ebraică",
+        "sw": "Swahili",
+        "fil": "Filipineză",
+        "ta": "Tamilă",
+        "sv": "Suedeză",
+        "da": "Daneză",
+        "nb": "Norvegiană",
+        "sk": "Slovacă",
+        "sr-Latn": "Sârbă",
+        "kk": "Kazahă",
+        "te": "Telugu"
       }
     },
     "about": {

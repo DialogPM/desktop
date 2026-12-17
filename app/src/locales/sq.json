@@ -249,6 +249,7 @@
       "subtitle": "Këto 24 fjalë shfaqen vetëm një herë. Shkruaji me radhë dhe ruaji diku të sigurt e jashtë linje.",
       "warning": "Nëse harron fjalëkalimin ose humb të gjitha pajisjet, fraza e rikuperimit është e vetmja rrugë për t'u rikthyer në llogari. Kushdo që e ka mund ta marrë llogarinë tënde. Mos ia jep askujt.",
       "savedIt": "I shkrova 24 fjalët në një vend të sigurt",
+      "replaced": "Fraza jote e vjetër e rikuperimit nuk funksionon më. Shkruaji këto 24 fjalë të reja: tani e tutje vetëm ato mund ta rikuperojnë llogarinë tënde.",
       "wordN": "Fjala nr. {{n}}",
       "enter": "Hyr në aplikacion",
       "ready": "Llogaria jote është gati",
@@ -922,7 +923,19 @@
         "el": "Greqisht",
         "hu": "Hungarisht",
         "lv": "Letonisht",
-        "am": "Amarisht"
+        "am": "Amarisht",
+        "th": "Tajlandisht",
+        "he": "Hebraisht",
+        "sw": "Suahilisht",
+        "fil": "Filipinisht",
+        "ta": "Tamilisht",
+        "sv": "Suedisht",
+        "da": "Danisht",
+        "nb": "Norvegjisht",
+        "sk": "Sllovakisht",
+        "sr-Latn": "Serbisht",
+        "kk": "Kazakisht",
+        "te": "Telugisht"
       }
     },
     "about": {

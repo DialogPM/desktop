@@ -252,6 +252,7 @@
       "subtitle": "Šie 24 vārdi tiek parādīti tikai vienreiz. Pierakstiet tos pareizā secībā un glabājiet drošā vietā bezsaistē.",
       "warning": "Ja aizmirsīsiet paroli vai pazaudēsiet visas ierīces, atkopšanas frāze ir vienīgais veids, kā atgūt kontu. Ikviens, kam tā ir, var pārņemt jūsu kontu. Nekad to nevienam nedodiet.",
       "savedIt": "24 vārdi ir pierakstīti drošā vietā",
+      "replaced": "Jūsu vecā atkopšanas frāze vairs nedarbojas. Pierakstiet šos 24 jaunos vārdus: turpmāk tikai ar tiem var atkopt jūsu kontu.",
       "wordN": "Vārds nr. {{n}}",
       "enter": "Atvērt lietotni",
       "ready": "Jūsu konts ir gatavs",
@@ -936,7 +937,19 @@
         "el": "Grieķu",
         "hu": "Ungāru",
         "lv": "Latviešu",
-        "am": "Amharu"
+        "am": "Amharu",
+        "th": "Taju",
+        "he": "Ivrits",
+        "sw": "Svahili",
+        "fil": "Filipīniešu",
+        "ta": "Tamilu",
+        "sv": "Zviedru",
+        "da": "Dāņu",
+        "nb": "Norvēģu",
+        "sk": "Slovāku",
+        "sr-Latn": "Serbu",
+        "kk": "Kazahu",
+        "te": "Telugu"
       }
     },
     "about": {

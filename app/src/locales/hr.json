@@ -252,6 +252,7 @@
       "subtitle": "Ove 24 riječi prikazuju se samo jednom. Zapišite ih redom i čuvajte na sigurnom mjestu, izvan mreže.",
       "warning": "Ako zaboravite lozinku ili izgubite sve uređaje, fraza za oporavak jedini je način povratka u račun. Tko god je ima, može preuzeti vaš račun. Nikada je ne dijelite.",
       "savedIt": "Zapisao/la sam 24 riječi na sigurno mjesto",
+      "replaced": "Vaša stara fraza za oporavak više ne radi. Zapišite ove 24 nove riječi: od sada samo one mogu vratiti vaš račun.",
       "wordN": "Riječ br. {{n}}",
       "enter": "Uđi u aplikaciju",
       "ready": "Vaš je račun spreman",
@@ -936,7 +937,19 @@
         "el": "Grčki",
         "hu": "Mađarski",
         "lv": "Latvijski",
-        "am": "Amharski"
+        "am": "Amharski",
+        "th": "Tajski",
+        "he": "Hebrejski",
+        "sw": "Svahili",
+        "fil": "Filipinski",
+        "ta": "Tamilski",
+        "sv": "Švedski",
+        "da": "Danski",
+        "nb": "Norveški",
+        "sk": "Slovački",
+        "sr-Latn": "Srpski",
+        "kk": "Kazaški",
+        "te": "Telugu"
       }
     },
     "about": {

@@ -19,7 +19,8 @@ export async function switchTo(p: ProfileCard) {
     try {
       if (p.unlocked) {
         await api.switchProfile({ id: p.id });
-        reloadAfterProfileSwitch(true);
+        // No password was asked now: its app lock, if on, still applies.
+        reloadAfterProfileSwitch(false);
       } else {
         // "Remember the password on this computer" is on for it.
         await api.openProfileAuto({ id: p.id });

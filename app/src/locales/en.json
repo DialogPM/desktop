@@ -249,6 +249,7 @@
       "subtitle": "These 24 words are shown only once. Write them down in order and keep them somewhere safe and offline.",
       "warning": "If you forget your password or lose all your devices, the recovery phrase is the only way back into your account. Anyone who has it can take over your account. Never share it.",
       "savedIt": "I wrote down the 24 words in a safe place",
+      "replaced": "Your old recovery phrase no longer works. Write down these 24 new words: from now on, only they can recover your account.",
       "wordN": "Word #{{n}}",
       "enter": "Enter the app",
       "ready": "Your account is ready",
@@ -922,7 +923,19 @@
         "el": "Greek",
         "hu": "Hungarian",
         "lv": "Latvian",
-        "am": "Amharic"
+        "am": "Amharic",
+        "th": "Thai",
+        "he": "Hebrew",
+        "sw": "Swahili",
+        "fil": "Filipino",
+        "ta": "Tamil",
+        "sv": "Swedish",
+        "da": "Danish",
+        "nb": "Norwegian",
+        "sk": "Slovak",
+        "sr-Latn": "Serbian",
+        "kk": "Kazakh",
+        "te": "Telugu"
       }
     },
     "about": {

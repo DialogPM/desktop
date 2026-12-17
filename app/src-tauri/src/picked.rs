@@ -1,7 +1,8 @@
 //! Files the user picked in a native dialog, handed to the web UI only as opaque tokens.
 //!
 //! The UI never sees or sends raw file system paths: commands that read a file (attachments,
-//! avatars, contact import) or write one (saving an attachment, exporting a conversation) accept only tokens issued
+//! avatars, contact import) or write one (saving an attachment, exporting a conversation or a
+//! call recording) accept only tokens issued
 //! here, after the user chose the file. Script injected into the webview therefore cannot
 //! make the app read `~/.ssh/id_rsa` or write into `~/Library/LaunchAgents`.
 
@@ -67,7 +68,7 @@ impl Picked {
             // "" removes the avatar.
             "set_profile" | "create_group" | "update_group" => open(req, "avatar_path", true)?,
             "import_contacts" => open(req, "path", false)?,
-            "save_attachment" | "export_conversation" => {
+            "save_attachment" | "export_conversation" | "recording_export" => {
                 let Some(Value::String(s)) = req.get("dest_path").cloned() else { return Ok(()) };
                 let path = self.save_target(&s).ok_or("invalid_input: dest_path must come from the save dialog")?;
                 req["dest_path"] = Value::String(path.to_string_lossy().into_owned());
@@ -119,4 +120,33 @@ pub async fn pick_save_path(app: AppHandle, picked: State<'_, Picked>, default_n
     let name = std::path::Path::new(&default_name).file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
     let path = app.dialog().file().set_file_name(&name).blocking_save_file().and_then(|f| f.into_path().ok());
     Ok(path.map(|p| picked.register(SAVE, p)))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    /// Every command that writes a file for the user takes its destination only as a save token.
+    #[test]
+    fn writes_go_only_to_a_destination_from_the_save_dialog() {
+        for command in ["save_attachment", "export_conversation", "recording_export"] {
+            let picked = Picked::default();
+            let mut raw = json!({ "id": "x", "dest_path": "/tmp/anywhere.plist" });
+            assert!(picked.resolve_request(command, &mut raw).is_err(), "{command}: raw path");
+
+            // A token of a file picked for reading is not a destination.
+            let open = picked.register(OPEN, PathBuf::from("/tmp/read.txt"));
+            let mut req = json!({ "id": "x", "dest_path": open });
+            assert!(picked.resolve_request(command, &mut req).is_err(), "{command}: open token");
+
+            let token = picked.register(SAVE, PathBuf::from("/tmp/chosen.bin"));
+            let mut req = json!({ "id": "x", "dest_path": token });
+            picked.resolve_request(command, &mut req).unwrap();
+            assert_eq!(req["dest_path"], "/tmp/chosen.bin", "{command}");
+            // Single use.
+            let mut again = json!({ "id": "x", "dest_path": token });
+            assert!(picked.resolve_request(command, &mut again).is_err(), "{command}: reused token");
+        }
+    }
 }

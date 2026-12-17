@@ -249,6 +249,7 @@
       "subtitle": "Ez a 24 szó csak egyszer jelenik meg. Írd le őket sorrendben, és tartsd biztonságos, offline helyen.",
       "warning": "Ha elfelejted a jelszavad, vagy elveszíted az összes eszközödet, csak a helyreállító kifejezéssel juthatsz vissza a fiókodba. Aki ismeri, átveheti a fiókodat. Soha ne oszd meg senkivel.",
       "savedIt": "Leírtam a 24 szót, és biztonságos helyen tartom",
+      "replaced": "A régi helyreállítási kifejezésed már nem működik. Írd le ezt a 24 új szót: mostantól csak ezekkel állíthatod vissza a fiókodat.",
       "wordN": "{{n}}. szó",
       "enter": "Belépés az appba",
       "ready": "A fiókod elkészült",
@@ -922,7 +923,19 @@
         "el": "Görög",
         "hu": "Magyar",
         "lv": "Lett",
-        "am": "Amhara"
+        "am": "Amhara",
+        "th": "Thai",
+        "he": "Héber",
+        "sw": "Szuahéli",
+        "fil": "Filippínó",
+        "ta": "Tamil",
+        "sv": "Svéd",
+        "da": "Dán",
+        "nb": "Norvég",
+        "sk": "Szlovák",
+        "sr-Latn": "Szerb",
+        "kk": "Kazah",
+        "te": "Telugu"
       }
     },
     "about": {

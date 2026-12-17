@@ -249,6 +249,7 @@
       "subtitle": "Bu 24 kelime yalnızca bir kez gösterilir. Sırasıyla yazın ve çevrimdışı, güvenli bir yerde saklayın.",
       "warning": "Parolanızı unutursanız veya tüm cihazlarınızı kaybederseniz hesabınıza geri dönmenin tek yolu kurtarma ifadesidir. Ona sahip olan herkes hesabınızı ele geçirebilir. Asla paylaşmayın.",
       "savedIt": "24 kelimeyi güvenli bir yere yazdım",
+      "replaced": "Eski kurtarma ifadeniz artık çalışmıyor. Bu 24 yeni kelimeyi yazın: bundan sonra hesabınızı yalnızca bunlar kurtarabilir.",
       "wordN": "Kelime #{{n}}",
       "enter": "Uygulamaya gir",
       "ready": "Hesabınız hazır",
@@ -922,7 +923,19 @@
         "el": "Yunanca",
         "hu": "Macarca",
         "lv": "Letonca",
-        "am": "Amharca"
+        "am": "Amharca",
+        "th": "Tayca",
+        "he": "İbranice",
+        "sw": "Svahili",
+        "fil": "Filipince",
+        "ta": "Tamilce",
+        "sv": "İsveççe",
+        "da": "Danca",
+        "nb": "Norveççe",
+        "sk": "Slovakça",
+        "sr-Latn": "Sırpça",
+        "kk": "Kazakça",
+        "te": "Teluguca"
       }
     },
     "about": {

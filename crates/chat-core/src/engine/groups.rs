@@ -9,7 +9,7 @@ use serde_json::json;
 
 use super::send::Job;
 use super::Inner;
-use crate::api::{GroupDto, GroupRefDto};
+use crate::api::{GroupDto, GroupRefDto, GroupSettingsDto};
 use crate::content::{AvatarRef, Content, GroupChange, GroupControl, GroupMetadata};
 use crate::crypto::{self, b64, unb64};
 use crate::error::{CoreError, ErrorCode, Result};
@@ -17,6 +17,26 @@ use crate::model::*;
 use crate::util::{new_id, now_ms};
 
 const METADATA_AAD: &[u8] = b"chatapp-group-v1";
+
+/// The rules (timer, who writes, member list, member names) a sync of a v1 group stores. The
+/// server holds them in the clear, and an admin's SettingsChanged carries none (older apps
+/// read them from the server), so a change made by the server alone would bind every member
+/// as if the admins had chosen it. The server's values are therefore taken only on a sync that
+/// follows an attested admin's settings change, our own, or a first sync (nothing else to go
+/// by); otherwise `kept`, the ones stored here, stay (F-d5303bbc07).
+fn rules_to_store(server: &GroupSettingsDto, kept: Option<super::groups_v2::SettingsBlob>) -> super::groups_v2::SettingsBlob {
+    match kept {
+        Some(k) => super::groups_v2::SettingsBlob { created_by: None, created_at: 0, ..k },
+        None => super::groups_v2::SettingsBlob {
+            only_admins_send: server.only_admins_send,
+            disappearing_seconds: server.disappearing_seconds,
+            hide_members: server.hide_members,
+            member_names: server.member_names.clone().unwrap_or_else(|| "number".into()),
+            created_by: None,
+            created_at: 0,
+        },
+    }
+}
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct StoredMember {
@@ -57,6 +77,28 @@ pub(super) struct GroupRow {
 impl GroupRow {
     pub(super) fn is_left(&self) -> bool {
         self.left
+    }
+
+    pub(super) fn group_key_bytes(&self) -> Option<Vec<u8>> {
+        self.group_key.clone()
+    }
+
+    /// Never filled in by a sync (the row was just made to hold a key).
+    fn never_synced(&self) -> bool {
+        self.revision == 0 && self.members.is_empty()
+    }
+
+    /// The group rules as stored here, in the form a v2 group keeps them on the server
+    /// (engine/groups_v2.rs).
+    pub(super) fn settings_blob(&self) -> super::groups_v2::SettingsBlob {
+        super::groups_v2::SettingsBlob {
+            only_admins_send: self.only_admins_send,
+            disappearing_seconds: self.disappearing_seconds,
+            hide_members: self.hide_members,
+            member_names: self.member_names.clone(),
+            created_by: self.created_by.clone(),
+            created_at: self.created_at,
+        }
     }
 }
 
@@ -205,12 +247,32 @@ impl Inner {
 
     /// Fetches the group from the server and updates local state.
     pub async fn sync_group(&self, group_id: &str, _revision: Option<i64>) -> Result<()> {
+        self.sync_group_with(group_id, false).await
+    }
+
+    /// A sync that follows a settings change of an attested admin (an admin's control
+    /// message, or our own change), or our own join: a v1 group's rules are taken from the
+    /// server only then (see `rules_to_store`).
+    pub(super) async fn sync_group_after_admin(&self, group_id: &str) -> Result<()> {
+        self.sync_group_with(group_id, true).await
+    }
+
+    async fn sync_group_with(&self, group_id: &str, rules_from_admin: bool) -> Result<()> {
         if !crate::util::is_id(group_id) {
             return Err(CoreError::invalid("invalid group id"));
         }
-        if self.is_group_v2(group_id) {
-            return self.sync_group_v2(group_id).await;
+        let r = if self.is_group_v2(group_id) {
+            self.sync_group_v2(group_id).await
+        } else {
+            self.sync_group_v1(group_id, rules_from_admin).await
+        };
+        if r.is_ok() {
+            self.settle_first_contact(group_id)?;
         }
+        r
+    }
+
+    async fn sync_group_v1(&self, group_id: &str, rules_from_admin: bool) -> Result<()> {
         let s = self.session()?;
         let dto: GroupDto = match s.api.get(&format!("/v1/groups/{group_id}")).await {
             Ok(d) => d,
@@ -236,14 +298,21 @@ impl Inner {
             .and_then(|k| crypto::key32(k).ok())
             .and_then(|k| crypto::aead_open(&k, &unb64(&dto.metadata).ok()?, METADATA_AAD).ok())
             .and_then(|p| serde_json::from_slice::<GroupMetadata>(&p).ok());
-        self.apply_group_state(group_id, &dto, metadata).await
+        self.apply_group_state(group_id, &dto, metadata, rules_from_admin).await
     }
 
     /// Stores a group state fetched from the server (v1, or decrypted v2 in groups_v2.rs).
-    pub(super) async fn apply_group_state(&self, group_id: &str, dto: &GroupDto, metadata: Option<GroupMetadata>) -> Result<()> {
+    /// `rules_from_admin`: the settings in `dto` may be stored (always for v2, whose settings
+    /// are encrypted; for v1 see `rules_to_store`).
+    pub(super) async fn apply_group_state(&self, group_id: &str, dto: &GroupDto, metadata: Option<GroupMetadata>, rules_from_admin: bool) -> Result<()> {
         let me = self.me()?;
         self.ensure_group_row(group_id)?;
         let old = self.group_row(group_id)?.expect("row exists");
+        let kept = (!rules_from_admin && !old.never_synced()).then(|| old.settings_blob());
+        let rules = rules_to_store(&dto.settings, kept);
+        if rules != rules_to_store(&dto.settings, None) {
+            log::warn!("group {group_id}: the server changed the rules without an admin's change; keeping the ones stored here");
+        }
         let members: Vec<StoredMember> = dto
             .members
             .iter()
@@ -274,14 +343,14 @@ impl Inner {
                     group_id,
                     dto.revision,
                     serde_json::to_string(&members)?,
-                    dto.settings.only_admins_send,
+                    rules.only_admins_send,
                     dto.settings.only_admins_edit,
                     !is_member,
                     dto.created_by,
                     dto.created_at,
-                    dto.settings.disappearing_seconds,
-                    dto.settings.hide_members,
-                    dto.settings.member_names.as_deref().unwrap_or("number"),
+                    rules.disappearing_seconds,
+                    rules.hide_members,
+                    rules.member_names,
                     dto.invite.is_some(),
                     dto.invite.as_ref().is_some_and(|i| i.approval),
                     dto.join_requests,
@@ -336,7 +405,7 @@ impl Inner {
         // The group's timer is the rule for everyone (set by the admins).
         self.db.borrow().conn.execute(
             "UPDATE conversations SET disappearing_seconds = ?2 WHERE id = ?1 AND disappearing_seconds != ?2",
-            params![conv, dto.settings.disappearing_seconds],
+            params![conv, rules.disappearing_seconds],
         )?;
         self.emit_group(group_id);
         Ok(())
@@ -451,7 +520,9 @@ impl Inner {
         // Membership and key changes are trusted only from attested admins (engine/attest.rs),
         // never from the server's list or from whoever claims a change.
         let may_rekey = self.apply_control_attestation(sender, &ctrl)?;
-        let is_member = self.is_attested_member(&gid, sender);
+        // A first contact counts once the sync below confirms it (engine/attest.rs).
+        let first_contact = self.first_contact_pending(&gid, sender);
+        let mut is_member = self.is_attested_member(&gid, sender);
         if may_rekey || (!had_key && is_member) {
             self.store_group_key(&gid, &key)?;
         }
@@ -465,16 +536,37 @@ impl Inner {
             GroupChange::JoinedByLink => sender == me,
             _ => false,
         };
-        if adds_me && (sender == me || is_member) {
-            let asked_key = format!("join_requested:{gid}");
-            let asked = self.db.borrow().kv_get(&asked_key)?.is_some();
-            if sender == me || asked || self.trusts_account(sender) {
-                let conv = self.create_group_conversation(&gid)?;
-                self.mark_accepted(&conv)?;
-                self.db.borrow().kv_delete(&asked_key)?;
+        let accept = |is_member: bool| -> Result<bool> {
+            if adds_me && (sender == me || is_member) {
+                let asked_key = format!("join_requested:{gid}");
+                let asked = self.db.borrow().kv_get(&asked_key)?.is_some();
+                if sender == me || asked || self.trusts_account(sender) {
+                    let conv = self.create_group_conversation(&gid)?;
+                    self.mark_accepted(&conv)?;
+                    self.db.borrow().kv_delete(&asked_key)?;
+                    return Ok(true);
+                }
+            }
+            Ok(false)
+        };
+        accept(is_member)?;
+        // The server's copy of the rules is taken after an admin's settings change only (and
+        // on the first sync), see `rules_to_store`.
+        let rules_change = matches!(&ctrl.change, GroupChange::Created | GroupChange::SettingsChanged)
+            || matches!(&ctrl.change, GroupChange::MembersAdded { accounts } if accounts.contains(&me));
+        if rules_change && (sender == me || may_rekey) {
+            self.sync_group_after_admin(&gid).await?;
+        } else {
+            self.sync_group(&gid, Some(ctrl.revision)).await?;
+        }
+        if first_contact {
+            is_member = self.is_attested_member(&gid, sender);
+            self.release_held_sender_keys(&gid).await?;
+            // Accepted only now: once more, for the avatar held back until then.
+            if accept(is_member)? {
+                self.sync_group(&gid, None).await?;
             }
         }
-        self.sync_group(&gid, Some(ctrl.revision)).await?;
         // The sender must be an attested member (or have been one, for Left).
         let allowed = sender == me || is_member || (was_member && matches!(ctrl.change, GroupChange::Left));
         if !allowed {
@@ -778,9 +870,19 @@ impl Inner {
             if self.is_group_v2(&gid) {
                 self.set_settings_v2(&gid, settings).await?;
             } else {
-                let _: serde_json::Value = api.put(&format!("/v1/groups/{gid}/settings"), settings).await?;
+                // All the rules as this device holds them, with the change: the members take the
+                // server's whole copy after an admin's change (`rules_to_store`), and that copy
+                // may hold values no admin chose.
+                let full = GroupSettingsPatch {
+                    only_admins_send: settings.only_admins_send.or(Some(g.only_admins_send)),
+                    only_admins_edit: settings.only_admins_edit.or(Some(g.only_admins_edit)),
+                    disappearing_seconds: settings.disappearing_seconds.or(Some(g.disappearing_seconds)),
+                    hide_members: settings.hide_members.or(Some(g.hide_members)),
+                    member_names: settings.member_names.clone().or_else(|| Some(g.member_names.clone())),
+                };
+                let _: serde_json::Value = api.put(&format!("/v1/groups/{gid}/settings"), &full).await?;
             }
-            self.sync_group(&gid, None).await?;
+            self.sync_group_after_admin(&gid).await?;
             let id = self.broadcast_group_control(&gid, GroupChange::SettingsChanged, &[])?;
             self.note_group_timer(&req.conversation_id, &self.me()?, &id)?;
             self.share_profile_key_in_group(&gid, None)?;
@@ -1086,4 +1188,33 @@ fn first_name_of(profile_name: Option<&str>) -> String {
         .and_then(|n| n.split_whitespace().next())
         .map(|n| n.chars().take(40).collect())
         .unwrap_or_else(|| "Member".into())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::engine::groups_v2::SettingsBlob;
+
+    /// F-d5303bbc07: a v1 group's rules from the server are stored only when the sync follows
+    /// an admin's change (or is the first); otherwise the ones stored here stay.
+    #[test]
+    fn server_rules_need_an_admins_change() {
+        let server = GroupSettingsDto { only_admins_send: false, only_admins_edit: false, disappearing_seconds: 0, hide_members: false, member_names: None };
+        let kept = SettingsBlob {
+            only_admins_send: true,
+            disappearing_seconds: 3600,
+            hide_members: true,
+            member_names: "first_name".into(),
+            created_by: Some("ana".into()),
+            created_at: 5,
+        };
+        let r = rules_to_store(&server, Some(kept.clone()));
+        assert!(r.only_admins_send && r.hide_members);
+        assert_eq!((r.disappearing_seconds, r.member_names.as_str()), (3600, "first_name"));
+        let r = rules_to_store(&server, None);
+        assert!(!r.only_admins_send && !r.hide_members);
+        assert_eq!((r.disappearing_seconds, r.member_names.as_str()), (0, "number"));
+        // Equal rules compare equal whatever the creator fields (used to log a server change).
+        assert_eq!(rules_to_store(&server, Some(SettingsBlob { member_names: "number".into(), ..Default::default() })), rules_to_store(&server, None));
+    }
 }

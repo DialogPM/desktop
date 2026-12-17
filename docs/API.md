@@ -182,13 +182,43 @@ numbers a random challenge is returned and nothing is stored).
   "kdf": { ... },
   "auth_key": "<base64>",
   "wrapped_account_key": "<base64>",
-  "device": { ... }
+  "device": { ... },
+  "new_recovery_public_key": "<base64 32 bytes ed25519>",
+  "recovery_box": "<base64, at most 256 bytes>"
 }
 ```
 
 The signature is verified with the stored `recovery_public_key`. On success the server
 **replaces** the password material, **removes all existing devices** (their tokens, keys and
-queued messages) and creates a new device. Response is identical to login.
+queued messages) **and every passkey**, and creates a new device. Response is identical to login.
+
+**A recovery replaces the recovery phrase** (since the audit of 17 December 2026): whoever
+held the old phrase, the account secret or a passkey must not be able to recover the account
+again. The account secret itself stays (it is the root of the identity key), so the client
+makes new words `E'` (with the same seed passphrase, if any: `K' = phrase_secret(E')`, as at
+registration) and sends their recovery key in `new_recovery_public_key` and, in
+`recovery_box`, the account secret sealed under them:
+
+```
+key          = HKDF-SHA256(K', salt "ChatApp key derivation v1", info "chatapp/recovery-box")
+recovery_box = nonce(12) || AES-256-GCM(key, account_secret, AAD "chatapp-recovery-box-v1")
+```
+
+Both fields come together or not at all. The server stores them in place of the old
+recovery key. From then on the words no longer derive the account secret, they open the box:
+
+`POST /v1/auth/recover/box` (no auth, recover rate limit) `{number, challenge, signature}`
+(a challenge from `/v1/auth/recover/challenge`, signed as for the recovery, **not consumed**)
+→ `{ "recovery_box": "<base64>" | null }`; 401 `recovery failed` for a wrong signature, an
+unknown challenge or number. `null`: the phrase was never replaced and derives the secret.
+Clients ask for it before `POST /v1/auth/recover`, open it with `K` and recover with the
+secret inside. `GET /v1/account` also returns `recovery_box` (so a device can tell whether the
+words need the seed passphrase: the box opens with the words alone exactly when they do not).
+
+Compatibility: a recovery without the two fields (apps from before) keeps the phrase as it was
+(the passkeys are still removed). For an account whose phrase was already replaced it is
+refused with 409 `update_required`: such an app would take what the words derive for the
+account secret.
 
 The same two requests **restore an account that was deleted for inactivity** (see "Inactive
 account deletion" below): the signature is then checked against the recovery public key kept
@@ -200,10 +230,12 @@ restored: for its number the requests fail like for an unknown one.
 ### Recovery with a passkey (optional, server-rs only)
 
 A user may add passkeys to their account as a second way to recover it, next to the 24 words
-(which stay valid). A passkey (WebAuthn, relying party `CHATAPP_PASSKEY_RP_ID`, default
+(which stay valid until a recovery replaces them). A passkey (WebAuthn, relying party `CHATAPP_PASSKEY_RP_ID`, default
 `dialog.pm`: the domain the apps are associated with, not the server's address) derives a
 secret of its own through the PRF extension, asked with the salt
-`SHA-256("chatapp/passkey-prf/v1")`. The client wraps the account secret under it:
+`SHA-256("chatapp/passkey-prf/v1")`. The client wraps what the recovery phrase gives under it (the account secret, or for an
+account whose phrase was replaced, the entropy of the current words: recovering with the
+passkey is then recovering with the phrase):
 
 ```
 key         = HKDF-SHA256(prf_output, salt "ChatApp key derivation v1", info "chatapp/passkey-wrap")
@@ -233,7 +265,8 @@ clients (a passkey would open them without the passphrase).
   changes nothing: with the account secret the client then recovers through
   `POST /v1/auth/recover` exactly as with the 24 words (new password, every other device
   removed, two-step verification off). Both paths share the recovery rate limit.
-* Passkeys survive a recovery and a password change. They are deleted with the account,
+* Passkeys survive a password change but not a recovery (with the words or with a passkey):
+  each holds a copy of the secret its holder can open. They are deleted with the account,
   including an account deleted for inactivity: that one is restored only with the 24 words.
 
 ### Account

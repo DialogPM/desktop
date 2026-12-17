@@ -401,6 +401,33 @@ pub fn unwrap_account_secret(wrap_key: &[u8; 32], wrapped: &[u8]) -> Result<Acco
 }
 
 // ---------------------------------------------------------------------------
+// The recovery phrase of a recovered account
+// ---------------------------------------------------------------------------
+
+const RECOVERY_BOX_AAD: &[u8] = b"chatapp-recovery-box-v1";
+
+/// Recovering an account gives it a new recovery phrase (whoever held the old one must not
+/// recover it again), but the account secret stays: it is the root of the identity key. The
+/// server then keeps this copy of the secret, encrypted under what the new phrase (and the
+/// seed passphrase, if any) gives, and the phrase's recovery key is derived from that too.
+pub fn seal_recovery_box(phrase_secret: &AccountSecret, secret: &AccountSecret) -> Result<Vec<u8>> {
+    let mut key = hkdf32(&phrase_secret.0, "chatapp/recovery-box");
+    let sealed = aead_seal(&key, &secret.0, RECOVERY_BOX_AAD);
+    key.zeroize();
+    sealed
+}
+
+pub fn open_recovery_box(phrase_secret: &AccountSecret, sealed: &[u8]) -> Result<AccountSecret> {
+    let mut key = hkdf32(&phrase_secret.0, "chatapp/recovery-box");
+    let plain = aead_open(&key, sealed, RECOVERY_BOX_AAD);
+    key.zeroize();
+    let mut plain = plain.map_err(|_| CoreError::new(ErrorCode::InvalidMnemonic, "the recovery phrase does not open this account"))?;
+    let secret = key32(&plain).map(AccountSecret);
+    plain.zeroize();
+    secret
+}
+
+// ---------------------------------------------------------------------------
 // Recovery with a passkey (optional; docs/API.md "Recovery with a passkey")
 // ---------------------------------------------------------------------------
 
@@ -667,6 +694,21 @@ mod tests {
         assert!(check_seed_passphrase(" leading").is_err());
         assert!(check_seed_passphrase("trailing ").is_err());
         assert!(check_seed_passphrase(&"x".repeat(MAX_SEED_PASSPHRASE + 1)).is_err());
+    }
+
+    #[test]
+    fn recovery_box_opens_only_with_its_phrase() {
+        let (_, phrase) = generate_mnemonic();
+        let secret = AccountSecret([9u8; 32]);
+        let sealed = seal_recovery_box(&phrase, &secret).unwrap();
+        assert_eq!(open_recovery_box(&phrase, &sealed).unwrap().0, secret.0);
+        // The old account secret (what a thief may hold) or other words do not open it.
+        assert!(open_recovery_box(&secret, &sealed).is_err());
+        let (_, other) = generate_mnemonic();
+        assert!(open_recovery_box(&other, &sealed).is_err());
+        let mut bad = sealed.clone();
+        bad[20] ^= 1;
+        assert!(open_recovery_box(&phrase, &bad).is_err());
     }
 
     #[test]

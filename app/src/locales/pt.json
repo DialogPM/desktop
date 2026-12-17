@@ -249,6 +249,7 @@
       "subtitle": "Estas 24 palavras são mostradas só uma vez. Anote-as na ordem e guarde-as em um lugar seguro e offline.",
       "warning": "Se você esquecer sua senha ou perder todos os seus dispositivos, a frase de recuperação é a única forma de voltar à sua conta. Qualquer pessoa que a tenha pode assumir sua conta. Nunca a compartilhe.",
       "savedIt": "Anotei as 24 palavras em um lugar seguro",
+      "replaced": "Sua frase de recuperação antiga não funciona mais. Anote estas 24 palavras novas: a partir de agora, só elas podem recuperar sua conta.",
       "wordN": "Palavra nº {{n}}",
       "enter": "Entrar no app",
       "ready": "Sua conta está pronta",
@@ -922,7 +923,19 @@
         "el": "Grego",
         "hu": "Húngaro",
         "lv": "Letão",
-        "am": "Amárico"
+        "am": "Amárico",
+        "th": "Tailandês",
+        "he": "Hebraico",
+        "sw": "Suaíli",
+        "fil": "Filipino",
+        "ta": "Tâmil",
+        "sv": "Sueco",
+        "da": "Dinamarquês",
+        "nb": "Norueguês",
+        "sk": "Eslovaco",
+        "sr-Latn": "Sérvio",
+        "kk": "Cazaque",
+        "te": "Telugu"
       }
     },
     "about": {

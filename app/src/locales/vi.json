@@ -246,6 +246,7 @@
       "subtitle": "24 từ này chỉ hiển thị một lần. Hãy chép lại theo đúng thứ tự và cất ở nơi an toàn, ngoại tuyến.",
       "warning": "Nếu bạn quên mật khẩu hoặc mất tất cả thiết bị, cụm từ khôi phục là cách duy nhất để vào lại tài khoản. Bất kỳ ai có nó đều có thể chiếm tài khoản của bạn. Đừng bao giờ chia sẻ nó.",
       "savedIt": "Tôi đã chép 24 từ và cất ở nơi an toàn",
+      "replaced": "Cụm từ khôi phục cũ của bạn không còn dùng được nữa. Hãy chép lại 24 từ mới này: từ giờ chỉ chúng mới khôi phục được tài khoản của bạn.",
       "wordN": "Từ số {{n}}",
       "enter": "Vào ứng dụng",
       "ready": "Tài khoản của bạn đã sẵn sàng",
@@ -908,7 +909,19 @@
         "el": "Tiếng Hy Lạp",
         "hu": "Tiếng Hungary",
         "lv": "Tiếng Latvia",
-        "am": "Tiếng Amharic"
+        "am": "Tiếng Amharic",
+        "th": "Tiếng Thái",
+        "he": "Tiếng Do Thái",
+        "sw": "Tiếng Swahili",
+        "fil": "Tiếng Philippines",
+        "ta": "Tiếng Tamil",
+        "sv": "Tiếng Thụy Điển",
+        "da": "Tiếng Đan Mạch",
+        "nb": "Tiếng Na Uy",
+        "sk": "Tiếng Slovak",
+        "sr-Latn": "Tiếng Serbia",
+        "kk": "Tiếng Kazakh",
+        "te": "Tiếng Telugu"
       }
     },
     "about": {

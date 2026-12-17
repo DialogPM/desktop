@@ -249,6 +249,7 @@
       "subtitle": "Deze 24 woorden worden maar één keer getoond. Schrijf ze in de juiste volgorde op en bewaar ze op een veilige plek, offline.",
       "warning": "Als je je wachtwoord vergeet of al je apparaten kwijtraakt, is de herstelzin de enige weg terug naar je account. Iedereen die hem heeft, kan je account overnemen. Deel hem nooit.",
       "savedIt": "Ik heb de 24 woorden op een veilige plek opgeschreven",
+      "replaced": "Je oude herstelzin werkt niet meer. Schrijf deze 24 nieuwe woorden op: vanaf nu kunnen alleen zij je account herstellen.",
       "wordN": "Woord #{{n}}",
       "enter": "Naar de app",
       "ready": "Je account is klaar",
@@ -922,7 +923,19 @@
         "el": "Grieks",
         "hu": "Hongaars",
         "lv": "Lets",
-        "am": "Amhaars"
+        "am": "Amhaars",
+        "th": "Thai",
+        "he": "Hebreeuws",
+        "sw": "Swahili",
+        "fil": "Filipijns",
+        "ta": "Tamil",
+        "sv": "Zweeds",
+        "da": "Deens",
+        "nb": "Noors",
+        "sk": "Slowaaks",
+        "sr-Latn": "Servisch",
+        "kk": "Kazachs",
+        "te": "Telugu"
       }
     },
     "about": {

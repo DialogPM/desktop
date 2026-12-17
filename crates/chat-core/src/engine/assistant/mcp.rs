@@ -332,11 +332,12 @@ fn parse_tool(t: &Value) -> Option<RemoteTool> {
     Some(RemoteTool { name: name.to_string(), description: clean_text(description.trim(), MAX_DESCRIPTION), input_schema: schema, read_only, destructive })
 }
 
-/// The default permission of a listed tool: read-only → allow, destructive → block, else ask.
+/// The default permission of a listed tool: destructive → block, else ask. A tool the
+/// connector marks read-only asks too. The assistant answers other people, who write the
+/// messages the model reads, so what a tool returns can end up in a reply to them; and the
+/// mark is the connector's word about itself. Only the owner turns "ask" into "allow".
 pub fn default_permission(t: &RemoteTool) -> &'static str {
-    if t.read_only {
-        "allow"
-    } else if t.destructive {
+    if t.destructive {
         "block"
     } else {
         "ask"

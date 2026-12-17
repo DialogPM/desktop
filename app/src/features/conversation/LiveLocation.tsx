@@ -55,12 +55,13 @@ export async function stopLiveLocation(messageId: string, keepLast: boolean) {
 }
 
 /** Re-renders every `ms` (for "updated N min ago"). */
-function useTick(ms: number) {
-  const [, set] = useState(0);
+function useTick(ms: number): number {
+  const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
-    const id = window.setInterval(() => set((n) => n + 1), ms);
+    const id = window.setInterval(() => setNow(Date.now()), ms);
     return () => window.clearInterval(id);
   }, [ms]);
+  return now;
 }
 
 /** "now", "5 minutes ago", "2 hours ago" in the language of the app. */
@@ -134,10 +135,10 @@ export function LiveLocationChatBanner({ conversationId }: { conversationId: str
 /** The status lines of a live location message (and its stop buttons, for ours). */
 export function LiveLocationStatus({ m }: { m: Message }) {
   const { t } = useTranslation();
-  useTick(20_000);
+  const now = useTick(20_000);
   const live = m.live_location;
   if (!live) return null;
-  const running = live.active && live.until > Date.now();
+  const running = live.active && live.until > now;
   return (
     <div className="live-status">
       <div className="location-title">
@@ -146,7 +147,7 @@ export function LiveLocationStatus({ m }: { m: Message }) {
       </div>
       {running ? (
         <div className="location-sub">
-          {m.location ? t("location.liveUpdated", { ago: agoText(live.updated_at) }) : t("location.liveWaiting")} ·{" "}
+          {m.location ? t("location.liveUpdated", { ago: agoText(live.updated_at, now) }) : t("location.liveWaiting")} ·{" "}
           {t("location.liveUntil", { time: formatTime(live.until, i18n.language) })}
           {live.accuracy != null && live.accuracy > 0 && <> · ±{Math.round(live.accuracy)} m</>}
         </div>

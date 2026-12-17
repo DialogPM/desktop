@@ -255,6 +255,7 @@
       "subtitle": "Te 24 słowa są wyświetlane tylko raz. Zapisz je w kolejności i przechowuj w bezpiecznym miejscu offline.",
       "warning": "Jeśli zapomnisz hasła lub stracisz wszystkie urządzenia, fraza odzyskiwania to jedyny sposób na powrót do konta. Każdy, kto ją zna, może przejąć twoje konto. Nigdy jej nie udostępniaj.",
       "savedIt": "Zapisałem(-am) 24 słowa w bezpiecznym miejscu",
+      "replaced": "Twoja stara fraza odzyskiwania już nie działa. Zapisz te 24 nowe słowa: od teraz tylko one pozwolą odzyskać konto.",
       "wordN": "Słowo nr {{n}}",
       "enter": "Przejdź do aplikacji",
       "ready": "Twoje konto jest gotowe",
@@ -950,7 +951,19 @@
         "el": "Grecki",
         "hu": "Węgierski",
         "lv": "Łotewski",
-        "am": "Amharski"
+        "am": "Amharski",
+        "th": "Tajski",
+        "he": "Hebrajski",
+        "sw": "Suahili",
+        "fil": "Filipiński",
+        "ta": "Tamilski",
+        "sv": "Szwedzki",
+        "da": "Duński",
+        "nb": "Norweski",
+        "sk": "Słowacki",
+        "sr-Latn": "Serbski",
+        "kk": "Kazachski",
+        "te": "Telugu"
       }
     },
     "about": {

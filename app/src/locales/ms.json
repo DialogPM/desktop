@@ -246,6 +246,7 @@
       "subtitle": "24 perkataan ini hanya ditunjukkan sekali. Tulis mengikut susunan dan simpan di tempat yang selamat dan di luar talian.",
       "warning": "Jika anda terlupa kata laluan atau kehilangan semua peranti, frasa pemulihan ialah satu-satunya jalan kembali ke akaun anda. Sesiapa yang memilikinya boleh mengambil alih akaun anda. Jangan sekali-kali kongsikannya.",
       "savedIt": "Saya telah menulis 24 perkataan itu di tempat yang selamat",
+      "replaced": "Frasa pemulihan lama anda tidak lagi berfungsi. Tulis 24 perkataan baharu ini: mulai sekarang, hanya perkataan ini boleh memulihkan akaun anda.",
       "wordN": "Perkataan #{{n}}",
       "enter": "Masuk ke apl",
       "ready": "Akaun anda sudah sedia",
@@ -908,7 +909,19 @@
         "el": "Greek",
         "hu": "Hungary",
         "lv": "Latvia",
-        "am": "Amhara"
+        "am": "Amhara",
+        "th": "Thai",
+        "he": "Ibrani",
+        "sw": "Swahili",
+        "fil": "Filipina",
+        "ta": "Tamil",
+        "sv": "Sweden",
+        "da": "Denmark",
+        "nb": "Norway",
+        "sk": "Slovak",
+        "sr-Latn": "Serbia",
+        "kk": "Kazakh",
+        "te": "Telugu"
       }
     },
     "about": {

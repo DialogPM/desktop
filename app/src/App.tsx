@@ -47,11 +47,17 @@ export function App() {
   if (appState.status === "locked") return <DataLockScreen mode="unlock" />;
   if (appState.status !== "ready") return <Onboarding defaultServer={appState.default_server_url} />;
   if (appState.account && appState.pending_mnemonic?.length) {
-    // Account created but the recovery phrase was never confirmed: show it again.
+    // Account created (or just recovered, with new words) but the recovery phrase was never
+    // confirmed: show it again.
     return (
       <Onboarding
         defaultServer={appState.default_server_url}
-        resume={{ account: appState.account, mnemonic: appState.pending_mnemonic, seed_passphrase: appState.seed_passphrase }}
+        resume={{
+          account: appState.account,
+          mnemonic: appState.pending_mnemonic,
+          seed_passphrase: appState.seed_passphrase,
+          replaced: appState.mnemonic_replaced,
+        }}
       />
     );
   }

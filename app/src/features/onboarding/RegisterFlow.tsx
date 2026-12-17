@@ -70,8 +70,8 @@ export function RegisterFlow({
     setBusy(true);
     try {
       await api.confirmMnemonicSaved();
-      // Next: name, username and appearance (SetupScreen).
-      if (result?.account.account_id) markSetupPending(result.account.account_id);
+      // Next: name, username and appearance (SetupScreen); a recovered account has them.
+      if (result?.account.account_id && !result.replaced) markSetupPending(result.account.account_id);
       await enterApp();
     } catch (e) {
       setError(errorText(e));
@@ -175,6 +175,14 @@ export function RegisterFlow({
           {t("onboarding.seed.subtitle")}
         </p>
       </div>
+      {result.replaced && (
+        <div className="notice" data-tone="warn">
+          <span>
+            <Icon name="alert" size={16} />
+          </span>
+          <span>{t("onboarding.seed.replaced")}</span>
+        </div>
+      )}
       <SeedGrid words={result.mnemonic} />
       {result.seed_passphrase && (
         <div className="notice" data-tone="warn">

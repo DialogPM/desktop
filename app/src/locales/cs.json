@@ -255,6 +255,7 @@
       "subtitle": "Těchto 24 slov se zobrazí jen jednou. Zapište si je ve správném pořadí a uložte na bezpečném místě mimo internet.",
       "warning": "Pokud zapomenete heslo nebo ztratíte všechna zařízení, obnovovací fráze je jediná cesta zpět k účtu. Kdokoli ji má, může váš účet převzít. Nikdy ji nesdílejte.",
       "savedIt": "Zapsal(a) jsem si 24 slov na bezpečné místo",
+      "replaced": "Vaše stará fráze pro obnovení už nefunguje. Zapište si těchto 24 nových slov: od teď jen ona dokážou obnovit váš účet.",
       "wordN": "Slovo č. {{n}}",
       "enter": "Vstoupit do aplikace",
       "ready": "Váš účet je připraven",
@@ -950,7 +951,19 @@
         "el": "Řečtina",
         "hu": "Maďarština",
         "lv": "Lotyština",
-        "am": "Amharština"
+        "am": "Amharština",
+        "th": "Thajština",
+        "he": "Hebrejština",
+        "sw": "Svahilština",
+        "fil": "Filipínština",
+        "ta": "Tamilština",
+        "sv": "Švédština",
+        "da": "Dánština",
+        "nb": "Norština",
+        "sk": "Slovenština",
+        "sr-Latn": "Srbština",
+        "kk": "Kazaština",
+        "te": "Telugština"
       }
     },
     "about": {

@@ -207,7 +207,7 @@ export function Onboarding({ defaultServer, resume }: { defaultServer: string; r
       {!mobile && <BrandPanel />}
       <div className="onb-main">
         <div className="onb-col">
-          <TopBar steps={step === "register" ? regStage : undefined} />
+          <TopBar steps={step === "register" && !resume?.replaced ? regStage : undefined} />
           {mobile && <MobileBrand />}
           <LoggedOutNotice />
           {content}

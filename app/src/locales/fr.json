@@ -249,6 +249,7 @@
       "subtitle": "Ces 24 mots ne sont affichés qu'une seule fois. Notez-les dans l'ordre et conservez-les en lieu sûr, hors ligne.",
       "warning": "Si vous oubliez votre mot de passe ou perdez tous vos appareils, la phrase de récupération est le seul moyen de retrouver votre compte. Quiconque la possède peut prendre le contrôle de votre compte. Ne la partagez jamais.",
       "savedIt": "J'ai noté les 24 mots en lieu sûr",
+      "replaced": "Votre ancienne phrase de récupération ne fonctionne plus. Notez ces 24 nouveaux mots : désormais, eux seuls permettent de récupérer votre compte.",
       "wordN": "Mot n° {{n}}",
       "enter": "Entrer dans l'application",
       "ready": "Votre compte est prêt",
@@ -922,7 +923,19 @@
         "el": "Grec",
         "hu": "Hongrois",
         "lv": "Letton",
-        "am": "Amharique"
+        "am": "Amharique",
+        "th": "Thaï",
+        "he": "Hébreu",
+        "sw": "Swahili",
+        "fil": "Filipino",
+        "ta": "Tamoul",
+        "sv": "Suédois",
+        "da": "Danois",
+        "nb": "Norvégien",
+        "sk": "Slovaque",
+        "sr-Latn": "Serbe",
+        "kk": "Kazakh",
+        "te": "Télougou"
       }
     },
     "about": {

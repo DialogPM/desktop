@@ -34,6 +34,8 @@ export interface AppState {
   default_server_url: string;
   /** Recovery phrase of a just-created account not yet confirmed by the user. */
   pending_mnemonic?: string[] | null;
+  /** That phrase replaces the old one: the account was just recovered, the old words no longer work. */
+  mnemonic_replaced?: boolean;
   /** The account has a seed passphrase ("25th word"): recovery needs it besides the words. */
   seed_passphrase?: boolean;
   /** The local database is locked with the account password. */
@@ -50,6 +52,8 @@ export interface RegisterResult {
   mnemonic: string[];
   /** A seed passphrase was set; it is not part of the words shown. */
   seed_passphrase?: boolean;
+  /** New words after a recovery (they replace the old ones), not those of a new account. */
+  replaced?: boolean;
 }
 
 export type ConnectionState = "connecting" | "online" | "offline";

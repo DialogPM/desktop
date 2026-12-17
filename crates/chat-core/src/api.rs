@@ -186,6 +186,12 @@ pub struct RecoverReq {
     pub auth_key: String,
     pub wrapped_account_key: String,
     pub device: DeviceDto,
+    /// The new recovery phrase's key and the copy of the account secret it opens
+    /// (crypto::seal_recovery_box). Omitted for servers that do not replace the phrase.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub new_recovery_public_key: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub recovery_box: Option<String>,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -213,6 +219,10 @@ pub struct AccountDto {
     pub kdf: Option<crate::crypto::KdfParams>,
     #[serde(default)]
     pub wrapped_account_key: Option<String>,
+    /// The copy of the account secret the recovery phrase opens, for an account recovered
+    /// since the audit of 17 December 2026 (crypto::seal_recovery_box); None otherwise.
+    #[serde(default)]
+    pub recovery_box: Option<String>,
     /// New password logins need approval from one of the account's devices.
     #[serde(default)]
     pub login_approval: bool,

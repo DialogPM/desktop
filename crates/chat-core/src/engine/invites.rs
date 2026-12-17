@@ -397,7 +397,8 @@ impl Inner {
                 )?;
                 // We asked to join: not a pending invite.
                 self.mark_accepted(&self.create_group_conversation(&gid)?)?;
-                self.sync_group(&gid, None).await?;
+                // Joining: the group's rules are what the server has (nothing else to go by).
+                self.sync_group_after_admin(&gid).await?;
                 // Until an admin sends us the attested list, start from the server's (TOFU).
                 if self.attested(&gid).is_none() {
                     self.attest_from_server(&gid)?;

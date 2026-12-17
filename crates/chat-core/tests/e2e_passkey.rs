@@ -174,21 +174,29 @@ async fn a_passkey_recovers_the_account() {
     other_secret.prf = [0x55; 32];
     assert!(recover(&stranger, &other_secret, NEW_PASSWORD).await.is_err());
 
+    // A passkey can be removed: it recovers nothing any more.
+    let spare = SoftPasskey::new(5);
+    add(&first, &spare, PASSWORD).await.unwrap();
+    let list = first.run(|i| async move { i.passkey_list().await }).await.unwrap();
+    assert_eq!(list.passkeys.len(), 2);
+    let id = list.passkeys.iter().find(|p| URL_SAFE_NO_PAD.decode(p.id.trim_end_matches('=').replace('+', "-").replace('/', "_")).ok() == Some(spare.id.clone())).map(|p| p.id.clone()).unwrap();
+    first.run(move |i| async move { i.passkey_remove(&id).await }).await.unwrap();
+    assert_eq!(first.run(|i| async move { i.passkey_list().await }).await.unwrap().passkeys.len(), 1);
+    assert!(recover(&stranger, &spare, NEW_PASSWORD).await.is_err());
+
     // The passkey recovers the account on a new device: same account, new password.
     let second = device(&base.path().join("second"));
     let acc = recover(&second, &pk, NEW_PASSWORD).await.unwrap();
     assert_eq!(acc.account_id, r.account.account_id);
     assert_eq!(acc.number, r.account.number);
-    // The 24 words are the same as before, and the new password shows them.
+    // The recovery gives the account new words (shown to be written down), which the new
+    // password shows again; the old ones no longer work.
+    let pending = second.run(|i| async move { Ok(i.app_state().pending_mnemonic) }).await.unwrap().unwrap();
+    assert_ne!(pending, r.mnemonic);
     let words = second.run(|i| async move { i.reveal_mnemonic(NEW_PASSWORD).await }).await.unwrap();
-    assert_eq!(words, r.mnemonic);
-    // The passkey is still there after the recovery, and can be removed.
-    let list = second.run(|i| async move { i.passkey_list().await }).await.unwrap();
-    assert_eq!(list.passkeys.len(), 1);
-    let id = list.passkeys[0].id.clone();
-    second.run(move |i| async move { i.passkey_remove(&id).await }).await.unwrap();
+    assert_eq!(words, pending);
+    // Every passkey goes with the recovery: whoever else held one is out.
     assert!(second.run(|i| async move { i.passkey_list().await }).await.unwrap().passkeys.is_empty());
-    // Removed: it recovers nothing any more.
     let third = device(&base.path().join("third"));
     assert!(recover(&third, &pk, "Passkey-recovery-test-3").await.is_err());
 

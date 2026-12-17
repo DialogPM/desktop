@@ -40,10 +40,22 @@ export const LANGUAGES = [
   { code: "hu", label: "Magyar" },
   { code: "lv", label: "Latviešu" },
   { code: "am", label: "አማርኛ" },
+  { code: "th", label: "ไทย" },
+  { code: "he", label: "עברית" },
+  { code: "sw", label: "Kiswahili" },
+  { code: "fil", label: "Filipino" },
+  { code: "ta", label: "தமிழ்" },
+  { code: "sv", label: "Svenska" },
+  { code: "da", label: "Dansk" },
+  { code: "nb", label: "Norsk bokmål" },
+  { code: "sk", label: "Slovenčina" },
+  { code: "sr-Latn", label: "Srpski" },
+  { code: "kk", label: "Қазақша" },
+  { code: "te", label: "తెలుగు" },
 ] as const;
 
 /** Languages written right to left: the whole window is mirrored (`dir` on <html>). */
-const RTL: ReadonlySet<string> = new Set(["ar", "fa", "ur"]);
+const RTL: ReadonlySet<string> = new Set(["ar", "fa", "ur", "he"]);
 
 // Bundled with the app (no network): every locales/<code>.json, keyed by its code.
 const files = import.meta.glob<Record<string, unknown>>("./locales/*.json", { eager: true, import: "default" });
@@ -55,11 +67,18 @@ export type LanguageCode = (typeof LANGUAGES)[number]["code"];
 
 const STORAGE_KEY = "chatapp-language";
 
+/** System language codes that name one of our languages differently: Hebrew's old code,
+ * Tagalog for Filipino, and Norwegian as a whole or as Nynorsk for Bokmål (the only one we have). */
+const ALIASES: Record<string, string> = { iw: "he", tl: "fil", no: "nb", nn: "nb" };
+
 /** Our language code for a system language tag ("pt-BR" → "pt"). Chinese is two languages
- * here: the traditional script (Taiwan, Hong Kong, Macao) and the simplified one. */
+ * here: the traditional script (Taiwan, Hong Kong, Macao) and the simplified one. Serbian is
+ * in the Latin script whatever the tag says ("sr-Cyrl-RS" → "sr-Latn"); the script is part of
+ * the code so that dates and numbers come out in Latin letters too. */
 export function languageOfTag(tag: string): string {
   const parts = tag.toLowerCase().split(/[-_]/);
-  if (parts[0] !== "zh") return parts[0];
+  if (parts[0] === "sr") return "sr-Latn";
+  if (parts[0] !== "zh") return ALIASES[parts[0]] ?? parts[0];
   return parts.includes("hant") || (!parts.includes("hans") && parts.some((p) => p === "tw" || p === "hk" || p === "mo")) ? "zh-Hant" : "zh";
 }
 

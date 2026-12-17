@@ -12,7 +12,9 @@
 //! * a device that links another one writes a manifest (the versions of every record except
 //!   messages) and sends its hash inside the link payload, end to end. The new device takes
 //!   those versions as the minimum before it applies anything, and asks for a new upload
-//!   when the server's vault falls short.
+//!   when the server's vault falls short. Without that manifest it applies nothing, however
+//!   long the server withholds it: it keeps asking for it and shows the restore as still
+//!   under way. A linking device that cannot store the manifest does not link the device.
 //! * signing in with the password or the recovery phrase has no such anchor: the profile key
 //!   is rotated once the restore is done, so a key the server brought back is not kept.
 //! Two devices changing the same record: the higher version wins (the device id breaks a tie)
@@ -46,8 +48,12 @@ const HEADER_LEN: usize = 13;
 const BATCH: usize = 200;
 /// Entries per manifest record (a record holds at most 256 KiB).
 const MANIFEST_PART: usize = 2000;
-/// How long a newly linked device waits for the manifest before it goes on without one.
+/// How long a newly linked device waits for the manifest before it reports it as late (it
+/// keeps waiting: going on without it would let the server pick which copies it applies).
 const FLOOR_WAIT_MS: i64 = 120_000;
+/// Seconds between pulls of a device whose manifest is late (an upload of our other devices
+/// still wakes it at once).
+const LATE_FLOOR_PULL_SECS: u64 = 60;
 /// Pulls, 10 s apart, before a started engine settles for the slow rhythm.
 const SETTLING_PULLS: u32 = 6;
 /// A record the server returned older than known is uploaded again at most this often.
@@ -582,9 +588,10 @@ impl Inner {
     }
 
     /// Existing device, when it links another: writes the manifest of the vault as it knows it
-    /// and returns what the new device must find. None: no anchor could be written (the new
-    /// device then restores as after a sign-in with the password).
-    pub(super) async fn vault_write_manifest(&self) -> Option<VaultFloor> {
+    /// and returns what the new device must find. An error (the server did not store it) fails
+    /// the link: a device linked without an anchor would take whatever copies the server
+    /// chooses to return.
+    pub(super) async fn vault_write_manifest(&self) -> Result<VaultFloor> {
         let write = async {
             self.vault_flush().await?; // everything pending first, so the manifest covers it
             let entries: Vec<ManifestEntry> = {
@@ -609,13 +616,7 @@ impl Inner {
             self.vault_flush().await?;
             Ok::<_, crate::error::CoreError>(VaultFloor { parts: parts.len() as u32, hash: b64(crypto::sha256(&content)) })
         };
-        match write.await {
-            Ok(floor) => Some(floor),
-            Err(e) => {
-                log::warn!("vault manifest: {e}");
-                None
-            }
-        }
+        write.await.inspect_err(|e| log::warn!("vault manifest: {e}"))
     }
 
     /// Newly linked device: loads the manifest the linking device vouched for and takes its
@@ -676,18 +677,24 @@ impl Inner {
             log::info!("vault: {} record versions vouched for by the linking device", entries.len());
             return Ok(true);
         }
-        // The server does not have the manifest we were told about (yet, or any more).
+        // The server does not have the manifest we were told about (yet, or any more). Nothing
+        // is applied without it, however long that takes: restoring without it would let the
+        // server serve any older copy of each record (a contact unblocked again, an old group
+        // member list). Our other devices are asked to upload it again.
         self.vault_request_resend()?;
-        let since_login = now_ms() - self.db.borrow().kv_get_json::<i64>("vault_floor_at")?.unwrap_or(0);
-        if since_login < FLOOR_WAIT_MS {
-            return Ok(false);
+        if self.vault_floor_late() {
+            log::warn!("vault: the manifest of the linking device has not arrived; still waiting for it");
+            self.emit("vault_incomplete", &json!({ "reason": "manifest" }));
         }
-        log::warn!("vault: the manifest of the linking device never arrived; restoring without it");
-        self.emit("vault_incomplete", &json!({ "reason": "manifest" }));
+        Ok(false)
+    }
+
+    /// A newly linked device that has waited longer than it should for the manifest.
+    fn vault_floor_late(&self) -> bool {
         let db = self.db.borrow();
-        db.kv_delete("vault_floor")?;
-        db.kv_set_json("restore_unanchored", &true)?;
-        Ok(true)
+        let waiting = matches!(db.kv_get("vault_floor"), Ok(Some(_)))
+            && !db.kv_get_json::<bool>("vault_floor_seeded").ok().flatten().unwrap_or(false);
+        waiting && now_ms() - db.kv_get_json::<i64>("vault_floor_at").ok().flatten().unwrap_or(0) >= FLOOR_WAIT_MS
     }
 
     /// After a complete pull on a newly linked device: is everything vouched for there?
@@ -770,10 +777,14 @@ impl Inner {
     /// manifest (nothing was applied, and nothing must be written yet).
     async fn vault_pull(&self) -> Result<bool> {
         let s = self.session()?;
+        let restoring: bool = self.db.borrow().kv_get_json("restore_pending")?.unwrap_or(false);
         if !self.vault_floor_ready().await? {
+            if restoring {
+                // The interface keeps showing the restore as under way (not as done).
+                self.emit("history_sync", &json!({ "done": false, "records": 0, "waiting": "manifest" }));
+            }
             return Ok(false);
         }
-        let restoring: bool = self.db.borrow().kv_get_json("restore_pending")?.unwrap_or(false);
         let mut applied = 0usize;
         let mut complete = false;
         // A server answering `more: true` forever must not keep this loop (and the device)
@@ -1072,7 +1083,14 @@ impl Inner {
             // So does a device that just started: another device of ours may be uploading
             // records at this very moment, and it tells only the devices it knows about (a
             // device that signed in seconds ago is not one of them yet).
-            let wait = if pulled_once && !incomplete && pulls > SETTLING_PULLS { 300 } else { 10 };
+            // One whose manifest is late looks less often (it reads the whole vault each time).
+            let wait = if self.vault_floor_late() {
+                LATE_FLOOR_PULL_SECS
+            } else if pulled_once && !incomplete && pulls > SETTLING_PULLS {
+                300
+            } else {
+                10
+            };
             tokio::select! {
                 _ = notify.notified() => {
                     // Coalesce bursts of writes.
@@ -1253,6 +1271,42 @@ mod tests {
             trust_origin: None,
         };
         assert!(!serde_json::to_string(&none).unwrap().contains("trust_origin"));
+    }
+
+    /// A newly linked device short of its manifest is "late" after the wait, and stays so
+    /// (nothing turns the wait into a restore without the anchor) until the manifest arrives.
+    #[tokio::test]
+    async fn a_missing_manifest_is_late_but_never_given_up_on() {
+        struct NoEvents;
+        impl crate::EventSink for NoEvents {
+            fn emit(&self, _: &str, _: serde_json::Value) {}
+        }
+        let dir = tempfile::tempdir().unwrap();
+        let core = crate::Core::start(crate::CoreConfig {
+            data_dir: dir.path().to_path_buf(),
+            db_key: [5u8; 32],
+            default_server_url: String::new(),
+            platform: "test".into(),
+            events: std::sync::Arc::new(NoEvents),
+        })
+        .unwrap();
+        core.run(|i| async move {
+            assert!(!i.vault_floor_late(), "signed in without a link: nothing to wait for");
+            i.db.borrow().kv_set_json("vault_floor", &VaultFloor { parts: 1, hash: "h".into() })?;
+            i.db.borrow().kv_set_json("vault_floor_at", &now_ms())?;
+            assert!(!i.vault_floor_late(), "just linked");
+            i.db.borrow().kv_set_json("vault_floor_at", &(now_ms() - FLOOR_WAIT_MS))?;
+            assert!(i.vault_floor_late());
+            i.db.borrow().kv_set_json("vault_floor_at", &0i64)?;
+            assert!(i.vault_floor_late(), "however long it has been");
+            assert!(i.db.borrow().kv_get("vault_floor")?.is_some(), "the anchor is kept");
+            assert!(i.db.borrow().kv_get("restore_unanchored")?.is_none());
+            i.db.borrow().kv_set_json("vault_floor_seeded", &true)?;
+            assert!(!i.vault_floor_late(), "the manifest arrived");
+            Ok(())
+        })
+        .await
+        .unwrap();
     }
 
     #[test]

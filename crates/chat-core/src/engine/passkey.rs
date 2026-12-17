@@ -19,7 +19,7 @@ use serde_json::json;
 use super::account::derive_password;
 use super::Inner;
 use crate::api::ApiClient;
-use crate::crypto::{self, b64, unb64};
+use crate::crypto::{self, b64, unb64, AccountSecret};
 use crate::error::{CoreError, ErrorCode, Result};
 use crate::model::AccountInfo;
 use crate::util::normalize_server_url;
@@ -107,19 +107,35 @@ struct AssertResp {
 impl Inner {
     /// A seed passphrase is asked for precisely so that nothing stored anywhere opens the
     /// account without it; a passkey would.
-    fn passkeys_available(&self) -> bool {
-        !matches!(self.seed_entropy(), Ok(Some(_)))
+    async fn passkeys_available(&self) -> Result<bool> {
+        if !matches!(self.db.borrow().kv_get_json::<bool>("seed_passphrase"), Ok(Some(_))) && self.seed_entropy()?.is_some() {
+            // Logged in with the password or linked: the recovery box tells.
+            let dto: crate::api::AccountDto = self.session()?.api.get("/v1/account").await?;
+            self.learn_seed_passphrase(dto.recovery_box.as_deref())?;
+        }
+        Ok(!self.has_seed_passphrase())
+    }
+
+    /// What the passkey keeps a copy of: what the recovery phrase gives, so that recovering
+    /// with the passkey is recovering with the phrase. Without a seed passphrase (passkeys
+    /// require that) it is the entropy of the words; before any recovery replaced the phrase,
+    /// that is the account secret itself.
+    fn phrase_secret(&self) -> Result<AccountSecret> {
+        match self.seed_entropy()? {
+            Some(words) => Ok(words),
+            None => self.account_secret(),
+        }
     }
 
     pub async fn passkey_list(&self) -> Result<Passkeys> {
         let r: ListResp = self.session()?.api.get("/v1/account/passkeys").await?;
-        Ok(Passkeys { passkeys: r.passkeys, max: r.max, available: self.passkeys_available() })
+        Ok(Passkeys { passkeys: r.passkeys, max: r.max, available: self.passkeys_available().await? })
     }
 
     /// Step 1 of adding a passkey: what to create it with.
     pub async fn passkey_create_options(&self) -> Result<PasskeyCreation> {
         let s = self.session()?;
-        if !self.passkeys_available() {
+        if !self.passkeys_available().await? {
             return Err(CoreError::invalid("accounts with a seed passphrase cannot be recovered with a passkey"));
         }
         let r: ListResp = s.api.get("/v1/account/passkeys").await?;
@@ -142,12 +158,12 @@ impl Inner {
     /// secret under the passkey's secret and stores the copy on the server.
     pub async fn passkey_add(&self, password: &str, attestation_object: &str, credential_id: &str, prf_output: &str, platform: &str) -> Result<Passkey> {
         let s = self.session()?;
-        if !self.passkeys_available() {
+        if !self.passkeys_available().await? {
             return Err(CoreError::invalid("accounts with a seed passphrase cannot be recovered with a passkey"));
         }
         let credential_id = any_b64(credential_id)?;
         let mut prf = any_b64(prf_output)?;
-        let secret = self.account_secret()?;
+        let secret = self.phrase_secret()?;
         let wrapped = crypto::wrap_for_passkey(&prf, &credential_id, &secret);
         // What will open it later must open it now.
         let opened = wrapped.as_ref().ok().and_then(|w| crypto::unwrap_from_passkey(&prf, &credential_id, w).ok());
@@ -213,7 +229,9 @@ impl Inner {
         let mut prf = any_b64(&assertion.prf_output)?;
         let secret = crypto::unwrap_from_passkey(&prf, &credential_id, &unb64(&r.wrapped_key)?);
         zeroize::Zeroize::zeroize(&mut prf);
-        self.recover_with_secret(&url, &r.number, &secret?, None, new_password, device_name).await
+        // What the phrase gives (no seed passphrase: the entropy of the words themselves).
+        let secret = secret?;
+        self.recover_with_secret(&url, &r.number, &secret, &secret, "", new_password, device_name).await
     }
 }
 

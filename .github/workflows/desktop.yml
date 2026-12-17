@@ -94,8 +94,7 @@ jobs:
         with:
           key: ${{ matrix.target }}
       # libsignal generates code from .proto files.
-      # TODO(supply-chain): pin to a commit SHA (no local copy of a pinned arduino/setup-protoc).
-      - uses: arduino/setup-protoc@v3
+      - uses: arduino/setup-protoc@c65c819552d16ad3c9b72d9dfd5ba5237b9c906b # v3.0.0
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
       # Fails if Cargo.lock is not up to date, so the build below uses exactly the locked crates.

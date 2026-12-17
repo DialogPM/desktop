@@ -289,6 +289,11 @@ impl Inner {
             self.delete_sender_key_shared_for(requester, device)?;
         }
         let Some(id) = id else { return Ok(()) };
+        // Not a message from before the requester was added: sender keys kept it from them.
+        if group_id.as_deref().and_then(|g| self.attested_member_since(g, requester)).is_some_and(|since| timestamp < since) {
+            log::warn!("ignoring resend request from {requester} for {id}: sent before they joined the group");
+            return Ok(());
+        }
         // Still in our outbox (or failed): it goes out with the next send attempt anyway.
         if self.message_row(&id)?.is_none_or(|m| m.status == "pending" || m.status == "failed") {
             return Ok(());

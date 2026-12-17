@@ -249,6 +249,7 @@
       "subtitle": "Diese 24 Wörter werden nur einmal angezeigt. Schreibe sie der Reihe nach auf und bewahre sie sicher und offline auf.",
       "warning": "Wenn du dein Passwort vergisst oder alle deine Geräte verlierst, ist die Wiederherstellungsphrase der einzige Weg zurück in dein Konto. Wer sie besitzt, kann dein Konto übernehmen. Teile sie niemals.",
       "savedIt": "Ich habe die 24 Wörter an einem sicheren Ort notiert",
+      "replaced": "Deine alte Wiederherstellungsphrase funktioniert nicht mehr. Schreibe diese 24 neuen Wörter auf: Ab jetzt können nur sie dein Konto wiederherstellen.",
       "wordN": "Wort Nr. {{n}}",
       "enter": "Zur App",
       "ready": "Dein Konto ist bereit",
@@ -922,7 +923,19 @@
         "el": "Griechisch",
         "hu": "Ungarisch",
         "lv": "Lettisch",
-        "am": "Amharisch"
+        "am": "Amharisch",
+        "th": "Thailändisch",
+        "he": "Hebräisch",
+        "sw": "Suaheli",
+        "fil": "Filipino",
+        "ta": "Tamil",
+        "sv": "Schwedisch",
+        "da": "Dänisch",
+        "nb": "Norwegisch",
+        "sk": "Slowakisch",
+        "sr-Latn": "Serbisch",
+        "kk": "Kasachisch",
+        "te": "Telugu"
       }
     },
     "about": {

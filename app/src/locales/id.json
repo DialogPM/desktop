@@ -246,6 +246,7 @@
       "subtitle": "24 kata ini hanya ditampilkan satu kali. Tulis secara berurutan dan simpan di tempat yang aman dan offline.",
       "warning": "Jika Anda lupa kata sandi atau kehilangan semua perangkat, frasa pemulihan adalah satu-satunya cara untuk kembali ke akun Anda. Siapa pun yang memilikinya dapat mengambil alih akun Anda. Jangan pernah membagikannya.",
       "savedIt": "Saya sudah menulis 24 kata itu di tempat yang aman",
+      "replaced": "Frasa pemulihan lama Anda tidak berlaku lagi. Tulis 24 kata baru ini: mulai sekarang, hanya kata-kata ini yang dapat memulihkan akun Anda.",
       "wordN": "Kata #{{n}}",
       "enter": "Masuk ke aplikasi",
       "ready": "Akun Anda siap",
@@ -908,7 +909,19 @@
         "el": "Yunani",
         "hu": "Hungaria",
         "lv": "Latvia",
-        "am": "Amharik"
+        "am": "Amharik",
+        "th": "Thai",
+        "he": "Ibrani",
+        "sw": "Swahili",
+        "fil": "Filipino",
+        "ta": "Tamil",
+        "sv": "Swedia",
+        "da": "Denmark",
+        "nb": "Norwegia",
+        "sk": "Slovakia",
+        "sr-Latn": "Serbia",
+        "kk": "Kazakh",
+        "te": "Telugu"
       }
     },
     "about": {

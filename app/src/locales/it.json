@@ -252,6 +252,7 @@
       "subtitle": "Queste 24 parole vengono mostrate una sola volta. Scrivile in ordine e conservale in un luogo sicuro e offline.",
       "warning": "Se dimentichi la password o perdi tutti i dispositivi, la frase di recupero è l'unico modo per rientrare nel tuo account. Chiunque la possieda può impossessarsi del tuo account. Non condividerla mai.",
       "savedIt": "Ho annotato le 24 parole in un posto sicuro",
+      "replaced": "La vecchia frase di recupero non funziona più. Scrivi queste 24 nuove parole: d'ora in poi solo loro possono recuperare il tuo account.",
       "wordN": "Parola n. {{n}}",
       "enter": "Entra nell'app",
       "ready": "Il tuo account è pronto",
@@ -934,7 +935,19 @@
         "el": "Greco",
         "hu": "Ungherese",
         "lv": "Lettone",
-        "am": "Amarico"
+        "am": "Amarico",
+        "th": "Thailandese",
+        "he": "Ebraico",
+        "sw": "Swahili",
+        "fil": "Filippino",
+        "ta": "Tamil",
+        "sv": "Svedese",
+        "da": "Danese",
+        "nb": "Norvegese",
+        "sk": "Slovacco",
+        "sr-Latn": "Serbo",
+        "kk": "Kazako",
+        "te": "Telugu"
       }
     },
     "about": {

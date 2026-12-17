@@ -296,14 +296,14 @@ function OnceAudio({ attachment, src, onEnded }: { attachment: Attachment; src: 
  * from when the viewer appeared.
  */
 function useCountdown(seconds: number | null, onEnd: () => void): number | null {
-  const [left, setLeft] = useState(seconds);
+  // Kept with the limit it was counted for, so a new limit shows whole until its first tick.
+  const [state, setState] = useState({ of: seconds, left: seconds });
   useEffect(() => {
     if (!seconds) return;
     const end = Date.now() + seconds * 1000;
-    setLeft(seconds);
     const id = window.setInterval(() => {
       const s = Math.max(0, Math.ceil((end - Date.now()) / 1000));
-      setLeft(s);
+      setState({ of: seconds, left: s });
       if (s === 0) {
         window.clearInterval(id);
         onEnd();
@@ -311,10 +311,11 @@ function useCountdown(seconds: number | null, onEnd: () => void): number | null 
     }, 250);
     return () => window.clearInterval(id);
   }, [seconds, onEnd]);
-  return seconds ? left : null;
+  if (!seconds) return null;
+  return state.of === seconds ? state.left : seconds;
 }
 
-/** Signal-style "1" in a dashed circle. */
+/** A "1" in a dashed circle. */
 export function ViewOnceIcon({ size = 18, dimmed }: { size?: number; dimmed?: boolean }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden style={{ flexShrink: 0, opacity: dimmed ? 0.6 : 1 }}>

@@ -249,6 +249,7 @@
       "subtitle": "Bu 24 ta soʻz faqat bir marta koʻrsatiladi. Ularni tartib bilan yozib oling va internetdan tashqari xavfsiz joyda saqlang.",
       "warning": "Agar parolingizni unutsangiz yoki barcha qurilmalaringizni yoʻqotsangiz, tiklash iborasi hisobingizga qaytishning yagona yoʻli. Uni bilgan har kim hisobingizni egallab olishi mumkin. Uni hech kimga bermang.",
       "savedIt": "24 ta soʻzni xavfsiz joyga yozib oldim",
+      "replaced": "Eski tiklash iborangiz endi ishlamaydi. Bu 24 ta yangi soʻzni yozib oling: bundan buyon hisobingizni faqat ular tiklay oladi.",
       "wordN": "{{n}}-soʻz",
       "enter": "Ilovaga kirish",
       "ready": "Hisobingiz tayyor",
@@ -922,7 +923,19 @@
         "el": "Grek tili",
         "hu": "Venger tili",
         "lv": "Latish tili",
-        "am": "Amxar tili"
+        "am": "Amxar tili",
+        "th": "Tay tili",
+        "he": "Ivrit tili",
+        "sw": "Suaxili tili",
+        "fil": "Filippin tili",
+        "ta": "Tamil tili",
+        "sv": "Shved tili",
+        "da": "Dan tili",
+        "nb": "Norveg tili",
+        "sk": "Slovak tili",
+        "sr-Latn": "Serb tili",
+        "kk": "Qozoq tili",
+        "te": "Telugu tili"
       }
     },
     "about": {

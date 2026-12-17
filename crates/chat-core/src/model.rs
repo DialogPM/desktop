@@ -40,6 +40,9 @@ pub struct AppState {
     pub default_server_url: String,
     /// Recovery phrase of a just-created account that the user has not confirmed yet.
     pub pending_mnemonic: Option<Vec<String>>,
+    /// That phrase replaces the old one: the account was just recovered, and the old phrase
+    /// no longer works.
+    pub mnemonic_replaced: bool,
     /// The account was created with a seed passphrase: recovering it takes the 24 words and
     /// the passphrase.
     pub seed_passphrase: bool,

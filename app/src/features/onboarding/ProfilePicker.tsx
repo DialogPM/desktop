@@ -108,10 +108,10 @@ export function ProfileList({ profiles, onChanged }: { profiles: ProfileCard[]; 
               className="list-card-row"
               aria-expanded={open === p.id}
               onClick={() => {
-                // Opened earlier in this run of the app: no password needed.
+                // Opened earlier in this run of the app: no password needed (the app lock still applies).
                 if (p.unlocked) {
                   void api.switchProfile({ id: p.id }).then(
-                    () => reloadAfterProfileSwitch(true),
+                    () => reloadAfterProfileSwitch(false),
                     () => setOpen(p.id),
                   );
                   return;

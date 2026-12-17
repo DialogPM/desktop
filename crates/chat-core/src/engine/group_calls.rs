@@ -72,8 +72,24 @@ pub fn is_offerer(a: (&str, u32), b: (&str, u32)) -> bool {
     a < b
 }
 
+/// A group call's id is what `group_call_start` makes with `new_id` (a random UUID, in lower
+/// case) and nothing else: an id picked by hand to sort before the others is not one.
 fn valid_call_id(id: &str) -> bool {
-    !id.is_empty() && id.len() <= 64 && id.chars().all(|c| c.is_ascii_alphanumeric() || c == '-')
+    crate::util::is_id(id)
+        && !id.bytes().any(|c| c.is_ascii_uppercase())
+        && uuid::Uuid::parse_str(id).is_ok_and(|u| u.get_version_num() == 4)
+}
+
+/// Two calls started in the same group count as started at once (and the smaller id wins)
+/// only when the second shows up this soon after the first.
+const GLARE_WINDOW_MS: i64 = 30_000;
+
+/// Whether the call in progress stays when a join for another call arrives. Between two calls
+/// started at once every device keeps the smaller id. A call that has been running for a while
+/// is not given up for another one, whatever its id: otherwise any member could end it for
+/// everyone, at any time, by announcing a call with a smaller id.
+fn keeps_running_call(running_id: &str, running_since: i64, other_id: &str, now: i64) -> bool {
+    running_id < other_id || now - running_since > GLARE_WINDOW_MS
 }
 
 #[derive(Debug, Clone)]
@@ -575,8 +591,9 @@ impl Inner {
                     let mut calls = self.group_calls.borrow_mut();
                     match calls.get(&gid) {
                         Some(c) if c.call_id == s.call_id => {}
-                        // Two calls started at once: both sides keep the smaller call id.
-                        Some(c) if c.live() && c.call_id < s.call_id => return Ok(()),
+                        // Two calls started at once: both sides keep the smaller call id. A
+                        // call that is not new is kept.
+                        Some(c) if c.live() && keeps_running_call(&c.call_id, c.started_at, &s.call_id, now) => return Ok(()),
                         other => {
                             if let Some(old) = other.filter(|c| c.joined) {
                                 replaced = Some(old.call_id.clone());
@@ -827,5 +844,29 @@ mod tests {
         assert!(!valid_call_id(""));
         assert!(!valid_call_id("a/b"));
         assert!(!valid_call_id(&"a".repeat(65)));
+        // Only the form `new_id` makes: nothing short that sorts first, no other spelling.
+        assert!(!valid_call_id("-"));
+        assert!(!valid_call_id("0"));
+        assert!(!valid_call_id(&new_id().replace('-', "")));
+        assert!(!valid_call_id("00000000-0000-0000-0000-000000000000"));
+        assert!(valid_call_id("00000000-0000-4000-8000-000000000000"));
+        assert!(!valid_call_id("ABCDEF00-0000-4000-8000-000000000000"));
+    }
+
+    /// The smaller id wins between two calls started together, and only then.
+    #[test]
+    fn a_running_call_is_not_replaced() {
+        let (small, big) = ("00000000-0000-4000-8000-000000000000", "ffffffff-ffff-4fff-bfff-ffffffffffff");
+        let t = 1_000_000;
+        // Started together: every device keeps the smaller one.
+        assert!(keeps_running_call(small, t, big, t + 2_000));
+        assert!(!keeps_running_call(big, t, small, t + 2_000));
+        assert!(!keeps_running_call(big, t, small, t + GLARE_WINDOW_MS));
+        // The first join was stamped a little ahead of our clock.
+        assert!(!keeps_running_call(big, t + 500, small, t));
+        // Later, a member cannot end the call with an id that sorts first.
+        assert!(keeps_running_call(big, t, small, t + GLARE_WINDOW_MS + 1));
+        assert!(keeps_running_call(big, t, small, t + 3_600_000));
+        assert!(keeps_running_call(small, t, big, t + 3_600_000));
     }
 }
