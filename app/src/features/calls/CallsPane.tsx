@@ -218,19 +218,16 @@ const CallLogRow = memo(function CallLogRow({ e, mobile }: { e: CallLogEntry; mo
             <span className="call-log-dir" aria-hidden>
               <DirectionIcon e={e} />
             </span>
-            <Icon name={e.video ? "video" : "phone"} size={14} />
             <span className="truncate">{callLogSubtitle(e, t)}</span>
           </span>
         </span>
         <span className="call-log-time">{formatListTime(e.at, locale, t)}</span>
       </button>
-      {hasChat && (
-        <Tooltip label={t("calls.openChat")}>
-          <button type="button" className="icon-btn" onClick={() => openChat(e.conversation_id, mobile)} aria-label={t("calls.openChat")}>
-            <Icon name="info" size={18} />
-          </button>
-        </Tooltip>
-      )}
+      <Tooltip label={`${t("calls.callBack")} · ${kind}`}>
+        <button type="button" className="icon-btn" onClick={() => callBack(e)} aria-label={`${t("calls.callBack")} · ${kind}`}>
+          <Icon name={e.video ? "video" : "phone"} size={18} />
+        </button>
+      </Tooltip>
       <ContextMenu position={menu} onClose={() => setMenu(null)} actions={actions} title={name} />
     </li>
   );
