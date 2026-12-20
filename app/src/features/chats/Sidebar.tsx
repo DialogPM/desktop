@@ -1,6 +1,6 @@
 import { Tooltip } from "@mantine/core";
 import { useDebouncedValue } from "@mantine/hooks";
-import { IconArchive, IconBellCog, IconLink, IconMoonStars, IconStar } from "@tabler/icons-react";
+import { IconArchive, IconBellCog, IconLink, IconMoonStars, IconPhoneIncoming, IconStar } from "@tabler/icons-react";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Virtuoso } from "react-virtuoso";
@@ -30,6 +30,7 @@ import { openConferences, openNewConference } from "../conferences/Conferences";
 import { isRequest } from "../conversation/requestActions";
 import { isEmptyChat } from "./emptyChat";
 import { dndUntilText, useDnd } from "../../lib/dnd";
+import { useAutoAnswer } from "../../lib/autoAnswer";
 import { activeProfile, profileUntilText, useProfiles } from "../../lib/notificationProfiles";
 import { toggleDnd } from "../settings/dndDialog";
 import { TransferBar } from "../transfers/TransferBar";
@@ -65,6 +66,7 @@ function ChatsPane() {
   const filter = useApp((s) => s.chatFilter);
   const temporary = useApp((s) => s.temporaryMode);
   const dndUntil = useDnd((s) => s.until);
+  const autoAnswer = useAutoAnswer((s) => s.enabled);
   const profiles = useProfiles();
   const onProfile = activeProfile(profiles);
   const noticesSupported = useNotices((s) => s.supported);
@@ -146,6 +148,14 @@ function ChatsPane() {
               <button type="button" className="dnd-pill" onClick={() => openSettings("notifications")} aria-label={t("dnd.on")}>
                 <IconMoonStars size={13} />
                 {t("dnd.badge")}
+              </button>
+            </Tooltip>
+          )}
+          {autoAnswer && (
+            // Whoever uses this computer can see that it answers calls by itself.
+            <Tooltip label={t("autoAnswer.active")}>
+              <button type="button" className="dnd-pill" onClick={() => openSettings("privacy")} aria-label={t("autoAnswer.active")}>
+                <IconPhoneIncoming size={13} />
               </button>
             </Tooltip>
           )}

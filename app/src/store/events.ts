@@ -7,6 +7,7 @@ import i18n from "../i18n";
 import { api, onEvent, type Unlisten } from "../lib/api";
 import { getAppearance } from "../lib/appearance";
 import { applyCallSettings } from "../lib/callSettings";
+import { applyAutoAnswer } from "../lib/autoAnswer";
 import { applyDnd, dndActive } from "../lib/dnd";
 import { activeProfile, applyProfiles, callNotifies, messageNotifies } from "../lib/notificationProfiles";
 import { applyMediaCheck, applyMediaRetention } from "../lib/mediaRetention";
@@ -248,6 +249,7 @@ export function startEventBridge(): () => void {
     onEvent("dnd_changed", (p) => applyDnd(p.until)),
     onEvent("notification_profiles_changed", (p) => applyProfiles(p)),
     onEvent("call_settings_changed", applyCallSettings),
+    onEvent("auto_answer_changed", applyAutoAnswer),
     onEvent("media_retention_changed", applyMediaRetention),
     onEvent("media_settings_changed", applyMediaSettings),
     onEvent("media_check", applyMediaCheck),

@@ -2663,5 +2663,28 @@
     "errCorrupt": "備份檔已損壞或遭修改。未還原任何內容。",
     "errNotBackup": "這不是備份檔。",
     "errFolder": "無法使用該備份資料夾。請選擇其他資料夾。"
+  },
+  "autoAnswer": {
+    "title": "自動接聽",
+    "hint": "此裝置會自動接聽通話，無需任何人點按接聽。此設定僅適用於此裝置。",
+    "enable": "自動接聽通話",
+    "who": "誰的通話",
+    "whoAnyone": "任何人",
+    "whoAnyoneHint": "任何能打電話給你的人，包括你不認識的人，都能在無人接聽的情況下透過此裝置聽到和看到。",
+    "whoContacts": "我的聯絡人",
+    "whoListed": "僅限所選帳號",
+    "accounts": "所選帳號",
+    "addAccount": "新增帳號",
+    "accountsLimit": "最多 20 個帳號",
+    "suspended": "此人的安全金鑰已變更。請重新新增以確認。",
+    "noKey": "請先與此人互傳一則訊息。",
+    "video": "使用相機接聽",
+    "videoHint": "關閉：只使用麥克風，視訊通話也一樣。",
+    "fullscreen": "接聽時全螢幕",
+    "fullscreenHint": "通話將以全螢幕開啟，適用於連接電視的電腦。",
+    "passwordPrompt": "輸入密碼以變更此設定",
+    "active": "自動接聽已開啟",
+    "answered": "已自動接聽",
+    "addAgain": "重新新增"
   }
 }

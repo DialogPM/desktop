@@ -73,15 +73,31 @@ function play(name: "incoming" | "in_chat", fn: (c: AudioContext, t: number) => 
 
 /** New message in a chat that is not open (or the app is in the background). */
 export function playIncoming() {
-  play("incoming", (c, t) => {
-    note(c, 880, t, 0.32, 0.16); // A5
-    note(c, 1318.5, t + 0.11, 0.42, 0.13); // E6
-  });
+  play("incoming", chime);
+}
+
+/** The message chime (also played natively as "incoming"). */
+function chime(c: AudioContext, t: number) {
+  note(c, 880, t, 0.32, 0.16); // A5
+  note(c, 1318.5, t + 0.11, 0.42, 0.13); // E6
 }
 
 /** New message in the chat currently open: short and quieter. */
 export function playInChat() {
   play("in_chat", (c, t) => note(c, 987.8, t, 0.16, 0.07)); // B5
+}
+
+/** A call was just answered by itself (auto-answer): the message chime, once, so that whoever is
+ *  in the room hears that this device opened a call. Not throttled with the message sounds (a
+ *  message a moment earlier must not swallow it), and played natively on the desktop, where it
+ *  needs neither a click nor a visible window. */
+export function playAutoAnswered() {
+  if (native("incoming")) return;
+  const c = context();
+  if (!c) return;
+  const run = () => chime(c, c.currentTime + 0.02);
+  if (c.state === "suspended") void c.resume().then(run).catch(() => undefined);
+  else run();
 }
 
 /** Repeats a pattern until the returned function is called (ringtone, ringback). */

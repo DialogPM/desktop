@@ -2692,5 +2692,28 @@
     "errCorrupt": "The backup file is damaged or was changed. Nothing was restored.",
     "errNotBackup": "This is not a backup file.",
     "errFolder": "The backup folder cannot be used. Choose another one."
+  },
+  "autoAnswer": {
+    "title": "Auto-answer",
+    "hint": "This device answers calls by itself, without anyone pressing Answer. The setting applies only to this device.",
+    "enable": "Answer calls automatically",
+    "who": "Whose calls",
+    "whoAnyone": "Anyone",
+    "whoAnyoneHint": "Anyone who can call you, including people you do not know, will hear and see this device without anyone answering.",
+    "whoContacts": "My contacts",
+    "whoListed": "Only chosen accounts",
+    "accounts": "Chosen accounts",
+    "addAccount": "Add account",
+    "accountsLimit": "Up to 20 accounts",
+    "suspended": "This person's security key changed. Add them again to confirm.",
+    "noKey": "Exchange a message with this person first.",
+    "video": "Answer with the camera",
+    "videoHint": "Off: only the microphone, even for video calls.",
+    "fullscreen": "Full screen when answering",
+    "fullscreenHint": "The call opens on the whole screen, for a computer connected to a TV.",
+    "passwordPrompt": "Enter your password to change this setting",
+    "active": "Auto-answer is on",
+    "answered": "Answered automatically",
+    "addAgain": "Add again"
   }
 }

@@ -2692,5 +2692,28 @@
     "errCorrupt": "Zaxira fayli buzilgan yoki o‘zgartirilgan. Hech narsa tiklanmadi.",
     "errNotBackup": "Bu zaxira fayli emas.",
     "errFolder": "Zaxira jildidan foydalanib bo‘lmaydi. Boshqasini tanlang."
+  },
+  "autoAnswer": {
+    "title": "Avtojavob",
+    "hint": "Bu qurilma qoʻngʻiroqlarga oʻzi javob beradi, hech kim Qabul qilish tugmasini bosmaydi. Sozlama faqat shu qurilmaga tegishli.",
+    "enable": "Qoʻngʻiroqlarga avtomatik javob berish",
+    "who": "Kimning qoʻngʻiroqlari",
+    "whoAnyone": "Hamma",
+    "whoAnyoneHint": "Sizga qoʻngʻiroq qila oladigan har kim, jumladan notanish odamlar ham, hech kim javob bermasdan bu qurilma orqali eshitadi va koʻradi.",
+    "whoContacts": "Kontaktlarim",
+    "whoListed": "Faqat tanlangan hisoblar",
+    "accounts": "Tanlangan hisoblar",
+    "addAccount": "Hisob qoʻshish",
+    "accountsLimit": "20 tagacha hisob",
+    "suspended": "Bu odamning xavfsizlik kaliti oʻzgardi. Tasdiqlash uchun uni qayta qoʻshing.",
+    "noKey": "Avval bu odam bilan xabar almashing.",
+    "video": "Kamera bilan javob berish",
+    "videoHint": "Oʻchiq: faqat mikrofon, hatto video qoʻngʻiroqlarda ham.",
+    "fullscreen": "Javob berishda toʻliq ekran",
+    "fullscreenHint": "Qoʻngʻiroq butun ekranda ochiladi — televizorga ulangan kompyuter uchun.",
+    "passwordPrompt": "Bu sozlamani oʻzgartirish uchun parolingizni kiriting",
+    "active": "Avtojavob yoqilgan",
+    "answered": "Avtomatik javob berildi",
+    "addAgain": "Qayta qoʻshish"
   }
 }

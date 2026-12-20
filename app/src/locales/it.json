@@ -2713,5 +2713,28 @@
     "errCorrupt": "Il file di backup è danneggiato o è stato modificato. Non è stato ripristinato nulla.",
     "errNotBackup": "Questo non è un file di backup.",
     "errFolder": "La cartella dei backup non è utilizzabile. Scegline un'altra."
+  },
+  "autoAnswer": {
+    "title": "Risposta automatica",
+    "hint": "Questo dispositivo risponde da solo alle chiamate, senza che nessuno prema Rispondi. L'impostazione vale solo per questo dispositivo.",
+    "enable": "Rispondi automaticamente alle chiamate",
+    "who": "Chiamate di chi",
+    "whoAnyone": "Chiunque",
+    "whoAnyoneHint": "Chiunque possa chiamarti, anche persone che non conosci, sentirà e vedrà attraverso questo dispositivo senza che nessuno risponda.",
+    "whoContacts": "I miei contatti",
+    "whoListed": "Solo gli account scelti",
+    "accounts": "Account scelti",
+    "addAccount": "Aggiungi account",
+    "accountsLimit": "Fino a 20 account",
+    "suspended": "La chiave di sicurezza di questa persona è cambiata. Aggiungila di nuovo per confermare.",
+    "noKey": "Scambia prima un messaggio con questa persona.",
+    "video": "Rispondi con la fotocamera",
+    "videoHint": "Disattivato: solo il microfono, anche nelle videochiamate.",
+    "fullscreen": "Schermo intero alla risposta",
+    "fullscreenHint": "La chiamata si apre a tutto schermo, per un computer collegato a un televisore.",
+    "passwordPrompt": "Inserisci la password per modificare questa impostazione",
+    "active": "La risposta automatica è attiva",
+    "answered": "Risposta automatica",
+    "addAgain": "Aggiungi di nuovo"
   }
 }

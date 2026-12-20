@@ -17,6 +17,7 @@ import type {
   OwnedBot,
   Prompt,
   CallSettings,
+  AutoAnswer,
   CallLogEntry,
   MediaRetention,
   MediaSettings,
@@ -155,6 +156,15 @@ function mockCallSettings(): CallSettings {
   const fallback: CallSettings = { allow_calls: true, relay_only: false, low_data: "mobile" };
   try {
     return { ...fallback, ...(JSON.parse(localStorage.getItem("mock.callSettings") ?? "{}") as Partial<CallSettings>) };
+  } catch {
+    return fallback;
+  }
+}
+
+function mockAutoAnswer(): AutoAnswer {
+  const fallback: AutoAnswer = { enabled: false, who: "listed", video: true, accounts: [] };
+  try {
+    return { ...fallback, ...(JSON.parse(localStorage.getItem("mock.autoAnswer") ?? "{}") as Partial<AutoAnswer>) };
   } catch {
     return fallback;
   }
@@ -1415,6 +1425,26 @@ export const mockBackend: Backend = {
     const v = { ...mockCallSettings(), ...req };
     localStorage.setItem("mock.callSettings", JSON.stringify(v));
     emit("call_settings_changed", v);
+    return v;
+  },
+  async getAutoAnswer() {
+    await latency();
+    return mockAutoAnswer();
+  },
+  async setAutoAnswer({ password, accounts, ...rest }) {
+    await latency();
+    if (password.length < 8 || password === "wrong password") throw new Error("invalid_password: wrong password");
+    const cur = mockAutoAnswer();
+    let list = cur.accounts;
+    if (accounts) {
+      if (accounts.length > 20) throw new Error("invalid_input: at most 20 accounts can answer by themselves");
+      if (accounts.includes(ME_ID)) throw new Error("invalid_input: our own account cannot be listed");
+      // Every account listed (again) is confirmed with the key we hold now.
+      list = [...new Set(accounts)].map((account_id) => ({ account_id, suspended: false }));
+    }
+    const v: AutoAnswer = { ...cur, ...Object.fromEntries(Object.entries(rest).filter(([, x]) => x !== undefined)), accounts: list };
+    localStorage.setItem("mock.autoAnswer", JSON.stringify(v));
+    emit("auto_answer_changed", v);
     return v;
   },
   async getMediaSettings() {

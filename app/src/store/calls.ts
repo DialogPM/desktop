@@ -41,8 +41,8 @@ import { CALL_CAPS, callGroupName, cameraPlan, moveTarget, peerSupportsCamera, p
 import { cleanCandidate, cleanReaction, isSingleEmoji, MAX_REMOTE_ICE, validSdp } from "../lib/callChecks";
 import { burstOk, clearReactions, showReaction } from "../lib/callReactions";
 import { blockedByCallSettings, lowData, relayCandidate, relayOnly, relayStrangers } from "../lib/callSettings";
-import { showNotification } from "../lib/platform";
-import { startRingback, startRingtone } from "../lib/sounds";
+import { autoAnswerBringForward, autoAnswerWindow, showNotification } from "../lib/platform";
+import { playAutoAnswered, startRingback, startRingtone } from "../lib/sounds";
 import { audioSenders, CallVoiceFx, useCallAudioPrefs, type VoiceEffect } from "../lib/voiceFx";
 import { CallDiagnostics, type CallEnd } from "../lib/callStats";
 import { AudioBitrate, onCellular, peerBitrateCap, prioritizeAudio, QualityMeter, tuned, VIDEO_MIN_BITRATE, videoBudget, type Quality, type SenderCaps } from "../lib/callAudio";
@@ -100,6 +100,8 @@ export interface CallState {
   autoCameraOff: boolean;
   /** The video we send is at a lower resolution / frame rate because of the connection. */
   videoReduced: boolean;
+  /** The call was answered by itself (auto-answer, lib/autoAnswer.ts): nobody clicked Answer. */
+  autoAnswered: boolean;
   /** Video call (the caller asked for video). */
   video: boolean;
   /** Our camera is sending. */
@@ -161,6 +163,11 @@ interface Session {
   peerDevice: number | null;
   /** Remote offer of an incoming call, kept until accepted. */
   offerSdp: string | null;
+  /** Accepting a video call turns our camera on (off: auto-answer set to the microphone only;
+   *  the call stays a video call, we receive the peer's picture and can turn ours on later). */
+  answerCamera: boolean;
+  /** Auto-answer put the window in full screen for this call: it is put back when it ends. */
+  fullscreen: boolean;
   /** Remote candidates received before the remote description was set. */
   remoteIce: RTCIceCandidateInit[];
   /** Remote candidates accepted so far (capped at MAX_REMOTE_ICE per call). */
@@ -223,6 +230,8 @@ function newSession(callId: string): Session {
     audio,
     peerDevice: null,
     offerSdp: null,
+    answerCamera: true,
+    fullscreen: false,
     remoteIce: [],
     remoteIceCount: 0,
     relay: false,
@@ -585,6 +594,8 @@ function cleanup() {
   });
   s.pc?.close();
   s.audio.srcObject = null;
+  // The window goes back to how it was before the call put it in full screen.
+  if (s.fullscreen) autoAnswerWindow(false);
   session = null;
   reactionTimes.length = 0;
   // A call moving into a group call keeps what floats there.
@@ -682,6 +693,7 @@ export async function startCall(conversationId: string, opts: { video?: boolean 
       qualityWho: null,
       autoCameraOff: false,
       videoReduced: false,
+      autoAnswered: false,
       video,
       cameraOn: video,
       remoteCameraOn: video,
@@ -737,7 +749,7 @@ export async function acceptCall() {
   stopSound();
   window.clearTimeout(s.ringTimer);
   set({ phase: "connecting" });
-  const stream = await localMedia(call.video);
+  const stream = await localMedia(call.video && s.answerCamera);
   if (session !== s) {
     stream?.getTracks().forEach((t) => t.stop());
     return;
@@ -1305,6 +1317,9 @@ export async function handleCallSignal(ev: CallSignalEvent) {
       ns.relay = relayRequested(ev) || strangerPeer(conv);
       ns.relayStrict = relayOnly();
       const video = ev.data?.video === true;
+      // Auto-answer (lib/autoAnswer.ts): the core decided this device takes the call by itself.
+      const auto = ev.auto_answer === true;
+      ns.answerCamera = !auto || ev.auto_answer_video === true;
       const peerName = conv?.title ?? contact?.display_name ?? "";
       useCall.setState({
         call: {
@@ -1317,13 +1332,14 @@ export async function handleCallSignal(ev: CallSignalEvent) {
           phase: "incoming",
           ringing: true,
           muted: false,
-      voiceEffect: "none",
-      denoise: false,
-      quality: "good",
-      reconnecting: false,
-      qualityWho: null,
-      autoCameraOff: false,
-      videoReduced: false,
+          voiceEffect: "none",
+          denoise: false,
+          quality: "good",
+          reconnecting: false,
+          qualityWho: null,
+          autoCameraOff: false,
+          videoReduced: false,
+          autoAnswered: auto,
           video,
           cameraOn: video,
           remoteCameraOn: video,
@@ -1343,6 +1359,26 @@ export async function handleCallSignal(ev: CallSignalEvent) {
         },
       });
       void signal("ringing");
+      if (auto) {
+        // No ringtone and no notification: the call is answered at once through the same path
+        // as a click on Answer, and the window comes forward so the call is never running in a
+        // hidden or minimized window. One chime tells whoever
+        // is in the room that this device just opened a call (deliberate, not a setting). The
+        // peer's voice plays without a click: the webview allows playback without a gesture
+        // (wry's autoplay, Chromium's autoplay policy) and capture is running by then.
+        playAutoAnswered();
+        // "Full screen when answering" (this computer's preference): the window comes forward
+        // in full screen with the call screen filling it, and goes back when the call ends. The
+        // app lock is not bypassed: while it is on, the lock screen is what fills the screen.
+        if (getAppearance().autoAnswerFullscreen) {
+          ns.fullscreen = true;
+          autoAnswerWindow(true);
+        } else {
+          autoAnswerBringForward();
+        }
+        await acceptCall();
+        return;
+      }
       ns.stopSound = startRingtone();
       ns.ringTimer = window.setTimeout(() => void endCall("missed", false), RING_TIMEOUT_MS);
       if (!document.hasFocus()) {

@@ -1249,6 +1249,17 @@ for an answered call whose connection was lost), `get_ice_servers`,
 event `call_signal`. An offer older than 60 s on arrival is recorded as a missed call instead
 of ringing.
 
+Auto-answer (core, this device only; crates/chat-core/src/engine/auto_answer.rs): commands
+`get_auto_answer` and `set_auto_answer` (`{ "password", "enabled"?, "who"?, "video"?,
+"accounts"? }`, the password always required), event `auto_answer_changed`, all with the
+payload `{ "enabled", "who": "anyone" | "contacts" | "listed", "video", "accounts": [{
+"account_id", "suspended" }] }`. The setting never leaves the device (not in the vault, not
+in backups). A one-to-one offer the device answers by itself carries `"auto_answer": true` on
+its `call_signal` event, with `"auto_answer_video"` (false: answer with the microphone only);
+both are false on every other signal. Such an offer is not silenced by do not disturb, a
+notification profile or a muted chat. Group calls never answer by themselves. Nothing of this
+reaches the server or the caller.
+
 ### Direct file transfers (client side, informative)
 
 Files of any size go from one device straight to the other over a WebRTC data channel

@@ -2692,5 +2692,28 @@
     "errCorrupt": "A mentésfájl sérült vagy módosították. Semmi sem lett visszaállítva.",
     "errNotBackup": "Ez nem mentésfájl.",
     "errFolder": "A mentési mappa nem használható. Válassz másikat."
+  },
+  "autoAnswer": {
+    "title": "Automatikus fogadás",
+    "hint": "Ez az eszköz magától fogadja a hívásokat, anélkül hogy bárki a Fogadásra nyomna. A beállítás csak erre az eszközre vonatkozik.",
+    "enable": "Hívások automatikus fogadása",
+    "who": "Kinek a hívásai",
+    "whoAnyone": "Bárki",
+    "whoAnyoneHint": "Bárki, aki hívhat téged, ismeretlenek is, hallani és látni fog ezen az eszközön keresztül anélkül, hogy bárki fogadná a hívást.",
+    "whoContacts": "Saját névjegyeim",
+    "whoListed": "Csak a kiválasztott fiókok",
+    "accounts": "Kiválasztott fiókok",
+    "addAccount": "Fiók hozzáadása",
+    "accountsLimit": "Legfeljebb 20 fiók",
+    "suspended": "Ennek a személynek megváltozott a biztonsági kulcsa. Add hozzá újra a megerősítéshez.",
+    "noKey": "Előbb válts üzenetet ezzel a személlyel.",
+    "video": "Fogadás kamerával",
+    "videoHint": "Kikapcsolva: csak a mikrofon, videohívásoknál is.",
+    "fullscreen": "Teljes képernyő fogadáskor",
+    "fullscreenHint": "A hívás a teljes képernyőn nyílik meg, tévéhez csatlakoztatott számítógéphez.",
+    "passwordPrompt": "Add meg a jelszavad a beállítás módosításához",
+    "active": "Az automatikus fogadás be van kapcsolva",
+    "answered": "Automatikusan fogadva",
+    "addAgain": "Újbóli hozzáadás"
   }
 }

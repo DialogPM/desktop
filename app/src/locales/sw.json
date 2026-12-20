@@ -2692,5 +2692,28 @@
     "errCorrupt": "Faili ya nakala imeharibika au imebadilishwa. Hakuna kilichorejeshwa.",
     "errNotBackup": "Hii si faili ya nakala rudufu.",
     "errFolder": "Folda ya nakala haiwezi kutumika. Chagua nyingine."
+  },
+  "autoAnswer": {
+    "title": "Kujibu kiotomatiki",
+    "hint": "Kifaa hiki hupokea simu chenyewe, bila mtu kubonyeza Pokea. Mpangilio huu unatumika kwenye kifaa hiki pekee.",
+    "enable": "Pokea simu kiotomatiki",
+    "who": "Simu za nani",
+    "whoAnyone": "Mtu yeyote",
+    "whoAnyoneHint": "Mtu yeyote anayeweza kukupigia, wakiwemo watu usiowajua, atasikia na kuona kupitia kifaa hiki bila mtu kupokea.",
+    "whoContacts": "Anwani zangu",
+    "whoListed": "Akaunti zilizochaguliwa pekee",
+    "accounts": "Akaunti zilizochaguliwa",
+    "addAccount": "Ongeza akaunti",
+    "accountsLimit": "Hadi akaunti 20",
+    "suspended": "Ufunguo wa usalama wa mtu huyu umebadilika. Mwongeze tena ili kuthibitisha.",
+    "noKey": "Kwanza badilishaneni ujumbe na mtu huyu.",
+    "video": "Pokea ukitumia kamera",
+    "videoHint": "Imezimwa: maikrofoni pekee, hata kwa simu za video.",
+    "fullscreen": "Skrini nzima unapopokea",
+    "fullscreenHint": "Simu inafunguka kwenye skrini nzima, kwa kompyuta iliyounganishwa na TV.",
+    "passwordPrompt": "Weka nenosiri lako ili kubadilisha mpangilio huu",
+    "active": "Kujibu kiotomatiki kumewashwa",
+    "answered": "Imepokewa kiotomatiki",
+    "addAgain": "Ongeza tena"
   }
 }

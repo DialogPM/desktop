@@ -2663,5 +2663,28 @@
     "errCorrupt": "Fail sandaran rosak atau telah diubah. Tiada apa-apa dipulihkan.",
     "errNotBackup": "Ini bukan fail sandaran.",
     "errFolder": "Folder sandaran tidak boleh digunakan. Pilih yang lain."
+  },
+  "autoAnswer": {
+    "title": "Jawab automatik",
+    "hint": "Peranti ini menjawab panggilan dengan sendirinya, tanpa sesiapa menekan Terima. Tetapan ini hanya untuk peranti ini.",
+    "enable": "Jawab panggilan secara automatik",
+    "who": "Panggilan siapa",
+    "whoAnyone": "Sesiapa sahaja",
+    "whoAnyoneHint": "Sesiapa yang boleh menghubungi anda, termasuk orang yang anda tidak kenali, akan mendengar dan melihat melalui peranti ini tanpa sesiapa menjawab.",
+    "whoContacts": "Kenalan saya",
+    "whoListed": "Hanya akaun yang dipilih",
+    "accounts": "Akaun yang dipilih",
+    "addAccount": "Tambah akaun",
+    "accountsLimit": "Sehingga 20 akaun",
+    "suspended": "Kunci keselamatan orang ini telah berubah. Tambah semula untuk mengesahkan.",
+    "noKey": "Bertukar mesej dengan orang ini dahulu.",
+    "video": "Jawab dengan kamera",
+    "videoHint": "Mati: hanya mikrofon, walaupun untuk panggilan video.",
+    "fullscreen": "Skrin penuh semasa menjawab",
+    "fullscreenHint": "Panggilan dibuka pada seluruh skrin, untuk komputer yang disambungkan ke TV.",
+    "passwordPrompt": "Masukkan kata laluan anda untuk menukar tetapan ini",
+    "active": "Jawab automatik dihidupkan",
+    "answered": "Dijawab secara automatik",
+    "addAgain": "Tambah semula"
   }
 }

@@ -281,6 +281,26 @@ export async function setWindowContentProtected(on: boolean): Promise<boolean> {
   }
 }
 
+/** Auto-answer with "full screen when answering" (a computer connected to a TV): `on` shows the
+ *  window, brings it forward and puts it in full screen; `false` (the call ended) puts it back
+ *  as it was, unless the user left full screen by hand (src-tauri/src/attention.rs). Done
+ *  natively so it does not depend on the webview being visible or focused. Desktop app only. */
+export function autoAnswerWindow(on: boolean) {
+  if (!IS_TAURI) return;
+  void invoke("auto_answer_window", { on }).catch((e: unknown) => console.warn("auto-answer window", e));
+}
+
+/** Auto-answer without "full screen when answering": the window is still shown, un-minimized and
+ *  brought forward (the same native call that a ringing call uses, src-tauri/src/attention.rs),
+ *  so a call this computer answered by itself is never running in a hidden or minimized window.
+ *  The Dock / taskbar attention it starts is stopped at once: nobody needs to click. */
+export function autoAnswerBringForward() {
+  if (!IS_TAURI) return;
+  void invoke("call_attention", { on: true })
+    .then(() => invoke("call_attention", { on: false }))
+    .catch((e: unknown) => console.warn("auto-answer window", e));
+}
+
 /** Current notification permission, without prompting. */
 export async function notificationPermission(): Promise<"granted" | "denied" | "default"> {
   try {

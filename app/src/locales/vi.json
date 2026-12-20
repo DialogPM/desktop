@@ -2663,5 +2663,28 @@
     "errCorrupt": "Tệp sao lưu bị hỏng hoặc đã bị thay đổi. Không có gì được khôi phục.",
     "errNotBackup": "Đây không phải tệp sao lưu.",
     "errFolder": "Không thể dùng thư mục sao lưu. Hãy chọn thư mục khác."
+  },
+  "autoAnswer": {
+    "title": "Tự động trả lời",
+    "hint": "Thiết bị này tự trả lời cuộc gọi mà không cần ai nhấn Chấp nhận. Cài đặt chỉ áp dụng cho thiết bị này.",
+    "enable": "Tự động trả lời cuộc gọi",
+    "who": "Cuộc gọi của ai",
+    "whoAnyone": "Bất kỳ ai",
+    "whoAnyoneHint": "Bất kỳ ai có thể gọi cho bạn, kể cả người bạn không quen, sẽ nghe và thấy qua thiết bị này mà không cần ai trả lời.",
+    "whoContacts": "Danh bạ của tôi",
+    "whoListed": "Chỉ các tài khoản đã chọn",
+    "accounts": "Tài khoản đã chọn",
+    "addAccount": "Thêm tài khoản",
+    "accountsLimit": "Tối đa 20 tài khoản",
+    "suspended": "Khóa bảo mật của người này đã thay đổi. Hãy thêm lại để xác nhận.",
+    "noKey": "Hãy trao đổi một tin nhắn với người này trước.",
+    "video": "Trả lời bằng camera",
+    "videoHint": "Tắt: chỉ micrô, kể cả với cuộc gọi video.",
+    "fullscreen": "Toàn màn hình khi trả lời",
+    "fullscreenHint": "Cuộc gọi mở trên toàn màn hình, dành cho máy tính nối với TV.",
+    "passwordPrompt": "Nhập mật khẩu để thay đổi cài đặt này",
+    "active": "Tự động trả lời đang bật",
+    "answered": "Đã tự động trả lời",
+    "addAgain": "Thêm lại"
   }
 }

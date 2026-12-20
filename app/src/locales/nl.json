@@ -2692,5 +2692,28 @@
     "errCorrupt": "Het back-upbestand is beschadigd of gewijzigd. Er is niets teruggezet.",
     "errNotBackup": "Dit is geen back-upbestand.",
     "errFolder": "De back-upmap kan niet worden gebruikt. Kies een andere."
+  },
+  "autoAnswer": {
+    "title": "Automatisch opnemen",
+    "hint": "Dit apparaat neemt oproepen zelf op, zonder dat iemand op Opnemen drukt. De instelling geldt alleen voor dit apparaat.",
+    "enable": "Oproepen automatisch opnemen",
+    "who": "Wiens oproepen",
+    "whoAnyone": "Iedereen",
+    "whoAnyoneHint": "Iedereen die je kan bellen, ook mensen die je niet kent, hoort en ziet via dit apparaat mee zonder dat iemand opneemt.",
+    "whoContacts": "Mijn contacten",
+    "whoListed": "Alleen gekozen accounts",
+    "accounts": "Gekozen accounts",
+    "addAccount": "Account toevoegen",
+    "accountsLimit": "Maximaal 20 accounts",
+    "suspended": "De beveiligingssleutel van deze persoon is gewijzigd. Voeg diegene opnieuw toe om te bevestigen.",
+    "noKey": "Wissel eerst een bericht uit met deze persoon.",
+    "video": "Opnemen met camera",
+    "videoHint": "Uit: alleen de microfoon, ook bij videogesprekken.",
+    "fullscreen": "Volledig scherm bij opnemen",
+    "fullscreenHint": "Het gesprek opent op het hele scherm, voor een computer die op een tv is aangesloten.",
+    "passwordPrompt": "Voer je wachtwoord in om deze instelling te wijzigen",
+    "active": "Automatisch opnemen staat aan",
+    "answered": "Automatisch opgenomen",
+    "addAgain": "Opnieuw toevoegen"
   }
 }

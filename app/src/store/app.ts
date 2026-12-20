@@ -4,6 +4,7 @@ import i18n from "i18next";
 import { create } from "zustand";
 import { useAppLock } from "../lib/appLock";
 import { applyCallSettings, DEFAULT_CALL_SETTINGS } from "../lib/callSettings";
+import { applyAutoAnswer, DEFAULT_AUTO_ANSWER } from "../lib/autoAnswer";
 import { applyMediaSettings, DEFAULT_MEDIA_SETTINGS } from "../lib/mediaSettings";
 import { applyDnd } from "../lib/dnd";
 import { applyProfiles, EMPTY_PROFILES } from "../lib/notificationProfiles";
@@ -278,6 +279,7 @@ export function resetSession() {
   applyDnd(0);
   applyProfiles(EMPTY_PROFILES);
   applyCallSettings(DEFAULT_CALL_SETTINGS);
+  applyAutoAnswer(DEFAULT_AUTO_ANSWER);
   applyMediaSettings(DEFAULT_MEDIA_SETTINGS);
   resetNotices();
   resetCallLog();

@@ -2692,5 +2692,28 @@
     "errCorrupt": "Skedari i kopjes është i dëmtuar ose është ndryshuar. Nuk u rikthye asgjë.",
     "errNotBackup": "Ky nuk është skedar kopjeje rezervë.",
     "errFolder": "Dosja e kopjeve nuk mund të përdoret. Zgjidh një tjetër."
+  },
+  "autoAnswer": {
+    "title": "Përgjigje automatike",
+    "hint": "Kjo pajisje u përgjigjet thirrjeve vetë, pa shtypur askush Prano. Cilësimi vlen vetëm për këtë pajisje.",
+    "enable": "Përgjigju automatikisht thirrjeve",
+    "who": "Thirrjet e kujt",
+    "whoAnyone": "Kushdo",
+    "whoAnyoneHint": "Kushdo që mund të të telefonojë, edhe njerëz që nuk i njeh, do të dëgjojë dhe do të shohë përmes kësaj pajisjeje pa u përgjigjur askush.",
+    "whoContacts": "Kontaktet e mia",
+    "whoListed": "Vetëm llogaritë e zgjedhura",
+    "accounts": "Llogaritë e zgjedhura",
+    "addAccount": "Shto llogari",
+    "accountsLimit": "Deri në 20 llogari",
+    "suspended": "Çelësi i sigurisë i këtij personi ka ndryshuar. Shtoje sërish për ta konfirmuar.",
+    "noKey": "Shkëmbe fillimisht një mesazh me këtë person.",
+    "video": "Përgjigju me kamerë",
+    "videoHint": "Joaktiv: vetëm mikrofoni, edhe për thirrjet video.",
+    "fullscreen": "Ekran i plotë kur përgjigjet",
+    "fullscreenHint": "Thirrja hapet në të gjithë ekranin, për një kompjuter të lidhur me televizor.",
+    "passwordPrompt": "Fut fjalëkalimin për të ndryshuar këtë cilësim",
+    "active": "Përgjigjja automatike është aktive",
+    "answered": "U përgjigj automatikisht",
+    "addAgain": "Shto sërish"
   }
 }

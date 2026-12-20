@@ -2663,5 +2663,28 @@
     "errCorrupt": "File cadangan rusak atau telah diubah. Tidak ada yang dipulihkan.",
     "errNotBackup": "Ini bukan file cadangan.",
     "errFolder": "Folder cadangan tidak dapat digunakan. Pilih folder lain."
+  },
+  "autoAnswer": {
+    "title": "Jawab otomatis",
+    "hint": "Perangkat ini menjawab panggilan sendiri, tanpa ada yang menekan Terima. Pengaturan ini hanya berlaku untuk perangkat ini.",
+    "enable": "Jawab panggilan secara otomatis",
+    "who": "Panggilan dari siapa",
+    "whoAnyone": "Siapa saja",
+    "whoAnyoneHint": "Siapa pun yang dapat menelepon Anda, termasuk orang yang tidak Anda kenal, akan mendengar dan melihat melalui perangkat ini tanpa ada yang menjawab.",
+    "whoContacts": "Kontak saya",
+    "whoListed": "Hanya akun yang dipilih",
+    "accounts": "Akun yang dipilih",
+    "addAccount": "Tambah akun",
+    "accountsLimit": "Hingga 20 akun",
+    "suspended": "Kunci keamanan orang ini berubah. Tambahkan lagi untuk mengonfirmasi.",
+    "noKey": "Bertukar pesan dengan orang ini terlebih dahulu.",
+    "video": "Jawab dengan kamera",
+    "videoHint": "Nonaktif: hanya mikrofon, bahkan untuk panggilan video.",
+    "fullscreen": "Layar penuh saat menjawab",
+    "fullscreenHint": "Panggilan terbuka di seluruh layar, untuk komputer yang terhubung ke TV.",
+    "passwordPrompt": "Masukkan kata sandi untuk mengubah pengaturan ini",
+    "active": "Jawab otomatis aktif",
+    "answered": "Dijawab otomatis",
+    "addAgain": "Tambahkan lagi"
   }
 }

@@ -2721,5 +2721,28 @@
     "errCorrupt": "Datoteka kopije je oštećena ili izmijenjena. Ništa nije vraćeno.",
     "errNotBackup": "Ovo nije datoteka sigurnosne kopije.",
     "errFolder": "Mapa za kopije ne može se koristiti. Odaberite drugu."
+  },
+  "autoAnswer": {
+    "title": "Automatsko javljanje",
+    "hint": "Ovaj se uređaj sam javlja na pozive, a da nitko ne pritisne Prihvati. Postavka vrijedi samo za ovaj uređaj.",
+    "enable": "Automatski se javljaj na pozive",
+    "who": "Čiji pozivi",
+    "whoAnyone": "Bilo tko",
+    "whoAnyoneHint": "Svatko tko vas može nazvati, uključujući ljude koje ne poznajete, čut će i vidjeti kroz ovaj uređaj, a da se nitko ne javi.",
+    "whoContacts": "Moji kontakti",
+    "whoListed": "Samo odabrani računi",
+    "accounts": "Odabrani računi",
+    "addAccount": "Dodaj račun",
+    "accountsLimit": "Do 20 računa",
+    "suspended": "Sigurnosni ključ ove osobe se promijenio. Dodajte je ponovno za potvrdu.",
+    "noKey": "Najprije razmijenite poruku s ovom osobom.",
+    "video": "Javljaj se s kamerom",
+    "videoHint": "Isključeno: samo mikrofon, čak i za videopozive.",
+    "fullscreen": "Cijeli zaslon pri javljanju",
+    "fullscreenHint": "Poziv se otvara preko cijelog zaslona, za računalo spojeno na televizor.",
+    "passwordPrompt": "Unesite lozinku za promjenu ove postavke",
+    "active": "Automatsko javljanje je uključeno",
+    "answered": "Javljeno automatski",
+    "addAgain": "Dodaj ponovno"
   }
 }

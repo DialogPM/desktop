@@ -2692,5 +2692,28 @@
     "errCorrupt": "Varmuuskopiotiedosto on vioittunut tai sitä on muutettu. Mitään ei palautettu.",
     "errNotBackup": "Tämä ei ole varmuuskopiotiedosto.",
     "errFolder": "Varmuuskopiokansiota ei voi käyttää. Valitse toinen."
+  },
+  "autoAnswer": {
+    "title": "Automaattinen vastaaminen",
+    "hint": "Tämä laite vastaa puheluihin itse, ilman että kukaan painaa Vastaa. Asetus koskee vain tätä laitetta.",
+    "enable": "Vastaa puheluihin automaattisesti",
+    "who": "Keiden puhelut",
+    "whoAnyone": "Kaikki",
+    "whoAnyoneHint": "Kuka tahansa, joka voi soittaa sinulle, myös tuntemattomat, kuulee ja näkee tämän laitteen kautta ilman, että kukaan vastaa.",
+    "whoContacts": "Yhteystietoni",
+    "whoListed": "Vain valitut tilit",
+    "accounts": "Valitut tilit",
+    "addAccount": "Lisää tili",
+    "accountsLimit": "Enintään 20 tiliä",
+    "suspended": "Tämän henkilön turva-avain on vaihtunut. Lisää hänet uudelleen vahvistaaksesi.",
+    "noKey": "Vaihda ensin viesti tämän henkilön kanssa.",
+    "video": "Vastaa kameran kanssa",
+    "videoHint": "Pois: vain mikrofoni, myös videopuheluissa.",
+    "fullscreen": "Koko näyttö vastattaessa",
+    "fullscreenHint": "Puhelu avautuu koko näytölle, televisioon liitettyä tietokonetta varten.",
+    "passwordPrompt": "Anna salasanasi muuttaaksesi tätä asetusta",
+    "active": "Automaattinen vastaaminen on päällä",
+    "answered": "Vastattu automaattisesti",
+    "addAgain": "Lisää uudelleen"
   }
 }

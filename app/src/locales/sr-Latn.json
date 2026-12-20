@@ -2721,5 +2721,28 @@
     "errCorrupt": "Datoteka kopije je oštećena ili izmenjena. Ništa nije vraćeno.",
     "errNotBackup": "Ovo nije datoteka rezervne kopije.",
     "errFolder": "Fascikla za kopije ne može da se koristi. Izaberite drugu."
+  },
+  "autoAnswer": {
+    "title": "Automatsko javljanje",
+    "hint": "Ovaj uređaj se sam javlja na pozive, a da niko ne pritisne Prihvati. Podešavanje važi samo za ovaj uređaj.",
+    "enable": "Automatski se javljaj na pozive",
+    "who": "Čiji pozivi",
+    "whoAnyone": "Bilo ko",
+    "whoAnyoneHint": "Svako ko može da vas pozove, uključujući ljude koje ne poznajete, čuće i videće kroz ovaj uređaj, a da se niko ne javi.",
+    "whoContacts": "Moji kontakti",
+    "whoListed": "Samo izabrani nalozi",
+    "accounts": "Izabrani nalozi",
+    "addAccount": "Dodaj nalog",
+    "accountsLimit": "Do 20 naloga",
+    "suspended": "Bezbednosni ključ ove osobe se promenio. Dodajte je ponovo da potvrdite.",
+    "noKey": "Prvo razmenite poruku sa ovom osobom.",
+    "video": "Javljaj se sa kamerom",
+    "videoHint": "Isključeno: samo mikrofon, čak i za video pozive.",
+    "fullscreen": "Ceo ekran pri javljanju",
+    "fullscreenHint": "Poziv se otvara preko celog ekrana, za računar povezan sa televizorom.",
+    "passwordPrompt": "Unesite lozinku da promenite ovo podešavanje",
+    "active": "Automatsko javljanje je uključeno",
+    "answered": "Javljeno automatski",
+    "addAgain": "Dodaj ponovo"
   }
 }

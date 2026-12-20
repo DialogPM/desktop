@@ -2692,5 +2692,28 @@
     "errCorrupt": "El archivo de copia está dañado o fue modificado. No se restauró nada.",
     "errNotBackup": "Este no es un archivo de copia.",
     "errFolder": "No se puede usar la carpeta de copias. Elige otra."
+  },
+  "autoAnswer": {
+    "title": "Respuesta automática",
+    "hint": "Este dispositivo contesta las llamadas por sí solo, sin que nadie pulse Contestar. El ajuste se aplica solo a este dispositivo.",
+    "enable": "Contestar llamadas automáticamente",
+    "who": "De quién",
+    "whoAnyone": "Cualquiera",
+    "whoAnyoneHint": "Cualquiera que pueda llamarte, incluidas personas que no conoces, oirá y verá a través de este dispositivo sin que nadie conteste.",
+    "whoContacts": "Mis contactos",
+    "whoListed": "Solo las cuentas elegidas",
+    "accounts": "Cuentas elegidas",
+    "addAccount": "Añadir cuenta",
+    "accountsLimit": "Hasta 20 cuentas",
+    "suspended": "La clave de seguridad de esta persona cambió. Vuelve a añadirla para confirmarla.",
+    "noKey": "Intercambia primero un mensaje con esta persona.",
+    "video": "Contestar con la cámara",
+    "videoHint": "Desactivado: solo el micrófono, incluso en videollamadas.",
+    "fullscreen": "Pantalla completa al contestar",
+    "fullscreenHint": "La llamada se abre en toda la pantalla, para un ordenador conectado a un televisor.",
+    "passwordPrompt": "Introduce tu contraseña para cambiar este ajuste",
+    "active": "La respuesta automática está activada",
+    "answered": "Contestada automáticamente",
+    "addAgain": "Volver a añadir"
   }
 }

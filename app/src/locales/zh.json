@@ -2663,5 +2663,28 @@
     "errCorrupt": "备份文件已损坏或被修改。未恢复任何内容。",
     "errNotBackup": "这不是备份文件。",
     "errFolder": "无法使用该备份文件夹。请选择其他文件夹。"
+  },
+  "autoAnswer": {
+    "title": "自动接听",
+    "hint": "此设备会自动接听通话，无需任何人点按接听。此设置仅适用于此设备。",
+    "enable": "自动接听通话",
+    "who": "谁的通话",
+    "whoAnyone": "任何人",
+    "whoAnyoneHint": "任何能给你打电话的人，包括你不认识的人，都能在无人接听的情况下通过此设备听到和看到。",
+    "whoContacts": "我的联系人",
+    "whoListed": "仅限所选账号",
+    "accounts": "所选账号",
+    "addAccount": "添加账号",
+    "accountsLimit": "最多 20 个账号",
+    "suspended": "此人的安全密钥已更改。请重新添加以确认。",
+    "noKey": "请先与此人互发一条消息。",
+    "video": "使用摄像头接听",
+    "videoHint": "关闭：仅使用麦克风，视频通话也一样。",
+    "fullscreen": "接听时全屏",
+    "fullscreenHint": "通话将以全屏打开，适用于连接电视的电脑。",
+    "passwordPrompt": "输入密码以更改此设置",
+    "active": "自动接听已开启",
+    "answered": "已自动接听",
+    "addAgain": "重新添加"
   }
 }

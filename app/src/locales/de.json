@@ -2692,5 +2692,28 @@
     "errCorrupt": "Die Backup-Datei ist beschädigt oder wurde verändert. Es wurde nichts wiederhergestellt.",
     "errNotBackup": "Das ist keine Backup-Datei.",
     "errFolder": "Der Backup-Ordner kann nicht verwendet werden. Wähle einen anderen."
+  },
+  "autoAnswer": {
+    "title": "Automatisch annehmen",
+    "hint": "Dieses Gerät nimmt Anrufe selbst an, ohne dass jemand auf Annehmen drückt. Die Einstellung gilt nur für dieses Gerät.",
+    "enable": "Anrufe automatisch annehmen",
+    "who": "Wessen Anrufe",
+    "whoAnyone": "Alle",
+    "whoAnyoneHint": "Alle, die dich anrufen können, auch Personen, die du nicht kennst, hören und sehen über dieses Gerät mit, ohne dass jemand annimmt.",
+    "whoContacts": "Meine Kontakte",
+    "whoListed": "Nur ausgewählte Konten",
+    "accounts": "Ausgewählte Konten",
+    "addAccount": "Konto hinzufügen",
+    "accountsLimit": "Bis zu 20 Konten",
+    "suspended": "Der Sicherheitsschlüssel dieser Person hat sich geändert. Füge sie erneut hinzu, um das zu bestätigen.",
+    "noKey": "Tausche zuerst eine Nachricht mit dieser Person aus.",
+    "video": "Mit Kamera annehmen",
+    "videoHint": "Aus: nur das Mikrofon, auch bei Videoanrufen.",
+    "fullscreen": "Vollbild beim Annehmen",
+    "fullscreenHint": "Der Anruf öffnet sich auf dem ganzen Bildschirm, für einen Computer am Fernseher.",
+    "passwordPrompt": "Gib dein Passwort ein, um diese Einstellung zu ändern",
+    "active": "Automatisch annehmen ist aktiv",
+    "answered": "Automatisch angenommen",
+    "addAgain": "Erneut hinzufügen"
   }
 }

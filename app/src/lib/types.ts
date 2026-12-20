@@ -910,6 +910,31 @@ export interface CallSettings {
   relay_strangers?: boolean;
 }
 
+/** Whose calls auto-answer takes: anyone who can call, our contacts, or the listed accounts. */
+export type AutoAnswerWho = "anyone" | "contacts" | "listed";
+
+/** Auto-answer (crates/chat-core/src/engine/auto_answer.rs): this device takes one-to-one
+ *  calls by itself. Local to this device, never synced. */
+export interface AutoAnswer {
+  enabled: boolean;
+  who: AutoAnswerWho;
+  /** Answer with the camera (false: the microphone only, even a video call). */
+  video: boolean;
+  /** The chosen accounts (at most 20). `suspended`: its identity key changed since it was
+   *  chosen, its calls ring as usual until it is chosen again. */
+  accounts: { account_id: string; suspended: boolean }[];
+}
+
+/** `set_auto_answer`: the account password always; absent fields stay as they are; `accounts`
+ *  replaces the whole list. */
+export interface AutoAnswerPatch {
+  password: string;
+  enabled?: boolean;
+  who?: AutoAnswerWho;
+  video?: boolean;
+  accounts?: string[];
+}
+
 /** Media retention period (crates/chat-core/src/engine/retention.rs), synced to our devices. */
 /** When one kind of received media is downloaded by itself: on Wi-Fi (always, on a computer) and on mobile data. */
 export interface AutoRule {

@@ -2692,5 +2692,28 @@
     "errCorrupt": "O ficheiro de cópia está danificado ou foi alterado. Nada foi restaurado.",
     "errNotBackup": "Isto não é um ficheiro de cópia.",
     "errFolder": "Não é possível usar a pasta de cópias. Escolha outra."
+  },
+  "autoAnswer": {
+    "title": "Atendimento automático",
+    "hint": "Este dispositivo atende as chamadas sozinho, sem que ninguém toque em Atender. A configuração vale apenas para este dispositivo.",
+    "enable": "Atender chamadas automaticamente",
+    "who": "Chamadas de quem",
+    "whoAnyone": "Qualquer pessoa",
+    "whoAnyoneHint": "Qualquer pessoa que possa ligar para você, inclusive desconhecidos, vai ouvir e ver por este dispositivo sem que ninguém atenda.",
+    "whoContacts": "Meus contatos",
+    "whoListed": "Somente as contas escolhidas",
+    "accounts": "Contas escolhidas",
+    "addAccount": "Adicionar conta",
+    "accountsLimit": "Até 20 contas",
+    "suspended": "A chave de segurança desta pessoa mudou. Adicione-a de novo para confirmar.",
+    "noKey": "Troque primeiro uma mensagem com esta pessoa.",
+    "video": "Atender com a câmera",
+    "videoHint": "Desativado: só o microfone, mesmo em chamadas de vídeo.",
+    "fullscreen": "Tela cheia ao atender",
+    "fullscreenHint": "A chamada abre na tela inteira, para um computador ligado a uma TV.",
+    "passwordPrompt": "Digite sua senha para alterar esta configuração",
+    "active": "O atendimento automático está ativado",
+    "answered": "Atendida automaticamente",
+    "addAgain": "Adicionar de novo"
   }
 }

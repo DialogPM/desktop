@@ -18,9 +18,12 @@ const api = vi.hoisted(() => ({
 vi.mock("../lib/api", () => ({ api }));
 vi.mock("../i18n", () => ({ default: { t: (k: string) => k } }));
 vi.mock("@mantine/notifications", () => ({ notifications: { show: vi.fn() } }));
-vi.mock("../lib/appearance", () => ({ getAppearance: () => ({ notifPreview: false }) }));
-vi.mock("../lib/platform", () => ({ showNotification: vi.fn(() => Promise.resolve()) }));
-vi.mock("../lib/sounds", () => ({ startRingtone: () => () => undefined, startRingback: () => () => undefined }));
+const appearance = vi.hoisted(() => ({ notifPreview: false, autoAnswerFullscreen: false }));
+vi.mock("../lib/appearance", () => ({ getAppearance: () => appearance }));
+const platform = vi.hoisted(() => ({ showNotification: vi.fn(() => Promise.resolve()), autoAnswerWindow: vi.fn(), autoAnswerBringForward: vi.fn() }));
+vi.mock("../lib/platform", () => platform);
+const sounds = vi.hoisted(() => ({ startRingtone: vi.fn(() => () => undefined), startRingback: () => () => undefined, playAutoAnswered: vi.fn() }));
+vi.mock("../lib/sounds", () => sounds);
 vi.mock("../lib/callSettings", () => ({ blockedByCallSettings: () => false, lowData: () => "mobile", relayCandidate: () => true, relayOnly: () => false, relayStrangers: () => false }));
 vi.mock("../lib/callChecks", () => ({ validSdp: () => true, cleanCandidate: () => null, MAX_REMOTE_ICE: 100 }));
 vi.mock("../lib/voiceFx", () => ({
@@ -61,6 +64,11 @@ function ev(kind: CallSignalKind, from: string, extra: Partial<CallSignalEvent> 
 
 beforeEach(async () => {
   vi.resetModules();
+  sounds.startRingtone.mockClear();
+  sounds.playAutoAnswered.mockClear();
+  platform.autoAnswerWindow.mockClear();
+  platform.autoAnswerBringForward.mockClear();
+  appearance.autoAnswerFullscreen = false;
   api.callSignal.mockClear();
   api.recordCall.mockClear();
   vi.stubGlobal("RTCPeerConnection", class {});
@@ -177,5 +185,116 @@ describe("signals of an outgoing call", () => {
     // From here on the call is with that device: another account still cannot end it.
     await calls.handleCallSignal(out("hangup", OTHER, { device_id: 2 }));
     expect(calls.useCall.getState().call?.phase).toBe("connecting");
+  });
+});
+
+// Auto-answer: the core marks an offer this device takes by itself (`auto_answer`); the call is
+// accepted at once through the same path as a click on Answer, without ringing.
+describe("auto-answer", () => {
+  const getUserMedia = vi.fn((_c: MediaStreamConstraints) => Promise.resolve(stream(false)));
+
+  function stream(camera: boolean) {
+    const audio = { kind: "audio", stop: () => undefined, enabled: true };
+    const video = { kind: "video", stop: () => undefined, enabled: true };
+    const tracks = camera ? [audio, video] : [audio];
+    return { getTracks: () => tracks, getAudioTracks: () => [audio], getVideoTracks: () => (camera ? [video] : []) };
+  }
+
+  const signalsOf = (kind: string) => (api.callSignal.mock.calls as unknown as [{ kind: string; data: unknown; account_id: string }][]).filter(([r]) => r.kind === kind).map(([r]) => r);
+
+  beforeEach(() => {
+    getUserMedia.mockClear();
+    getUserMedia.mockImplementation((c: MediaStreamConstraints) => Promise.resolve(stream(!!c.video)));
+    vi.stubGlobal("navigator", { mediaDevices: { getUserMedia } });
+    vi.stubGlobal(
+      "RTCPeerConnection",
+      class {
+        remoteDescription: unknown = null;
+        addTrack() {}
+        addTransceiver() {}
+        getTransceivers() {
+          return [];
+        }
+        createAnswer() {
+          return Promise.resolve({ type: "answer", sdp: "" });
+        }
+        setLocalDescription() {
+          return Promise.resolve();
+        }
+        setRemoteDescription(d: unknown) {
+          this.remoteDescription = d;
+          return Promise.resolve();
+        }
+        close() {}
+      },
+    );
+  });
+
+  it("an offer marked auto_answer is accepted without ringing", async () => {
+    await calls.handleCallSignal(ev("offer", PEER, { data: { sdp: "offer", video: true }, auto_answer: true, auto_answer_video: true }));
+    const call = calls.useCall.getState().call;
+    expect(call).toMatchObject({ callId: CALL, phase: "connecting", autoAnswered: true, cameraOn: true });
+    expect(sounds.startRingtone).not.toHaveBeenCalled();
+    expect(sounds.playAutoAnswered).toHaveBeenCalledTimes(1);
+    expect(getUserMedia).toHaveBeenCalledWith(expect.objectContaining({ video: expect.anything() }));
+    expect(signalsOf("answer")).toHaveLength(1);
+    expect(signalsOf("media")).toHaveLength(0);
+  });
+
+  it("auto_answer_video false answers a video call with the camera off", async () => {
+    await calls.handleCallSignal(ev("offer", PEER, { data: { sdp: "offer", video: true }, auto_answer: true, auto_answer_video: false }));
+    const call = calls.useCall.getState().call;
+    expect(call).toMatchObject({ phase: "connecting", video: true, cameraOn: false });
+    for (const [c] of getUserMedia.mock.calls) expect(c.video).toBeFalsy();
+    expect(signalsOf("answer")).toHaveLength(1);
+    // The peer shows our avatar instead of waiting for a picture.
+    expect(signalsOf("media")).toEqual([expect.objectContaining({ data: { camera: false } })]);
+  });
+
+  it("an offer without the flag still rings", async () => {
+    await calls.handleCallSignal(ev("offer", PEER, { data: { sdp: "offer" }, auto_answer: false }));
+    expect(calls.useCall.getState().call).toMatchObject({ phase: "incoming", autoAnswered: false });
+    expect(sounds.startRingtone).toHaveBeenCalledTimes(1);
+    expect(sounds.playAutoAnswered).not.toHaveBeenCalled();
+    expect(signalsOf("answer")).toHaveLength(0);
+  });
+
+  it("a second auto-answer offer during a call gets busy", async () => {
+    await calls.handleCallSignal(ev("offer", PEER, { data: { sdp: "offer" }, auto_answer: true, auto_answer_video: true }));
+    expect(calls.useCall.getState().call?.phase).toBe("connecting");
+    await calls.handleCallSignal(ev("offer", OTHER, { call_id: "call-2", data: { sdp: "offer" }, auto_answer: true, auto_answer_video: true }));
+    expect(calls.useCall.getState().call?.callId).toBe(CALL);
+    expect(signalsOf("busy")).toEqual([expect.objectContaining({ account_id: OTHER, call_id: "call-2" })]);
+    expect(signalsOf("answer")).toHaveLength(1);
+    expect(sounds.playAutoAnswered).toHaveBeenCalledTimes(1);
+    expect(api.recordCall).toHaveBeenCalledWith(expect.objectContaining({ call_id: "call-2", status: "missed" }));
+  });
+
+  it("with full screen on, the window goes full screen and is put back when the call ends", async () => {
+    appearance.autoAnswerFullscreen = true;
+    await calls.handleCallSignal(ev("offer", PEER, { data: { sdp: "offer", video: true }, auto_answer: true, auto_answer_video: true }));
+    expect(platform.autoAnswerWindow.mock.calls).toEqual([[true]]);
+    expect(platform.autoAnswerBringForward).not.toHaveBeenCalled();
+    await calls.handleCallSignal(ev("hangup", PEER));
+    expect(calls.useCall.getState().call).toBeNull();
+    expect(platform.autoAnswerWindow.mock.calls).toEqual([[true], [false]]);
+  });
+
+  it("with full screen off, the window is only brought forward (never answered unseen)", async () => {
+    await calls.handleCallSignal(ev("offer", PEER, { data: { sdp: "offer", video: true }, auto_answer: true, auto_answer_video: true }));
+    expect(platform.autoAnswerBringForward).toHaveBeenCalledTimes(1);
+    await calls.handleCallSignal(ev("hangup", PEER));
+    expect(calls.useCall.getState().call).toBeNull();
+    expect(platform.autoAnswerWindow).not.toHaveBeenCalled();
+  });
+
+  it("a call that was not auto-answered never touches the window", async () => {
+    appearance.autoAnswerFullscreen = true;
+    await calls.handleCallSignal(ev("offer", PEER, { data: { sdp: "offer" } }));
+    await calls.acceptCall();
+    await calls.handleCallSignal(ev("hangup", PEER));
+    expect(calls.useCall.getState().call).toBeNull();
+    expect(platform.autoAnswerWindow).not.toHaveBeenCalled();
+    expect(platform.autoAnswerBringForward).not.toHaveBeenCalled();
   });
 });

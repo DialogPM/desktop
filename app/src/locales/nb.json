@@ -2692,5 +2692,28 @@
     "errCorrupt": "Sikkerhetskopien er skadet eller endret. Ingenting ble gjenopprettet.",
     "errNotBackup": "Dette er ikke en sikkerhetskopi.",
     "errFolder": "Mappen for sikkerhetskopier kan ikke brukes. Velg en annen."
+  },
+  "autoAnswer": {
+    "title": "Autosvar",
+    "hint": "Denne enheten svarer selv på anrop, uten at noen trykker på Svar. Innstillingen gjelder bare denne enheten.",
+    "enable": "Svar på anrop automatisk",
+    "who": "Hvem sine anrop",
+    "whoAnyone": "Alle",
+    "whoAnyoneHint": "Alle som kan ringe deg, også folk du ikke kjenner, hører og ser gjennom denne enheten uten at noen svarer.",
+    "whoContacts": "Kontaktene mine",
+    "whoListed": "Bare valgte kontoer",
+    "accounts": "Valgte kontoer",
+    "addAccount": "Legg til konto",
+    "accountsLimit": "Opptil 20 kontoer",
+    "suspended": "Sikkerhetsnøkkelen til denne personen er endret. Legg personen til på nytt for å bekrefte.",
+    "noKey": "Utveksle først en melding med denne personen.",
+    "video": "Svar med kameraet",
+    "videoHint": "Av: bare mikrofonen, også ved videoanrop.",
+    "fullscreen": "Fullskjerm ved svar",
+    "fullscreenHint": "Anropet åpnes på hele skjermen, for en datamaskin som er koblet til en TV.",
+    "passwordPrompt": "Skriv inn passordet ditt for å endre denne innstillingen",
+    "active": "Autosvar er på",
+    "answered": "Besvart automatisk",
+    "addAgain": "Legg til på nytt"
   }
 }

@@ -35,10 +35,13 @@ interface Stored {
   notifPreview: boolean;
   textScale: TextScale;
   listWidth: number;
+  /** Auto-answer puts the window in full screen for the call (lib/autoAnswer.ts; a computer
+   *  connected to a TV). A matter of this computer's window only: it never reaches the core. */
+  autoAnswerFullscreen: boolean;
 }
 
 function load(): Stored {
-  const out: Stored = { direction: "A", style: null, theme: "auto", notifPreview: false, textScale: 1, listWidth: LIST_WIDTH.default };
+  const out: Stored = { direction: "A", style: null, theme: "auto", notifPreview: false, textScale: 1, listWidth: LIST_WIDTH.default, autoAnswerFullscreen: false };
   try {
     const raw = localStorage.getItem(KEY);
     if (raw) {
@@ -52,6 +55,7 @@ function load(): Stored {
       }
       if (v.theme === "light" || v.theme === "dark" || v.theme === "auto") out.theme = v.theme;
       if (typeof v.notifPreview === "boolean") out.notifPreview = v.notifPreview;
+      if (typeof v.autoAnswerFullscreen === "boolean") out.autoAnswerFullscreen = v.autoAnswerFullscreen;
       if (TEXT_SCALES.includes(v.textScale as TextScale)) out.textScale = v.textScale as TextScale;
       if (typeof v.listWidth === "number" && Number.isFinite(v.listWidth)) out.listWidth = clampListWidth(v.listWidth);
     } else {
@@ -91,6 +95,7 @@ interface AppearanceStore extends Stored {
   /** Flips between light and dark (used by the quick toggle buttons). */
   toggleScheme: () => void;
   setNotifPreview: (v: boolean) => void;
+  setAutoAnswerFullscreen: (v: boolean) => void;
   setTextScale: (v: TextScale) => void;
   /** Width of the chat list / settings menu pane; pass null to reset to the default. */
   setListWidth: (w: number | null) => void;
@@ -104,7 +109,15 @@ export const useAppearance = create<AppearanceStore>()((set, get) => {
     const s = { ...get(), ...patch };
     const next = { ...patch, scheme: resolve(s.theme, s.systemDark) };
     set(next);
-    save({ direction: s.direction, style: s.style, theme: s.theme, notifPreview: s.notifPreview, textScale: s.textScale, listWidth: s.listWidth });
+    save({
+      direction: s.direction,
+      style: s.style,
+      theme: s.theme,
+      notifPreview: s.notifPreview,
+      textScale: s.textScale,
+      listWidth: s.listWidth,
+      autoAnswerFullscreen: s.autoAnswerFullscreen,
+    });
   };
   return {
     ...initial,
@@ -118,6 +131,7 @@ export const useAppearance = create<AppearanceStore>()((set, get) => {
     setTheme: (theme) => update({ theme }),
     toggleScheme: () => update({ theme: get().scheme === "dark" ? "light" : "dark" }),
     setNotifPreview: (notifPreview) => update({ notifPreview }),
+    setAutoAnswerFullscreen: (autoAnswerFullscreen) => update({ autoAnswerFullscreen }),
     setTextScale: (textScale) => update({ textScale }),
     setListWidth: (w) => update({ listWidth: w === null ? LIST_WIDTH.default : clampListWidth(w) }),
   };

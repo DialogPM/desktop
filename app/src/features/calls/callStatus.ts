@@ -21,9 +21,11 @@ export function statusText(call: CallState, elapsed: number, t: (k: string) => s
     case "outgoing":
       return call.ringing ? t("call.ringing") : t("call.calling");
     case "connecting":
-      return t("call.connecting");
+      return call.autoAnswered ? t("autoAnswer.answered") : t("call.connecting");
     case "active":
       // The connection went down: "Reconnecting…" until it is back (or the call drops).
-      return call.reconnecting ? t("call.reconnecting") : formatDuration(elapsed);
+      if (call.reconnecting) return t("call.reconnecting");
+      // Whoever is in front of a device that answered by itself sees why a call is open.
+      return call.autoAnswered ? `${t("autoAnswer.answered")} · ${formatDuration(elapsed)}` : formatDuration(elapsed);
   }
 }

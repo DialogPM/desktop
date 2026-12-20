@@ -2721,5 +2721,28 @@
     "errCorrupt": "Dublējuma fails ir bojāts vai mainīts. Nekas netika atjaunots.",
     "errNotBackup": "Šis nav dublējuma fails.",
     "errFolder": "Dublējumu mapi nevar izmantot. Izvēlies citu."
+  },
+  "autoAnswer": {
+    "title": "Automātiska atbildēšana",
+    "hint": "Šī ierīce pati atbild uz zvaniem, nevienam nespiežot Pieņemt. Iestatījums attiecas tikai uz šo ierīci.",
+    "enable": "Automātiski atbildēt uz zvaniem",
+    "who": "Kuru zvani",
+    "whoAnyone": "Ikviens",
+    "whoAnyoneHint": "Ikviens, kas var jums zvanīt, arī nepazīstami cilvēki, dzirdēs un redzēs caur šo ierīci, nevienam neatbildot.",
+    "whoContacts": "Mani kontakti",
+    "whoListed": "Tikai izvēlētie konti",
+    "accounts": "Izvēlētie konti",
+    "addAccount": "Pievienot kontu",
+    "accountsLimit": "Līdz 20 kontiem",
+    "suspended": "Šīs personas drošības atslēga ir mainījusies. Pievienojiet to vēlreiz, lai apstiprinātu.",
+    "noKey": "Vispirms apmainieties ar šo personu ar ziņu.",
+    "video": "Atbildēt ar kameru",
+    "videoHint": "Izslēgts: tikai mikrofons, arī video zvaniem.",
+    "fullscreen": "Pilnekrāns, atbildot",
+    "fullscreenHint": "Zvans atveras visā ekrānā — datoram, kas pievienots televizoram.",
+    "passwordPrompt": "Ievadiet paroli, lai mainītu šo iestatījumu",
+    "active": "Automātiskā atbildēšana ir ieslēgta",
+    "answered": "Atbildēts automātiski",
+    "addAgain": "Pievienot vēlreiz"
   }
 }

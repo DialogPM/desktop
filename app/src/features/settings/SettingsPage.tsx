@@ -1,6 +1,7 @@
 import { BRAND_NAME } from "../../brand";
 import { CallDevices } from "./CallDevices";
 import { CallStatsRow } from "./CallStatsSection";
+import { AutoAnswerRow } from "./AutoAnswerSection";
 import { Menu, Text } from "@mantine/core";
 import { IconMoonStars } from "@tabler/icons-react";
 import { modals } from "@mantine/modals";
@@ -626,6 +627,7 @@ function CallsPrivacy() {
       </div>
       <div className="hint">{t("settings.calls.lowDataHint")}</div>
       <CallStatsRow />
+      <AutoAnswerRow />
     </>
   );
 }

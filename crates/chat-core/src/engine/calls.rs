@@ -20,6 +20,11 @@
 //! event says `relay`, and what we send carries relay candidates only. The same goes for the
 //! calls with people who are not our contacts while the server's `calls_relay_strangers`
 //! setting is on (`relays_stranger`, engine/call_settings.rs); it is off by default.
+//!
+//! Auto-answer (engine/auto_answer.rs, this device only): an offer from a caller the user chose
+//! says `auto_answer` on its `call_signal` event and the UI answers it without a tap. Such an
+//! offer is not silenced by do not disturb, a notification profile or a muted chat; every
+//! other check above still applies to it.
 
 use std::rc::Rc;
 
@@ -146,6 +151,12 @@ pub struct CallSignalEvent {
     /// the caller is not in our contacts (engine/call_settings.rs): media must go through the TURN relay only
     /// (iceTransportPolicy "relay"), so the peer does not learn our IP address.
     pub relay: bool,
+    /// Answer this offer without asking (engine/auto_answer.rs). Only ever true on an "offer"
+    /// from someone else.
+    pub auto_answer: bool,
+    /// With `auto_answer`: answer with the camera on (false: the microphone only, even when the
+    /// call is a video call). False whenever `auto_answer` is.
+    pub auto_answer_video: bool,
 }
 
 fn valid_call_id(id: &str) -> bool {
@@ -313,17 +324,21 @@ impl Inner {
         if age > SIGNAL_MAX_AGE_MS || (s.kind == "react" && age > REACTION_MAX_AGE_MS) {
             return Ok(());
         }
+        // Auto-answer, decided once for this offer: `Some(video)` when the device answers it by
+        // itself. Such a call is not silenced below (it still has to ring at all).
+        let auto_answer = if !from_me && s.kind == "offer" { self.auto_answer_offer(from) } else { None };
         if s.kind == "react" && !self.call_burst_ok("react", &format!("{from}:{device}"), REACTIONS_PER_WINDOW, REACTION_WINDOW_MS) {
             return Ok(());
         }
         // Message request: the first calls ring (STRANGER_CALLS), relayed, so that someone new
         // can reach us by calling. After them the call does not ring: the caller learns it
         // needs permission (no `ringing`/`busy` that would tell it more), and other signals
-        // from it mean nothing to us. With do-not-disturb on nothing rings and none is used up.
+        // from it mean nothing to us. With do-not-disturb on nothing rings and none is used up
+        // (unless the call is answered by itself).
         let request = conversation_id.as_deref().filter(|c| !self.conversation_accepted_id(c));
         let rings = match s.kind.as_str() {
             _ if request.is_none() => true,
-            "offer" => !self.call_silenced(None) && self.stranger_call_rings(from, &s.call_id),
+            "offer" => (auto_answer.is_some() || !self.call_silenced(None)) && self.stranger_call_rings(from, &s.call_id),
             _ => self.stranger_calls(from).iter().any(|c| *c == s.call_id),
         };
         if let Some(conv) = request.filter(|_| !rings) {
@@ -341,8 +356,9 @@ impl Inner {
             return Ok(());
         }
         // Do not disturb, a notification profile that does not allow the chat, or a muted chat
-        // whose calls do not ring (engine/chat_alerts.rs): a missed call, nothing rings.
-        if s.kind == "offer" && !from_me && self.call_silenced(conversation_id.as_deref()) {
+        // whose calls do not ring (engine/chat_alerts.rs): a missed call, nothing rings. Not for
+        // a call answered by itself: the device was set up to answer it.
+        if s.kind == "offer" && !from_me && auto_answer.is_none() && self.call_silenced(conversation_id.as_deref()) {
             if let Some(conv) = &conversation_id {
                 self.record_call_message(conv, &s.call_id, from, "missed", 0, sent_at)?;
             }
@@ -360,6 +376,8 @@ impl Inner {
                 data: s.data,
                 from_me,
                 relay,
+                auto_answer: auto_answer.is_some(),
+                auto_answer_video: auto_answer.unwrap_or(false),
             },
         );
         Ok(())

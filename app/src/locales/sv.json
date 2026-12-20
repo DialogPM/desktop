@@ -2692,5 +2692,28 @@
     "errCorrupt": "Säkerhetskopian är skadad eller har ändrats. Inget återställdes.",
     "errNotBackup": "Det här är ingen säkerhetskopia.",
     "errFolder": "Mappen för säkerhetskopior kan inte användas. Välj en annan."
+  },
+  "autoAnswer": {
+    "title": "Autosvar",
+    "hint": "Den här enheten svarar själv på samtal, utan att någon trycker på Svara. Inställningen gäller bara den här enheten.",
+    "enable": "Svara automatiskt på samtal",
+    "who": "Vems samtal",
+    "whoAnyone": "Alla",
+    "whoAnyoneHint": "Alla som kan ringa dig, även personer du inte känner, hör och ser genom den här enheten utan att någon svarar.",
+    "whoContacts": "Mina kontakter",
+    "whoListed": "Bara valda konton",
+    "accounts": "Valda konton",
+    "addAccount": "Lägg till konto",
+    "accountsLimit": "Upp till 20 konton",
+    "suspended": "Den här personens säkerhetsnyckel har ändrats. Lägg till personen igen för att bekräfta.",
+    "noKey": "Utbyt först ett meddelande med den här personen.",
+    "video": "Svara med kameran",
+    "videoHint": "Av: bara mikrofonen, även vid videosamtal.",
+    "fullscreen": "Helskärm vid svar",
+    "fullscreenHint": "Samtalet öppnas på hela skärmen, för en dator som är ansluten till en tv.",
+    "passwordPrompt": "Ange ditt lösenord för att ändra inställningen",
+    "active": "Autosvar är på",
+    "answered": "Besvarat automatiskt",
+    "addAgain": "Lägg till igen"
   }
 }

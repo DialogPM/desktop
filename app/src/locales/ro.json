@@ -2721,5 +2721,28 @@
     "errCorrupt": "Fișierul de rezervă e deteriorat sau a fost modificat. Nu s-a restaurat nimic.",
     "errNotBackup": "Acesta nu este un fișier de rezervă.",
     "errFolder": "Dosarul pentru copii nu poate fi folosit. Alege altul."
+  },
+  "autoAnswer": {
+    "title": "Răspuns automat",
+    "hint": "Acest dispozitiv răspunde singur la apeluri, fără să apese cineva pe Răspunde. Setarea se aplică doar acestui dispozitiv.",
+    "enable": "Răspunde automat la apeluri",
+    "who": "Apelurile cui",
+    "whoAnyone": "Oricine",
+    "whoAnyoneHint": "Oricine te poate apela, inclusiv persoane pe care nu le cunoști, va auzi și va vedea prin acest dispozitiv fără să răspundă cineva.",
+    "whoContacts": "Contactele mele",
+    "whoListed": "Doar conturile alese",
+    "accounts": "Conturi alese",
+    "addAccount": "Adaugă cont",
+    "accountsLimit": "Până la 20 de conturi",
+    "suspended": "Cheia de securitate a acestei persoane s-a schimbat. Adaug-o din nou pentru a confirma.",
+    "noKey": "Schimbă mai întâi un mesaj cu această persoană.",
+    "video": "Răspunde cu camera",
+    "videoHint": "Dezactivat: doar microfonul, chiar și la apelurile video.",
+    "fullscreen": "Ecran complet la răspuns",
+    "fullscreenHint": "Apelul se deschide pe tot ecranul, pentru un calculator conectat la un televizor.",
+    "passwordPrompt": "Introdu parola pentru a schimba această setare",
+    "active": "Răspunsul automat este activat",
+    "answered": "Răspuns automat",
+    "addAgain": "Adaugă din nou"
   }
 }

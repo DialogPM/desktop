@@ -2692,5 +2692,28 @@
     "errCorrupt": "Le fichier de sauvegarde est endommagé ou a été modifié. Rien n'a été restauré.",
     "errNotBackup": "Ce n'est pas un fichier de sauvegarde.",
     "errFolder": "Le dossier de sauvegarde est inutilisable. Choisissez-en un autre."
+  },
+  "autoAnswer": {
+    "title": "Réponse automatique",
+    "hint": "Cet appareil répond seul aux appels, sans que personne n'appuie sur Répondre. Ce réglage ne s'applique qu'à cet appareil.",
+    "enable": "Répondre automatiquement aux appels",
+    "who": "Appels de qui",
+    "whoAnyone": "Tout le monde",
+    "whoAnyoneHint": "Toute personne pouvant vous appeler, y compris des inconnus, entendra et verra par cet appareil sans que personne ne réponde.",
+    "whoContacts": "Mes contacts",
+    "whoListed": "Seulement les comptes choisis",
+    "accounts": "Comptes choisis",
+    "addAccount": "Ajouter un compte",
+    "accountsLimit": "Jusqu'à 20 comptes",
+    "suspended": "La clé de sécurité de cette personne a changé. Ajoutez-la à nouveau pour confirmer.",
+    "noKey": "Échangez d'abord un message avec cette personne.",
+    "video": "Répondre avec la caméra",
+    "videoHint": "Désactivé : seulement le micro, même pour les appels vidéo.",
+    "fullscreen": "Plein écran à la réponse",
+    "fullscreenHint": "L'appel s'ouvre sur tout l'écran, pour un ordinateur relié à un téléviseur.",
+    "passwordPrompt": "Saisissez votre mot de passe pour modifier ce réglage",
+    "active": "La réponse automatique est activée",
+    "answered": "Répondu automatiquement",
+    "addAgain": "Ajouter à nouveau"
   }
 }

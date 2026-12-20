@@ -31,6 +31,8 @@ import type {
   Conversation,
   ConversationSettingsPatch,
   CallSettings,
+  AutoAnswer,
+  AutoAnswerPatch,
   CallLogEntry,
   MissedCallEvent,
   MediaCheck,
@@ -229,6 +231,10 @@ export const backend = {
   getCallSettings: () => call<CallSettings>("get_call_settings"),
   /** Absent fields stay as they are. */
   setCallSettings: (req: Partial<CallSettings>) => call<CallSettings>("set_call_settings", req),
+  /** Auto-answer (this device only, never synced). */
+  getAutoAnswer: () => call<AutoAnswer>("get_auto_answer"),
+  /** Needs the account password, also to turn it off. */
+  setAutoAnswer: (req: AutoAnswerPatch) => call<AutoAnswer>("set_auto_answer", req),
   /** Photo quality when sending and auto-download rules (synced to our other devices). */
   getMediaSettings: () => call<MediaSettings>("get_media_settings"),
   /** Absent fields stay as they are. */
@@ -795,6 +801,8 @@ export interface EventPayloads {
   dnd_changed: DndState;
   /** Call privacy settings changed (here, on another device, or synced). */
   call_settings_changed: CallSettings;
+  /** Auto-answer changed (only ever here: the setting belongs to this device). */
+  auto_answer_changed: AutoAnswer;
   /** The media retention period changed (here, on another device, or synced). */
   media_retention_changed: MediaRetention;
   /** Media quality or auto-download rules changed (here, on another device, or synced). */
@@ -993,6 +1001,10 @@ export interface CallSignalEvent {
   /** The caller is not a contact, or our relay-only setting is on: use iceTransportPolicy
    * "relay" (hides our IP address). */
   relay: boolean;
+  /** A one-to-one offer this device answers by itself (auto-answer; absent from an older core). */
+  auto_answer?: boolean;
+  /** With `auto_answer`: answer with the camera (false: the microphone only, even a video call). */
+  auto_answer_video?: boolean;
 }
 
 /** A message could not be sent (yet); `final` means it is now marked as failed. */

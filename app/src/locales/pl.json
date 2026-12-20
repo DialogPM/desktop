@@ -2750,5 +2750,28 @@
     "errCorrupt": "Plik kopii jest uszkodzony lub został zmieniony. Nic nie przywrócono.",
     "errNotBackup": "To nie jest plik kopii zapasowej.",
     "errFolder": "Nie można użyć folderu kopii. Wybierz inny."
+  },
+  "autoAnswer": {
+    "title": "Autoodbieranie",
+    "hint": "To urządzenie samo odbiera połączenia, bez naciskania Odbierz. Ustawienie dotyczy tylko tego urządzenia.",
+    "enable": "Odbieraj połączenia automatycznie",
+    "who": "Czyje połączenia",
+    "whoAnyone": "Wszyscy",
+    "whoAnyoneHint": "Każdy, kto może do ciebie zadzwonić, także nieznajomi, usłyszy i zobaczy otoczenie tego urządzenia bez odbierania przez nikogo.",
+    "whoContacts": "Moje kontakty",
+    "whoListed": "Tylko wybrane konta",
+    "accounts": "Wybrane konta",
+    "addAccount": "Dodaj konto",
+    "accountsLimit": "Do 20 kont",
+    "suspended": "Klucz bezpieczeństwa tej osoby się zmienił. Dodaj ją ponownie, aby potwierdzić.",
+    "noKey": "Najpierw wymień z tą osobą wiadomość.",
+    "video": "Odbieraj z kamerą",
+    "videoHint": "Wyłączone: tylko mikrofon, także przy połączeniach wideo.",
+    "fullscreen": "Pełny ekran po odebraniu",
+    "fullscreenHint": "Połączenie otwiera się na całym ekranie – dla komputera podłączonego do telewizora.",
+    "passwordPrompt": "Wpisz hasło, aby zmienić to ustawienie",
+    "active": "Autoodbieranie jest włączone",
+    "answered": "Odebrano automatycznie",
+    "addAgain": "Dodaj ponownie"
   }
 }

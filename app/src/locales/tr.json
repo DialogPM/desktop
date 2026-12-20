@@ -2692,5 +2692,28 @@
     "errCorrupt": "Yedek dosyası bozuk veya değiştirilmiş. Hiçbir şey geri yüklenmedi.",
     "errNotBackup": "Bu bir yedek dosyası değil.",
     "errFolder": "Yedek klasörü kullanılamıyor. Başka birini seç."
+  },
+  "autoAnswer": {
+    "title": "Otomatik yanıt",
+    "hint": "Bu cihaz, kimse Kabul et'e basmadan aramaları kendisi yanıtlar. Ayar yalnızca bu cihaz için geçerlidir.",
+    "enable": "Aramaları otomatik yanıtla",
+    "who": "Kimin aramaları",
+    "whoAnyone": "Herkes",
+    "whoAnyoneHint": "Sizi arayabilen herkes, tanımadığınız kişiler de dahil, kimse yanıtlamadan bu cihaz üzerinden duyar ve görür.",
+    "whoContacts": "Kişilerim",
+    "whoListed": "Yalnızca seçilen hesaplar",
+    "accounts": "Seçilen hesaplar",
+    "addAccount": "Hesap ekle",
+    "accountsLimit": "En fazla 20 hesap",
+    "suspended": "Bu kişinin güvenlik anahtarı değişti. Onaylamak için yeniden ekleyin.",
+    "noKey": "Önce bu kişiyle bir mesaj alışverişi yapın.",
+    "video": "Kamerayla yanıtla",
+    "videoHint": "Kapalı: yalnızca mikrofon, görüntülü aramalarda da.",
+    "fullscreen": "Yanıtlarken tam ekran",
+    "fullscreenHint": "Arama tüm ekranda açılır; televizyona bağlı bir bilgisayar için.",
+    "passwordPrompt": "Bu ayarı değiştirmek için şifrenizi girin",
+    "active": "Otomatik yanıt açık",
+    "answered": "Otomatik yanıtlandı",
+    "addAgain": "Yeniden ekle"
   }
 }

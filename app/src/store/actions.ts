@@ -8,6 +8,7 @@ import { initAppLock } from "../lib/appLock";
 import { loadHiddenClose } from "../lib/hiddenClose";
 import { takeJustOpened } from "../lib/profiles";
 import { loadCallSettings } from "../lib/callSettings";
+import { loadAutoAnswer } from "../lib/autoAnswer";
 import { loadMediaRetention } from "../lib/mediaRetention";
 import { loadMediaSettings } from "../lib/mediaSettings";
 import { loadDefaultTimer } from "../lib/defaultTimer";
@@ -105,6 +106,7 @@ export async function loadSession() {
   void loadDnd();
   void loadProfiles();
   void loadCallSettings();
+  void loadAutoAnswer();
   void loadMediaRetention();
   void loadMediaSettings();
   void loadDefaultTimer();

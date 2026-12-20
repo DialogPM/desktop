@@ -12,6 +12,7 @@ pub mod attachment_backfill;
 pub mod backup;
 mod attest;
 mod bots;
+mod auto_answer;
 mod call_checks;
 mod call_settings;
 mod call_log;
@@ -93,6 +94,7 @@ use crate::error::{CoreError, ErrorCode, Result};
 use crate::model::AccountInfo;
 use crate::store::SignalStore;
 
+pub use auto_answer::{AutoAnswer, AutoAnswerAccount, AutoAnswerPatch, AutoAnswerWho};
 pub use call_settings::{CallSettings, CallSettingsPatch, LowData};
 pub use call_log::{CallLogDeleteRequest, CallLogEntry, CallLogRequest, CallLogState};
 pub use calls::{CallFeedbackRequest, CallSignalRequest, RecordCallRequest};

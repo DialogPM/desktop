@@ -2692,5 +2692,28 @@
     "errCorrupt": "Sikkerhedskopien er beskadiget eller ændret. Intet blev gendannet.",
     "errNotBackup": "Dette er ikke en sikkerhedskopi.",
     "errFolder": "Mappen til sikkerhedskopier kan ikke bruges. Vælg en anden."
+  },
+  "autoAnswer": {
+    "title": "Autosvar",
+    "hint": "Denne enhed besvarer selv opkald, uden at nogen trykker på Besvar. Indstillingen gælder kun denne enhed.",
+    "enable": "Besvar opkald automatisk",
+    "who": "Hvis opkald",
+    "whoAnyone": "Alle",
+    "whoAnyoneHint": "Alle, der kan ringe til dig, også folk du ikke kender, kan høre og se gennem denne enhed, uden at nogen svarer.",
+    "whoContacts": "Mine kontakter",
+    "whoListed": "Kun valgte konti",
+    "accounts": "Valgte konti",
+    "addAccount": "Tilføj konto",
+    "accountsLimit": "Op til 20 konti",
+    "suspended": "Denne persons sikkerhedsnøgle er ændret. Tilføj personen igen for at bekræfte.",
+    "noKey": "Udveksl først en besked med denne person.",
+    "video": "Besvar med kameraet",
+    "videoHint": "Fra: kun mikrofonen, også ved videoopkald.",
+    "fullscreen": "Fuld skærm ved besvarelse",
+    "fullscreenHint": "Opkaldet åbnes på hele skærmen, til en computer, der er sluttet til et tv.",
+    "passwordPrompt": "Indtast din adgangskode for at ændre denne indstilling",
+    "active": "Autosvar er slået til",
+    "answered": "Besvaret automatisk",
+    "addAgain": "Tilføj igen"
   }
 }

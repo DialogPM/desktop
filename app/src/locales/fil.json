@@ -2692,5 +2692,28 @@
     "errCorrupt": "Sira o binago ang backup file. Walang na-restore.",
     "errNotBackup": "Hindi ito backup file.",
     "errFolder": "Hindi magamit ang backup folder. Pumili ng iba."
+  },
+  "autoAnswer": {
+    "title": "Awtomatikong pagsagot",
+    "hint": "Ang device na ito ay sumasagot ng tawag nang kusa, nang walang pumipindot ng Sagutin. Sa device na ito lang nalalapat ang setting.",
+    "enable": "Awtomatikong sagutin ang mga tawag",
+    "who": "Kaninong mga tawag",
+    "whoAnyone": "Kahit sino",
+    "whoAnyoneHint": "Ang sinumang makakatawag sa iyo, pati mga taong hindi mo kilala, ay makakarinig at makakakita sa pamamagitan ng device na ito nang walang sumasagot.",
+    "whoContacts": "Mga contact ko",
+    "whoListed": "Mga piniling account lang",
+    "accounts": "Mga piniling account",
+    "addAccount": "Magdagdag ng account",
+    "accountsLimit": "Hanggang 20 account",
+    "suspended": "Nagbago ang security key ng taong ito. Idagdag siya ulit para kumpirmahin.",
+    "noKey": "Makipagpalitan muna ng mensahe sa taong ito.",
+    "video": "Sumagot gamit ang camera",
+    "videoHint": "Naka-off: mikropono lang, kahit sa mga video call.",
+    "fullscreen": "Full screen kapag sumasagot",
+    "fullscreenHint": "Bubukas ang tawag sa buong screen, para sa computer na nakakonekta sa TV.",
+    "passwordPrompt": "Ilagay ang password mo para baguhin ang setting na ito",
+    "active": "Naka-on ang awtomatikong pagsagot",
+    "answered": "Awtomatikong sinagot",
+    "addAgain": "Idagdag ulit"
   }
 }

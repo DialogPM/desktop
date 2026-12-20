@@ -2750,5 +2750,28 @@
     "errCorrupt": "Záložní soubor je poškozený nebo byl změněn. Nic nebylo obnoveno.",
     "errNotBackup": "Toto není záložní soubor.",
     "errFolder": "Složku pro zálohy nelze použít. Vyberte jinou."
+  },
+  "autoAnswer": {
+    "title": "Automatické přijímání",
+    "hint": "Toto zařízení přijímá hovory samo, aniž by kdokoli stiskl Přijmout. Nastavení platí jen pro toto zařízení.",
+    "enable": "Přijímat hovory automaticky",
+    "who": "Čí hovory",
+    "whoAnyone": "Kdokoli",
+    "whoAnyoneHint": "Kdokoli, kdo vám může volat, včetně neznámých lidí, uslyší a uvidí přes toto zařízení, aniž by kdokoli hovor přijal.",
+    "whoContacts": "Moje kontakty",
+    "whoListed": "Jen vybrané účty",
+    "accounts": "Vybrané účty",
+    "addAccount": "Přidat účet",
+    "accountsLimit": "Až 20 účtů",
+    "suspended": "Bezpečnostní klíč této osoby se změnil. Přidejte ji znovu pro potvrzení.",
+    "noKey": "Nejprve si s touto osobou vyměňte zprávu.",
+    "video": "Přijímat s kamerou",
+    "videoHint": "Vypnuto: jen mikrofon, i u videohovorů.",
+    "fullscreen": "Celá obrazovka při přijetí",
+    "fullscreenHint": "Hovor se otevře přes celou obrazovku, pro počítač připojený k televizi.",
+    "passwordPrompt": "Zadejte heslo pro změnu tohoto nastavení",
+    "active": "Automatické přijímání je zapnuté",
+    "answered": "Přijato automaticky",
+    "addAgain": "Přidat znovu"
   }
 }
