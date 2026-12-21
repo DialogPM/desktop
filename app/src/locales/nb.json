@@ -867,7 +867,12 @@
       "screenshotsHint": "Skjuler appvinduet fra skjermbilder og skjermopptak på denne enheten.",
       "screenshotsPause": "Å slå det av er midlertidig: det slås på igjen av seg selv etter 60 minutter.",
       "screenshotsPaused": "På pause: på igjen om {{minutes}} min. Slå det på for å beskytte vinduet igjen nå.",
-      "screenshotsPlatforms": "Virker på macOS og Windows (støttes ikke på Linux)."
+      "screenshotsPlatforms": "Virker på macOS og Windows (støttes ikke på Linux).",
+      "messagesFrom": "Meldinger fra nye personer",
+      "messagesFrom_requests": "Spør meg først",
+      "messagesFrom_everyone": "Godta alle",
+      "messagesFromHint_requests": "En ny person havner blant meldingsforespørslene. Til du godtar, får vedkommende ikke navnet, bildet, påloggingsstatusen din eller lesebekreftelser.",
+      "messagesFromHint_everyone": "Alle som skriver til deg, får straks navnet, bildet, påloggingsstatusen din og lesebekreftelser, og kan legge deg til i grupper. Forespørsler som allerede venter, forblir som de er."
     },
     "devices": {
       "title": "Enheter",
@@ -1090,7 +1095,12 @@
       "lowData_always": "Alltid",
       "lowData_mobile": "På mobildata",
       "lowData_never": "Aldri",
-      "lowDataHint": "Senker samtalekvaliteten for å spare data. «På mobildata» sparer bare når en telefon ikke er på wifi; datamaskiner bruker da normal kvalitet. Gjelder på alle enhetene dine."
+      "lowDataHint": "Senker samtalekvaliteten for å spare data. «På mobildata» sparer bare når en telefon ikke er på wifi; datamaskiner bruker da normal kvalitet. Gjelder på alle enhetene dine.",
+      "from": "Hvem som kan ringe deg",
+      "from_everyone": "Alle",
+      "from_accepted": "Bare godtatte samtaler",
+      "fromHint_everyone": "En ny person kan ringe deg opptil 3 ganger før du godtar samtalen.",
+      "fromHint_accepted": "Bare kontaktene dine og samtaler du har godtatt, ringer. Andre får beskjed om at de trenger tillatelsen din; du ser et tapt anrop."
     },
     "bots": {
       "title": "Boter",
@@ -1274,7 +1284,7 @@
         "slow": "Treg tilkobling"
       },
       "includeStats": "Ta med teknisk samtalestatistikk",
-      "includeStatsHint": "Bare tilkoblingstall (forsinkelse, tapte pakker, kodek). Ingen navn, telefonnumre eller IP-adresser."
+      "includeStatsHint": "Målinger av tilkoblingen, samtalens rute, nettverkstype, telefonens eller datamaskinens modell og systemversjon. Serveren noterer tilkoblingens land og operatør uten å lagre adressen. Ingenting om hvem du snakket med."
     },
     "reactions": "Reaksjoner",
     "moreEmoji": "Flere emojier",
@@ -2550,6 +2560,16 @@
     "missedFrom": "Tapt anrop fra {{name}}",
     "missedVideoFrom": "Tapt videoanrop fra {{name}}",
     "missedCall": "Tapt anrop"
+  },
+  "dialPad": {
+    "open": "Slå et nummer",
+    "close": "Vis kontakter",
+    "placeholder": "Skriv inn det 16-sifrede nummeret",
+    "count": "{{n}} av {{total}} sifre",
+    "delete": "Slett et siffer (hold inne for å tømme)",
+    "number": "Oppringt nummer",
+    "self": "Dette er ditt eget nummer",
+    "blocked": "Blokkert. Opphev blokkeringen for å ringe."
   },
   "mediaSettings": {
     "section": "Medier",

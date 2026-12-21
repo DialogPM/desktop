@@ -54,8 +54,9 @@ function save(state: Saved) {
 }
 
 interface Store {
-  /** The call the dialog asks about (null: no dialog), with its statistics if any. */
-  pending: { video: boolean; stats: CallSummary | null } | null;
+  /** The call the dialog asks about (null: no dialog), with its statistics if any; `trouble`:
+   *  it could not connect or dropped. */
+  pending: { video: boolean; trouble: boolean; stats: CallSummary | null } | null;
 }
 
 export const useCallFeedback = create<Store>(() => ({ pending: null }));
@@ -78,14 +79,14 @@ export function callFinished(call: { video: boolean; connectedMs: number; busy: 
   if (call.trouble) {
     if (!askAfterTrouble(saved.troubleAskedAt ?? null, now)) return;
     save({ ...saved, troubleAskedAt: now });
-    useCallFeedback.setState({ pending: { video: call.video, stats } });
+    useCallFeedback.setState({ pending: { video: call.video, trouble: true, stats } });
     return;
   }
   if (call.connectedMs < MIN_CALL_MS) return;
   const next = afterCall(saved, now);
   // Saved before the dialog shows: however it is closed, we have asked.
   save({ ...next.state, troubleAskedAt: saved.troubleAskedAt ?? null });
-  if (next.ask) useCallFeedback.setState({ pending: { video: call.video, stats } });
+  if (next.ask) useCallFeedback.setState({ pending: { video: call.video, trouble: false, stats } });
 }
 
 export function closeCallFeedback() {

@@ -867,7 +867,12 @@
       "screenshotsHint": "Verbergt het app-venster voor schermafbeeldingen en schermopnamen op dit apparaat.",
       "screenshotsPause": "Uitschakelen is tijdelijk: het gaat na 60 minuten vanzelf weer aan.",
       "screenshotsPaused": "Gepauzeerd: gaat over {{minutes}} min weer aan. Schakel het in om het venster nu weer te beschermen.",
-      "screenshotsPlatforms": "Werkt op macOS en Windows (niet ondersteund op Linux)."
+      "screenshotsPlatforms": "Werkt op macOS en Windows (niet ondersteund op Linux).",
+      "messagesFrom": "Berichten van nieuwe mensen",
+      "messagesFrom_requests": "Eerst vragen",
+      "messagesFrom_everyone": "Iedereen accepteren",
+      "messagesFromHint_requests": "Iemand nieuw komt bij de berichtverzoeken. Tot je accepteert, krijgt diegene je naam, foto, onlinestatus en leesbevestigingen niet.",
+      "messagesFromHint_everyone": "Iedereen die je schrijft krijgt meteen je naam, foto, onlinestatus en leesbevestigingen, en kan je aan groepen toevoegen. Verzoeken die al wachten blijven zoals ze zijn."
     },
     "devices": {
       "title": "Apparaten",
@@ -1090,7 +1095,12 @@
       "lowData_always": "Altijd",
       "lowData_mobile": "Op mobiele data",
       "lowData_never": "Nooit",
-      "lowDataHint": "Verlaagt de gesprekskwaliteit om data te besparen. ‘Op mobiele data’ bespaart alleen als een telefoon niet op wifi zit; computers gebruiken dan normale kwaliteit. Geldt op al je apparaten."
+      "lowDataHint": "Verlaagt de gesprekskwaliteit om data te besparen. ‘Op mobiele data’ bespaart alleen als een telefoon niet op wifi zit; computers gebruiken dan normale kwaliteit. Geldt op al je apparaten.",
+      "from": "Wie je kan bellen",
+      "from_everyone": "Iedereen",
+      "from_accepted": "Alleen geaccepteerde chats",
+      "fromHint_everyone": "Iemand nieuw kan je tot 3 keer bellen voordat je de chat accepteert.",
+      "fromHint_accepted": "Alleen je contacten en chats die je accepteerde gaan over. Anderen horen dat ze je toestemming nodig hebben; jij ziet een gemiste oproep."
     },
     "bots": {
       "title": "Bots",
@@ -1274,7 +1284,7 @@
         "slow": "Verbinden duurde lang"
       },
       "includeStats": "Technische gespreksstatistieken meesturen",
-      "includeStatsHint": "Alleen verbindingsgegevens (vertraging, verloren pakketten, codec). Geen namen, telefoonnummers of IP-adressen."
+      "includeStatsHint": "Verbindingsmetingen, de route van het gesprek, het type netwerk, het model van je telefoon of computer en de systeemversie. De server noteert het land en de provider van de verbinding zonder het adres te bewaren. Niets over met wie je sprak."
     },
     "reactions": "Reacties",
     "moreEmoji": "Meer emoji",
@@ -2550,6 +2560,16 @@
     "missedFrom": "Gemiste oproep van {{name}}",
     "missedVideoFrom": "Gemiste videoproep van {{name}}",
     "missedCall": "Gemiste oproep"
+  },
+  "dialPad": {
+    "open": "Nummer kiezen",
+    "close": "Contacten tonen",
+    "placeholder": "Typ het 16-cijferige nummer",
+    "count": "{{n}} van {{total}} cijfers",
+    "delete": "Cijfer wissen (ingedrukt houden om alles te wissen)",
+    "number": "Gekozen nummer",
+    "self": "Dit is je eigen nummer",
+    "blocked": "Geblokkeerd. Deblokkeer om te bellen."
   },
   "mediaSettings": {
     "section": "Media",

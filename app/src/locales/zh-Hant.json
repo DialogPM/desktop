@@ -856,7 +856,12 @@
       "screenshotsHint": "在此裝置截圖和螢幕錄影時隱藏 App 視窗。",
       "screenshotsPause": "關閉只是暫時的：60 分鐘後會自動重新開啟。",
       "screenshotsPaused": "已暫停：{{minutes}} 分鐘後重新開啟。開啟它即可立即再次保護視窗。",
-      "screenshotsPlatforms": "適用於 macOS 和 Windows（不支援 Linux）。"
+      "screenshotsPlatforms": "適用於 macOS 和 Windows（不支援 Linux）。",
+      "messagesFrom": "來自新聯絡人的訊息",
+      "messagesFrom_requests": "先問我",
+      "messagesFrom_everyone": "全部接受",
+      "messagesFromHint_requests": "新的人會進入訊息請求。在你接受之前，對方得不到你的名字、頭像、在線狀態或已讀回條。",
+      "messagesFromHint_everyone": "任何傳訊息給你的人都會立即得到你的名字、頭像、在線狀態和已讀回條，並可以把你加入群組。已在等待的請求維持不變。"
     },
     "devices": {
       "title": "裝置",
@@ -1075,7 +1080,12 @@
       "lowData_always": "一律",
       "lowData_mobile": "使用行動數據時",
       "lowData_never": "永不",
-      "lowDataHint": "降低通話品質以節省數據用量。「使用行動數據時」僅在手機未連上 Wi-Fi 時節省；此時電腦使用一般品質。套用至你的所有裝置。"
+      "lowDataHint": "降低通話品質以節省數據用量。「使用行動數據時」僅在手機未連上 Wi-Fi 時節省；此時電腦使用一般品質。套用至你的所有裝置。",
+      "from": "誰可以打給你",
+      "from_everyone": "所有人",
+      "from_accepted": "僅限已接受的聊天",
+      "fromHint_everyone": "新的人在你接受其聊天之前，最多可以打給你 3 次。",
+      "fromHint_accepted": "只有你的聯絡人和你已接受的聊天會響鈴。其他人會被告知需要你的許可；你會看到一通未接來電。"
     },
     "bots": {
       "title": "機械人",
@@ -1259,7 +1269,7 @@
         "slow": "連線緩慢"
       },
       "includeStats": "附上通話技術統計",
-      "includeStatsHint": "僅限連線數據（延遲、遺失封包、編解碼器）。不含姓名、電話號碼或 IP 位址。"
+      "includeStatsHint": "連線測量數據、通話的路由方式、網路類型、手機或電腦型號及系統版本。伺服器會記錄連線所在的國家和電信業者，但不保存位址。不包含與你通話的人的任何資訊。"
     },
     "reactions": "表情回應",
     "moreEmoji": "更多表情符號",
@@ -2521,6 +2531,16 @@
     "missedFrom": "來自 {{name}} 的未接來電",
     "missedVideoFrom": "來自 {{name}} 的未接視訊通話",
     "missedCall": "未接來電"
+  },
+  "dialPad": {
+    "open": "撥號",
+    "close": "顯示聯絡人",
+    "placeholder": "輸入 16 位數號碼",
+    "count": "{{n}}/{{total}} 位",
+    "delete": "刪除一位（長按清除全部）",
+    "number": "已撥號碼",
+    "self": "這是你自己的號碼",
+    "blocked": "已封鎖。解除封鎖後才能通話。"
   },
   "mediaSettings": {
     "section": "媒體",

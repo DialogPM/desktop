@@ -7,16 +7,24 @@ import { notifications } from "@mantine/notifications";
 import { create } from "zustand";
 import i18n from "../i18n";
 import { api } from "./api";
+import { callsFromOf } from "./newPeople";
 import type { CallSettings } from "./types";
 
-export const DEFAULT_CALL_SETTINGS: CallSettings = { allow_calls: true, relay_only: false, low_data: "mobile", relay_strangers: false };
+export const DEFAULT_CALL_SETTINGS: CallSettings = { allow_calls: true, relay_only: false, low_data: "mobile", calls_from: "everyone", relay_strangers: false };
 
 export const useCallSettings = create<CallSettings>(() => ({ ...DEFAULT_CALL_SETTINGS }));
 
 export function applyCallSettings(s: CallSettings) {
   // An older core has no "less data" setting: the default.
   // An older core, or a server that does not ask for it: calls with strangers are not relayed.
-  useCallSettings.setState({ allow_calls: s.allow_calls, relay_only: s.relay_only, low_data: s.low_data ?? "mobile", relay_strangers: s.relay_strangers === true });
+  // An older core has no "calls from" either: everyone may call.
+  useCallSettings.setState({
+    allow_calls: s.allow_calls,
+    relay_only: s.relay_only,
+    low_data: s.low_data ?? "mobile",
+    calls_from: callsFromOf(s),
+    relay_strangers: s.relay_strangers === true,
+  });
 }
 
 export function callsAllowed(): boolean {

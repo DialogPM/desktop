@@ -889,7 +889,12 @@
       "screenshotsHint": "Skryje okno aplikácie zo snímok a záznamov obrazovky v tomto zariadení.",
       "screenshotsPause": "Vypnutie je dočasné: po 60 minútach sa samo znova zapne.",
       "screenshotsPaused": "Pozastavené: znova zapnuté o {{minutes}} min. Zapnutím okno ochránite znova hneď teraz.",
-      "screenshotsPlatforms": "Funguje v macOS a Windows (v Linuxe nie je podporované)."
+      "screenshotsPlatforms": "Funguje v macOS a Windows (v Linuxe nie je podporované).",
+      "messagesFrom": "Správy od nových ľudí",
+      "messagesFrom_requests": "Najprv sa opýtať",
+      "messagesFrom_everyone": "Prijímať všetkých",
+      "messagesFromHint_requests": "Nový človek sa dostane do žiadostí o správy. Kým neprijmeš, nedostane tvoje meno, fotku, stav online ani potvrdenia o prečítaní.",
+      "messagesFromHint_everyone": "Ktokoľvek ti napíše, hneď dostane tvoje meno, fotku, stav online a potvrdenia o prečítaní a môže ťa pridávať do skupín. Žiadosti, ktoré už čakajú, zostanú, ako sú."
     },
     "devices": {
       "title": "Zariadenia",
@@ -1120,7 +1125,12 @@
       "lowData_always": "Vždy",
       "lowData_mobile": "Na mobilných dátach",
       "lowData_never": "Nikdy",
-      "lowDataHint": "Znižuje kvalitu hovorov kvôli úspore dát. „Na mobilných dátach“ šetrí iba vtedy, keď telefón nie je na Wi-Fi; počítače potom používajú bežnú kvalitu. Platí na všetkých vašich zariadeniach."
+      "lowDataHint": "Znižuje kvalitu hovorov kvôli úspore dát. „Na mobilných dátach“ šetrí iba vtedy, keď telefón nie je na Wi-Fi; počítače potom používajú bežnú kvalitu. Platí na všetkých vašich zariadeniach.",
+      "from": "Kto ti môže volať",
+      "from_everyone": "Všetci",
+      "from_accepted": "Len prijaté čety",
+      "fromHint_everyone": "Nový človek ti môže zavolať najviac 3-krát, kým prijmeš jeho čet.",
+      "fromHint_accepted": "Zvonia len tvoje kontakty a čety, ktoré si prijal. Ostatní sa dozvedia, že potrebujú tvoje povolenie; ty uvidíš zmeškaný hovor."
     },
     "bots": {
       "title": "Boty",
@@ -1304,7 +1314,7 @@
         "slow": "Pomalé spojenie"
       },
       "includeStats": "Priložiť technické štatistiky hovoru",
-      "includeStatsHint": "Len údaje o spojení (oneskorenie, stratené pakety, kodek). Žiadne mená, telefónne čísla ani IP adresy."
+      "includeStatsHint": "Merania spojenia, cesta hovoru, typ siete, model telefónu alebo počítača a verzia systému. Server si poznačí krajinu a operátora spojenia bez uchovania adresy. Nič o tom, s kým ste hovorili."
     },
     "reactions": "Reakcie",
     "moreEmoji": "Ďalšie emoji",
@@ -2608,6 +2618,16 @@
     "missedFrom": "Zmeškaný hovor od {{name}}",
     "missedVideoFrom": "Zmeškaný videohovor od {{name}}",
     "missedCall": "Zmeškaný hovor"
+  },
+  "dialPad": {
+    "open": "Vytočiť číslo",
+    "close": "Zobraziť kontakty",
+    "placeholder": "Zadajte 16-miestne číslo",
+    "count": "{{n}} z {{total}} číslic",
+    "delete": "Vymazať číslicu (podržaním vymažete všetko)",
+    "number": "Vytočené číslo",
+    "self": "Toto je vaše vlastné číslo",
+    "blocked": "Zablokované. Na volanie odblokujte."
   },
   "mediaSettings": {
     "section": "Médiá",

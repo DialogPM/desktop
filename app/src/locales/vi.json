@@ -856,7 +856,12 @@
       "screenshotsHint": "Ẩn cửa sổ ứng dụng khỏi ảnh chụp và bản ghi màn hình trên thiết bị này.",
       "screenshotsPause": "Việc tắt chỉ là tạm thời: tính năng tự bật lại sau 60 phút.",
       "screenshotsPaused": "Đang tạm dừng: bật lại sau {{minutes}} phút. Hãy bật để bảo vệ cửa sổ ngay bây giờ.",
-      "screenshotsPlatforms": "Hoạt động trên macOS và Windows (không hỗ trợ trên Linux)."
+      "screenshotsPlatforms": "Hoạt động trên macOS và Windows (không hỗ trợ trên Linux).",
+      "messagesFrom": "Tin nhắn từ người mới",
+      "messagesFrom_requests": "Hỏi tôi trước",
+      "messagesFrom_everyone": "Chấp nhận mọi người",
+      "messagesFromHint_requests": "Người mới sẽ vào mục yêu cầu nhắn tin. Cho đến khi bạn chấp nhận, họ không nhận được tên, ảnh, trạng thái trực tuyến hay thông báo đã đọc của bạn.",
+      "messagesFromHint_everyone": "Bất kỳ ai nhắn cho bạn đều nhận ngay tên, ảnh, trạng thái trực tuyến và thông báo đã đọc của bạn, và có thể thêm bạn vào nhóm. Các yêu cầu đang chờ vẫn giữ nguyên."
     },
     "devices": {
       "title": "Thiết bị",
@@ -1075,7 +1080,12 @@
       "lowData_always": "Luôn luôn",
       "lowData_mobile": "Khi dùng dữ liệu di động",
       "lowData_never": "Không bao giờ",
-      "lowDataHint": "Giảm chất lượng cuộc gọi để tiết kiệm dữ liệu. “Khi dùng dữ liệu di động” chỉ tiết kiệm khi điện thoại không dùng Wi-Fi; khi đó máy tính dùng chất lượng bình thường. Áp dụng trên mọi thiết bị của bạn."
+      "lowDataHint": "Giảm chất lượng cuộc gọi để tiết kiệm dữ liệu. “Khi dùng dữ liệu di động” chỉ tiết kiệm khi điện thoại không dùng Wi-Fi; khi đó máy tính dùng chất lượng bình thường. Áp dụng trên mọi thiết bị của bạn.",
+      "from": "Ai có thể gọi cho bạn",
+      "from_everyone": "Mọi người",
+      "from_accepted": "Chỉ cuộc trò chuyện đã chấp nhận",
+      "fromHint_everyone": "Người mới có thể gọi cho bạn tối đa 3 lần trước khi bạn chấp nhận cuộc trò chuyện của họ.",
+      "fromHint_accepted": "Chỉ danh bạ của bạn và các cuộc trò chuyện bạn đã chấp nhận mới đổ chuông. Người khác được báo là cần bạn cho phép; bạn thấy một cuộc gọi nhỡ."
     },
     "bots": {
       "title": "Bot",
@@ -1259,7 +1269,7 @@
         "slow": "Kết nối chậm"
       },
       "includeStats": "Kèm thống kê kỹ thuật của cuộc gọi",
-      "includeStatsHint": "Chỉ số liệu kết nối (độ trễ, gói bị mất, codec). Không có tên, số điện thoại hay địa chỉ IP."
+      "includeStatsHint": "Số đo kết nối, đường đi của cuộc gọi, loại mạng, mẫu điện thoại hoặc máy tính và phiên bản hệ thống. Máy chủ ghi lại quốc gia và nhà mạng của kết nối mà không giữ địa chỉ. Không có gì về người bạn đã nói chuyện."
     },
     "reactions": "Biểu cảm",
     "moreEmoji": "Thêm emoji",
@@ -2521,6 +2531,16 @@
     "missedFrom": "Cuộc gọi nhỡ từ {{name}}",
     "missedVideoFrom": "Cuộc gọi video nhỡ từ {{name}}",
     "missedCall": "Cuộc gọi nhỡ"
+  },
+  "dialPad": {
+    "open": "Quay số",
+    "close": "Hiện danh bạ",
+    "placeholder": "Nhập số gồm 16 chữ số",
+    "count": "{{n}}/{{total}} chữ số",
+    "delete": "Xóa một chữ số (giữ để xóa hết)",
+    "number": "Số đã quay",
+    "self": "Đây là số của chính bạn",
+    "blocked": "Đã chặn. Bỏ chặn để gọi."
   },
   "mediaSettings": {
     "section": "Phương tiện",

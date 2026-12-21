@@ -878,7 +878,12 @@
       "screenshotsHint": "Ascunde fereastra aplicației din capturile și înregistrările de ecran pe acest dispozitiv.",
       "screenshotsPause": "Oprirea este temporară: se reactivează singură după 60 de minute.",
       "screenshotsPaused": "Oprit temporar: se reactivează în {{minutes}} min. Pornește-l ca să reactivezi acum.",
-      "screenshotsPlatforms": "Funcționează pe macOS și Windows (nu este suportat pe Linux)."
+      "screenshotsPlatforms": "Funcționează pe macOS și Windows (nu este suportat pe Linux).",
+      "messagesFrom": "Mesaje de la persoane noi",
+      "messagesFrom_requests": "Întreabă-mă întâi",
+      "messagesFrom_everyone": "Acceptă pe toată lumea",
+      "messagesFromHint_requests": "Cineva nou ajunge la cererile de mesaje. Până nu accepți, nu primește numele, poza, starea online sau confirmările de citire.",
+      "messagesFromHint_everyone": "Oricine îți scrie primește imediat numele, poza, starea online și confirmările de citire și te poate adăuga în grupuri. Cererile care așteaptă deja rămân cum sunt."
     },
     "devices": {
       "title": "Dispozitive",
@@ -1105,7 +1110,12 @@
       "lowData_always": "Mereu",
       "lowData_mobile": "Pe date mobile",
       "lowData_never": "Niciodată",
-      "lowDataHint": "Scade calitatea apelurilor ca să economisească date. „Pe date mobile” economisește doar cât timp telefonul nu e pe Wi-Fi; calculatoarele folosesc atunci calitatea normală. Se aplică pe toate dispozitivele tale."
+      "lowDataHint": "Scade calitatea apelurilor ca să economisească date. „Pe date mobile” economisește doar cât timp telefonul nu e pe Wi-Fi; calculatoarele folosesc atunci calitatea normală. Se aplică pe toate dispozitivele tale.",
+      "from": "Cine te poate suna",
+      "from_everyone": "Toată lumea",
+      "from_accepted": "Doar conversațiile acceptate",
+      "fromHint_everyone": "Cineva nou te poate suna de cel mult 3 ori până îi accepți conversația.",
+      "fromHint_accepted": "Sună doar contactele tale și conversațiile pe care le-ai acceptat. Ceilalți află că au nevoie de permisiunea ta; tu vezi un apel pierdut."
     },
     "bots": {
       "title": "Boți",
@@ -1289,7 +1299,7 @@
         "slow": "S-a conectat greu"
       },
       "includeStats": "Include statisticile tehnice ale apelului",
-      "includeStatsHint": "Doar date despre conexiune (întârziere, pachete pierdute, codec). Fără nume, numere de telefon sau adrese IP."
+      "includeStatsHint": "Măsurători ale conexiunii, pe unde a trecut apelul, tipul rețelei, modelul telefonului sau al calculatorului și versiunea sistemului. Serverul notează țara și operatorul conexiunii, fără să păstreze adresa. Nimic despre persoana cu care ai vorbit."
     },
     "reactions": "Reacții",
     "moreEmoji": "Mai multe emoji",
@@ -2579,6 +2589,16 @@
     "missedFrom": "Apel pierdut de la {{name}}",
     "missedVideoFrom": "Apel video pierdut de la {{name}}",
     "missedCall": "Apel pierdut"
+  },
+  "dialPad": {
+    "open": "Formează un număr",
+    "close": "Arată contactele",
+    "placeholder": "Scrie numărul din 16 cifre",
+    "count": "{{n}} din {{total}} cifre",
+    "delete": "Șterge o cifră (ține apăsat ca să ștergi tot)",
+    "number": "Numărul format",
+    "self": "Acesta este numărul tău",
+    "blocked": "Blocat. Deblochează ca să suni."
   },
   "mediaSettings": {
     "section": "Media",

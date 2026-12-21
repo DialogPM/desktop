@@ -905,10 +905,15 @@ export interface CallSettings {
   relay_only: boolean;
   /** "Use less data for calls": always, only on mobile data (the default), never. */
   low_data: "always" | "mobile" | "never";
+  /** Who may ring us one-to-one: everyone (default; someone whose chat we have not accepted
+   *  rings at most 3 times), or only accepted chats and contacts. Absent from an older core. */
+  calls_from?: CallsFrom;
   /** Not ours to set: the server's operator has calls with people who are not our contacts go
    *  through the TURN relay only (default off; absent from an older core). */
   relay_strangers?: boolean;
 }
+
+export type CallsFrom = "everyone" | "accepted";
 
 /** Whose calls auto-answer takes: anyone who can call, our contacts, or the listed accounts. */
 export type AutoAnswerWho = "anyone" | "contacts" | "listed";
@@ -1068,7 +1073,12 @@ export interface PrivacySettings {
   /** Client-side: send read receipts (and see others' when enabled, like WhatsApp). */
   read_receipts: boolean;
   typing_indicators: boolean;
+  /** Messages from new people: message requests (default), or every new chat accepted at once,
+   *  as if the user tapped "Accept". Absent from an older core. */
+  messages_from?: MessagesFrom;
 }
+
+export type MessagesFrom = "requests" | "everyone";
 
 export interface AccountDetails {
   account: AccountInfo;

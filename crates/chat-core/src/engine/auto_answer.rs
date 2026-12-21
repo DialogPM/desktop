@@ -216,7 +216,7 @@ impl Inner {
 }
 
 #[cfg(test)]
-mod tests {
+pub(super) mod tests {
     use super::*;
     use crate::content::CallSignal;
     use crate::crypto::AccountSecret;
@@ -253,7 +253,7 @@ mod tests {
     }
 
     /// An audio offer as libwebrtc writes it (engine/call_checks.rs accepts it).
-    fn audio_offer() -> String {
+    pub(in crate::engine) fn audio_offer() -> String {
         [
             "v=0",
             "o=- 4611731400430051336 2 IN IP4 127.0.0.1",

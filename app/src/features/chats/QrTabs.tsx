@@ -1,4 +1,4 @@
-import { CopyButton, Loader } from "@mantine/core";
+import { Loader } from "@mantine/core";
 import { modals } from "@mantine/modals";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -11,6 +11,7 @@ import type { Contact } from "../../lib/types";
 import { shareQr } from "../../lib/share";
 import { errorText, notifyOk, openDirect } from "../../store/actions";
 import { upsertContact, useApp } from "../../store/app";
+import { CopyButton } from "../../components/CopyButton";
 
 /** `scanBack`: the person whose code we just scanned, asked to scan ours in turn. */
 function MyCode({ scanBack, onOpenChat }: { scanBack?: Contact | null; onOpenChat?: () => void }) {

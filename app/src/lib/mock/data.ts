@@ -664,7 +664,7 @@ export function buildDb(): MockDb {
       phone_verified: false,
       discoverable_by_phone: false,
       inactive_delete_days: 365,
-      privacy: { last_seen: "everyone", read_receipts: true, typing_indicators: true },
+      privacy: { last_seen: "everyone", read_receipts: true, typing_indicators: true, messages_from: "requests" },
       backup_enabled: true,
       totp_enabled: false,
       login_approval: false,

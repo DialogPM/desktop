@@ -867,7 +867,12 @@
       "screenshotsHint": "Verbirgt das App-Fenster auf diesem Gerät vor Screenshots und Bildschirmaufnahmen.",
       "screenshotsPause": "Das Deaktivieren ist vorübergehend: Nach 60 Minuten wird es automatisch wieder aktiviert.",
       "screenshotsPaused": "Pausiert: wieder aktiv in {{minutes}} Min. Aktiviere es, um das Fenster sofort wieder zu schützen.",
-      "screenshotsPlatforms": "Funktioniert unter macOS und Windows (unter Linux nicht unterstützt)."
+      "screenshotsPlatforms": "Funktioniert unter macOS und Windows (unter Linux nicht unterstützt).",
+      "messagesFrom": "Nachrichten von neuen Personen",
+      "messagesFrom_requests": "Erst fragen",
+      "messagesFrom_everyone": "Alle annehmen",
+      "messagesFromHint_requests": "Neue Personen landen bei den Nachrichtenanfragen. Bis du annimmst, erhalten sie weder deinen Namen, dein Foto, deinen Online-Status noch Lesebestätigungen.",
+      "messagesFromHint_everyone": "Wer dir schreibt, erhält sofort deinen Namen, dein Foto, deinen Online-Status und Lesebestätigungen und kann dich zu Gruppen hinzufügen. Bereits wartende Anfragen bleiben, wie sie sind."
     },
     "devices": {
       "title": "Geräte",
@@ -1090,7 +1095,12 @@
       "lowData_always": "Immer",
       "lowData_mobile": "Bei mobilen Daten",
       "lowData_never": "Nie",
-      "lowDataHint": "Senkt die Anrufqualität, um Daten zu sparen. „Bei mobilen Daten“ spart nur, solange ein Telefon nicht im WLAN ist; Computer nutzen dann normale Qualität. Gilt auf all deinen Geräten."
+      "lowDataHint": "Senkt die Anrufqualität, um Daten zu sparen. „Bei mobilen Daten“ spart nur, solange ein Telefon nicht im WLAN ist; Computer nutzen dann normale Qualität. Gilt auf all deinen Geräten.",
+      "from": "Wer dich anrufen kann",
+      "from_everyone": "Alle",
+      "from_accepted": "Nur angenommene Chats",
+      "fromHint_everyone": "Neue Personen können dich bis zu 3-mal anrufen, bevor du ihren Chat annimmst.",
+      "fromHint_accepted": "Nur deine Kontakte und angenommene Chats klingeln. Andere erfahren, dass sie deine Erlaubnis brauchen; du siehst einen verpassten Anruf."
     },
     "bots": {
       "title": "Bots",
@@ -1274,7 +1284,7 @@
         "slow": "Verbindungsaufbau dauerte lange"
       },
       "includeStats": "Technische Anrufstatistiken mitsenden",
-      "includeStatsHint": "Nur Verbindungswerte (Verzögerung, verlorene Pakete, Codec). Keine Namen, Telefonnummern oder IP-Adressen."
+      "includeStatsHint": "Verbindungsmesswerte, der Weg des Anrufs, die Art des Netzes, Modell von Telefon oder Computer und Systemversion. Der Server vermerkt Land und Anbieter der Verbindung, ohne die Adresse zu speichern. Nichts darüber, mit wem du gesprochen hast."
     },
     "reactions": "Reaktionen",
     "moreEmoji": "Weitere Emojis",
@@ -2550,6 +2560,16 @@
     "missedFrom": "Verpasster Anruf von {{name}}",
     "missedVideoFrom": "Verpasster Videoanruf von {{name}}",
     "missedCall": "Verpasster Anruf"
+  },
+  "dialPad": {
+    "open": "Nummer wählen",
+    "close": "Kontakte anzeigen",
+    "placeholder": "Gib die 16-stellige Nummer ein",
+    "count": "{{n}} von {{total}} Ziffern",
+    "delete": "Ziffer löschen (gedrückt halten zum Leeren)",
+    "number": "Gewählte Nummer",
+    "self": "Das ist deine eigene Nummer",
+    "blocked": "Blockiert. Zum Anrufen Blockierung aufheben."
   },
   "mediaSettings": {
     "section": "Medien",

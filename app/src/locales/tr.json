@@ -867,7 +867,12 @@
       "screenshotsHint": "Bu cihazda uygulama penceresini ekran görüntülerinden ve ekran kayıtlarından gizler.",
       "screenshotsPause": "Kapatma geçicidir: 60 dakika sonra kendiliğinden tekrar açılır.",
       "screenshotsPaused": "Duraklatıldı: {{minutes}} dk sonra tekrar açılacak. Pencereyi şimdi tekrar korumak için açın.",
-      "screenshotsPlatforms": "macOS ve Windows'ta çalışır (Linux'ta desteklenmez)."
+      "screenshotsPlatforms": "macOS ve Windows'ta çalışır (Linux'ta desteklenmez).",
+      "messagesFrom": "Yeni kişilerden mesajlar",
+      "messagesFrom_requests": "Önce bana sor",
+      "messagesFrom_everyone": "Herkesi kabul et",
+      "messagesFromHint_requests": "Yeni biri mesaj isteklerine düşer. Sen kabul edene kadar adını, fotoğrafını, çevrimiçi durumunu ve okundu bilgisini almaz.",
+      "messagesFromHint_everyone": "Sana yazan herkes adını, fotoğrafını, çevrimiçi durumunu ve okundu bilgisini hemen alır ve seni gruplara ekleyebilir. Zaten bekleyen istekler olduğu gibi kalır."
     },
     "devices": {
       "title": "Cihazlar",
@@ -1090,7 +1095,12 @@
       "lowData_always": "Her zaman",
       "lowData_mobile": "Mobil veride",
       "lowData_never": "Asla",
-      "lowDataHint": "Veri tasarrufu için arama kalitesini düşürür. “Mobil veride” yalnızca telefon Wi-Fi’de değilken tasarruf eder; bilgisayarlar bu durumda normal kaliteyi kullanır. Tüm cihazlarında geçerlidir."
+      "lowDataHint": "Veri tasarrufu için arama kalitesini düşürür. “Mobil veride” yalnızca telefon Wi-Fi’de değilken tasarruf eder; bilgisayarlar bu durumda normal kaliteyi kullanır. Tüm cihazlarında geçerlidir.",
+      "from": "Seni kimler arayabilir",
+      "from_everyone": "Herkes",
+      "from_accepted": "Yalnızca kabul edilen sohbetler",
+      "fromHint_everyone": "Yeni biri, sohbetini kabul etmeden önce seni en fazla 3 kez arayabilir.",
+      "fromHint_accepted": "Yalnızca kişilerin ve kabul ettiğin sohbetler çalar. Diğerlerine iznine ihtiyaç duydukları bildirilir; sen cevapsız bir arama görürsün."
     },
     "bots": {
       "title": "Botlar",
@@ -1274,7 +1284,7 @@
         "slow": "Bağlanması uzun sürdü"
       },
       "includeStats": "Teknik arama istatistiklerini ekle",
-      "includeStatsHint": "Yalnızca bağlantı değerleri (gecikme, kayıp paketler, codec). İsim, telefon numarası veya IP adresi yok."
+      "includeStatsHint": "Bağlantı ölçümleri, aramanın hangi yoldan gittiği, ağ türü, telefon veya bilgisayar modeli ve sistem sürümü. Sunucu, adresi saklamadan bağlantının ülkesini ve operatörünü not eder. Kiminle konuştuğunuza dair hiçbir şey yok."
     },
     "reactions": "Tepkiler",
     "moreEmoji": "Daha fazla emoji",
@@ -2550,6 +2560,16 @@
     "missedFrom": "{{name}} adlı kişiden cevapsız arama",
     "missedVideoFrom": "{{name}} adlı kişiden cevapsız görüntülü arama",
     "missedCall": "Cevapsız arama"
+  },
+  "dialPad": {
+    "open": "Numara çevir",
+    "close": "Kişileri göster",
+    "placeholder": "16 haneli numarayı yazın",
+    "count": "{{n}}/{{total}} hane",
+    "delete": "Bir haneyi sil (tümünü silmek için basılı tutun)",
+    "number": "Çevrilen numara",
+    "self": "Bu sizin kendi numaranız",
+    "blocked": "Engellendi. Aramak için engeli kaldırın."
   },
   "mediaSettings": {
     "section": "Medya",

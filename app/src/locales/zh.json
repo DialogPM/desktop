@@ -856,7 +856,12 @@
       "screenshotsHint": "在此设备上截屏和录屏时隐藏应用窗口。",
       "screenshotsPause": "关闭只是暂时的：60 分钟后会自动重新开启。",
       "screenshotsPaused": "已暂停：{{minutes}} 分钟后重新开启。现在开启即可立即重新保护窗口。",
-      "screenshotsPlatforms": "适用于 macOS 和 Windows（不支持 Linux）。"
+      "screenshotsPlatforms": "适用于 macOS 和 Windows（不支持 Linux）。",
+      "messagesFrom": "来自新联系人的消息",
+      "messagesFrom_requests": "先问我",
+      "messagesFrom_everyone": "全部接受",
+      "messagesFromHint_requests": "新的人会进入消息请求。在你接受之前，对方得不到你的名字、头像、在线状态或已读回执。",
+      "messagesFromHint_everyone": "任何给你发消息的人都会立即得到你的名字、头像、在线状态和已读回执，并可以把你拉进群组。已在等待的请求保持不变。"
     },
     "devices": {
       "title": "设备",
@@ -1075,7 +1080,12 @@
       "lowData_always": "始终",
       "lowData_mobile": "使用移动数据时",
       "lowData_never": "从不",
-      "lowDataHint": "降低通话质量以节省流量。“使用移动数据时”仅在手机未连接 Wi-Fi 时节省；此时电脑使用正常质量。适用于你的所有设备。"
+      "lowDataHint": "降低通话质量以节省流量。“使用移动数据时”仅在手机未连接 Wi-Fi 时节省；此时电脑使用正常质量。适用于你的所有设备。",
+      "from": "谁可以给你打电话",
+      "from_everyone": "所有人",
+      "from_accepted": "仅已接受的聊天",
+      "fromHint_everyone": "新的人在你接受其聊天之前，最多可以给你打 3 次电话。",
+      "fromHint_accepted": "只有你的联系人和你已接受的聊天会响铃。其他人会被告知需要你的许可；你会看到一个未接来电。"
     },
     "bots": {
       "title": "机器人",
@@ -1259,7 +1269,7 @@
         "slow": "连接很慢"
       },
       "includeStats": "附带通话技术统计",
-      "includeStatsHint": "仅连接数据（延迟、丢包、编解码器）。不含姓名、电话号码或 IP 地址。"
+      "includeStatsHint": "连接测量数据、通话的路由方式、网络类型、手机或电脑型号及系统版本。服务器会记录连接所在的国家和运营商，但不保存地址。不包含与你通话的人的任何信息。"
     },
     "reactions": "表情回应",
     "moreEmoji": "更多表情",
@@ -2521,6 +2531,16 @@
     "missedFrom": "来自 {{name}} 的未接来电",
     "missedVideoFrom": "来自 {{name}} 的未接视频通话",
     "missedCall": "未接来电"
+  },
+  "dialPad": {
+    "open": "拨号",
+    "close": "显示联系人",
+    "placeholder": "输入 16 位号码",
+    "count": "{{n}}/{{total}} 位",
+    "delete": "删除一位（长按清空）",
+    "number": "已拨号码",
+    "self": "这是你自己的号码",
+    "blocked": "已屏蔽。解除屏蔽后才能通话。"
   },
   "mediaSettings": {
     "section": "媒体",

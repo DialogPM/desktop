@@ -856,7 +856,12 @@
       "screenshotsHint": "Menyembunyikan jendela aplikasi dari tangkapan layar dan rekaman layar di perangkat ini.",
       "screenshotsPause": "Mematikannya hanya sementara: fitur ini aktif kembali dengan sendirinya setelah 60 menit.",
       "screenshotsPaused": "Dijeda: aktif kembali dalam {{minutes}} mnt. Aktifkan untuk melindungi jendela lagi sekarang.",
-      "screenshotsPlatforms": "Berfungsi di macOS dan Windows (tidak didukung di Linux)."
+      "screenshotsPlatforms": "Berfungsi di macOS dan Windows (tidak didukung di Linux).",
+      "messagesFrom": "Pesan dari orang baru",
+      "messagesFrom_requests": "Tanya saya dulu",
+      "messagesFrom_everyone": "Terima semua orang",
+      "messagesFromHint_requests": "Orang baru masuk ke permintaan pesan. Sampai Anda menerima, mereka tidak mendapat nama, foto, status online, atau laporan dibaca Anda.",
+      "messagesFromHint_everyone": "Siapa pun yang menulis kepada Anda langsung mendapat nama, foto, status online, dan laporan dibaca Anda, serta bisa menambahkan Anda ke grup. Permintaan yang sudah menunggu tetap seperti adanya."
     },
     "devices": {
       "title": "Perangkat",
@@ -1075,7 +1080,12 @@
       "lowData_always": "Selalu",
       "lowData_mobile": "Saat data seluler",
       "lowData_never": "Tidak pernah",
-      "lowDataHint": "Menurunkan kualitas panggilan untuk menghemat data. “Saat data seluler” hanya berhemat ketika ponsel tidak tersambung ke Wi-Fi; komputer lalu memakai kualitas normal. Berlaku di semua perangkat Anda."
+      "lowDataHint": "Menurunkan kualitas panggilan untuk menghemat data. “Saat data seluler” hanya berhemat ketika ponsel tidak tersambung ke Wi-Fi; komputer lalu memakai kualitas normal. Berlaku di semua perangkat Anda.",
+      "from": "Siapa yang bisa menelepon Anda",
+      "from_everyone": "Semua orang",
+      "from_accepted": "Hanya chat yang diterima",
+      "fromHint_everyone": "Orang baru bisa menelepon Anda hingga 3 kali sebelum Anda menerima chat mereka.",
+      "fromHint_accepted": "Hanya kontak Anda dan chat yang Anda terima yang berdering. Yang lain diberi tahu bahwa mereka perlu izin Anda; Anda melihat panggilan tak terjawab."
     },
     "bots": {
       "title": "Bot",
@@ -1259,7 +1269,7 @@
         "slow": "Lama tersambung"
       },
       "includeStats": "Sertakan statistik teknis panggilan",
-      "includeStatsHint": "Hanya angka koneksi (jeda, paket hilang, codec). Tanpa nama, nomor telepon, atau alamat IP."
+      "includeStatsHint": "Pengukuran koneksi, jalur panggilan, jenis jaringan, model ponsel atau komputer, dan versi sistem. Server mencatat negara dan operator koneksi tanpa menyimpan alamatnya. Tidak ada apa pun tentang siapa lawan bicara Anda."
     },
     "reactions": "Reaksi",
     "moreEmoji": "Emoji lainnya",
@@ -2521,6 +2531,16 @@
     "missedFrom": "Panggilan tak terjawab dari {{name}}",
     "missedVideoFrom": "Panggilan video tak terjawab dari {{name}}",
     "missedCall": "Panggilan tak terjawab"
+  },
+  "dialPad": {
+    "open": "Panggil nomor",
+    "close": "Tampilkan kontak",
+    "placeholder": "Ketik nomor 16 digit",
+    "count": "{{n}} dari {{total}} digit",
+    "delete": "Hapus satu digit (tahan untuk menghapus semua)",
+    "number": "Nomor yang dipanggil",
+    "self": "Ini nomor Anda sendiri",
+    "blocked": "Diblokir. Buka blokir untuk menelepon."
   },
   "mediaSettings": {
     "section": "Media",

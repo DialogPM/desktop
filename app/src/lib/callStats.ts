@@ -1,9 +1,11 @@
 // Call statistics: a compact summary of how the connection of a one-to-one call was, built
-// from the getStats() readings the quality meter takes every 2 s (lib/callAudio.ts). Held in
-// memory only (store/callStats.ts keeps the last call's for Settings → Calls → "Call
-// statistics"); sent only when the person ticks "Include technical call statistics" in the
-// rating of the call. No identifier and no address is ever part of it: numbers, the codecs'
-// names, whether the connection was relayed and how the call ended.
+// from the getStats() readings the quality meter takes every 2 s (lib/callAudio.ts) and from
+// the moments of the call's setup (store/calls.ts). Held in memory only (store/callFeedback.ts
+// keeps the last call's for Settings → Calls → "Call statistics"); sent only when "Include
+// technical call statistics" is ticked in the rating of the call. No identifier and no address
+// is ever part of it: numbers, the codecs' names, how long the call took to connect, the types
+// of the connection's ends (never their addresses), the type of network, the kind of computer
+// and its system, and how the call ended.
 // The mobile app builds the same summary (mobile/lib/state/call_stats.dart).
 
 import type { VideoAdaptation } from "./callVideo";
@@ -12,9 +14,48 @@ import type { VideoAdaptation } from "./callVideo";
  *  never connected. */
 export type CallEnd = "local" | "remote" | "dropped" | "failed";
 
+/** Which side of the call this device was. */
+export type CallRole = "caller" | "callee";
+/** Types of the ends of a connection, how a relay is reached, types of network: the server
+ *  accepts exactly these. */
+export type CandidateType = "host" | "srflx" | "prflx" | "relay";
+export type RelayProtocol = "udp" | "tcp" | "tls";
+export type NetworkKind = "wifi" | "cellular" | "ethernet" | "other" | "none";
+const CANDIDATE_TYPES: readonly CandidateType[] = ["host", "srflx", "prflx", "relay"];
+const RELAY_PROTOCOLS: readonly RelayProtocol[] = ["udp", "tcp", "tls"];
+const NETWORK_KINDS: readonly NetworkKind[] = ["wifi", "cellular", "ethernet", "other", "none"];
+
+/** Times of the setup are kept up to this (ms); longer is sent as this. */
+export const MAX_SETUP_MS = 600_000;
+/** Reconnections counted up to this. */
+export const MAX_RECONNECTS = 1000;
+
+function oneOf<T extends string>(v: unknown, allowed: readonly T[]): T | null {
+  if (typeof v !== "string") return null;
+  const s = v.toLowerCase();
+  return (allowed as readonly string[]).includes(s) ? (s as T) : null;
+}
+
+/** A model or system name as a summary may carry it: only letters, digits, spaces and
+ *  `-_.,()/+`, any other character left out, at most `max` characters; null when nothing is
+ *  left. */
+export function statsLabel(v: unknown, max: number): string | null {
+  if (typeof v !== "string") return null;
+  const kept = v.replace(/[^A-Za-z0-9 \-_.,()/+]/g, "").replace(/ +/g, " ").trim();
+  const cut = kept.length > max ? kept.slice(0, max).trim() : kept;
+  return cut || null;
+}
+
+/** The kind of computer and its system ("Mac", "macOS"; "PC", "Windows 11"). */
+export interface CallDevice {
+  model?: string | null;
+  os?: string | null;
+}
+
 /** The summary (also the `stats` of a rating, see server-rs/src/api/calls.rs CallStats). */
 export interface CallSummary {
-  v: 1;
+  /** Layout 2 (the core sends layout 1 to a server from before it). */
+  v: 2;
   /** Connected time (s). */
   duration_s: number;
   /** Round trip (ms): median and 90th percentile; null without a reading. */
@@ -42,6 +83,25 @@ export interface CallSummary {
   end: CallEnd;
   /** Readings taken. */
   samples: number;
+  // Layout 2: each one only when known.
+  role?: CallRole;
+  /** From the start of the call on this side (placed / answer clicked) to connected (ms). */
+  setup_ms?: number;
+  /** Caller: placed to the peer's answer arriving (ms). */
+  ring_ms?: number;
+  /** The answer to connected (ms). */
+  ice_ms?: number;
+  /** Times the connection was lost and came back. */
+  reconnects?: number;
+  /** The connection in use at the end: straight between the two, or through the relay. */
+  path?: "direct" | "relay";
+  relay_proto?: RelayProtocol;
+  local_cand?: CandidateType;
+  remote_cand?: CandidateType;
+  net?: NetworkKind;
+  net_changed?: boolean;
+  device?: string;
+  os?: string;
 }
 
 /** Codecs a summary may name (the server accepts exactly these). */
@@ -85,18 +145,38 @@ export interface StatsReading {
   relayed: boolean | null;
   audioCodec: string | null;
   videoCodec: string | null;
+  /** Types of the two ends of the connection in use and, when ours is a relay, how we reach
+   *  it. Never the addresses. */
+  localCandidate: CandidateType | null;
+  remoteCandidate: CandidateType | null;
+  relayProtocol: RelayProtocol | null;
 }
 
 /** Picks what the diagnostics keep out of a getStats() report. */
 export function readStats(stats: RTCStatsReport): StatsReading {
-  const out: StatsReading = { rtt: null, jitter: null, lost: 0, received: 0, freezes: 0, freezeSeconds: 0, relayed: null, audioCodec: null, videoCodec: null };
+  const out: StatsReading = {
+    rtt: null,
+    jitter: null,
+    lost: 0,
+    received: 0,
+    freezes: 0,
+    freezeSeconds: 0,
+    relayed: null,
+    audioCodec: null,
+    videoCodec: null,
+    localCandidate: null,
+    remoteCandidate: null,
+    relayProtocol: null,
+  };
   let pairId: string | null = null;
   const candidates = new Map<string, string>();
+  const relayProtocols = new Map<string, unknown>();
   const codecs = new Map<string, string>();
   let inVideo: string | null = null;
   stats.forEach((r) => {
     if (r.type === "transport" && r.selectedCandidatePairId) pairId = r.selectedCandidatePairId;
     if (r.type === "local-candidate" || r.type === "remote-candidate") candidates.set(r.id, r.candidateType);
+    if (r.type === "local-candidate") relayProtocols.set(r.id, r.relayProtocol);
     if (r.type === "codec") codecs.set(r.id, r.mimeType);
   });
   stats.forEach((r) => {
@@ -117,6 +197,9 @@ export function readStats(stats: RTCStatsReport): StatsReading {
       if (typeof r.currentRoundTripTime === "number") out.rtt = r.currentRoundTripTime;
       const ends = [candidates.get(r.localCandidateId), candidates.get(r.remoteCandidateId)];
       if (ends.some((c) => c !== undefined)) out.relayed = ends.includes("relay");
+      out.localCandidate = oneOf(ends[0], CANDIDATE_TYPES);
+      out.remoteCandidate = oneOf(ends[1], CANDIDATE_TYPES);
+      if (out.localCandidate === "relay") out.relayProtocol = oneOf(relayProtocols.get(r.localCandidateId), RELAY_PROTOCOLS);
     }
   });
   // The codec we send is the one negotiated by our order (lib/callVideo.ts); without our
@@ -138,6 +221,59 @@ export class CallDiagnostics {
   private audioCodec: string | null = null;
   private videoCodec: string | null = null;
   private count = 0;
+  private localCandidate: CandidateType | null = null;
+  private remoteCandidate: CandidateType | null = null;
+  private relayProtocol: RelayProtocol | null = null;
+  private role: CallRole | null = null;
+  private startAt: number | null = null;
+  private answerAt: number | null = null;
+  private ringMs: number | null = null;
+  private setupMs: number | null = null;
+  private iceMs: number | null = null;
+  /** Seen connected at least once. */
+  private up = false;
+  private down = false;
+  private reconnects = 0;
+  private net: NetworkKind | null = null;
+  private netChanged = false;
+
+  /** The call starts on this side at `at` (ms): placed (caller) or answer clicked (callee). */
+  started(role: CallRole, at: number): void {
+    this.role ??= role;
+    this.startAt ??= at;
+  }
+
+  /** The answer at `at`: the peer's arrived (caller) or ours was sent (callee). The first only. */
+  answered(at: number): void {
+    if (this.answerAt !== null) return;
+    this.answerAt = at;
+    if (this.role === "caller" && this.startAt !== null) this.ringMs = clampMs(at - this.startAt);
+  }
+
+  /** The connection is up at `at`; after it was lost, it came back. */
+  connected(at: number): void {
+    if (!this.up) {
+      this.up = true;
+      if (this.startAt !== null) this.setupMs = clampMs(at - this.startAt);
+      if (this.answerAt !== null) this.iceMs = clampMs(at - this.answerAt);
+    } else if (this.down && this.reconnects < MAX_RECONNECTS) {
+      this.reconnects++;
+    }
+    this.down = false;
+  }
+
+  /** The connection went down (it may come back). */
+  disconnected(): void {
+    if (this.up) this.down = true;
+  }
+
+  /** The network now (anything outside the list is ignored). */
+  network(kind: unknown): void {
+    const k = oneOf(kind, NETWORK_KINDS);
+    if (!k) return;
+    if (this.net !== null && this.net !== k) this.netChanged = true;
+    this.net = k;
+  }
 
   add(stats: RTCStatsReport): void {
     this.addReading(readStats(stats));
@@ -158,15 +294,21 @@ export class CallDiagnostics {
     if (r.relayed !== null) this.relayed = r.relayed || this.relayed === true;
     this.audioCodec = r.audioCodec ?? this.audioCodec;
     this.videoCodec = r.videoCodec ?? this.videoCodec;
+    if (r.localCandidate || r.remoteCandidate) {
+      this.localCandidate = r.localCandidate;
+      this.remoteCandidate = r.remoteCandidate;
+      this.relayProtocol = r.relayProtocol;
+    }
     for (const list of [this.rtt, this.jitter, this.loss]) {
       if (list.length > MAX_SAMPLES) list.splice(0, list.length, ...list.filter((_, i) => i % 2 === 0));
     }
   }
 
-  /** `video`: how the video we sent was adapted (lib/callVideo.ts VideoAdapter). */
-  summary(connectedMs: number, end: CallEnd, video?: VideoAdaptation): CallSummary {
-    return {
-      v: 1,
+  /** `video`: how the video we sent was adapted (lib/callVideo.ts VideoAdapter); `device`: the
+   *  kind of computer and its system. */
+  summary(connectedMs: number, end: CallEnd, video?: VideoAdaptation, device?: CallDevice): CallSummary {
+    const s: CallSummary = {
+      v: 2,
       duration_s: Math.round(Math.max(0, connectedMs) / 1000),
       rtt_p50: round(percentile(this.rtt, 0.5)),
       rtt_p90: round(percentile(this.rtt, 0.9)),
@@ -185,5 +327,69 @@ export class CallDiagnostics {
       end,
       samples: this.count,
     };
+    if (this.role) s.role = this.role;
+    if (this.setupMs !== null) s.setup_ms = this.setupMs;
+    if (this.ringMs !== null) s.ring_ms = this.ringMs;
+    if (this.iceMs !== null) s.ice_ms = this.iceMs;
+    if (this.up) s.reconnects = this.reconnects;
+    if (this.localCandidate || this.remoteCandidate) {
+      s.path = this.localCandidate === "relay" || this.remoteCandidate === "relay" ? "relay" : "direct";
+    }
+    if (this.localCandidate === "relay" && this.relayProtocol) s.relay_proto = this.relayProtocol;
+    if (this.localCandidate) s.local_cand = this.localCandidate;
+    if (this.remoteCandidate) s.remote_cand = this.remoteCandidate;
+    if (this.net) {
+      s.net = this.net;
+      s.net_changed = this.netChanged;
+    }
+    const model = statsLabel(device?.model, 64);
+    const os = statsLabel(device?.os, 32);
+    if (model) s.device = model;
+    if (os) s.os = os;
+    return s;
   }
+}
+
+const clampMs = (ms: number): number => Math.min(MAX_SETUP_MS, Math.max(0, Math.round(ms)));
+
+/**
+ * The kind of computer and its system for the summary, from the web view's user agent: "Mac"
+ * with "macOS" (the web view does not tell the version), "PC" with "Windows 10" / "Windows 11"
+ * (from `platformVersion` when the web view gives it, 13 and up being Windows 11) or "Linux".
+ * Generic on purpose: never the computer's name, its owner or a serial.
+ */
+export function computerOf(ua: string, platformVersion?: string | null): CallDevice {
+  if (/Mac OS X|Macintosh/i.test(ua)) return { model: "Mac", os: "macOS" };
+  if (/Windows/i.test(ua)) {
+    const major = Number.parseInt(platformVersion ?? "", 10);
+    const os = Number.isFinite(major) && major > 0 ? (major >= 13 ? "Windows 11" : "Windows 10") : "Windows";
+    return { model: "PC", os };
+  }
+  if (/Linux/i.test(ua)) return { model: "PC", os: "Linux" };
+  return {};
+}
+
+/** This computer, as computerOf() names it; asked once. */
+let computer: Promise<CallDevice> | null = null;
+export function thisComputer(): Promise<CallDevice> {
+  computer ??= (async () => {
+    const ua = typeof navigator === "undefined" ? "" : navigator.userAgent;
+    let version: string | null = null;
+    try {
+      // Chromium-based web views (Windows) tell the system's version this way; others do not.
+      const data = (navigator as Navigator & { userAgentData?: { getHighEntropyValues?: (h: string[]) => Promise<{ platformVersion?: string }> } }).userAgentData;
+      version = (await data?.getHighEntropyValues?.(["platformVersion"]))?.platformVersion ?? null;
+    } catch {
+      /* unknown */
+    }
+    return computerOf(ua, version);
+  })();
+  return computer;
+}
+
+/** The type of the network in use, when the web view tells it (most desktop ones do not). */
+export function networkKind(): NetworkKind | null {
+  const type = (typeof navigator === "undefined" ? undefined : (navigator as Navigator & { connection?: { type?: string } }).connection)?.type;
+  if (type === undefined || type === "unknown") return null;
+  return oneOf(type, NETWORK_KINDS) ?? "other";
 }

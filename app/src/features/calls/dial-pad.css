@@ -1,0 +1,200 @@
+/* The dial pad of "Start a call" (DialPad.tsx). Digits and keys stay left to right in every
+   language. */
+
+.dial-pad {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  padding: 18px 16px 20px;
+  gap: 10px;
+  container-type: inline-size;
+}
+
+.dial-number {
+  width: 100%;
+  min-height: 44px;
+  font-family: var(--mono);
+  /* 19 characters of a monospaced font always fit the column: about 0.6em each. */
+  font-size: min(27px, 8.2cqi);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-align: center;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: clip;
+}
+
+.dial-number[data-empty="true"] {
+  color: var(--faint);
+  letter-spacing: 0.06em;
+}
+
+/* One fixed height for every state, so the keys never jump while a number is looked up. */
+.dial-result-slot {
+  width: 100%;
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dial-hint {
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.dial-result {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--r-card);
+  background: var(--sunk);
+  text-align: start;
+}
+
+.dial-result[data-state="loading"] .row-title {
+  color: var(--muted);
+}
+
+.dial-keys {
+  display: grid;
+  grid-template-columns: repeat(3, 68px);
+  gap: 12px 26px;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.dial-key {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--sunk);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 28px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background 0.12s,
+    transform 0.08s;
+}
+
+.dial-key:hover:not(:disabled) {
+  background: var(--hover);
+}
+
+.dial-key:active:not(:disabled),
+.dial-key[data-lit="true"] {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  transform: scale(0.95);
+}
+
+.dial-key[data-kind="delete"] {
+  background: transparent;
+  color: var(--muted);
+}
+
+.dial-key[data-kind="delete"]:disabled {
+  opacity: 0;
+  cursor: default;
+}
+
+.dial-key:focus-visible,
+.dial-call:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.dial-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 68px);
+  column-gap: 26px;
+  justify-content: center;
+  justify-items: center;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.dial-call {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition:
+    background 0.12s,
+    opacity 0.12s;
+}
+
+.dial-call[data-kind="voice"] {
+  width: 68px;
+  height: 68px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.dial-call[data-kind="voice"]:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.dial-call[data-kind="video"] {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.dial-call:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+/* Short windows: smaller keys, so the call buttons stay in view. */
+@media (max-height: 640px) {
+  .dial-pad {
+    padding-top: 10px;
+    gap: 6px;
+  }
+  .dial-keys {
+    grid-template-columns: repeat(3, 58px);
+    gap: 8px 24px;
+  }
+  .dial-actions {
+    grid-template-columns: repeat(3, 58px);
+    column-gap: 24px;
+  }
+  .dial-key {
+    width: 58px;
+    height: 58px;
+    font-size: 24px;
+  }
+  .dial-call[data-kind="voice"] {
+    width: 60px;
+    height: 60px;
+  }
+  .dial-call[data-kind="video"] {
+    width: 52px;
+    height: 52px;
+  }
+}

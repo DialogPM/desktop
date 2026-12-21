@@ -878,7 +878,12 @@
       "screenshotsHint": "Slēpj lietotnes logu ekrānuzņēmumos un ekrāna ierakstos šajā ierīcē.",
       "screenshotsPause": "Izslēgšana ir īslaicīga: pēc 60 minūtēm tā atkal ieslēdzas pati.",
       "screenshotsPaused": "Pauzēts: atkal ieslēgsies pēc {{minutes}} min. Ieslēdziet, lai jau tagad atkal aizsargātu logu.",
-      "screenshotsPlatforms": "Darbojas macOS un Windows (Linux netiek atbalstīts)."
+      "screenshotsPlatforms": "Darbojas macOS un Windows (Linux netiek atbalstīts).",
+      "messagesFrom": "Ziņas no jauniem cilvēkiem",
+      "messagesFrom_requests": "Vispirms pajautāt",
+      "messagesFrom_everyone": "Pieņemt visus",
+      "messagesFromHint_requests": "Jauns cilvēks nonāk ziņu pieprasījumos. Kamēr nepieņem, viņš nesaņem tavu vārdu, foto, tiešsaistes statusu un izlasīšanas apstiprinājumus.",
+      "messagesFromHint_everyone": "Ikviens, kas tev raksta, uzreiz saņem tavu vārdu, foto, tiešsaistes statusu un izlasīšanas apstiprinājumus un var tevi pievienot grupām. Jau gaidošie pieprasījumi paliek, kā ir."
     },
     "devices": {
       "title": "Ierīces",
@@ -1105,7 +1110,12 @@
       "lowData_always": "Vienmēr",
       "lowData_mobile": "Mobilajos datos",
       "lowData_never": "Nekad",
-      "lowDataHint": "Samazina zvanu kvalitāti, lai taupītu datus. “Mobilajos datos” taupa tikai tad, kad tālrunis nav Wi-Fi tīklā; datori tad izmanto parasto kvalitāti. Attiecas uz visām jūsu ierīcēm."
+      "lowDataHint": "Samazina zvanu kvalitāti, lai taupītu datus. “Mobilajos datos” taupa tikai tad, kad tālrunis nav Wi-Fi tīklā; datori tad izmanto parasto kvalitāti. Attiecas uz visām jūsu ierīcēm.",
+      "from": "Kas var tev zvanīt",
+      "from_everyone": "Visi",
+      "from_accepted": "Tikai pieņemtās tērzēšanas",
+      "fromHint_everyone": "Jauns cilvēks var tev piezvanīt līdz 3 reizēm, pirms pieņem viņa tērzēšanu.",
+      "fromHint_accepted": "Zvana tikai tavi kontakti un tevis pieņemtās tērzēšanas. Pārējiem paziņo, ka vajadzīga tava atļauja; tu redzi neatbildētu zvanu."
     },
     "bots": {
       "title": "Boti",
@@ -1289,7 +1299,7 @@
         "slow": "Lēni savienojās"
       },
       "includeStats": "Pievienot zvana tehnisko statistiku",
-      "includeStatsHint": "Tikai savienojuma rādītāji (aizture, zaudētās paketes, kodeks). Bez vārdiem, tālruņa numuriem vai IP adresēm."
+      "includeStatsHint": "Savienojuma mērījumi, zvana maršruts, tīkla veids, tālruņa vai datora modelis un sistēmas versija. Serveris atzīmē savienojuma valsti un operatoru, neglabājot adresi. Nekas par to, ar ko jūs runājāt."
     },
     "reactions": "Reakcijas",
     "moreEmoji": "Vairāk emocijzīmju",
@@ -2579,6 +2589,16 @@
     "missedFrom": "Neatbildēts zvans no {{name}}",
     "missedVideoFrom": "Neatbildēts videozvans no {{name}}",
     "missedCall": "Neatbildēts zvans"
+  },
+  "dialPad": {
+    "open": "Sastādīt numuru",
+    "close": "Rādīt kontaktus",
+    "placeholder": "Ievadiet 16 ciparu numuru",
+    "count": "{{n}} no {{total}} cipariem",
+    "delete": "Dzēst ciparu (turiet, lai notīrītu visu)",
+    "number": "Sastādītais numurs",
+    "self": "Šis ir jūsu paša numurs",
+    "blocked": "Bloķēts. Atbloķējiet, lai zvanītu."
   },
   "mediaSettings": {
     "section": "Multivide",

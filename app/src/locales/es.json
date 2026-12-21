@@ -867,7 +867,12 @@
       "screenshotsHint": "Oculta la ventana de la app en las capturas y grabaciones de pantalla de este dispositivo.",
       "screenshotsPause": "Desactivarlo es temporal: se vuelve a activar solo tras 60 minutos.",
       "screenshotsPaused": "En pausa: se reactiva en {{minutes}} min. Actívalo para volver a proteger la ventana ahora.",
-      "screenshotsPlatforms": "Funciona en macOS y Windows (no compatible con Linux)."
+      "screenshotsPlatforms": "Funciona en macOS y Windows (no compatible con Linux).",
+      "messagesFrom": "Mensajes de personas nuevas",
+      "messagesFrom_requests": "Preguntarme antes",
+      "messagesFrom_everyone": "Aceptar a todos",
+      "messagesFromHint_requests": "Alguien nuevo llega a las solicitudes de mensajes. Hasta que aceptes, no recibe tu nombre, tu foto, tu estado en línea ni las confirmaciones de lectura.",
+      "messagesFromHint_everyone": "Cualquiera que te escriba recibe al instante tu nombre, tu foto, tu estado en línea y las confirmaciones de lectura, y puede añadirte a grupos. Las solicitudes que ya esperan siguen igual."
     },
     "devices": {
       "title": "Dispositivos",
@@ -1090,7 +1095,12 @@
       "lowData_always": "Siempre",
       "lowData_mobile": "Con datos móviles",
       "lowData_never": "Nunca",
-      "lowDataHint": "Reduce la calidad de las llamadas para ahorrar datos. «Con datos móviles» ahorra solo mientras el teléfono no está en Wi-Fi; los ordenadores usan entonces la calidad normal. Se aplica en todos tus dispositivos."
+      "lowDataHint": "Reduce la calidad de las llamadas para ahorrar datos. «Con datos móviles» ahorra solo mientras el teléfono no está en Wi-Fi; los ordenadores usan entonces la calidad normal. Se aplica en todos tus dispositivos.",
+      "from": "Quién puede llamarte",
+      "from_everyone": "Todos",
+      "from_accepted": "Solo chats aceptados",
+      "fromHint_everyone": "Alguien nuevo puede llamarte hasta 3 veces antes de que aceptes su chat.",
+      "fromHint_accepted": "Solo suenan tus contactos y los chats que aceptaste. A los demás se les indica que necesitan tu permiso; tú ves una llamada perdida."
     },
     "bots": {
       "title": "Bots",
@@ -1274,7 +1284,7 @@
         "slow": "Tardó en conectarse"
       },
       "includeStats": "Incluir estadísticas técnicas de la llamada",
-      "includeStatsHint": "Solo datos de la conexión (retardo, paquetes perdidos, códec). Sin nombres, números de teléfono ni direcciones IP."
+      "includeStatsHint": "Mediciones de la conexión, por dónde pasó la llamada, el tipo de red, el modelo del teléfono u ordenador y la versión del sistema. El servidor anota el país y el operador de la conexión sin guardar la dirección. Nada sobre con quién hablaste."
     },
     "reactions": "Reacciones",
     "moreEmoji": "Más emojis",
@@ -2550,6 +2560,16 @@
     "missedFrom": "Llamada perdida de {{name}}",
     "missedVideoFrom": "Videollamada perdida de {{name}}",
     "missedCall": "Llamada perdida"
+  },
+  "dialPad": {
+    "open": "Marcar un número",
+    "close": "Mostrar contactos",
+    "placeholder": "Escribe el número de 16 dígitos",
+    "count": "{{n}} de {{total}} dígitos",
+    "delete": "Borrar un dígito (mantén pulsado para borrar todo)",
+    "number": "Número marcado",
+    "self": "Este es tu propio número",
+    "blocked": "Bloqueado. Desbloquéalo para llamar."
   },
   "mediaSettings": {
     "section": "Multimedia",

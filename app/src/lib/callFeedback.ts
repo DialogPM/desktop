@@ -55,3 +55,11 @@ export const ASK_AFTER_TROUBLE_MS = 24 * 60 * 60 * 1000;
 export function askAfterTrouble(askedAt: number | null, now: number): boolean {
   return askedAt === null || askedAt > now || now - askedAt >= ASK_AFTER_TROUBLE_MS;
 }
+
+/** Whether "Include technical call statistics" is ticked: as the person set it by hand
+ *  (`chosen`, kept while the dialog is open whatever the stars), otherwise ticked for a rating
+ *  of ISSUES_MAX_STARS or less and for the question after a call that could not connect or
+ *  dropped (`trouble`); unticked for a good rating and before any star. */
+export function statsTicked(stars: number, trouble: boolean, chosen: boolean | null): boolean {
+  return chosen ?? (trouble || (stars >= 1 && stars <= ISSUES_MAX_STARS));
+}

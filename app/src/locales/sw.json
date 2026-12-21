@@ -867,7 +867,12 @@
       "screenshotsHint": "Huficha dirisha la programu kwenye picha za skrini na rekodi za skrini katika kifaa hiki.",
       "screenshotsPause": "Kuizima ni kwa muda: hujiwasha yenyewe tena baada ya dakika 60.",
       "screenshotsPaused": "Imesitishwa: itawashwa tena baada ya dak {{minutes}}. Iwashe ili kulinda dirisha tena sasa hivi.",
-      "screenshotsPlatforms": "Inafanya kazi kwenye macOS na Windows (haitumiki kwenye Linux)."
+      "screenshotsPlatforms": "Inafanya kazi kwenye macOS na Windows (haitumiki kwenye Linux).",
+      "messagesFrom": "Ujumbe kutoka kwa watu wapya",
+      "messagesFrom_requests": "Niulize kwanza",
+      "messagesFrom_everyone": "Kubali kila mtu",
+      "messagesFromHint_requests": "Mtu mpya huingia kwenye maombi ya ujumbe. Hadi ukubali, hapati jina lako, picha yako, hali yako ya mtandaoni wala taarifa za kusoma.",
+      "messagesFromHint_everyone": "Yeyote anayekuandikia hupata mara moja jina lako, picha yako, hali yako ya mtandaoni na taarifa za kusoma, na anaweza kukuongeza kwenye vikundi. Maombi ambayo tayari yanasubiri yanabaki yalivyo."
     },
     "devices": {
       "title": "Vifaa",
@@ -1090,7 +1095,12 @@
       "lowData_always": "Kila mara",
       "lowData_mobile": "Kwenye data ya simu",
       "lowData_never": "Kamwe",
-      "lowDataHint": "Hupunguza ubora wa simu ili kuokoa data. “Kwenye data ya simu” huokoa data tu wakati simu haiko kwenye Wi-Fi; kompyuta hutumia ubora wa kawaida wakati huo. Inatumika kwenye vifaa vyako vyote."
+      "lowDataHint": "Hupunguza ubora wa simu ili kuokoa data. “Kwenye data ya simu” huokoa data tu wakati simu haiko kwenye Wi-Fi; kompyuta hutumia ubora wa kawaida wakati huo. Inatumika kwenye vifaa vyako vyote.",
+      "from": "Nani anaweza kukupigia simu",
+      "from_everyone": "Kila mtu",
+      "from_accepted": "Mazungumzo yaliyokubaliwa tu",
+      "fromHint_everyone": "Mtu mpya anaweza kukupigia simu hadi mara 3 kabla hujakubali mazungumzo yake.",
+      "fromHint_accepted": "Hulia simu za anwani zako na mazungumzo uliyokubali tu. Wengine huambiwa wanahitaji ruhusa yako; wewe unaona simu ambayo hukujibu."
     },
     "bots": {
       "title": "Boti",
@@ -1274,7 +1284,7 @@
         "slow": "Ilichelewa kuunganisha"
       },
       "includeStats": "Jumuisha takwimu za kiufundi za simu",
-      "includeStatsHint": "Takwimu za muunganisho tu (ucheleweshaji, pakiti zilizopotea, kodeki). Hakuna majina, nambari za simu wala anwani za IP."
+      "includeStatsHint": "Vipimo vya muunganisho, njia ambayo simu ilipitia, aina ya mtandao, modeli ya simu au kompyuta na toleo la mfumo. Seva huandika nchi na mtoa huduma wa muunganisho bila kuhifadhi anwani. Hakuna chochote kuhusu uliyezungumza naye."
     },
     "reactions": "Maoni",
     "moreEmoji": "Emoji zaidi",
@@ -2550,6 +2560,16 @@
     "missedFrom": "Simu uliyokosa kutoka kwa {{name}}",
     "missedVideoFrom": "Simu ya video uliyokosa kutoka kwa {{name}}",
     "missedCall": "Simu uliyokosa"
+  },
+  "dialPad": {
+    "open": "Piga nambari",
+    "close": "Onyesha anwani",
+    "placeholder": "Andika nambari ya tarakimu 16",
+    "count": "Tarakimu {{n}} kati ya {{total}}",
+    "delete": "Futa tarakimu (shikilia kufuta zote)",
+    "number": "Nambari iliyopigwa",
+    "self": "Hii ni nambari yako mwenyewe",
+    "blocked": "Imezuiwa. Ondoa kizuizi ili kupiga simu."
   },
   "mediaSettings": {
     "section": "Media",

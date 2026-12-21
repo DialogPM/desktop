@@ -867,7 +867,12 @@
       "screenshotsHint": "Döljer appfönstret från skärmbilder och skärminspelningar på den här enheten.",
       "screenshotsPause": "Att stänga av det är tillfälligt: det slås på igen av sig självt efter 60 minuter.",
       "screenshotsPaused": "Pausat: på igen om {{minutes}} min. Slå på det för att skydda fönstret igen nu.",
-      "screenshotsPlatforms": "Fungerar på macOS och Windows (stöds inte på Linux)."
+      "screenshotsPlatforms": "Fungerar på macOS och Windows (stöds inte på Linux).",
+      "messagesFrom": "Meddelanden från nya personer",
+      "messagesFrom_requests": "Fråga mig först",
+      "messagesFrom_everyone": "Godkänn alla",
+      "messagesFromHint_requests": "En ny person hamnar bland meddelandeförfrågningarna. Tills du godkänner får hen inte ditt namn, din bild, din onlinestatus eller läskvitton.",
+      "messagesFromHint_everyone": "Alla som skriver till dig får direkt ditt namn, din bild, din onlinestatus och läskvitton, och kan lägga till dig i grupper. Förfrågningar som redan väntar förblir som de är."
     },
     "devices": {
       "title": "Enheter",
@@ -1090,7 +1095,12 @@
       "lowData_always": "Alltid",
       "lowData_mobile": "På mobildata",
       "lowData_never": "Aldrig",
-      "lowDataHint": "Sänker samtalskvaliteten för att spara data. ”På mobildata” sparar bara när en telefon inte är på wifi; datorer använder då normal kvalitet. Gäller på alla dina enheter."
+      "lowDataHint": "Sänker samtalskvaliteten för att spara data. ”På mobildata” sparar bara när en telefon inte är på wifi; datorer använder då normal kvalitet. Gäller på alla dina enheter.",
+      "from": "Vem som kan ringa dig",
+      "from_everyone": "Alla",
+      "from_accepted": "Bara godkända chattar",
+      "fromHint_everyone": "En ny person kan ringa dig upp till 3 gånger innan du godkänner chatten.",
+      "fromHint_accepted": "Bara dina kontakter och chattar du har godkänt ringer. Andra får veta att de behöver ditt tillstånd; du ser ett missat samtal."
     },
     "bots": {
       "title": "Bottar",
@@ -1274,7 +1284,7 @@
         "slow": "Tog lång tid att ansluta"
       },
       "includeStats": "Bifoga tekniska samtalsstatistik",
-      "includeStatsHint": "Bara anslutningsvärden (fördröjning, förlorade paket, kodek). Inga namn, telefonnummer eller IP-adresser."
+      "includeStatsHint": "Mätvärden för anslutningen, samtalets väg, typ av nätverk, telefonens eller datorns modell och systemversion. Servern noterar anslutningens land och operatör utan att spara adressen. Inget om vem du pratade med."
     },
     "reactions": "Reaktioner",
     "moreEmoji": "Fler emojier",
@@ -2550,6 +2560,16 @@
     "missedFrom": "Missat samtal från {{name}}",
     "missedVideoFrom": "Missat videosamtal från {{name}}",
     "missedCall": "Missat samtal"
+  },
+  "dialPad": {
+    "open": "Slå ett nummer",
+    "close": "Visa kontakter",
+    "placeholder": "Skriv det 16-siffriga numret",
+    "count": "{{n}} av {{total}} siffror",
+    "delete": "Radera en siffra (håll in för att rensa)",
+    "number": "Slaget nummer",
+    "self": "Det här är ditt eget nummer",
+    "blocked": "Blockerad. Häv blockeringen för att ringa."
   },
   "mediaSettings": {
     "section": "Media",

@@ -867,7 +867,12 @@
       "screenshotsHint": "Itinatago ang window ng app sa mga screenshot at screen recording sa device na ito.",
       "screenshotsPause": "Pansamantala lang ang pag-off nito: kusa itong mag-o-on ulit pagkalipas ng 60 minuto.",
       "screenshotsPaused": "Naka-pause: babalik sa loob ng {{minutes}} min. I-on ito para protektahan ulit ang window ngayon.",
-      "screenshotsPlatforms": "Gumagana sa macOS at Windows (hindi suportado sa Linux)."
+      "screenshotsPlatforms": "Gumagana sa macOS at Windows (hindi suportado sa Linux).",
+      "messagesFrom": "Mga mensahe mula sa mga bagong tao",
+      "messagesFrom_requests": "Tanungin muna ako",
+      "messagesFrom_everyone": "Tanggapin ang lahat",
+      "messagesFromHint_requests": "Napupunta sa mga message request ang bagong tao. Hangga't hindi mo tinatanggap, hindi niya nakukuha ang pangalan, larawan, status ng pagka-online o mga read receipt mo.",
+      "messagesFromHint_everyone": "Sinumang sumulat sa iyo ay agad makakakuha ng pangalan, larawan, status ng pagka-online at mga read receipt mo, at puwede ka niyang idagdag sa mga grupo. Mananatili ang mga request na naghihintay na."
     },
     "devices": {
       "title": "Mga Device",
@@ -1090,7 +1095,12 @@
       "lowData_always": "Palagi",
       "lowData_mobile": "Kapag mobile data",
       "lowData_never": "Hindi kailanman",
-      "lowDataHint": "Binababa ang kalidad ng tawag para makatipid ng data. Ang “Kapag mobile data” ay nagtitipid lang kapag wala sa Wi-Fi ang telepono; normal na kalidad naman ang gamit ng mga computer. Nalalapat sa lahat ng iyong device."
+      "lowDataHint": "Binababa ang kalidad ng tawag para makatipid ng data. Ang “Kapag mobile data” ay nagtitipid lang kapag wala sa Wi-Fi ang telepono; normal na kalidad naman ang gamit ng mga computer. Nalalapat sa lahat ng iyong device.",
+      "from": "Sino ang puwedeng tumawag sa iyo",
+      "from_everyone": "Lahat",
+      "from_accepted": "Mga tinanggap na chat lang",
+      "fromHint_everyone": "Puwedeng tumawag sa iyo ang bagong tao nang hanggang 3 beses bago mo tanggapin ang chat niya.",
+      "fromHint_accepted": "Ang mga contact mo at mga chat na tinanggap mo lang ang nagri-ring. Sinasabihan ang iba na kailangan nila ng pahintulot mo; makakakita ka ng missed call."
     },
     "bots": {
       "title": "Mga Bot",
@@ -1274,7 +1284,7 @@
         "slow": "Mabagal kumonekta"
       },
       "includeStats": "Isama ang teknikal na istatistika ng tawag",
-      "includeStatsHint": "Mga numero lang ng koneksyon (delay, nawalang packet, codec). Walang pangalan, numero ng telepono o IP address."
+      "includeStatsHint": "Mga sukat ng koneksyon, ang dinaanan ng tawag, uri ng network, modelo ng telepono o computer at bersyon ng system. Itinatala ng server ang bansa at operator ng koneksyon nang hindi itinatago ang address. Walang anuman tungkol sa kung sino ang kausap mo."
     },
     "reactions": "Mga reaksyon",
     "moreEmoji": "Higit pang emoji",
@@ -2550,6 +2560,16 @@
     "missedFrom": "Hindi nasagot na tawag mula kay {{name}}",
     "missedVideoFrom": "Hindi nasagot na video call mula kay {{name}}",
     "missedCall": "Hindi nasagot na tawag"
+  },
+  "dialPad": {
+    "open": "Mag-dial ng numero",
+    "close": "Ipakita ang mga contact",
+    "placeholder": "I-type ang 16-digit na numero",
+    "count": "{{n}} sa {{total}} digit",
+    "delete": "Burahin ang isang digit (pindutin nang matagal para burahin lahat)",
+    "number": "Na-dial na numero",
+    "self": "Ito ang sarili mong numero",
+    "blocked": "Naka-block. I-unblock para tumawag."
   },
   "mediaSettings": {
     "section": "Media",

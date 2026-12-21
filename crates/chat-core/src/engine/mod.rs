@@ -18,6 +18,7 @@ mod call_settings;
 mod call_log;
 pub mod chat_folders;
 mod calls;
+mod open_line;
 pub mod call_links;
 pub mod conferences;
 pub mod recordings;
@@ -96,6 +97,7 @@ use crate::store::SignalStore;
 
 pub use auto_answer::{AutoAnswer, AutoAnswerAccount, AutoAnswerPatch, AutoAnswerWho};
 pub use call_settings::{CallSettings, CallSettingsPatch, LowData};
+pub use open_line::{OpenLine, OpenLinePatch};
 pub use call_log::{CallLogDeleteRequest, CallLogEntry, CallLogRequest, CallLogState};
 pub use calls::{CallFeedbackRequest, CallSignalRequest, RecordCallRequest};
 pub use default_timer::DefaultDisappearing;

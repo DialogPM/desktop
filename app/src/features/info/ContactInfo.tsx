@@ -1,4 +1,4 @@
-import { CopyButton, Tooltip } from "@mantine/core";
+import { Tooltip } from "@mantine/core";
 import { IconPhone } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
 import type { TFunction } from "i18next";
@@ -18,6 +18,7 @@ import { useSubtitle } from "../conversation/subtitle";
 import { ChatToggles, DangerRow, InfoActions, MediaSection, Sect } from "./common";
 import { useCommonActions } from "./infoActions";
 import type { InfoView } from "./InfoPanel";
+import { CopyButton } from "../../components/CopyButton";
 
 /** How this contact's key came to be trusted, in plain words. */
 export function trustOriginText(t: TFunction, origin: TrustOrigin | null | undefined): string {

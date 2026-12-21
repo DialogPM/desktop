@@ -1,4 +1,3 @@
-import { CopyButton } from "@mantine/core";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { CheckBox, PasswordField } from "../../components/Field";
@@ -12,6 +11,7 @@ import { defaultDeviceName } from "../../lib/platform";
 import type { RegisterResult } from "../../lib/types";
 import { enterApp, errorText } from "../../store/actions";
 import { markSetupPending } from "../../lib/setup";
+import { CopyButton } from "../../components/CopyButton";
 
 export function RegisterFlow({
   serverUrl,

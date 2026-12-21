@@ -878,7 +878,12 @@
       "screenshotsHint": "Sakriva prozor aplikacije sa snimaka ekrana i snimanja ekrana na ovom uređaju.",
       "screenshotsPause": "Isključivanje je privremeno: ponovo se uključuje posle 60 minuta.",
       "screenshotsPaused": "Pauzirano: ponovo uključeno za {{minutes}} min. Uključite ga da odmah ponovo zaštitite prozor.",
-      "screenshotsPlatforms": "Radi na macOS-u i Windows-u (nije podržano na Linux-u)."
+      "screenshotsPlatforms": "Radi na macOS-u i Windows-u (nije podržano na Linux-u).",
+      "messagesFrom": "Poruke od novih ljudi",
+      "messagesFrom_requests": "Prvo me pitaj",
+      "messagesFrom_everyone": "Prihvati sve",
+      "messagesFromHint_requests": "Nova osoba završava u zahtevima za poruke. Dok ne prihvatiš, ne dobija tvoje ime, fotografiju, status na mreži ni potvrde o čitanju.",
+      "messagesFromHint_everyone": "Svako ko ti piše odmah dobija tvoje ime, fotografiju, status na mreži i potvrde o čitanju i može da te dodaje u grupe. Zahtevi koji već čekaju ostaju kakvi jesu."
     },
     "devices": {
       "title": "Uređaji",
@@ -1105,7 +1110,12 @@
       "lowData_always": "Uvek",
       "lowData_mobile": "Na mobilnim podacima",
       "lowData_never": "Nikad",
-      "lowDataHint": "Smanjuje kvalitet poziva radi uštede podataka. „Na mobilnim podacima” štedi samo dok telefon nije na Wi-Fi mreži; računari tada koriste normalan kvalitet. Važi na svim tvojim uređajima."
+      "lowDataHint": "Smanjuje kvalitet poziva radi uštede podataka. „Na mobilnim podacima” štedi samo dok telefon nije na Wi-Fi mreži; računari tada koriste normalan kvalitet. Važi na svim tvojim uređajima.",
+      "from": "Ko može da te pozove",
+      "from_everyone": "Svi",
+      "from_accepted": "Samo prihvaćena ćaskanja",
+      "fromHint_everyone": "Nova osoba može da te pozove najviše 3 puta pre nego što prihvatiš njeno ćaskanje.",
+      "fromHint_accepted": "Zvone samo tvoji kontakti i ćaskanja koja si prihvatio. Ostali saznaju da im treba tvoja dozvola; ti vidiš propušten poziv."
     },
     "bots": {
       "title": "Botovi",
@@ -1289,7 +1299,7 @@
         "slow": "Sporo povezivanje"
       },
       "includeStats": "Uključi tehničku statistiku poziva",
-      "includeStatsHint": "Samo podaci o vezi (kašnjenje, izgubljeni paketi, kodek). Bez imena, brojeva telefona i IP adresa."
+      "includeStatsHint": "Merenja veze, put kojim je išao poziv, vrsta mreže, model telefona ili računara i verzija sistema. Server beleži zemlju i operatera veze bez čuvanja adrese. Ništa o tome s kim ste razgovarali."
     },
     "reactions": "Reakcije",
     "moreEmoji": "Još emodžija",
@@ -2579,6 +2589,16 @@
     "missedFrom": "Propušten poziv od {{name}}",
     "missedVideoFrom": "Propušten video poziv od {{name}}",
     "missedCall": "Propušten poziv"
+  },
+  "dialPad": {
+    "open": "Pozovi broj",
+    "close": "Prikaži kontakte",
+    "placeholder": "Unesite broj od 16 cifara",
+    "count": "{{n}} od {{total}} cifara",
+    "delete": "Obriši cifru (zadržite da obrišete sve)",
+    "number": "Birani broj",
+    "self": "Ovo je vaš sopstveni broj",
+    "blocked": "Blokirano. Odblokirajte da biste pozvali."
   },
   "mediaSettings": {
     "section": "Mediji",

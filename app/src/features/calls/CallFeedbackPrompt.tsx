@@ -1,13 +1,14 @@
 // "Rate the call quality": a small dialog shown now and then after a one-to-one call
 // (store/callFeedback.ts decides when). Stars, and for a low rating what went wrong; the answer
 // is sent without saying who the call was with. The call's technical statistics
-// (lib/callStats.ts) go with it only when "Include technical call statistics" is ticked.
+// (lib/callStats.ts) go with it only when "Include technical call statistics" is ticked (by
+// default for a low rating and after a call that could not connect or dropped).
 
 import { Checkbox, Modal } from "@mantine/core";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "../../components/Icon";
-import { ISSUES_MAX_STARS, issuesFor, type CallIssue } from "../../lib/callFeedback";
+import { ISSUES_MAX_STARS, issuesFor, statsTicked, type CallIssue } from "../../lib/callFeedback";
 import { closeCallFeedback, sendCallFeedback, useCallFeedback } from "../../store/callFeedback";
 import { useCall } from "../../store/calls";
 import { useGroupCall } from "../../store/groupCalls";
@@ -29,15 +30,16 @@ export function CallFeedbackPrompt() {
   useEffect(() => closeCallFeedback, []);
 
   if (!pending || inCall) return null;
-  return <Dialog video={pending.video} hasStats={pending.stats !== null} />;
+  return <Dialog video={pending.video} trouble={pending.trouble} hasStats={pending.stats !== null} />;
 }
 
 // Mounted per question, so every question starts with nothing chosen.
-function Dialog({ video, hasStats }: { video: boolean; hasStats: boolean }) {
+function Dialog({ video, trouble, hasStats }: { video: boolean; trouble: boolean; hasStats: boolean }) {
   const { t } = useTranslation();
   const [stars, setStars] = useState(0);
-  // Off unless ticked: the statistics leave only with the person's choice.
-  const [withStats, setWithStats] = useState(false);
+  // The box as set by hand (null: untouched, its default follows the stars, lib/callFeedback.ts).
+  const [statsChosen, setStatsChosen] = useState<boolean | null>(null);
+  const withStats = statsTicked(stars, trouble, statsChosen);
   const [issues, setIssues] = useState<CallIssue[]>([]);
   const low = stars >= 1 && stars <= ISSUES_MAX_STARS;
 
@@ -93,7 +95,7 @@ function Dialog({ video, hasStats }: { video: boolean; hasStats: boolean }) {
             label={t("call.feedback.includeStats")}
             description={t("call.feedback.includeStatsHint")}
             checked={withStats}
-            onChange={(e) => setWithStats(e.currentTarget.checked)}
+            onChange={(e) => setStatsChosen(e.currentTarget.checked)}
           />
         )}
         <p className="hint call-fb-privacy">{t("call.feedback.privacy")}</p>

@@ -856,7 +856,12 @@
       "screenshotsHint": "Menyembunyikan tetingkap apl daripada tangkapan skrin dan rakaman skrin pada peranti ini.",
       "screenshotsPause": "Mematikannya hanya sementara: ia hidup semula dengan sendirinya selepas 60 minit.",
       "screenshotsPaused": "Dijeda: hidup semula dalam {{minutes}} min. Hidupkannya untuk melindungi tetingkap semula sekarang.",
-      "screenshotsPlatforms": "Berfungsi pada macOS dan Windows (tidak disokong pada Linux)."
+      "screenshotsPlatforms": "Berfungsi pada macOS dan Windows (tidak disokong pada Linux).",
+      "messagesFrom": "Mesej daripada orang baharu",
+      "messagesFrom_requests": "Tanya saya dahulu",
+      "messagesFrom_everyone": "Terima semua orang",
+      "messagesFromHint_requests": "Orang baharu masuk ke permintaan mesej. Selagi anda belum menerima, mereka tidak mendapat nama, foto, status dalam talian atau resit dibaca anda.",
+      "messagesFromHint_everyone": "Sesiapa yang menulis kepada anda terus mendapat nama, foto, status dalam talian dan resit dibaca anda, dan boleh menambah anda ke dalam kumpulan. Permintaan yang sudah menunggu kekal seperti sedia ada."
     },
     "devices": {
       "title": "Peranti",
@@ -1075,7 +1080,12 @@
       "lowData_always": "Sentiasa",
       "lowData_mobile": "Semasa data mudah alih",
       "lowData_never": "Tidak sekali-kali",
-      "lowDataHint": "Menurunkan kualiti panggilan untuk menjimatkan data. “Semasa data mudah alih” hanya berjimat apabila telefon tidak bersambung ke Wi-Fi; komputer kemudian menggunakan kualiti biasa. Terpakai pada semua peranti anda."
+      "lowDataHint": "Menurunkan kualiti panggilan untuk menjimatkan data. “Semasa data mudah alih” hanya berjimat apabila telefon tidak bersambung ke Wi-Fi; komputer kemudian menggunakan kualiti biasa. Terpakai pada semua peranti anda.",
+      "from": "Siapa yang boleh menghubungi anda",
+      "from_everyone": "Semua orang",
+      "from_accepted": "Sembang yang diterima sahaja",
+      "fromHint_everyone": "Orang baharu boleh menghubungi anda sehingga 3 kali sebelum anda menerima sembang mereka.",
+      "fromHint_accepted": "Hanya kenalan anda dan sembang yang anda terima akan berdering. Orang lain dimaklumkan bahawa mereka perlukan kebenaran anda; anda nampak panggilan tidak berjawab."
     },
     "bots": {
       "title": "Bot",
@@ -1259,7 +1269,7 @@
         "slow": "Lambat bersambung"
       },
       "includeStats": "Sertakan statistik teknikal panggilan",
-      "includeStatsHint": "Hanya angka sambungan (kelewatan, paket hilang, codec). Tiada nama, nombor telefon atau alamat IP."
+      "includeStatsHint": "Ukuran sambungan, laluan panggilan, jenis rangkaian, model telefon atau komputer dan versi sistem. Pelayan mencatat negara dan pengendali sambungan tanpa menyimpan alamatnya. Tiada apa-apa tentang dengan siapa anda bercakap."
     },
     "reactions": "Reaksi",
     "moreEmoji": "Lagi emoji",
@@ -2521,6 +2531,16 @@
     "missedFrom": "Panggilan tidak dijawab daripada {{name}}",
     "missedVideoFrom": "Panggilan video tidak dijawab daripada {{name}}",
     "missedCall": "Panggilan tidak dijawab"
+  },
+  "dialPad": {
+    "open": "Dail nombor",
+    "close": "Tunjukkan kenalan",
+    "placeholder": "Taip nombor 16 digit",
+    "count": "{{n}} daripada {{total}} digit",
+    "delete": "Padam satu digit (tahan untuk kosongkan)",
+    "number": "Nombor yang didail",
+    "self": "Ini nombor anda sendiri",
+    "blocked": "Disekat. Nyahsekat untuk memanggil."
   },
   "mediaSettings": {
     "section": "Media",

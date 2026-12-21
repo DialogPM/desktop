@@ -13,6 +13,7 @@ import { QrCode } from "../../components/QrCode";
 import { UserAvatar } from "../../components/UserAvatar";
 import { api } from "../../lib/api";
 import { useIsMobile, useLocale } from "../../lib/hooks";
+import { copyText } from "../../lib/platform";
 import type { BotSubscriber, OwnedBot } from "../../lib/types";
 import { USER_LINK_HOST, userLink, userLinksAvailable } from "../../lib/userLinkParse";
 import { attempt, errorText, goBack } from "../../store/actions";
@@ -28,7 +29,8 @@ type Lang = "curl" | "js" | "py";
 function useCopied(): [string | null, (key: string, value: string) => void] {
   const [copied, setCopied] = useState<string | null>(null);
   const copy = useCallback((key: string, value: string) => {
-    void navigator.clipboard.writeText(value).then(() => {
+    void copyText(value).then((ok) => {
+      if (!ok) return;
       setCopied(key);
       window.setTimeout(() => setCopied((k) => (k === key ? null : k)), 1500);
     });

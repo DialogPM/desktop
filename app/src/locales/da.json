@@ -867,7 +867,12 @@
       "screenshotsHint": "Skjuler appvinduet i skærmbilleder og skærmoptagelser på denne enhed.",
       "screenshotsPause": "Det er midlertidigt at slå det fra: Det slår sig selv til igen efter 60 minutter.",
       "screenshotsPaused": "Sat på pause: slås til igen om {{minutes}} min. Slå det til for at beskytte vinduet igen nu.",
-      "screenshotsPlatforms": "Virker på macOS og Windows (understøttes ikke på Linux)."
+      "screenshotsPlatforms": "Virker på macOS og Windows (understøttes ikke på Linux).",
+      "messagesFrom": "Beskeder fra nye personer",
+      "messagesFrom_requests": "Spørg mig først",
+      "messagesFrom_everyone": "Godkend alle",
+      "messagesFromHint_requests": "En ny person havner i beskedanmodninger. Indtil du godkender, får vedkommende ikke dit navn, dit billede, din onlinestatus eller læsekvitteringer.",
+      "messagesFromHint_everyone": "Alle, der skriver til dig, får straks dit navn, dit billede, din onlinestatus og læsekvitteringer og kan tilføje dig til grupper. Anmodninger, der allerede venter, forbliver som de er."
     },
     "devices": {
       "title": "Enheder",
@@ -1090,7 +1095,12 @@
       "lowData_always": "Altid",
       "lowData_mobile": "På mobildata",
       "lowData_never": "Aldrig",
-      "lowDataHint": "Sænker opkaldskvaliteten for at spare data. “På mobildata” sparer kun, når en telefon ikke er på wi-fi; computere bruger så normal kvalitet. Gælder på alle dine enheder."
+      "lowDataHint": "Sænker opkaldskvaliteten for at spare data. “På mobildata” sparer kun, når en telefon ikke er på wi-fi; computere bruger så normal kvalitet. Gælder på alle dine enheder.",
+      "from": "Hvem kan ringe til dig",
+      "from_everyone": "Alle",
+      "from_accepted": "Kun godkendte chats",
+      "fromHint_everyone": "En ny person kan ringe til dig op til 3 gange, før du godkender chatten.",
+      "fromHint_accepted": "Kun dine kontakter og chats, du har godkendt, ringer. Andre får besked om, at de skal have din tilladelse; du ser et ubesvaret opkald."
     },
     "bots": {
       "title": "Bots",
@@ -1274,7 +1284,7 @@
         "slow": "Langsom forbindelse"
       },
       "includeStats": "Medtag tekniske opkaldsstatistikker",
-      "includeStatsHint": "Kun forbindelsestal (forsinkelse, tabte pakker, codec). Ingen navne, telefonnumre eller IP-adresser."
+      "includeStatsHint": "Målinger af forbindelsen, opkaldets rute, netværkstype, telefonens eller computerens model og systemversion. Serveren noterer forbindelsens land og udbyder uden at gemme adressen. Intet om, hvem du talte med."
     },
     "reactions": "Reaktioner",
     "moreEmoji": "Flere emojis",
@@ -2550,6 +2560,16 @@
     "missedFrom": "Ubesvaret opkald fra {{name}}",
     "missedVideoFrom": "Ubesvaret videoopkald fra {{name}}",
     "missedCall": "Ubesvaret opkald"
+  },
+  "dialPad": {
+    "open": "Ring op til et nummer",
+    "close": "Vis kontakter",
+    "placeholder": "Skriv det 16-cifrede nummer",
+    "count": "{{n}} af {{total}} cifre",
+    "delete": "Slet et ciffer (hold nede for at rydde)",
+    "number": "Opkaldt nummer",
+    "self": "Det er dit eget nummer",
+    "blocked": "Blokeret. Fjern blokeringen for at ringe."
   },
   "mediaSettings": {
     "section": "Medier",

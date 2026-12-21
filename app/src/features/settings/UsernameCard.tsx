@@ -1,4 +1,4 @@
-import { CopyButton, Loader } from "@mantine/core";
+import { Loader } from "@mantine/core";
 import { modals } from "@mantine/modals";
 import { IconAt, IconDice5, IconQrcode } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
@@ -13,6 +13,7 @@ import type { UsernameLink } from "../../lib/types";
 import { discriminatorOf, nicknameOf, usernameProblem, withRandomDiscriminator } from "../../lib/username";
 import { errorText, notifyOk } from "../../store/actions";
 import { setApp, useApp } from "../../store/app";
+import { CopyButton } from "../../components/CopyButton";
 
 /** "@nickname" with the trailing ".01" discriminator shown dimmed. */
 function UsernameText({ username }: { username: string }) {

@@ -5,8 +5,8 @@
 
 import { Text, Tooltip } from "@mantine/core";
 import { modals } from "@mantine/modals";
-import { IconPhoneIncoming, IconPhoneOff, IconPhoneOutgoing, IconPhonePlus, IconPhoneX } from "@tabler/icons-react";
-import { memo, useEffect, useState } from "react";
+import { IconDialpad, IconPhoneIncoming, IconPhoneOff, IconPhoneOutgoing, IconPhonePlus, IconPhoneX } from "@tabler/icons-react";
+import { memo, useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "../../components/Icon";
 import { AdaptiveMenu, ContextMenu } from "../../components/Menus";
@@ -27,6 +27,7 @@ import { useSortedContacts } from "../../store/selectors";
 import { ContactRow } from "../chats/NewChatPane";
 import { useCallLinks } from "../../store/callLinks";
 import { CallLinksSection, NewCallLinkButton } from "./CallLinks";
+import { DialPad } from "./DialPad";
 import { openPreJoin } from "./PreJoin";
 import "./call-log.css";
 
@@ -233,18 +234,23 @@ const CallLogRow = memo(function CallLogRow({ e, mobile }: { e: CallLogEntry; mo
   );
 });
 
-/** "Start a call": a contact, then a voice or a video call. */
+/** "Start a call": a contact, then a voice or a video call; or a number dialed on the keypad. */
 export function NewCallPane() {
   const { t } = useTranslation();
   const [query, setQuery] = useState("");
+  const [pad, setPad] = useState(false);
   const contacts = useSortedContacts(query, true);
-  const call = async (c: Contact, video: boolean) => {
-    const conv = await attempt(() => api.openDirectConversation({ account_id: c.account_id }));
+  // The same path for a contact and for a number dialed: the direct chat is opened (made, for
+  // someone new), then the call starts in it.
+  const callAccount = useCallback(async (accountId: string, video: boolean) => {
+    const conv = await attempt(() => api.openDirectConversation({ account_id: accountId }));
     if (!conv) return;
     upsertConversation(conv);
     setApp({ sidebar: "calls" });
     void startCall(conv.id, { video });
-  };
+  }, []);
+  const call = (c: Contact, video: boolean) => callAccount(c.account_id, video);
+  const closePad = useCallback(() => setPad(false), []);
   const buttons = (c: Contact) => (
     <span className="call-log-actions">
       <Tooltip label={t("call.start")}>
@@ -259,23 +265,42 @@ export function NewCallPane() {
       </Tooltip>
     </span>
   );
+  const padLabel = t(pad ? "dialPad.close" : "dialPad.open");
   return (
     <>
-      <PaneHeader title={t("calls.start")} onBack={() => setApp({ sidebar: "calls" })} />
-      <div style={{ padding: "12px 16px 8px" }}>
-        <div className="search-box">
-          <Icon name="search" size={17} />
-          <input placeholder={t("calls.search")} value={query} onChange={(e) => setQuery(e.currentTarget.value)} aria-label={t("calls.search")} autoFocus />
+      <PaneHeader
+        title={t("calls.start")}
+        onBack={() => setApp({ sidebar: "calls" })}
+        right={
+          <Tooltip label={padLabel}>
+            <button type="button" className="icon-btn" data-active={pad} aria-pressed={pad} aria-label={padLabel} onClick={() => setPad((p) => !p)}>
+              <IconDialpad size={20} stroke={1.8} />
+            </button>
+          </Tooltip>
+        }
+      />
+      {pad ? (
+        <div className="pane-scroll">
+          <DialPad onCall={callAccount} onClose={closePad} />
         </div>
-      </div>
-      <div className="pane-scroll" style={{ paddingBottom: 12 }}>
-        {contacts.length === 0 && <div className="list-empty">{query ? t("chats.noResults") : t("newChat.noContacts")}</div>}
-        {contacts
-          .filter((c) => !c.blocked)
-          .map((c) => (
-            <ContactRow key={c.account_id} c={c} onClick={() => void call(c, false)} right={buttons(c)} />
-          ))}
-      </div>
+      ) : (
+        <>
+          <div style={{ padding: "12px 16px 8px" }}>
+            <div className="search-box">
+              <Icon name="search" size={17} />
+              <input placeholder={t("calls.search")} value={query} onChange={(e) => setQuery(e.currentTarget.value)} aria-label={t("calls.search")} autoFocus />
+            </div>
+          </div>
+          <div className="pane-scroll" style={{ paddingBottom: 12 }}>
+            {contacts.length === 0 && <div className="list-empty">{query ? t("chats.noResults") : t("newChat.noContacts")}</div>}
+            {contacts
+              .filter((c) => !c.blocked)
+              .map((c) => (
+                <ContactRow key={c.account_id} c={c} onClick={() => void call(c, false)} right={buttons(c)} />
+              ))}
+          </div>
+        </>
+      )}
     </>
   );
 }

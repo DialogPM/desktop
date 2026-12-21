@@ -867,7 +867,12 @@
       "screenshotsHint": "E fsheh dritaren e aplikacionit nga pamjet dhe regjistrimet e ekranit në këtë pajisje.",
       "screenshotsPause": "Çaktivizimi është i përkohshëm: riaktivizohet vetë pas 60 minutash.",
       "screenshotsPaused": "Në pauzë: riaktivizohet pas {{minutes}} min. Aktivizoje për ta mbrojtur dritaren që tani.",
-      "screenshotsPlatforms": "Punon në macOS dhe Windows (nuk mbështetet në Linux)."
+      "screenshotsPlatforms": "Punon në macOS dhe Windows (nuk mbështetet në Linux).",
+      "messagesFrom": "Mesazhe nga njerëz të rinj",
+      "messagesFrom_requests": "Më pyet më parë",
+      "messagesFrom_everyone": "Prano të gjithë",
+      "messagesFromHint_requests": "Dikush i ri shkon te kërkesat për mesazhe. Derisa ta pranosh, nuk merr emrin, foton, statusin në linjë apo konfirmimet e leximit të tua.",
+      "messagesFromHint_everyone": "Kushdo që të shkruan merr menjëherë emrin, foton, statusin në linjë dhe konfirmimet e leximit të tua dhe mund të të shtojë në grupe. Kërkesat që presin tashmë mbeten siç janë."
     },
     "devices": {
       "title": "Pajisjet",
@@ -1090,7 +1095,12 @@
       "lowData_always": "Gjithmonë",
       "lowData_mobile": "Me të dhëna celulare",
       "lowData_never": "Asnjëherë",
-      "lowDataHint": "Ul cilësinë e thirrjeve për të kursyer të dhëna. “Me të dhëna celulare” kursen vetëm kur telefoni nuk është në Wi-Fi; kompjuterët atëherë përdorin cilësinë normale. Vlen në të gjitha pajisjet e tua."
+      "lowDataHint": "Ul cilësinë e thirrjeve për të kursyer të dhëna. “Me të dhëna celulare” kursen vetëm kur telefoni nuk është në Wi-Fi; kompjuterët atëherë përdorin cilësinë normale. Vlen në të gjitha pajisjet e tua.",
+      "from": "Kush mund të të telefonojë",
+      "from_everyone": "Të gjithë",
+      "from_accepted": "Vetëm bisedat e pranuara",
+      "fromHint_everyone": "Dikush i ri mund të të telefonojë deri në 3 herë para se ta pranosh bisedën.",
+      "fromHint_accepted": "Bien zile vetëm kontaktet e tua dhe bisedat që ke pranuar. Të tjerëve u thuhet se u duhet leja jote; ti sheh një thirrje të humbur."
     },
     "bots": {
       "title": "Botët",
@@ -1274,7 +1284,7 @@
         "slow": "Lidhja zgjati shumë"
       },
       "includeStats": "Përfshi statistikat teknike të thirrjes",
-      "includeStatsHint": "Vetëm shifra të lidhjes (vonesa, paketa të humbura, kodek). Pa emra, numra telefoni apo adresa IP."
+      "includeStatsHint": "Matje të lidhjes, rruga e thirrjes, lloji i rrjetit, modeli i telefonit ose kompjuterit dhe versioni i sistemit. Serveri shënon vendin dhe operatorin e lidhjes pa e ruajtur adresën. Asgjë për personin me të cilin folët."
     },
     "reactions": "Reagime",
     "moreEmoji": "Më shumë emoji",
@@ -2550,6 +2560,16 @@
     "missedFrom": "Thirrje e humbur nga {{name}}",
     "missedVideoFrom": "Thirrje video e humbur nga {{name}}",
     "missedCall": "Thirrje e humbur"
+  },
+  "dialPad": {
+    "open": "Formo një numër",
+    "close": "Shfaq kontaktet",
+    "placeholder": "Shkruaj numrin me 16 shifra",
+    "count": "{{n}} nga {{total}} shifra",
+    "delete": "Fshi një shifër (mbaje shtypur për të pastruar)",
+    "number": "Numri i formuar",
+    "self": "Ky është numri yt",
+    "blocked": "I bllokuar. Zhbllokoje për të thirrur."
   },
   "mediaSettings": {
     "section": "Media",

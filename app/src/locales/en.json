@@ -867,7 +867,12 @@
       "screenshotsHint": "Hides the app window from screenshots and screen recordings on this device.",
       "screenshotsPause": "Turning it off is temporary: it turns itself back on after 60 minutes.",
       "screenshotsPaused": "Paused: back on in {{minutes}} min. Turn it on to protect the window again now.",
-      "screenshotsPlatforms": "Works on macOS and Windows (not supported on Linux)."
+      "screenshotsPlatforms": "Works on macOS and Windows (not supported on Linux).",
+      "messagesFrom": "Messages from new people",
+      "messagesFrom_requests": "Ask me first",
+      "messagesFrom_everyone": "Accept everyone",
+      "messagesFromHint_requests": "Someone new lands in message requests. Until you accept, they don't get your name, photo, online status or read receipts.",
+      "messagesFromHint_everyone": "Anyone who writes to you gets your name, photo, online status and read receipts at once, and can add you to groups. Requests already waiting stay as they are."
     },
     "devices": {
       "title": "Devices",
@@ -1090,7 +1095,12 @@
       "lowData_always": "Always",
       "lowData_mobile": "On mobile data",
       "lowData_never": "Never",
-      "lowDataHint": "Lowers call quality to save data. “On mobile data” saves only while a phone is not on Wi-Fi; computers then use normal quality. Applies on all your devices."
+      "lowDataHint": "Lowers call quality to save data. “On mobile data” saves only while a phone is not on Wi-Fi; computers then use normal quality. Applies on all your devices.",
+      "from": "Who can call you",
+      "from_everyone": "Everyone",
+      "from_accepted": "Accepted chats only",
+      "fromHint_everyone": "Someone new can call you up to 3 times before you accept their chat.",
+      "fromHint_accepted": "Only your contacts and the chats you accepted ring. Others are told they need your permission; you see a missed call."
     },
     "bots": {
       "title": "Bots",
@@ -1274,7 +1284,7 @@
         "slow": "Slow to connect"
       },
       "includeStats": "Include technical call statistics",
-      "includeStatsHint": "Connection numbers only (delay, lost packets, codec). No names, phone numbers or IP addresses."
+      "includeStatsHint": "Connection measurements, how the call was routed, the network type, your phone or computer model and system version. The server notes the country and operator of the connection without keeping the address. Nothing about who you talked to."
     },
     "reactions": "Reactions",
     "moreEmoji": "More emoji",
@@ -2550,6 +2560,16 @@
     "missedFrom": "Missed call from {{name}}",
     "missedVideoFrom": "Missed video call from {{name}}",
     "missedCall": "Missed call"
+  },
+  "dialPad": {
+    "open": "Dial a number",
+    "close": "Show contacts",
+    "placeholder": "Type the 16-digit number",
+    "count": "{{n}} of {{total}} digits",
+    "delete": "Delete a digit (hold to clear)",
+    "number": "Number dialed",
+    "self": "This is your own number",
+    "blocked": "Blocked. Unblock to call."
   },
   "mediaSettings": {
     "section": "Media",

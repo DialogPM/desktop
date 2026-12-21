@@ -1,4 +1,3 @@
-import { CopyButton } from "@mantine/core";
 import { modals } from "@mantine/modals";
 import { IconAt, IconPlus, IconQrcode } from "@tabler/icons-react";
 import { useEffect, useRef, useState } from "react";
@@ -12,6 +11,7 @@ import { userLink, userLinksAvailable } from "../../lib/userLinkParse";
 import { usernameProblem } from "../../lib/username";
 import { errorText, notifyOk } from "../../store/actions";
 import { useApp } from "../../store/app";
+import { CopyButton } from "../../components/CopyButton";
 
 /** The alias' own link as a QR code (same format as the username link). */
 function AliasQr({ alias }: { alias: string }) {

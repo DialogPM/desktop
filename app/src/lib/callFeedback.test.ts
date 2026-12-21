@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { afterCall, askAfterTrouble, ASK_AFTER_TROUBLE_MS, ASK_EVERY_MS, INITIAL_ASK_STATE, issuesFor, type AskState } from "./callFeedback";
+import { afterCall, askAfterTrouble, ASK_AFTER_TROUBLE_MS, ASK_EVERY_MS, INITIAL_ASK_STATE, issuesFor, statsTicked, type AskState } from "./callFeedback";
 
 const HOUR = 60 * 60 * 1000;
 const T0 = 1_800_000_000_000;
@@ -66,5 +66,21 @@ describe("call feedback: after a failed or dropped call", () => {
     expect(askAfterTrouble(T0, T0 + ASK_AFTER_TROUBLE_MS)).toBe(true);
     // A clock set back does not silence it for good.
     expect(askAfterTrouble(T0 + ASK_AFTER_TROUBLE_MS, T0)).toBe(true);
+  });
+});
+
+describe("call feedback: the statistics box", () => {
+  it("is ticked by default for a low rating and after a call that could not connect or dropped", () => {
+    expect(statsTicked(0, false, null)).toBe(false);
+    expect(statsTicked(0, true, null)).toBe(true);
+    for (const n of [1, 2, 3]) expect(statsTicked(n, false, null)).toBe(true);
+    expect(statsTicked(4, false, null)).toBe(false);
+    expect(statsTicked(5, false, null)).toBe(false);
+    expect(statsTicked(5, true, null)).toBe(true);
+  });
+
+  it("keeps the choice made by hand whatever the stars", () => {
+    expect(statsTicked(2, true, false)).toBe(false);
+    expect(statsTicked(5, false, true)).toBe(true);
   });
 });

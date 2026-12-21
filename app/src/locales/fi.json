@@ -867,7 +867,12 @@
       "screenshotsHint": "Piilottaa sovelluksen ikkunan kuvakaappauksista ja näyttötallenteista tällä laitteella.",
       "screenshotsPause": "Poistaminen käytöstä on tilapäistä: se kytkeytyy takaisin päälle 60 minuutin kuluttua.",
       "screenshotsPaused": "Keskeytetty: päälle taas {{minutes}} min kuluttua. Ota se käyttöön suojataksesi ikkunan heti.",
-      "screenshotsPlatforms": "Toimii macOS:ssä ja Windowsissa (ei tuettu Linuxissa)."
+      "screenshotsPlatforms": "Toimii macOS:ssä ja Windowsissa (ei tuettu Linuxissa).",
+      "messagesFrom": "Viestit uusilta ihmisiltä",
+      "messagesFrom_requests": "Kysy ensin",
+      "messagesFrom_everyone": "Hyväksy kaikki",
+      "messagesFromHint_requests": "Uusi ihminen päätyy viestipyyntöihin. Ennen kuin hyväksyt, hän ei saa nimeäsi, kuvaasi, paikallaolotilaasi eikä lukukuittauksia.",
+      "messagesFromHint_everyone": "Kuka tahansa sinulle kirjoittava saa heti nimesi, kuvasi, paikallaolotilasi ja lukukuittaukset ja voi lisätä sinut ryhmiin. Jo odottavat pyynnöt pysyvät ennallaan."
     },
     "devices": {
       "title": "Laitteet",
@@ -1090,7 +1095,12 @@
       "lowData_always": "Aina",
       "lowData_mobile": "Mobiilidatalla",
       "lowData_never": "Ei koskaan",
-      "lowDataHint": "Laskee puhelun laatua datan säästämiseksi. ”Mobiilidatalla” säästää vain, kun puhelin ei ole Wi-Fi-verkossa; tietokoneet käyttävät silloin normaalia laatua. Koskee kaikkia laitteitasi."
+      "lowDataHint": "Laskee puhelun laatua datan säästämiseksi. ”Mobiilidatalla” säästää vain, kun puhelin ei ole Wi-Fi-verkossa; tietokoneet käyttävät silloin normaalia laatua. Koskee kaikkia laitteitasi.",
+      "from": "Kuka voi soittaa sinulle",
+      "from_everyone": "Kaikki",
+      "from_accepted": "Vain hyväksytyt keskustelut",
+      "fromHint_everyone": "Uusi ihminen voi soittaa sinulle enintään 3 kertaa ennen kuin hyväksyt hänen keskustelunsa.",
+      "fromHint_accepted": "Vain yhteystietosi ja hyväksymäsi keskustelut soivat. Muille kerrotaan, että he tarvitsevat lupasi; sinä näet vastaamattoman puhelun."
     },
     "bots": {
       "title": "Botit",
@@ -1274,7 +1284,7 @@
         "slow": "Yhdistäminen kesti kauan"
       },
       "includeStats": "Liitä puhelun tekniset tilastot",
-      "includeStatsHint": "Vain yhteyden lukuja (viive, kadonneet paketit, koodekki). Ei nimiä, puhelinnumeroita eikä IP-osoitteita."
+      "includeStatsHint": "Yhteyden mittaukset, puhelun reitti, verkon tyyppi, puhelimen tai tietokoneen malli ja järjestelmän versio. Palvelin kirjaa yhteyden maan ja operaattorin säilyttämättä osoitetta. Ei mitään siitä, kenen kanssa puhuit."
     },
     "reactions": "Reaktiot",
     "moreEmoji": "Lisää emojeja",
@@ -2550,6 +2560,16 @@
     "missedFrom": "Vastaamaton puhelu: {{name}}",
     "missedVideoFrom": "Vastaamaton videopuhelu: {{name}}",
     "missedCall": "Vastaamaton puhelu"
+  },
+  "dialPad": {
+    "open": "Valitse numero",
+    "close": "Näytä yhteystiedot",
+    "placeholder": "Kirjoita 16-numeroinen numero",
+    "count": "{{n}}/{{total}} numeroa",
+    "delete": "Poista numero (pidä painettuna tyhjentääksesi)",
+    "number": "Valittu numero",
+    "self": "Tämä on oma numerosi",
+    "blocked": "Estetty. Poista esto soittaaksesi."
   },
   "mediaSettings": {
     "section": "Media",

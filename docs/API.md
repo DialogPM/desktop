@@ -40,6 +40,7 @@ Conventions
   "max_attachment_bytes": 104857600,
   "max_devices": 6,
   "calls_relay_strangers": false,
+  "defaults": {"call_show_caller": true, "call_system_history": true},
   "kt_public_key": "base64 (32-byte Ed25519 key)",
   "client_versions": {
     "desktop": {"latest": "0.1.2", "min": "0.1.0"},
@@ -62,6 +63,17 @@ send every call with someone who is not in the user's contacts through the TURN 
 does not learn the user's IP address; it costs the relay's bandwidth. When `false` or absent
 (an older server) such calls connect like any other. The user's own "relay only" setting is
 separate and always applies. Apps read the value each time they connect.
+
+`defaults` (server-rs) holds the defaults of per-device settings of the apps, chosen by the
+operator in the admin settings; an app follows a default until its user changes that setting on
+the device, and reads them each time it connects. Always present, with every key:
+
+- `call_show_caller`: the phone's call screen and call notifications show who is calling (when
+  `false`, only the app's name). Default `true`.
+- `call_system_history`: calls appear in the phone's own call history, from where they can be
+  called back. Default `true`.
+
+An app talking to an older server without `defaults` treats every key as `true`.
 
 `sfu_enabled` (server-rs; not shown above, absent means `false`): large group calls go through
 the media server (§ calls, docs/SFU.md). `true` only when a media server is configured
@@ -1205,6 +1217,25 @@ the call does not ring: it is recorded as missed and the caller gets `hangup` wi
 `need_permission`. Answering a call accepts the conversation, as calling back does. More than
 three new calls a minute from such a caller are dropped without a trace.
 
+Two settings of the receiving app change this, both client-side (the server is not involved)
+and the same on all of the account's devices (vault settings record):
+
+- "Calls from" (core `get_call_settings` / `set_call_settings`, field `calls_from`):
+  `everyone` (default) is the rule above. With `accepted` only people whose direct chat is
+  accepted (contacts, chats we started, wrote in or accepted) ring; every other one-to-one call
+  is handled like a stranger's fourth: a missed call in their chat and `hangup` with reason
+  `need_permission` to the caller. The flood limit stays. Group calls are not affected (they
+  ring in groups the user accepted). It wins over a device's open line (below).
+- "Messages from new people" (core `set_privacy`, field `messages_from`): `requests`
+  (default) makes a direct chat a stranger starts a message request. With `everyone` the
+  first message of a new person accepts the chat at once, exactly as the user's "Accept"
+  would: they get delivery and read receipts, the profile key (name, photo, presence, sealed
+  sending), attachments download, and their later group invitations are accepted like those
+  of any accepted chat. Requests already waiting when it is turned on stay requests; a chat
+  opened by a call alone is accepted when the caller writes. Blocked accounts stay blocked and
+  group invitations keep their own rule. Records from older apps carry neither field: the
+  defaults.
+
 `GET /v1/calls/ice` (auth) → `{ "ice_servers": [RTCIceServer...], "ttl": 43200 }`. TURN
 entries carry short-lived coturn REST credentials (see server/README.md). Empty when the
 server has no TURN/STUN configured. A `turn:` URL configured without a transport is returned
@@ -1229,9 +1260,10 @@ in four such calls and once a day). `issues` (optional) are what went wrong, eac
 (it took long to connect); an unknown one is refused (400). `version` (optional) is the
 app's version; anything that is not a plain version number is left out. The server adds the
 rating to the day's totals (table `daily_stats`: by audio or video, by the system of the
-device that sent it, by version, by stars, and the issues ticked) and keeps nothing else:
-not the account, not the call, not who was in it. The request is authenticated only so
-that the totals cannot be filled from outside; 12 ratings an hour per device.
+device that sent it, by version, by stars, and the issues ticked); a rating of 3 stars or
+less that came with `stats` is also kept as a report (below). Neither keeps the account, the
+call or who was in it. The request is authenticated only so that the totals and reports
+cannot be filled from outside; 12 ratings an hour per device.
 After a call that could not connect or dropped, the apps ask at most once a day as well.
 
 `stats` (optional; only when the person ticked "Include technical call statistics") is a flat
@@ -1241,6 +1273,37 @@ object measured by the app: `v` (1), `duration_s`, `rtt_p50` / `rtt_p90` (ms), `
 h265, av1), `end` (local, remote, dropped, failed), `samples`. Unknown fields, values out of
 range and unknown names are refused (400). Only ranges are counted, with the kind of call and
 the stars (`cs:<a|v><stars>:<what>:<range>` in `daily_stats`, see server-rs/src/metrics.rs).
+
+With `"v": 2` these optional fields, about how the connection was made, are accepted too (with
+`v` absent or 1 they are refused):
+
+| field | value |
+|---|---|
+| `role` | `caller` or `callee` |
+| `setup_ms` | 0..600000: from the start of the call on this side (call placed / answer tapped) to media connected; absent if it never connected |
+| `ring_ms` | 0..600000: caller only (refused with `role` `callee`): call placed to the peer's answer |
+| `ice_ms` | 0..600000: answer to connection established |
+| `reconnects` | 0..1000: times the connection was lost and came back |
+| `path` | `direct` or `relay` |
+| `relay_proto` | `udp`, `tcp` or `tls`; only with `path` `relay` (refused otherwise) |
+| `local_cand`, `remote_cand` | `host`, `srflx`, `prflx` or `relay` |
+| `net` | `wifi`, `cellular`, `ethernet`, `other` or `none` |
+| `net_changed` | bool: the network changed during the call |
+| `device` | 1..64 characters, only letters, digits, space and `-_.,()/+` (the device model, `Pixel 8`) |
+| `os` | 1..32 characters, the same characters (`Android 14`, `macOS 15.2`) |
+
+Anything else in them is refused (400). They are not counted in the totals.
+
+**Reports of bad calls.** A rating of 3 stars or less that came with `stats` is also kept as
+one report, for the operator to see what went wrong (`GET /v1/admin/calls/reports`,
+docs/ADMIN-API.md): the hour (never a finer time), the system and app version, audio or
+video, the stars, the issues, the statistics as the server checked them (rewritten from the
+checked fields, never the body as sent), and the country and network operator (AS number
+and name) that the server derives from the address of the request with local databases, if
+it has them (`CHATAPP_GEOIP_DB`, `CHATAPP_GEOIP_ASN_DB`). The address itself is never
+stored or logged; neither is the account, the device, the call or the peer. Reports are kept
+90 days, at most the newest 5000. A rating of 4 or 5 stars, or one without `stats`, leaves
+no report.
 
 Client commands (core): `call_signal`, `record_call` (call history entry in the
 conversation, system event `call` with value `{"status", "duration_ms"}`, plus `"dropped": true`
@@ -1259,6 +1322,16 @@ its `call_signal` event, with `"auto_answer_video"` (false: answer with the micr
 both are false on every other signal. Such an offer is not silenced by do not disturb, a
 notification profile or a muted chat. Group calls never answer by themselves. Nothing of this
 reaches the server or the caller.
+
+Open line (core, this device only; crates/chat-core/src/engine/open_line.rs): commands
+`get_open_line` and `set_open_line` (`{ "password", "enabled" }`, the password always
+required), event `open_line_changed`, all with the payload `{ "enabled" }`. Off by default;
+the apps have no switch for it (the desktop app does not even expose the commands), the agent
+library (crates/dialog-agent) turns it on. While it is on, one-to-one calls from accounts
+whose conversation is not accepted ring every time instead of only the first three, and no
+`need_permission` goes back; nothing is accepted by it. Blocked accounts, calls turned off,
+`calls_from: "accepted"` (which wins) and the limit of three new calls a minute per such
+caller still apply. Never in the vault nor in backups.
 
 ### Direct file transfers (client side, informative)
 

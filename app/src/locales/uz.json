@@ -867,7 +867,12 @@
       "screenshotsHint": "Bu qurilmada ilova oynasini skrinshotlar va ekran yozuvlaridan yashiradi.",
       "screenshotsPause": "Oʻchirish vaqtinchalik: 60 daqiqadan keyin oʻzi qayta yoqiladi.",
       "screenshotsPaused": "Toʻxtatilgan: {{minutes}} daqiqadan keyin qayta yoqiladi. Oynani hoziroq himoya qilish uchun yoqing.",
-      "screenshotsPlatforms": "macOS va Windows da ishlaydi (Linux da qoʻllab-quvvatlanmaydi)."
+      "screenshotsPlatforms": "macOS va Windows da ishlaydi (Linux da qoʻllab-quvvatlanmaydi).",
+      "messagesFrom": "Yangi odamlardan xabarlar",
+      "messagesFrom_requests": "Avval mendan so‘ra",
+      "messagesFrom_everyone": "Hammani qabul qilish",
+      "messagesFromHint_requests": "Yangi odam xabar so‘rovlariga tushadi. Siz qabul qilmaguningizcha, u ismingiz, rasmingiz, onlayn holatingiz va o‘qilganlik belgilarini olmaydi.",
+      "messagesFromHint_everyone": "Sizga yozgan har kim darhol ismingiz, rasmingiz, onlayn holatingiz va o‘qilganlik belgilarini oladi hamda sizni guruhlarga qo‘sha oladi. Allaqachon kutayotgan so‘rovlar o‘zgarmaydi."
     },
     "devices": {
       "title": "Qurilmalar",
@@ -1090,7 +1095,12 @@
       "lowData_always": "Doim",
       "lowData_mobile": "Mobil internetda",
       "lowData_never": "Hech qachon",
-      "lowDataHint": "Trafikni tejash uchun qo‘ng‘iroq sifatini pasaytiradi. “Mobil internetda” faqat telefon Wi-Fi’da bo‘lmaganda tejaydi; bunda kompyuterlar oddiy sifatdan foydalanadi. Barcha qurilmalaringizda amal qiladi."
+      "lowDataHint": "Trafikni tejash uchun qo‘ng‘iroq sifatini pasaytiradi. “Mobil internetda” faqat telefon Wi-Fi’da bo‘lmaganda tejaydi; bunda kompyuterlar oddiy sifatdan foydalanadi. Barcha qurilmalaringizda amal qiladi.",
+      "from": "Sizga kim qo‘ng‘iroq qila oladi",
+      "from_everyone": "Hamma",
+      "from_accepted": "Faqat qabul qilingan chatlar",
+      "fromHint_everyone": "Yangi odam siz uning chatini qabul qilguningizcha ko‘pi bilan 3 marta qo‘ng‘iroq qila oladi.",
+      "fromHint_accepted": "Faqat kontaktlaringiz va qabul qilgan chatlaringiz jiringlaydi. Boshqalarga ruxsatingiz kerakligi aytiladi; siz javobsiz qo‘ng‘iroqni ko‘rasiz."
     },
     "bots": {
       "title": "Botlar",
@@ -1274,7 +1284,7 @@
         "slow": "Sekin ulandi"
       },
       "includeStats": "Qo'ng'iroqning texnik statistikasini qo'shish",
-      "includeStatsHint": "Faqat ulanish ko'rsatkichlari (kechikish, yo'qolgan paketlar, kodek). Ism, telefon raqami yoki IP manzil yo'q."
+      "includeStatsHint": "Ulanish o‘lchovlari, qo‘ng‘iroq qaysi yo‘ldan o‘tgani, tarmoq turi, telefon yoki kompyuter modeli va tizim versiyasi. Server manzilni saqlamasdan ulanishning mamlakati va operatorini qayd etadi. Kim bilan gaplashganingiz haqida hech narsa yo‘q."
     },
     "reactions": "Reaksiyalar",
     "moreEmoji": "Ko‘proq emoji",
@@ -2550,6 +2560,16 @@
     "missedFrom": "{{name}} dan javobsiz qo‘ng‘iroq",
     "missedVideoFrom": "{{name}} dan javobsiz video qo‘ng‘iroq",
     "missedCall": "Javobsiz qo‘ng‘iroq"
+  },
+  "dialPad": {
+    "open": "Raqam terish",
+    "close": "Kontaktlarni ko‘rsatish",
+    "placeholder": "16 xonali raqamni kiriting",
+    "count": "{{total}} tadan {{n}} ta raqam",
+    "delete": "Raqamni o‘chirish (hammasini tozalash uchun bosib turing)",
+    "number": "Terilgan raqam",
+    "self": "Bu sizning o‘z raqamingiz",
+    "blocked": "Bloklangan. Qo‘ng‘iroq qilish uchun blokdan chiqaring."
   },
   "mediaSettings": {
     "section": "Media",

@@ -867,7 +867,12 @@
       "screenshotsHint": "Oculta a janela do app em capturas e gravações de tela neste dispositivo.",
       "screenshotsPause": "A desativação é temporária: ela volta a ser ativada sozinha após 60 minutos.",
       "screenshotsPaused": "Pausado: volta em {{minutes}} min. Ative para proteger a janela novamente agora.",
-      "screenshotsPlatforms": "Funciona no macOS e no Windows (não disponível no Linux)."
+      "screenshotsPlatforms": "Funciona no macOS e no Windows (não disponível no Linux).",
+      "messagesFrom": "Mensagens de pessoas novas",
+      "messagesFrom_requests": "Perguntar primeiro",
+      "messagesFrom_everyone": "Aceitar todos",
+      "messagesFromHint_requests": "Alguém novo vai para os pedidos de mensagem. Até você aceitar, não recebe seu nome, sua foto, seu status online nem as confirmações de leitura.",
+      "messagesFromHint_everyone": "Quem escrever para você recebe na hora seu nome, sua foto, seu status online e as confirmações de leitura, e pode adicionar você a grupos. Os pedidos que já estão esperando continuam como estão."
     },
     "devices": {
       "title": "Dispositivos",
@@ -1090,7 +1095,12 @@
       "lowData_always": "Sempre",
       "lowData_mobile": "Com dados móveis",
       "lowData_never": "Nunca",
-      "lowDataHint": "Reduz a qualidade das chamadas para poupar dados. «Com dados móveis» poupa apenas enquanto o telefone não está em Wi-Fi; os computadores usam então a qualidade normal. Aplica-se em todos os seus dispositivos."
+      "lowDataHint": "Reduz a qualidade das chamadas para poupar dados. «Com dados móveis» poupa apenas enquanto o telefone não está em Wi-Fi; os computadores usam então a qualidade normal. Aplica-se em todos os seus dispositivos.",
+      "from": "Quem pode ligar para você",
+      "from_everyone": "Todos",
+      "from_accepted": "Só conversas aceitas",
+      "fromHint_everyone": "Alguém novo pode ligar para você até 3 vezes antes de você aceitar a conversa.",
+      "fromHint_accepted": "Só tocam seus contatos e as conversas que você aceitou. Os outros ficam sabendo que precisam da sua permissão; você vê uma chamada perdida."
     },
     "bots": {
       "title": "Bots",
@@ -1274,7 +1284,7 @@
         "slow": "Demorou a ligar"
       },
       "includeStats": "Incluir estatísticas técnicas da chamada",
-      "includeStatsHint": "Apenas dados da ligação (atraso, pacotes perdidos, codec). Sem nomes, números de telefone ou endereços IP."
+      "includeStatsHint": "Medições da ligação, o caminho da chamada, o tipo de rede, o modelo do telemóvel ou computador e a versão do sistema. O servidor regista o país e o operador da ligação sem guardar o endereço. Nada sobre com quem falou."
     },
     "reactions": "Reações",
     "moreEmoji": "Mais emojis",
@@ -2550,6 +2560,16 @@
     "missedFrom": "Chamada perdida de {{name}}",
     "missedVideoFrom": "Videochamada perdida de {{name}}",
     "missedCall": "Chamada perdida"
+  },
+  "dialPad": {
+    "open": "Marcar um número",
+    "close": "Mostrar contactos",
+    "placeholder": "Digite o número de 16 dígitos",
+    "count": "{{n}} de {{total}} dígitos",
+    "delete": "Apagar um dígito (mantenha premido para apagar tudo)",
+    "number": "Número marcado",
+    "self": "Este é o seu próprio número",
+    "blocked": "Bloqueado. Desbloqueie para ligar."
   },
   "mediaSettings": {
     "section": "Mídia",

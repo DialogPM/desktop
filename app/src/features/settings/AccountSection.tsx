@@ -1,4 +1,4 @@
-import { CopyButton, Loader } from "@mantine/core";
+import { Loader } from "@mantine/core";
 import { modals } from "@mantine/modals";
 import { IconPhone } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
@@ -20,6 +20,7 @@ import { openMyQr } from "../chats/MyQrModal";
 import { TwoStepCard } from "./TwoStepCard";
 import { AliasesCard } from "./AliasesCard";
 import { UsernameCard } from "./UsernameCard";
+import { CopyButton } from "../../components/CopyButton";
 
 export function AccountSection() {
   const { t } = useTranslation();

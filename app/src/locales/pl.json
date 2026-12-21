@@ -889,7 +889,12 @@
       "screenshotsHint": "Ukrywa okno aplikacji na zrzutach ekranu i nagraniach ekranu na tym urządzeniu.",
       "screenshotsPause": "Wyłączenie jest tymczasowe: opcja włączy się ponownie po 60 minutach.",
       "screenshotsPaused": "Wstrzymano: ponowne włączenie za {{minutes}} min. Włącz, aby od razu znowu chronić okno.",
-      "screenshotsPlatforms": "Działa w macOS i Windows (nieobsługiwane w Linuksie)."
+      "screenshotsPlatforms": "Działa w macOS i Windows (nieobsługiwane w Linuksie).",
+      "messagesFrom": "Wiadomości od nowych osób",
+      "messagesFrom_requests": "Najpierw zapytaj",
+      "messagesFrom_everyone": "Akceptuj wszystkich",
+      "messagesFromHint_requests": "Nowa osoba trafia do próśb o wiadomość. Dopóki nie zaakceptujesz, nie dostaje Twojego imienia, zdjęcia, statusu online ani potwierdzeń odczytu.",
+      "messagesFromHint_everyone": "Każdy, kto do Ciebie napisze, od razu dostaje Twoje imię, zdjęcie, status online i potwierdzenia odczytu oraz może dodać Cię do grup. Prośby, które już czekają, pozostają bez zmian."
     },
     "devices": {
       "title": "Urządzenia",
@@ -1120,7 +1125,12 @@
       "lowData_always": "Zawsze",
       "lowData_mobile": "Na danych komórkowych",
       "lowData_never": "Nigdy",
-      "lowDataHint": "Obniża jakość połączeń, aby oszczędzać dane. „Na danych komórkowych” oszczędza tylko, gdy telefon nie jest w sieci Wi-Fi; komputery używają wtedy normalnej jakości. Dotyczy wszystkich Twoich urządzeń."
+      "lowDataHint": "Obniża jakość połączeń, aby oszczędzać dane. „Na danych komórkowych” oszczędza tylko, gdy telefon nie jest w sieci Wi-Fi; komputery używają wtedy normalnej jakości. Dotyczy wszystkich Twoich urządzeń.",
+      "from": "Kto może do Ciebie dzwonić",
+      "from_everyone": "Wszyscy",
+      "from_accepted": "Tylko zaakceptowane czaty",
+      "fromHint_everyone": "Nowa osoba może zadzwonić do Ciebie maksymalnie 3 razy, zanim zaakceptujesz jej czat.",
+      "fromHint_accepted": "Dzwonią tylko Twoje kontakty i zaakceptowane czaty. Inni dowiadują się, że potrzebują Twojej zgody; Ty widzisz nieodebrane połączenie."
     },
     "bots": {
       "title": "Boty",
@@ -1304,7 +1314,7 @@
         "slow": "Długo się łączyło"
       },
       "includeStats": "Dołącz statystyki techniczne połączenia",
-      "includeStatsHint": "Tylko dane o połączeniu (opóźnienie, utracone pakiety, kodek). Bez imion, numerów telefonów i adresów IP."
+      "includeStatsHint": "Pomiary połączenia, droga rozmowy, rodzaj sieci, model telefonu lub komputera i wersja systemu. Serwer zapisuje kraj i operatora połączenia, nie zachowując adresu. Nic o tym, z kim rozmawiałeś."
     },
     "reactions": "Reakcje",
     "moreEmoji": "Więcej emoji",
@@ -2608,6 +2618,16 @@
     "missedFrom": "Nieodebrane połączenie od {{name}}",
     "missedVideoFrom": "Nieodebrane połączenie wideo od {{name}}",
     "missedCall": "Nieodebrane połączenie"
+  },
+  "dialPad": {
+    "open": "Wybierz numer",
+    "close": "Pokaż kontakty",
+    "placeholder": "Wpisz 16-cyfrowy numer",
+    "count": "{{n}} z {{total}} cyfr",
+    "delete": "Usuń cyfrę (przytrzymaj, aby wyczyścić)",
+    "number": "Wybrany numer",
+    "self": "To Twój własny numer",
+    "blocked": "Zablokowano. Odblokuj, aby zadzwonić."
   },
   "mediaSettings": {
     "section": "Multimedia",

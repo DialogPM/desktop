@@ -867,7 +867,12 @@
       "screenshotsHint": "Masque la fenêtre de l'application dans les captures et enregistrements d'écran sur cet appareil.",
       "screenshotsPause": "La désactivation est temporaire : l'option se réactive d'elle-même après 60 minutes.",
       "screenshotsPaused": "En pause : réactivation dans {{minutes}} min. Activez-la pour protéger de nouveau la fenêtre dès maintenant.",
-      "screenshotsPlatforms": "Fonctionne sous macOS et Windows (non pris en charge sous Linux)."
+      "screenshotsPlatforms": "Fonctionne sous macOS et Windows (non pris en charge sous Linux).",
+      "messagesFrom": "Messages de nouvelles personnes",
+      "messagesFrom_requests": "Me demander d'abord",
+      "messagesFrom_everyone": "Accepter tout le monde",
+      "messagesFromHint_requests": "Une nouvelle personne arrive dans les demandes de messages. Tant que vous n'acceptez pas, elle ne reçoit ni votre nom, ni votre photo, ni votre statut en ligne, ni les confirmations de lecture.",
+      "messagesFromHint_everyone": "Toute personne qui vous écrit reçoit aussitôt votre nom, votre photo, votre statut en ligne et les confirmations de lecture, et peut vous ajouter à des groupes. Les demandes déjà en attente restent telles quelles."
     },
     "devices": {
       "title": "Appareils",
@@ -1090,7 +1095,12 @@
       "lowData_always": "Toujours",
       "lowData_mobile": "Sur données mobiles",
       "lowData_never": "Jamais",
-      "lowDataHint": "Réduit la qualité des appels pour économiser des données. « Sur données mobiles » n’économise que lorsqu’un téléphone n’est pas en Wi-Fi ; les ordinateurs utilisent alors la qualité normale. S’applique sur tous vos appareils."
+      "lowDataHint": "Réduit la qualité des appels pour économiser des données. « Sur données mobiles » n’économise que lorsqu’un téléphone n’est pas en Wi-Fi ; les ordinateurs utilisent alors la qualité normale. S’applique sur tous vos appareils.",
+      "from": "Qui peut vous appeler",
+      "from_everyone": "Tout le monde",
+      "from_accepted": "Discussions acceptées uniquement",
+      "fromHint_everyone": "Une nouvelle personne peut vous appeler jusqu'à 3 fois avant que vous acceptiez sa discussion.",
+      "fromHint_accepted": "Seuls vos contacts et les discussions que vous avez acceptées sonnent. Les autres apprennent qu'il leur faut votre permission ; vous voyez un appel manqué."
     },
     "bots": {
       "title": "Bots",
@@ -1274,7 +1284,7 @@
         "slow": "La connexion a été longue"
       },
       "includeStats": "Inclure les statistiques techniques de l'appel",
-      "includeStatsHint": "Uniquement des mesures de connexion (délai, paquets perdus, codec). Aucun nom, numéro de téléphone ni adresse IP."
+      "includeStatsHint": "Mesures de la connexion, le chemin de l'appel, le type de réseau, le modèle du téléphone ou de l'ordinateur et la version du système. Le serveur note le pays et l'opérateur de la connexion sans garder l'adresse. Rien sur la personne avec qui vous avez parlé."
     },
     "reactions": "Réactions",
     "moreEmoji": "Plus d'emoji",
@@ -2550,6 +2560,16 @@
     "missedFrom": "Appel manqué de {{name}}",
     "missedVideoFrom": "Appel vidéo manqué de {{name}}",
     "missedCall": "Appel manqué"
+  },
+  "dialPad": {
+    "open": "Composer un numéro",
+    "close": "Afficher les contacts",
+    "placeholder": "Saisissez le numéro à 16 chiffres",
+    "count": "{{n}} chiffres sur {{total}}",
+    "delete": "Effacer un chiffre (maintenir pour tout effacer)",
+    "number": "Numéro composé",
+    "self": "C’est votre propre numéro",
+    "blocked": "Bloqué. Débloquez pour appeler."
   },
   "mediaSettings": {
     "section": "Médias",

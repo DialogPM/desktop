@@ -867,7 +867,12 @@
       "screenshotsHint": "Elrejti az app ablakát a képernyőképekről és képernyőfelvételekről ezen az eszközön.",
       "screenshotsPause": "A kikapcsolás ideiglenes: 60 perc múlva magától visszakapcsol.",
       "screenshotsPaused": "Szüneteltetve: {{minutes}} perc múlva újra bekapcsol. Kapcsold be, ha most rögtön újra védeni szeretnéd az ablakot.",
-      "screenshotsPlatforms": "macOS-en és Windowson működik (Linuxon nem támogatott)."
+      "screenshotsPlatforms": "macOS-en és Windowson működik (Linuxon nem támogatott).",
+      "messagesFrom": "Üzenetek új emberektől",
+      "messagesFrom_requests": "Előbb kérdezz meg",
+      "messagesFrom_everyone": "Mindenki elfogadása",
+      "messagesFromHint_requests": "Egy új ember az üzenetkérések közé kerül. Amíg el nem fogadod, nem kapja meg a neved, a fotód, az online állapotod és az olvasási visszaigazolásokat.",
+      "messagesFromHint_everyone": "Bárki, aki ír neked, azonnal megkapja a neved, a fotód, az online állapotod és az olvasási visszaigazolásokat, és hozzáadhat csoportokhoz. A már várakozó kérések maradnak, ahogy vannak."
     },
     "devices": {
       "title": "Eszközök",
@@ -1090,7 +1095,12 @@
       "lowData_always": "Mindig",
       "lowData_mobile": "Mobilneten",
       "lowData_never": "Soha",
-      "lowDataHint": "Az adatforgalom csökkentéséhez rontja a hívásminőséget. A „Mobilneten” csak akkor takarékoskodik, ha a telefon nincs Wi-Fi-n; a számítógépek ilyenkor normál minőséget használnak. Minden eszközödre vonatkozik."
+      "lowDataHint": "Az adatforgalom csökkentéséhez rontja a hívásminőséget. A „Mobilneten” csak akkor takarékoskodik, ha a telefon nincs Wi-Fi-n; a számítógépek ilyenkor normál minőséget használnak. Minden eszközödre vonatkozik.",
+      "from": "Ki hívhat téged",
+      "from_everyone": "Mindenki",
+      "from_accepted": "Csak elfogadott csevegések",
+      "fromHint_everyone": "Egy új ember legfeljebb 3-szor hívhat, mielőtt elfogadod a csevegését.",
+      "fromHint_accepted": "Csak a névjegyeid és az általad elfogadott csevegések csörögnek. A többiek megtudják, hogy az engedélyedre van szükségük; te nem fogadott hívást látsz."
     },
     "bots": {
       "title": "Botok",
@@ -1274,7 +1284,7 @@
         "slow": "Lassú kapcsolódás"
       },
       "includeStats": "A hívás technikai statisztikáinak csatolása",
-      "includeStatsHint": "Csak a kapcsolat adatai (késleltetés, elveszett csomagok, kodek). Nevek, telefonszámok és IP-címek nélkül."
+      "includeStatsHint": "A kapcsolat mérései, a hívás útvonala, a hálózat típusa, a telefon vagy számítógép modellje és a rendszer verziója. A szerver feljegyzi a kapcsolat országát és szolgáltatóját, a címet nem tárolja. Semmi arról, kivel beszéltél."
     },
     "reactions": "Reakciók",
     "moreEmoji": "További emojik",
@@ -2550,6 +2560,16 @@
     "missedFrom": "Nem fogadott hívás: {{name}}",
     "missedVideoFrom": "Nem fogadott videóhívás: {{name}}",
     "missedCall": "Nem fogadott hívás"
+  },
+  "dialPad": {
+    "open": "Szám tárcsázása",
+    "close": "Névjegyek mutatása",
+    "placeholder": "Írd be a 16 jegyű számot",
+    "count": "{{n}}/{{total}} számjegy",
+    "delete": "Számjegy törlése (nyomva tartva mindet törli)",
+    "number": "Tárcsázott szám",
+    "self": "Ez a saját számod",
+    "blocked": "Letiltva. A híváshoz oldd fel a tiltást."
   },
   "mediaSettings": {
     "section": "Média",

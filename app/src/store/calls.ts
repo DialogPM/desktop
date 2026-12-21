@@ -44,7 +44,7 @@ import { blockedByCallSettings, lowData, relayCandidate, relayOnly, relayStrange
 import { autoAnswerBringForward, autoAnswerWindow, showNotification } from "../lib/platform";
 import { playAutoAnswered, startRingback, startRingtone } from "../lib/sounds";
 import { audioSenders, CallVoiceFx, useCallAudioPrefs, type VoiceEffect } from "../lib/voiceFx";
-import { CallDiagnostics, type CallEnd } from "../lib/callStats";
+import { CallDiagnostics, networkKind, thisComputer, type CallDevice, type CallEnd, type CallRole } from "../lib/callStats";
 import { AudioBitrate, onCellular, peerBitrateCap, prioritizeAudio, QualityMeter, tuned, VIDEO_MIN_BITRATE, videoBudget, type Quality, type SenderCaps } from "../lib/callAudio";
 import { preferVideoCodecs, VideoAdapter } from "../lib/callVideo";
 import { applySpeaker, onDeviceChange, openDevice, refreshDevices, replaceDeviceTrack, speakerAfterChange, trackDeviceGone, useDevicePrefs, watchDevices, withDevice, type MediaDeviceEntry } from "../lib/mediaDevices";
@@ -194,6 +194,8 @@ interface Session {
   meter: QualityMeter;
   /** The call's statistics (lib/callStats.ts), in memory only. */
   diag: CallDiagnostics;
+  /** The kind of computer and its system for the statistics (asked when the call starts). */
+  device: CallDevice | null;
   /** The voice's bitrate, lowered while the connection is weak. */
   audioRate: AudioBitrate;
   /** The connection in use goes through the TURN relay (from the stats). */
@@ -253,6 +255,7 @@ function newSession(callId: string): Session {
     qualityTimer: 0,
     meter: new QualityMeter(),
     diag: new CallDiagnostics(),
+    device: null,
     audioRate: new AudioBitrate(),
     relayed: false,
     lowBitrate: 0,
@@ -416,15 +419,18 @@ function createPeerConnection(servers: RTCIceServer[], stream: MediaStream): RTC
       const call = useCall.getState().call;
       if (call && call.phase !== "active") set({ phase: "active", connectedAt: call.connectedAt ?? Date.now() });
       if (call?.reconnecting) set({ reconnecting: false });
+      s.diag.connected(Date.now());
       void prioritizeAudio(pc, capsOf(s), { step: s.video.step });
       if (!s.qualityTimer) s.qualityTimer = window.setInterval(() => void checkQuality(s), QUALITY_EVERY_MS);
     } else if (state === "disconnected") {
+      s.diag.disconnected();
       connectionLost(s);
       if (useCall.getState().call?.phase === "active") set({ reconnecting: true });
       window.clearTimeout(s.restartTimer);
       s.restartTimer = window.setTimeout(() => void restartIce(s), RESTART_DELAY_MS);
     } else if (state === "failed") {
       // One more chance (ICE restart) before the call is given up.
+      s.diag.disconnected();
       connectionLost(s);
       if (useCall.getState().call?.phase === "active") set({ reconnecting: true });
       window.clearTimeout(s.restartTimer);
@@ -453,6 +459,7 @@ async function checkQuality(s: Session) {
   let q: Quality;
   try {
     q = await s.meter.sample(pc, s.diag);
+    s.diag.network(networkKind());
   } catch {
     return;
   }
@@ -616,6 +623,16 @@ export function sendCallReaction(emoji: string) {
   void signal("react", { emoji });
 }
 
+/** For the call's statistics: this side's role and start, the network and the kind of computer
+ *  as the call starts (a call that never connects has them too). */
+function noteSetup(s: Session, role: CallRole) {
+  s.diag.started(role, Date.now());
+  s.diag.network(networkKind());
+  void thisComputer().then((d) => {
+    s.device = d;
+  });
+}
+
 /** Ends the current call, records it in the conversation and optionally tells the peer.
  *  `lost`: the connection went down and did not come back (ours or the peer's grace ran out):
  *  "Call dropped" once it was connected, "could not connect" before. */
@@ -629,7 +646,7 @@ async function endCall(status: CallRecordStatus, notifyPeer: boolean, reason?: s
   const dropped = lost && call.connectedAt !== null;
   const end: CallEnd = lost ? (dropped ? "dropped" : "failed") : status === "failed" ? "failed" : notifyPeer ? "local" : "remote";
   // Statistics only of a call that got as far as connecting (the others have no readings).
-  const stats = call.connectedAt !== null || lost ? s.diag.summary(duration, end, s.video) : null;
+  const stats = call.connectedAt !== null || lost ? s.diag.summary(duration, end, s.video, s.device ?? undefined) : null;
   cleanup();
   // Every connected call ends here, whoever hung up: the one place that may ask how it was.
   // A call that goes on as a group call (a person was added) is not over for the user.
@@ -712,6 +729,7 @@ export async function startCall(conversationId: string, opts: { video?: boolean 
       connectedAt: null,
     },
   });
+  noteSetup(s, "caller");
   const stream = await localMedia(video);
   if (session !== s) {
     stream?.getTracks().forEach((t) => t.stop());
@@ -746,6 +764,7 @@ export async function acceptCall() {
   const call = useCall.getState().call;
   const s = session;
   if (!call || !s || call.phase !== "incoming" || !s.offerSdp) return;
+  noteSetup(s, "callee");
   stopSound();
   window.clearTimeout(s.ringTimer);
   set({ phase: "connecting" });
@@ -776,6 +795,7 @@ export async function acceptCall() {
   await pc.setLocalDescription(answer);
   if (session !== s) return;
   await signal("answer", { sdp: answer.sdp, caps: CALL_CAPS });
+  s.diag.answered(Date.now());
   if (call.video && !hasCamera(stream)) void signal("media", { camera: false });
   // Our other devices stop ringing.
   void signal("hangup", { reason: "answered_elsewhere" }, { toOwnDevices: true });
@@ -1430,6 +1450,7 @@ export async function handleCallSignal(ev: CallSignalEvent) {
       const sdp = sdpOf(ev.data);
       if (!sdp || !s.pc) return;
       s.peerDevice = ev.device_id;
+      s.diag.answered(Date.now());
       stopSound();
       window.clearTimeout(s.ringTimer);
       set({ phase: "connecting", peerCanCamera: peerSupportsCamera(ev.data), peerCanGroup: peerSupportsGroup(ev.data) });

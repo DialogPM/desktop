@@ -856,7 +856,12 @@
       "screenshotsHint": "この端末でのスクリーンショットや画面収録にアプリのウィンドウが映らないようにします。",
       "screenshotsPause": "オフにできるのは一時的です。60分後に自動的にオンに戻ります。",
       "screenshotsPaused": "一時停止中: {{minutes}}分後にオンに戻ります。今すぐウィンドウを保護するにはオンにしてください。",
-      "screenshotsPlatforms": "macOS と Windows で動作します（Linux は非対応）。"
+      "screenshotsPlatforms": "macOS と Windows で動作します（Linux は非対応）。",
+      "messagesFrom": "新しい人からのメッセージ",
+      "messagesFrom_requests": "先に確認する",
+      "messagesFrom_everyone": "全員を承認",
+      "messagesFromHint_requests": "新しい人はメッセージリクエストに入ります。承認するまで、相手にはあなたの名前、写真、オンライン状態、既読通知は届きません。",
+      "messagesFromHint_everyone": "メッセージを送ってきた人は誰でも、すぐにあなたの名前、写真、オンライン状態、既読通知を受け取り、あなたをグループに追加できます。すでに待っているリクエストはそのままです。"
     },
     "devices": {
       "title": "端末",
@@ -1075,7 +1080,12 @@
       "lowData_always": "常に",
       "lowData_mobile": "モバイルデータ通信時",
       "lowData_never": "しない",
-      "lowDataHint": "データを節約するため通話品質を下げます。「モバイルデータ通信時」はスマートフォンが Wi-Fi に接続していないときだけ節約し、パソコンは通常の品質を使います。すべてのデバイスに適用されます。"
+      "lowDataHint": "データを節約するため通話品質を下げます。「モバイルデータ通信時」はスマートフォンが Wi-Fi に接続していないときだけ節約し、パソコンは通常の品質を使います。すべてのデバイスに適用されます。",
+      "from": "通話できる相手",
+      "from_everyone": "全員",
+      "from_accepted": "承認したチャットのみ",
+      "fromHint_everyone": "新しい人は、あなたがチャットを承認するまでに最大 3 回まで通話をかけられます。",
+      "fromHint_accepted": "着信音が鳴るのは連絡先と承認したチャットだけです。それ以外の相手にはあなたの許可が必要だと伝わり、あなたには不在着信が表示されます。"
     },
     "bots": {
       "title": "ボット",
@@ -1259,7 +1269,7 @@
         "slow": "接続に時間がかかった"
       },
       "includeStats": "通話の技術統計を含める",
-      "includeStatsHint": "接続の数値のみ（遅延、パケットロス、コーデック）。名前、電話番号、IP アドレスは含みません。"
+      "includeStatsHint": "接続の測定値、通話の経路、ネットワークの種類、スマートフォンまたはパソコンの機種とシステムのバージョン。サーバーはアドレスを保存せずに、接続の国と通信事業者を記録します。通話相手に関する情報は含まれません。"
     },
     "reactions": "リアクション",
     "moreEmoji": "その他の絵文字",
@@ -2521,6 +2531,16 @@
     "missedFrom": "{{name}}からの不在着信",
     "missedVideoFrom": "{{name}}からのビデオ通話の不在着信",
     "missedCall": "不在着信"
+  },
+  "dialPad": {
+    "open": "番号を入力して発信",
+    "close": "連絡先を表示",
+    "placeholder": "16桁の番号を入力",
+    "count": "{{n}}/{{total}}桁",
+    "delete": "1桁削除（長押しですべて消去）",
+    "number": "入力した番号",
+    "self": "これはあなた自身の番号です",
+    "blocked": "ブロック中です。通話するにはブロックを解除してください。"
   },
   "mediaSettings": {
     "section": "メディア",

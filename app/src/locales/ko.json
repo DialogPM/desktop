@@ -856,7 +856,12 @@
       "screenshotsHint": "이 기기에서 스크린샷과 화면 녹화에 앱 창이 보이지 않게 합니다.",
       "screenshotsPause": "끄기는 일시적입니다. 60분 후 자동으로 다시 켜집니다.",
       "screenshotsPaused": "일시 중지됨: {{minutes}}분 후 다시 켜집니다. 지금 바로 창을 보호하려면 켜세요.",
-      "screenshotsPlatforms": "macOS와 Windows에서 작동합니다(Linux는 지원되지 않음)."
+      "screenshotsPlatforms": "macOS와 Windows에서 작동합니다(Linux는 지원되지 않음).",
+      "messagesFrom": "새로운 사람의 메시지",
+      "messagesFrom_requests": "먼저 묻기",
+      "messagesFrom_everyone": "모두 수락",
+      "messagesFromHint_requests": "새로운 사람은 메시지 요청으로 들어갑니다. 수락하기 전까지는 내 이름, 사진, 온라인 상태, 읽음 확인을 받지 못합니다.",
+      "messagesFromHint_everyone": "나에게 메시지를 보내는 누구나 즉시 내 이름, 사진, 온라인 상태, 읽음 확인을 받고 나를 그룹에 추가할 수 있습니다. 이미 대기 중인 요청은 그대로 유지됩니다."
     },
     "devices": {
       "title": "기기",
@@ -1075,7 +1080,12 @@
       "lowData_always": "항상",
       "lowData_mobile": "모바일 데이터 사용 시",
       "lowData_never": "사용 안 함",
-      "lowDataHint": "데이터를 절약하기 위해 통화 품질을 낮춥니다. '모바일 데이터 사용 시'는 휴대폰이 Wi-Fi에 연결되지 않았을 때만 절약하며, 이때 컴퓨터는 일반 품질을 사용합니다. 모든 기기에 적용됩니다."
+      "lowDataHint": "데이터를 절약하기 위해 통화 품질을 낮춥니다. '모바일 데이터 사용 시'는 휴대폰이 Wi-Fi에 연결되지 않았을 때만 절약하며, 이때 컴퓨터는 일반 품질을 사용합니다. 모든 기기에 적용됩니다.",
+      "from": "나에게 전화할 수 있는 사람",
+      "from_everyone": "모두",
+      "from_accepted": "수락한 채팅만",
+      "fromHint_everyone": "새로운 사람은 내가 채팅을 수락하기 전까지 최대 3번 전화할 수 있습니다.",
+      "fromHint_accepted": "내 연락처와 수락한 채팅만 벨이 울립니다. 다른 사람에게는 내 허락이 필요하다고 알려지고, 나에게는 부재중 전화가 표시됩니다."
     },
     "bots": {
       "title": "봇",
@@ -1259,7 +1269,7 @@
         "slow": "연결이 오래 걸렸어요"
       },
       "includeStats": "통화 기술 통계 포함",
-      "includeStatsHint": "연결 수치만 포함 (지연, 손실 패킷, 코덱). 이름, 전화번호, IP 주소는 없습니다."
+      "includeStatsHint": "연결 측정값, 통화 경로, 네트워크 유형, 휴대폰 또는 컴퓨터 모델과 시스템 버전. 서버는 주소를 저장하지 않고 연결의 국가와 통신사를 기록합니다. 통화 상대에 관한 정보는 없습니다."
     },
     "reactions": "반응",
     "moreEmoji": "이모지 더 보기",
@@ -2521,6 +2531,16 @@
     "missedFrom": "{{name}}님의 부재중 전화",
     "missedVideoFrom": "{{name}}님의 부재중 영상 통화",
     "missedCall": "부재중 전화"
+  },
+  "dialPad": {
+    "open": "번호 입력",
+    "close": "연락처 보기",
+    "placeholder": "16자리 번호를 입력하세요",
+    "count": "{{total}}자리 중 {{n}}자리",
+    "delete": "한 자리 지우기 (길게 눌러 모두 지우기)",
+    "number": "입력한 번호",
+    "self": "내 번호입니다",
+    "blocked": "차단됨. 통화하려면 차단을 해제하세요."
   },
   "mediaSettings": {
     "section": "미디어",

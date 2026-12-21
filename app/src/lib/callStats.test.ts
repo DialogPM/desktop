@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CallDiagnostics, codecName, percentile, readStats, type StatsReading } from "./callStats";
+import { CallDiagnostics, codecName, computerOf, MAX_SETUP_MS, percentile, readStats, statsLabel, type StatsReading } from "./callStats";
 
 const reading = (r: Partial<StatsReading>): StatsReading => ({
   rtt: null,
@@ -11,6 +11,9 @@ const reading = (r: Partial<StatsReading>): StatsReading => ({
   relayed: null,
   audioCodec: null,
   videoCodec: null,
+  localCandidate: null,
+  remoteCandidate: null,
+  relayProtocol: null,
   ...r,
 });
 
@@ -42,7 +45,7 @@ describe("call statistics", () => {
     d.addReading(reading({ rtt: 0.3, jitter: 0.03, lost: 10, received: 290 }));
     const s = d.summary(95_400, "dropped", { downs: 2, deepest: 2, reducedMs: 12_400 });
     expect(s).toMatchObject({
-      v: 1,
+      v: 2,
       duration_s: 95,
       rtt_p50: 100,
       rtt_p90: 300,
@@ -81,6 +84,132 @@ describe("call statistics", () => {
         { id: "V", type: "inbound-rtp", kind: "video", freezeCount: 1, totalFreezesDuration: 0.5 },
       ]),
     );
-    expect(r).toEqual({ rtt: 0.08, jitter: 0.012, lost: 3, received: 97, freezes: 1, freezeSeconds: 0.5, relayed: true, audioCodec: "opus", videoCodec: null });
+    expect(r).toEqual({
+      rtt: 0.08,
+      jitter: 0.012,
+      lost: 3,
+      received: 97,
+      freezes: 1,
+      freezeSeconds: 0.5,
+      relayed: true,
+      audioCodec: "opus",
+      videoCodec: null,
+      localCandidate: "relay",
+      remoteCandidate: "srflx",
+      relayProtocol: null,
+    });
+  });
+
+  it("names the types of the connection in use, never its addresses", () => {
+    const r = readStats(
+      report([
+        { id: "T", type: "transport", selectedCandidatePairId: "P" },
+        { id: "L", type: "local-candidate", candidateType: "relay", relayProtocol: "tls", address: "192.0.2.1", port: 3478 },
+        { id: "R", type: "remote-candidate", candidateType: "prflx", address: "198.51.100.7" },
+        { id: "P", type: "candidate-pair", localCandidateId: "L", remoteCandidateId: "R" },
+      ]),
+    );
+    const d = new CallDiagnostics();
+    d.addReading(r);
+    const s = d.summary(1000, "local");
+    expect(s).toMatchObject({ path: "relay", relay_proto: "tls", local_cand: "relay", remote_cand: "prflx" });
+    expect(JSON.stringify(s)).not.toMatch(/192\.0\.2|198\.51/);
+    // Direct: no relay protocol; an unknown type is left out.
+    const direct = new CallDiagnostics();
+    direct.addReading(
+      readStats(
+        report([
+          { id: "L", type: "local-candidate", candidateType: "host", relayProtocol: "udp" },
+          { id: "R", type: "remote-candidate", candidateType: "weird" },
+          { id: "P", type: "candidate-pair", localCandidateId: "L", remoteCandidateId: "R", nominated: true, state: "succeeded" },
+        ]),
+      ),
+    );
+    const ds = direct.summary(1000, "local");
+    expect(ds.path).toBe("direct");
+    expect(ds.local_cand).toBe("host");
+    expect("relay_proto" in ds).toBe(false);
+    expect("remote_cand" in ds).toBe(false);
+  });
+
+  it("times the setup of the call, as the caller", () => {
+    const t0 = 1_800_000_000_000;
+    const d = new CallDiagnostics();
+    d.started("caller", t0);
+    d.network("wifi");
+    d.answered(t0 + 4000);
+    d.answered(t0 + 9000); // an ICE restart's answer: not the call's
+    d.connected(t0 + 5200);
+    d.disconnected();
+    d.disconnected();
+    d.connected(t0 + 9000);
+    d.network("cellular");
+    d.disconnected();
+    d.connected(t0 + 12_000);
+    const s = d.summary(30_000, "local", undefined, { model: "Mac", os: "macOS" });
+    expect(s).toMatchObject({
+      v: 2,
+      role: "caller",
+      ring_ms: 4000,
+      setup_ms: 5200,
+      ice_ms: 1200,
+      reconnects: 2,
+      net: "cellular",
+      net_changed: true,
+      device: "Mac",
+      os: "macOS",
+    });
+  });
+
+  it("the callee has no ringing time; times are kept within range", () => {
+    const t0 = 1_800_000_000_000;
+    const d = new CallDiagnostics();
+    d.started("callee", t0);
+    d.answered(t0 + 700);
+    d.connected(t0 + 700 + 20 * 60_000);
+    const s = d.summary(1000, "remote");
+    expect(s.role).toBe("callee");
+    expect("ring_ms" in s).toBe(false);
+    expect(s.setup_ms).toBe(MAX_SETUP_MS);
+    expect(s.ice_ms).toBe(MAX_SETUP_MS);
+    // A clock set back gives no negative time.
+    const back = new CallDiagnostics();
+    back.started("caller", t0);
+    back.answered(t0 - 5000);
+    back.connected(t0 - 4000);
+    expect(back.summary(0, "local")).toMatchObject({ ring_ms: 0, setup_ms: 0, ice_ms: 1000 });
+  });
+
+  it("what is not known is not sent", () => {
+    const d = new CallDiagnostics();
+    d.started("caller", 1000);
+    d.network("satellite");
+    const s = d.summary(0, "failed");
+    expect(s.role).toBe("caller");
+    for (const k of ["setup_ms", "ring_ms", "ice_ms", "reconnects", "path", "relay_proto", "local_cand", "remote_cand", "net", "net_changed", "device", "os"]) {
+      expect(k in s, k).toBe(false);
+    }
+  });
+
+  it("model and system names keep only plain characters", () => {
+    expect(statsLabel("Pixel 8 Pro", 64)).toBe("Pixel 8 Pro");
+    expect(statsLabel("SM-G991B/DS (5G)+", 64)).toBe("SM-G991B/DS (5G)+");
+    expect(statsLabel("Ana's  phone™ <x>", 64)).toBe("Anas phone x");
+    expect(statsLabel("ÿÿ", 64)).toBeNull();
+    expect(statsLabel("A".repeat(80), 64)).toBe("A".repeat(64));
+    expect(statsLabel(undefined, 64)).toBeNull();
+    const s = new CallDiagnostics().summary(0, "failed", undefined, { model: "™", os: `Windows ${"x".repeat(40)}` });
+    expect("device" in s).toBe(false);
+    expect(s.os!.length).toBeLessThanOrEqual(32);
+  });
+
+  it("names the computer generically", () => {
+    const mac = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko)";
+    const win = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0";
+    expect(computerOf(mac)).toEqual({ model: "Mac", os: "macOS" });
+    expect(computerOf(win, "15.0.0")).toEqual({ model: "PC", os: "Windows 11" });
+    expect(computerOf(win, "10.0.0")).toEqual({ model: "PC", os: "Windows 10" });
+    expect(computerOf(win)).toEqual({ model: "PC", os: "Windows" });
+    expect(computerOf("Mozilla/5.0 (X11; Linux x86_64)")).toEqual({ model: "PC", os: "Linux" });
   });
 });

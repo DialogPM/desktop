@@ -130,6 +130,21 @@ pub struct ServerInfoDto {
     /// Map tiles through the server (GET /v1/tiles/...); absent when the server has none.
     #[serde(default)]
     pub tiles: Option<TilesInfoDto>,
+    /// What the operator wants the apps' own settings to start as, while their user has not
+    /// chosen (engine/call_settings.rs); absent on older servers.
+    #[serde(default)]
+    pub defaults: Option<ClientDefaultsDto>,
+}
+
+/// The `defaults` key of /v1/info: each value absent = the app's own default.
+#[derive(Debug, Clone, Copy, Default, Serialize, Deserialize, PartialEq, Eq)]
+pub struct ClientDefaultsDto {
+    /// The caller's name on the phone's call screen and in call notifications.
+    #[serde(default)]
+    pub call_show_caller: Option<bool>,
+    /// Calls listed in the phone's own call history (and called back from there).
+    #[serde(default)]
+    pub call_system_history: Option<bool>,
 }
 
 /// The `tiles` key of /v1/info.

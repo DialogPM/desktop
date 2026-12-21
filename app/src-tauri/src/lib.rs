@@ -2,6 +2,7 @@
 
 mod attention;
 mod badge;
+mod clipboard;
 mod idle;
 #[cfg(any(target_os = "macos", target_os = "windows", target_os = "linux"))]
 mod keystore;

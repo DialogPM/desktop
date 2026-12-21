@@ -1,6 +1,6 @@
 // Settings: two-step verification (TOTP) — status, enable with a QR code, disable with a code.
 
-import { CopyButton, Modal } from "@mantine/core";
+import { Modal } from "@mantine/core";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "../../components/Icon";
@@ -11,6 +11,7 @@ import { useIsMobile } from "../../lib/hooks";
 import { registerTwoStepOpener } from "../../lib/twoStep";
 import { errorText, notifyOk, refreshDetails } from "../../store/actions";
 import { useApp } from "../../store/app";
+import { CopyButton } from "../../components/CopyButton";
 
 type Step = { kind: "setup"; secret: string; uri: string } | { kind: "disable" } | null;
 

@@ -153,7 +153,7 @@ function account(): AccountInfo {
 }
 
 function mockCallSettings(): CallSettings {
-  const fallback: CallSettings = { allow_calls: true, relay_only: false, low_data: "mobile" };
+  const fallback: CallSettings = { allow_calls: true, relay_only: false, low_data: "mobile", calls_from: "everyone" };
   try {
     return { ...fallback, ...(JSON.parse(localStorage.getItem("mock.callSettings") ?? "{}") as Partial<CallSettings>) };
   } catch {

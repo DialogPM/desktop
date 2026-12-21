@@ -39,6 +39,7 @@ import { useNotifyPrefs } from "../../lib/notifyPrefs";
 import { ensureNotificationPermission, notificationPermission, showNotification } from "../../lib/platform";
 import { playIncoming } from "../../lib/sounds";
 import { setCallSettings, useCallSettings } from "../../lib/callSettings";
+import { CALLS_FROM, MESSAGES_FROM, callsFromOf, messagesFromOf } from "../../lib/newPeople";
 import { runMediaCheck, setMediaRetention, useMediaRetention } from "../../lib/mediaRetention";
 import { setDefaultTimer, useDefaultTimer } from "../../lib/defaultTimer";
 import { DISAPPEARING_OPTIONS, disappearingLabel } from "../../lib/messageText";
@@ -279,6 +280,7 @@ function PrivacySection() {
   }, [capturePausedUntil]);
   const temporary = useApp((s) => s.temporaryMode);
   if (!privacy) return null;
+  const messagesFrom = messagesFromOf(privacy);
 
   const update = async (patch: Partial<PrivacySettings>) => {
     const res = await attempt(() => api.setPrivacy(patch));
@@ -361,6 +363,24 @@ function PrivacySection() {
         />
         <PrivacyRow label={t("temporary.title")} sub={t("temporary.hint")} on={temporary} onToggle={() => toggleTemporary(!temporary)} />
       </div>
+      <div className="sub-label" style={{ marginTop: 8 }}>
+        {t("settings.privacy.messagesFrom")}
+      </div>
+      <div className="seg" role="radiogroup" aria-label={t("settings.privacy.messagesFrom")}>
+        {MESSAGES_FROM.map((v) => (
+          <button
+            type="button"
+            key={v}
+            role="radio"
+            aria-checked={messagesFrom === v}
+            data-active={messagesFrom === v}
+            onClick={() => void (messagesFrom !== v && update({ messages_from: v }))}
+          >
+            {t(`settings.privacy.messagesFrom_${v}`)}
+          </button>
+        ))}
+      </div>
+      <div className="hint">{t(`settings.privacy.messagesFromHint_${messagesFrom}`)}</div>
       <GuardPrivacy />
       <DefaultTimerPrivacy />
       <MediaRetentionPrivacy />
@@ -589,6 +609,7 @@ function CallsPrivacy() {
   const allow = useCallSettings((s) => s.allow_calls);
   const relay = useCallSettings((s) => s.relay_only);
   const lowData = useCallSettings((s) => s.low_data);
+  const callsFrom = useCallSettings((s) => callsFromOf(s));
   const denoise = useCallAudioPrefs((s) => s.denoise);
   const setDenoise = useCallAudioPrefs((s) => s.setDenoise);
   return (
@@ -607,6 +628,25 @@ function CallsPrivacy() {
         />
         {VOICE_MASK_AVAILABLE && <PrivacyRow label={t("voiceFx.denoiseSetting")} sub={t("voiceFx.denoiseHint")} on={denoise} onToggle={() => setDenoise(!denoise)} />}
       </div>
+      <div className="sub-label" style={{ marginTop: 8 }}>
+        {t("settings.calls.from")}
+      </div>
+      <div className="seg" role="radiogroup" aria-label={t("settings.calls.from")}>
+        {CALLS_FROM.map((v) => (
+          <button
+            type="button"
+            key={v}
+            role="radio"
+            aria-checked={callsFrom === v}
+            data-active={callsFrom === v}
+            disabled={!allow}
+            onClick={() => void (callsFrom !== v && attempt(() => setCallSettings({ calls_from: v })))}
+          >
+            {t(`settings.calls.from_${v}`)}
+          </button>
+        ))}
+      </div>
+      <div className="hint">{t(`settings.calls.fromHint_${callsFrom}`)}</div>
       <div className="sub-label" style={{ marginTop: 8 }}>
         {t("settings.calls.lowData")}
       </div>

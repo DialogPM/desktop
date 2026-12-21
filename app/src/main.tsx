@@ -19,6 +19,7 @@ import { createRoot } from "react-dom/client";
 import { CrashBoundary } from "./components/CrashBoundary";
 import { Root } from "./Root";
 import { IS_WEB } from "./lib/ipc";
+import { installCopyGuard } from "./lib/clipboard";
 
 // Drops are accepted only by explicit drop zones (attachments, QR image) and, for text, by
 // text fields: anything else dropped on the window (a file, a link) would make the webview
@@ -36,6 +37,9 @@ for (const type of ["dragover", "drop"] as const) {
     if (e.dataTransfer) e.dataTransfer.dropEffect = "none";
   });
 }
+
+// Text copied out of the app is marked to stay out of clipboard history and sync (lib/clipboard.ts).
+installCopyGuard();
 
 const root = createRoot(document.getElementById("root")!);
 if (IS_WEB && window.parent === window) {
