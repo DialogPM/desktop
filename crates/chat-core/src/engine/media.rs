@@ -98,9 +98,34 @@ impl Inner {
         if !self.is_own_media(path) {
             return Err(CoreError::invalid("not a media file of this app"));
         }
-        let plain = self.read_media_file(path).await?;
-        crate::platform::afs::write(dest, plain).await?;
-        Ok(())
+        // The browser's files are in memory whole anyway (platform/web/fs.rs).
+        #[cfg(target_arch = "wasm32")]
+        {
+            let plain = self.read_media_file(path).await?;
+            crate::platform::afs::write(dest, plain).await?;
+            Ok(())
+        }
+        // In pieces: a video may be hundreds of megabytes, more than a phone's memory allows.
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            use std::io::Write;
+            const PIECE: u64 = 4 << 20;
+            let mut out = crate::platform::fs::File::create(dest)?;
+            let mut at = 0;
+            loop {
+                let (piece, len) = self.read_media_range(path, at, Some(at + PIECE)).await?;
+                out.write_all(&piece)?;
+                at += piece.len() as u64;
+                if at >= len {
+                    break;
+                }
+                if piece.is_empty() {
+                    return Err(CoreError::internal("media file is shorter than it says"));
+                }
+            }
+            out.flush()?;
+            Ok(())
+        }
     }
 
     /// Encrypts media files left unencrypted by older versions (once per start).
@@ -116,10 +141,14 @@ impl Inner {
                     if !crate::platform::fs::is_file(&p) || p.extension().is_some_and(|x| x == "part") {
                         continue;
                     }
-                    let data = crate::platform::fs::read(&p)?;
-                    if media_crypto::is_encrypted(&data) {
+                    // Its beginning tells: a video may be hundreds of megabytes, and this runs at
+                    // every start.
+                    let mut head = Vec::new();
+                    std::io::Read::read_to_end(&mut std::io::Read::take(crate::platform::fs::File::open(&p)?, media_crypto::HEADER_LEN as u64), &mut head)?;
+                    if media_crypto::is_encrypted(&head) {
                         continue;
                     }
+                    let data = crate::platform::fs::read(&p)?;
                     let part = p.with_extension("part");
                     crate::platform::fs::write(&part, media_crypto::encrypt(&key, &data))?;
                     crate::platform::fs::rename(&part, &p)?;
@@ -138,6 +167,7 @@ impl Inner {
         let mut out = self.referenced_message_media()?;
         out.extend(self.referenced_scheduled_media()?);
         out.extend(self.referenced_avatars()?);
+        out.extend(self.referenced_notice_media()?);
         Ok(out)
     }
 

@@ -1402,8 +1402,20 @@
     "waitingBody": "Hesabınız yeni girişlerin onaylanmasını gerektiriyor. Bu girişi diğer cihazlarınızdan birinde onaylayın; istek 10 dakika içinde sona erer.",
     "loginExpired": "Giriş zamanında onaylanmadı. Tekrar deneyin.",
     "reportSpam": "Spam bildir",
-    "reportTitle": "Spam bildirilsin ve engellensin mi?",
-    "reportBody": "Hesap inceleme için sunucuya bildirilir ve engellenir. Mesajlar uçtan uca şifreli kalır: bildirim içeriklerini kapsamaz.",
+    "reportTitle": "Bildirilsin ve engellensin mi?",
+    "reportBody": "Hesap inceleme için sunucuya bildirilir ve engellenir.",
+    "reportConfirm": "Bildir ve engelle",
+    "reportReason": "Neden",
+    "reportReasons": {
+      "spam": "Spam",
+      "abuse": "Kötüye kullanım",
+      "harassment": "Taciz",
+      "illegal": "Yasa dışı içerik",
+      "other": "Diğer"
+    },
+    "reportComment": "Yorum (isteğe bağlı)",
+    "reportMessages": "Bu sohbetin son 20 mesajını da gönder",
+    "reportMessagesHint": "Sunucunun işletmecisi ne olduğunu görmek için bu mesajları okuyabilecek. İşaretlemezsen hiçbir mesaj gönderilmez.",
     "reported": "Bildirildi ve engellendi",
     "conflictTitle": "Bilinmeyen cihaz engellendi",
     "conflictOwn": "Hesabınıza ait olmayan bir güvenlik anahtarına sahip bir cihaz hesabınıza katılmaya çalıştı. Ona hiçbir şey gönderilmiyor. Bağlı cihazlarınızı kontrol edin ve tanımadıklarınızı kaldırın.",
@@ -1823,7 +1835,12 @@
     "delete": "Duyuruyu sil",
     "new": "Yeni",
     "notifyTitle": "{{server}} · Duyuru",
-    "hidden": "Sunucudan yeni duyuru"
+    "hidden": "Sunucudan yeni duyuru",
+    "video": "Video · {{size}}",
+    "playVideo": "Videoyu oynat",
+    "videoFailed": "Video indirilemedi.",
+    "videoUnplayable": "Bu video burada oynatılamıyor.",
+    "mobileData": "Mobil veri kullanıyorsun. Videonun boyutu {{size}}. Şimdi indirilsin mi?"
   },
   "userLink": {
     "openTitle": "Sohbet başlatılsın mı?",

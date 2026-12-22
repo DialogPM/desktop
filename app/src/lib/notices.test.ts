@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { allRead, EMPTY_NOTICES, fromList, withNotice, withoutNotice, withUnread } from "./notices";
+import { allRead, EMPTY_NOTICES, fromList, withNotice, withoutDownload, withoutNotice, withProgress, withUnread } from "./notices";
 import type { Notice } from "./types";
 
 const notice = (id: number, read = false, created_at = id * 1000): Notice => ({
@@ -68,5 +68,33 @@ describe("notices", () => {
     expect(s.notices.map((n) => n.id)).toEqual([1]);
     // Unknown ids change nothing.
     expect(withoutNotice(s, 42)).toBe(s);
+  });
+});
+
+describe("the video of a notice", () => {
+  const video = { mime: "video/mp4", size: 1000, local_path: null };
+
+  it("comes with the notice and is replaced by the downloaded one", () => {
+    let s = fromList({ notices: [{ ...notice(1, true), media: video }], unread: 0 });
+    s = withNotice(s, { ...notice(1, true), media: { ...video, local_path: "/media/notice-1.mp4" } });
+    expect(s.notices[0].media?.local_path).toBe("/media/notice-1.mp4");
+    expect(s.unread).toBe(0);
+  });
+
+  it("shows progress only while it is being downloaded", () => {
+    const running = { 1: { done: 0, total: 1000, failed: false } };
+    expect(withProgress(running, 1, 400, 1000)[1]).toEqual({ done: 400, total: 1000, failed: false });
+    expect(withProgress(running, 1, 4000, 1000)[1].done).toBe(1000);
+    // Not asked for here, already failed, or nonsense: as it was.
+    expect(withProgress(running, 2, 400, 1000)).toBe(running);
+    const failed = { 1: { done: 400, total: 1000, failed: true } };
+    expect(withProgress(failed, 1, 500, 1000)).toBe(failed);
+    expect(withProgress(running, 1, 1, 0)).toBe(running);
+  });
+
+  it("forgets a finished download", () => {
+    const d = { 1: { done: 0, total: 1, failed: false }, 2: { done: 0, total: 1, failed: false } };
+    expect(Object.keys(withoutDownload(d, 1))).toEqual(["2"]);
+    expect(withoutDownload(d, 9)).toBe(d);
   });
 });

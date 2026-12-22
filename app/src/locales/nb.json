@@ -1402,8 +1402,20 @@
     "waitingBody": "Kontoen din krever at nye innlogginger godkjennes. Godkjenn denne innloggingen på en av de andre enhetene dine. Forespørselen utløper om 10 minutter.",
     "loginExpired": "Innloggingen ble ikke godkjent i tide. Prøv igjen.",
     "reportSpam": "Rapporter spam",
-    "reportTitle": "Rapportere som spam og blokkere?",
-    "reportBody": "Kontoen rapporteres til serveren for vurdering og blokkeres. Meldingene forblir ende-til-ende-kryptert: rapporten inneholder ikke innholdet i dem.",
+    "reportTitle": "Rapportere og blokkere?",
+    "reportBody": "Kontoen rapporteres til serveren for vurdering og blokkeres.",
+    "reportConfirm": "Rapporter og blokker",
+    "reportReason": "Årsak",
+    "reportReasons": {
+      "spam": "Spam",
+      "abuse": "Misbruk",
+      "harassment": "Trakassering",
+      "illegal": "Ulovlig innhold",
+      "other": "Annet"
+    },
+    "reportComment": "Kommentar (valgfritt)",
+    "reportMessages": "Send også de siste 20 meldingene i denne samtalen",
+    "reportMessagesHint": "Den som driver serveren, vil kunne lese disse meldingene for å se hva som har skjedd. Hvis du ikke krysser av, sendes ingen meldinger.",
     "reported": "Rapportert og blokkert",
     "conflictTitle": "Ukjent enhet blokkert",
     "conflictOwn": "En enhet med en sikkerhetsnøkkel som ikke tilhører kontoen din, prøvde å koble seg til den. Ingenting sendes til den. Sjekk de tilkoblede enhetene dine og fjern alle du ikke kjenner igjen.",
@@ -1823,7 +1835,12 @@
     "delete": "Slett kunngjøringen",
     "new": "Ny",
     "notifyTitle": "{{server}} · Kunngjøring",
-    "hidden": "Ny kunngjøring fra serveren"
+    "hidden": "Ny kunngjøring fra serveren",
+    "video": "Video · {{size}}",
+    "playVideo": "Spill av video",
+    "videoFailed": "Videoen kunne ikke lastes ned.",
+    "videoUnplayable": "Denne videoen kan ikke spilles av her.",
+    "mobileData": "Du bruker mobildata. Videoen er på {{size}}. Vil du laste den ned nå?"
   },
   "userLink": {
     "openTitle": "Starte en samtale?",

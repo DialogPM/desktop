@@ -2,7 +2,8 @@
 // required"). The core keeps only notices whose operator signature checks out. They are not
 // chat messages: nobody can be answered here. The text is shown exactly as sent (plain text,
 // line breaks kept); web addresses become links only as their own literal text (lib/format.ts
-// linkify), never as Markdown or HTML, so a notice cannot hide where a link leads.
+// linkify), never as Markdown or HTML, so a notice cannot hide where a link leads. A notice may
+// carry one video (NoticeVideo.tsx).
 
 import { Tooltip } from "@mantine/core";
 import { useEffect, useState } from "react";
@@ -15,8 +16,9 @@ import { openExternal } from "../../lib/platform";
 import type { Notice } from "../../lib/types";
 import { attempt } from "../../store/actions";
 import { setApp } from "../../store/app";
-import { deleteNotice, markNoticesRead, setNoticesViewOpen, useNotices } from "../../store/notices";
+import { deleteNotice, loadNotices, markNoticesRead, setNoticesViewOpen, useNotices } from "../../store/notices";
 import { useServerName } from "../../store/selectors";
+import { NoticeVideo } from "./NoticeVideo";
 
 export function NoticesPane() {
   const { t } = useTranslation();
@@ -31,6 +33,8 @@ export function NoticesPane() {
 
   useEffect(() => {
     setNoticesViewOpen(true);
+    // After an update the core may have found the video of a notice it already had.
+    void loadNotices();
     return () => setNoticesViewOpen(false);
   }, []);
 
@@ -128,6 +132,7 @@ function NoticeItem({ n, fresh }: { n: Notice; fresh: boolean }) {
           )}
         </div>
       )}
+      {n.media && <NoticeVideo n={n} media={n.media} />}
     </li>
   );
 }

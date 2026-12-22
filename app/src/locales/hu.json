@@ -1402,8 +1402,20 @@
     "waitingBody": "A fiókod megköveteli az új bejelentkezések jóváhagyását. Hagyd jóvá ezt a bejelentkezést egy másik eszközödön; a kérés 10 perc múlva lejár.",
     "loginExpired": "A bejelentkezést nem hagyták jóvá időben. Próbáld újra.",
     "reportSpam": "Kéretlen üzenet jelentése",
-    "reportTitle": "Jelented kéretlenként és letiltod?",
-    "reportBody": "A fiókot jelentjük a szervernek felülvizsgálatra, és letiltjuk. Az üzenetek végpontok között titkosítva maradnak: a jelentés nem tartalmazza a tartalmukat.",
+    "reportTitle": "Jelented és letiltod?",
+    "reportBody": "A fiókot jelentjük a szervernek felülvizsgálatra, és letiltjuk.",
+    "reportConfirm": "Jelentés és letiltás",
+    "reportReason": "Ok",
+    "reportReasons": {
+      "spam": "Kéretlen üzenetek",
+      "abuse": "Visszaélés",
+      "harassment": "Zaklatás",
+      "illegal": "Jogellenes tartalom",
+      "other": "Egyéb"
+    },
+    "reportComment": "Megjegyzés (nem kötelező)",
+    "reportMessages": "A beszélgetés utolsó 20 üzenetének elküldése is",
+    "reportMessagesHint": "A szerver üzemeltetője elolvashatja ezeket az üzeneteket, hogy lássa, mi történt. Ha nem jelölöd be, nem küldünk el üzeneteket.",
     "reported": "Jelentve és letiltva",
     "conflictTitle": "Ismeretlen eszköz letiltva",
     "conflictOwn": "Egy olyan biztonsági kulcsú eszköz próbált csatlakozni a fiókodhoz, amely nem a fiókodhoz tartozik. Semmit sem küldünk neki. Ellenőrizd a társított eszközeidet, és távolítsd el azokat, amelyeket nem ismersz fel.",
@@ -1823,7 +1835,12 @@
     "delete": "Közlemény törlése",
     "new": "Új",
     "notifyTitle": "{{server}} · Közlemény",
-    "hidden": "Új közlemény a szervertől"
+    "hidden": "Új közlemény a szervertől",
+    "video": "Videó · {{size}}",
+    "playVideo": "Videó lejátszása",
+    "videoFailed": "A videót nem sikerült letölteni.",
+    "videoUnplayable": "Ez a videó itt nem játszható le.",
+    "mobileData": "Mobiladatot használsz. A videó mérete {{size}}. Letöltöd most?"
   },
   "userLink": {
     "openTitle": "Beszélgetést indítasz?",

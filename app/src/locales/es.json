@@ -1402,8 +1402,20 @@
     "waitingBody": "Tu cuenta exige aprobar los nuevos inicios de sesión. Aprueba este inicio de sesión en uno de tus otros dispositivos; la solicitud caduca en 10 minutos.",
     "loginExpired": "El inicio de sesión no se aprobó a tiempo. Inténtalo de nuevo.",
     "reportSpam": "Reportar spam",
-    "reportTitle": "¿Reportar spam y bloquear?",
-    "reportBody": "La cuenta se reporta al servidor para su revisión y se bloquea. Los mensajes siguen cifrados de extremo a extremo: el reporte no incluye su contenido.",
+    "reportTitle": "¿Reportar y bloquear?",
+    "reportBody": "La cuenta se reporta al servidor para su revisión y se bloquea.",
+    "reportConfirm": "Reportar y bloquear",
+    "reportReason": "Motivo",
+    "reportReasons": {
+      "spam": "Spam",
+      "abuse": "Abuso",
+      "harassment": "Acoso",
+      "illegal": "Contenido ilegal",
+      "other": "Otro"
+    },
+    "reportComment": "Comentario (opcional)",
+    "reportMessages": "Enviar también los últimos 20 mensajes de esta conversación",
+    "reportMessagesHint": "El operador del servidor podrá leer estos mensajes para ver qué ocurrió. Si no marcas la casilla, no se envía ningún mensaje.",
     "reported": "Reportado y bloqueado",
     "conflictTitle": "Dispositivo desconocido bloqueado",
     "conflictOwn": "Un dispositivo con una clave de seguridad que no pertenece a tu cuenta intentó unirse a ella. No se le envía nada. Revisa tus dispositivos vinculados y quita los que no reconozcas.",
@@ -1823,7 +1835,12 @@
     "delete": "Eliminar aviso",
     "new": "Nuevo",
     "notifyTitle": "{{server}} · Aviso",
-    "hidden": "Nuevo aviso del servidor"
+    "hidden": "Nuevo aviso del servidor",
+    "video": "Vídeo · {{size}}",
+    "playVideo": "Reproducir vídeo",
+    "videoFailed": "No se pudo descargar el vídeo.",
+    "videoUnplayable": "Este vídeo no se puede reproducir aquí.",
+    "mobileData": "Estás usando datos móviles. El vídeo ocupa {{size}}. ¿Descargarlo ahora?"
   },
   "userLink": {
     "openTitle": "¿Iniciar una conversación?",

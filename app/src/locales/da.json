@@ -1402,8 +1402,20 @@
     "waitingBody": "Din konto kræver, at nye logins godkendes. Godkend dette login på en af dine andre enheder; anmodningen udløber om 10 minutter.",
     "loginExpired": "Loginnet blev ikke godkendt i tide. Prøv igen.",
     "reportSpam": "Rapportér spam",
-    "reportTitle": "Vil du rapportere spam og blokere?",
-    "reportBody": "Kontoen rapporteres til serveren til gennemsyn og blokeres. Beskederne forbliver end-to-end-krypterede: Rapporten indeholder ikke deres indhold.",
+    "reportTitle": "Vil du rapportere og blokere?",
+    "reportBody": "Kontoen rapporteres til serveren til gennemsyn og blokeres.",
+    "reportConfirm": "Rapportér og blokér",
+    "reportReason": "Årsag",
+    "reportReasons": {
+      "spam": "Spam",
+      "abuse": "Misbrug",
+      "harassment": "Chikane",
+      "illegal": "Ulovligt indhold",
+      "other": "Andet"
+    },
+    "reportComment": "Kommentar (valgfrit)",
+    "reportMessages": "Send også de seneste 20 beskeder i denne samtale",
+    "reportMessagesHint": "Serverens operatør vil kunne læse beskederne for at se, hvad der er sket. Hvis du ikke sætter flueben, sendes der ingen beskeder.",
     "reported": "Rapporteret og blokeret",
     "conflictTitle": "Ukendt enhed blokeret",
     "conflictOwn": "En enhed med en sikkerhedsnøgle, der ikke tilhører din konto, forsøgte at blive tilknyttet den. Der sendes intet til den. Tjek dine tilknyttede enheder, og fjern dem, du ikke genkender.",
@@ -1823,7 +1835,12 @@
     "delete": "Slet meddelelse",
     "new": "Ny",
     "notifyTitle": "{{server}} · Meddelelse",
-    "hidden": "Ny meddelelse fra serveren"
+    "hidden": "Ny meddelelse fra serveren",
+    "video": "Video · {{size}}",
+    "playVideo": "Afspil video",
+    "videoFailed": "Videoen kunne ikke downloades.",
+    "videoUnplayable": "Denne video kan ikke afspilles her.",
+    "mobileData": "Du bruger mobildata. Videoen fylder {{size}}. Vil du downloade den nu?"
   },
   "userLink": {
     "openTitle": "Vil du starte en samtale?",

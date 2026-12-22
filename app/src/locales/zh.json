@@ -1387,8 +1387,20 @@
     "waitingBody": "你的账户要求新登录须经批准。请在你的其他设备上批准此次登录；请求将在 10 分钟后过期。",
     "loginExpired": "登录未在规定时间内获得批准。请重试。",
     "reportSpam": "举报垃圾信息",
-    "reportTitle": "举报垃圾信息并屏蔽？",
-    "reportBody": "该账户将被举报给服务器以供审核，并被屏蔽。消息仍保持端到端加密：举报不包含消息内容。",
+    "reportTitle": "举报并屏蔽？",
+    "reportBody": "该账户将被举报给服务器以供审核，并被屏蔽。",
+    "reportConfirm": "举报并屏蔽",
+    "reportReason": "原因",
+    "reportReasons": {
+      "spam": "垃圾信息",
+      "abuse": "辱骂或滥用",
+      "harassment": "骚扰",
+      "illegal": "违法内容",
+      "other": "其他"
+    },
+    "reportComment": "备注（可选）",
+    "reportMessages": "同时发送此对话的最近 20 条消息",
+    "reportMessagesHint": "服务器运营者将能够阅读这些消息，以了解发生了什么。如果不勾选，则不会发送任何消息。",
     "reported": "已举报并屏蔽",
     "conflictTitle": "已拦截未知设备",
     "conflictOwn": "一台安全密钥不属于你账户的设备试图加入你的账户。不会向它发送任何内容。请检查你的已关联设备，并移除任何你不认识的设备。",
@@ -1803,7 +1815,12 @@
     "delete": "删除公告",
     "new": "新",
     "notifyTitle": "{{server}} · 公告",
-    "hidden": "来自服务器的新公告"
+    "hidden": "来自服务器的新公告",
+    "video": "视频 · {{size}}",
+    "playVideo": "播放视频",
+    "videoFailed": "视频下载失败。",
+    "videoUnplayable": "无法在此处播放该视频。",
+    "mobileData": "你正在使用移动数据。视频大小为 {{size}}。现在下载吗？"
   },
   "userLink": {
     "openTitle": "开始对话?",

@@ -1417,8 +1417,20 @@
     "waitingBody": "Contul tău cere aprobarea autentificărilor noi. Aprobă această autentificare pe unul dintre celelalte dispozitive; cererea expiră în 10 minute.",
     "loginExpired": "Autentificarea nu a fost aprobată la timp. Încearcă din nou.",
     "reportSpam": "Raportează spam",
-    "reportTitle": "Raportezi spam și blochezi?",
-    "reportBody": "Contul este raportat serverului pentru verificare și blocat. Mesajele rămân criptate end-to-end: raportul nu include conținutul lor.",
+    "reportTitle": "Raportezi și blochezi?",
+    "reportBody": "Contul este raportat serverului pentru verificare și blocat.",
+    "reportConfirm": "Raportează și blochează",
+    "reportReason": "Motiv",
+    "reportReasons": {
+      "spam": "Spam",
+      "abuse": "Abuz",
+      "harassment": "Hărțuire",
+      "illegal": "Conținut ilegal",
+      "other": "Altul"
+    },
+    "reportComment": "Comentariu (opțional)",
+    "reportMessages": "Trimite și ultimele 20 de mesaje din această conversație",
+    "reportMessagesHint": "Operatorul serverului va putea citi aceste mesaje, ca să vadă ce s-a întâmplat. Dacă nu bifezi, nu se trimite niciun mesaj.",
     "reported": "Raportat și blocat",
     "conflictTitle": "Dispozitiv necunoscut blocat",
     "conflictOwn": "Un dispozitiv cu o cheie de securitate care nu aparține contului tău a încercat să se adauge. Nu i se trimite nimic. Verifică lista de dispozitive conectate și elimină ce nu recunoști.",
@@ -1843,7 +1855,12 @@
     "delete": "Șterge anunțul",
     "new": "Nou",
     "notifyTitle": "{{server}} · Anunț",
-    "hidden": "Anunț nou de la server"
+    "hidden": "Anunț nou de la server",
+    "video": "Video · {{size}}",
+    "playVideo": "Redă videoul",
+    "videoFailed": "Videoul nu a putut fi descărcat.",
+    "videoUnplayable": "Acest video nu poate fi redat aici.",
+    "mobileData": "Ești pe date mobile. Videoul are {{size}}. Îl descarci acum?"
   },
   "userLink": {
     "openTitle": "Începi o conversație?",

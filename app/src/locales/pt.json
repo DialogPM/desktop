@@ -1402,8 +1402,20 @@
     "waitingBody": "Sua conta exige que novos logins sejam aprovados. Aprove este login em um dos seus outros dispositivos; a solicitação expira em 10 minutos.",
     "loginExpired": "O login não foi aprovado a tempo. Tente novamente.",
     "reportSpam": "Denunciar spam",
-    "reportTitle": "Denunciar spam e bloquear?",
-    "reportBody": "A conta é denunciada ao servidor para análise e bloqueada. As mensagens continuam com criptografia de ponta a ponta: a denúncia não inclui o conteúdo delas.",
+    "reportTitle": "Denunciar e bloquear?",
+    "reportBody": "A conta é denunciada ao servidor para análise e bloqueada.",
+    "reportConfirm": "Denunciar e bloquear",
+    "reportReason": "Motivo",
+    "reportReasons": {
+      "spam": "Spam",
+      "abuse": "Abuso",
+      "harassment": "Assédio",
+      "illegal": "Conteúdo ilegal",
+      "other": "Outro"
+    },
+    "reportComment": "Comentário (opcional)",
+    "reportMessages": "Enviar também as últimas 20 mensagens desta conversa",
+    "reportMessagesHint": "O operador do servidor poderá ler estas mensagens para ver o que aconteceu. Se a caixa não for marcada, nenhuma mensagem é enviada.",
     "reported": "Denunciado e bloqueado",
     "conflictTitle": "Dispositivo desconhecido bloqueado",
     "conflictOwn": "Um dispositivo com uma chave de segurança que não pertence à sua conta tentou entrar nela. Nada é enviado a ele. Verifique seus dispositivos conectados e remova qualquer um que você não reconheça.",
@@ -1823,7 +1835,12 @@
     "delete": "Excluir aviso",
     "new": "Novo",
     "notifyTitle": "{{server}} · Aviso",
-    "hidden": "Novo aviso do servidor"
+    "hidden": "Novo aviso do servidor",
+    "video": "Vídeo · {{size}}",
+    "playVideo": "Reproduzir vídeo",
+    "videoFailed": "Não foi possível baixar o vídeo.",
+    "videoUnplayable": "Este vídeo não pode ser reproduzido aqui.",
+    "mobileData": "Você está usando dados móveis. O vídeo tem {{size}}. Baixar agora?"
   },
   "userLink": {
     "openTitle": "Iniciar uma conversa?",

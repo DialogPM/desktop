@@ -1402,8 +1402,20 @@
     "waitingBody": "Hisobingiz yangi kirishlarni tasdiqlashni talab qiladi. Bu kirishni boshqa qurilmalaringizdan birida tasdiqlang; soʻrov 10 daqiqadan keyin bekor boʻladi.",
     "loginExpired": "Kirish oʻz vaqtida tasdiqlanmadi. Qayta urining.",
     "reportSpam": "Spam deb xabar berish",
-    "reportTitle": "Spam deb xabar berib, bloklansinmi?",
-    "reportBody": "Hisob koʻrib chiqish uchun serverga xabar qilinadi va bloklanadi. Xabarlar uchdan-uchga shifrlangan holda qoladi: shikoyatda ularning mazmuni boʻlmaydi.",
+    "reportTitle": "Xabar berib, bloklansinmi?",
+    "reportBody": "Hisob koʻrib chiqish uchun serverga xabar qilinadi va bloklanadi.",
+    "reportConfirm": "Xabar berish va bloklash",
+    "reportReason": "Sabab",
+    "reportReasons": {
+      "spam": "Spam",
+      "abuse": "Haqorat",
+      "harassment": "Taʼqib qilish",
+      "illegal": "Noqonuniy kontent",
+      "other": "Boshqa"
+    },
+    "reportComment": "Izoh (ixtiyoriy)",
+    "reportMessages": "Bu suhbatdagi oxirgi 20 ta xabarni ham yuborish",
+    "reportMessagesHint": "Server operatori nima boʻlganini koʻrish uchun bu xabarlarni oʻqiy oladi. Belgilanmasa, hech qanday xabar yuborilmaydi.",
     "reported": "Xabar berildi va bloklandi",
     "conflictTitle": "Notanish qurilma bloklandi",
     "conflictOwn": "Hisobingizga tegishli boʻlmagan xavfsizlik kalitli qurilma unga qoʻshilishga urindi. Unga hech narsa yuborilmaydi. Bogʻlangan qurilmalaringizni tekshiring va tanimaganlaringizni olib tashlang.",
@@ -1823,7 +1835,12 @@
     "delete": "Eʼlonni oʻchirish",
     "new": "Yangi",
     "notifyTitle": "{{server}} · Eʼlon",
-    "hidden": "Serverdan yangi eʼlon"
+    "hidden": "Serverdan yangi eʼlon",
+    "video": "Video · {{size}}",
+    "playVideo": "Videoni ijro etish",
+    "videoFailed": "Videoni yuklab olib bo‘lmadi.",
+    "videoUnplayable": "Bu videoni bu yerda ijro etib bo‘lmaydi.",
+    "mobileData": "Siz mobil internetdan foydalanyapsiz. Video hajmi {{size}}. Hozir yuklab olinsinmi?"
   },
   "userLink": {
     "openTitle": "Suhbat boshlansinmi?",

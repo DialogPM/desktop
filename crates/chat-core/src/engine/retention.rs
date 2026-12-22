@@ -340,10 +340,12 @@ impl Inner {
     pub async fn run_media_check(&self) -> Result<MediaCheck> {
         let limit = std::time::Duration::from_millis(self.media_retention_limit_ms().max(0) as u64);
         let messages = self.referenced_message_media()?;
-        // In use and under no period: avatars, and the files of scheduled messages (kept from
-        // the moment a message is scheduled until it is sent, engine/scheduled.rs).
+        // In use and under no period: avatars, the files of scheduled messages (kept from the
+        // moment a message is scheduled until it is sent, engine/scheduled.rs), and the videos of
+        // the operator's notices (they go with their notice, engine/operator.rs).
         let mut avatars = self.referenced_avatars()?;
         avatars.extend(self.referenced_scheduled_media()?);
+        avatars.extend(self.referenced_notice_media()?);
         let now = crate::platform::time::now();
         let mut stray = Vec::new();
         let mut too_old = Vec::new();

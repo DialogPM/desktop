@@ -413,6 +413,8 @@ pub struct Inner {
     /// Serializes the steps that read our key transparency head, ask the server about it and
     /// store the next one (engine/keytrans.rs).
     pub kt_lock: Rc<tokio::sync::Mutex<()>>,
+    /// One download of a notice's video at a time (engine/operator.rs).
+    pub(crate) notice_media_lock: Rc<tokio::sync::Mutex<()>>,
     /// Set after a send to our own account succeeded with no other devices.
     pub no_other_devices: Cell<bool>,
     /// Device linking in progress on this device (either side).
@@ -497,6 +499,7 @@ impl Inner {
             background: RefCell::new(Vec::new()),
             send_lock: Rc::new(tokio::sync::Mutex::new(())),
             kt_lock: Rc::new(tokio::sync::Mutex::new(())),
+            notice_media_lock: Rc::new(tokio::sync::Mutex::new(())),
             no_other_devices: Cell::new(false),
             link: RefCell::new(None),
             call_offers: RefCell::new(HashMap::new()),

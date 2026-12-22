@@ -699,6 +699,15 @@ export function buildDb(): MockDb {
         received_at: now - 5 * DAY,
         read: true,
       },
+      {
+        id: 0,
+        title: "See how calls answer themselves",
+        body: "A short video about automatic answer, new in this version.",
+        created_at: now - 6 * DAY,
+        received_at: now - 6 * DAY,
+        read: true,
+        media: { mime: "video/mp4", size: 48_600_000, local_path: null },
+      },
     ],
   };
 }

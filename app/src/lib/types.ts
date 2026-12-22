@@ -1296,6 +1296,15 @@ export interface Notice {
   /** When this device received it (ms). */
   received_at: number;
   read: boolean;
+  /** The video that comes with it, signed by the operator like the text (an older core: absent). */
+  media?: NoticeMedia | null;
+}
+
+export interface NoticeMedia {
+  mime: string;
+  size: number;
+  /** The file on this device; null until the user asked for it (download_notice_media). */
+  local_path: string | null;
 }
 
 export interface NoticeList {
@@ -1629,3 +1638,7 @@ export interface AssistantConvState {
   suggestion: string | null;
   approval: AssistantApproval | null;
 }
+
+/** Why an account is reported (POST /v1/report). */
+export const REPORT_REASONS = ["spam", "abuse", "harassment", "illegal", "other"] as const;
+export type ReportReason = (typeof REPORT_REASONS)[number];

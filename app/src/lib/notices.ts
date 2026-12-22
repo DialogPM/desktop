@@ -53,6 +53,27 @@ export function allRead(s: NoticesState): NoticesState {
   return withUnread(s, 0);
 }
 
+/** A video being downloaded, or whose download failed. Not here: neither. */
+export interface NoticeDownload {
+  done: number;
+  total: number;
+  failed: boolean;
+}
+export type NoticeDownloads = Readonly<Record<number, NoticeDownload>>;
+
+/** Progress counts only while the download runs: a late event must not hide its failure. */
+export function withProgress(d: NoticeDownloads, id: number, done: number, total: number): NoticeDownloads {
+  const old = d[id];
+  if (!old || old.failed || !(total > 0)) return d;
+  return { ...d, [id]: { done: Math.min(Math.max(done, 0), total), total, failed: false } };
+}
+
+export function withoutDownload(d: NoticeDownloads, id: number): NoticeDownloads {
+  if (!(id in d)) return d;
+  const { [id]: _, ...rest } = d;
+  return rest;
+}
+
 /** A notice deleted on this device. */
 export function withoutNotice(s: NoticesState, id: number): NoticesState {
   const old = s.notices.find((x) => x.id === id);

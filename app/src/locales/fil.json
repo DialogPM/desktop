@@ -1402,8 +1402,20 @@
     "waitingBody": "Kailangang aprubahan ang mga bagong pag-log in sa iyong account. Aprubahan ang pag-log in na ito sa isa sa iyong ibang device; mag-e-expire ang kahilingan sa loob ng 10 minuto.",
     "loginExpired": "Hindi naaprubahan sa tamang oras ang pag-log in. Subukang muli.",
     "reportSpam": "I-report bilang spam",
-    "reportTitle": "I-report bilang spam at i-block?",
-    "reportBody": "Iire-report ang account sa server para masuri at iba-block ito. Mananatiling naka-encrypt end-to-end ang mga mensahe: hindi kasama sa report ang laman ng mga ito.",
+    "reportTitle": "I-report at i-block?",
+    "reportBody": "Iire-report ang account sa server para masuri at iba-block ito.",
+    "reportConfirm": "I-report at i-block",
+    "reportReason": "Dahilan",
+    "reportReasons": {
+      "spam": "Spam",
+      "abuse": "Pang-aabuso",
+      "harassment": "Panliligalig",
+      "illegal": "Ilegal na content",
+      "other": "Iba pa"
+    },
+    "reportComment": "Komento (opsyonal)",
+    "reportMessages": "Ipadala rin ang huling 20 mensahe ng usapang ito",
+    "reportMessagesHint": "Mababasa ng operator ng server ang mga mensaheng ito para makita kung ano ang nangyari. Kung hindi mo ito lalagyan ng tsek, walang ipapadalang mensahe.",
     "reported": "Na-report at na-block",
     "conflictTitle": "Na-block ang hindi kilalang device",
     "conflictOwn": "May device na may susi sa seguridad na hindi pag-aari ng iyong account ang sumubok na sumali rito. Walang ipinapadala rito. Tingnan ang iyong mga naka-link na device at alisin ang anumang hindi mo nakikilala.",
@@ -1823,7 +1835,12 @@
     "delete": "I-delete ang abiso",
     "new": "Bago",
     "notifyTitle": "{{server}} · Abiso",
-    "hidden": "Bagong abiso mula sa server"
+    "hidden": "Bagong abiso mula sa server",
+    "video": "Video · {{size}}",
+    "playVideo": "I-play ang video",
+    "videoFailed": "Hindi ma-download ang video.",
+    "videoUnplayable": "Hindi mape-play ang video na ito rito.",
+    "mobileData": "Naka-mobile data ka. {{size}} ang laki ng video. I-download na ngayon?"
   },
   "userLink": {
     "openTitle": "Magsimula ng usapan?",

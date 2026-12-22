@@ -17,6 +17,7 @@ import {
   withDevice,
   type DeviceKind,
 } from "../../lib/mediaDevices";
+import { micMeter, type MicMeter } from "../../lib/micLevel";
 import { AUDIO, VIDEO } from "../../store/calls";
 
 const DEFAULT = "";
@@ -54,7 +55,7 @@ function MicTest({ deviceId }: { deviceId: string | null }) {
     if (!on) return;
     let stopped = false;
     let stream: MediaStream | null = null;
-    let ctx: AudioContext | null = null;
+    let meter: MicMeter | null = null;
     let raf = 0;
     void (async () => {
       try {
@@ -74,17 +75,11 @@ function MicTest({ deviceId }: { deviceId: string | null }) {
         return;
       }
       void refreshDevices();
-      ctx = new AudioContext();
-      const analyser = ctx.createAnalyser();
-      analyser.fftSize = 512;
-      ctx.createMediaStreamSource(stream).connect(analyser);
-      const buf = new Float32Array(analyser.fftSize);
+      const m = micMeter(stream);
+      meter = m;
       const tick = () => {
-        analyser.getFloatTimeDomainData(buf);
-        let sum = 0;
-        for (const v of buf) sum += v * v;
         // RMS on a rough log scale: speech fills most of the bar.
-        setLevel(Math.min(1, Math.sqrt(sum / buf.length) * 6));
+        setLevel(Math.min(1, m.level() * 6));
         raf = requestAnimationFrame(tick);
       };
       tick();
@@ -93,7 +88,7 @@ function MicTest({ deviceId }: { deviceId: string | null }) {
       stopped = true;
       cancelAnimationFrame(raf);
       stream?.getTracks().forEach((tr) => tr.stop());
-      void ctx?.close().catch(() => undefined);
+      meter?.close();
       setLevel(0);
     };
   }, [on, deviceId]);

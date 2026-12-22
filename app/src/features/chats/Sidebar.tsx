@@ -170,8 +170,8 @@ function ChatsPane() {
         </div>
         <div className="list-head-actions">
           <Tooltip label={t("newChat.title")}>
-            <button type="button" className="icon-btn" onClick={() => setApp({ sidebar: "new_chat" })} aria-label={t("newChat.title")}>
-              <Icon name="edit" size={19} />
+            <button type="button" className="icon-btn" data-tone="primary" onClick={() => setApp({ sidebar: "new_chat" })} aria-label={t("newChat.title")}>
+              <Icon name="plus" size={21} />
             </button>
           </Tooltip>
           <AdaptiveMenu

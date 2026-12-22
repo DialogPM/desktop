@@ -1402,8 +1402,20 @@
     "waitingBody": "Llogaria jote kërkon që hyrjet e reja të miratohen. Mirato këtë hyrje në një nga pajisjet e tua të tjera; kërkesa skadon pas 10 minutash.",
     "loginExpired": "Hyrja nuk u miratua në kohë. Provo sërish.",
     "reportSpam": "Raporto si të padëshiruar",
-    "reportTitle": "Të raportohet si i padëshiruar dhe të bllokohet?",
-    "reportBody": "Llogaria i raportohet serverit për shqyrtim dhe bllokohet. Mesazhet mbeten të enkriptuara skaj më skaj: raporti nuk përfshin përmbajtjen e tyre.",
+    "reportTitle": "Të raportohet dhe të bllokohet?",
+    "reportBody": "Llogaria i raportohet serverit për shqyrtim dhe bllokohet.",
+    "reportConfirm": "Raporto dhe blloko",
+    "reportReason": "Arsyeja",
+    "reportReasons": {
+      "spam": "Mesazhe të padëshiruara",
+      "abuse": "Abuzim",
+      "harassment": "Ngacmim",
+      "illegal": "Përmbajtje e paligjshme",
+      "other": "Tjetër"
+    },
+    "reportComment": "Koment (opsional)",
+    "reportMessages": "Dërgo edhe 20 mesazhet e fundit të kësaj bisede",
+    "reportMessagesHint": "Operatori i serverit do të mund t'i lexojë këto mesazhe për të parë çfarë ka ndodhur. Nëse nuk e zgjedh këtë, nuk dërgohet asnjë mesazh.",
     "reported": "U raportua dhe u bllokua",
     "conflictTitle": "U bllokua një pajisje e panjohur",
     "conflictOwn": "Një pajisje me çelës sigurie që nuk i përket llogarisë tënde u përpoq t'i bashkohej asaj. Asaj nuk i dërgohet asgjë. Kontrollo pajisjet e lidhura dhe hiq ato që nuk i njeh.",
@@ -1823,7 +1835,12 @@
     "delete": "Fshi njoftimin",
     "new": "I ri",
     "notifyTitle": "{{server}} · Njoftim",
-    "hidden": "Njoftim i ri nga serveri"
+    "hidden": "Njoftim i ri nga serveri",
+    "video": "Video · {{size}}",
+    "playVideo": "Luaj videon",
+    "videoFailed": "Videoja nuk mund të shkarkohej.",
+    "videoUnplayable": "Kjo video nuk mund të luhet këtu.",
+    "mobileData": "Po përdor të dhënat celulare. Videoja është {{size}}. Ta shkarkoj tani?"
   },
   "userLink": {
     "openTitle": "Të niset një bisedë?",

@@ -1417,8 +1417,20 @@
     "waitingBody": "Jūsu kontā jaunām pierakstīšanās reizēm vajadzīgs apstiprinājums. Apstipriniet šo pierakstīšanos kādā no savām citām ierīcēm; pieprasījums zaudēs derīgumu pēc 10 minūtēm.",
     "loginExpired": "Pierakstīšanās netika apstiprināta laikā. Mēģiniet vēlreiz.",
     "reportSpam": "Ziņot par surogātpastu",
-    "reportTitle": "Ziņot par surogātpastu un bloķēt?",
-    "reportBody": "Par kontu tiek ziņots serverim pārskatīšanai, un tas tiek bloķēts. Ziņas paliek pilnīgi šifrētas: ziņojumā nav to satura.",
+    "reportTitle": "Ziņot un bloķēt?",
+    "reportBody": "Par kontu tiek ziņots serverim pārskatīšanai, un tas tiek bloķēts.",
+    "reportConfirm": "Ziņot un bloķēt",
+    "reportReason": "Iemesls",
+    "reportReasons": {
+      "spam": "Surogātpasts",
+      "abuse": "Ļaunprātīga izmantošana",
+      "harassment": "Uzmākšanās",
+      "illegal": "Nelikumīgs saturs",
+      "other": "Cits"
+    },
+    "reportComment": "Komentārs (neobligāts)",
+    "reportMessages": "Nosūtīt arī pēdējās 20 šīs sarunas ziņas",
+    "reportMessagesHint": "Servera uzturētājs varēs izlasīt šīs ziņas, lai redzētu, kas noticis. Ja to neatzīmēsiet, ziņas netiks nosūtītas.",
     "reported": "Ziņots un bloķēts",
     "conflictTitle": "Nezināma ierīce bloķēta",
     "conflictOwn": "Ierīce ar drošības atslēgu, kas nepieder jūsu kontam, mēģināja tam pievienoties. Tai nekas netiek sūtīts. Pārbaudiet savas piesaistītās ierīces un noņemiet tās, kuras neatpazīstat.",
@@ -1843,7 +1855,12 @@
     "delete": "Dzēst paziņojumu",
     "new": "Jauns",
     "notifyTitle": "{{server}} · Paziņojums",
-    "hidden": "Jauns paziņojums no servera"
+    "hidden": "Jauns paziņojums no servera",
+    "video": "Video · {{size}}",
+    "playVideo": "Atskaņot video",
+    "videoFailed": "Video neizdevās lejupielādēt.",
+    "videoUnplayable": "Šo video šeit nevar atskaņot.",
+    "mobileData": "Tiek izmantoti mobilie dati. Video lielums ir {{size}}. Vai lejupielādēt tagad?"
   },
   "userLink": {
     "openTitle": "Sākt sarunu?",

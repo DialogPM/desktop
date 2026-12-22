@@ -22,7 +22,7 @@ import { getNotifyPrefs } from "../lib/notifyPrefs";
 import { setAppBadge, showNotification } from "../lib/platform";
 import { playInChat, playIncoming } from "../lib/sounds";
 import { openConversation, openNotices, reloadConversations } from "./actions";
-import { applyNotice, applyNoticesUnread, markNoticesRead, useNotices } from "./notices";
+import { applyNotice, applyNoticeProgress, applyNoticesUnread, markNoticesRead, useNotices } from "./notices";
 import { applyCallEntriesDeleted, applyCallLogChanged } from "./callLog";
 import { isCallEntryId, missedCallNotification } from "../lib/callLog";
 import { serverName } from "./selectors";
@@ -310,6 +310,7 @@ export function startEventBridge(): () => void {
     }),
     onEvent("notice", (n) => later(() => onNotice(n))),
     onEvent("notices_changed", (p) => later(() => applyNoticesUnread(p.unread))),
+    onEvent("notice_media_progress", (p) => later(() => applyNoticeProgress(p))),
     onEvent("assistant_state", (p) => later(() => applyAssistantState(p))),
     onEvent("assistant_settings", (p) => later(() => applyAssistantSettings(p))),
     onEvent("logged_out", (p) => {

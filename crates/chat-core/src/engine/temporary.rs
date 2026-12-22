@@ -158,7 +158,8 @@ impl Inner {
         if let Ok(entries) = crate::platform::fs::read_dir(from) {
             for e in entries.flatten() {
                 let name = e.file_name().to_string_lossy().to_string();
-                if !name.starts_with("avatar-") {
+                // Avatars and the videos of the operator's notices are not part of any chat.
+                if !name.starts_with("avatar-") && !name.starts_with(super::operator::MEDIA_PREFIX) {
                     let _ = crate::platform::fs::rename(e.path(), to.join(&name));
                 }
             }

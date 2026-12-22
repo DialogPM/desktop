@@ -1402,8 +1402,20 @@
     "waitingBody": "Ditt konto kräver att nya inloggningar godkänns. Godkänn den här inloggningen på någon av dina andra enheter; begäran går ut om 10 minuter.",
     "loginExpired": "Inloggningen godkändes inte i tid. Försök igen.",
     "reportSpam": "Rapportera skräppost",
-    "reportTitle": "Rapportera skräppost och blockera?",
-    "reportBody": "Kontot rapporteras till servern för granskning och blockeras. Meddelandena förblir end-to-end-krypterade: rapporten innehåller inte deras innehåll.",
+    "reportTitle": "Rapportera och blockera?",
+    "reportBody": "Kontot rapporteras till servern för granskning och blockeras.",
+    "reportConfirm": "Rapportera och blockera",
+    "reportReason": "Orsak",
+    "reportReasons": {
+      "spam": "Skräppost",
+      "abuse": "Kränkande beteende",
+      "harassment": "Trakasserier",
+      "illegal": "Olagligt innehåll",
+      "other": "Annat"
+    },
+    "reportComment": "Kommentar (valfritt)",
+    "reportMessages": "Skicka även de senaste 20 meddelandena i den här konversationen",
+    "reportMessagesHint": "Serverns operatör kommer att kunna läsa meddelandena för att se vad som har hänt. Om du inte kryssar i rutan skickas inga meddelanden.",
     "reported": "Rapporterad och blockerad",
     "conflictTitle": "Okänd enhet blockerad",
     "conflictOwn": "En enhet med en säkerhetsnyckel som inte tillhör ditt konto försökte ansluta till det. Inget skickas till den. Kontrollera dina länkade enheter och ta bort dem du inte känner igen.",
@@ -1823,7 +1835,12 @@
     "delete": "Radera servermeddelandet",
     "new": "Nytt",
     "notifyTitle": "{{server}} · Servermeddelande",
-    "hidden": "Nytt meddelande från servern"
+    "hidden": "Nytt meddelande från servern",
+    "video": "Video · {{size}}",
+    "playVideo": "Spela upp videon",
+    "videoFailed": "Videon kunde inte laddas ner.",
+    "videoUnplayable": "Den här videon kan inte spelas upp här.",
+    "mobileData": "Du använder mobildata. Videon är {{size}}. Ladda ner den nu?"
   },
   "userLink": {
     "openTitle": "Starta en konversation?",

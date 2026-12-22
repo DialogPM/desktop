@@ -1691,6 +1691,18 @@ export const mockBackend: Backend = {
     emit("notices_changed", { unread: 0 });
     return { unread: 0 };
   },
+  async downloadNoticeMedia(req) {
+    const n = data().notices.find((x) => x.id === req.id);
+    if (!n?.media) return fail("not_found", "the notice has no media");
+    const total = n.media.size;
+    for (let i = 0; i <= 10; i++) {
+      emit("notice_media_progress", { id: req.id, done: Math.round((total * i) / 10), total });
+      await new Promise((r) => setTimeout(r, 200));
+    }
+    // There is no file in the mock: the player shows that it cannot be played.
+    n.media.local_path = "data:video/mp4;base64,";
+    return clone(n);
+  },
   async deleteNotice(req) {
     await latency();
     const d = data();

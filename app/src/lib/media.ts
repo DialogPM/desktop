@@ -146,6 +146,32 @@ export function forgetMediaSrc(path: string) {
   if (url?.startsWith("blob:")) URL.revokeObjectURL(url);
 }
 
+const PIECE = 4 * 1024 * 1024;
+
+/**
+ * Where a long video (a notice's, up to hundreds of megabytes) can be played from as it is read,
+ * without loading it first. Null where there is no such address (the web client, the mock). A
+ * webview may refuse it: then `readVideoBlob`.
+ */
+export function videoStreamUrl(path: string): string | null {
+  if (isPassthrough(path)) return path;
+  return IS_TAURI ? protocolUrl(path) : null;
+}
+
+/**
+ * The same video as a Blob, read in pieces so that neither side holds a second copy of it. The
+ * caller makes its blob: URL and revokes it when the player goes away.
+ */
+export async function readVideoBlob(path: string, size: number, mime: string): Promise<Blob> {
+  if (!IS_TAURI) return new Blob([await invoke<ArrayBuffer>("read_media", { path })], { type: mime });
+  const parts: Blob[] = [];
+  for (let start = 0; start < size; start += PIECE) {
+    const buf = await invoke<ArrayBuffer>("read_media", { path, start, end: Math.min(size, start + PIECE) });
+    parts.push(new Blob([buf]));
+  }
+  return new Blob(parts, { type: mime });
+}
+
 /** React hook: a loadable URL for a local media path (undefined while loading or missing). */
 export function useMediaSrc(path: string | null | undefined, mimeHint?: string): string | undefined {
   const [state, setState] = useState(() => ({ path, src: peekMediaSrc(path, mimeHint) }));

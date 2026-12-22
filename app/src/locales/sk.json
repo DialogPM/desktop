@@ -1432,8 +1432,20 @@
     "waitingBody": "Váš účet vyžaduje schvaľovanie nových prihlásení. Schváľte toto prihlásenie na niektorom z ďalších zariadení; žiadosť vyprší o 10 minút.",
     "loginExpired": "Prihlásenie nebolo schválené včas. Skúste to znova.",
     "reportSpam": "Nahlásiť spam",
-    "reportTitle": "Nahlásiť spam a zablokovať?",
-    "reportBody": "Účet sa nahlási serveru na preverenie a zablokuje sa. Správy zostávajú koncovo šifrované: nahlásenie neobsahuje ich obsah.",
+    "reportTitle": "Nahlásiť a zablokovať?",
+    "reportBody": "Účet sa nahlási serveru na preverenie a zablokuje sa.",
+    "reportConfirm": "Nahlásiť a zablokovať",
+    "reportReason": "Dôvod",
+    "reportReasons": {
+      "spam": "Spam",
+      "abuse": "Zneužitie",
+      "harassment": "Obťažovanie",
+      "illegal": "Nezákonný obsah",
+      "other": "Iné"
+    },
+    "reportComment": "Komentár (nepovinný)",
+    "reportMessages": "Odoslať aj posledných 20 správ tejto konverzácie",
+    "reportMessagesHint": "Prevádzkovateľ servera si bude môcť tieto správy prečítať, aby videl, čo sa stalo. Ak voľbu nezaškrtnete, žiadne správy sa neodošlú.",
     "reported": "Nahlásené a zablokované",
     "conflictTitle": "Neznáme zariadenie bolo zablokované",
     "conflictOwn": "Zariadenie s bezpečnostným kľúčom, ktorý nepatrí vášmu účtu, sa k nemu pokúsilo pripojiť. Nič sa mu neposiela. Skontrolujte prepojené zariadenia a odstráňte tie, ktoré nepoznáte.",
@@ -1863,7 +1875,12 @@
     "delete": "Odstrániť oznámenie",
     "new": "Nové",
     "notifyTitle": "{{server}} · Oznámenie",
-    "hidden": "Nové oznámenie zo servera"
+    "hidden": "Nové oznámenie zo servera",
+    "video": "Video · {{size}}",
+    "playVideo": "Prehrať video",
+    "videoFailed": "Video sa nepodarilo stiahnuť.",
+    "videoUnplayable": "Toto video sa tu nedá prehrať.",
+    "mobileData": "Používate mobilné dáta. Video má {{size}}. Stiahnuť teraz?"
   },
   "userLink": {
     "openTitle": "Začať konverzáciu?",

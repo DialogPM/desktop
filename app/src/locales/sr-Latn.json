@@ -1417,8 +1417,20 @@
     "waitingBody": "Vaš nalog zahteva odobrenje novih prijava. Odobrite ovu prijavu na nekom od svojih drugih uređaja; zahtev ističe za 10 minuta.",
     "loginExpired": "Prijava nije odobrena na vreme. Pokušajte ponovo.",
     "reportSpam": "Prijavi neželjene poruke",
-    "reportTitle": "Prijaviti neželjene poruke i blokirati?",
-    "reportBody": "Nalog se prijavljuje serveru na proveru i blokira se. Poruke ostaju sveobuhvatno šifrovane: prijava ne sadrži njihov sadržaj.",
+    "reportTitle": "Prijaviti i blokirati?",
+    "reportBody": "Nalog se prijavljuje serveru na proveru i blokira se.",
+    "reportConfirm": "Prijavi i blokiraj",
+    "reportReason": "Razlog",
+    "reportReasons": {
+      "spam": "Neželjene poruke",
+      "abuse": "Zloupotreba",
+      "harassment": "Uznemiravanje",
+      "illegal": "Nezakonit sadržaj",
+      "other": "Drugo"
+    },
+    "reportComment": "Komentar (opciono)",
+    "reportMessages": "Pošalji i poslednjih 20 poruka ovog razgovora",
+    "reportMessagesHint": "Operater servera moći će da pročita ove poruke kako bi video šta se dogodilo. Ako ovo ne označite, poruke se ne šalju.",
     "reported": "Prijavljeno i blokirano",
     "conflictTitle": "Nepoznat uređaj je blokiran",
     "conflictOwn": "Uređaj sa bezbednosnim ključem koji ne pripada vašem nalogu pokušao je da mu se pridruži. Ništa mu se ne šalje. Proverite povezane uređaje i uklonite svaki koji ne prepoznajete.",
@@ -1843,7 +1855,12 @@
     "delete": "Izbriši obaveštenje",
     "new": "Novo",
     "notifyTitle": "{{server}} · Obaveštenje",
-    "hidden": "Novo obaveštenje sa servera"
+    "hidden": "Novo obaveštenje sa servera",
+    "video": "Video · {{size}}",
+    "playVideo": "Pusti video",
+    "videoFailed": "Video nije moguće preuzeti.",
+    "videoUnplayable": "Ovaj video ne može da se pusti ovde.",
+    "mobileData": "Koristite mobilne podatke. Video ima {{size}}. Preuzeti sada?"
   },
   "userLink": {
     "openTitle": "Započeti razgovor?",

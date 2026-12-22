@@ -1414,8 +1414,20 @@
     "waitingBody": "Il tuo account richiede l'approvazione dei nuovi accessi. Approva questo accesso su uno degli altri tuoi dispositivi; la richiesta scade tra 10 minuti.",
     "loginExpired": "L'accesso non è stato approvato in tempo. Riprova.",
     "reportSpam": "Segnala spam",
-    "reportTitle": "Segnalare come spam e bloccare?",
-    "reportBody": "L'account viene segnalato al server per la verifica e bloccato. I messaggi restano crittografati end-to-end: la segnalazione non include il loro contenuto.",
+    "reportTitle": "Segnalare e bloccare?",
+    "reportBody": "L'account viene segnalato al server per la verifica e bloccato.",
+    "reportConfirm": "Segnala e blocca",
+    "reportReason": "Motivo",
+    "reportReasons": {
+      "spam": "Spam",
+      "abuse": "Abuso",
+      "harassment": "Molestie",
+      "illegal": "Contenuto illegale",
+      "other": "Altro"
+    },
+    "reportComment": "Commento (facoltativo)",
+    "reportMessages": "Invia anche gli ultimi 20 messaggi di questa conversazione",
+    "reportMessagesHint": "Il gestore del server potrà leggere questi messaggi per capire che cosa è successo. Se non selezioni la casella, non viene inviato alcun messaggio.",
     "reported": "Segnalato e bloccato",
     "conflictTitle": "Dispositivo sconosciuto bloccato",
     "conflictOwn": "Un dispositivo con una chiave di sicurezza che non appartiene al tuo account ha tentato di aggiungersi. Non gli viene inviato nulla. Controlla i dispositivi collegati e rimuovi quelli che non riconosci.",
@@ -1835,7 +1847,12 @@
     "delete": "Elimina avviso",
     "new": "Nuovo",
     "notifyTitle": "{{server}} · Avviso",
-    "hidden": "Nuovo avviso dal server"
+    "hidden": "Nuovo avviso dal server",
+    "video": "Video · {{size}}",
+    "playVideo": "Riproduci video",
+    "videoFailed": "Impossibile scaricare il video.",
+    "videoUnplayable": "Questo video non può essere riprodotto qui.",
+    "mobileData": "Stai usando i dati mobili. Il video è di {{size}}. Vuoi scaricarlo ora?"
   },
   "userLink": {
     "openTitle": "Iniziare una conversazione?",

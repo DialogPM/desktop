@@ -18,6 +18,7 @@ import { attempt, loadMessages, notifyOk, openConversation, patchConversation, p
 import { MuteExceptions } from "./MuteExceptions";
 import { getApp, setApp, upsertContact, upsertConversation } from "../../store/app";
 import { openExportChat } from "./exportDialog";
+import { ReportDialog } from "./ReportDialog";
 import { RenameContactForm } from "./RenameContactForm";
 import { DISAPPEARING_OPTIONS } from "../../lib/messageText";
 import { sessionsAllowed, sessionsOn } from "../sessions/sessionLogic";
@@ -261,23 +262,9 @@ export function confirmBlock(accountId: string, name: string, block: boolean) {
   });
 }
 
-/** Reports the account to the server for review and blocks it. */
+/** Asks why, then reports the account to the server for review and blocks it. */
 export function confirmReportSpam(accountId: string) {
-  const t = i18n.t.bind(i18n);
-  modals.openConfirmModal({
-    title: t("security.reportTitle"),
-    children: <Text size="sm" c="dimmed">{t("security.reportBody")}</Text>,
-    labels: { confirm: t("security.reportSpam"), cancel: t("common.cancel") },
-    confirmProps: { color: "red" },
-    onConfirm: () =>
-      void (async () => {
-        const c = await attempt(() => api.reportSpam({ account_id: accountId, block: true }));
-        if (c) {
-          upsertContact(c);
-          notifyOk(t("security.reported"));
-        }
-      })(),
-  });
+  modals.open({ title: i18n.t("security.reportTitle"), children: <ReportDialog accountId={accountId} />, size: 440 });
 }
 
 export function confirmLeaveGroup(conv: Conversation) {

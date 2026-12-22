@@ -37,6 +37,7 @@ import { openCallChat, useCallView } from "../../store/callView";
 import { statusText, useElapsed } from "./callStatus";
 import { DeviceButton, SwitchCameraButton } from "./DeviceButton";
 import { VoiceFxButton } from "./VoiceFxButton";
+import { VoiceWaves } from "./VoiceWaves";
 import { PipButton } from "./PipButton";
 import { usePictureInPicture } from "./usePictureInPicture";
 import { FloatingReactions, ReactionButton } from "./CallReactions";
@@ -344,6 +345,7 @@ function VideoCall({ call, elapsed }: { call: CallState; elapsed: number }) {
       ) : (
         <div className="call-video-placeholder">
           <div className="call-avatar" data-pulse={call.phase !== "active"}>
+            <VoiceWaves call={call} />
             <UserAvatar name={call.peerName} path={call.peerAvatar} seed={call.conversationId} size={128} />
           </div>
           {call.phase === "active" && (call.video || call.cameraOn) && !call.remoteCameraOn && (
@@ -411,6 +413,7 @@ export function CallScreen() {
           {t("call.encrypted")}
         </div>
         <div className="call-avatar" data-pulse={call.phase !== "active"}>
+          <VoiceWaves call={call} />
           <UserAvatar name={call.peerName} path={call.peerAvatar} seed={call.conversationId} size={112} />
         </div>
         <div className="call-name-line">

@@ -1432,8 +1432,20 @@
     "waitingBody": "Váš účet vyžaduje schvalování nových přihlášení. Schvalte toto přihlášení na jednom ze svých dalších zařízení; žádost vyprší za 10 minut.",
     "loginExpired": "Přihlášení nebylo včas schváleno. Zkuste to znovu.",
     "reportSpam": "Nahlásit spam",
-    "reportTitle": "Nahlásit spam a zablokovat?",
-    "reportBody": "Účet bude nahlášen serveru ke kontrole a zablokován. Zprávy zůstávají koncově šifrované: hlášení neobsahuje jejich obsah.",
+    "reportTitle": "Nahlásit a zablokovat?",
+    "reportBody": "Účet bude nahlášen serveru ke kontrole a zablokován.",
+    "reportConfirm": "Nahlásit a zablokovat",
+    "reportReason": "Důvod",
+    "reportReasons": {
+      "spam": "Spam",
+      "abuse": "Zneužití",
+      "harassment": "Obtěžování",
+      "illegal": "Nezákonný obsah",
+      "other": "Jiné"
+    },
+    "reportComment": "Komentář (nepovinný)",
+    "reportMessages": "Odeslat také posledních 20 zpráv této konverzace",
+    "reportMessagesHint": "Provozovatel serveru si bude moci tyto zprávy přečíst, aby viděl, co se stalo. Pokud volbu nezaškrtnete, žádné zprávy se neodešlou.",
     "reported": "Nahlášeno a zablokováno",
     "conflictTitle": "Neznámé zařízení zablokováno",
     "conflictOwn": "Zařízení s bezpečnostním klíčem, který nepatří k vašemu účtu, se k němu pokusilo připojit. Nic se mu neposílá. Zkontrolujte propojená zařízení a odeberte ta, která nepoznáváte.",
@@ -1863,7 +1875,12 @@
     "delete": "Smazat oznámení",
     "new": "Nové",
     "notifyTitle": "{{server}} · Oznámení",
-    "hidden": "Nové oznámení ze serveru"
+    "hidden": "Nové oznámení ze serveru",
+    "video": "Video · {{size}}",
+    "playVideo": "Přehrát video",
+    "videoFailed": "Video se nepodařilo stáhnout.",
+    "videoUnplayable": "Toto video zde nelze přehrát.",
+    "mobileData": "Používáte mobilní data. Video má {{size}}. Stáhnout teď?"
   },
   "userLink": {
     "openTitle": "Začít konverzaci?",

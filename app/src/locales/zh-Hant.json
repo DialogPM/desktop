@@ -1387,8 +1387,20 @@
     "waitingBody": "你的帳戶要求新登入須經批准。請在你的其他裝置上批准這次登入；請求會在 10 分鐘後過期。",
     "loginExpired": "登入未能及時獲批准。請再試一次。",
     "reportSpam": "舉報垃圾訊息",
-    "reportTitle": "要舉報垃圾訊息並封鎖嗎？",
-    "reportBody": "該帳戶會被舉報至伺服器以供審查，並會被封鎖。訊息仍經端對端加密：舉報不包括訊息內容。",
+    "reportTitle": "要舉報並封鎖嗎？",
+    "reportBody": "該帳戶會被舉報至伺服器以供審查，並會被封鎖。",
+    "reportConfirm": "舉報並封鎖",
+    "reportReason": "原因",
+    "reportReasons": {
+      "spam": "垃圾訊息",
+      "abuse": "辱罵或濫用",
+      "harassment": "騷擾",
+      "illegal": "違法內容",
+      "other": "其他"
+    },
+    "reportComment": "備註（選填）",
+    "reportMessages": "同時傳送此對話的最近 20 則訊息",
+    "reportMessagesHint": "伺服器營運者將能閱讀這些訊息，以了解發生了什麼事。如果不勾選，則不會傳送任何訊息。",
     "reported": "已舉報並封鎖",
     "conflictTitle": "已封鎖不明裝置",
     "conflictOwn": "一部安全金鑰不屬於你帳戶的裝置試圖加入你的帳戶。不會向它傳送任何內容。請檢查你已連結的裝置，並移除任何你不認得的裝置。",
@@ -1803,7 +1815,12 @@
     "delete": "刪除公告",
     "new": "新",
     "notifyTitle": "{{server}} · 公告",
-    "hidden": "來自伺服器的新公告"
+    "hidden": "來自伺服器的新公告",
+    "video": "影片 · {{size}}",
+    "playVideo": "播放影片",
+    "videoFailed": "無法下載影片。",
+    "videoUnplayable": "無法在此播放這部影片。",
+    "mobileData": "你正在使用行動數據。影片大小為 {{size}}。要現在下載嗎？"
   },
   "userLink": {
     "openTitle": "要開始對話嗎？",

@@ -162,7 +162,7 @@ impl Inner {
         if let Ok(entries) = crate::platform::fs::read_dir(self.media_dir()) {
             for e in entries.flatten() {
                 let name = e.file_name().to_string_lossy().to_string();
-                if !name.starts_with("avatar-") {
+                if !name.starts_with("avatar-") && !name.starts_with(super::operator::MEDIA_PREFIX) {
                     let _ = crate::platform::fs::remove_file(e.path());
                 }
             }

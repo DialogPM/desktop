@@ -1402,8 +1402,20 @@
     "waitingBody": "Akaunti yako inahitaji kuingia kupya kuidhinishwe. Idhinisha kuingia huku kwenye mojawapo ya vifaa vyako vingine; ombi linaisha muda baada ya dakika 10.",
     "loginExpired": "Kuingia hakukuidhinishwa kwa wakati. Jaribu tena.",
     "reportSpam": "Ripoti taka",
-    "reportTitle": "Ungependa kuripoti taka na kuzuia?",
-    "reportBody": "Akaunti inaripotiwa kwa seva ili ikaguliwe na inazuiwa. Ujumbe unabaki umesimbwa fiche mwanzo hadi mwisho: ripoti haijumuishi maudhui yake.",
+    "reportTitle": "Ungependa kuripoti na kuzuia?",
+    "reportBody": "Akaunti inaripotiwa kwa seva ili ikaguliwe na inazuiwa.",
+    "reportConfirm": "Ripoti na uzuie",
+    "reportReason": "Sababu",
+    "reportReasons": {
+      "spam": "Ujumbe taka",
+      "abuse": "Matusi",
+      "harassment": "Unyanyasaji",
+      "illegal": "Maudhui haramu",
+      "other": "Nyingine"
+    },
+    "reportComment": "Maoni (si lazima)",
+    "reportMessages": "Tuma pia ujumbe 20 wa mwisho wa mazungumzo haya",
+    "reportMessagesHint": "Msimamizi wa seva ataweza kusoma ujumbe huu ili kuona kilichotokea. Usipoweka alama hapa, hakuna ujumbe unaotumwa.",
     "reported": "Imeripotiwa na kuzuiwa",
     "conflictTitle": "Kifaa kisichojulikana kimezuiwa",
     "conflictOwn": "Kifaa chenye ufunguo wa usalama usio wa akaunti yako kilijaribu kujiunga nayo. Hakuna kinachotumwa kwake. Kagua vifaa vyako vilivyounganishwa na uondoe chochote usichokitambua.",
@@ -1823,7 +1835,12 @@
     "delete": "Futa tangazo",
     "new": "Jipya",
     "notifyTitle": "{{server}} · Tangazo",
-    "hidden": "Tangazo jipya kutoka kwa seva"
+    "hidden": "Tangazo jipya kutoka kwa seva",
+    "video": "Video · {{size}}",
+    "playVideo": "Cheza video",
+    "videoFailed": "Video haikuweza kupakuliwa.",
+    "videoUnplayable": "Video hii haiwezi kuchezwa hapa.",
+    "mobileData": "Unatumia data ya simu. Video ina ukubwa wa {{size}}. Uipakue sasa?"
   },
   "userLink": {
     "openTitle": "Ungependa kuanzisha mazungumzo?",

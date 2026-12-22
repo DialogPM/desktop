@@ -1417,8 +1417,20 @@
     "waitingBody": "Vaš račun zahtijeva odobrenje novih prijava. Odobrite ovu prijavu na jednom od svojih drugih uređaja; zahtjev istječe za 10 minuta.",
     "loginExpired": "Prijava nije odobrena na vrijeme. Pokušajte ponovno.",
     "reportSpam": "Prijavi neželjeno",
-    "reportTitle": "Prijaviti kao neželjeno i blokirati?",
-    "reportBody": "Račun se prijavljuje poslužitelju na pregled i blokira. Poruke ostaju sveobuhvatno šifrirane: prijava ne uključuje njihov sadržaj.",
+    "reportTitle": "Prijaviti i blokirati?",
+    "reportBody": "Račun se prijavljuje poslužitelju na pregled i blokira.",
+    "reportConfirm": "Prijavi i blokiraj",
+    "reportReason": "Razlog",
+    "reportReasons": {
+      "spam": "Neželjeni sadržaj",
+      "abuse": "Zlostavljanje",
+      "harassment": "Uznemiravanje",
+      "illegal": "Nezakonit sadržaj",
+      "other": "Ostalo"
+    },
+    "reportComment": "Komentar (neobavezno)",
+    "reportMessages": "Pošalji i posljednjih 20 poruka ovog razgovora",
+    "reportMessagesHint": "Operater poslužitelja moći će pročitati te poruke kako bi vidio što se dogodilo. Ako ovo ne označite, poruke se ne šalju.",
     "reported": "Prijavljeno i blokirano",
     "conflictTitle": "Nepoznati uređaj je blokiran",
     "conflictOwn": "Uređaj sa sigurnosnim ključem koji ne pripada vašem računu pokušao mu se pridružiti. Ništa mu se ne šalje. Provjerite povezane uređaje i uklonite sve koje ne prepoznajete.",
@@ -1843,7 +1855,12 @@
     "delete": "Izbriši obavijest",
     "new": "Novo",
     "notifyTitle": "{{server}} · Obavijest",
-    "hidden": "Nova obavijest s poslužitelja"
+    "hidden": "Nova obavijest s poslužitelja",
+    "video": "Videozapis · {{size}}",
+    "playVideo": "Reproduciraj videozapis",
+    "videoFailed": "Videozapis nije moguće preuzeti.",
+    "videoUnplayable": "Ovaj se videozapis ne može reproducirati ovdje.",
+    "mobileData": "Koristite mobilne podatke. Veličina videozapisa je {{size}}. Preuzeti sada?"
   },
   "userLink": {
     "openTitle": "Započeti razgovor?",

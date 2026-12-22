@@ -758,6 +758,18 @@ impl ApiClient {
         Ok(out)
     }
 
+    /// The video of a notice of the operator (engine/operator.rs), from byte `from` on, piece by
+    /// piece. Also returns where the answer really begins: 0 when the server sends it all.
+    pub async fn notice_media(&self, id: i64, from: u64) -> Result<(crate::platform::http::Chunks, u64)> {
+        let mut req = self.request(Method::GET, &format!("/v1/notices/{id}/media")).timeout(Duration::from_secs(1800));
+        if from > 0 {
+            req = req.header(reqwest::header::RANGE, format!("bytes={from}-"));
+        }
+        let resp = Self::check(req.send().await?).await?;
+        let start = if resp.status() == reqwest::StatusCode::PARTIAL_CONTENT { from } else { 0 };
+        Ok((crate::platform::http::Chunks::new(resp), start))
+    }
+
     /// WebSocket URL for this server (http→ws, https→wss).
     pub fn ws_url(&self) -> String {
         let base = if let Some(rest) = self.base.strip_prefix("https://") {

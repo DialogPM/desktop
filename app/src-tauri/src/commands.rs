@@ -279,6 +279,7 @@ forward!(
     list_notices,
     mark_notices_read,
     delete_notice,
+    download_notice_media,
     assistant_get_settings,
     assistant_set_settings,
     assistant_status,

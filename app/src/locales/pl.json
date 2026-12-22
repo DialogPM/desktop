@@ -1432,8 +1432,20 @@
     "waitingBody": "Twoje konto wymaga zatwierdzania nowych logowań. Zatwierdź to logowanie na jednym z pozostałych urządzeń; prośba wygasa po 10 minutach.",
     "loginExpired": "Logowanie nie zostało zatwierdzone na czas. Spróbuj ponownie.",
     "reportSpam": "Zgłoś spam",
-    "reportTitle": "Zgłosić spam i zablokować?",
-    "reportBody": "Konto zostanie zgłoszone do serwera w celu weryfikacji i zablokowane. Wiadomości pozostają szyfrowane metodą end-to-end: zgłoszenie nie zawiera ich treści.",
+    "reportTitle": "Zgłosić i zablokować?",
+    "reportBody": "Konto zostanie zgłoszone do serwera w celu weryfikacji i zablokowane.",
+    "reportConfirm": "Zgłoś i zablokuj",
+    "reportReason": "Powód",
+    "reportReasons": {
+      "spam": "Spam",
+      "abuse": "Nadużycie",
+      "harassment": "Nękanie",
+      "illegal": "Nielegalne treści",
+      "other": "Inne"
+    },
+    "reportComment": "Komentarz (opcjonalnie)",
+    "reportMessages": "Wyślij też ostatnie 20 wiadomości z tej rozmowy",
+    "reportMessagesHint": "Operator serwera będzie mógł przeczytać te wiadomości, aby zobaczyć, co się stało. Jeśli nie zaznaczysz tej opcji, żadne wiadomości nie zostaną wysłane.",
     "reported": "Zgłoszono i zablokowano",
     "conflictTitle": "Zablokowano nieznane urządzenie",
     "conflictOwn": "Urządzenie z kluczem bezpieczeństwa, który nie należy do twojego konta, próbowało do niego dołączyć. Nic nie jest do niego wysyłane. Sprawdź połączone urządzenia i usuń te, których nie rozpoznajesz.",
@@ -1863,7 +1875,12 @@
     "delete": "Usuń komunikat",
     "new": "Nowy",
     "notifyTitle": "{{server}} · Komunikat",
-    "hidden": "Nowy komunikat z serwera"
+    "hidden": "Nowy komunikat z serwera",
+    "video": "Wideo · {{size}}",
+    "playVideo": "Odtwórz wideo",
+    "videoFailed": "Nie udało się pobrać wideo.",
+    "videoUnplayable": "Tego wideo nie można tutaj odtworzyć.",
+    "mobileData": "Korzystasz z danych komórkowych. Wideo ma {{size}}. Pobrać teraz?"
   },
   "userLink": {
     "openTitle": "Rozpocząć rozmowę?",

@@ -60,6 +60,7 @@ import type {
   ConferenceReminder,
   Recording,
   RecordingRule,
+  ReportReason,
   InvitePreview,
   PublicGroup,
   JoinRequest,
@@ -303,8 +304,9 @@ export const backend = {
   updateStatus: () => call<UpdateStatus>("update_status"),
   /** Looks for an update now. */
   checkUpdate: () => call<UpdateStatus>("update_check"),
-  /** Reports an account for spam to the server and (by default) blocks it. */
-  reportSpam: (req: { account_id: string; block?: boolean }) => call<Contact>("report_spam", req),
+  /** Reports an account to the server and (by default) blocks it. `include_messages` also sends
+   * the last 20 messages of the conversation with it, for the operator to read. */
+  reportSpam: (req: { account_id: string; block?: boolean; reason?: ReportReason | null; comment?: string | null; include_messages?: boolean }) => call<Contact>("report_spam", req),
   // Key transparency (docs/KEY-TRANSPARENCY.md); alerts also arrive as the kt_alerts event.
   ktStatus: () => call<KtOverview>("kt_status"),
   /** Checks the contact's key against the log now when it was not verified yet. */
@@ -317,6 +319,8 @@ export const backend = {
   /** Every stored notice, newest first, and how many are unread. */
   listNotices: () => call<NoticeList>("list_notices", undefined, true),
   markNoticesRead: () => call<{ unread: number }>("mark_notices_read", undefined, true),
+  /** Downloads the notice's video (event: notice_media_progress) and returns the notice with its local_path. */
+  downloadNoticeMedia: (req: { id: number }) => call<Notice>("download_notice_media", req, true),
   deleteNotice: (req: { id: number }) => call<Record<string, never>>("delete_notice", req, true),
 
   // --- profile --------------------------------------------------------------
@@ -823,6 +827,8 @@ export interface EventPayloads {
   notice: Notice;
   /** The number of unread notices changed (read or deleted here or on another device). */
   notices_changed: { unread: number };
+  /** How far the download of a notice's video is (bytes). */
+  notice_media_progress: { id: number; done: number; total: number };
   /** The call log changed (a call recorded, deleted, cleared, or missed calls seen here or on another device). */
   call_log: { unseen: number };
   /** A call nobody answered on any of our devices was recorded (system notification). */

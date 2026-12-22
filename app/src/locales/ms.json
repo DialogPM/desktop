@@ -1387,8 +1387,20 @@
     "waitingBody": "Akaun anda memerlukan log masuk baharu diluluskan. Luluskan log masuk ini pada salah satu peranti anda yang lain; permintaan ini tamat tempoh dalam 10 minit.",
     "loginExpired": "Log masuk tidak diluluskan tepat pada masanya. Cuba lagi.",
     "reportSpam": "Laporkan spam",
-    "reportTitle": "Laporkan spam dan sekat?",
-    "reportBody": "Akaun ini dilaporkan kepada pelayan untuk disemak dan disekat. Mesej kekal disulitkan hujung ke hujung: laporan tidak termasuk kandungannya.",
+    "reportTitle": "Laporkan dan sekat?",
+    "reportBody": "Akaun ini dilaporkan kepada pelayan untuk disemak dan disekat.",
+    "reportConfirm": "Laporkan dan sekat",
+    "reportReason": "Sebab",
+    "reportReasons": {
+      "spam": "Spam",
+      "abuse": "Penyalahgunaan",
+      "harassment": "Gangguan",
+      "illegal": "Kandungan haram",
+      "other": "Lain-lain"
+    },
+    "reportComment": "Ulasan (pilihan)",
+    "reportMessages": "Hantar juga 20 mesej terakhir perbualan ini",
+    "reportMessagesHint": "Pengendali pelayan akan dapat membaca mesej ini untuk melihat apa yang berlaku. Jika tidak ditandakan, tiada mesej dihantar.",
     "reported": "Dilaporkan dan disekat",
     "conflictTitle": "Peranti tidak dikenali disekat",
     "conflictOwn": "Peranti dengan kunci keselamatan yang bukan milik akaun anda cuba menyertainya. Tiada apa-apa dihantar kepadanya. Semak peranti dipaut anda dan alih keluar mana-mana yang anda tidak kenali.",
@@ -1803,7 +1815,12 @@
     "delete": "Padam notis",
     "new": "Baharu",
     "notifyTitle": "{{server}} · Notis",
-    "hidden": "Notis baharu daripada pelayan"
+    "hidden": "Notis baharu daripada pelayan",
+    "video": "Video · {{size}}",
+    "playVideo": "Mainkan video",
+    "videoFailed": "Video tidak dapat dimuat turun.",
+    "videoUnplayable": "Video ini tidak dapat dimainkan di sini.",
+    "mobileData": "Anda menggunakan data mudah alih. Saiz video ialah {{size}}. Muat turun sekarang?"
   },
   "userLink": {
     "openTitle": "Mulakan perbualan?",

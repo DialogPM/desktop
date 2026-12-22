@@ -3,15 +3,28 @@
 
 import { create } from "zustand";
 import { api } from "../lib/api";
-import { allRead, EMPTY_NOTICES, fromList, withNotice, withoutNotice, withUnread, type NoticesState } from "../lib/notices";
+import {
+  allRead,
+  EMPTY_NOTICES,
+  fromList,
+  withNotice,
+  withoutDownload,
+  withoutNotice,
+  withProgress,
+  withUnread,
+  type NoticeDownloads,
+  type NoticesState,
+} from "../lib/notices";
 import type { Notice } from "../lib/types";
 
 interface Store extends NoticesState {
   /** The notices view is on screen (new ones are read as they arrive). */
   viewOpen: boolean;
+  /** Videos on their way, by notice id. Kept here: the download goes on when the view closes. */
+  downloads: NoticeDownloads;
 }
 
-export const useNotices = create<Store>()(() => ({ ...EMPTY_NOTICES, viewOpen: false }));
+export const useNotices = create<Store>()(() => ({ ...EMPTY_NOTICES, viewOpen: false, downloads: {} }));
 
 const state = (): NoticesState => {
   const { supported, notices, unread } = useNotices.getState();
@@ -29,7 +42,7 @@ export async function loadNotices() {
 }
 
 export function resetNotices() {
-  useNotices.setState({ ...EMPTY_NOTICES, viewOpen: false });
+  useNotices.setState({ ...EMPTY_NOTICES, viewOpen: false, downloads: {} });
 }
 
 export function applyNotice(n: Notice) {
@@ -51,10 +64,33 @@ export function markNoticesRead() {
     .catch((e) => console.warn("mark notices read", e));
 }
 
+/** Downloads the video of a notice, once at a time. A failure is shown on the video itself. */
+export async function downloadNoticeVideo(n: Notice): Promise<void> {
+  const { downloads } = useNotices.getState();
+  if (!n.media || n.media.local_path || (downloads[n.id] && !downloads[n.id].failed)) return;
+  const total = n.media.size;
+  useNotices.setState({ downloads: { ...downloads, [n.id]: { done: 0, total, failed: false } } });
+  try {
+    const got = await api.downloadNoticeMedia({ id: n.id });
+    const s = useNotices.getState();
+    // Not brought back when it was deleted meanwhile (or the session ended).
+    if (s.notices.some((x) => x.id === n.id)) useNotices.setState(withNotice(state(), got));
+    useNotices.setState({ downloads: withoutDownload(s.downloads, n.id) });
+  } catch (e) {
+    console.warn("notice video", e);
+    const d = useNotices.getState().downloads;
+    if (d[n.id]) useNotices.setState({ downloads: { ...d, [n.id]: { ...d[n.id], failed: true } } });
+  }
+}
+
+export function applyNoticeProgress(p: { id: number; done: number; total: number }) {
+  useNotices.setState({ downloads: withProgress(useNotices.getState().downloads, p.id, p.done, p.total) });
+}
+
 /** Throws when the core refuses (the caller shows the error: the view only exists with a core that knows notices). */
 export async function deleteNotice(id: number): Promise<void> {
   await api.deleteNotice({ id });
-  useNotices.setState(withoutNotice(state(), id));
+  useNotices.setState({ ...withoutNotice(state(), id), downloads: withoutDownload(useNotices.getState().downloads, id) });
 }
 
 export function setNoticesViewOpen(viewOpen: boolean) {

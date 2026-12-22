@@ -1402,8 +1402,20 @@
     "waitingBody": "Your account requires new logins to be approved. Approve this login on one of your other devices; the request expires in 10 minutes.",
     "loginExpired": "The login was not approved in time. Try again.",
     "reportSpam": "Report spam",
-    "reportTitle": "Report spam and block?",
-    "reportBody": "The account is reported to the server for review and blocked. Messages stay end-to-end encrypted: the report does not include their content.",
+    "reportTitle": "Report and block?",
+    "reportBody": "The account is reported to the server for review and blocked.",
+    "reportConfirm": "Report and block",
+    "reportReason": "Reason",
+    "reportReasons": {
+      "spam": "Spam",
+      "abuse": "Abuse",
+      "harassment": "Harassment",
+      "illegal": "Illegal content",
+      "other": "Other"
+    },
+    "reportComment": "Comment (optional)",
+    "reportMessages": "Also send the last 20 messages of this conversation",
+    "reportMessagesHint": "The server's operator will be able to read these messages, to see what happened. If you leave this unticked, no messages are sent.",
     "reported": "Reported and blocked",
     "conflictTitle": "Unknown device blocked",
     "conflictOwn": "A device with a security key that does not belong to your account tried to join it. Nothing is sent to it. Check your linked devices and remove any you do not recognize.",
@@ -1823,7 +1835,12 @@
     "delete": "Delete notice",
     "new": "New",
     "notifyTitle": "{{server}} · Notice",
-    "hidden": "New notice from the server"
+    "hidden": "New notice from the server",
+    "video": "Video · {{size}}",
+    "playVideo": "Play video",
+    "videoFailed": "The video could not be downloaded.",
+    "videoUnplayable": "This video cannot be played here.",
+    "mobileData": "You are on mobile data. The video is {{size}}. Download it now?"
   },
   "userLink": {
     "openTitle": "Start a conversation?",

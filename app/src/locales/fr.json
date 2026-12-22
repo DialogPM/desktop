@@ -1402,8 +1402,20 @@
     "waitingBody": "Votre compte exige que les nouvelles connexions soient approuvées. Approuvez cette connexion sur l'un de vos autres appareils ; la demande expire dans 10 minutes.",
     "loginExpired": "La connexion n'a pas été approuvée à temps. Réessayez.",
     "reportSpam": "Signaler comme spam",
-    "reportTitle": "Signaler comme spam et bloquer ?",
-    "reportBody": "Le compte est signalé au serveur pour examen et bloqué. Les messages restent chiffrés de bout en bout : le signalement n'inclut pas leur contenu.",
+    "reportTitle": "Signaler et bloquer ?",
+    "reportBody": "Le compte est signalé au serveur pour examen et bloqué.",
+    "reportConfirm": "Signaler et bloquer",
+    "reportReason": "Motif",
+    "reportReasons": {
+      "spam": "Spam",
+      "abuse": "Abus",
+      "harassment": "Harcèlement",
+      "illegal": "Contenu illégal",
+      "other": "Autre"
+    },
+    "reportComment": "Commentaire (facultatif)",
+    "reportMessages": "Envoyer aussi les 20 derniers messages de cette conversation",
+    "reportMessagesHint": "L'opérateur du serveur pourra lire ces messages pour voir ce qui s'est passé. Si vous ne cochez pas la case, aucun message n'est envoyé.",
     "reported": "Signalé et bloqué",
     "conflictTitle": "Appareil inconnu bloqué",
     "conflictOwn": "Un appareil avec une clé de sécurité qui n'appartient pas à votre compte a tenté de le rejoindre. Rien ne lui est envoyé. Vérifiez vos appareils associés et retirez ceux que vous ne reconnaissez pas.",
@@ -1823,7 +1835,12 @@
     "delete": "Supprimer l'avis",
     "new": "Nouveau",
     "notifyTitle": "{{server}} · Avis",
-    "hidden": "Nouvel avis du serveur"
+    "hidden": "Nouvel avis du serveur",
+    "video": "Vidéo · {{size}}",
+    "playVideo": "Lire la vidéo",
+    "videoFailed": "La vidéo n’a pas pu être téléchargée.",
+    "videoUnplayable": "Cette vidéo ne peut pas être lue ici.",
+    "mobileData": "Vous utilisez les données mobiles. La vidéo fait {{size}}. La télécharger maintenant ?"
   },
   "userLink": {
     "openTitle": "Démarrer une conversation ?",

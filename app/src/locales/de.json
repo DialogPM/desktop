@@ -1402,8 +1402,20 @@
     "waitingBody": "Dein Konto verlangt, dass neue Anmeldungen bestätigt werden. Bestätige diese Anmeldung auf einem deiner anderen Geräte; die Anfrage läuft in 10 Minuten ab.",
     "loginExpired": "Die Anmeldung wurde nicht rechtzeitig bestätigt. Versuche es erneut.",
     "reportSpam": "Spam melden",
-    "reportTitle": "Als Spam melden und blockieren?",
-    "reportBody": "Das Konto wird dem Server zur Prüfung gemeldet und blockiert. Die Nachrichten bleiben Ende-zu-Ende-verschlüsselt: Die Meldung enthält ihren Inhalt nicht.",
+    "reportTitle": "Melden und blockieren?",
+    "reportBody": "Das Konto wird dem Server zur Prüfung gemeldet und blockiert.",
+    "reportConfirm": "Melden und blockieren",
+    "reportReason": "Grund",
+    "reportReasons": {
+      "spam": "Spam",
+      "abuse": "Missbrauch",
+      "harassment": "Belästigung",
+      "illegal": "Illegale Inhalte",
+      "other": "Sonstiges"
+    },
+    "reportComment": "Kommentar (optional)",
+    "reportMessages": "Auch die letzten 20 Nachrichten dieser Unterhaltung senden",
+    "reportMessagesHint": "Der Betreiber des Servers kann diese Nachrichten dann lesen, um zu sehen, was passiert ist. Ohne Häkchen werden keine Nachrichten gesendet.",
     "reported": "Gemeldet und blockiert",
     "conflictTitle": "Unbekanntes Gerät blockiert",
     "conflictOwn": "Ein Gerät mit einem Sicherheitsschlüssel, der nicht zu deinem Konto gehört, hat versucht, sich ihm anzuschließen. Es wird nichts an dieses Gerät gesendet. Prüfe deine verknüpften Geräte und entferne alle, die du nicht kennst.",
@@ -1823,7 +1835,12 @@
     "delete": "Mitteilung löschen",
     "new": "Neu",
     "notifyTitle": "{{server}} · Mitteilung",
-    "hidden": "Neue Mitteilung vom Server"
+    "hidden": "Neue Mitteilung vom Server",
+    "video": "Video · {{size}}",
+    "playVideo": "Video abspielen",
+    "videoFailed": "Das Video konnte nicht heruntergeladen werden.",
+    "videoUnplayable": "Dieses Video kann hier nicht abgespielt werden.",
+    "mobileData": "Du nutzt mobile Daten. Das Video ist {{size}} groß. Jetzt herunterladen?"
   },
   "userLink": {
     "openTitle": "Unterhaltung beginnen?",

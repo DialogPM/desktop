@@ -1402,8 +1402,20 @@
     "waitingBody": "Voor je account moeten nieuwe logins worden goedgekeurd. Keur deze login goed op een van je andere apparaten; het verzoek verloopt over 10 minuten.",
     "loginExpired": "De login is niet op tijd goedgekeurd. Probeer het opnieuw.",
     "reportSpam": "Spam melden",
-    "reportTitle": "Spam melden en blokkeren?",
-    "reportBody": "Het account wordt ter beoordeling bij de server gemeld en geblokkeerd. Berichten blijven end-to-end versleuteld: de melding bevat hun inhoud niet.",
+    "reportTitle": "Melden en blokkeren?",
+    "reportBody": "Het account wordt ter beoordeling bij de server gemeld en geblokkeerd.",
+    "reportConfirm": "Melden en blokkeren",
+    "reportReason": "Reden",
+    "reportReasons": {
+      "spam": "Spam",
+      "abuse": "Misbruik",
+      "harassment": "Intimidatie",
+      "illegal": "Illegale inhoud",
+      "other": "Overig"
+    },
+    "reportComment": "Opmerking (optioneel)",
+    "reportMessages": "Ook de laatste 20 berichten van dit gesprek versturen",
+    "reportMessagesHint": "De beheerder van de server kan deze berichten dan lezen om te zien wat er is gebeurd. Als je dit niet aanvinkt, worden er geen berichten verstuurd.",
     "reported": "Gemeld en geblokkeerd",
     "conflictTitle": "Onbekend apparaat geblokkeerd",
     "conflictOwn": "Een apparaat met een beveiligingssleutel die niet bij je account hoort, probeerde zich erbij aan te sluiten. Er wordt niets naartoe gestuurd. Controleer je gekoppelde apparaten en verwijder de apparaten die je niet herkent.",
@@ -1823,7 +1835,12 @@
     "delete": "Mededeling verwijderen",
     "new": "Nieuw",
     "notifyTitle": "{{server}} · Mededeling",
-    "hidden": "Nieuwe mededeling van de server"
+    "hidden": "Nieuwe mededeling van de server",
+    "video": "Video · {{size}}",
+    "playVideo": "Video afspelen",
+    "videoFailed": "De video kon niet worden gedownload.",
+    "videoUnplayable": "Deze video kan hier niet worden afgespeeld.",
+    "mobileData": "Je gebruikt mobiele data. De video is {{size}}. Nu downloaden?"
   },
   "userLink": {
     "openTitle": "Een gesprek beginnen?",

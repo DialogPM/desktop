@@ -1402,8 +1402,20 @@
     "waitingBody": "Tilisi vaatii uusien kirjautumisten hyväksymisen. Hyväksy tämä kirjautuminen jollakin muulla laitteellasi; pyyntö vanhenee 10 minuutissa.",
     "loginExpired": "Kirjautumista ei hyväksytty ajoissa. Yritä uudelleen.",
     "reportSpam": "Ilmoita roskapostista",
-    "reportTitle": "Ilmoitetaanko roskapostista ja estetäänkö?",
-    "reportBody": "Tili ilmoitetaan palvelimelle tarkistettavaksi ja estetään. Viestit pysyvät päästä päähän salattuina: ilmoitus ei sisällä niiden sisältöä.",
+    "reportTitle": "Ilmoitetaanko ja estetäänkö?",
+    "reportBody": "Tili ilmoitetaan palvelimelle tarkistettavaksi ja estetään.",
+    "reportConfirm": "Ilmoita ja estä",
+    "reportReason": "Syy",
+    "reportReasons": {
+      "spam": "Roskaposti",
+      "abuse": "Väärinkäyttö",
+      "harassment": "Häirintä",
+      "illegal": "Laiton sisältö",
+      "other": "Muu"
+    },
+    "reportComment": "Kommentti (valinnainen)",
+    "reportMessages": "Lähetä myös tämän keskustelun 20 viimeisintä viestiä",
+    "reportMessagesHint": "Palvelimen ylläpitäjä voi lukea nämä viestit nähdäkseen, mitä tapahtui. Jos et valitse tätä, viestejä ei lähetetä.",
     "reported": "Ilmoitettu ja estetty",
     "conflictTitle": "Tuntematon laite estetty",
     "conflictOwn": "Laite, jonka turva-avain ei kuulu tilillesi, yritti liittyä siihen. Sille ei lähetetä mitään. Tarkista linkitetyt laitteesi ja poista kaikki, joita et tunnista.",
@@ -1823,7 +1835,12 @@
     "delete": "Poista tiedote",
     "new": "Uusi",
     "notifyTitle": "{{server}} · Tiedote",
-    "hidden": "Uusi tiedote palvelimelta"
+    "hidden": "Uusi tiedote palvelimelta",
+    "video": "Video · {{size}}",
+    "playVideo": "Toista video",
+    "videoFailed": "Videota ei voitu ladata.",
+    "videoUnplayable": "Tätä videota ei voi toistaa täällä.",
+    "mobileData": "Käytät mobiilidataa. Videon koko on {{size}}. Ladataanko se nyt?"
   },
   "userLink": {
     "openTitle": "Aloitetaanko keskustelu?",

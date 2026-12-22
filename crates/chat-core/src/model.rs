@@ -1091,6 +1091,17 @@ pub struct Notice {
     /// When this device received it (ms).
     pub received_at: i64,
     pub read: bool,
+    /// The video that comes with it (null: only text).
+    pub media: Option<NoticeMedia>,
+}
+
+/// The video of a notice, as the operator signed it.
+#[derive(Debug, Clone, Serialize)]
+pub struct NoticeMedia {
+    pub mime: String,
+    pub size: i64,
+    /// The file on this device; null until the user asked for it (`download_notice_media`).
+    pub local_path: Option<String>,
 }
 
 #[derive(Debug, Clone, Deserialize)]

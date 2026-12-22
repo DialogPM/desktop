@@ -554,6 +554,14 @@ pub struct ReportSpamReq {
     /// Also block the account (the usual "Report spam and block").
     #[serde(default = "default_true")]
     block: bool,
+    /// "spam" | "abuse" | "harassment" | "illegal" | "other".
+    #[serde(default)]
+    reason: Option<String>,
+    #[serde(default)]
+    comment: Option<String>,
+    /// Also send the last messages of the conversation (only when the user asked for it).
+    #[serde(default)]
+    include_messages: bool,
 }
 fn default_true() -> bool {
     true
@@ -923,7 +931,7 @@ rpc_table! {
     list_login_requests() -> Vec<LoginRequestInfo> => |i| i.list_login_requests().await;
     answer_login_request(req: AnswerLoginReq) -> () => |i| i.answer_login_request(&req.id, req.approve).await;
     set_login_approval(req: EnabledReq) -> () => |i| i.set_login_approval(req.enabled).await;
-    report_spam(req: ReportSpamReq) -> Contact => |i| i.report_spam(&req.account_id, req.block).await;
+    report_spam(req: ReportSpamReq) -> Contact => |i| i.report_spam(&req.account_id, req.block, req.reason.as_deref(), req.comment.as_deref(), req.include_messages).await;
     // Key transparency (engine/keytrans.rs).
     kt_status() -> KtOverview => |i| i.kt_overview();
     kt_contact_status(req: AccountIdReq) -> KtContactStatus => |i| i.kt_contact_status(&req.account_id).await;
@@ -933,6 +941,7 @@ rpc_table! {
     list_notices() -> crate::engine::operator::NoticeList => |i| i.list_notices();
     mark_notices_read() -> Value => |i| i.mark_notices_read();
     delete_notice(req: NoticeIdReq) -> Value => |i| i.delete_notice(req.id);
+    download_notice_media(req: NoticeIdReq) -> Notice => |i| i.download_notice_media(req.id).await;
     // Virtual assistant (engine/assistant): local to this device, nothing synced.
     assistant_get_settings() -> AssistantSettings => |i| Ok(i.assistant_get_settings());
     assistant_set_settings(req: AssistantSettings) -> AssistantSettings => |i| i.assistant_set_settings(req);

@@ -118,6 +118,17 @@ button {
   color: var(--muted);
 }
 
+/* The one action of a list that should be found at a glance (new conversation): filled, round. */
+.icon-btn[data-tone="primary"] {
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.icon-btn[data-tone="primary"]:hover {
+  background: var(--accent-hover);
+}
+
 .icon-btn[data-active="true"] {
   background: var(--accent-soft);
   color: var(--accent-text);

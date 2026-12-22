@@ -1387,8 +1387,20 @@
     "waitingBody": "Tài khoản của bạn yêu cầu phê duyệt các lần đăng nhập mới. Hãy phê duyệt lần đăng nhập này trên một thiết bị khác của bạn; yêu cầu hết hạn sau 10 phút.",
     "loginExpired": "Lần đăng nhập không được phê duyệt kịp thời. Hãy thử lại.",
     "reportSpam": "Báo cáo spam",
-    "reportTitle": "Báo cáo spam và chặn?",
-    "reportBody": "Tài khoản sẽ được báo cáo lên máy chủ để xem xét và bị chặn. Tin nhắn vẫn được mã hóa đầu cuối: báo cáo không bao gồm nội dung tin nhắn.",
+    "reportTitle": "Báo cáo và chặn?",
+    "reportBody": "Tài khoản sẽ được báo cáo lên máy chủ để xem xét và bị chặn.",
+    "reportConfirm": "Báo cáo và chặn",
+    "reportReason": "Lý do",
+    "reportReasons": {
+      "spam": "Spam",
+      "abuse": "Lạm dụng",
+      "harassment": "Quấy rối",
+      "illegal": "Nội dung bất hợp pháp",
+      "other": "Khác"
+    },
+    "reportComment": "Nhận xét (không bắt buộc)",
+    "reportMessages": "Gửi kèm 20 tin nhắn gần nhất của cuộc trò chuyện này",
+    "reportMessagesHint": "Người vận hành máy chủ sẽ đọc được những tin nhắn này để biết chuyện gì đã xảy ra. Nếu bạn không chọn, sẽ không có tin nhắn nào được gửi.",
     "reported": "Đã báo cáo và chặn",
     "conflictTitle": "Đã chặn thiết bị lạ",
     "conflictOwn": "Một thiết bị có khóa bảo mật không thuộc tài khoản của bạn đã tìm cách tham gia tài khoản. Không có gì được gửi tới thiết bị đó. Hãy kiểm tra các thiết bị đã liên kết và gỡ mọi thiết bị bạn không nhận ra.",
@@ -1803,7 +1815,12 @@
     "delete": "Xóa thông báo",
     "new": "Mới",
     "notifyTitle": "{{server}} · Thông báo hệ thống",
-    "hidden": "Thông báo hệ thống mới từ máy chủ"
+    "hidden": "Thông báo hệ thống mới từ máy chủ",
+    "video": "Video · {{size}}",
+    "playVideo": "Phát video",
+    "videoFailed": "Không tải được video.",
+    "videoUnplayable": "Không thể phát video này ở đây.",
+    "mobileData": "Bạn đang dùng dữ liệu di động. Video có dung lượng {{size}}. Tải xuống ngay?"
   },
   "userLink": {
     "openTitle": "Bắt đầu cuộc trò chuyện?",

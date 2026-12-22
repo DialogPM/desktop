@@ -1387,8 +1387,20 @@
     "waitingBody": "Akun Anda mewajibkan login baru disetujui. Setujui login ini di salah satu perangkat Anda yang lain; permintaan kedaluwarsa dalam 10 menit.",
     "loginExpired": "Login tidak disetujui tepat waktu. Coba lagi.",
     "reportSpam": "Laporkan spam",
-    "reportTitle": "Laporkan spam dan blokir?",
-    "reportBody": "Akun ini dilaporkan ke server untuk ditinjau dan diblokir. Pesan tetap terenkripsi end-to-end: laporan tidak menyertakan isinya.",
+    "reportTitle": "Laporkan dan blokir?",
+    "reportBody": "Akun ini dilaporkan ke server untuk ditinjau dan diblokir.",
+    "reportConfirm": "Laporkan dan blokir",
+    "reportReason": "Alasan",
+    "reportReasons": {
+      "spam": "Spam",
+      "abuse": "Penyalahgunaan",
+      "harassment": "Pelecehan",
+      "illegal": "Konten ilegal",
+      "other": "Lainnya"
+    },
+    "reportComment": "Komentar (opsional)",
+    "reportMessages": "Kirim juga 20 pesan terakhir dari percakapan ini",
+    "reportMessagesHint": "Operator server akan dapat membaca pesan-pesan ini untuk melihat apa yang terjadi. Jika tidak dicentang, tidak ada pesan yang dikirim.",
     "reported": "Dilaporkan dan diblokir",
     "conflictTitle": "Perangkat tak dikenal diblokir",
     "conflictOwn": "Perangkat dengan kunci keamanan yang bukan milik akun Anda mencoba bergabung. Tidak ada yang dikirim ke perangkat itu. Periksa perangkat tertaut Anda dan hapus yang tidak Anda kenali.",
@@ -1803,7 +1815,12 @@
     "delete": "Hapus pemberitahuan",
     "new": "Baru",
     "notifyTitle": "{{server}} · Pemberitahuan",
-    "hidden": "Pemberitahuan baru dari server"
+    "hidden": "Pemberitahuan baru dari server",
+    "video": "Video · {{size}}",
+    "playVideo": "Putar video",
+    "videoFailed": "Video tidak dapat diunduh.",
+    "videoUnplayable": "Video ini tidak dapat diputar di sini.",
+    "mobileData": "Anda memakai data seluler. Ukuran video {{size}}. Unduh sekarang?"
   },
   "userLink": {
     "openTitle": "Mulai percakapan?",

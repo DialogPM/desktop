@@ -491,6 +491,12 @@ CREATE TABLE private_quotes (
 CREATE TRIGGER private_quotes_message_gone AFTER DELETE ON messages BEGIN
     DELETE FROM private_quotes WHERE message_id = OLD.id;
 END;
+"#, r#"
+-- 37: the video of an operator notice (engine/operator.rs), verified like its text: what the
+-- operator signed about the file. All NULL without one. Where the file is follows from the id.
+ALTER TABLE notices ADD COLUMN media_sha256 TEXT;
+ALTER TABLE notices ADD COLUMN media_size INTEGER;
+ALTER TABLE notices ADD COLUMN media_mime TEXT;
 "#];
 
 pub struct Db {

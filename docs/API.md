@@ -1490,10 +1490,21 @@ or, once approved, the login reply with `"status": "approved"` (the device is cr
 403 `login_denied`, 410 when expired (10 minutes) or unknown. Recovery with the seed is not
 affected (it removes all devices) and, like a password change, cancels pending requests.
 
-**Spam reports.** `POST /v1/report {"account_id", "envelope_ids"?: [uuid, ≤20], "reason"?:
-"spam"|"abuse"|"harassment"|"illegal"|"other"}` → 204. Stored in `spam_reports` (one row per
-reporter/reported, `report_count` incremented) for admin review (docs/ADMIN-API.md);
-20 per reporter per day.
+**Abuse reports.** `POST /v1/report {"account_id", "envelope_ids"?: [uuid, ≤20], "reason"?:
+"spam"|"abuse"|"harassment"|"illegal"|"other", "comment"?: string, "messages"?: [message, ≤20]}`
+→ 204. Stored in `spam_reports` (one row per reporter/reported, `report_count` incremented) for
+admin review (docs/ADMIN-API.md); 20 per reporter per day.
+
+* `comment`: the reporter's words, trimmed, at most 500 characters.
+* `messages`: the last messages of the conversation, oldest first, **only when the reporter
+  chose to send them** (the apps ask, unticked by default): `{"from_reporter": bool, "sent_at":
+  unix ms ≥ 0, "kind": "text"|"image"|"video"|"audio"|"file"|"other", "text": string}`. `text` is at
+  most 2000 characters, the caption for an attachment, and may be empty or absent unless
+  `kind` is `text`. The operator can read them; the server cannot verify them.
+* Anything else is 400. A later report of the same account keeps the earlier `envelope_ids`,
+  `reason`, `comment` and `messages` where it sends none.
+* `comment` and `messages` are erased 30 days after the operator resolved the report, and at
+  most 90 days after the last report.
 
 **Group bans.** An admin removing a member, or rejecting a join request, bans that account
 (`group_bans`): `POST /v1/invites/join` answers 403 `banned`, and `POST /v1/invites/lookup`
@@ -1631,7 +1642,7 @@ has one). A badge therefore cannot be moved to another account and does not surv
 replaced identity key. `label` is 1–40 characters on one line.
 
 **Notices.** `GET /v1/notices?after=<id>` (auth) →
-`{"notices":[{"id","target","title","body","created_at","key","signature"}], "more": bool}`,
+`{"notices":[{"id","target","title","body","created_at","key","signature","media"?}], "more": bool}`,
 oldest first, at most 100 per request: the notices for this account and for everyone with an
 id above `after`. `target` is `*` or an account id; `signature` is Ed25519 over
 
@@ -1640,7 +1651,36 @@ id above `after`. `target` is `*` or an account id; `signature` is Ed25519 over
 A client shows a notice only when `key` is pinned, the signature verifies and `target` is `*`
 or its own account id. A new notice is announced to connected devices with the WebSocket
 event `{"kind":"operator_notice","id":n}`; there is no push notification. Notices are plain
-text (title ≤ 120 characters, body ≤ 2000).
+text (title ≤ 120 characters, body ≤ 2000); a client may make the web addresses in the body
+tappable, only as their own literal text.
+
+**Video of a notice.** A notice may carry one video: `"media": {"sha256": "<64 lower case hex
+digits>", "size": <bytes>, "mime": "video/mp4", "signature"}` (the field is absent without one).
+`signature` is a second Ed25519 signature by the same `key`, over
+
+    dialog-operator-notice-media-v1\n<target>\n<created_at>\n<hex sha256 of title>\n<hex sha256 of body>\n<hex sha256 of the file>\n<size in bytes>\n<mime>
+
+It repeats the fields of the notice, so a video cannot be shown under another notice. The
+notice's own string did not change: an app that knows nothing of videos verifies and shows the
+text as before and ignores `media`. A client shows the video only when this signature verifies,
+`mime` is one it knows (`video/mp4`; other values are reserved) and the size is at most 1 GiB;
+otherwise it shows the text alone. It keeps a downloaded file only when it has exactly the signed
+size and sha256.
+
+`GET /v1/notices/{id}/media` (auth) → the file, `Content-Type: video/mp4`. `404 not_found` when
+the notice has no video, does not exist (any more) or is for another account (the same answer for
+all three). One `Range: bytes=…` is honored (`206` with `Content-Range`; `416` when it is outside
+the file; several ranges at once: the whole file), so that a broken download goes on where it
+stopped. The file is **not end-to-end encrypted**: like the text, it is a public announcement the
+server can read. The server records neither who downloaded it nor from which address. Clients
+download it only when the user asks to see it. The largest size is a setting of the server
+(`CHATAPP_NOTICE_MEDIA_MAX_MB`, default 200).
+
+Core commands: `list_notices` (each notice has `media`: `{"mime","size","local_path"}` or `null`;
+only a video whose signature verified is there), `download_notice_media` (`{id}` → the notice with
+its `local_path`; the file is kept encrypted like other media and deleted with the notice; event
+`notice_media_progress` `{"id","done","total"}`, in bytes). After an update from a version without
+videos, the core asks once more for the notices it already has and adds their videos.
 
 
 ## 22. Bots (server-rs only)
