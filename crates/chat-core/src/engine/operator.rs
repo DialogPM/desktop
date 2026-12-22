@@ -66,6 +66,8 @@ const MAX_IDLE_TRIES: u32 = 4;
 const STALLED: Duration = Duration::from_secs(45);
 /// Files of notices in the media directory: `notice-<id>.mp4`.
 pub(super) const MEDIA_PREFIX: &str = "notice-";
+/// Notices one report of what was read may name (the server's limit).
+const REPORT_PAGE: usize = 100;
 /// Notices kept on this device (the newest).
 const KEEP_NOTICES: i64 = 200;
 
@@ -609,13 +611,55 @@ impl Inner {
         }
     }
 
-    /// Fetches the notices in the background (a server event said there is a new one).
+    /// Tells the server which notices were read here, so that the operator sees how many accounts
+    /// read each one. Best effort: what fails stays unreported and goes with the next report
+    /// (after the next fetch, at the latest at the next connection).
+    async fn report_notices_read(&self) {
+        while !self.notice_reads_refused.get() {
+            match self.report_some_notices_read().await {
+                Ok(true) => {}
+                Ok(false) => return,
+                Err(e) => {
+                    log::debug!("the notices read here were not reported: {e}");
+                    // An older server has no such request: asking again is no use.
+                    if !may_pass(&e) {
+                        self.notice_reads_refused.set(true);
+                    }
+                    return;
+                }
+            }
+        }
+    }
+
+    /// Reports up to `REPORT_PAGE` notices. Returns whether there may be more.
+    async fn report_some_notices_read(&self) -> Result<bool> {
+        let ids: Vec<i64> = {
+            let db = self.db.borrow();
+            let mut st = db.conn.prepare("SELECT id FROM notices WHERE read = 1 AND read_reported = 0 ORDER BY id DESC LIMIT ?1")?;
+            let ids = st.query_map([REPORT_PAGE as i64], |r| r.get(0))?.collect::<rusqlite::Result<_>>()?;
+            ids
+        };
+        if ids.is_empty() {
+            return Ok(false);
+        }
+        let api = self.session()?.api.clone();
+        let _: serde_json::Value = api.post("/v1/notices/read", &json!({ "ids": ids })).await?;
+        let db = self.db.borrow();
+        for id in &ids {
+            db.conn.execute("UPDATE notices SET read_reported = 1 WHERE id = ?1", [id])?;
+        }
+        Ok(ids.len() == REPORT_PAGE)
+    }
+
+    /// Fetches the notices in the background (we connected, or a server event said there is a
+    /// new one), then reports those read here that the server does not know of.
     pub(super) fn spawn_notices_fetch(self: &std::rc::Rc<Self>) {
         let me = self.clone();
         crate::platform::rt::spawn_local(async move {
             if let Err(e) = me.fetch_notices().await {
                 log::warn!("notices: {e}");
             }
+            me.report_notices_read().await;
         });
     }
 
@@ -661,10 +705,13 @@ impl Inner {
         Ok(NoticeList { notices, unread: self.unread_notices()? })
     }
 
-    pub fn mark_notices_read(&self) -> Result<serde_json::Value> {
+    /// Marks every notice as read; the server is told in the background.
+    pub fn mark_notices_read(self: &std::rc::Rc<Self>) -> Result<serde_json::Value> {
         let changed = self.db.borrow().conn.execute("UPDATE notices SET read = 1 WHERE read = 0", [])?;
         if changed > 0 {
             self.emit_notices_changed()?;
+            let me = self.clone();
+            crate::platform::rt::spawn_local(async move { me.report_notices_read().await });
         }
         Ok(json!({ "unread": 0 }))
     }

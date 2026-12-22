@@ -415,6 +415,9 @@ pub struct Inner {
     pub kt_lock: Rc<tokio::sync::Mutex<()>>,
     /// One download of a notice's video at a time (engine/operator.rs).
     pub(crate) notice_media_lock: Rc<tokio::sync::Mutex<()>>,
+    /// The server refused the report of the notices read here (an older one does not know it):
+    /// not tried again until the next connection (engine/operator.rs).
+    pub(crate) notice_reads_refused: Cell<bool>,
     /// Set after a send to our own account succeeded with no other devices.
     pub no_other_devices: Cell<bool>,
     /// Device linking in progress on this device (either side).
@@ -500,6 +503,7 @@ impl Inner {
             send_lock: Rc::new(tokio::sync::Mutex::new(())),
             kt_lock: Rc::new(tokio::sync::Mutex::new(())),
             notice_media_lock: Rc::new(tokio::sync::Mutex::new(())),
+            notice_reads_refused: Cell::new(false),
             no_other_devices: Cell::new(false),
             link: RefCell::new(None),
             call_offers: RefCell::new(HashMap::new()),

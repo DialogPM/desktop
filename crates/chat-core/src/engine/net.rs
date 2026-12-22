@@ -348,7 +348,8 @@ impl Inner {
                     // Devices added or logins waiting while we were offline.
                     self.spawn_device_check();
                     self.spawn_login_requests_refresh();
-                    // Notices published while we were offline.
+                    // Notices published while we were offline, and those read meanwhile.
+                    self.notice_reads_refused.set(false);
                     self.spawn_notices_fetch();
                     // Bots started or stopped on our other devices meanwhile.
                     self.spawn_bot_chats_sync();

@@ -497,6 +497,10 @@ END;
 ALTER TABLE notices ADD COLUMN media_sha256 TEXT;
 ALTER TABLE notices ADD COLUMN media_size INTEGER;
 ALTER TABLE notices ADD COLUMN media_mime TEXT;
+"#, r#"
+-- 38: whether the server was told that a notice was read here (engine/operator.rs). Notices read
+-- before this version are reported once.
+ALTER TABLE notices ADD COLUMN read_reported INTEGER NOT NULL DEFAULT 0;
 "#];
 
 pub struct Db {

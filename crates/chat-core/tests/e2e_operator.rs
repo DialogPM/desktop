@@ -9,6 +9,7 @@
 //!  cargo test -p chat-core --test e2e_operator -- --nocapture`
 //! (the server with CHATAPP_ADMIN_PUBLIC_KEYS=A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg=)
 
+use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
@@ -567,6 +568,171 @@ async fn notices_from_the_operator_arrive() {
     tokio::time::sleep(Duration::from_secs(2)).await;
     let titles = alice.notice_titles().await;
     assert!(titles.contains(&everyone) && !titles.contains(&personal));
+}
+
+/// What the operator sees about a notice: (received, read, audience).
+async fn seen(id: i64) -> (i64, i64, i64) {
+    let list = admin("GET", "/v1/admin/notices?limit=200", None).await;
+    let n = list["items"].as_array().unwrap().iter().find(|n| n["id"] == id).expect("the notice is listed").clone();
+    (n["received"].as_i64().unwrap(), n["read"].as_i64().unwrap(), n["audience"].as_i64().unwrap())
+}
+
+async fn wait_seen(id: i64, received: i64, read: i64) {
+    let mut last = (0, 0, 0);
+    for _ in 0..100 {
+        last = seen(id).await;
+        if (last.0, last.1) == (received, read) {
+            return;
+        }
+        tokio::time::sleep(Duration::from_millis(100)).await;
+    }
+    panic!("notice {id}: expected received {received}, read {read}; the operator sees {last:?}");
+}
+
+/// The operator sees how many accounts got a notice and read it: each account once, whatever
+/// its devices, and only for notices it may see. What was read before the server knew (an
+/// update, a report lost) is reported at the next connection.
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+async fn the_operator_sees_how_many_read_a_notice() {
+    if skip() {
+        return;
+    }
+    let alice = Client::new("alice");
+    let bob = Client::new("bob");
+    let acc = register(&[&alice, &bob]).await;
+    let (a, b) = (acc[0].clone(), acc[1].clone());
+    wait_pinned(&alice).await;
+    wait_pinned(&bob).await;
+    // The second device of the same account.
+    let alice2 = Client::new("alice2");
+    let (u, number) = (server(), a.number.clone());
+    alice2.core.run(move |i| async move { i.login(&u, &number, PASSWORD, "second", None).await }).await.unwrap();
+    alice2.wait_online().await;
+    wait_pinned(&alice2).await;
+
+    let t = tag();
+    let title = format!("Counted {t}");
+    let id = publish_notice(&a.account_id, &title, "Read me.").await;
+    alice.wait_notice(&title).await;
+    alice2.wait_notice(&title).await;
+    wait_seen(id, 1, 0).await;
+    alice.rpc("mark_notices_read", json!({})).await;
+    wait_seen(id, 1, 1).await;
+    alice2.rpc("mark_notices_read", json!({})).await;
+    tokio::time::sleep(Duration::from_secs(1)).await;
+    assert_eq!(seen(id).await, (1, 1, 1), "an account counts once");
+
+    // For everyone: the accounts of this server are the audience.
+    let title = format!("Counted for all {t}");
+    let all = publish_notice("*", &title, "Read me.").await;
+    alice.wait_notice(&title).await;
+    alice2.wait_notice(&title).await;
+    bob.wait_notice(&title).await;
+    wait_seen(all, 2, 0).await;
+    let accounts: i64 = sql("SELECT COUNT(*) FROM accounts").parse().unwrap();
+    assert_eq!(seen(all).await.2, accounts);
+
+    // Bob says he read a notice for Alice, and one that does not exist: neither counts.
+    let theirs = format!("For Alice {t}");
+    let id2 = publish_notice(&a.account_id, &theirs, "Only for you.").await;
+    alice.wait_notice(&theirs).await;
+    wait_seen(id2, 1, 0).await;
+    let api = bob.core.run(|i| async move { Ok(i.session()?.api.clone()) }).await.unwrap();
+    api.post::<_, ()>("/v1/notices/read", &json!({ "ids": [id2, i64::MAX, all] })).await.unwrap();
+    assert_eq!(seen(id2).await.1, 0);
+    assert_eq!(seen(all).await.1, 1);
+    assert_eq!(sql(&format!("SELECT COUNT(*) FROM operator_notice_seen WHERE notice_id = {id2} AND account_id = '{}'", b.account_id)), "0");
+    assert!(api.post::<_, ()>("/v1/notices/read", &json!({ "ids": (1..=101).collect::<Vec<i64>>() })).await.is_err(), "too many ids");
+    api.post::<_, ()>("/v1/notices/read", &json!({ "ids": [] })).await.unwrap();
+
+    // Read by a version that did not report it: reported once this one connects.
+    alice.rpc("mark_notices_read", json!({})).await;
+    wait_seen(id2, 1, 1).await;
+    alice.core.run(|i| async move { Ok(i.db.borrow().conn.execute("UPDATE notices SET read_reported = 0", [])?) }).await.unwrap();
+    let stopped = alice.stop().await;
+    sql(&format!("DELETE FROM operator_notice_seen WHERE notice_id = {id2}"));
+    assert_eq!(seen(id2).await.0, 0);
+    let alice = Client::start_again(stopped).await;
+    wait_seen(id2, 1, 1).await;
+    drop(alice);
+
+    // Nothing is left of a deleted notice.
+    admin("POST", &format!("/v1/admin/notices/{id2}/delete"), None).await;
+    assert_eq!(sql(&format!("SELECT COUNT(*) FROM operator_notice_seen WHERE notice_id = {id2}")), "0");
+}
+
+/// A way to the server that does not know `POST /v1/notices/read` while `old` is set, as a
+/// server from before it. Returns its address, the switch and how many times it was asked.
+async fn older_server() -> (String, Arc<AtomicBool>, Arc<AtomicUsize>) {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let address = format!("http://{}", listener.local_addr().unwrap());
+    let (old, asked) = (Arc::new(AtomicBool::new(true)), Arc::new(AtomicUsize::new(0)));
+    let (old2, asked2) = (old.clone(), asked.clone());
+    let upstream = server().trim_start_matches("http://").to_string();
+    tokio::spawn(async move {
+        loop {
+            let (client, _) = listener.accept().await.unwrap();
+            let up = tokio::net::TcpStream::connect(&upstream).await.unwrap();
+            let (old, asked) = (old2.clone(), asked2.clone());
+            tokio::spawn(async move {
+                let (mut cr, mut cw) = client.into_split();
+                let (mut ur, mut uw) = up.into_split();
+                let answers = tokio::spawn(async move { tokio::io::copy(&mut ur, &mut cw).await });
+                let mut buf = vec![0u8; 64 << 10];
+                while let Ok(n) = cr.read(&mut buf).await {
+                    const READ: &[u8] = b"POST /v1/notices/read ";
+                    if buf[..n].starts_with(READ) {
+                        asked.fetch_add(1, Ordering::SeqCst);
+                        if old.load(Ordering::SeqCst) {
+                            // A path this server does not have either.
+                            buf[..READ.len()].copy_from_slice(b"POST /v1/notices/none ");
+                        }
+                    }
+                    if n == 0 || uw.write_all(&buf[..n]).await.is_err() {
+                        break;
+                    }
+                }
+                answers.abort();
+            });
+        }
+    });
+    (address, old, asked)
+}
+
+/// An older server refuses the report: it is asked once per connection, nothing shows in the
+/// app, and the report arrives once the server is updated.
+#[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+async fn an_older_server_is_not_asked_again_and_again() {
+    if skip() {
+        return;
+    }
+    let (address, old, asked) = older_server().await;
+    let alice = Client::new("alice");
+    let a = alice.core.run(move |i| async move { i.register(&address, PASSWORD, "test device").await }).await.unwrap().account;
+    alice.wait_online().await;
+    wait_pinned(&alice).await;
+    let t = tag();
+    let mut ids = Vec::new();
+    for k in 0..3 {
+        let title = format!("Old server {k} {t}");
+        ids.push(publish_notice(&a.account_id, &title, "Read me.").await);
+        alice.wait_notice(&title).await;
+        assert_eq!(alice.rpc("mark_notices_read", json!({})).await, json!({ "unread": 0 }));
+        tokio::time::sleep(Duration::from_millis(500)).await;
+    }
+    assert_eq!(asked.load(Ordering::SeqCst), 1, "asked once for this connection");
+    for id in &ids {
+        assert_eq!(seen(*id).await, (1, 0, 1));
+    }
+    let stopped = alice.stop().await;
+    old.store(false, Ordering::SeqCst);
+    let _alice = Client::start_again(stopped).await;
+    for id in &ids {
+        wait_seen(*id, 1, 1).await;
+    }
+    tokio::time::sleep(Duration::from_millis(500)).await;
+    assert_eq!(asked.load(Ordering::SeqCst), 2, "one report for all of them");
 }
 
 /// The video of a notice: announced with it, downloaded only when asked for, kept encrypted,

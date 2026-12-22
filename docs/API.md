@@ -1654,6 +1654,19 @@ event `{"kind":"operator_notice","id":n}`; there is no push notification. Notice
 text (title ≤ 120 characters, body ≤ 2000); a client may make the web addresses in the body
 tappable, only as their own literal text.
 
+**What was received and read.** The operator sees how many accounts got a notice and how many
+read it. The server keeps one row per notice and account (table `operator_notice_seen`), with two
+facts: the account received it (noted when `GET /v1/notices` returns it, whatever the app's
+version) and the account read it. It keeps no time, no device and no address, and the admin API
+gives only the totals, never which accounts. The rows go with the notice or the account.
+
+`POST /v1/notices/read` (auth) `{"ids": [<notice id>, …]}` → `204`. The account opened these
+notices; at most 100 ids (`400` above). It can be repeated: an account counts once, however many
+devices it has. Ids of notices that do not exist or are for another account are passed over
+without an error. The core sends it in the background after `mark_notices_read`, and again after
+the next fetch or connection when it failed; an older server answers `404`, and the core then waits
+for the next connection.
+
 **Video of a notice.** A notice may carry one video: `"media": {"sha256": "<64 lower case hex
 digits>", "size": <bytes>, "mime": "video/mp4", "signature"}` (the field is absent without one).
 `signature` is a second Ed25519 signature by the same `key`, over
