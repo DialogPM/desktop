@@ -15,7 +15,7 @@ import { UserAvatar } from "../../components/UserAvatar";
 import { api } from "../../lib/api";
 import { formatDateTime } from "../../lib/format";
 import { useIsMobile, useLocale } from "../../lib/hooks";
-import { disappearingLabel, previewText } from "../../lib/messageText";
+import { disappearingLabel, isVideoNote, previewText } from "../../lib/messageText";
 import type { Conversation, Message } from "../../lib/types";
 import { goBack } from "../../store/actions";
 import { setApp, useApp } from "../../store/app";
@@ -92,7 +92,7 @@ function ChatSearch({ conv, onClose }: { conv: Conversation; onClose: () => void
                 {m.outgoing ? t("common.you") : m.sender_name} · {formatDateTime(m.sent_at, locale)}
               </span>
               <span className="chat-search-text">
-                <Highlighted text={previewText(m.kind, m.text, t)} query={debounced} />
+                <Highlighted text={previewText(m.kind, m.text, t, null, isVideoNote(m))} query={debounced} />
               </span>
             </button>
           ))}

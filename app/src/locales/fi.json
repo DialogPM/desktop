@@ -99,6 +99,7 @@
   "kinds": {
     "photo": "Kuva",
     "video": "Video",
+    "videoNote": "Videoviesti",
     "file": "Asiakirja",
     "voice": "Ääniviesti",
     "location": "Sijainti",
@@ -420,7 +421,9 @@
       "peek": "Kurkista",
       "banner": "Luetaan ilman lukukuittauksia",
       "bannerHint": "Lukukuittauksia ei lähetetä, ja keskustelu pysyy lukemattomana muilla laitteillasi, kunnes poistat tämän käytöstä tai vastaat."
-    }
+    },
+    "markUnread": "Merkitse lukemattomaksi",
+    "unread": "Lukematon"
   },
   "composer": {
     "placeholder": "Kirjoita viesti",
@@ -441,7 +444,12 @@
     "pastedImages": "Lähetettävät kuvat",
     "openImage": "Kuva {{n}}: esikatsele ja muokkaa",
     "editImage": "Esikatsele ja muokkaa",
-    "removeImage": "Poista kuva"
+    "removeImage": "Poista kuva",
+    "sendSilent": "Lähetä ilman ääntä",
+    "compressVideo": "Pakkaa video",
+    "compressVideoHint": "Pienempi ja nopeampi lähettää, 720p. Poista käytöstä, jos haluat lähettää alkuperäisen.",
+    "compressing": "Pakataan…",
+    "sendOriginal": "Lähetä alkuperäinen"
   },
   "annotate": {
     "title": "Muokkaa kuvaa",
@@ -524,6 +532,15 @@
     "slideToLock": "Lukitse liu'uttamalla ylös",
     "slideToCancel": "Peruuta liu'uttamalla vasemmalle"
   },
+  "videoNote": {
+    "record": "Tallenna videoviesti",
+    "send": "Lähetä videoviesti",
+    "draft": "Tallennettu videoviesti, ei vielä lähetetty",
+    "starting": "Käynnistetään kameraa…",
+    "review": "Pysäytä ja katso",
+    "cameraError": "Kameraa tai mikrofonia ei voitu käyttää. Tarkista käyttöoikeudet ja yritä uudelleen.",
+    "failed": "Videoviestiä ei voitu tallentaa."
+  },
   "message": {
     "deleted": "Tämä viesti poistettiin",
     "deletedByYou": "Poistit tämän viestin",
@@ -568,7 +585,7 @@
     "sendRetrying": "Viestiä ei vielä voitu lähettää, yritetään uudelleen",
     "suspiciousLink": "Tarkista tämä linkki: sen osoitteessa on epätavallisia merkkejä tai käyttäjänimi, ja se voi jäljitellä toista sivustoa.",
     "dangerousTitle": "Mahdollisesti vaarallinen tiedosto",
-    "dangerousBody": "”{{name}}” on ohjelma, skripti tai asennusohjelma. Sen avaaminen voi vahingoittaa tietokonettasi. Tallenna se vain, jos luotat lähettäjään ja odotit tätä tiedostoa.",
+    "dangerousBody": "”{{name}}” on tiedostotyyppi, joka voi sisältää haitallista koodia, kuten ohjelma, skripti, asennusohjelma, levykuva, verkkosivu tai makroja sisältävä asiakirja. Sen avaaminen voi vahingoittaa tietokonettasi. Tallenna se vain, jos luotat lähettäjään ja odotit tätä tiedostoa.",
     "dangerousConfirm": "Tallenna silti",
     "recipient": "Vastaanottaja",
     "accountGone": "Tätä tiliä ei ole enää olemassa. Viestiä ei voi toimittaa.",
@@ -583,7 +600,8 @@
     "backfillBody": "Tätä tiedostoa ei voi enää ladata palvelimelta. Jokin muu laitteesi, jolla se vielä on, voi lähettää sen uudelleen päästä päähän salattuna.",
     "backfillAsk": "Pyydä muilta laitteiltani",
     "backfillRequested": "Muilta laitteiltasi kysyttiin…",
-    "backfillUnavailable": "Millään muulla laitteellasi ei ole tätä tiedostoa."
+    "backfillUnavailable": "Millään muulla laitteellasi ei ole tätä tiedostoa.",
+    "sentSilent": "Lähetetty ilman ääntä"
   },
   "lightbox": {
     "zoomIn": "Lähennä",
@@ -646,7 +664,9 @@
     "scanBack": "Koodin suojausavain täsmää. Näytä nyt oma koodisi, niin sinutkin vahvistetaan hänen puhelimessaan.",
     "showMyCode": "Näytä koodini",
     "openChat": "Avaa keskustelu",
-    "scanBackHint": "Pyydä, että {{name}} skannaa tämän koodin puhelimellaan."
+    "scanBackHint": "Pyydä, että {{name}} skannaa tämän koodin puhelimellaan.",
+    "showCode": "Näytä QR-koodi",
+    "saveImage": "Tallenna kuva"
   },
   "newChat": {
     "title": "Uusi keskustelu",
@@ -1123,6 +1143,10 @@
     "assistant": {
       "title": "Tekoälyavustajat",
       "hint": "Vastaa puolestasi, kun olet kiireinen"
+    },
+    "storage": {
+      "title": "Tallennustila",
+      "hint": "Käytetty tila ja median poistaminen"
     }
   },
   "link": {
@@ -1158,7 +1182,9 @@
     "locked": "{{appName}} on lukittu",
     "title": "Sovelluksen lukitus",
     "unlock": "Avaa",
-    "wrongPassword": "Väärä salasana."
+    "wrongPassword": "Väärä salasana.",
+    "inCall": "Lopeta ensin puhelu ja lukitse sitten sovellus.",
+    "now": "Lukitse nyt"
   },
   "notifications": {
     "hidden": "Uusi viesti"
@@ -1333,6 +1359,17 @@
       "end_dropped": "Yhteys katkesi",
       "end_failed": "Yhteyttä ei saatu",
       "videoAdapt": "Videon laatua laskettu"
+    },
+    "shareScreenSound": "Jaa näyttö äänen kanssa",
+    "noScreenSound": "Näyttö jaetaan ilman ääntä.",
+    "declineWith": {
+      "title": "Hylkää viestillä",
+      "cantTalk": "En voi puhua nyt",
+      "callBack": "Soitan takaisin",
+      "meeting": "Olen kokouksessa",
+      "callLater": "Soita minulle myöhemmin",
+      "own": "Oma viesti",
+      "send": "Hylkää ja lähetä"
     }
   },
   "kt": {
@@ -1687,7 +1724,11 @@
       "nextPage": "Seuraava sivu",
       "speakerView": "Puhujanäkymä",
       "gridView": "Ruudukkonäkymä"
-    }
+    },
+    "volume": "Äänenvoimakkuus",
+    "muteForMe": "Mykistä minulta",
+    "unmuteForMe": "Poista mykistys minulta",
+    "mutedForMe": "Mykistetty minulta"
   },
   "viewOnce": {
     "toggle": "Näytä kerran",
@@ -2752,5 +2793,76 @@
     "active": "Automaattinen vastaaminen on päällä",
     "answered": "Vastattu automaattisesti",
     "addAgain": "Lisää uudelleen"
+  },
+  "tray": {
+    "open": "Avaa {{appName}}",
+    "quit": "Lopeta {{appName}}",
+    "background": "Jatka taustalla",
+    "backgroundHint": "Viestit ja puhelut saapuvat, vaikka ikkuna on suljettu. Lopeta sovellus valikkorivin tai ilmoitusalueen kuvakkeesta.",
+    "stillRunning": "{{appName}} on edelleen käynnissä, joten viestit ja puhelut saapuvat. Avaa tai lopeta se ilmoitusalueen kuvakkeesta."
+  },
+  "shortcuts": {
+    "title": "Pikanäppäimet",
+    "hint": "Siirry keskustelujen välillä ilman hiirtä",
+    "nextChat": "Seuraava keskustelu",
+    "prevChat": "Edellinen keskustelu",
+    "chatByNumber": "Siirry luettelon keskusteluun 1–9",
+    "searchChats": "Hae keskusteluista ja viesteistä",
+    "close": "Sulje avoin keskustelu tai paneeli"
+  },
+  "inviteFriends": {
+    "copyText": "Kopioi kutsu",
+    "title": "Kutsu ystäviä",
+    "hint": "Jaa linkkisi tai näytä sen QR-koodi",
+    "text": "Jutellaan {{appName}}-sovelluksessa — se on yksityinen ja päästä päähän salattu. Lisää minut täältä: {{link}}",
+    "needName": "Kutsulinkki muodostetaan käyttäjänimestäsi. Aseta ensin käyttäjänimi."
+  },
+  "chatBackground": {
+    "title": "Keskustelun tausta",
+    "forChat": "Tausta: {{name}}",
+    "hint": "Vain tällä laitteella. Muut eivät näe sitä.",
+    "image": "Oma kuva",
+    "badImage": "Kuvaa ei voitu avata.",
+    "blur": "Sumennus",
+    "dim": "Häivytys",
+    "useDefault": "Käytä oletustaustaa",
+    "reset": "Palauta",
+    "preset": {
+      "none": "Ei mitään",
+      "sand": "Hiekka",
+      "sky": "Taivas",
+      "mint": "Minttu",
+      "rose": "Ruusu",
+      "graphite": "Grafiitti",
+      "dusk": "Iltahämärä",
+      "dawn": "Aamunkoitto"
+    }
+  },
+  "storage": {
+    "total": "{{appName}} käyttää tällä laitteella",
+    "recordings": "Puhelutallenteet",
+    "other": "Muut",
+    "database": "Viestit ja tietokanta",
+    "allMedia": "Kaikki media",
+    "clearCache": "Tyhjennä välimuisti",
+    "clearCacheHint": "Poistaa median, jonka voi ladata uudelleen. Viestisi säilyvät.",
+    "clear": "Poista",
+    "olderThan": "Poista media, joka on vanhempi kuin",
+    "age": {
+      "week": "1 viikko",
+      "month": "1 kuukausi",
+      "months3": "3 kuukautta",
+      "months6": "6 kuukautta"
+    },
+    "byChat": "Keskustelut koon mukaan",
+    "empty": "Tällä laitteella ei ole mediaa.",
+    "confirmTitle": "Poista media",
+    "again": "Viestit ja esikatselut säilyvät. Median voi ladata uudelleen vain niin kauan kuin se on palvelimella: enintään 30 päivää lähettämisestä.",
+    "kept": "{{size}} ei ole ladattavissa uudelleen, joten se säilytetään.",
+    "permanent": "Poista myös nämä tiedostot",
+    "permanentWarn": "Niistä ei ole kopiota palvelimella. Ne poistetaan pysyvästi tältä laitteelta, eikä {{appName}} voi palauttaa niitä.",
+    "deleteForGood": "Poista pysyvästi",
+    "nothing": "Täällä ei ole mitään poistettavaa.",
+    "freed": "Vapautettu {{size}}"
   }
 }

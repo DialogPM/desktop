@@ -144,6 +144,8 @@ export interface MessagePreview {
   prompt?: PromptState | null;
   /** A poll: `text` is then its question alone. */
   poll?: boolean;
+  /** A video message (Attachment.note); `kind` is "video". */
+  note?: boolean;
 }
 
 export interface Conversation {
@@ -240,6 +242,9 @@ export interface Conversation {
   ring_calls?: boolean | null;
   /** Reading without receipts is on (this device only): opening the chat marks nothing read. */
   read_incognito?: boolean;
+  /** Marked as unread by hand: show it as unread (a dot, no number) even with `unread_count` 0,
+   *  until `markRead`. Absent with an older core. */
+  marked_unread?: boolean;
 }
 
 /** A message scheduled to be sent later, kept on the device that scheduled it. */
@@ -256,6 +261,8 @@ export interface ScheduledMessage {
   /** Shared contact cards. */
   contacts: number;
   view_once: boolean;
+  /** It will be sent without sound. Absent with an older core. */
+  silent?: boolean;
   /** Why it could not go when due; it waits for the user. */
   error: string | null;
   created_at: number;
@@ -296,13 +303,17 @@ export interface Attachment {
   duration_ms: number | null;
   /** Normalized 0..1 amplitudes for voice notes (<= 64 values). */
   waveform: number[] | null;
-  /** Tiny blurred preview (data: URL), available before download. */
+  /** Preview (data: URL), available before download: tiny for photos (shown blurred), a frame of
+   *  the clip for videos (shown as it is). */
   thumbnail: string | null;
   /** Decrypted local file (use convertFileSrc to display). */
   local_path: string | null;
   download_state: DownloadState;
   /** 0..1 while uploading/downloading. */
   progress: number | null;
+  /** A video message: a clip recorded in the chat, shown round (lib/videoNote.ts). A message is
+   *  one when its first attachment is. Absent from older cores. */
+  note?: boolean;
   /** Set (ms) when the media retention erased it: show a placeholder, offer no actions. */
   expired_at?: number | null;
   /** Asked of our other devices (request_attachment_from_devices): waiting, or none had it. */
@@ -390,6 +401,8 @@ export interface QuotedMessage {
   text: string | null;
   /** thumbnail of the first attachment, if any */
   thumbnail: string | null;
+  /** The quoted message is a video message (Attachment.note). */
+  note?: boolean;
   /** Reply privately: the quoted message was written in this group (absent from older cores). */
   group_id?: string | null;
   /** That group's name, only while we are a member and have the message there. */
@@ -490,6 +503,8 @@ export interface Message {
   view_once?: ViewOnceState | null;
   /** View-once only: once opened it is visible for at most this many seconds; null: until closed. */
   visible_for?: number | null;
+  /** Sent without sound: announce an incoming one without sound or vibration. */
+  silent?: boolean;
   /** A bot's message: the rows of buttons under it. Absent for everything else. */
   buttons?: BotButton[][];
   /**
@@ -1059,6 +1074,69 @@ export interface MediaCheck {
   checked_at: number;
 }
 
+/** Kinds of data in the storage usage. "files": documents and any other attachment;
+ *  "recordings": calls recorded here; "other": avatars, notices, scheduled messages' files,
+ *  leftovers; "database": messages, contacts, keys. */
+export type StorageCategoryName = "photos" | "videos" | "voice" | "files" | "recordings" | "other" | "database";
+
+/** Room taken by one kind of data on this device (crates/chat-core/src/engine/storage.rs). Bytes. */
+export interface StorageCategory {
+  category: StorageCategoryName;
+  size: number;
+  files: number;
+  /** What `storageClear` frees and can be downloaded again. */
+  clearable: number;
+  /** What it frees only with `include_permanent`: it cannot be downloaded again. */
+  permanent: number;
+}
+
+/** Room taken by the media of one chat; `clearable`/`permanent`: for clearing this chat alone. */
+export interface StorageConversation {
+  conversation_id: string;
+  size: number;
+  files: number;
+  clearable: number;
+  permanent: number;
+  /** Only the kinds it has. */
+  categories: StorageCategory[];
+}
+
+export interface StorageUsage {
+  /** The sum of `categories`. */
+  total: number;
+  clearable: number;
+  permanent: number;
+  /** Every category, also the empty ones. */
+  categories: StorageCategory[];
+  /** Chats with media here, the largest first. A file forwarded to several chats counts in each
+   *  of them, and once in the totals. */
+  conversations: StorageConversation[];
+}
+
+/** What to clear: all the given filters must match. None: everything that can be downloaded
+ *  again ("clear cache"). */
+export interface StorageClearRequest {
+  /** Only these chats (an empty list: none). */
+  conversation_ids?: string[];
+  /** Only these kinds; "other" clears leftovers only. */
+  categories?: ("photos" | "videos" | "voice" | "files" | "other")[];
+  /** Only media of messages from before this moment (ms): for "older than". */
+  before?: number;
+  /** Also files that cannot be downloaded again: warn the user first. */
+  include_permanent?: boolean;
+  /** Only tells what would be freed. */
+  dry_run?: boolean;
+}
+
+export interface StorageCleared {
+  freed: number;
+  files: number;
+  /** Messages whose media is no longer on this device. */
+  messages: number;
+  /** Bytes that matched but were kept: they cannot be downloaded again. */
+  kept_permanent: number;
+}
+
 export interface DndState {
   /** End (ms); 0 = off; DND_FOREVER (or more) = until turned off. */
   until: number;
@@ -1152,6 +1230,10 @@ export interface OutgoingAttachment {
   height?: number;
   /** Photos: high (true) or standard (false) quality instead of the media setting (the HD button). */
   hd?: boolean;
+  /** Videos: a frame of the clip (data: URL; lib/videoFrame.ts). The core makes its own small copy. */
+  thumbnail?: string;
+  /** Videos: a video message, shown round (not on view-once media). */
+  note?: boolean;
 }
 
 export interface SendMessageRequest {
@@ -1170,6 +1252,8 @@ export interface SendMessageRequest {
   visible_for?: number;
   /** "I want to talk to a human" (a peer's virtual assistant answers this chat). */
   wants_human?: boolean;
+  /** Send without sound: the recipients are notified, but their devices make no sound. */
+  silent?: boolean;
 }
 
 export interface ConversationSettingsPatch {

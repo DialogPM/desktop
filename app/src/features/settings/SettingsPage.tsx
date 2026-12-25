@@ -18,6 +18,7 @@ import { api } from "../../lib/api";
 import { TEXT_SCALES, useAppearance, type Direction, type ThemePref } from "../../lib/appearance";
 import { findStyle, STYLE_SETS, STYLES, type StyleDef } from "../../styles/themes";
 import { RELOCK_CHOICES_MS, setLockEnabled, setRelockAfterMs, useAppLock } from "../../lib/appLock";
+import { setRunInBackground, useBackground } from "../../lib/background";
 import { OptionsDialog } from "../../components/OptionsDialog";
 import { useIsMobile } from "../../lib/hooks";
 import { openExternal, pickedPath, pickFiles } from "../../lib/platform";
@@ -44,7 +45,9 @@ import { runMediaCheck, setMediaRetention, useMediaRetention } from "../../lib/m
 import { setDefaultTimer, useDefaultTimer } from "../../lib/defaultTimer";
 import { DISAPPEARING_OPTIONS, disappearingLabel } from "../../lib/messageText";
 import { dndUntilText, setDnd, useDnd } from "../../lib/dnd";
+import { DefaultChatBackground } from "../conversation/ChatBackground";
 import { openDndDialog } from "./dndDialog";
+import { StorageSection } from "./StorageSection";
 import { ProfilesSettings } from "./profiles";
 import { maskVoice, recordSample, useVoiceMask, VOICE_MASK_AVAILABLE } from "../../lib/voiceMask";
 import { bytesToBase64, encodeWav } from "../../lib/wav";
@@ -74,6 +77,9 @@ export function SettingsPage({ section }: { section: SettingsSection }) {
       break;
     case "chats":
       body = <ChatsSection />;
+      break;
+    case "storage":
+      body = <StorageSection />;
       break;
     case "appearance":
       body = <AppearanceSection />;
@@ -398,6 +404,7 @@ function NotificationsSection() {
   const notifPreview = useAppearance((s) => s.notifPreview);
   const setNotifPreview = useAppearance((s) => s.setNotifPreview);
   const dndUntil = useDnd((s) => s.until);
+  const background = useBackground();
   const [perm, setPerm] = useState<"granted" | "denied" | "default" | null>(null);
   useEffect(() => {
     void notificationPermission().then(setPerm);
@@ -441,6 +448,14 @@ function NotificationsSection() {
         <PrivacyRow label={t("settings.notifications.desktop")} sub={t("settings.notifications.desktopHint")} on={prefs.desktop} onToggle={() => void toggleDesktop()} />
         <PrivacyRow label={t("settings.notifications.sound")} sub={t("settings.notifications.soundHint")} on={prefs.sound} onToggle={() => prefs.set({ sound: !prefs.sound })} />
         <PrivacyRow label={t("settings.notifications.soundInChat")} sub={t("settings.notifications.soundInChatHint")} on={prefs.soundInChat} onToggle={() => prefs.set({ soundInChat: !prefs.soundInChat })} />
+        {background.available && (
+          <PrivacyRow
+            label={t("tray.background")}
+            sub={t("tray.backgroundHint")}
+            on={background.enabled}
+            onToggle={() => setRunInBackground(!background.enabled)}
+          />
+        )}
         <PrivacyRow label={t("settings.notifications.badge")} sub={t("settings.notifications.badgeHint")} on={prefs.badge} onToggle={() => prefs.set({ badge: !prefs.badge })} />
         <PrivacyRow label={t("settings.privacy.preview")} sub={t("settings.privacy.previewHint")} on={notifPreview} onToggle={() => setNotifPreview(!notifPreview)} />
       </div>
@@ -898,6 +913,7 @@ export function AppearanceSection({ extraStyles = true }: { extraStyles?: boolea
         ))}
       </div>
       <div className="hint">{t("settings.appearance.textSizeHint")}</div>
+      {extraStyles && <DefaultChatBackground />}
     </>
   );
 }

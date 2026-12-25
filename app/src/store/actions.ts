@@ -4,12 +4,14 @@ import { connectionEventCount } from "./events";
 import { notifications } from "@mantine/notifications";
 import i18n from "../i18n";
 import { api, parseError } from "../lib/api";
+import { isUnread } from "../lib/format";
 import { initAppLock } from "../lib/appLock";
 import { loadHiddenClose } from "../lib/hiddenClose";
 import { takeJustOpened } from "../lib/profiles";
 import { loadCallSettings } from "../lib/callSettings";
 import { loadAutoAnswer } from "../lib/autoAnswer";
 import { loadMediaRetention } from "../lib/mediaRetention";
+import { loadChatBackgrounds } from "../lib/chatBackground";
 import { loadMediaSettings } from "../lib/mediaSettings";
 import { loadDefaultTimer } from "../lib/defaultTimer";
 import { loadChatFolders } from "../lib/chatFolders";
@@ -109,6 +111,7 @@ export async function loadSession() {
   void loadAutoAnswer();
   void loadMediaRetention();
   void loadMediaSettings();
+  void loadChatBackgrounds(conversations.map((c) => c.id));
   void loadDefaultTimer();
   void loadChatFolders();
   void loadHiddenClose();
@@ -160,11 +163,17 @@ export function openConversation(id: string | null) {
   if (!id) return;
   const c = s.conversations[id];
   if (!s.convMessages[id]?.loaded) void loadMessages(id);
-  if (c?.unread_count) void api.markRead({ conversation_id: id }).catch(() => undefined);
+  if (c && isUnread(c)) void api.markRead({ conversation_id: id }).catch(() => undefined);
   if (c?.kind === "direct" && c.peer_account_id) {
     void api.watchPresence({ account_ids: [c.peer_account_id] }).catch(() => undefined);
   }
   if (c?.kind === "group") void loadGroup(id);
+}
+
+/** "Mark as unread". The open chat is left first: it stays marked until it is opened again. */
+export async function markUnread(id: string) {
+  if (getApp().activeId === id) openConversation(null);
+  await attempt(() => api.markUnread({ conversation_id: id }));
 }
 
 /**
@@ -290,7 +299,7 @@ export async function loadOlder(conversationId: string): Promise<number> {
   }
 }
 
-export async function sendText(conversationId: string, text: string, mentions: Mention[] = []) {
+export async function sendText(conversationId: string, text: string, mentions: Mention[] = [], silent = false) {
   const comp = getApp().composing[conversationId];
   if (comp?.editing) {
     const edited = await attempt(() => api.editMessage({ message_id: comp.editing!.id, text, mentions }));
@@ -300,7 +309,7 @@ export async function sendText(conversationId: string, text: string, mentions: M
   }
   const replyTo = comp?.replyTo?.id;
   setComposing(conversationId, { replyTo: null });
-  const m = await attempt(() => api.sendMessage({ conversation_id: conversationId, text, reply_to: replyTo, mentions }));
+  const m = await attempt(() => api.sendMessage({ conversation_id: conversationId, text, reply_to: replyTo, mentions, ...(silent ? { silent } : {}) }));
   if (m) upsertMessage(m);
 }
 

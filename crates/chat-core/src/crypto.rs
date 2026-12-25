@@ -41,6 +41,7 @@ type Aes256CbcDec = cbc::Decryptor<aes::Aes256>;
 const HKDF_SALT: &[u8] = b"ChatApp key derivation v1";
 const WRAP_AAD: &[u8] = b"chatapp-account-key-v1";
 pub const RECOVERY_SIGNATURE_PREFIX: &[u8] = b"chatapp-recover-v1:";
+pub const PASSKEY_DEVICE_SIGNATURE_PREFIX: &[u8] = b"chatapp-passkey-device-v1:";
 
 pub fn b64(data: impl AsRef<[u8]>) -> String {
     STANDARD.encode(data)
@@ -270,6 +271,13 @@ impl AccountKeys {
         let mut msg = RECOVERY_SIGNATURE_PREFIX.to_vec();
         msg.extend_from_slice(challenge);
         self.recovery.sign(&msg).to_bytes()
+    }
+
+    /// Proves to the server, when a passkey adds a device, that its copy of the account key
+    /// was opened (docs/API.md, "Adding a device with a passkey").
+    pub fn sign_passkey_device(&self, recover_challenge: &[u8], passkey_challenge: &[u8]) -> [u8; 64] {
+        use ed25519_dalek::Signer;
+        self.recovery.sign(&[PASSKEY_DEVICE_SIGNATURE_PREFIX, recover_challenge, passkey_challenge].concat()).to_bytes()
     }
 }
 

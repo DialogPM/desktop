@@ -1576,7 +1576,7 @@ async fn group_invite_links() {
     assert_eq!(err.code.as_str(), "not_found");
     let l = new_link.clone();
     let p = erin.core.run(move |i| async move { i.preview_group_invite(&l).await }).await.unwrap();
-    assert_eq!(p.name, "Invite club");
+    assert_ne!(p.name, "Invite club", "the server keeps from a banned account what the link leads to");
     let _ = gid;
 
     // Rejected and removed accounts are banned: no rejoining by link until an admin lifts it.

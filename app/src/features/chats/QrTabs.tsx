@@ -8,7 +8,10 @@ import { QrScanner, type ScanSource } from "../../components/QrScanner";
 import { api, parseError } from "../../lib/api";
 import { formatAccountNumber } from "../../lib/format";
 import type { Contact } from "../../lib/types";
+import { isInviteLink } from "../../lib/inviteLinks";
 import { shareQr } from "../../lib/share";
+import { usernameOfLink } from "../../lib/userLinkParse";
+import { takeUserLink } from "../../lib/userLinks";
 import { errorText, notifyOk, openDirect } from "../../store/actions";
 import { upsertContact, useApp } from "../../store/app";
 import { CopyButton } from "../../components/CopyButton";
@@ -115,6 +118,12 @@ function ScanContact({ onDone, onVerified }: { onDone: () => void; onVerified: (
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const handle = async (link: string, source: ScanSource) => {
+    // An invitation (dialog.pm/@name) or a group or call link: opened like a link from outside.
+    if (usernameOfLink(link) || isInviteLink(link.trim())) {
+      onDone();
+      takeUserLink(link);
+      return;
+    }
     setBusy(true);
     setError(null);
     try {

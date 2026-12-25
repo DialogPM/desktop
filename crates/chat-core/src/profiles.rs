@@ -61,6 +61,8 @@ const REFRESH_AFTER: &[&str] = &[
     "register",
     "login",
     "recover",
+    "passkey_recover",
+    "passkey_add_device",
     "login_wait_approval",
     "link_wait",
     "protect_local_data",

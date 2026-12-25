@@ -6,7 +6,7 @@ import { UserAvatar } from "../../components/UserAvatar";
 import { api } from "../../lib/api";
 import { formatListTime } from "../../lib/format";
 import { useLocale } from "../../lib/hooks";
-import { isolate, previewText } from "../../lib/messageText";
+import { isolate, isVideoNote, previewText } from "../../lib/messageText";
 import type { Message } from "../../lib/types";
 import { openConversation } from "../../store/actions";
 import { setApp, useApp } from "../../store/app";
@@ -65,7 +65,7 @@ export function StarredPane() {
                   <div className="chat-row-bottom">
                     <span className="chat-row-preview">
                       {m.outgoing ? `${t("common.you")}: ` : c.kind === "group" ? `${isolate(m.sender_name)}: ` : ""}
-                      {previewText(m.kind, m.text, t)}
+                      {previewText(m.kind, m.text, t, null, isVideoNote(m))}
                     </span>
                   </div>
                 </div>

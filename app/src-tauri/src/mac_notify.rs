@@ -5,7 +5,8 @@
 //! permission) stayed hidden. Only inside the app bundle: the framework throws outside one
 //! (`tauri dev`), where the plugin stays in use.
 
-use std::sync::OnceLock;
+use std::collections::VecDeque;
+use std::sync::{Mutex, OnceLock};
 
 use block2::RcBlock;
 use objc2::rc::Retained;
@@ -14,9 +15,11 @@ use objc2::{define_class, msg_send, AllocAnyThread};
 use objc2_foundation::{NSBundle, NSError, NSString, NSUUID};
 use objc2_user_notifications::{
     UNAuthorizationOptions, UNAuthorizationStatus, UNMutableNotificationContent, UNNotification,
-    UNNotificationPresentationOptions, UNNotificationRequest, UNNotificationSettings, UNUserNotificationCenter,
+    UNNotificationPresentationOptions, UNNotificationRequest, UNNotificationResponse, UNNotificationSettings, UNUserNotificationCenter,
     UNUserNotificationCenterDelegate,
 };
+
+use crate::attention::ChatTarget;
 
 define_class!(
     // Shows banners while the app is in the front too (by default macOS hides them then); the
@@ -37,6 +40,23 @@ define_class!(
         ) {
             handler.call((UNNotificationPresentationOptions::Banner | UNNotificationPresentationOptions::List,));
         }
+
+        // A click on a notification: macOS brings the app forward, but not a window hidden by
+        // closing it (tray.rs), and the chat it is about is opened by the UI.
+        #[unsafe(method(userNotificationCenter:didReceiveNotificationResponse:withCompletionHandler:))]
+        fn did_receive(
+            &self,
+            _center: &UNUserNotificationCenter,
+            response: &UNNotificationResponse,
+            handler: &block2::DynBlock<dyn Fn()>,
+        ) {
+            if let Some(app) = APP.get() {
+                let id = response.notification().request().identifier().to_string();
+                let target = CHATS.lock().unwrap_or_else(|e| e.into_inner()).take(&id);
+                crate::attention::clicked(app, target);
+            }
+            handler.call(());
+        }
     }
 );
 
@@ -45,6 +65,31 @@ struct Shared(Retained<Delegate>);
 unsafe impl Send for Shared {}
 unsafe impl Sync for Shared {}
 static DELEGATE: OnceLock<Shared> = OnceLock::new();
+static APP: OnceLock<tauri::AppHandle> = OnceLock::new();
+
+/// The chats of the notifications shown, by the random identifier of each. Kept here and not in
+/// the notification's `userInfo`: macOS stores that on disk with its notification history, also
+/// when "notification preview" is off. A notification clicked after the app was quit therefore
+/// only opens the app.
+static CHATS: Mutex<Chats> = Mutex::new(Chats(VecDeque::new()));
+/// Notifications older than the last so many only bring the window forward.
+const MAX_CHATS: usize = 500;
+
+struct Chats(VecDeque<(String, ChatTarget)>);
+
+impl Chats {
+    fn remember(&mut self, id: String, target: ChatTarget) {
+        if self.0.len() >= MAX_CHATS {
+            self.0.pop_front();
+        }
+        self.0.push_back((id, target));
+    }
+
+    fn take(&mut self, id: &str) -> Option<ChatTarget> {
+        let at = self.0.iter().position(|(known, _)| known == id)?;
+        self.0.remove(at).map(|(_, target)| target)
+    }
+}
 
 /// Running from an app bundle (the framework requires one).
 pub fn available() -> bool {
@@ -57,7 +102,8 @@ fn center() -> Option<Retained<UNUserNotificationCenter>> {
 }
 
 /// Installs the delegate; called once at startup.
-pub fn init() {
+pub fn init(app: tauri::AppHandle) {
+    let _ = APP.set(app);
     log::info!("notifications: UserNotifications available={}", available());
     let Some(center) = center() else { return };
     let shared = DELEGATE.get_or_init(|| {
@@ -127,14 +173,48 @@ fn query_permission() -> Option<tokio::sync::oneshot::Receiver<&'static str>> {
     Some(rx)
 }
 
-/// Shows a notification (silent: the app plays its own sounds).
-pub fn show(title: &str, body: &str) {
+/// Shows a notification (silent: the app plays its own sounds). `target`: the chat a click opens.
+pub fn show(title: &str, body: &str, target: Option<ChatTarget>) {
     log::info!("notifications: show ({} chars)", body.len());
     let Some(center) = center() else { return };
     let content = UNMutableNotificationContent::new();
     content.setTitle(&NSString::from_str(title));
     content.setBody(&NSString::from_str(body));
     let id = NSUUID::new().UUIDString();
+    if let Some(target) = target {
+        CHATS.lock().unwrap_or_else(|e| e.into_inner()).remember(id.to_string(), target);
+    }
     let request = UNNotificationRequest::requestWithIdentifier_content_trigger(&id, &content, None);
     center.addNotificationRequest_withCompletionHandler(&request, None);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{ChatTarget, Chats, MAX_CHATS};
+
+    fn chat(n: usize) -> ChatTarget {
+        ChatTarget { account_id: "me".into(), conversation_id: format!("c{n}") }
+    }
+
+    #[test]
+    fn a_click_finds_the_chat_of_its_notification_once() {
+        let mut chats = Chats(Default::default());
+        chats.remember("a".into(), chat(1));
+        chats.remember("b".into(), chat(2));
+        assert_eq!(chats.take("a").map(|t| t.conversation_id).as_deref(), Some("c1"));
+        assert!(chats.take("a").is_none());
+        assert!(chats.take("unknown").is_none());
+        assert_eq!(chats.take("b").map(|t| t.conversation_id).as_deref(), Some("c2"));
+    }
+
+    #[test]
+    fn only_the_latest_are_remembered() {
+        let mut chats = Chats(Default::default());
+        for n in 0..=MAX_CHATS {
+            chats.remember(n.to_string(), chat(n));
+        }
+        assert_eq!(chats.0.len(), MAX_CHATS);
+        assert!(chats.take("0").is_none());
+        assert!(chats.take(&MAX_CHATS.to_string()).is_some());
+    }
 }

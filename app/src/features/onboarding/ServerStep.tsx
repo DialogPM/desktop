@@ -11,6 +11,9 @@ function normalizeUrl(raw: string): string {
   return u.replace(/\/+$/, "");
 }
 
+/** Development builds only: the two servers a developer switches between, one click each. */
+const DEV_SERVERS = ["http://localhost:8080", "https://chat.dialog.pm"];
+
 interface Props {
   defaultServer: string;
   /** Server currently chosen (default or a tested custom one). */
@@ -46,9 +49,10 @@ export function WelcomeScreen({ defaultServer, serverUrl, server, onServer, hasP
     };
   }, [server, serverUrl, onServer]);
 
-  const test = async () => {
-    const u = normalizeUrl(url);
+  const test = async (picked?: string) => {
+    const u = normalizeUrl(picked ?? url);
     if (!u) return;
+    if (picked) setUrl(picked);
     setTesting(true);
     setTestError(null);
     setTested(null);
@@ -110,6 +114,16 @@ export function WelcomeScreen({ defaultServer, serverUrl, server, onServer, hasP
           </button>
         </div>
         {checkError && !editing && <div className="error-text" style={{ fontSize: 12.5 }}>{checkError}</div>}
+        {import.meta.env.DEV && (
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+            {DEV_SERVERS.map((u) => (
+              <button key={u} type="button" className="server-test" onClick={() => void test(u)} disabled={testing || serverUrl === u}>
+                {u.replace(/^https?:\/\//, "")}
+              </button>
+            ))}
+          </div>
+        )}
+        {testError && !editing && <div className="error-text" style={{ fontSize: 12.5 }}>{testError}</div>}
         {editing && (
           <div className="server-box">
             <div className="hint" style={{ lineHeight: 1.45 }}>

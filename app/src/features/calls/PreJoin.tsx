@@ -108,7 +108,8 @@ function PreJoin({ conversationId: initialConv, link, preview: initialPreview, v
             if (!alive) return;
             setConversationId(p.conversation_id);
           }
-          setPreview(p);
+          // Turned away: the server no longer says what the link leads to, so the name we have stays.
+          setPreview((old) => (old && p.banned && !p.is_member ? { ...old, requested: false, banned: true } : p));
         })
         .catch(() => undefined);
     }, LOBBY_POLL_MS);

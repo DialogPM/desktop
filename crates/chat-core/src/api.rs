@@ -378,6 +378,11 @@ pub struct SendReq {
     /// server sends no push for it (it would show "New message" on the callee's phone).
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub no_push: bool,
+    /// The message was sent without sound: the server marks the push it may send as quiet (an
+    /// iPhone's alert is shown by the system before the app can decide). Absent unless set, and
+    /// ignored by older servers.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub quiet: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
@@ -398,6 +403,9 @@ pub struct GroupSendReq {
     pub online: bool,
     pub content: String,
     pub recipients: Vec<RecipientDto>,
+    /// As [`SendReq::quiet`].
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub quiet: bool,
 }
 
 #[derive(Debug, Clone, Deserialize)]

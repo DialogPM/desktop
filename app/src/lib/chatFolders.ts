@@ -3,6 +3,7 @@
 // devices; this store mirrors it, and the rules below decide which chats a folder shows (the
 // phone has the same in mobile/lib/state/chat_folders.dart).
 
+import { isUnread } from "./format";
 import { create } from "zustand";
 import { api } from "./api";
 import type { ChatFolder, ChatFolders, Conversation } from "./types";
@@ -82,7 +83,7 @@ export function inFolder(f: ChatFolder, c: Conversation, now = Date.now()): bool
   if (ref && f.exclude.includes(ref)) return false;
   const picked = !!ref && f.include.includes(ref);
   if (!picked && !(c.kind === "group" ? f.groups : f.direct)) return false;
-  if (f.unread_only && c.unread_count <= 0) return false;
+  if (f.unread_only && !isUnread(c)) return false;
   if (!f.muted && isMuted(c, now)) return false;
   return true;
 }
@@ -102,7 +103,7 @@ export function isFolderMember(f: ChatFolder, c: Pick<Conversation, "kind" | "pe
 
 /** Number of chats with unread messages in a folder (shown on its tab). */
 export function folderUnread(f: ChatFolder, list: Conversation[], now = Date.now()): number {
-  return list.filter((c) => c.unread_count > 0 && inFolder(f, c, now)).length;
+  return list.filter((c) => isUnread(c) && inFolder(f, c, now)).length;
 }
 
 /** The name shown for a folder (a preset keeps its translated name until renamed). */

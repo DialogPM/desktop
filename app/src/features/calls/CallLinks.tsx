@@ -11,6 +11,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { RadioDot, TextField, ToggleRow } from "../../components/Field";
 import { Icon } from "../../components/Icon";
+import { openLinkQr, ShowQrButton } from "../../components/LinkQr";
 import { AdaptiveMenu, type MenuAction } from "../../components/Menus";
 import { UserAvatar } from "../../components/UserAvatar";
 import i18n from "../../i18n";
@@ -85,6 +86,7 @@ function CallLinkRow({ c }: { c: CallLink }) {
   const actions: MenuAction[] = [
     ...(c.link ? [{ key: "copy", label: t("common.copy"), icon: <Icon name="copy" size={18} />, onClick: () => copyLink(c.link!) }] : []),
     ...(c.link ? [{ key: "share", label: t("callLink.share"), icon: <Icon name="share" size={18} />, onClick: () => void shareLink(c) }] : []),
+    ...(c.link ? [{ key: "qr", label: t("qr.showCode"), icon: <Icon name="qr" size={18} />, onClick: () => openLinkQr(c.link!, c.name) }] : []),
     { key: "settings", label: t("callLink.settings"), icon: <Icon name="gear" size={18} />, onClick: () => openCallLinkSettings(c) },
     { key: "delete", label: t("callLink.delete"), icon: <Icon name="trash" size={18} />, color: "red", onClick: () => confirmDelete(c) },
   ];
@@ -265,6 +267,7 @@ function CallLinkSettings({ initial }: { initial: CallLink }) {
       ) : (
         <div className="hint">{c.admin ? t("callLink.linkOff") : t("callLink.notAdmin")}</div>
       )}
+      {c.link && <ShowQrButton link={c.link} name={c.name} />}
       {expiry && <div className="hint">{expiry}</div>}
       {c.admin && (
         <>

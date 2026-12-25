@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { Icon } from "../../components/Icon";
 import { formatDuration } from "../../lib/format";
 import { useMediaSrc } from "../../lib/media";
+import { endPlayback, takePlayback } from "../../lib/playingNow";
 import type { Attachment, Message } from "../../lib/types";
 import { nextVoiceId } from "../../lib/voiceQueue";
 import { getApp } from "../../store/app";
@@ -12,9 +13,6 @@ import { downloadAttachment } from "./attachmentActions";
 
 const SPEEDS = [1, 1.5, 2];
 const BARS = 34;
-
-/** Only one voice note plays at a time. */
-let playing: HTMLAudioElement | null = null;
 
 // Continuous playback (lib/voiceQueue.ts): the players on screen, by message id, and the voice
 // messages played in this run of the app. The speed carries over to the next message.
@@ -61,19 +59,13 @@ export function VoicePlayer({ message, a }: { message: Message; a: Attachment })
 
   useEffect(() => {
     const el = audioRef.current;
-    return () => {
-      if (el && playing === el) {
-        el.pause();
-        playing = null;
-      }
-    };
+    return () => endPlayback(el);
   }, []);
 
   const start = (rate: number) => {
     const el = audioRef.current;
     if (!el) return;
-    if (playing && playing !== el) playing.pause();
-    playing = el;
+    takePlayback(el);
     played.add(message.id);
     el.playbackRate = rate;
     el.play().catch((e: unknown) => {
@@ -167,7 +159,7 @@ export function VoicePlayer({ message, a }: { message: Message; a: Attachment })
           onEnded={() => {
             setPlaying(false);
             setTime(0);
-            if (playing === audioRef.current) playing = null;
+            endPlayback(audioRef.current);
             playNext();
           }}
           onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}

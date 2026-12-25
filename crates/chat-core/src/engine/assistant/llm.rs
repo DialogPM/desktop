@@ -348,6 +348,27 @@ pub const DECLINED: &str = "The owner declined this action.";
 /// A paused reply larger than this (stored with the conversation) is not kept: the call is
 /// refused to the model instead.
 const MAX_PAUSED_BYTES: usize = 512 * 1024;
+/// Longest arguments text (see [`approval_arguments`]), in characters, the owner is asked about.
+/// They approve only what they can read in full: a call with more is refused to the model.
+const MAX_APPROVAL_ARGS: usize = 64_000;
+
+/// A call's arguments as the owner sees them before approving: pretty JSON, complete, with
+/// control, bidi and invisible characters written as JSON escapes, so that they cannot hide or
+/// reorder the text around them (they only occur inside JSON strings).
+pub(crate) fn approval_arguments(input: &Value) -> String {
+    let json = serde_json::to_string_pretty(input).unwrap_or_default();
+    let mut out = String::with_capacity(json.len());
+    for c in json.chars() {
+        if c != '\n' && (c.is_control() || crate::sanitize::is_invisible_format_char(c)) {
+            for unit in c.encode_utf16(&mut [0; 2]) {
+                out.push_str(&format!("\\u{unit:04x}"));
+            }
+        } else {
+            out.push(c);
+        }
+    }
+    out
+}
 
 /// One tool call the model asked for.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -511,6 +532,9 @@ async fn drive(ep: &Endpoint, req: &ChatRequest<'_>, mut st: Paused, mut decisio
                 Some(t) if t.permission() == ToolPermission::Ask => match decided {
                     Some(true) => execute(t, call.input.clone(), &mut st.used).await,
                     Some(false) => Err(DECLINED.to_string()),
+                    None if approval_arguments(&call.input).chars().count() > MAX_APPROVAL_ARGS => {
+                        Err("the arguments are too long for the owner to review, so the action was refused; use shorter arguments".to_string())
+                    }
                     None => {
                         if serde_json::to_vec(&st).map(|v| v.len()).unwrap_or(usize::MAX) <= MAX_PAUSED_BYTES {
                             return Ok(Step::Paused(st));
@@ -988,6 +1012,53 @@ mod tests {
         assert!(resume(&other, &req, p, true).await.is_err());
         // Without approvals (assistant_test) an asked call is an error.
         assert!(chat(&ep, ChatRequest { model: "m", system: "sys", turns: &t, tools: &tools, temperature: None }).await.is_err());
+    }
+
+    /// What the owner reads is complete and cannot be disguised.
+    #[test]
+    fn approval_arguments_hide_nothing() {
+        let input = json!({"text": format!("{}END", "a".repeat(50_000)), "to": "x\u{202E}y\u{200B}\u{1D173}\u{85}\nz"});
+        let shown = approval_arguments(&input);
+        assert!(shown.contains("aEND") && !shown.contains('…'));
+        assert!(shown.contains(r"x\u202ey\u200b\ud834\udd73\u0085\nz"), "escapes, not the characters");
+        assert_eq!(serde_json::from_str::<Value>(&shown).unwrap(), input, "still the same JSON");
+    }
+
+    /// Long arguments up to the cap pause with all of them; above it the model is told the call
+    /// was refused, the owner is not asked and the tool never runs.
+    #[tokio::test]
+    async fn arguments_too_long_to_review_are_refused() {
+        // `{\n  "text": "` + text + `"\n}` is the text plus 16 characters.
+        for (len, asked) in [(MAX_APPROVAL_ARGS - 16, true), (MAX_APPROVAL_ARGS - 15, false)] {
+            let fake = start(Arc::new(move |r: &Seen| {
+                let last = r.body["messages"].as_array().unwrap().last().unwrap().clone();
+                if last["content"].is_array() {
+                    let b = &last["content"][0];
+                    (200, json!({"content": [{"type": "text", "text": format!("{}:{}", b["is_error"], b["content"].as_str().unwrap())}], "stop_reason": "end_turn"}))
+                } else {
+                    (200, json!({"content": [{"type": "tool_use", "id": "t1", "name": "c1_book", "input": {"text": "é".repeat(len)}}], "stop_reason": "tool_use"}))
+                }
+            }))
+            .await;
+            let (tools, _look, book) = probes();
+            let ep = endpoint("anthropic", Some(&fake.url), KEY).unwrap();
+            let t = turns(&[(Role::User, "book")]);
+            let req = ChatRequest { model: "m", system: "s", turns: &t, tools: &tools, temperature: None };
+            match super::start(&ep, &req).await.unwrap() {
+                Step::Paused(p) => {
+                    assert!(asked, "over the cap the owner is not asked");
+                    let shown = approval_arguments(&p.waiting().unwrap().input);
+                    assert_eq!(shown.chars().count(), MAX_APPROVAL_ARGS);
+                    assert_eq!(shown.matches('é').count(), len, "all of them");
+                }
+                Step::Done(out) => {
+                    assert!(!asked, "up to the cap the owner is asked");
+                    assert!(out.text.starts_with("true:the arguments are too long"), "{}", out.text);
+                    assert!(out.tools_used.is_empty());
+                }
+            }
+            assert!(book.borrow().is_empty());
+        }
     }
 
     /// The tool-round limit counts the rounds before a pause too.

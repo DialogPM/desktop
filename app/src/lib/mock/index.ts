@@ -39,6 +39,8 @@ import type {
 } from "../types";
 import { buildDb, DEFAULT_SERVER, formatNumber, ME_ID, MY_NUMBER, newId, preview, type DirectoryEntry, type MockDb } from "./data";
 import { photo, WORDS } from "./media";
+import { isVideoNote } from "../messageText";
+import { SAMPLE_VIDEO } from "./sampleVideo";
 import { discriminatorValid } from "../username";
 import { mergeMediaSettings } from "../mediaSettingsRules";
 import { createAssistantMock } from "./assistant";
@@ -1105,6 +1107,11 @@ const mockGuard: { duress: string | null; failed: number; settings: GuardSetting
   hiddenClose: "bg60",
 };
 
+/** The attachments of a message that are "on this device" (storage usage). */
+const mockStored = (m: Message) => (m.deleted || m.view_once ? [] : m.attachments.filter((a) => a.local_path && a.download_state === "done"));
+/** Index of its kind: photos, videos, voice, files. */
+const mockStorageKind = (mime: string) => (mime.startsWith("image/") ? 0 : mime.startsWith("video/") ? 1 : mime.startsWith("audio/") ? 2 : 3);
+
 const mockScheduled = new Map<string, { s: ScheduledMessage; message: Omit<Parameters<Backend["scheduleMessage"]>[0], "send_at"> }>();
 const scheduledTimers = new Map<string, number>();
 
@@ -1130,6 +1137,8 @@ const mockBackup: import("../types").LocalBackupSettings = {
   last_size: null,
   last_error: null,
 };
+
+const localUi = new Map<string, string>();
 
 export const mockBackend: Backend = {
   ...assistantMock.api,
@@ -1529,6 +1538,54 @@ export const mockBackend: Backend = {
     localStorage.setItem("mock.mediaCheck", JSON.stringify(v));
     emit("media_check", v);
     return v;
+  },
+  async storageUsage() {
+    await latency();
+    const names = ["photos", "videos", "voice", "files", "recordings", "other", "database"] as const;
+    const empty = () => names.map((category) => ({ category, size: 0, files: 0, clearable: 0, permanent: 0 }));
+    const categories = empty();
+    const conversations = [];
+    for (const [conversation_id, msgs] of data().messages) {
+      const list = empty();
+      for (const a of msgs.flatMap(mockStored)) {
+        for (const l of [categories, list]) {
+          const c = l[mockStorageKind(a.mime)];
+          c.size += a.size;
+          c.files += 1;
+          c.clearable += a.size;
+        }
+      }
+      const size = list.reduce((n, c) => n + c.size, 0);
+      if (size) conversations.push({ conversation_id, size, files: list.reduce((n, c) => n + c.files, 0), clearable: size, permanent: 0, categories: list.filter((c) => c.files) });
+    }
+    categories[5] = { category: "other", size: 1_200_000, files: 14, clearable: 0, permanent: 0 };
+    categories[6] = { category: "database", size: 18_400_000, files: 1, clearable: 0, permanent: 0 };
+    conversations.sort((a, b) => b.size - a.size);
+    const sum = (k: "size" | "clearable" | "permanent") => categories.reduce((n, c) => n + c[k], 0);
+    return { total: sum("size"), clearable: sum("clearable"), permanent: sum("permanent"), categories, conversations };
+  },
+  async storageClear(req) {
+    await latency();
+    const out = { freed: 0, files: 0, messages: 0, kept_permanent: 0 };
+    const kinds = ["photos", "videos", "voice", "files"] as const;
+    for (const [cid, msgs] of data().messages) {
+      if (req.conversation_ids && !req.conversation_ids.includes(cid)) continue;
+      for (const m of msgs) {
+        if (req.before !== undefined && m.sent_at >= req.before) continue;
+        const gone = mockStored(m).filter((a) => !req.categories || req.categories.includes(kinds[mockStorageKind(a.mime)]));
+        if (!gone.length) continue;
+        out.messages += 1;
+        for (const a of gone) {
+          out.freed += a.size;
+          out.files += 1;
+          if (req.dry_run) continue;
+          a.local_path = null;
+          a.download_state = "pending";
+        }
+        if (!req.dry_run) emit("message", { conversation_id: cid, message: clone(m), is_new_incoming: false });
+      }
+    }
+    return out;
   },
   async reminderShownAt(name) {
     const v = localStorage.getItem(`mock.reminder.${name}`);
@@ -2161,6 +2218,7 @@ export const mockBackend: Backend = {
       has_location: !!req.location,
       contacts: req.contact_ids?.length ?? 0,
       view_once: !!req.view_once,
+      silent: !!req.silent,
       error: null,
       created_at: Date.now(),
     };
@@ -2229,6 +2287,13 @@ export const mockBackend: Backend = {
     Object.assign(c, patch);
     refreshConversation(c);
     return clone(c);
+  },
+  async localUiGet(req) {
+    return localUi.get(req.key) ?? null;
+  },
+  async localUiSet(req) {
+    if (req.value === null) localUi.delete(req.key);
+    else localUi.set(req.key, req.value);
   },
   async setDraft(req) {
     const c = data().conversations.get(req.conversation_id);
@@ -2315,7 +2380,8 @@ export const mockBackend: Backend = {
       height: a.height ?? null,
       duration_ms: a.duration_ms ?? null,
       waveform: a.waveform ?? null,
-      thumbnail: null,
+      thumbnail: (a.kind === "video" && a.thumbnail) || null,
+      note: a.kind === "video" && !!a.note && !req.view_once,
       local_path: a.data_base64 ? `data:${a.mime};base64,${a.data_base64}` : (a.path ?? null),
       download_state: "done",
       progress: null,
@@ -2360,6 +2426,7 @@ export const mockBackend: Backend = {
             sender_name: reply.outgoing ? "You" : reply.sender_name,
             kind: reply.kind,
             text: reply.text ?? reply.location?.name ?? null,
+            note: isVideoNote(reply),
             thumbnail: reply.attachments[0]?.thumbnail ?? (reply.kind === "image" ? (reply.attachments[0]?.local_path ?? null) : null),
           }
         : null,
@@ -2377,6 +2444,7 @@ export const mockBackend: Backend = {
       pinned_until: null,
       starred: false,
       ...(req.wants_human ? { wants_human: true } : {}),
+      ...(req.silent ? { silent: true } : {}),
     };
     if (req.view_once) {
       // The sender keeps no viewable copy.
@@ -2666,6 +2734,7 @@ export const mockBackend: Backend = {
           received_at: now,
           edited_at: null,
           forwarded: true,
+          silent: !!req.silent,
           // A poll goes as a new poll: the same question and options, no votes.
           poll: s.poll
             ? { ...clone(s.poll), options: s.poll.options.map((o) => ({ ...o, votes: 0, voters: [] })), closed: false, closed_at: null, voters: 0, my_choice: [], mine: true }
@@ -2676,7 +2745,18 @@ export const mockBackend: Backend = {
       }
     }
   },
+  async markUnread(req) {
+    await latency();
+    const c = conv(req.conversation_id);
+    c.marked_unread = true;
+    refreshConversation(c);
+  },
   async markRead(req) {
+    const marked = data().conversations.get(req.conversation_id);
+    if (marked?.marked_unread) {
+      marked.marked_unread = false;
+      refreshConversation(marked);
+    }
     if (data().conversations.get(req.conversation_id)?.read_incognito) return;
     if (data().conversations.has(req.conversation_id)) sessionsMock.markRead(req.conversation_id);
     const c = data().conversations.get(req.conversation_id);
@@ -2748,7 +2828,17 @@ export const mockBackend: Backend = {
     a.local_path =
       a.mime.startsWith("image/") && a.thumbnail
         ? a.thumbnail.replace('viewBox="0 0 12 8"', 'viewBox="0 0 12 8" width="1200" height="800"')
-        : `data:${a.mime};charset=utf-8,${encodeURIComponent(`Sample file: ${a.file_name}\n`)}`;
+        : a.mime.startsWith("video/")
+          ? SAMPLE_VIDEO
+          : `data:${a.mime};charset=utf-8,${encodeURIComponent(`Sample file: ${a.file_name}\n`)}`;
+    emitMessage(m);
+  },
+  async setAttachmentThumbnail(req) {
+    await latency();
+    const m = findMessage(req.message_id);
+    const a = m.attachments.find((x) => x.id === req.attachment_id);
+    if (!a?.mime.startsWith("video/") || a.thumbnail || !a.local_path || a.expired_at || m.deleted || m.view_once) return;
+    a.thumbnail = req.thumbnail;
     emitMessage(m);
   },
   async openViewOnce(req) {

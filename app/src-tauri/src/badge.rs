@@ -7,6 +7,7 @@ use tauri::{AppHandle, Manager};
 #[tauri::command]
 pub fn set_unread_badge(app: AppHandle, count: u32) -> Result<(), String> {
     log::info!("badge: unread count {count}");
+    crate::tray::set_unread(&app, count);
     let Some(window) = app.get_webview_window("main") else { return Ok(()) };
     #[cfg(target_os = "windows")]
     {

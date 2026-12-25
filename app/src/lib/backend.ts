@@ -36,6 +36,9 @@ import type {
   CallLogEntry,
   MissedCallEvent,
   MediaCheck,
+  StorageCleared,
+  StorageClearRequest,
+  StorageUsage,
   MediaRetention,
   LocalBackupSettings,
   LocalBackupResult,
@@ -266,6 +269,11 @@ export const backend = {
   setReadIncognito: (req: { conversation_id: string; on: boolean }) => call<void>("set_read_incognito", req),
   /** Removes stray and too old media files now. */
   runMediaCheck: () => call<MediaCheck>("run_media_check"),
+  /** Room taken on this device, by kind and by chat. */
+  storageUsage: () => call<StorageUsage>("storage_usage"),
+  /** Deletes downloaded media from this device; the messages stay and show it as not downloaded.
+   *  The server keeps attachments 30 days: see `StorageClearRequest.include_permanent`. */
+  storageClear: (req: StorageClearRequest) => call<StorageCleared>("storage_clear", req),
   /** Last time (ms) a UI reminder was shown, from the encrypted local database. */
   reminderShownAt: (name: string) => call<number | null>("reminder_shown_at", { name }),
   markReminderShown: (name: string) => call<void>("mark_reminder_shown", { name }),
@@ -351,7 +359,7 @@ export const backend = {
   /** Answers a structured request we received (features/prompts). Final. */
   promptAnswer: (req: { message_id: string; options: string[]; text: string | null }) => call<Message>("prompt_answer", req),
   /** Polls (features/polls): a question with 2-12 options, in a direct chat or a group. */
-  pollSend: (req: { conversation_id: string; question: string; options: string[]; multi: boolean; reply_to?: string | null }) =>
+  pollSend: (req: { conversation_id: string; question: string; options: string[]; multi: boolean; reply_to?: string | null; silent?: boolean }) =>
     call<Message>("poll_send", req),
   /** Our vote on a poll (replaces the earlier one, on every device); [] withdraws it. */
   pollVote: (req: { message_id: string; options: string[] }) => call<Message>("poll_vote", req),
@@ -425,6 +433,9 @@ export const backend = {
     call<Conversation>("set_conversation_settings", req),
   setDraft: (req: { conversation_id: string; draft: string | null }) =>
     call<void>("set_draft", req),
+  /** Small data of the interface, on this device only, in the core's encrypted database. */
+  localUiGet: (req: { key: string }) => call<string | null>("local_ui_get", req),
+  localUiSet: (req: { key: string; value: string | null }) => call<void>("local_ui_set", req),
   /** Deletes the local conversation and its messages (does not leave groups). */
   deleteConversation: (req: { conversation_id: string }) => call<void>("delete_conversation", req),
   clearConversation: (req: { conversation_id: string }) => call<void>("clear_conversation", req),
@@ -461,9 +472,15 @@ export const backend = {
   deleteMessage: (req: { message_id: string; for_everyone: boolean }) =>
     call<void>("delete_message", req),
   react: (req: { message_id: string; emoji: string | null }) => call<Message>("react", req),
-  forwardMessages: (req: { message_ids: string[]; conversation_ids: string[] }) =>
+  /** `silent`: without sound for the recipients (as `SendMessageRequest.silent`). */
+  forwardMessages: (req: { message_ids: string[]; conversation_ids: string[]; silent?: boolean }) =>
     call<void>("forward_messages", req),
+  /** Marks the messages read (with the usual receipts) and takes back "marked as unread". Works
+   *  from the list too: the chat need not be open. */
   markRead: (req: { conversation_id: string }) => call<void>("mark_read", req),
+  /** Shows the chat as unread (`Conversation.marked_unread`) on all our devices until it is
+   *  opened or marked read. Private: messages, counts and receipts stay as they are. */
+  markUnread: (req: { conversation_id: string }) => call<void>("mark_unread", req),
 
   // --- sessions in direct conversations (features/sessions) -------------------
   /** First enable creates the legacy session ("Earlier conversation") or one empty session. */
@@ -590,6 +607,12 @@ export const backend = {
   getEditHistory: (req: { message_id: string }) => call<EditVersion[]>("get_edit_history", req),
   downloadAttachment: (req: { message_id: string; attachment_id: string }) =>
     call<void>("download_attachment", req),
+  /**
+   * Keeps a frame (data: URL) of a video on this device that has no thumbnail; nothing is sent.
+   * Does nothing for anything else (no video, expired, view-once, already has one).
+   */
+  setAttachmentThumbnail: (req: { message_id: string; attachment_id: string; thumbnail: string }) =>
+    call<void>("set_attachment_thumbnail", req),
   /**
    * View-once media (incoming, unopened only): downloads it if needed, marks it opened everywhere
    * and returns the attachment with its `local_path`. Fails if it was already opened.

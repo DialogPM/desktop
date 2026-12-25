@@ -5,8 +5,10 @@ import { useTranslation } from "react-i18next";
 import { Icon } from "../../components/Icon";
 import { UserAvatar } from "../../components/UserAvatar";
 import { AccountSwitcher } from "./AccountSwitcher";
+import { useAppLock } from "../../lib/appLock";
 import { useAppearance } from "../../lib/appearance";
 import { dndUntilText, useDnd } from "../../lib/dnd";
+import { lockAppNow } from "../lock/lockNow";
 import { toggleDnd } from "../settings/dndDialog";
 import { openCalls, openNotices, openSettings } from "../../store/actions";
 import { useCallLog } from "../../store/callLog";
@@ -34,13 +36,14 @@ export function Rail() {
   const toggleScheme = useAppearance((s) => s.toggleScheme);
   const scheme = useAppearance((s) => s.scheme);
   const dndUntil = useDnd((s) => s.until);
+  const canLock = useAppLock((s) => s.enabled);
   const inChats = sidebar !== "settings" && sidebar !== "notices" && !inCalls(sidebar);
   // Shown only with a core that knows notices (an older one has none to show).
   const notices = useNotices((s) => (s.supported ? s.unread : -1));
   // Shown only with a core that knows the call log; the badge counts missed calls not seen yet.
   const calls = useCallLog((s) => (s.supported ? s.unseen : -1));
 
-  const item = (label: string, icon: "chat" | "qr" | "gear" | "bell" | "phone", active: boolean, onClick: () => void, badge?: number) => (
+  const item = (label: string, icon: "chat" | "qr" | "gear" | "bell" | "phone" | "lock", active: boolean, onClick: () => void, badge?: number) => (
     <Tooltip label={label} position="right">
       <button type="button" className="rail-btn" data-active={active} onClick={onClick} aria-label={label}>
         <Icon name={icon} size={21} />
@@ -60,6 +63,7 @@ export function Rail() {
       {item(t("qr.title"), "qr", false, () => openMyQr())}
       {item(t("settings.title"), "gear", sidebar === "settings", () => openSettings(useApp.getState().settingsSection ?? "account"))}
       <div style={{ flex: 1 }} />
+      {canLock && item(t("lock.now"), "lock", false, lockAppNow)}
       <Tooltip label={scheme === "dark" ? t("settings.appearance.light") : t("settings.appearance.dark")} position="right">
         <button type="button" className="rail-btn" onClick={toggleScheme} aria-label={t("settings.appearance.toggle")}>
           <ThemeIcon size={20} />

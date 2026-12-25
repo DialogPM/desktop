@@ -99,6 +99,7 @@
   "kinds": {
     "photo": "Bilde",
     "video": "Video",
+    "videoNote": "Videomelding",
     "file": "Dokument",
     "voice": "Talemelding",
     "location": "Posisjon",
@@ -420,7 +421,9 @@
       "peek": "Kikk",
       "banner": "Leser uten lesebekreftelser",
       "bannerHint": "Det sendes ingen lesebekreftelser, og chatten forblir ulest på de andre enhetene dine til du slår dette av eller svarer."
-    }
+    },
+    "markUnread": "Merk som ulest",
+    "unread": "Ulest"
   },
   "composer": {
     "placeholder": "Skriv en melding",
@@ -441,7 +444,12 @@
     "pastedImages": "Bilder som skal sendes",
     "openImage": "Bilde {{n}}: forhåndsvis og rediger",
     "editImage": "Forhåndsvis og rediger",
-    "removeImage": "Fjern bildet"
+    "removeImage": "Fjern bildet",
+    "sendSilent": "Send uten lyd",
+    "compressVideo": "Komprimer video",
+    "compressVideoHint": "Mindre og raskere å sende, i 720p. Slå av for å sende originalen.",
+    "compressing": "Komprimerer…",
+    "sendOriginal": "Send originalen"
   },
   "annotate": {
     "title": "Rediger bilde",
@@ -524,6 +532,15 @@
     "slideToLock": "Skyv opp for å låse",
     "slideToCancel": "Skyv til venstre for å avbryte"
   },
+  "videoNote": {
+    "record": "Spill inn videomelding",
+    "send": "Send videomelding",
+    "draft": "Innspilt videomelding, ikke sendt ennå",
+    "starting": "Starter kameraet…",
+    "review": "Stopp og se",
+    "cameraError": "Fikk ikke tilgang til kameraet eller mikrofonen. Sjekk tillatelsene og prøv igjen.",
+    "failed": "Videomeldingen kunne ikke spilles inn."
+  },
   "message": {
     "deleted": "Denne meldingen ble slettet",
     "deletedByYou": "Du slettet denne meldingen",
@@ -568,7 +585,7 @@
     "sendRetrying": "Meldingen kunne ikke sendes ennå, prøver igjen",
     "suspiciousLink": "Sjekk denne lenken: adressen bruker uvanlige tegn eller et brukernavn og kan etterligne et annet nettsted.",
     "dangerousTitle": "Potensielt farlig fil",
-    "dangerousBody": "«{{name}}» er et program, et skript eller et installasjonsprogram. Å åpne den kan skade datamaskinen din. Lagre den bare hvis du stoler på avsenderen og ventet denne filen.",
+    "dangerousBody": "«{{name}}» er en filtype som kan inneholde skadelig kode, for eksempel et program, et skript, et installasjonsprogram, et diskbilde, en nettside eller et dokument med makroer. Å åpne den kan skade datamaskinen din. Lagre den bare hvis du stoler på avsenderen og ventet denne filen.",
     "dangerousConfirm": "Lagre likevel",
     "recipient": "Mottakeren",
     "accountGone": "Denne kontoen finnes ikke lenger. Meldingen kan ikke leveres.",
@@ -583,7 +600,8 @@
     "backfillBody": "Filen kan ikke lenger lastes ned fra serveren. En annen av enhetene dine som fortsatt har den, kan sende den på nytt, ende-til-ende-kryptert.",
     "backfillAsk": "Be om den fra mine andre enheter",
     "backfillRequested": "De andre enhetene dine er spurt…",
-    "backfillUnavailable": "Ingen av de andre enhetene dine har denne filen."
+    "backfillUnavailable": "Ingen av de andre enhetene dine har denne filen.",
+    "sentSilent": "Sendt uten lyd"
   },
   "lightbox": {
     "zoomIn": "Zoom inn",
@@ -646,7 +664,9 @@
     "scanBack": "Sikkerhetsnøkkelen i koden stemmer. Vis personen din kode nå, slik at du også blir bekreftet på telefonen deres.",
     "showMyCode": "Vis koden min",
     "openChat": "Åpne chat",
-    "scanBackHint": "Be {{name}} skanne denne koden med telefonen sin."
+    "scanBackHint": "Be {{name}} skanne denne koden med telefonen sin.",
+    "showCode": "Vis QR-kode",
+    "saveImage": "Lagre bilde"
   },
   "newChat": {
     "title": "Ny chat",
@@ -1123,6 +1143,10 @@
     "assistant": {
       "title": "AI-assistenter",
       "hint": "Svarer for deg mens du er opptatt"
+    },
+    "storage": {
+      "title": "Lagring",
+      "hint": "Brukt plass og sletting av medier"
     }
   },
   "link": {
@@ -1158,7 +1182,9 @@
     "locked": "{{appName}} er låst",
     "title": "Applås",
     "unlock": "Lås opp",
-    "wrongPassword": "Feil passord."
+    "wrongPassword": "Feil passord.",
+    "inCall": "Avslutt samtalen først, og lås deretter appen.",
+    "now": "Lås nå"
   },
   "notifications": {
     "hidden": "Ny melding"
@@ -1333,6 +1359,17 @@
       "end_dropped": "Forbindelsen ble brutt",
       "end_failed": "Kunne ikke koble til",
       "videoAdapt": "Videokvaliteten redusert"
+    },
+    "shareScreenSound": "Del skjerm med lyd",
+    "noScreenSound": "Skjermen deles uten lyd.",
+    "declineWith": {
+      "title": "Avvis med en melding",
+      "cantTalk": "Kan ikke snakke nå",
+      "callBack": "Jeg ringer tilbake",
+      "meeting": "Jeg er i møte",
+      "callLater": "Ring meg senere",
+      "own": "Din egen melding",
+      "send": "Avvis og send"
     }
   },
   "kt": {
@@ -1687,7 +1724,11 @@
       "nextPage": "Neste side",
       "speakerView": "Talervisning",
       "gridView": "Rutenettvisning"
-    }
+    },
+    "volume": "Volum",
+    "muteForMe": "Demp for meg",
+    "unmuteForMe": "Opphev demping for meg",
+    "mutedForMe": "Dempet for meg"
   },
   "viewOnce": {
     "toggle": "Vis én gang",
@@ -2752,5 +2793,76 @@
     "active": "Autosvar er på",
     "answered": "Besvart automatisk",
     "addAgain": "Legg til på nytt"
+  },
+  "tray": {
+    "open": "Åpne {{appName}}",
+    "quit": "Avslutt {{appName}}",
+    "background": "Fortsett å kjøre i bakgrunnen",
+    "backgroundHint": "Meldinger og anrop kommer fram også når vinduet er lukket. Avslutt med ikonet i menylinjen eller systemstatusfeltet.",
+    "stillRunning": "{{appName}} kjører fortsatt, så meldinger og anrop kommer fram. Åpne eller avslutt fra ikonet i systemstatusfeltet."
+  },
+  "shortcuts": {
+    "title": "Tastatursnarveier",
+    "hint": "Bytt mellom chatter uten mus",
+    "nextChat": "Neste chat",
+    "prevChat": "Forrige chat",
+    "chatByNumber": "Gå til chat 1–9 i listen",
+    "searchChats": "Søk i chatter og meldinger",
+    "close": "Lukk den åpne chatten eller panelet"
+  },
+  "inviteFriends": {
+    "copyText": "Kopier invitasjon",
+    "title": "Inviter venner",
+    "hint": "Del lenken din, eller vis QR-koden",
+    "text": "La oss snakke på {{appName}} — det er privat og ende-til-ende-kryptert. Legg meg til her: {{link}}",
+    "needName": "Invitasjonslenken lages av brukernavnet ditt. Velg et først."
+  },
+  "chatBackground": {
+    "title": "Chatbakgrunn",
+    "forChat": "Bakgrunn: {{name}}",
+    "hint": "Bare på denne enheten. Andre ser den ikke.",
+    "image": "Ditt eget bilde",
+    "badImage": "Bildet kunne ikke åpnes.",
+    "blur": "Uskarphet",
+    "dim": "Toning",
+    "useDefault": "Bruk standardbakgrunnen",
+    "reset": "Tilbakestill",
+    "preset": {
+      "none": "Ingen",
+      "sand": "Sand",
+      "sky": "Himmel",
+      "mint": "Mynte",
+      "rose": "Rosa",
+      "graphite": "Grafitt",
+      "dusk": "Skumring",
+      "dawn": "Daggry"
+    }
+  },
+  "storage": {
+    "total": "brukt av {{appName}} på denne enheten",
+    "recordings": "Samtaleopptak",
+    "other": "Annet",
+    "database": "Meldinger og database",
+    "allMedia": "Alle medier",
+    "clearCache": "Tøm hurtigbufferen",
+    "clearCacheHint": "Sletter medier som kan lastes ned igjen. Meldingene dine blir værende.",
+    "clear": "Slett",
+    "olderThan": "Slett medier eldre enn",
+    "age": {
+      "week": "1 uke",
+      "month": "1 måned",
+      "months3": "3 måneder",
+      "months6": "6 måneder"
+    },
+    "byChat": "Chatter etter størrelse",
+    "empty": "Ingen medier på denne enheten.",
+    "confirmTitle": "Slett medier",
+    "again": "Meldinger og forhåndsvisninger blir værende. Medier kan bare lastes ned igjen så lenge serveren har dem: høyst 30 dager etter sending.",
+    "kept": "{{size}} kan ikke lastes ned igjen og beholdes derfor.",
+    "permanent": "Slett også disse filene",
+    "permanentWarn": "Det finnes ingen kopi av dem på serveren. De fjernes permanent fra denne enheten, og {{appName}} kan ikke gjenopprette dem.",
+    "deleteForGood": "Slett permanent",
+    "nothing": "Det er ingenting å slette her.",
+    "freed": "{{size}} frigjort"
   }
 }

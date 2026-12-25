@@ -65,6 +65,14 @@ export function initAppLock(accountId: string | null | undefined, atStartup: boo
   useAppLock.setState({ enabled, locked: enabled && atStartup });
 }
 
+/** "Lock now": the same state as after the inactivity time. False when the app lock is off. */
+export function lockNow(): boolean {
+  const { enabled, locked } = useAppLock.getState();
+  if (!enabled || locked) return false;
+  useAppLock.setState({ locked: true });
+  return true;
+}
+
 export function unlockApp() {
   useAppLock.setState({ locked: false });
 }

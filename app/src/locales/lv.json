@@ -101,6 +101,7 @@
   "kinds": {
     "photo": "Fotoattēls",
     "video": "Video",
+    "videoNote": "Video ziņa",
     "file": "Dokuments",
     "voice": "Balss ziņa",
     "location": "Atrašanās vieta",
@@ -423,7 +424,9 @@
       "peek": "Ielūkoties",
       "banner": "Lasīšana bez apstiprinājumiem",
       "bannerHint": "Izlasīšanas apstiprinājumi netiek sūtīti, un tērzēšana jūsu citās ierīcēs paliek nelasīta, līdz to izslēgsiet vai atbildēsiet."
-    }
+    },
+    "markUnread": "Atzīmēt kā nelasītu",
+    "unread": "Nelasīts"
   },
   "composer": {
     "placeholder": "Rakstiet ziņu",
@@ -444,7 +447,12 @@
     "pastedImages": "Sūtāmie attēli",
     "openImage": "Attēls {{n}}: priekšskatīt un rediģēt",
     "editImage": "Priekšskatīt un rediģēt",
-    "removeImage": "Noņemt attēlu"
+    "removeImage": "Noņemt attēlu",
+    "sendSilent": "Sūtīt bez skaņas",
+    "compressVideo": "Saspiest video",
+    "compressVideoHint": "Mazāks un ātrāk nosūtāms, 720p. Izslēdziet, lai sūtītu oriģinālu.",
+    "compressing": "Saspiež…",
+    "sendOriginal": "Sūtīt oriģinālu"
   },
   "annotate": {
     "title": "Rediģēt attēlu",
@@ -527,6 +535,15 @@
     "slideToLock": "Velciet augšup, lai fiksētu",
     "slideToCancel": "Velciet pa kreisi, lai atceltu"
   },
+  "videoNote": {
+    "record": "Ierakstīt video ziņu",
+    "send": "Sūtīt video ziņu",
+    "draft": "Ierakstīta video ziņa, vēl nav nosūtīta",
+    "starting": "Notiek kameras ieslēgšana…",
+    "review": "Apturēt un skatīties",
+    "cameraError": "Nevarēja piekļūt kamerai vai mikrofonam. Pārbaudiet atļaujas un mēģiniet vēlreiz.",
+    "failed": "Video ziņu neizdevās ierakstīt."
+  },
   "message": {
     "deleted": "Šī ziņa tika dzēsta",
     "deletedByYou": "Jūs dzēsāt šo ziņu",
@@ -575,7 +592,7 @@
     "sendRetrying": "Ziņu vēl neizdevās nosūtīt, mēģina vēlreiz",
     "suspiciousLink": "Pārbaudiet šo saiti: tās adresē ir neparastas rakstzīmes vai lietotājvārds, un tā var atdarināt citu vietni.",
     "dangerousTitle": "Potenciāli bīstams fails",
-    "dangerousBody": "“{{name}}” ir programma, skripts vai instalētājs. Tā atvēršana var kaitēt jūsu datoram. Saglabājiet to tikai tad, ja uzticaties sūtītājam un gaidījāt šo failu.",
+    "dangerousBody": "“{{name}}” ir faila veids, kas var saturēt kaitīgu kodu, piemēram, programma, skripts, instalētājs, diska attēls, tīmekļa lapa vai dokuments ar makro. Tā atvēršana var kaitēt jūsu datoram. Saglabājiet to tikai tad, ja uzticaties sūtītājam un gaidījāt šo failu.",
     "dangerousConfirm": "Tomēr saglabāt",
     "recipient": "Saņēmējs",
     "accountGone": "Šis konts vairs nepastāv. Ziņu nevar piegādāt.",
@@ -590,7 +607,8 @@
     "backfillBody": "Šo failu vairs nevar lejupielādēt no servera. Cita tava ierīce, kurā tas vēl ir, var to nosūtīt vēlreiz, šifrētu no gala līdz galam.",
     "backfillAsk": "Pieprasīt no manām citām ierīcēm",
     "backfillRequested": "Tavām citām ierīcēm pajautāts…",
-    "backfillUnavailable": "Nevienā no tavām citām ierīcēm šī faila nav."
+    "backfillUnavailable": "Nevienā no tavām citām ierīcēm šī faila nav.",
+    "sentSilent": "Nosūtīts bez skaņas"
   },
   "lightbox": {
     "zoomIn": "Tuvināt",
@@ -653,7 +671,9 @@
     "scanBack": "Drošības atslēga šī kontakta kodā sakrīt. Tagad parādiet viņam savu kodu, lai arī jūs būtu verificēts viņa tālrunī.",
     "showMyCode": "Rādīt manu kodu",
     "openChat": "Atvērt tērzēšanu",
-    "scanBackHint": "Palūdziet {{name}} noskenēt šo kodu ar savu tālruni."
+    "scanBackHint": "Palūdziet {{name}} noskenēt šo kodu ar savu tālruni.",
+    "showCode": "Rādīt QR kodu",
+    "saveImage": "Saglabāt attēlu"
   },
   "newChat": {
     "title": "Jauna tērzēšana",
@@ -1138,6 +1158,10 @@
     "assistant": {
       "title": "MI asistenti",
       "hint": "Atbild jūsu vietā, kamēr esat aizņemts"
+    },
+    "storage": {
+      "title": "Krātuve",
+      "hint": "Aizņemtā vieta un multivides dzēšana"
     }
   },
   "link": {
@@ -1173,7 +1197,9 @@
     "locked": "{{appName}} ir bloķēta",
     "title": "Lietotnes bloķēšana",
     "unlock": "Atbloķēt",
-    "wrongPassword": "Nepareiza parole."
+    "wrongPassword": "Nepareiza parole.",
+    "inCall": "Vispirms beidziet zvanu, tad bloķējiet lietotni.",
+    "now": "Bloķēt tūlīt"
   },
   "notifications": {
     "hidden": "Jauna ziņa"
@@ -1348,6 +1374,17 @@
       "end_dropped": "Savienojums zaudēts",
       "end_failed": "Neizdevās savienoties",
       "videoAdapt": "Video kvalitāte samazināta"
+    },
+    "shareScreenSound": "Kopīgot ekrānu ar skaņu",
+    "noScreenSound": "Ekrāns tiek kopīgots bez skaņas.",
+    "declineWith": {
+      "title": "Noraidīt ar ziņu",
+      "cantTalk": "Šobrīd nevaru runāt",
+      "callBack": "Es atzvanīšu",
+      "meeting": "Esmu sapulcē",
+      "callLater": "Piezvani man vēlāk",
+      "own": "Sava ziņa",
+      "send": "Noraidīt un nosūtīt"
     }
   },
   "kt": {
@@ -1704,7 +1741,11 @@
       "nextPage": "Nākamā lapa",
       "speakerView": "Runātāja skats",
       "gridView": "Režģa skats"
-    }
+    },
+    "volume": "Skaļums",
+    "muteForMe": "Izslēgt skaņu man",
+    "unmuteForMe": "Ieslēgt skaņu man",
+    "mutedForMe": "Man bez skaņas"
   },
   "viewOnce": {
     "toggle": "Skatīt vienreiz",
@@ -2781,5 +2822,76 @@
     "active": "Automātiskā atbildēšana ir ieslēgta",
     "answered": "Atbildēts automātiski",
     "addAgain": "Pievienot vēlreiz"
+  },
+  "tray": {
+    "open": "Atvērt {{appName}}",
+    "quit": "Iziet no {{appName}}",
+    "background": "Turpināt darboties fonā",
+    "backgroundHint": "Ziņas un zvani pienāk arī ar aizvērtu logu. Lai izietu, izmantojiet ikonu izvēlņu joslā vai sistēmas teknē.",
+    "stillRunning": "{{appName}} joprojām darbojas, tāpēc ziņas un zvani pienāk. Atveriet vai aizveriet lietotni ar ikonu sistēmas teknē."
+  },
+  "shortcuts": {
+    "title": "Īsinājumtaustiņi",
+    "hint": "Pārvietojieties starp tērzēšanām bez peles",
+    "nextChat": "Nākamā tērzēšana",
+    "prevChat": "Iepriekšējā tērzēšana",
+    "chatByNumber": "Pāriet uz saraksta 1.–9. tērzēšanu",
+    "searchChats": "Meklēt tērzēšanās un ziņās",
+    "close": "Aizvērt atvērto tērzēšanu vai paneli"
+  },
+  "inviteFriends": {
+    "copyText": "Kopēt ielūgumu",
+    "title": "Uzaicināt draugus",
+    "hint": "Kopīgojiet savu saiti vai parādiet tās QR kodu",
+    "text": "Parunāsim {{appName}} — tas ir privāti un pilnībā šifrēts. Pievieno mani šeit: {{link}}",
+    "needName": "Uzaicinājuma saite tiek veidota no jūsu lietotājvārda. Vispirms iestatiet to."
+  },
+  "chatBackground": {
+    "title": "Tērzēšanas fons",
+    "forChat": "Fons: {{name}}",
+    "hint": "Tikai šajā ierīcē. Citi to neredz.",
+    "image": "Jūsu attēls",
+    "badImage": "Attēlu neizdevās atvērt.",
+    "blur": "Izpludinājums",
+    "dim": "Izbalēšana",
+    "useDefault": "Izmantot noklusējuma fonu",
+    "reset": "Atiestatīt",
+    "preset": {
+      "none": "Nav",
+      "sand": "Smiltis",
+      "sky": "Debesis",
+      "mint": "Piparmētra",
+      "rose": "Roze",
+      "graphite": "Grafīts",
+      "dusk": "Krēsla",
+      "dawn": "Rītausma"
+    }
+  },
+  "storage": {
+    "total": "šajā ierīcē izmanto {{appName}}",
+    "recordings": "Zvanu ieraksti",
+    "other": "Citi",
+    "database": "Ziņas un datubāze",
+    "allMedia": "Visa multivide",
+    "clearCache": "Notīrīt kešatmiņu",
+    "clearCacheHint": "Dzēš multividi, ko var lejupielādēt vēlreiz. Ziņas paliek.",
+    "clear": "Dzēst",
+    "olderThan": "Dzēst multividi, kas vecāka par",
+    "age": {
+      "week": "1 nedēļu",
+      "month": "1 mēnesi",
+      "months3": "3 mēnešiem",
+      "months6": "6 mēnešiem"
+    },
+    "byChat": "Tērzēšanas pēc lieluma",
+    "empty": "Šajā ierīcē nav multivides.",
+    "confirmTitle": "Dzēst multividi",
+    "again": "Ziņas un priekšskatījumi paliek. Multividi var lejupielādēt vēlreiz tikai, kamēr tā ir serverī: ne ilgāk kā 30 dienas pēc nosūtīšanas.",
+    "kept": "{{size}} nevar lejupielādēt vēlreiz, tāpēc tie tiek paturēti.",
+    "permanent": "Dzēst arī šos failus",
+    "permanentWarn": "Serverī nav to kopijas. Tie tiks neatgriezeniski izdzēsti no šīs ierīces, un {{appName}} nevarēs tos atjaunot.",
+    "deleteForGood": "Dzēst neatgriezeniski",
+    "nothing": "Šeit nav ko dzēst.",
+    "freed": "Atbrīvoti {{size}}"
   }
 }

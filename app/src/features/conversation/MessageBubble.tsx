@@ -6,7 +6,7 @@ import { startCall } from "../../store/calls";
 import { openPreJoin } from "../calls/PreJoin";
 import { ContactCards } from "./ContactCards";
 import { Popover } from "@mantine/core";
-import { IconBan, IconStarFilled } from "@tabler/icons-react";
+import { IconBan, IconBellOff, IconStarFilled } from "@tabler/icons-react";
 import { lazy, memo, Suspense, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { QUICK_REACTIONS } from "../../components/emojiData";
@@ -30,6 +30,7 @@ import { upsertMessage, useApp } from "../../store/app";
 import { BackfillNote, ExpiredMedia, FileCard, ImageGrid, VideoAttachment } from "./Attachments";
 import { jumpTo, messageActions, openReactionPicker } from "./messageActions";
 import { isExpiredAttachment, isImage, isVideo } from "./uiStore";
+import { VideoNote } from "./VideoNote";
 import { VoicePlayer } from "./VoicePlayer";
 import { useMapInfo } from "./mapInfo";
 import { LiveLocationStatus } from "./LiveLocation";
@@ -57,6 +58,7 @@ function Segs({ segs, me }: { segs: Seg[]; me?: string }) {
               <a
                 key={i}
                 href={g.href}
+                rel="noopener noreferrer"
                 className={g.suspicious ? "link-suspicious" : undefined}
                 title={g.suspicious ? `${i18n.t("message.suspiciousLink")}\n${g.href}` : g.href}
                 onClick={(e) => {
@@ -171,7 +173,7 @@ export function QuoteBlock({ q, onClick }: { q: QuotedMessage; onClick?: () => v
   const { t } = useTranslation();
   const you = q.sender_name === "You";
   // Without formatting markers, and never the text of a spoiler.
-  const text = (q.text ? plainText(q.text) : "") || kindLabel(q.kind, t) || "";
+  const text = (q.text ? plainText(q.text) : "") || kindLabel(q.kind, t, q.note) || "";
   return (
     <div
       className="reply-block"
@@ -215,6 +217,11 @@ function Meta({ m, overlay }: { m: Message; overlay?: boolean }) {
       {m.pinned_until && (
         <span className="meta-mark" title={t("pin.pinned")} aria-label={t("pin.pinned")}>
           <Icon name="pin" size={12} />
+        </span>
+      )}
+      {m.silent && !m.deleted && (
+        <span className="meta-mark" title={t("message.sentSilent")} role="img" aria-label={t("message.sentSilent")}>
+          <IconBellOff size={12} />
         </span>
       )}
       {m.expires_at && (
@@ -506,6 +513,10 @@ export const MessageRow = memo(function MessageRow({ id, first, group, selecting
   const files = live.filter((a) => !isImage(a) && !isVideo(a) && a !== voice);
   const emojiOnly = m.kind === "text" && !m.deleted && !m.reply_to && !!m.text && isEmojiOnly(m.text);
   const media = !m.deleted && !m.view_once && (images.length > 0 || videos.length > 0 || m.kind === "location");
+  // A video message alone is a circle on the chat's background; with anything else to show (or to
+  // say about it), the circle sits in an ordinary bubble.
+  const noteOnly =
+    media && videos.length === 1 && !!videos[0].note && m.attachments.length === 1 && !m.text && !(videos[0].backfill && !videos[0].local_path);
   const showName = group && !out && first;
   const overlayMeta = media && !m.text && m.kind !== "location";
   const hasReactions = !m.deleted && m.reactions.length > 0;
@@ -552,9 +563,9 @@ export const MessageRow = memo(function MessageRow({ id, first, group, selecting
           </div>
         )}
         {images.length > 0 && <ImageGrid message={m} attachments={images} locale={i18n.language} />}
-        {videos.map((a) => (
-          <VideoAttachment key={a.id} message={m} a={a} />
-        ))}
+        {videos.map((a) =>
+          a.note ? <VideoNote key={a.id} message={m} a={a} selecting={selecting} /> : <VideoAttachment key={a.id} message={m} a={a} />,
+        )}
         {voice && <VoicePlayer message={m} a={voice} />}
         {expired.length > 0 && (
           <div className="bpad" style={{ paddingTop: 6 }}>
@@ -622,7 +633,8 @@ export const MessageRow = memo(function MessageRow({ id, first, group, selecting
       )}
       <div className="bubble-wrap">
         {ai && first && <AssistantLabel />}
-        <div className="bubble" data-out={out} data-media={media} data-emoji={emojiOnly} data-ai={ai}>
+        {/* Themes know a bubble without a background as data-emoji. */}
+        <div className="bubble" data-out={out} data-media={media} data-emoji={emojiOnly || noteOnly} data-note={noteOnly} data-ai={ai}>
           {showName && (
             <div className="bubble-sender name-color bpad" style={{ ["--h" as string]: hueFor(m.sender_account_id) }}>
               {m.sender_name}

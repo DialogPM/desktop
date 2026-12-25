@@ -386,3 +386,37 @@ body[data-resizing="true"] * {
   background: color-mix(in srgb, var(--danger) 12%, var(--pane));
   color: var(--danger);
 }
+
+/* Keyboard shortcuts dialog (ShortcutsDialog.tsx). */
+.shortcut-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 7px 0;
+  font-size: 14px;
+}
+
+.shortcut-keys {
+  display: inline-flex;
+  gap: 4px;
+  flex: none;
+}
+
+.shortcut-keys kbd {
+  min-width: 24px;
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--hover);
+  color: var(--muted);
+  font: inherit;
+  font-size: 12.5px;
+  text-align: center;
+}
+
+.shortcuts-gap {
+  height: 1px;
+  margin: 8px 0;
+  background: var(--line);
+}

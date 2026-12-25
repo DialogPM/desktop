@@ -752,3 +752,70 @@
   margin: 0;
   text-align: center;
 }
+
+/* Declining with a message (DeclineWithMessage.tsx). */
+.call-decline-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 22px;
+  color: inherit;
+}
+
+.call-decline-replies {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin-top: 22px;
+}
+
+.call-decline-replies button,
+.call-decline-replies input {
+  border: 0;
+  border-radius: 12px;
+  padding: 11px 14px;
+  background: rgba(255, 255, 255, 0.1);
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  text-align: start;
+}
+
+.call-decline-replies button {
+  cursor: pointer;
+}
+
+.call-decline-replies button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.17);
+}
+
+.call-decline-replies form {
+  display: flex;
+  gap: 8px;
+}
+
+.call-decline-replies input {
+  flex: 1;
+  min-width: 0;
+}
+
+.call-decline-replies input::placeholder {
+  color: inherit;
+  opacity: 0.6;
+}
+
+.call-decline-replies button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* The volume of one person, in the menu of their tile. */
+.gcall-volume {
+  width: 250px;
+  padding: 8px 12px;
+}
+
+.gcall-volume .range-row-label {
+  min-width: 0;
+}

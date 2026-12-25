@@ -1,3 +1,4 @@
+import { IconKeyboard } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon, type IconName } from "../../components/Icon";
@@ -9,6 +10,8 @@ import { useIsMobile } from "../../lib/hooks";
 import { openSettings } from "../../store/actions";
 import { useApp, type SettingsSection } from "../../store/app";
 import { confirmRemoveProfile, switchAccount } from "./logoutDialog";
+import { openInviteFriends } from "../chats/InviteFriends";
+import { openShortcuts } from "../layout/ShortcutsDialog";
 import { switchTo } from "../layout/switchTo";
 import type { ProfileCard } from "../../lib/types";
 
@@ -20,6 +23,7 @@ const SECTIONS: { key: MenuSection; icon: IconName }[] = [
   { key: "notifications", icon: "bell" },
   { key: "devices", icon: "devices" },
   { key: "chats", icon: "chat" },
+  { key: "storage", icon: "download" },
   { key: "bots", icon: "bot" },
   { key: "assistant", icon: "spark" },
   { key: "appearance", icon: "palette" },
@@ -90,6 +94,26 @@ export function SettingsMenu() {
             </div>
           </button>
         ))}
+        <button type="button" className="set-item" onClick={openInviteFriends}>
+          <span className="set-item-icon">
+            <Icon name="share" size={19} />
+          </span>
+          <div className="flex1">
+            <div className="set-item-title">{t("inviteFriends.title")}</div>
+            <div className="set-item-hint">{t("inviteFriends.hint")}</div>
+          </div>
+        </button>
+        {!mobile && (
+          <button type="button" className="set-item" onClick={openShortcuts}>
+            <span className="set-item-icon">
+              <IconKeyboard size={19} stroke={1.8} />
+            </span>
+            <div className="flex1">
+              <div className="set-item-title">{t("shortcuts.title")}</div>
+              <div className="set-item-hint">{t("shortcuts.hint")}</div>
+            </div>
+          </button>
+        )}
         <QuickAccounts />
         <button type="button" className="set-item" onClick={() => void switchAccount()}>
           <span className="set-item-icon">

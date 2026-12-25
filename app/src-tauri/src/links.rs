@@ -29,11 +29,7 @@ pub fn deliver(app: &AppHandle, url: &str) {
     if !plausible(url) {
         return;
     }
-    if let Some(window) = app.get_webview_window("main") {
-        let _ = window.unminimize();
-        let _ = window.show();
-        let _ = window.set_focus();
-    }
+    crate::tray::show_main(app);
     let Some(links) = app.try_state::<Links>() else { return };
     if *links.listening.lock().unwrap_or_else(|e| e.into_inner()) {
         let _ = app.emit("user_link", url);

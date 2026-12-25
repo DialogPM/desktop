@@ -9,6 +9,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { RadioDot, TextField } from "../../components/Field";
 import { Icon } from "../../components/Icon";
+import { ShowQrButton } from "../../components/LinkQr";
 import { AdaptiveMenu, type MenuAction } from "../../components/Menus";
 import i18n from "../../i18n";
 import { api, parseError } from "../../lib/api";
@@ -90,6 +91,7 @@ function ConferenceLinkDialog({ conference }: { conference: Conference }) {
         </span>
       </div>
       <LinkBox link={c.link} />
+      <ShowQrButton link={c.link} name={c.title} />
       <div className="hint" style={{ fontSize: 13 }}>
         {t("conference.linkHint", { max: c.max_people })}
       </div>

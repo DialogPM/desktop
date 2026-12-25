@@ -19,6 +19,7 @@ import { useAppearance } from "../../lib/appearance";
 import { useIsMobile } from "../../lib/hooks";
 import { goBack, navDepth } from "../../store/actions";
 import { useApp } from "../../store/app";
+import { useChatSearch } from "../conversation/uiStore";
 import { Lightbox } from "../conversation/Lightbox";
 import { ViewOnceViewer } from "../conversation/ViewOnceViewer";
 import { MessageDialogs } from "../conversation/MessageDialogs";
@@ -28,8 +29,10 @@ import { ConversationView } from "../conversation/ConversationView";
 import { InfoPanel } from "../info/InfoPanel";
 import { SettingsMenu } from "../settings/SettingsMenu";
 import { SettingsPage } from "../settings/SettingsPage";
+import { overlayOpen } from "./overlay";
 import { PaneResizer } from "./PaneResizer";
 import { Rail, TabBar } from "./Rail";
+import { useShortcuts } from "./useShortcuts";
 
 function EmptyMain() {
   const { t } = useTranslation();
@@ -48,11 +51,6 @@ function EmptyMain() {
   );
 }
 
-/** True when a modal, drawer or overlay currently owns the keyboard. */
-function overlayOpen(): boolean {
-  return !!document.querySelector('[role="dialog"], [role="menu"], .mantine-Popover-dropdown, .lightbox');
-}
-
 /**
  * Back navigation: Escape on desktop, and the browser/Android back button on phones
  * (a sentinel history entry is kept while there is somewhere to go back to).
@@ -65,7 +63,10 @@ function useBackNavigation(mobile: boolean) {
       if (e.key !== "Escape" || e.defaultPrevented || overlayOpen()) return;
       // A field that handles Escape itself (cancel a rename, clear a search) keeps it.
       if (e.target instanceof Element && e.target.closest("[data-own-escape]")) return;
-      goBack();
+      // The search inside the chat closes before the chat does.
+      const search = useChatSearch.getState();
+      if (search.conversationId && search.conversationId === useApp.getState().activeId) search.setSearch(null);
+      else goBack();
     };
     // Capture phase: runs before Mantine closes (and unmounts) the overlay for this same key press.
     window.addEventListener("keydown", onKey, true);
@@ -91,6 +92,7 @@ function useBackNavigation(mobile: boolean) {
 export function MainLayout() {
   const mobile = useIsMobile();
   useBackNavigation(mobile);
+  useShortcuts();
   const activeId = useApp((s) => s.activeId);
   const infoOpen = useApp((s) => s.infoOpen);
   const sidebar = useApp((s) => s.sidebar);

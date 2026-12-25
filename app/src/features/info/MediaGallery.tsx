@@ -7,7 +7,7 @@ import { formatDateTime } from "../../lib/format";
 import { useLocale } from "../../lib/hooks";
 import { MediaImg } from "../../components/MediaImg";
 import type { Message } from "../../lib/types";
-import { FileCard } from "../conversation/Attachments";
+import { FileCard, VideoThumb } from "../conversation/Attachments";
 import { useLightbox } from "../conversation/uiStore";
 
 function useMedia(conversationId: string, kind: "media" | "files") {
@@ -36,7 +36,9 @@ function MediaTab({ conversationId }: { conversationId: string }) {
     <div className="media-grid">
       {items.map(({ m, a, i }) => (
         <button type="button" key={a.id} onClick={() => a.local_path && a.mime.startsWith("image/") && open(m, i)} aria-label={a.file_name}>
-          {a.mime.startsWith("video/") && !a.thumbnail && !a.local_path ? (
+          {a.mime.startsWith("video/") && a.thumbnail ? (
+            <VideoThumb thumbnail={a.thumbnail} />
+          ) : a.mime.startsWith("video/") && !a.local_path ? (
             <span style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100%", color: "var(--muted)" }}>
               <Icon name="play" size={24} />
             </span>

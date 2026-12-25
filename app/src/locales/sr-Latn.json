@@ -101,6 +101,7 @@
   "kinds": {
     "photo": "Fotografija",
     "video": "Video",
+    "videoNote": "Video-poruka",
     "file": "Dokument",
     "voice": "Glasovna poruka",
     "location": "Lokacija",
@@ -423,7 +424,9 @@
       "peek": "Zaviri",
       "banner": "Čitanje bez potvrda o čitanju",
       "bannerHint": "Potvrde o čitanju se ne šalju, a ćaskanje ostaje nepročitano na vašim drugim uređajima dok ovo ne isključite ili ne odgovorite."
-    }
+    },
+    "markUnread": "Označi kao nepročitano",
+    "unread": "Nepročitano"
   },
   "composer": {
     "placeholder": "Napišite poruku",
@@ -444,7 +447,12 @@
     "pastedImages": "Slike za slanje",
     "openImage": "Slika {{n}}: pregled i uređivanje",
     "editImage": "Pregled i uređivanje",
-    "removeImage": "Ukloni sliku"
+    "removeImage": "Ukloni sliku",
+    "sendSilent": "Pošalji bez zvuka",
+    "compressVideo": "Komprimuj video",
+    "compressVideoHint": "Manji je i brže se šalje, u 720p. Isključite da pošaljete original.",
+    "compressing": "Komprimovanje…",
+    "sendOriginal": "Pošalji original"
   },
   "annotate": {
     "title": "Uredi sliku",
@@ -527,6 +535,15 @@
     "slideToLock": "Prevucite nagore za zaključavanje",
     "slideToCancel": "Prevucite levo za otkazivanje"
   },
+  "videoNote": {
+    "record": "Snimi video-poruku",
+    "send": "Pošalji video-poruku",
+    "draft": "Snimljena video-poruka, još nije poslata",
+    "starting": "Pokretanje kamere…",
+    "review": "Zaustavi i pogledaj",
+    "cameraError": "Pristup kameri ili mikrofonu nije uspeo. Proverite dozvole i pokušajte ponovo.",
+    "failed": "Snimanje video-poruke nije uspelo."
+  },
   "message": {
     "deleted": "Ova poruka je izbrisana",
     "deletedByYou": "Izbrisali ste ovu poruku",
@@ -575,7 +592,7 @@
     "sendRetrying": "Poruka još nije poslata, ponovni pokušaj",
     "suspiciousLink": "Proverite ovaj link: adresa sadrži neobične znakove ili korisničko ime i možda imitira drugi sajt.",
     "dangerousTitle": "Potencijalno opasan fajl",
-    "dangerousBody": "„{{name}}” je program, skripta ili instalacioni fajl. Otvaranje može da ošteti vaš računar. Sačuvajte ga samo ako verujete pošiljaocu i očekivali ste ovaj fajl.",
+    "dangerousBody": "„{{name}}” je tip fajla koji može da sadrži štetan kôd, kao što je program, skripta, instalacioni fajl, slika diska, veb-stranica ili dokument sa makroima. Otvaranje može da ošteti vaš računar. Sačuvajte ga samo ako verujete pošiljaocu i očekivali ste ovaj fajl.",
     "dangerousConfirm": "Ipak sačuvaj",
     "recipient": "Primalac",
     "accountGone": "Ovaj nalog više ne postoji. Poruka ne može da se isporuči.",
@@ -590,7 +607,8 @@
     "backfillBody": "Ova datoteka više ne može da se preuzme sa servera. Drugi vaš uređaj koji je još ima može da je ponovo pošalje, šifrovano s kraja na kraj.",
     "backfillAsk": "Zatraži od mojih drugih uređaja",
     "backfillRequested": "Vaši drugi uređaji su upitani…",
-    "backfillUnavailable": "Nijedan od vaših drugih uređaja nema ovu datoteku."
+    "backfillUnavailable": "Nijedan od vaših drugih uređaja nema ovu datoteku.",
+    "sentSilent": "Poslato bez zvuka"
   },
   "lightbox": {
     "zoomIn": "Uvećaj",
@@ -653,7 +671,9 @@
     "scanBack": "Bezbednosni ključ u njihovom kodu se poklapa. Sada im pokažite svoj kod, da biste i vi bili verifikovani na njihovom telefonu.",
     "showMyCode": "Prikaži moj kod",
     "openChat": "Otvori ćaskanje",
-    "scanBackHint": "Zamolite: {{name}} da skenira ovaj kod svojim telefonom."
+    "scanBackHint": "Zamolite: {{name}} da skenira ovaj kod svojim telefonom.",
+    "showCode": "Prikaži QR kod",
+    "saveImage": "Sačuvaj sliku"
   },
   "newChat": {
     "title": "Novo ćaskanje",
@@ -1138,6 +1158,10 @@
     "assistant": {
       "title": "AI asistenti",
       "hint": "Odgovaraju umesto vas dok ste zauzeti"
+    },
+    "storage": {
+      "title": "Skladište",
+      "hint": "Zauzet prostor i brisanje medija"
     }
   },
   "link": {
@@ -1173,7 +1197,9 @@
     "locked": "{{appName}} je zaključan",
     "title": "Zaključavanje aplikacije",
     "unlock": "Otključaj",
-    "wrongPassword": "Pogrešna lozinka."
+    "wrongPassword": "Pogrešna lozinka.",
+    "inCall": "Prvo završite poziv, a zatim zaključajte aplikaciju.",
+    "now": "Zaključaj sada"
   },
   "notifications": {
     "hidden": "Nova poruka"
@@ -1348,6 +1374,17 @@
       "end_dropped": "Veza je izgubljena",
       "end_failed": "Povezivanje nije uspelo",
       "videoAdapt": "Smanjen kvalitet videa"
+    },
+    "shareScreenSound": "Podeli ekran sa zvukom",
+    "noScreenSound": "Ekran se deli bez zvuka.",
+    "declineWith": {
+      "title": "Odbij uz poruku",
+      "cantTalk": "Trenutno ne mogu da pričam",
+      "callBack": "Pozvaću te",
+      "meeting": "Na sastanku sam",
+      "callLater": "Pozovi me kasnije",
+      "own": "Sopstvena poruka",
+      "send": "Odbij i pošalji"
     }
   },
   "kt": {
@@ -1704,7 +1741,11 @@
       "nextPage": "Sledeća stranica",
       "speakerView": "Prikaz govornika",
       "gridView": "Prikaz mreže"
-    }
+    },
+    "volume": "Jačina zvuka",
+    "muteForMe": "Isključi zvuk za mene",
+    "unmuteForMe": "Uključi zvuk za mene",
+    "mutedForMe": "Bez zvuka za mene"
   },
   "viewOnce": {
     "toggle": "Jednokratni prikaz",
@@ -2781,5 +2822,76 @@
     "active": "Automatsko javljanje je uključeno",
     "answered": "Javljeno automatski",
     "addAgain": "Dodaj ponovo"
+  },
+  "tray": {
+    "open": "Otvori {{appName}}",
+    "quit": "Zatvori {{appName}}",
+    "background": "Nastavi rad u pozadini",
+    "backgroundHint": "Poruke i pozivi stižu i kada je prozor zatvoren. Za izlaz koristite ikonu na traci menija ili u sistemskoj paleti.",
+    "stillRunning": "{{appName}} i dalje radi, pa poruke i pozivi stižu. Otvorite ili zatvorite aplikaciju ikonom u sistemskoj paleti."
+  },
+  "shortcuts": {
+    "title": "Prečice na tastaturi",
+    "hint": "Prelazite između ćaskanja bez miša",
+    "nextChat": "Sledeće ćaskanje",
+    "prevChat": "Prethodno ćaskanje",
+    "chatByNumber": "Idi na ćaskanje 1–9 sa liste",
+    "searchChats": "Pretraži ćaskanja i poruke",
+    "close": "Zatvori otvoreno ćaskanje ili tablu"
+  },
+  "inviteFriends": {
+    "copyText": "Kopiraj pozivnicu",
+    "title": "Pozovi prijatelje",
+    "hint": "Podelite svoj link ili pokažite njegov QR kod",
+    "text": "Hajde da pričamo na {{appName}} — privatno i šifrovano s kraja na kraj. Dodaj me ovde: {{link}}",
+    "needName": "Link za poziv se pravi od vašeg korisničkog imena. Prvo ga podesite."
+  },
+  "chatBackground": {
+    "title": "Pozadina ćaskanja",
+    "forChat": "Pozadina: {{name}}",
+    "hint": "Samo na ovom uređaju. Drugi je ne vide.",
+    "image": "Vaša slika",
+    "badImage": "Slika ne može da se otvori.",
+    "blur": "Zamućenje",
+    "dim": "Prigušenje",
+    "useDefault": "Koristi podrazumevanu pozadinu",
+    "reset": "Vrati na početno",
+    "preset": {
+      "none": "Bez pozadine",
+      "sand": "Pesak",
+      "sky": "Nebo",
+      "mint": "Menta",
+      "rose": "Ruža",
+      "graphite": "Grafit",
+      "dusk": "Sumrak",
+      "dawn": "Zora"
+    }
+  },
+  "storage": {
+    "total": "koristi {{appName}} na ovom uređaju",
+    "recordings": "Snimci poziva",
+    "other": "Ostalo",
+    "database": "Poruke i baza podataka",
+    "allMedia": "Svi mediji",
+    "clearCache": "Obriši keš",
+    "clearCacheHint": "Briše medije koji mogu ponovo da se preuzmu. Poruke ostaju.",
+    "clear": "Obriši",
+    "olderThan": "Obriši medije starije od",
+    "age": {
+      "week": "1 nedelje",
+      "month": "1 meseca",
+      "months3": "3 meseca",
+      "months6": "6 meseci"
+    },
+    "byChat": "Ćaskanja po veličini",
+    "empty": "Na ovom uređaju nema medija.",
+    "confirmTitle": "Obriši medije",
+    "again": "Poruke i pregledi ostaju. Mediji mogu ponovo da se preuzmu samo dok su na serveru: najviše 30 dana od slanja.",
+    "kept": "{{size}} ne može ponovo da se preuzme, pa se zadržava.",
+    "permanent": "Obriši i ove datoteke",
+    "permanentWarn": "Na serveru nema njihove kopije. Biće trajno uklonjene sa ovog uređaja i {{appName}} ne može da ih vrati.",
+    "deleteForGood": "Trajno obriši",
+    "nothing": "Ovde nema šta da se obriše.",
+    "freed": "Oslobođeno {{size}}"
   }
 }

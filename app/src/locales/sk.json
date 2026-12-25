@@ -103,6 +103,7 @@
   "kinds": {
     "photo": "Fotka",
     "video": "Video",
+    "videoNote": "Videospráva",
     "file": "Dokument",
     "voice": "Hlasová správa",
     "location": "Poloha",
@@ -426,7 +427,9 @@
       "peek": "Nahliadnuť",
       "banner": "Čítanie bez potvrdení o prečítaní",
       "bannerHint": "Potvrdenia o prečítaní sa neodosielajú a chat zostane na vašich ostatných zariadeniach neprečítaný, kým to nevypnete alebo neodpoviete."
-    }
+    },
+    "markUnread": "Označiť ako neprečítané",
+    "unread": "Neprečítané"
   },
   "composer": {
     "placeholder": "Napíšte správu",
@@ -447,7 +450,12 @@
     "pastedImages": "Obrázky na odoslanie",
     "openImage": "Obrázok {{n}}: ukážka a úpravy",
     "editImage": "Ukážka a úpravy",
-    "removeImage": "Odstrániť obrázok"
+    "removeImage": "Odstrániť obrázok",
+    "sendSilent": "Odoslať bez zvuku",
+    "compressVideo": "Komprimovať video",
+    "compressVideoHint": "Menšie a rýchlejšie na odoslanie, v 720p. Vypnite, ak chcete odoslať originál.",
+    "compressing": "Komprimuje sa…",
+    "sendOriginal": "Odoslať originál"
   },
   "annotate": {
     "title": "Upraviť obrázok",
@@ -530,6 +538,15 @@
     "slideToLock": "Posunutím nahor zamknete",
     "slideToCancel": "Posunutím doľava zrušíte"
   },
+  "videoNote": {
+    "record": "Nahrať videosprávu",
+    "send": "Odoslať videosprávu",
+    "draft": "Nahraná videospráva, zatiaľ neodoslaná",
+    "starting": "Spúšťa sa kamera…",
+    "review": "Zastaviť a prehrať",
+    "cameraError": "Ku kamere alebo mikrofónu sa nepodarilo získať prístup. Skontrolujte povolenia a skúste to znova.",
+    "failed": "Videosprávu sa nepodarilo nahrať."
+  },
   "message": {
     "deleted": "Táto správa bola odstránená",
     "deletedByYou": "Túto správu ste odstránili",
@@ -582,7 +599,7 @@
     "sendRetrying": "Správu sa zatiaľ nepodarilo odoslať, skúša sa znova",
     "suspiciousLink": "Skontrolujte tento odkaz: jeho adresa obsahuje nezvyčajné znaky alebo meno používateľa a môže napodobňovať inú stránku.",
     "dangerousTitle": "Potenciálne nebezpečný súbor",
-    "dangerousBody": "„{{name}}“ je program, skript alebo inštalátor. Jeho otvorenie môže poškodiť váš počítač. Uložte ho, iba ak odosielateľovi dôverujete a tento súbor ste očakávali.",
+    "dangerousBody": "„{{name}}“ je typ súboru, ktorý môže obsahovať škodlivý kód, napríklad program, skript, inštalátor, obraz disku, webová stránka alebo dokument s makrami. Jeho otvorenie môže poškodiť váš počítač. Uložte ho, iba ak odosielateľovi dôverujete a tento súbor ste očakávali.",
     "dangerousConfirm": "Napriek tomu uložiť",
     "recipient": "Príjemca",
     "accountGone": "Tento účet už neexistuje. Správu nie je možné doručiť.",
@@ -597,7 +614,8 @@
     "backfillBody": "Tento súbor sa už nedá stiahnuť zo servera. Iné vaše zariadenie, ktoré ho ešte má, ho môže poslať znova, šifrované end-to-end.",
     "backfillAsk": "Vyžiadať z mojich ďalších zariadení",
     "backfillRequested": "Vaše ďalšie zariadenia boli požiadané…",
-    "backfillUnavailable": "Žiadne z vašich ďalších zariadení tento súbor nemá."
+    "backfillUnavailable": "Žiadne z vašich ďalších zariadení tento súbor nemá.",
+    "sentSilent": "Odoslané bez zvuku"
   },
   "lightbox": {
     "zoomIn": "Priblížiť",
@@ -660,7 +678,9 @@
     "scanBack": "Bezpečnostný kľúč v kóde sa zhoduje. Teraz ukážte svoj kód vy, aby ste boli overení aj v telefóne druhej strany.",
     "showMyCode": "Ukázať môj kód",
     "openChat": "Otvoriť chat",
-    "scanBackHint": "Požiadajte kontakt {{name}}, aby tento kód naskenoval svojím telefónom."
+    "scanBackHint": "Požiadajte kontakt {{name}}, aby tento kód naskenoval svojím telefónom.",
+    "showCode": "Zobraziť QR kód",
+    "saveImage": "Uložiť obrázok"
   },
   "newChat": {
     "title": "Nový chat",
@@ -1153,6 +1173,10 @@
     "assistant": {
       "title": "Asistenti AI",
       "hint": "Odpovedajú za vás, keď ste zaneprázdnení"
+    },
+    "storage": {
+      "title": "Úložisko",
+      "hint": "Využité miesto a mazanie médií"
     }
   },
   "link": {
@@ -1188,7 +1212,9 @@
     "locked": "{{appName}} je zamknutý",
     "title": "Zámok aplikácie",
     "unlock": "Odomknúť",
-    "wrongPassword": "Nesprávne heslo."
+    "wrongPassword": "Nesprávne heslo.",
+    "inCall": "Najprv ukončite hovor, potom aplikáciu uzamknite.",
+    "now": "Zamknúť teraz"
   },
   "notifications": {
     "hidden": "Nová správa"
@@ -1363,6 +1389,17 @@
       "end_dropped": "Spojenie sa stratilo",
       "end_failed": "Nepodarilo sa pripojiť",
       "videoAdapt": "Znížená kvalita videa"
+    },
+    "shareScreenSound": "Zdieľať obrazovku so zvukom",
+    "noScreenSound": "Obrazovka sa zdieľa bez zvuku.",
+    "declineWith": {
+      "title": "Odmietnuť so správou",
+      "cantTalk": "Teraz nemôžem hovoriť",
+      "callBack": "Zavolám späť",
+      "meeting": "Som na stretnutí",
+      "callLater": "Zavolajte mi neskôr",
+      "own": "Vlastná správa",
+      "send": "Odmietnuť a odoslať"
     }
   },
   "kt": {
@@ -1721,7 +1758,11 @@
       "nextPage": "Ďalšia stránka",
       "speakerView": "Zobrazenie rečníka",
       "gridView": "Zobrazenie mriežky"
-    }
+    },
+    "volume": "Hlasitosť",
+    "muteForMe": "Stlmiť pre mňa",
+    "unmuteForMe": "Zrušiť stlmenie pre mňa",
+    "mutedForMe": "Stlmené pre mňa"
   },
   "viewOnce": {
     "toggle": "Jednorazové zobrazenie",
@@ -2810,5 +2851,76 @@
     "active": "Automatické prijímanie je zapnuté",
     "answered": "Prijaté automaticky",
     "addAgain": "Pridať znova"
+  },
+  "tray": {
+    "open": "Otvoriť {{appName}}",
+    "quit": "Ukončiť {{appName}}",
+    "background": "Zostať spustený na pozadí",
+    "backgroundHint": "Správy a hovory prichádzajú aj pri zatvorenom okne. Aplikáciu ukončíte ikonou v lište ponúk alebo v oblasti oznámení.",
+    "stillRunning": "{{appName}} stále beží, takže správy a hovory prichádzajú. Otvorte alebo ukončite aplikáciu ikonou v oblasti oznámení."
+  },
+  "shortcuts": {
+    "title": "Klávesové skratky",
+    "hint": "Prechádzajte medzi četmi bez myši",
+    "nextChat": "Ďalší čet",
+    "prevChat": "Predchádzajúci čet",
+    "chatByNumber": "Prejsť na čet 1–9 v zozname",
+    "searchChats": "Hľadať v četoch a správach",
+    "close": "Zavrieť otvorený čet alebo panel"
+  },
+  "inviteFriends": {
+    "copyText": "Kopírovať pozvánku",
+    "title": "Pozvať priateľov",
+    "hint": "Zdieľajte svoj odkaz alebo ukážte jeho QR kód",
+    "text": "Poďme sa rozprávať v {{appName}} — súkromne a s koncovým šifrovaním. Pridaj si ma tu: {{link}}",
+    "needName": "Odkaz s pozvánkou sa tvorí z vášho používateľského mena. Najprv si ho nastavte."
+  },
+  "chatBackground": {
+    "title": "Pozadie četu",
+    "forChat": "Pozadie: {{name}}",
+    "hint": "Iba na tomto zariadení. Ostatní ho nevidia.",
+    "image": "Vlastný obrázok",
+    "badImage": "Obrázok sa nepodarilo otvoriť.",
+    "blur": "Rozostrenie",
+    "dim": "Zoslabenie",
+    "useDefault": "Použiť predvolené pozadie",
+    "reset": "Obnoviť",
+    "preset": {
+      "none": "Žiadne",
+      "sand": "Piesok",
+      "sky": "Obloha",
+      "mint": "Mäta",
+      "rose": "Ružová",
+      "graphite": "Grafit",
+      "dusk": "Súmrak",
+      "dawn": "Úsvit"
+    }
+  },
+  "storage": {
+    "total": "využíva {{appName}} na tomto zariadení",
+    "recordings": "Nahrávky hovorov",
+    "other": "Ostatné",
+    "database": "Správy a databáza",
+    "allMedia": "Všetky médiá",
+    "clearCache": "Vymazať vyrovnávaciu pamäť",
+    "clearCacheHint": "Odstráni médiá, ktoré sa dajú stiahnuť znova. Správy zostanú.",
+    "clear": "Vymazať",
+    "olderThan": "Vymazať médiá staršie ako",
+    "age": {
+      "week": "1 týždeň",
+      "month": "1 mesiac",
+      "months3": "3 mesiace",
+      "months6": "6 mesiacov"
+    },
+    "byChat": "Čety podľa veľkosti",
+    "empty": "Na tomto zariadení nie sú žiadne médiá.",
+    "confirmTitle": "Vymazať médiá",
+    "again": "Správy a náhľady zostanú. Médiá sa dajú stiahnuť znova, len kým ich má server: najviac 30 dní od odoslania.",
+    "kept": "{{size}} sa nedá stiahnuť znova, preto sa ponechá.",
+    "permanent": "Odstrániť aj tieto súbory",
+    "permanentWarn": "Na serveri nie je ich kópia. Budú z tohto zariadenia natrvalo odstránené a {{appName}} ich nedokáže obnoviť.",
+    "deleteForGood": "Natrvalo odstrániť",
+    "nothing": "Nie je tu čo vymazať.",
+    "freed": "Uvoľnené {{size}}"
   }
 }

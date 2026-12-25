@@ -90,6 +90,13 @@ pub struct PasskeyRecoverReq {
     device_name: String,
 }
 #[derive(Deserialize)]
+pub struct PasskeyAddDeviceReq {
+    server_url: String,
+    challenge: String,
+    assertion: crate::engine::passkey::PasskeyAssertion,
+    device_name: String,
+}
+#[derive(Deserialize)]
 pub struct ChangePasswordReq {
     old_password: String,
     new_password: String,
@@ -319,6 +326,16 @@ pub struct DraftReq {
     conversation_id: String,
     draft: Option<String>,
 }
+/// What the interface keeps on this device (engine/local_ui.rs).
+#[derive(Deserialize)]
+pub struct LocalUiGetReq {
+    key: String,
+}
+#[derive(Deserialize)]
+pub struct LocalUiSetReq {
+    key: String,
+    value: Option<String>,
+}
 /// `schedule_message`: a message as for `send_message`, and when it goes (ms).
 #[derive(Deserialize)]
 pub struct ScheduleReq {
@@ -445,6 +462,9 @@ pub struct ReactReq {
 pub struct ForwardReq {
     message_ids: Vec<String>,
     conversation_ids: Vec<String>,
+    /// Without sound for the recipients.
+    #[serde(default)]
+    silent: bool,
 }
 #[derive(Deserialize)]
 pub struct TypingReq {
@@ -468,6 +488,12 @@ pub struct MessageIdReq {
 pub struct AttachmentReq {
     message_id: String,
     attachment_id: String,
+}
+#[derive(Deserialize)]
+pub struct AttachmentThumbnailReq {
+    message_id: String,
+    attachment_id: String,
+    thumbnail: String,
 }
 #[derive(Deserialize)]
 pub struct SaveAttachmentReq {
@@ -640,6 +666,7 @@ rpc_table! {
     passkey_remove(req: PasskeyIdReq) -> () => |i| i.passkey_remove(&req.id).await;
     passkey_recover_begin(req: UrlReq) -> crate::engine::passkey::PasskeyChallenge => |i| i.passkey_recover_begin(&req.url).await;
     passkey_recover(req: PasskeyRecoverReq) -> AccountInfo => |i| i.passkey_recover(&req.server_url, &req.challenge, req.assertion, &req.new_password, &req.device_name).await;
+    passkey_add_device(req: PasskeyAddDeviceReq) -> AccountInfo => |i| i.passkey_add_device(&req.server_url, &req.challenge, req.assertion, &req.device_name).await;
     logout() -> () => |i| i.logout().await;
     get_connection_state() -> ConnState => |i| Ok(i.conn_state.get());
     confirm_mnemonic_saved() -> () => |i| i.confirm_mnemonic_saved();
@@ -699,6 +726,8 @@ rpc_table! {
     set_notification_profile_active(req: NotificationProfileActiveReq) -> crate::engine::notification_profiles::NotificationProfiles => |i| i.set_notification_profile_active(req.profile_id, req.until as i64).await;
     // Reading a chat without read receipts (engine/chat_alerts.rs).
     set_read_incognito(req: ReadIncognitoReq) -> () => |i| i.set_read_incognito(&req.conversation_id, req.on);
+    storage_usage() -> crate::engine::storage::StorageUsage => |i| i.storage_usage();
+    storage_clear(req: crate::engine::storage::StorageClearRequest) -> crate::engine::storage::StorageCleared => |i| i.storage_clear(req).await;
     run_media_check() -> crate::engine::retention::MediaCheck => |i| i.run_media_check().await;
     reminder_shown_at(req: ReminderReq) -> Option<i64> => |i| i.reminder_shown_at(&req.name);
     mark_reminder_shown(req: ReminderReq) -> () => |i| i.mark_reminder_shown(&req.name);
@@ -752,6 +781,8 @@ rpc_table! {
     accept_conversation(req: ConvReq) -> Conversation => |i| i.accept_conversation(&req.conversation_id).await;
     set_conversation_settings(req: ConversationSettingsPatch) -> Conversation => |i| i.set_conversation_settings(req).await;
     set_draft(req: DraftReq) -> () => |i| i.set_draft(&req.conversation_id, req.draft);
+    local_ui_get(req: LocalUiGetReq) -> Option<String> => |i| i.local_ui_get(&req.key);
+    local_ui_set(req: LocalUiSetReq) -> () => |i| i.local_ui_set(&req.key, req.value.as_deref());
     // "For me": here and on our own other devices (engine/wipe.rs).
     delete_conversation(req: ConvReq) -> () => |i| i.clear_conversation_for_me(&req.conversation_id, true);
     clear_conversation(req: ConvReq) -> () => |i| i.clear_conversation_for_me(&req.conversation_id, false);
@@ -819,8 +850,9 @@ rpc_table! {
     star_message(req: StarReq) -> Message => |i| i.star_message(&req.message_id, req.starred);
     pinned_messages(req: ConvReq) -> Vec<Message> => |i| i.pinned_messages(&req.conversation_id);
     starred_messages() -> Vec<Message> => |i| i.starred_messages();
-    forward_messages(req: ForwardReq) -> () => |i| i.forward_messages(&req.message_ids, &req.conversation_ids);
+    forward_messages(req: ForwardReq) -> () => |i| i.forward_messages_as(&req.message_ids, &req.conversation_ids, req.silent);
     mark_read(req: ConvReq) -> () => |i| i.mark_read(&req.conversation_id);
+    mark_unread(req: ConvReq) -> () => |i| i.mark_unread(&req.conversation_id);
     send_typing(req: TypingReq) -> () => |i| i.send_typing_status(&req.conversation_id, req.typing, req.status.as_deref()).await;
     // Controlling an agent (engine/agent_control.rs).
     agent_stop(req: ConvReq) -> () => |i| i.agent_stop(&req.conversation_id);
@@ -887,6 +919,7 @@ rpc_table! {
     // Screenshot notices (engine/screen_capture.rs).
     report_screen_capture(req: crate::engine::screen_capture::ScreenCaptureRequest) -> bool => |i| i.report_screen_capture(req);
     download_attachment(req: AttachmentReq) -> () => |i| i.download_attachment(&req.message_id, &req.attachment_id).await;
+    set_attachment_thumbnail(req: AttachmentThumbnailReq) -> () => |i| i.set_attachment_thumbnail(&req.message_id, &req.attachment_id, req.thumbnail).await;
     save_attachment(req: SaveAttachmentReq) -> () => |i| i.save_attachment(&req.message_id, &req.attachment_id, &req.dest_path).await;
     // Asking our other devices for an attachment this device cannot download (engine/attachment_backfill.rs).
     request_attachment_from_devices(req: crate::engine::attachment_backfill::AttachmentRequestReq) -> () => |i| i.request_attachment_from_devices(req);

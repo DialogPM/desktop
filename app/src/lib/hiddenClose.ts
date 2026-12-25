@@ -4,8 +4,9 @@
 // hand. Listed accounts are never closed by this.
 
 import { create } from "zustand";
-import { api } from "./api";
+import { api, IS_TAURI } from "./api";
 import { useAppLock } from "./appLock";
+import { listen } from "./ipc";
 import { reloadAfterProfileSwitch } from "./profiles";
 import type { HiddenClosePolicy } from "./types";
 
@@ -61,9 +62,11 @@ export function startHiddenCloseWatcher(): () => void {
     if (timer !== null) window.clearTimeout(timer);
     timer = null;
   };
+  // The window closed to the tray (lib/background.ts): not every system tells the page.
+  let windowHidden = false;
   const onVisibility = () => {
     const { hidden, policy } = useHiddenClose.getState();
-    if (document.visibilityState === "visible") {
+    if (document.visibilityState === "visible" && !windowHidden) {
       clear();
       return;
     }
@@ -74,6 +77,12 @@ export function startHiddenCloseWatcher(): () => void {
     else timer = window.setTimeout(() => void closeHiddenNow(), secs * 1000);
   };
   document.addEventListener("visibilitychange", onVisibility);
+  const windowEvents = IS_TAURI
+    ? listen<boolean>("main_window_hidden", ({ payload }) => {
+        windowHidden = payload;
+        onVisibility();
+      })
+    : null;
   // "When the app lock comes on": close instead of showing the lock screen over it.
   const stopLock = useAppLock.subscribe((s, prev) => {
     const { hidden, policy } = useHiddenClose.getState();
@@ -83,5 +92,6 @@ export function startHiddenCloseWatcher(): () => void {
     clear();
     document.removeEventListener("visibilitychange", onVisibility);
     stopLock();
+    void windowEvents?.then((un) => un());
   };
 }

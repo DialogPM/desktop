@@ -487,6 +487,11 @@ impl Inner {
     /// Encrypts `content` for every device of `account_id` and sends it.
     /// For our own account, it goes to our other devices only.
     pub async fn send_to_account(&self, account_id: &str, content: &Content, online: bool) -> Result<()> {
+        self.send_to_account_as(account_id, content, online, is_silent(content)).await
+    }
+
+    /// [`Self::send_to_account`]; `quiet`: a push the server sends for it makes no sound.
+    async fn send_to_account_as(&self, account_id: &str, content: &Content, online: bool, quiet: bool) -> Result<()> {
         if self.is_bot(account_id) {
             // No keys, no devices: text goes through the server (engine/bots.rs).
             return self.send_to_bot(account_id, content).await;
@@ -551,7 +556,7 @@ impl Inner {
                 Some((_, cert)) => self.seal_for(account_id, &devices, &plaintext, cert).await?,
                 None => self.encrypt_for(account_id, &devices, &plaintext).await?,
             };
-            let req = SendReq { timestamp: content_timestamp(content), online, messages, call_id: call_push.clone(), no_push };
+            let req = SendReq { timestamp: content_timestamp(content), online, messages, call_id: call_push.clone(), no_push, quiet: quiet && !is_self };
             let sent = match &sealed {
                 Some((key, _)) => s.api.put_sealed_messages(account_id, key, &req).await,
                 None => s.api.put_messages(account_id, &req).await,
@@ -649,7 +654,7 @@ impl Inner {
     }
 
     /// Makes sure every recipient device has our current sender key.
-    async fn distribute_sender_key(&self, group_id: &str, dist: Uuid, recipients: &[RecipientDto]) -> Result<bool> {
+    async fn distribute_sender_key(&self, group_id: &str, dist: Uuid, recipients: &[RecipientDto], quiet: bool) -> Result<bool> {
         let shared: HashSet<(String, u32)> = {
             let db = self.db.borrow();
             let mut st = db
@@ -677,7 +682,7 @@ impl Inner {
         let skdm = create_sender_key_distribution_message(&s.local_address(), dist, &mut store, &mut rand::rng()).await?;
         let content = Content::SenderKey { group_id: group_id.to_string(), skdm: b64(skdm.serialized()) };
         for (account, devices) in needing {
-            match self.send_to_account(&account, &content, false).await {
+            match self.send_to_account_as(&account, &content, false, quiet).await {
                 Ok(()) => {
                     // send_to_account may have discovered more devices; mark what we have sessions for.
                     let mut all = self.session_devices(&account)?;
@@ -709,7 +714,7 @@ impl Inner {
         if left {
             return Err(CoreError::new(ErrorCode::Forbidden, "you are not a member of this group"));
         }
-        let received = self.send_group_plaintext(group_id, &content.encode(), content_timestamp(content), online).await?;
+        let received = self.send_group_plaintext(group_id, &content.encode(), content_timestamp(content), online, is_silent(content)).await?;
         // The end of a group (engine/group_admin.rs): what the server receives after it is dropped.
         if matches!(content, Content::GroupEnded { .. }) {
             self.note_group_end_received(group_id, received);
@@ -719,7 +724,7 @@ impl Inner {
 
     /// [`Self::send_to_group`] of an encoded content. Returns when the server received it (its
     /// clock; 0: not sent to anyone, or the server did not say).
-    async fn send_group_plaintext(&self, group_id: &str, plaintext: &[u8], timestamp: i64, online: bool) -> Result<i64> {
+    async fn send_group_plaintext(&self, group_id: &str, plaintext: &[u8], timestamp: i64, online: bool, quiet: bool) -> Result<i64> {
         let mut refresh = false;
         for _ in 0..5 {
             let dist = self.distribution_id(group_id)?;
@@ -738,7 +743,8 @@ impl Inner {
                     return Ok(0);
                 }
             } else {
-                self.distribute_sender_key(group_id, dist, &recipients).await?;
+                // The key goes just ahead of the message: quietly too when that is silent.
+                self.distribute_sender_key(group_id, dist, &recipients, quiet).await?;
             }
             let s = self.session()?;
             let skm = {
@@ -751,6 +757,7 @@ impl Inner {
                 online,
                 content: b64(skm.serialized()),
                 recipients: recipients.clone(),
+                quiet,
             };
             match self.put_group_messages_any(group_id, &req).await {
                 Ok(resp) => return Ok(resp["server_timestamp"].as_i64().unwrap_or(0)),
@@ -822,6 +829,11 @@ fn call_signal_without_push(content: &Content) -> bool {
     }
 }
 
+/// A message sent without sound (`DataMessage::silent`).
+fn is_silent(content: &Content) -> bool {
+    matches!(content, Content::Data(d) if d.silent)
+}
+
 /// Envelope timestamp: for data messages it equals `sent_at`, so that a recipient that fails to
 /// decrypt can ask for exactly that message again (see `ResendRequest`).
 fn content_timestamp(content: &Content) -> i64 {
@@ -861,9 +873,24 @@ mod no_push_tests {
         }
         assert!(!call_signal_without_push(&Content::Typing { typing: true, group_id: None, status: None }));
         // The flag is absent from the request unless set (older servers ignore it anyway).
-        let req = |no_push| SendReq { timestamp: 1, online: false, messages: Vec::new(), call_id: None, no_push };
+        let req = |no_push| SendReq { timestamp: 1, online: false, messages: Vec::new(), call_id: None, no_push, quiet: false };
         assert!(!serde_json::to_string(&req(false)).unwrap().contains("no_push"));
         assert!(serde_json::to_string(&req(true)).unwrap().contains("\"no_push\":true"));
+    }
+
+    #[test]
+    fn only_a_silent_message_asks_for_a_quiet_push() {
+        let dm = |silent| DataMessage { id: "m".into(), body: Some("x".into()), silent, sent_at: 1, ..Default::default() };
+        assert!(is_silent(&Content::Data(dm(true))) && !is_silent(&Content::Data(dm(false))));
+        // The copy for our own devices is never pushed: the server is told nothing.
+        assert!(!is_silent(&Content::Sync(SyncMessage::Sent { destination: "a".into(), message: dm(true) })));
+        assert!(!is_silent(&call("offer", false)));
+        let req = |quiet| SendReq { timestamp: 1, online: false, messages: Vec::new(), call_id: None, no_push: false, quiet };
+        assert!(!serde_json::to_string(&req(false)).unwrap().contains("quiet"));
+        assert!(serde_json::to_string(&req(true)).unwrap().contains("\"quiet\":true"));
+        let group = |quiet| GroupSendReq { timestamp: 1, online: false, content: String::new(), recipients: Vec::new(), quiet };
+        assert!(!serde_json::to_string(&group(false)).unwrap().contains("quiet"));
+        assert!(serde_json::to_string(&group(true)).unwrap().contains("\"quiet\":true"));
     }
 }
 
@@ -876,13 +903,13 @@ impl Inner {
         data["group_id"] = serde_json::json!(group_id);
         let ts = data["sent_at"].as_i64().unwrap_or_else(now_ms);
         let plaintext = crate::crypto::pad(&serde_json::to_vec(&data)?);
-        self.send_group_plaintext(group_id, &plaintext, ts, false).await.map(|_| ())
+        self.send_group_plaintext(group_id, &plaintext, ts, false, false).await.map(|_| ())
     }
 
     /// TEST ONLY: sends any content to a group over its sender key, as a member running a
     /// modified client would (an admin's message from someone who is not one).
     pub async fn insecure_send_group_content(&self, group_id: &str, content: &Content) -> Result<()> {
-        self.send_group_plaintext(group_id, &content.encode(), now_ms(), false).await.map(|_| ())
+        self.send_group_plaintext(group_id, &content.encode(), now_ms(), false, is_silent(content)).await.map(|_| ())
     }
 
     /// TEST ONLY: sends a data message pairwise to one account (any group id in it), as a

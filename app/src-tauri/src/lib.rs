@@ -15,7 +15,9 @@ mod picked;
 mod profiles;
 mod sounds;
 mod transfers;
+mod tray;
 mod updater;
+mod video_shrink;
 
 use std::path::PathBuf;
 use std::sync::Arc;
@@ -210,6 +212,16 @@ fn create_main_window(app: &tauri::App) -> tauri::Result<()> {
             tauri::webview::NewWindowResponse::Deny
         })
     };
+    // macOS 14 and later suspend a page some minutes after its window is hidden; messages and
+    // calls must keep arriving there (tray.rs).
+    let builder = builder.background_throttling(tauri::utils::config::BackgroundThrottlingPolicy::Disabled);
+    // A page that starts over (a profile opened or closed, a crash of the UI) has forgotten the
+    // compressed videos it was going to send.
+    let builder = builder.on_page_load(|_, payload| {
+        if payload.event() == tauri::webview::PageLoadEvent::Started {
+            video_shrink::page_started();
+        }
+    });
     builder.build()?;
     Ok(())
 }
@@ -250,7 +262,11 @@ pub fn run() {
     let mut context = tauri::generate_context!();
     // Kept for the whole run: dropping it would stop reporting.
     let _sentry = init_sentry(&context.package_info().version.to_string());
-    let _ = env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("info,chat_core=debug")).try_init();
+    // RUST_LOG overrides it. The core's debug lines are for development builds only.
+    let log_filter = if cfg!(debug_assertions) { "info,chat_core=debug" } else { "info" };
+    let _ = env_logger::Builder::from_env(env_logger::Env::default().default_filter_or(log_filter)).try_init();
+    // Videos that a crash left waiting to be sent.
+    video_shrink::clean_at_start();
     // Auto-updates only in builds configured with an update signing key (updater.rs).
     let updates = updater::configure(&mut context);
     let mut builder = tauri::Builder::default();
@@ -271,11 +287,7 @@ pub fn run() {
                 }
             }
             if !link {
-                if let Some(window) = app.get_webview_window("main") {
-                    let _ = window.unminimize();
-                    let _ = window.show();
-                    let _ = window.set_focus();
-                }
+                tray::show_main(app);
             }
         }));
     }
@@ -301,6 +313,8 @@ pub fn run() {
             app.manage(picked::Picked::default());
             app.manage(transfers::Transfers::default());
             app.manage(links::Links::default());
+            app.manage(attention::Clicked::default());
+            app.manage(tray::Tray::default());
             {
                 use tauri_plugin_deep_link::DeepLinkExt;
                 // An AppImage has no installer to register the scheme.
@@ -339,8 +353,9 @@ pub fn run() {
             app.manage(profiles);
             idle::spawn(app.handle().clone());
             #[cfg(target_os = "macos")]
-            mac_notify::init();
+            mac_notify::init(app.handle().clone());
             create_main_window(app)?;
+            tray::create(app.handle());
             if updates {
                 updater::spawn_check(app.handle().clone());
             }
@@ -351,9 +366,15 @@ pub fn run() {
             Ok(())
         })
         .invoke_handler(commands::handler())
-        // A direct file transfer stops when the app closes: ask before closing (transfers.rs).
+        // Closing the window hides it while the app runs in the background (tray.rs). Otherwise it
+        // quits, and a direct file transfer would stop: ask before closing (transfers.rs).
         .on_window_event(|window, event| {
             if let tauri::WindowEvent::CloseRequested { api, .. } = event {
+                if window.label() == "main" && tray::hides_on_close(window.app_handle()) {
+                    api.prevent_close();
+                    tray::hide_main(window.app_handle());
+                    return;
+                }
                 if window.app_handle().try_state::<transfers::Transfers>().is_some_and(|t| t.guard_close(window.app_handle())) {
                     api.prevent_close();
                 }
@@ -368,7 +389,13 @@ pub fn run() {
                     api.prevent_exit();
                 }
             }
+            // A click on the Dock icon while the window is hidden.
+            #[cfg(target_os = "macos")]
+            if let tauri::RunEvent::Reopen { has_visible_windows: false, .. } = &event {
+                tray::show_main(app);
+            }
             if let tauri::RunEvent::Exit = event {
+                video_shrink::clean_at_exit();
                 // Temporary mode: received files must not outlive the session (the in-memory
                 // tables go away with the process; startup wipes again after a crash).
                 if let Some(profiles) = app.try_state::<profiles::Profiles>() {

@@ -12,6 +12,8 @@ name: Desktop builds
 # TAURI_SIGNING_PRIVATE_KEY_PASSWORD and the variable DIALOG_UPDATER_PUBKEY the build signs
 # update packages, and a release also publishes their manifest (latest.json). Without them the
 # apps are built with updates off.
+# The signing secrets reach only the builds of a version tag (v*): a branch build runs the
+# code and the dependencies of that branch, so it gets an ad-hoc signature and no update key.
 
 on:
   workflow_dispatch:
@@ -109,10 +111,10 @@ jobs:
         if: runner.os == 'macOS'
         shell: bash
         env:
-          CERT: ${{ secrets.APPLE_CERTIFICATE }}
-          API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
-          API_KEY: ${{ secrets.APPLE_API_KEY }}
-          API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          CERT: ${{ startsWith(github.ref, 'refs/tags/v') && secrets.APPLE_CERTIFICATE || '' }}
+          API_KEY_P8: ${{ startsWith(github.ref, 'refs/tags/v') && secrets.APPLE_API_KEY_P8 || '' }}
+          API_KEY: ${{ startsWith(github.ref, 'refs/tags/v') && secrets.APPLE_API_KEY || '' }}
+          API_ISSUER: ${{ startsWith(github.ref, 'refs/tags/v') && secrets.APPLE_API_ISSUER || '' }}
         run: |
           if [ -n "$CERT" ] && [ -n "$API_KEY_P8" ]; then
             printf '%s' "$API_KEY_P8" > "$RUNNER_TEMP/AuthKey.p8"
@@ -132,14 +134,14 @@ jobs:
         working-directory: app
         shell: pwsh
         env:
-          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
-          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_CERTIFICATE: ${{ startsWith(github.ref, 'refs/tags/v') && secrets.APPLE_CERTIFICATE || '' }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ startsWith(github.ref, 'refs/tags/v') && secrets.APPLE_CERTIFICATE_PASSWORD || '' }}
           # `pnpm tauri build` runs the test gate first (app/scripts/check.mjs). Here the same
           # commit is tested by ci.yml (which has MySQL and MinIO for the e2e tests), so the
           # three installer builds do not repeat it.
           SKIP_TESTS: "1"
-          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
-          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ startsWith(github.ref, 'refs/tags/v') && secrets.TAURI_SIGNING_PRIVATE_KEY || '' }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ startsWith(github.ref, 'refs/tags/v') && secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD || '' }}
           UPDATER_PUBKEY: ${{ vars.DIALOG_UPDATER_PUBKEY }}
         run: |
           $extra = @()

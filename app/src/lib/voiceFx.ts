@@ -101,6 +101,52 @@ class LiveVoiceFx {
   }
 }
 
+/** Our voice and the sound of the screen we share, in one track. The microphone's mute stays its
+ *  own: muted, only the shared sound goes out. */
+class SharedSoundMix {
+  private voice: MediaStreamAudioSourceNode | null = null;
+  private constructor(
+    private ctx: AudioContext,
+    private dest: MediaStreamAudioDestinationNode,
+  ) {}
+
+  static async create(sound: MediaStreamTrack): Promise<SharedSoundMix> {
+    const ctx = new AudioContext({ latencyHint: "interactive" });
+    try {
+      const dest = ctx.createMediaStreamDestination();
+      // One channel, as the voice alone.
+      dest.channelCount = 1;
+      // A little under the voice, so that it stays understandable over it.
+      const gain = ctx.createGain();
+      gain.gain.value = 0.7;
+      ctx.createMediaStreamSource(new MediaStream([sound])).connect(gain).connect(dest);
+      if (ctx.state === "suspended") await ctx.resume().catch(() => undefined);
+      // A context that does not run would silence the voice too.
+      if (ctx.state !== "running") throw new Error(`audio context ${ctx.state}`);
+      return new SharedSoundMix(ctx, dest);
+    } catch (e) {
+      void ctx.close().catch(() => undefined);
+      throw e;
+    }
+  }
+
+  get track(): MediaStreamTrack {
+    return this.dest.stream.getAudioTracks()[0];
+  }
+
+  setVoice(track: MediaStreamTrack) {
+    const next = this.ctx.createMediaStreamSource(new MediaStream([track]));
+    next.connect(this.dest);
+    this.voice?.disconnect();
+    this.voice = next;
+  }
+
+  stop() {
+    this.track.stop();
+    void this.ctx.close().catch(() => undefined);
+  }
+}
+
 /**
  * The voice effect of one call. `senders` returns the audio senders of the call's peer
  * connections (one for a 1:1 call, one per participant in a group call).
@@ -109,6 +155,7 @@ export class CallVoiceFx {
   effect: VoiceEffect = "none";
   denoise = false;
   private live: LiveVoiceFx | null = null;
+  private mix: SharedSoundMix | null = null;
 
   constructor(
     private mic: () => MediaStreamTrack | undefined,
@@ -121,7 +168,31 @@ export class CallVoiceFx {
 
   /** The audio track to send on a new peer connection. */
   outgoing(mic: MediaStreamTrack): MediaStreamTrack {
+    return this.mix ? this.mix.track : this.voice(mic);
+  }
+
+  private voice(mic: MediaStreamTrack): MediaStreamTrack {
     return this.processing && this.live ? this.live.track : mic;
+  }
+
+  /** Puts what we send now (voice, effects, shared sound) on every sender. */
+  private async send(mic: MediaStreamTrack): Promise<void> {
+    this.mix?.setVoice(this.voice(mic));
+    const track = this.outgoing(mic);
+    await Promise.all(this.senders().map((s) => (s.track === track ? undefined : s.replaceTrack(track))));
+  }
+
+  /** Mixes the sound of the screen we share into our voice; null: the voice alone again. */
+  async share(sound: MediaStreamTrack | null): Promise<void> {
+    const mic = this.mic();
+    const old = this.mix;
+    if (!sound && !old) return;
+    this.mix = sound ? await SharedSoundMix.create(sound) : null;
+    try {
+      if (mic) await this.send(mic);
+    } finally {
+      old?.stop();
+    }
   }
 
   /** Applies an effect and/or the noise reduction. False when there is no microphone yet. */
@@ -133,10 +204,9 @@ export class CallVoiceFx {
     const processing = effect !== "none" || denoise;
     if (processing && !this.live) this.live = await LiveVoiceFx.create(mic, effect, denoise);
     this.live?.configure(effect, denoise);
-    const track = processing ? this.live!.track : mic;
-    await Promise.all(this.senders().map((s) => (s.track === track ? undefined : s.replaceTrack(track))));
     this.effect = effect;
     this.denoise = denoise;
+    await this.send(mic);
     return true;
   }
 
@@ -159,12 +229,13 @@ export class CallVoiceFx {
     } else {
       this.live = null;
     }
-    const track = this.processing && this.live ? this.live.track : mic;
-    await Promise.all(this.senders().map((s) => (s.track === track ? undefined : s.replaceTrack(track))));
+    await this.send(mic);
     old?.stop();
   }
 
   stop() {
+    this.mix?.stop();
+    this.mix = null;
     this.live?.stop();
     this.live = null;
     this.effect = "none";

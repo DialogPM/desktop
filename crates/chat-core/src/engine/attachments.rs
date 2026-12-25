@@ -15,6 +15,30 @@ use crate::sanitize;
 /// Local upper bound; the server may enforce a lower one.
 const MAX_ATTACHMENT: usize = 100 * 1024 * 1024;
 const AVATAR_DIM: u32 = 512;
+/// Most the video thumbnails of one message take together. They travel inside the message
+/// (and its vault copy), which the server limits to 256 KiB with the text: a message of many
+/// videos goes without a picture for the last ones instead of not going at all.
+const VIDEO_THUMBS_MAX: usize = 96 * 1024;
+
+fn is_video(a: &StoredAttachment) -> bool {
+    a.kind == "video" || a.mime.starts_with("video/")
+}
+
+/// The thumbnails a message leaves with: none on view-once media, and for videos as many as
+/// fit in `VIDEO_THUMBS_MAX`. View-once media is no video message either: it is opened from its
+/// placeholder, never shown in the chat.
+pub(super) fn limit_thumbnails(atts: &mut [StoredAttachment], view_once: bool) {
+    let mut left = VIDEO_THUMBS_MAX;
+    for a in atts.iter_mut() {
+        let len = a.thumbnail.as_ref().map_or(0, |t| t.len());
+        a.note &= !view_once;
+        if view_once || (is_video(a) && len > left) {
+            a.thumbnail = None;
+        } else if is_video(a) {
+            left -= len;
+        }
+    }
+}
 
 pub(super) fn safe_extension(file_name: &str, mime: &str) -> String {
     let from_name = Path::new(file_name)
@@ -146,6 +170,10 @@ impl Inner {
                 }
             }
         }
+        if let Some(frame) = a.thumbnail.filter(|_| kind == "video") {
+            // The UI's frame, made again here; without a usable one the video goes without.
+            thumbnail = crate::platform::rt::spawn_blocking(move || sanitize::video_thumbnail(&frame)).await.ctx("thumbnail task")?;
+        }
         let ext = safe_extension(&file_name, &mime);
         let path = self.attachment_dir().join(format!("{message_id}-{index}.{ext}"));
         let size = data.len() as i64;
@@ -165,6 +193,7 @@ impl Inner {
             cdn_id: None,
             key: None,
             digest: None,
+            note: a.note && kind == "video",
             kind,
             expired_at: None,
         })
@@ -191,7 +220,9 @@ impl Inner {
             // Persist after each upload so a retry does not upload again.
             self.update_attachments(message_id, &atts)?;
         }
-        let atts = self.message_row(message_id)?.map(|r| r.attachments).unwrap_or(atts);
+        let mut atts = self.message_row(message_id)?.map(|r| r.attachments).unwrap_or(atts);
+        // Whatever is stored: a preview of view-once media never leaves this device.
+        limit_thumbnails(&mut atts, row.view_once != 0);
         Ok(atts
             .iter()
             .filter_map(|a| {
@@ -208,6 +239,7 @@ impl Inner {
                     duration_ms: a.duration_ms,
                     waveform: a.waveform.clone(),
                     thumbnail: a.thumbnail.clone(),
+                    note: a.note,
                 })
             })
             .collect())
@@ -246,6 +278,7 @@ impl Inner {
             cdn_id: Some(p.cdn_id.clone()),
             key: Some(p.key.clone()),
             digest: Some(p.digest.clone()),
+            note: p.note && kind == "video",
             kind,
             expired_at: None,
         }
@@ -297,6 +330,42 @@ impl Inner {
             self.update_attachments(message_id, &atts)?;
             self.emit_message(message_id, false);
         }
+        Ok(())
+    }
+
+    /// Whether a frame may be stored as the thumbnail of this attachment: a video that is on
+    /// this device and has none, in a message that shows its media.
+    fn wants_thumbnail(&self, row: &super::messages::MessageRow, a: &StoredAttachment) -> bool {
+        is_video(a)
+            && a.thumbnail.is_none()
+            && a.local_path.is_some()
+            && !row.deleted
+            && row.view_once == 0
+            && !self.message_media_expired(row)
+    }
+
+    /// Stores a frame the UI took from a video on this device as its thumbnail (videos from
+    /// before they were sent with one). Nothing is sent. Does nothing when the attachment
+    /// cannot have one or already has it, or when the frame is not usable.
+    pub async fn set_attachment_thumbnail(&self, message_id: &str, att_id: &str, frame: String) -> Result<()> {
+        let wanted = |row: &super::messages::MessageRow| row.attachments.iter().position(|a| a.id == att_id && self.wants_thumbnail(row, a));
+        let row = self.message_row(message_id)?.ok_or_else(|| CoreError::not_found("message not found"))?;
+        if wanted(&row).is_none() {
+            return Ok(());
+        }
+        let thumbnail = crate::platform::rt::spawn_blocking(move || sanitize::video_thumbnail(&frame)).await.ctx("thumbnail task")?;
+        // Read again: the message may have changed (deleted, erased) in the meantime.
+        let (Some(thumbnail), Some(row)) = (thumbnail, self.message_row(message_id)?) else { return Ok(()) };
+        let Some(i) = wanted(&row) else { return Ok(()) };
+        let mut atts = row.attachments;
+        // The message may still be sent or forwarded, and is copied to the vault: the same limit.
+        let used: usize = atts.iter().filter(|a| is_video(a)).filter_map(|a| a.thumbnail.as_ref()).map(|t| t.len()).sum();
+        if used + thumbnail.len() > VIDEO_THUMBS_MAX {
+            return Ok(());
+        }
+        atts[i].thumbnail = Some(thumbnail);
+        self.update_attachments(message_id, &atts)?;
+        self.emit_message(message_id, false);
         Ok(())
     }
 
@@ -433,5 +502,288 @@ impl Inner {
     fn max_attachment_bytes(&self) -> usize {
         let v: Option<i64> = self.db.borrow().kv_get_json("max_attachment_bytes").ok().flatten();
         v.filter(|v| *v > 0).map(|v| v as usize).unwrap_or(100 * 1024 * 1024)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::engine::backup::test_support::{add_chat, core, message, sign_in, uuid};
+    use crate::model::SendMessageRequest;
+    use serde_json::{json, Value};
+
+    const PEER: &str = "11111111-1111-4111-8111-111111111111";
+
+    /// A frame as the UI sends it, `w` x `h`.
+    fn frame(w: u32, h: u32) -> String {
+        let img = image::RgbImage::from_fn(w, h, |x, y| image::Rgb([(x / 4) as u8, (y / 4) as u8, 120]));
+        let mut out = Cursor::new(Vec::new());
+        img.write_to(&mut out, image::ImageFormat::Png).unwrap();
+        format!("data:image/png;base64,{}", b64(out.into_inner()))
+    }
+
+    fn dimensions(thumbnail: &str) -> (u32, u32) {
+        let bytes = unb64(thumbnail.strip_prefix("data:image/jpeg;base64,").expect("a JPEG of ours")).unwrap();
+        image::load_from_memory(&bytes).unwrap().dimensions()
+    }
+
+    fn attachment(kind: &str, mime: &str, thumbnail: Value) -> Value {
+        json!({ "data_base64": b64(b"clip"), "file_name": "clip.mp4", "mime": mime, "kind": kind,
+            "width": 1280, "height": 720, "duration_ms": 4000, "thumbnail": thumbnail })
+    }
+
+    fn request(view_once: bool, attachments: Vec<Value>) -> SendMessageRequest {
+        serde_json::from_value(json!({ "conversation_id": "a", "view_once": view_once, "attachments": attachments })).unwrap()
+    }
+
+    /// As if uploaded, so that the message can be built without a server.
+    fn uploaded(a: &mut StoredAttachment) {
+        a.cdn_id = Some("cdn".into());
+        a.key = Some(b64([1u8; 64]));
+        a.digest = Some(b64([2u8; 32]));
+    }
+
+    async fn pointers(i: &Inner, id: &str) -> Vec<AttachmentPointer> {
+        let mut atts = i.message_row(id).unwrap().unwrap().attachments;
+        atts.iter_mut().for_each(uploaded);
+        i.update_attachments(id, &atts).unwrap();
+        i.build_data_message(id).await.unwrap().unwrap().1.attachments
+    }
+
+    #[tokio::test]
+    async fn a_video_is_sent_with_its_frame_made_again() {
+        let dir = tempfile::tempdir().unwrap();
+        let (core, _) = core(dir.path());
+        core.run(|i| async move {
+            sign_in(&i)?;
+            add_chat(&i, PEER, "a")?;
+            let given = frame(1280, 720);
+            let m = i.send_message(request(false, vec![attachment("video", "video/mp4", json!(given))])).await?;
+            let a = &m.attachments[0];
+            assert_eq!((a.width, a.height, a.duration_ms), (Some(1280), Some(720), Some(4000)));
+            let t = a.thumbnail.clone().expect("a thumbnail");
+            assert!(t != given && sanitize::is_safe_thumbnail(&t));
+            assert_eq!(dimensions(&t), (320, 180));
+
+            // The message carries it, and the receiver keeps it.
+            let p = pointers(&i, &m.id).await;
+            assert_eq!(p[0].thumbnail.as_ref(), Some(&t));
+            let wire: AttachmentPointer = serde_json::from_str(&serde_json::to_string(&p[0])?)?;
+            let got = i.stored_from_pointer(&uuid(1), 0, &wire);
+            assert_eq!((got.kind.as_str(), got.thumbnail.as_ref(), got.width), ("video", Some(&t), Some(1280)));
+
+            // Without one (an older app), with garbage and with one that is too large: sent
+            // all the same.
+            let huge = format!("data:image/png;base64,{}", "A".repeat(20 * 1024 * 1024));
+            for bad in [Value::Null, json!("data:image/jpeg;base64,AAAA"), json!("nonsense"), json!(huge)] {
+                let m = i.send_message(request(false, vec![attachment("video", "video/mp4", bad)])).await?;
+                assert!(m.attachments[0].thumbnail.is_none());
+                let p = pointers(&i, &m.id).await;
+                let json = serde_json::to_value(&p[0])?;
+                assert!(json.get("thumbnail").is_none());
+                let got = i.stored_from_pointer(&uuid(1), 0, &serde_json::from_value(json)?);
+                assert_eq!((got.kind.as_str(), got.thumbnail), ("video", None));
+            }
+            let mut old = attachment("video", "video/mp4", Value::Null);
+            old.as_object_mut().unwrap().remove("thumbnail");
+            assert!(i.send_message(request(false, vec![old])).await?.attachments[0].thumbnail.is_none());
+
+            // Only videos take the UI's frame.
+            let m = i.send_message(request(false, vec![attachment("file", "application/pdf", json!(given))])).await?;
+            assert!(m.attachments[0].thumbnail.is_none());
+            Ok(())
+        })
+        .await
+        .unwrap();
+    }
+
+    #[tokio::test]
+    async fn view_once_media_has_no_thumbnail() {
+        let dir = tempfile::tempdir().unwrap();
+        let (core, _) = core(dir.path());
+        core.run(|i| async move {
+            sign_in(&i)?;
+            add_chat(&i, PEER, "a")?;
+            let mut photo = attachment("image", "image/png", Value::Null);
+            photo["data_base64"] = json!(frame(200, 100).split_once("base64,").unwrap().1);
+            for a in [attachment("video", "video/mp4", json!(frame(640, 360))), photo] {
+                let m = i.send_message(request(true, vec![a.clone()])).await?;
+                let mut atts = i.message_row(&m.id)?.unwrap().attachments;
+                assert!(atts[0].thumbnail.is_none(), "not even stored");
+                // Stored by an earlier version: it still does not leave.
+                atts[0].thumbnail = sanitize::video_thumbnail(&frame(64, 64));
+                assert!(atts[0].thumbnail.is_some());
+                i.update_attachments(&m.id, &atts)?;
+                assert!(pointers(&i, &m.id).await[0].thumbnail.is_none());
+
+                let s = i.schedule_message(request(true, vec![a]), crate::util::now_ms() + 3_600_000).await?;
+                let stored: String = i.db.borrow().conn.query_row("SELECT attachments_json FROM scheduled_messages WHERE id = ?1", [&s.id], |r| r.get(0))?;
+                assert!(!stored.contains("data:image"), "{stored}");
+            }
+            Ok(())
+        })
+        .await
+        .unwrap();
+    }
+
+    #[test]
+    fn a_pointer_says_note_only_when_it_is_one() {
+        let p = AttachmentPointer { kind: "video".into(), mime: "video/mp4".into(), ..Default::default() };
+        let old = serde_json::to_string(&p).unwrap();
+        assert!(!old.contains("note"), "{old}");
+        assert!(!serde_json::from_str::<AttachmentPointer>(&old).unwrap().note);
+        let json = serde_json::to_value(AttachmentPointer { note: true, ..p }).unwrap();
+        assert_eq!(json["note"], json!(true));
+        assert!(serde_json::from_value::<AttachmentPointer>(json).unwrap().note);
+        // Rows stored, and requests made, before it existed.
+        let mut row = serde_json::to_value(StoredAttachment { note: true, ..Default::default() }).unwrap();
+        row.as_object_mut().unwrap().remove("note");
+        assert!(!serde_json::from_value::<StoredAttachment>(row).unwrap().note);
+        assert!(!request(false, vec![attachment("video", "video/mp4", Value::Null)]).attachments[0].note);
+    }
+
+    #[tokio::test]
+    async fn a_video_message_stays_one_when_sent_quoted_and_forwarded() {
+        let dir = tempfile::tempdir().unwrap();
+        let (core, _) = core(dir.path());
+        core.run(|i| async move {
+            sign_in(&i)?;
+            add_chat(&i, PEER, "a")?;
+            let note = |kind: &str, mime: &str| {
+                let mut a = attachment(kind, mime, json!(frame(480, 480)));
+                a["note"] = json!(true);
+                a
+            };
+            let received = |p: &AttachmentPointer| i.stored_from_pointer(&uuid(1), 0, p).note;
+
+            let m = i.send_message(request(false, vec![note("video", "video/mp4")])).await?;
+            assert_eq!((m.kind.as_str(), m.attachments[0].note), ("video", true));
+            assert_eq!(serde_json::to_value(&m)?["attachments"][0]["note"], json!(true));
+            let last = i.conversation_model(&i.conversation_row("a")?)?.last_message.unwrap();
+            assert!(last.note && last.kind == "video");
+            let p = pointers(&i, &m.id).await;
+            assert!(p[0].note && received(&p[0]));
+
+            let mut reply = request(false, vec![]);
+            (reply.text, reply.reply_to) = (Some("hi".into()), Some(m.id.clone()));
+            let reply = i.send_message(reply).await?;
+            assert!(reply.reply_to.unwrap().note);
+            assert!(!i.conversation_model(&i.conversation_row("a")?)?.last_message.unwrap().note);
+
+            i.forward_messages(&[m.id.clone()], &["a".into()])?;
+            let id: String = i.db.borrow().conn.query_row("SELECT id FROM messages WHERE forwarded = 1", [], |r| r.get(0))?;
+            assert!(i.get_message(&id)?.attachments[0].note);
+            assert!(pointers(&i, &id).await[0].note);
+
+            // An ordinary video, and what cannot be a video message.
+            let plain = i.send_message(request(false, vec![attachment("video", "video/mp4", Value::Null)])).await?;
+            assert!(!plain.attachments[0].note);
+            for (kind, mime) in [("voice", "audio/wav"), ("file", "application/pdf"), ("image", "image/png")] {
+                let sent = i.send_message(request(false, vec![note(kind, mime)])).await?;
+                assert!(!sent.attachments[0].note, "{kind}");
+                assert!(!pointers(&i, &sent.id).await[0].note);
+                assert!(!received(&AttachmentPointer { kind: kind.into(), mime: mime.into(), note: true, ..Default::default() }), "{kind}");
+            }
+
+            // View-once: neither sent, scheduled nor received as one.
+            let once = i.send_message(request(true, vec![note("video", "video/mp4")])).await?;
+            assert!(!i.message_row(&once.id)?.unwrap().attachments[0].note);
+            assert!(!pointers(&i, &once.id).await[0].note);
+            let s = i.schedule_message(request(true, vec![note("video", "video/mp4")]), crate::util::now_ms() + 3_600_000).await?;
+            let stored: String = i.db.borrow().conn.query_row("SELECT attachments_json FROM scheduled_messages WHERE id = ?1", [&s.id], |r| r.get(0))?;
+            assert!(stored.contains(r#""note":false"#), "{stored}");
+            for (n, view_once) in [(7, false), (8, true)] {
+                let data = crate::content::DataMessage {
+                    id: uuid(n),
+                    attachments: vec![p[0].clone()],
+                    view_once,
+                    sent_at: crate::util::now_ms(),
+                    ..Default::default()
+                };
+                i.apply_data("a", PEER, 1, data, false)?;
+                assert_eq!(i.message_row(&uuid(n))?.unwrap().attachments[0].note, !view_once);
+            }
+            Ok(())
+        })
+        .await
+        .unwrap();
+    }
+
+    #[test]
+    fn thumbnails_of_many_videos_fit_in_a_message() {
+        let video = |n: usize| StoredAttachment { kind: "video".into(), thumbnail: Some("x".repeat(n)), ..Default::default() };
+        let mut atts: Vec<_> = (0..32).map(|_| video(sanitize::VIDEO_THUMB_MAX)).collect();
+        atts.push(StoredAttachment { kind: "image".into(), thumbnail: Some("photo".into()), ..Default::default() });
+        limit_thumbnails(&mut atts, false);
+        assert_eq!(atts.iter().filter(|a| a.kind == "video" && a.thumbnail.is_some()).count(), 3);
+        assert!(atts[32].thumbnail.is_some(), "photos keep theirs");
+        limit_thumbnails(&mut atts, true);
+        assert!(atts.iter().all(|a| a.thumbnail.is_none()));
+    }
+
+    #[tokio::test]
+    async fn a_frame_taken_later_is_stored_once() {
+        let dir = tempfile::tempdir().unwrap();
+        let (core, events) = core(dir.path());
+        let seen = events.clone();
+        core.run(move |i| async move {
+            sign_in(&i)?;
+            add_chat(&i, PEER, "a")?;
+            let add = |n: u32, f: &dyn Fn(&mut StoredAttachment)| {
+                let mut a = StoredAttachment {
+                    id: format!("{}-0", uuid(n)),
+                    kind: "video".into(),
+                    mime: "video/mp4".into(),
+                    local_path: Some("/media/clip.mp4".into()),
+                    download_state: "done".into(),
+                    ..Default::default()
+                };
+                f(&mut a);
+                i.insert_message(message(&uuid(n), "a", PEER, "x", vec![a])).unwrap();
+            };
+            let set = |n: u32, t: String| {
+                let i = i.clone();
+                async move { i.set_attachment_thumbnail(&uuid(n), &format!("{}-0", uuid(n)), t).await }
+            };
+            let stored = |n: u32| i.message_row(&uuid(n)).unwrap().unwrap().attachments[0].thumbnail.clone();
+            let updates = || seen.named("message").len();
+
+            add(1, &|_| {});
+            let before = updates();
+            // Not a picture: nothing happens.
+            set(1, "data:image/jpeg;base64,AAAA".into()).await?;
+            assert!(stored(1).is_none() && updates() == before);
+            set(1, frame(1000, 500)).await?;
+            let t = stored(1).expect("stored");
+            assert_eq!(dimensions(&t), (320, 160));
+            assert_eq!(updates(), before + 1, "the UI is told");
+            assert_eq!(seen.named("message").last().unwrap()["message"]["attachments"][0]["thumbnail"], json!(t));
+            // It has one now.
+            set(1, frame(100, 100)).await?;
+            assert_eq!(stored(1), Some(t));
+
+            add(2, &|a| (a.kind, a.mime) = ("file".into(), "application/pdf".into()));
+            add(3, &|a| a.expired_at = Some(1));
+            add(4, &|a| a.local_path = None);
+            add(5, &|_| {});
+            i.mark_view_once(&uuid(5), 0)?;
+            add(6, &|_| {});
+            i.db.borrow().conn.execute("UPDATE messages SET deleted = 1 WHERE id = ?1", [uuid(6)])?;
+            let before = updates();
+            for n in 2..=6 {
+                set(n, frame(100, 100)).await?;
+                assert!(stored(n).is_none(), "{n}");
+            }
+            assert_eq!(updates(), before);
+            // An attachment that is not there is not an error, a message that is not there is.
+            i.set_attachment_thumbnail(&uuid(1), "nothing", frame(10, 10)).await?;
+            assert!(set(99, frame(10, 10)).await.is_err());
+            // Nothing was queued for sending.
+            let jobs: i64 = i.db.borrow().conn.query_row("SELECT COUNT(*) FROM outbox", [], |r| r.get(0))?;
+            assert_eq!(jobs, 0);
+            Ok(())
+        })
+        .await
+        .unwrap();
     }
 }

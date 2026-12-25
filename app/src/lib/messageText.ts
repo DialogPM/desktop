@@ -1,14 +1,17 @@
 import type { TFunction } from "i18next";
 import { plainText } from "./richText";
-import type { MessageKind, SystemEvent } from "./types";
+import type { Message, MessageKind, SystemEvent } from "./types";
 
-/** Short text for chat list previews, notifications and quotes. */
-export function kindLabel(kind: MessageKind, t: TFunction): string {
+/** A video message (lib/videoNote.ts): there is no message kind for it, `kind` is "video". */
+export const isVideoNote = (m: Pick<Message, "attachments">): boolean => m.attachments[0]?.note === true;
+
+/** Short text for chat list previews, notifications and quotes. `note`: it is a video message. */
+export function kindLabel(kind: MessageKind, t: TFunction, note?: boolean): string {
   switch (kind) {
     case "image":
       return t("kinds.photo");
     case "video":
-      return t("kinds.video");
+      return t(note ? "kinds.videoNote" : "kinds.video");
     case "file":
       return t("kinds.file");
     case "voice":
@@ -39,7 +42,7 @@ function cachedPlainText(raw: string): string {
   return text;
 }
 
-export function previewText(kind: MessageKind, raw: string | null, t: TFunction, viewOnce?: string | null): string {
+export function previewText(kind: MessageKind, raw: string | null, t: TFunction, viewOnce?: string | null, note?: boolean): string {
   // Media erased by the retention period: the caption if there was one, else a placeholder.
   if (viewOnce === "expired" && !raw) return t(kind === "voice" ? "retention.voiceExpired" : "retention.mediaExpired");
   // View-once media: "View-once photo", "Voice message · view once" (never a caption: view-once messages have no text).
@@ -51,7 +54,7 @@ export function previewText(kind: MessageKind, raw: string | null, t: TFunction,
   const text = raw ? cachedPlainText(raw) : raw;
   if (kind === "text") return text ?? "";
   if (kind === "file" || kind === "location") return text || kindLabel(kind, t);
-  return text ? text : kindLabel(kind, t);
+  return text ? text : kindLabel(kind, t, note);
 }
 
 /**

@@ -9,13 +9,15 @@
 //!   an admin, so anyone who knows a group's id cannot make itself its admin for us before
 //!   the real admins add us);
 //! * JoinedByLink with a proof derived from the invite link secret (unknown to the server),
-//!   from a member who also holds the group key, in a group whose link needs no approval;
+//!   from a member who also holds the group key, in a group whose link needs no approval, and
+//!   whom no admin removed (a removed member may still know a link that was kept, and learn the
+//!   new group key through somebody else's account: only an admin lets it back in);
 //! * Left from the member who leaves.
 //! Sender keys, the metadata key and profile keys go only to attested members, and group
 //! content from anyone else is dropped. A ghost still receives the (server-routed) group
 //! ciphertext but can never decrypt it; members see it flagged as unverified.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use serde::{Deserialize, Serialize};
 
@@ -35,7 +37,15 @@ pub struct Attested {
     /// before attestation, or a group just joined by link until an admin sends a snapshot).
     #[serde(default)]
     pub tofu: bool,
+    /// Accounts an admin removed: the link does not let them back in, until an admin adds them
+    /// or lifts the ban (`GroupControl::readmitted`). Whoever leaves by itself is not here.
+    /// Empty in lists stored before this was kept.
+    #[serde(default, skip_serializing_if = "BTreeSet::is_empty")]
+    pub removed: BTreeSet<String>,
 }
+
+/// Removed accounts sent along with a snapshot (a control message has a size limit).
+const MAX_REMOVED_SENT: usize = 1000;
 
 impl Attested {
     pub fn is_member(&self, account: &str) -> bool {
@@ -47,12 +57,23 @@ impl Attested {
     pub fn snapshot(&self) -> Vec<AttestedMember> {
         self.members.iter().map(|(a, r)| AttestedMember { account: a.clone(), role: r.clone() }).collect()
     }
+    /// An admin removed `account` (it did not leave by itself).
+    pub(super) fn remove_by_admin(&mut self, account: &str) {
+        self.members.remove(account);
+        self.removed.insert(account.to_string());
+    }
+    /// Keeps the removals `known` before this list replaced it: a list from a client that does
+    /// not track them may name an account it let back in with the link.
+    pub(super) fn keep_removals(&mut self, known: &BTreeSet<String>, me: &str) {
+        self.members.retain(|m, _| m == me || !known.contains(m));
+        self.removed.extend(known.iter().filter(|r| *r != me).cloned());
+    }
     fn from_snapshot(revision: i64, members: &[AttestedMember]) -> Attested {
         let members = members
             .iter()
             .map(|m| (m.account.clone(), if m.role == "admin" { "admin".to_string() } else { "member".to_string() }))
             .collect();
-        Attested { revision, members, tofu: false }
+        Attested { revision, members, ..Default::default() }
     }
 }
 
@@ -102,13 +123,43 @@ fn server_confirms(sender: &str, me: &str, left: bool, members: &[super::groups:
         && members.iter().any(|m| m.account_id == sender && m.role == "admin")
 }
 
+/// The list after an attested admin's snapshot. Its members count as they are, but an account
+/// known as removed comes back only when the change adds it, or when the admin's client keeps
+/// removals too (it sent its own) and no longer has this one.
+fn after_snapshot(known: &BTreeSet<String>, me: &str, ctrl: &GroupControl, snap: &[AttestedMember]) -> Attested {
+    let mut a = Attested::from_snapshot(ctrl.revision, snap);
+    let added: &[String] = match &ctrl.change {
+        GroupChange::MembersAdded { accounts } => accounts,
+        _ => &[],
+    };
+    let mut removed = known.clone();
+    removed.extend(ctrl.removed.iter().flatten().cloned());
+    removed.retain(|r| !(a.is_member(r) && (added.contains(r) || ctrl.removed.as_ref().is_some_and(|s| !s.contains(r)))));
+    a.keep_removals(&removed, me);
+    a
+}
+
+/// What an attested admin's message says of removals, whatever its snapshot: the member it
+/// removes (unless a newer list has it again), and those the admin lets use the link again.
+fn note_removals(a: &mut Attested, ctrl: &GroupControl) {
+    if let GroupChange::MemberRemoved { account } = &ctrl.change {
+        if !a.is_member(account) {
+            a.removed.insert(account.clone());
+        }
+    }
+    for account in &ctrl.readmitted {
+        a.removed.remove(account);
+    }
+}
+
 /// Whether a JoinedByLink makes its sender an attested member: a valid link proof is not enough
 /// when the link needs an admin's approval (the requester then holds the link but not the
 /// group key; the admin who approves adds them with a snapshot). The group key the sender
 /// sends must be ours: a link without approval hands out the current key, so only a requester
-/// nobody let in lacks it, whatever the server says about approval.
-fn link_join_acceptable(proof_valid: bool, approval: bool, sender_key: &str, our_key: Option<&[u8]>) -> bool {
-    proof_valid && !approval && our_key.is_some_and(|k| unb64(sender_key).is_ok_and(|s| crypto::ct_eq(&s, k)))
+/// nobody let in lacks it, whatever the server says about approval. Never for an account an
+/// admin removed: a conference or a call link keeps its link then, so the proof stays valid.
+fn link_join_acceptable(removed: bool, proof_valid: bool, approval: bool, sender_key: &str, our_key: Option<&[u8]>) -> bool {
+    !removed && proof_valid && !approval && our_key.is_some_and(|k| unb64(sender_key).is_ok_and(|s| crypto::ct_eq(&s, k)))
 }
 
 /// Notes when members entered the attested list (`since_key`).
@@ -235,7 +286,7 @@ impl Inner {
         Ok(Some(Attested {
             revision,
             members: members.into_iter().map(|m| (m.account_id, m.role)).collect(),
-            tofu: false,
+            ..Default::default()
         }))
     }
 
@@ -276,6 +327,22 @@ impl Inner {
         a.is_admin(&self.me().ok()?).then(|| a.snapshot())
     }
 
+    /// The removals sent along with our snapshot, so that members who come later know them.
+    pub(super) fn outgoing_removed(&self, group_id: &str) -> Vec<String> {
+        self.attested(group_id).map(|a| a.removed.into_iter().take(MAX_REMOVED_SENT).collect()).unwrap_or_default()
+    }
+
+    /// We (an admin) lifted the ban of these accounts: the link lets them in again, here and
+    /// on the members' devices.
+    pub(super) fn readmit_removed(&self, group_id: &str, accounts: &[String]) -> Result<()> {
+        let Some(mut a) = self.attested(group_id) else { return Ok(()) };
+        a.removed.retain(|r| !accounts.contains(r));
+        self.set_attested(group_id, &a)?;
+        let targets: Vec<String> = a.members.into_keys().collect();
+        self.send_group_control_to(group_id, GroupChange::Snapshot, &targets, self.outgoing_snapshot(group_id), None, accounts.to_vec())?;
+        Ok(())
+    }
+
     /// Proof for JoinedByLink (we hold the invite secret from the link).
     pub(super) fn join_proof_for(&self, group_id: &str, secret: &[u8; 16]) -> Result<String> {
         Ok(b64(crypto::join_proof(secret, group_id, &self.me()?)))
@@ -289,12 +356,13 @@ impl Inner {
     }
 
     /// Whether a JoinedByLink from `account` may make it an attested member (`link_join_acceptable`).
-    fn valid_link_join(&self, group_id: &str, account: &str, ctrl: &GroupControl) -> bool {
+    /// `removed`: an admin removed it.
+    fn valid_link_join(&self, group_id: &str, account: &str, removed: bool, ctrl: &GroupControl) -> bool {
         let proof_valid = ctrl.join_proof.as_deref().is_some_and(|p| self.valid_join_proof(group_id, account, p));
         let row = self.group_row(group_id).ok().flatten();
         let approval = row.as_ref().is_some_and(|g| g.invite_approval);
         let our_key = row.and_then(|g| g.group_key_bytes());
-        link_join_acceptable(proof_valid, approval, &ctrl.group_key, our_key.as_deref())
+        link_join_acceptable(removed, proof_valid, approval, &ctrl.group_key, our_key.as_deref())
     }
 
     /// Whether `sender` just introduced us to the group and the server has yet to confirm it
@@ -330,7 +398,7 @@ impl Inner {
                 // the sync that follows shows the server agrees (`settle_first_contact`).
                 None => {
                     if first_contact_acceptable(sender, &me, snap, &ctrl.change) {
-                        let p = FirstContact { sender: sender.to_string(), state: Attested::from_snapshot(ctrl.revision, snap) };
+                        let p = FirstContact { sender: sender.to_string(), state: after_snapshot(&BTreeSet::new(), &me, ctrl, snap) };
                         self.db.borrow().kv_set_json(&pending_key(gid), &p)?;
                         introduced = true;
                     }
@@ -338,18 +406,23 @@ impl Inner {
                 }
             };
             if acceptable {
-                next = Some(Attested::from_snapshot(ctrl.revision, snap));
+                let known = before.as_ref().map(|a| a.removed.clone()).unwrap_or_default();
+                next = Some(after_snapshot(&known, &me, ctrl, snap));
             } else if !introduced {
                 log::warn!("ignoring group snapshot for {gid} from {sender} (not an attested admin)");
             }
         }
+        if let (true, Some(a)) = (sender_admin, next.as_mut()) {
+            note_removals(a, ctrl);
+        }
         match &ctrl.change {
             GroupChange::JoinedByLink => {
-                let valid = self.valid_link_join(gid, sender, ctrl);
+                let removed = sender != me && next.as_ref().is_some_and(|a| a.removed.contains(sender));
+                let valid = self.valid_link_join(gid, sender, removed, ctrl);
                 if let (true, Some(a)) = (valid, next.as_mut()) {
                     a.members.entry(sender.to_string()).or_insert_with(|| "member".into());
                 } else if !valid {
-                    log::warn!("JoinedByLink in {gid} from {sender} not accepted (no valid link proof, an approval link, or not the group key)");
+                    log::warn!("JoinedByLink in {gid} from {sender} not accepted (removed by an admin, no valid link proof, an approval link, or not the group key)");
                 }
             }
             GroupChange::Left => {
@@ -482,14 +555,111 @@ mod tests {
     fn a_link_join_needs_no_approval_and_the_group_key() {
         let key = [7u8; 32];
         let k = b64(&key);
-        assert!(link_join_acceptable(true, false, &k, Some(&key)));
-        assert!(!link_join_acceptable(false, false, &k, Some(&key)), "no valid proof");
-        assert!(!link_join_acceptable(true, true, &k, Some(&key)), "the link needs approval");
+        assert!(link_join_acceptable(false, true, false, &k, Some(&key)));
+        assert!(!link_join_acceptable(true, true, false, &k, Some(&key)), "an admin removed it");
+        assert!(!link_join_acceptable(false, false, false, &k, Some(&key)), "no valid proof");
+        assert!(!link_join_acceptable(false, true, true, &k, Some(&key)), "the link needs approval");
         // A requester who holds the link but was never let in has no group key: whatever the
         // server says about approval.
-        assert!(!link_join_acceptable(true, false, &b64(&[9u8; 32]), Some(&key)));
-        assert!(!link_join_acceptable(true, false, "not base64!", Some(&key)));
-        assert!(!link_join_acceptable(true, false, &k, None));
+        assert!(!link_join_acceptable(false, true, false, &b64(&[9u8; 32]), Some(&key)));
+        assert!(!link_join_acceptable(false, true, false, "not base64!", Some(&key)));
+        assert!(!link_join_acceptable(false, true, false, &k, None));
+    }
+
+    fn ctrl(change: GroupChange, members: &[(&str, &str)], removed: Option<&[&str]>) -> GroupControl {
+        GroupControl {
+            group_id: "g".into(),
+            group_key: String::new(),
+            revision: 5,
+            change,
+            id: "i".into(),
+            members: Some(snap(members)),
+            join_proof: None,
+            removed: removed.map(|r| r.iter().map(|a| a.to_string()).collect()),
+            readmitted: vec![],
+        }
+    }
+
+    fn set(list: &[&str]) -> BTreeSet<String> {
+        list.iter().map(|a| a.to_string()).collect()
+    }
+
+    /// An account an admin removed stays out until an admin adds it or lifts its ban, whatever
+    /// the client of the admin whose snapshot arrives.
+    #[test]
+    fn a_removed_account_comes_back_only_through_an_admin() {
+        let without = [("ana", "admin"), (ME, "member")];
+        let with = [("ana", "admin"), (ME, "member"), ("bob", "member")];
+        let removal = || GroupChange::MemberRemoved { account: "bob".into() };
+
+        // The removal is noted from a client that keeps removals and from an older one.
+        for sent in [None, Some(&["bob"][..])] {
+            let c = ctrl(removal(), &without, sent);
+            let mut a = after_snapshot(&set(&[]), ME, &c, c.members.as_ref().unwrap());
+            note_removals(&mut a, &c);
+            assert_eq!(a.removed, set(&["bob"]));
+            assert!(!a.is_member("bob"));
+        }
+        let after = |known: &[&str], c: &GroupControl| {
+            let mut a = after_snapshot(&set(known), ME, c, c.members.as_ref().unwrap());
+            note_removals(&mut a, c);
+            (a.is_member("bob"), a.removed.contains("bob"))
+        };
+        // Someone who joins later hears of it with the snapshot.
+        assert_eq!(after(&[], &ctrl(GroupChange::Snapshot, &without, Some(&["bob"]))), (false, true));
+        // Snapshots that do not mention it change nothing.
+        assert_eq!(after(&["bob"], &ctrl(GroupChange::KeyRotated, &without, None)), (false, true));
+        assert_eq!(after(&["bob"], &ctrl(GroupChange::KeyRotated, &without, Some(&[]))), (false, true));
+        // An older client that let it in with the link does not bring it back for us.
+        assert_eq!(after(&["bob"], &ctrl(GroupChange::KeyRotated, &with, None)), (false, true));
+        // An explicit add does, from any client; so does the list of one that keeps removals.
+        let add = || GroupChange::MembersAdded { accounts: vec!["bob".into()] };
+        assert_eq!(after(&["bob"], &ctrl(add(), &with, None)), (true, false));
+        assert_eq!(after(&["bob"], &ctrl(add(), &with, Some(&[]))), (true, false));
+        assert_eq!(after(&["bob"], &ctrl(GroupChange::KeyRotated, &with, Some(&[]))), (true, false));
+        // A ban that was lifted: not a member, but the link works again.
+        let lifted = GroupControl { readmitted: vec!["bob".into()], ..ctrl(GroupChange::Snapshot, &without, Some(&[])) };
+        assert_eq!(after(&["bob"], &lifted), (false, false));
+        // Leaving is not a removal.
+        assert_eq!(after(&[], &ctrl(GroupChange::Left, &without, Some(&[]))), (false, false));
+        // A late removal does not undo a newer list that has the account again.
+        let mut a = Attested::from_snapshot(9, &snap(&with));
+        note_removals(&mut a, &ctrl(removal(), &without, None));
+        assert!(a.is_member("bob") && a.removed.is_empty());
+        // Our own place in the group is not ours to refuse.
+        let c = ctrl(GroupChange::KeyRotated, &without, None);
+        assert!(after_snapshot(&set(&[ME]), ME, &c, c.members.as_ref().unwrap()).is_member(ME));
+    }
+
+    /// Lists stored and messages sent before removals were kept still load, and an older
+    /// client reads ours.
+    #[test]
+    fn removals_are_optional_in_stored_lists_and_messages() {
+        let old: Attested = serde_json::from_str(r#"{"revision":3,"members":{"ana":"admin"}}"#).unwrap();
+        assert!(old.removed.is_empty() && old.is_admin("ana"));
+        assert!(!serde_json::to_string(&old).unwrap().contains("removed"));
+        let msg = r#"{"group_id":"g","group_key":"","revision":1,"change":{"c":"snapshot"},"id":"i"}"#;
+        let c: GroupControl = serde_json::from_str(msg).unwrap();
+        assert!(c.removed.is_none() && c.readmitted.is_empty());
+        // As a client from before reads them: the fields it does not know are skipped.
+        #[derive(Deserialize)]
+        struct OldAttested {
+            revision: i64,
+            members: BTreeMap<String, String>,
+        }
+        #[derive(Deserialize)]
+        struct OldControl {
+            change: GroupChange,
+            members: Option<Vec<AttestedMember>>,
+        }
+        let mut new = old;
+        new.remove_by_admin("bob");
+        let read: OldAttested = serde_json::from_str(&serde_json::to_string(&new).unwrap()).unwrap();
+        assert_eq!((read.revision, read.members.len()), (3, 1));
+        let sent = GroupControl { readmitted: vec!["bob".into()], ..ctrl(GroupChange::Snapshot, &[("ana", "admin")], Some(&["eve"])) };
+        let read: OldControl = serde_json::from_str(&serde_json::to_string(&sent).unwrap()).unwrap();
+        assert!(matches!(read.change, GroupChange::Snapshot));
+        assert_eq!(read.members.map(|m| m.len()), Some(1));
     }
 
     /// F-8bdbec5233: members added while we are in the group get the time they were added;

@@ -99,6 +99,7 @@
   "kinds": {
     "photo": "Billede",
     "video": "Video",
+    "videoNote": "Videobesked",
     "file": "Dokument",
     "voice": "Talebesked",
     "location": "Placering",
@@ -420,7 +421,9 @@
       "peek": "Kig",
       "banner": "Læser uden læsekvitteringer",
       "bannerHint": "Der sendes ingen læsekvitteringer, og chatten forbliver ulæst på dine andre enheder, indtil du slår det fra eller svarer."
-    }
+    },
+    "markUnread": "Markér som ulæst",
+    "unread": "Ulæst"
   },
   "composer": {
     "placeholder": "Skriv en besked",
@@ -441,7 +444,12 @@
     "pastedImages": "Billeder, der skal sendes",
     "openImage": "Billede {{n}}: vis og redigér",
     "editImage": "Vis og redigér",
-    "removeImage": "Fjern billede"
+    "removeImage": "Fjern billede",
+    "sendSilent": "Send uden lyd",
+    "compressVideo": "Komprimer video",
+    "compressVideoHint": "Mindre og hurtigere at sende, i 720p. Slå fra for at sende originalen.",
+    "compressing": "Komprimerer…",
+    "sendOriginal": "Send originalen"
   },
   "annotate": {
     "title": "Redigér billede",
@@ -524,6 +532,15 @@
     "slideToLock": "Skub op for at låse",
     "slideToCancel": "Skub til venstre for at annullere"
   },
+  "videoNote": {
+    "record": "Optag videobesked",
+    "send": "Send videobesked",
+    "draft": "Optaget videobesked, ikke sendt endnu",
+    "starting": "Starter kameraet…",
+    "review": "Stop og se",
+    "cameraError": "Kunne ikke få adgang til kameraet eller mikrofonen. Tjek tilladelserne, og prøv igen.",
+    "failed": "Videobeskeden kunne ikke optages."
+  },
   "message": {
     "deleted": "Denne besked blev slettet",
     "deletedByYou": "Du slettede denne besked",
@@ -568,7 +585,7 @@
     "sendRetrying": "Beskeden kunne ikke sendes endnu, prøver igen",
     "suspiciousLink": "Tjek dette link: Adressen bruger usædvanlige tegn eller et brugernavn og efterligner måske et andet websted.",
     "dangerousTitle": "Muligvis farlig fil",
-    "dangerousBody": "“{{name}}” er et program, et script eller et installationsprogram. Hvis du åbner den, kan det skade din computer. Gem den kun, hvis du stoler på afsenderen og ventede denne fil.",
+    "dangerousBody": "“{{name}}” er en filtype, der kan indeholde skadelig kode, for eksempel et program, et script, et installationsprogram, et diskbillede, en webside eller et dokument med makroer. Hvis du åbner den, kan det skade din computer. Gem den kun, hvis du stoler på afsenderen og ventede denne fil.",
     "dangerousConfirm": "Gem alligevel",
     "recipient": "Modtageren",
     "accountGone": "Denne konto findes ikke længere. Beskeden kan ikke leveres.",
@@ -583,7 +600,8 @@
     "backfillBody": "Filen kan ikke længere hentes fra serveren. En anden af dine enheder, der stadig har den, kan sende den igen, end-to-end-krypteret.",
     "backfillAsk": "Bed mine andre enheder om den",
     "backfillRequested": "Dine andre enheder er blevet spurgt…",
-    "backfillUnavailable": "Ingen af dine andre enheder har denne fil."
+    "backfillUnavailable": "Ingen af dine andre enheder har denne fil.",
+    "sentSilent": "Sendt uden lyd"
   },
   "lightbox": {
     "zoomIn": "Zoom ind",
@@ -646,7 +664,9 @@
     "scanBack": "Sikkerhedsnøglen i personens kode passer. Vis nu din kode, så du også bliver bekræftet på personens telefon.",
     "showMyCode": "Vis min kode",
     "openChat": "Åbn chat",
-    "scanBackHint": "Bed {{name}} om at scanne denne kode med sin telefon."
+    "scanBackHint": "Bed {{name}} om at scanne denne kode med sin telefon.",
+    "showCode": "Vis QR-kode",
+    "saveImage": "Gem billede"
   },
   "newChat": {
     "title": "Ny chat",
@@ -1123,6 +1143,10 @@
     "assistant": {
       "title": "AI-assistenter",
       "hint": "Svarer for dig, mens du har travlt"
+    },
+    "storage": {
+      "title": "Lagerplads",
+      "hint": "Brugt plads og rydning af medier"
     }
   },
   "link": {
@@ -1158,7 +1182,9 @@
     "locked": "{{appName}} er låst",
     "title": "Applås",
     "unlock": "Lås op",
-    "wrongPassword": "Forkert adgangskode."
+    "wrongPassword": "Forkert adgangskode.",
+    "inCall": "Afslut først opkaldet, og lås derefter appen.",
+    "now": "Lås nu"
   },
   "notifications": {
     "hidden": "Ny besked"
@@ -1333,6 +1359,17 @@
       "end_dropped": "Forbindelsen blev tabt",
       "end_failed": "Kunne ikke oprette forbindelse",
       "videoAdapt": "Videokvaliteten sænket"
+    },
+    "shareScreenSound": "Del skærm med lyd",
+    "noScreenSound": "Skærmen deles uden lyd.",
+    "declineWith": {
+      "title": "Afvis med en besked",
+      "cantTalk": "Kan ikke tale lige nu",
+      "callBack": "Jeg ringer tilbage",
+      "meeting": "Jeg er til møde",
+      "callLater": "Ring til mig senere",
+      "own": "Din egen besked",
+      "send": "Afvis og send"
     }
   },
   "kt": {
@@ -1687,7 +1724,11 @@
       "nextPage": "Næste side",
       "speakerView": "Talervisning",
       "gridView": "Gittervisning"
-    }
+    },
+    "volume": "Lydstyrke",
+    "muteForMe": "Slå lyden fra for mig",
+    "unmuteForMe": "Slå lyden til for mig",
+    "mutedForMe": "Lyden er slået fra for mig"
   },
   "viewOnce": {
     "toggle": "Vis én gang",
@@ -2752,5 +2793,76 @@
     "active": "Autosvar er slået til",
     "answered": "Besvaret automatisk",
     "addAgain": "Tilføj igen"
+  },
+  "tray": {
+    "open": "Åbn {{appName}}",
+    "quit": "Afslut {{appName}}",
+    "background": "Bliv ved med at køre i baggrunden",
+    "backgroundHint": "Beskeder og opkald kommer stadig frem, når vinduet er lukket. Afslut via ikonet i menulinjen eller meddelelsesområdet.",
+    "stillRunning": "{{appName}} kører stadig, så beskeder og opkald kommer frem. Åbn eller afslut fra ikonet i meddelelsesområdet."
+  },
+  "shortcuts": {
+    "title": "Tastaturgenveje",
+    "hint": "Skift mellem chats uden mus",
+    "nextChat": "Næste chat",
+    "prevChat": "Forrige chat",
+    "chatByNumber": "Gå til chat 1–9 på listen",
+    "searchChats": "Søg i chats og beskeder",
+    "close": "Luk den åbne chat eller det åbne panel"
+  },
+  "inviteFriends": {
+    "copyText": "Kopiér invitation",
+    "title": "Inviter venner",
+    "hint": "Del dit link, eller vis dets QR-kode",
+    "text": "Lad os tale sammen på {{appName}} — det er privat og end-to-end-krypteret. Tilføj mig her: {{link}}",
+    "needName": "Dit invitationslink laves ud fra dit brugernavn. Vælg først et."
+  },
+  "chatBackground": {
+    "title": "Chatbaggrund",
+    "forChat": "Baggrund: {{name}}",
+    "hint": "Kun på denne enhed. Andre ser den ikke.",
+    "image": "Dit eget billede",
+    "badImage": "Billedet kunne ikke åbnes.",
+    "blur": "Sløring",
+    "dim": "Nedtoning",
+    "useDefault": "Brug standardbaggrunden",
+    "reset": "Nulstil",
+    "preset": {
+      "none": "Ingen",
+      "sand": "Sand",
+      "sky": "Himmel",
+      "mint": "Mynte",
+      "rose": "Rosa",
+      "graphite": "Grafit",
+      "dusk": "Skumring",
+      "dawn": "Daggry"
+    }
+  },
+  "storage": {
+    "total": "bruges af {{appName}} på denne enhed",
+    "recordings": "Opkaldsoptagelser",
+    "other": "Andet",
+    "database": "Beskeder og database",
+    "allMedia": "Alle medier",
+    "clearCache": "Ryd cache",
+    "clearCacheHint": "Sletter medier, der kan hentes igen. Dine beskeder bliver.",
+    "clear": "Ryd",
+    "olderThan": "Ryd medier ældre end",
+    "age": {
+      "week": "1 uge",
+      "month": "1 måned",
+      "months3": "3 måneder",
+      "months6": "6 måneder"
+    },
+    "byChat": "Chats efter størrelse",
+    "empty": "Ingen medier på denne enhed.",
+    "confirmTitle": "Ryd medier",
+    "again": "Beskeder og forhåndsvisninger bliver. Medier kan kun hentes igen, så længe serveren har dem: højst 30 dage efter afsendelsen.",
+    "kept": "{{size}} kan ikke hentes igen og beholdes derfor.",
+    "permanent": "Slet også disse filer",
+    "permanentWarn": "Der er ingen kopi af dem på serveren. De fjernes permanent fra denne enhed, og {{appName}} kan ikke gendanne dem.",
+    "deleteForGood": "Slet permanent",
+    "nothing": "Der er intet at rydde her.",
+    "freed": "{{size}} frigjort"
   }
 }

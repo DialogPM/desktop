@@ -14,7 +14,13 @@ function loadPausedUntil(): number {
   try {
     localStorage.removeItem(LEGACY_KEY);
     const until = Number(localStorage.getItem(KEY) ?? 0);
-    return Number.isFinite(until) && until > Date.now() ? until : 0;
+    if (!Number.isFinite(until) || until <= Date.now()) return 0;
+    // Never longer than one pause from now, whatever is stored (edited, or the clock was set back);
+    // kept that way, or every restart would begin another whole pause.
+    const latest = Date.now() + PAUSE_MS;
+    if (until <= latest) return until;
+    localStorage.setItem(KEY, String(latest));
+    return latest;
   } catch {
     return 0;
   }

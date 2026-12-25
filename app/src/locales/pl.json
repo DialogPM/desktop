@@ -103,6 +103,7 @@
   "kinds": {
     "photo": "Zdjęcie",
     "video": "Wideo",
+    "videoNote": "Wiadomość wideo",
     "file": "Dokument",
     "voice": "Wiadomość głosowa",
     "location": "Lokalizacja",
@@ -426,7 +427,9 @@
       "peek": "Zerknij",
       "banner": "Czytanie bez potwierdzeń",
       "bannerHint": "Potwierdzenia odczytu nie są wysyłane, a czat pozostaje nieprzeczytany na innych urządzeniach, dopóki tego nie wyłączysz lub nie odpowiesz."
-    }
+    },
+    "markUnread": "Oznacz jako nieprzeczytane",
+    "unread": "Nieprzeczytane"
   },
   "composer": {
     "placeholder": "Napisz wiadomość",
@@ -447,7 +450,12 @@
     "pastedImages": "Obrazy do wysłania",
     "openImage": "Obraz {{n}}: podgląd i edycja",
     "editImage": "Podgląd i edycja",
-    "removeImage": "Usuń obraz"
+    "removeImage": "Usuń obraz",
+    "sendSilent": "Wyślij bez dźwięku",
+    "compressVideo": "Kompresuj wideo",
+    "compressVideoHint": "Mniejszy plik i szybsze wysyłanie, w 720p. Wyłącz, aby wysłać oryginał.",
+    "compressing": "Kompresowanie…",
+    "sendOriginal": "Wyślij oryginał"
   },
   "annotate": {
     "title": "Edytuj obraz",
@@ -530,6 +538,15 @@
     "slideToLock": "Przesuń w górę, aby zablokować",
     "slideToCancel": "Przesuń w lewo, aby anulować"
   },
+  "videoNote": {
+    "record": "Nagraj wiadomość wideo",
+    "send": "Wyślij wiadomość wideo",
+    "draft": "Nagrana wiadomość wideo, jeszcze niewysłana",
+    "starting": "Uruchamianie kamery…",
+    "review": "Zatrzymaj i obejrzyj",
+    "cameraError": "Brak dostępu do kamery lub mikrofonu. Sprawdź uprawnienia i spróbuj ponownie.",
+    "failed": "Nie udało się nagrać wiadomości wideo."
+  },
   "message": {
     "deleted": "Ta wiadomość została usunięta",
     "deletedByYou": "Ta wiadomość została przez ciebie usunięta",
@@ -582,7 +599,7 @@
     "sendRetrying": "Nie udało się jeszcze wysłać wiadomości, ponawianie",
     "suspiciousLink": "Sprawdź ten link: jego adres zawiera nietypowe znaki lub nazwę użytkownika i może podszywać się pod inną stronę.",
     "dangerousTitle": "Potencjalnie niebezpieczny plik",
-    "dangerousBody": "„{{name}}” to program, skrypt lub instalator. Jego otwarcie może zaszkodzić komputerowi. Zapisz go tylko, jeśli ufasz nadawcy i spodziewasz się tego pliku.",
+    "dangerousBody": "„{{name}}” to typ pliku, który może zawierać szkodliwy kod, na przykład program, skrypt, instalator, obraz dysku, strona internetowa lub dokument z makrami. Jego otwarcie może zaszkodzić komputerowi. Zapisz go tylko, jeśli ufasz nadawcy i spodziewasz się tego pliku.",
     "dangerousConfirm": "Zapisz mimo to",
     "recipient": "Odbiorca",
     "accountGone": "To konto już nie istnieje. Nie można dostarczyć wiadomości.",
@@ -597,7 +614,8 @@
     "backfillBody": "Tego pliku nie można już pobrać z serwera. Inne Twoje urządzenie, które go ma, może wysłać go ponownie, z szyfrowaniem end-to-end.",
     "backfillAsk": "Poproś moje inne urządzenia",
     "backfillRequested": "Zapytano Twoje inne urządzenia…",
-    "backfillUnavailable": "Żadne z Twoich innych urządzeń nie ma tego pliku."
+    "backfillUnavailable": "Żadne z Twoich innych urządzeń nie ma tego pliku.",
+    "sentSilent": "Wysłano bez dźwięku"
   },
   "lightbox": {
     "zoomIn": "Powiększ",
@@ -660,7 +678,9 @@
     "scanBack": "Klucz bezpieczeństwa w kodzie się zgadza. Pokaż teraz swój kod, aby Ty też był zweryfikowany na jej telefonie.",
     "showMyCode": "Pokaż mój kod",
     "openChat": "Otwórz czat",
-    "scanBackHint": "Poproś {{name}} o zeskanowanie tego kodu telefonem."
+    "scanBackHint": "Poproś {{name}} o zeskanowanie tego kodu telefonem.",
+    "showCode": "Pokaż kod QR",
+    "saveImage": "Zapisz obraz"
   },
   "newChat": {
     "title": "Nowy czat",
@@ -1153,6 +1173,10 @@
     "assistant": {
       "title": "Asystenci AI",
       "hint": "Odpowiadają za ciebie, gdy nie masz czasu"
+    },
+    "storage": {
+      "title": "Pamięć",
+      "hint": "Zajęte miejsce i usuwanie multimediów"
     }
   },
   "link": {
@@ -1188,7 +1212,9 @@
     "locked": "{{appName}} jest zablokowany",
     "title": "Blokada aplikacji",
     "unlock": "Odblokuj",
-    "wrongPassword": "Nieprawidłowe hasło."
+    "wrongPassword": "Nieprawidłowe hasło.",
+    "inCall": "Najpierw zakończ połączenie, potem zablokuj aplikację.",
+    "now": "Zablokuj teraz"
   },
   "notifications": {
     "hidden": "Nowa wiadomość"
@@ -1363,6 +1389,17 @@
       "end_dropped": "Utracono połączenie",
       "end_failed": "Nie udało się połączyć",
       "videoAdapt": "Obniżona jakość wideo"
+    },
+    "shareScreenSound": "Udostępnij ekran z dźwiękiem",
+    "noScreenSound": "Ekran jest udostępniany bez dźwięku.",
+    "declineWith": {
+      "title": "Odrzuć z wiadomością",
+      "cantTalk": "Nie mogę teraz rozmawiać",
+      "callBack": "Oddzwonię",
+      "meeting": "Jestem na spotkaniu",
+      "callLater": "Zadzwoń później",
+      "own": "Własna wiadomość",
+      "send": "Odrzuć i wyślij"
     }
   },
   "kt": {
@@ -1721,7 +1758,11 @@
       "nextPage": "Następna strona",
       "speakerView": "Widok mówcy",
       "gridView": "Widok siatki"
-    }
+    },
+    "volume": "Głośność",
+    "muteForMe": "Wycisz dla mnie",
+    "unmuteForMe": "Wyłącz wyciszenie dla mnie",
+    "mutedForMe": "Wyciszone dla mnie"
   },
   "viewOnce": {
     "toggle": "Wyświetl raz",
@@ -2810,5 +2851,76 @@
     "active": "Autoodbieranie jest włączone",
     "answered": "Odebrano automatycznie",
     "addAgain": "Dodaj ponownie"
+  },
+  "tray": {
+    "open": "Otwórz {{appName}}",
+    "quit": "Zakończ {{appName}}",
+    "background": "Działaj w tle",
+    "backgroundHint": "Wiadomości i połączenia przychodzą także przy zamkniętym oknie. Aby zakończyć, użyj ikony na pasku menu lub w zasobniku systemowym.",
+    "stillRunning": "{{appName}} nadal działa, więc wiadomości i połączenia przychodzą. Otwórz lub zakończ aplikację ikoną w zasobniku."
+  },
+  "shortcuts": {
+    "title": "Skróty klawiszowe",
+    "hint": "Przechodź między czatami bez myszy",
+    "nextChat": "Następny czat",
+    "prevChat": "Poprzedni czat",
+    "chatByNumber": "Przejdź do czatu 1–9 na liście",
+    "searchChats": "Szukaj czatów i wiadomości",
+    "close": "Zamknij otwarty czat lub panel"
+  },
+  "inviteFriends": {
+    "copyText": "Kopiuj zaproszenie",
+    "title": "Zaproś znajomych",
+    "hint": "Udostępnij swój link lub pokaż jego kod QR",
+    "text": "Porozmawiajmy w {{appName}} — prywatnie i z szyfrowaniem end-to-end. Dodaj mnie tutaj: {{link}}",
+    "needName": "Link zaproszenia powstaje z Twojej nazwy użytkownika. Najpierw ją ustaw."
+  },
+  "chatBackground": {
+    "title": "Tło czatu",
+    "forChat": "Tło: {{name}}",
+    "hint": "Tylko na tym urządzeniu. Inni go nie widzą.",
+    "image": "Własny obraz",
+    "badImage": "Nie udało się otworzyć obrazu.",
+    "blur": "Rozmycie",
+    "dim": "Przygaszenie",
+    "useDefault": "Użyj tła domyślnego",
+    "reset": "Resetuj",
+    "preset": {
+      "none": "Brak",
+      "sand": "Piasek",
+      "sky": "Niebo",
+      "mint": "Mięta",
+      "rose": "Róż",
+      "graphite": "Grafit",
+      "dusk": "Zmierzch",
+      "dawn": "Świt"
+    }
+  },
+  "storage": {
+    "total": "zajmuje {{appName}} na tym urządzeniu",
+    "recordings": "Nagrania rozmów",
+    "other": "Inne",
+    "database": "Wiadomości i baza danych",
+    "allMedia": "Wszystkie multimedia",
+    "clearCache": "Wyczyść pamięć podręczną",
+    "clearCacheHint": "Usuwa multimedia, które można pobrać ponownie. Wiadomości zostają.",
+    "clear": "Usuń",
+    "olderThan": "Usuń multimedia starsze niż",
+    "age": {
+      "week": "1 tydzień",
+      "month": "1 miesiąc",
+      "months3": "3 miesiące",
+      "months6": "6 miesięcy"
+    },
+    "byChat": "Czaty według rozmiaru",
+    "empty": "Brak multimediów na tym urządzeniu.",
+    "confirmTitle": "Usuń multimedia",
+    "again": "Wiadomości i podglądy zostają. Multimedia można pobrać ponownie tylko, dopóki ma je serwer: najwyżej 30 dni od wysłania.",
+    "kept": "{{size}} nie można pobrać ponownie, więc zostaje.",
+    "permanent": "Usuń także te pliki",
+    "permanentWarn": "Na serwerze nie ma ich kopii. Zostaną trwale usunięte z tego urządzenia i {{appName}} nie będzie mógł ich odzyskać.",
+    "deleteForGood": "Usuń trwale",
+    "nothing": "Nie ma tu nic do usunięcia.",
+    "freed": "Zwolniono {{size}}"
   }
 }

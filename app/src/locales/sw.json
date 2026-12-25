@@ -99,6 +99,7 @@
   "kinds": {
     "photo": "Picha",
     "video": "Video",
+    "videoNote": "Ujumbe wa video",
     "file": "Hati",
     "voice": "Ujumbe wa sauti",
     "location": "Mahali",
@@ -420,7 +421,9 @@
       "peek": "Chungulia",
       "banner": "Unasoma bila taarifa za kusoma",
       "bannerHint": "Hakuna taarifa za kusoma zinazotumwa, na gumzo hubaki halijasomwa kwenye vifaa vyako vingine hadi uzime hii au ujibu."
-    }
+    },
+    "markUnread": "Weka alama kuwa haijasomwa",
+    "unread": "Haijasomwa"
   },
   "composer": {
     "placeholder": "Andika ujumbe",
@@ -441,7 +444,12 @@
     "pastedImages": "Picha za kutuma",
     "openImage": "Picha {{n}}: hakiki na uhariri",
     "editImage": "Hakiki na uhariri",
-    "removeImage": "Ondoa picha"
+    "removeImage": "Ondoa picha",
+    "sendSilent": "Tuma bila sauti",
+    "compressVideo": "Bana video",
+    "compressVideoHint": "Ndogo na ya haraka kutuma, kwa 720p. Zima ili kutuma halisi.",
+    "compressing": "Inabana…",
+    "sendOriginal": "Tuma halisi"
   },
   "annotate": {
     "title": "Hariri picha",
@@ -524,6 +532,15 @@
     "slideToLock": "Telezesha juu ili kufunga",
     "slideToCancel": "Telezesha kushoto ili kughairi"
   },
+  "videoNote": {
+    "record": "Rekodi ujumbe wa video",
+    "send": "Tuma ujumbe wa video",
+    "draft": "Ujumbe wa video uliorekodiwa, bado haujatumwa",
+    "starting": "Inawasha kamera…",
+    "review": "Simamisha na utazame",
+    "cameraError": "Haikuweza kufikia kamera au maikrofoni. Angalia ruhusa kisha ujaribu tena.",
+    "failed": "Ujumbe wa video haukuweza kurekodiwa."
+  },
   "message": {
     "deleted": "Ujumbe huu ulifutwa",
     "deletedByYou": "Ulifuta ujumbe huu",
@@ -568,7 +585,7 @@
     "sendRetrying": "Ujumbe bado haujaweza kutumwa, inajaribu tena",
     "suspiciousLink": "Kagua kiungo hiki: anwani yake inatumia herufi zisizo za kawaida au jina la mtumiaji, na huenda inaiga tovuti nyingine.",
     "dangerousTitle": "Faili inayoweza kuwa hatari",
-    "dangerousBody": "“{{name}}” ni programu, hati amri au kisakinishi. Kuifungua kunaweza kudhuru kompyuta yako. Ihifadhi tu ikiwa unamwamini mtumaji na ulitarajia faili hii.",
+    "dangerousBody": "“{{name}}” ni aina ya faili inayoweza kuwa na msimbo hatari, kama vile programu, hati amri, kisakinishi, taswira ya diski, ukurasa wa wavuti au hati yenye makro. Kuifungua kunaweza kudhuru kompyuta yako. Ihifadhi tu ikiwa unamwamini mtumaji na ulitarajia faili hii.",
     "dangerousConfirm": "Hifadhi hata hivyo",
     "recipient": "Mpokeaji",
     "accountGone": "Akaunti hii haipo tena. Ujumbe hauwezi kuwasilishwa.",
@@ -583,7 +600,8 @@
     "backfillBody": "Faili hii haiwezi tena kupakuliwa kutoka kwenye seva. Kifaa chako kingine ambacho bado kinayo kinaweza kuituma tena, ikiwa imesimbwa mwisho hadi mwisho.",
     "backfillAsk": "Omba kutoka kwa vifaa vyangu vingine",
     "backfillRequested": "Vifaa vyako vingine vimeulizwa…",
-    "backfillUnavailable": "Hakuna kifaa chako kingine kilicho na faili hii."
+    "backfillUnavailable": "Hakuna kifaa chako kingine kilicho na faili hii.",
+    "sentSilent": "Imetumwa bila sauti"
   },
   "lightbox": {
     "zoomIn": "Kuza",
@@ -646,7 +664,9 @@
     "scanBack": "Ufunguo wa usalama katika msimbo wake unalingana. Mwonyeshe msimbo wako sasa, ili nawe uthibitishwe kwenye simu yake.",
     "showMyCode": "Onyesha msimbo wangu",
     "openChat": "Fungua gumzo",
-    "scanBackHint": "Mwombe {{name}} achanganue msimbo huu kwa simu yake."
+    "scanBackHint": "Mwombe {{name}} achanganue msimbo huu kwa simu yake.",
+    "showCode": "Onyesha msimbo wa QR",
+    "saveImage": "Hifadhi picha"
   },
   "newChat": {
     "title": "Gumzo jipya",
@@ -1123,6 +1143,10 @@
     "assistant": {
       "title": "Wasaidizi wa AI",
       "hint": "Hujibu kwa niaba yako ukiwa na shughuli"
+    },
+    "storage": {
+      "title": "Hifadhi",
+      "hint": "Nafasi iliyotumika na kufuta media"
     }
   },
   "link": {
@@ -1158,7 +1182,9 @@
     "locked": "{{appName}} imefungwa",
     "title": "Kufunga programu",
     "unlock": "Fungua",
-    "wrongPassword": "Nenosiri si sahihi."
+    "wrongPassword": "Nenosiri si sahihi.",
+    "inCall": "Maliza simu kwanza, kisha funga programu kwa nenosiri.",
+    "now": "Funga sasa"
   },
   "notifications": {
     "hidden": "Ujumbe mpya"
@@ -1333,6 +1359,17 @@
       "end_dropped": "Muunganisho umepotea",
       "end_failed": "Imeshindwa kuunganisha",
       "videoAdapt": "Ubora wa video ulipunguzwa"
+    },
+    "shareScreenSound": "Shiriki skrini pamoja na sauti",
+    "noScreenSound": "Skrini inashirikiwa bila sauti.",
+    "declineWith": {
+      "title": "Kataa kwa ujumbe",
+      "cantTalk": "Siwezi kuzungumza sasa",
+      "callBack": "Nitakupigia",
+      "meeting": "Niko kwenye mkutano",
+      "callLater": "Nipigie baadaye",
+      "own": "Ujumbe wako",
+      "send": "Kataa na utume"
     }
   },
   "kt": {
@@ -1687,7 +1724,11 @@
       "nextPage": "Ukurasa unaofuata",
       "speakerView": "Mwonekano wa mzungumzaji",
       "gridView": "Mwonekano wa gridi"
-    }
+    },
+    "volume": "Sauti",
+    "muteForMe": "Nyamazisha kwangu",
+    "unmuteForMe": "Rejesha sauti kwangu",
+    "mutedForMe": "Imenyamazishwa kwangu"
   },
   "viewOnce": {
     "toggle": "Tazama mara moja",
@@ -2752,5 +2793,76 @@
     "active": "Kujibu kiotomatiki kumewashwa",
     "answered": "Imepokewa kiotomatiki",
     "addAgain": "Ongeza tena"
+  },
+  "tray": {
+    "open": "Fungua {{appName}}",
+    "quit": "Funga {{appName}}",
+    "background": "Endelea kufanya kazi chinichini",
+    "backgroundHint": "Ujumbe na simu huendelea kufika dirisha likiwa limefungwa. Ili kufunga programu, tumia ikoni kwenye upau wa menyu au trei ya mfumo.",
+    "stillRunning": "{{appName}} bado inafanya kazi ili ujumbe na simu ziendelee kufika. Ifungue au uifunge kupitia ikoni ya trei."
+  },
+  "shortcuts": {
+    "title": "Mikato ya kibodi",
+    "hint": "Hama kati ya gumzo bila kipanya",
+    "nextChat": "Gumzo linalofuata",
+    "prevChat": "Gumzo lililotangulia",
+    "chatByNumber": "Nenda kwenye gumzo la 1–9 katika orodha",
+    "searchChats": "Tafuta gumzo na ujumbe",
+    "close": "Funga gumzo au paneli iliyo wazi"
+  },
+  "inviteFriends": {
+    "copyText": "Nakili mwaliko",
+    "title": "Alika marafiki",
+    "hint": "Shiriki kiungo chako au onyesha msimbo wake wa QR",
+    "text": "Tuzungumze kwenye {{appName}} — ni ya faragha na imesimbwa mwisho hadi mwisho. Niongeze hapa: {{link}}",
+    "needName": "Kiungo cha mwaliko hutengenezwa kwa jina lako la mtumiaji. Weka jina kwanza."
+  },
+  "chatBackground": {
+    "title": "Mandhari ya gumzo",
+    "forChat": "Mandhari: {{name}}",
+    "hint": "Kwenye kifaa hiki tu. Wengine hawaioni.",
+    "image": "Picha yako",
+    "badImage": "Picha hii haikuweza kufunguliwa.",
+    "blur": "Ukungu",
+    "dim": "Kufifisha",
+    "useDefault": "Tumia mandhari chaguomsingi",
+    "reset": "Weka upya",
+    "preset": {
+      "none": "Hakuna",
+      "sand": "Mchanga",
+      "sky": "Anga",
+      "mint": "Mnanaa",
+      "rose": "Waridi",
+      "graphite": "Grafiti",
+      "dusk": "Machweo",
+      "dawn": "Alfajiri"
+    }
+  },
+  "storage": {
+    "total": "inatumiwa na {{appName}} kwenye kifaa hiki",
+    "recordings": "Rekodi za simu",
+    "other": "Nyingine",
+    "database": "Ujumbe na hifadhidata",
+    "allMedia": "Media zote",
+    "clearCache": "Futa akiba",
+    "clearCacheHint": "Hufuta media inayoweza kupakuliwa tena. Ujumbe wako hubaki.",
+    "clear": "Futa",
+    "olderThan": "Futa media ya zamani kuliko",
+    "age": {
+      "week": "Wiki 1",
+      "month": "Mwezi 1",
+      "months3": "Miezi 3",
+      "months6": "Miezi 6"
+    },
+    "byChat": "Gumzo kwa ukubwa",
+    "empty": "Hakuna media kwenye kifaa hiki.",
+    "confirmTitle": "Futa media",
+    "again": "Ujumbe na muhtasari hubaki. Media inaweza kupakuliwa tena ikiwa tu bado iko kwenye seva: siku 30 zaidi baada ya kutumwa.",
+    "kept": "{{size}} haiwezi kupakuliwa tena, kwa hivyo inahifadhiwa.",
+    "permanent": "Futa faili hizi pia",
+    "permanentWarn": "Hakuna nakala yake kwenye seva. Zitaondolewa kabisa kwenye kifaa hiki na {{appName}} haiwezi kuzirudisha.",
+    "deleteForGood": "Futa kabisa",
+    "nothing": "Hakuna cha kufuta hapa.",
+    "freed": "{{size}} imeachiliwa"
   }
 }

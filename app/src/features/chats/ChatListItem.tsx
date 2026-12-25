@@ -6,7 +6,7 @@ import { Icon } from "../../components/Icon";
 import { OfficialBadge } from "../../components/OfficialBadge";
 import { ContextMenu } from "../../components/Menus";
 import { UserAvatar } from "../../components/UserAvatar";
-import { formatListTime, isMuted } from "../../lib/format";
+import { formatListTime, isMuted, isUnread } from "../../lib/format";
 import { useLocale, useLongPress } from "../../lib/hooks";
 import { previewText, systemText } from "../../lib/messageText";
 import { promptPreview } from "../prompts/promptText";
@@ -75,7 +75,7 @@ export const ChatListItem = memo(function ChatListItem({ conv, active }: { conv:
             ? promptPreview(last.text, t)
             : last.poll
               ? pollPreview(last.text, t)
-            : previewText(last.kind, last.text, t, lastViewOnce ? "view_once" : last.media_expired ? "expired" : null);
+            : previewText(last.kind, last.text, t, lastViewOnce ? "view_once" : last.media_expired ? "expired" : null, last.note);
     const prefix =
       conv.kind === "group" && !last.deleted && last.kind !== "system" && !last.outgoing && last.sender_name
         ? `${last.sender_name.split(" ")[0]}: `
@@ -152,7 +152,7 @@ export const ChatListItem = memo(function ChatListItem({ conv, active }: { conv:
               </span>
             )}
             {last && (
-              <span className="chat-row-time" data-unread={unread > 0}>
+              <span className="chat-row-time" data-unread={isUnread(conv)}>
                 {formatListTime(last.sent_at, locale, t)}
               </span>
             )}
@@ -199,6 +199,7 @@ export const ChatListItem = memo(function ChatListItem({ conv, active }: { conv:
                 @
               </span>
             )}
+            {unread === 0 && conv.marked_unread && <span className="unread-badge unread-dot" data-muted={muted} role="img" aria-label={t("chat.unread")} data-testid="unread-dot" />}
             {unread > 0 && (
               <span className="unread-badge" data-muted={muted}>
                 {unread > 99 ? "99+" : unread}

@@ -110,7 +110,7 @@ export function buildTranscript(
       const q = m.reply_to;
       // The core names us "You" in quotes (as the conversation's QuoteBlock expects).
       const who = q.sender_name === "You" ? t("common.you") : q.sender_name;
-      parts.push(`> ${who}: ${oneLine(q.text || kindLabel(q.kind, t))}`);
+      parts.push(`> ${who}: ${oneLine(q.text || kindLabel(q.kind, t, q.note))}`);
     }
     if (m.forwarded) parts.push(`(${t("message.forwarded")})`);
     // A view-once text: its placeholder, never its text (the core never hands it out here).
@@ -125,7 +125,7 @@ export function buildTranscript(
         parts.push(`[${t(kind === "voice" ? "retention.voiceExpired" : "retention.mediaExpired")}]`);
         continue;
       }
-      const label = kindLabel(kind, t);
+      const label = kindLabel(kind, t, a.note);
       if (!opts.withMedia) {
         // Documents are known by their name; a photo's file name says nothing.
         parts.push(kind === "file" && a.file_name ? `[${label}: ${a.file_name}]` : `[${label}]`);
@@ -142,7 +142,7 @@ export function buildTranscript(
       const place = [m.location.name, m.location.address].filter(Boolean).join(", ");
       parts.push(`[${t("kinds.location")}: ${place ? `${place}, ` : ""}${m.location.lat}, ${m.location.lng}]`);
     }
-    for (const c of m.contacts) parts.push(`[${t("kinds.contact")}: ${c.name}, ${formatAccountNumber(c.number)}]`);
+    for (const c of m.contacts) parts.push(`[${t("kinds.contact")}: ${c.name}, ${formatAccountNumber(c.number).replace(/\u00a0/g, " ")}]`);
     if (m.poll) {
       // A poll: its question and each option with the votes it had when exported.
       const p = m.poll;

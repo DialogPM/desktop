@@ -14,6 +14,8 @@ macro_rules! forward {
                 let mut req = req.unwrap_or(Value::Null);
                 // File paths only as tokens from the native dialogs (see picked.rs).
                 picked.resolve_request(stringify!($name), &mut req)?;
+                // A compressed video stays on disk until the command that sends it is over.
+                let _held = crate::video_shrink::hold_attachments(&req);
                 // Runs on the active profile's core (profiles.rs).
                 profiles.dispatch(stringify!($name), req).await
             }
@@ -74,6 +76,8 @@ forward!(
     get_hidden_close,
     set_hidden_close,
     run_media_check,
+    storage_usage,
+    storage_clear,
     reminder_shown_at,
     mark_reminder_shown,
     set_backup_enabled,
@@ -134,6 +138,8 @@ forward!(
     accept_conversation,
     set_conversation_settings,
     set_draft,
+    local_ui_get,
+    local_ui_set,
     delete_conversation,
     clear_conversation,
     get_messages,
@@ -148,6 +154,7 @@ forward!(
     react,
     forward_messages,
     mark_read,
+    mark_unread,
     agent_stop,
     sessions_set_enabled,
     sessions_list,
@@ -165,6 +172,7 @@ forward!(
     open_view_once_text,
     report_screen_capture,
     download_attachment,
+    set_attachment_thumbnail,
     save_attachment,
     export_conversation,
     request_attachment_from_devices,
@@ -307,7 +315,7 @@ forward!(
     assistant_hand_back,
     assistant_send_suggestion,
     assistant_approve,
-    ; extra: [crate::media::read_media, crate::picked::pick_files, crate::picked::pick_save_path, crate::picked::pick_folder, crate::transfers::transfer_sources, crate::transfers::transfer_forget, crate::transfers::transfer_seal_begin, crate::transfers::transfer_seal_next, crate::transfers::transfer_seal_end, crate::transfers::transfer_restart, crate::transfers::transfer_remember, crate::transfers::transfer_restore, crate::transfers::transfer_pick_folder, crate::transfers::transfer_begin, crate::transfers::transfer_write, crate::transfers::transfer_finish, crate::transfers::transfer_close, crate::transfers::transfer_reveal, crate::transfers::transfer_busy, crate::transfers::transfer_quit, crate::sounds::play_sound, crate::sounds::stop_sound, crate::badge::set_unread_badge, crate::clipboard::clipboard_write_text, crate::attention::notify_permission, crate::attention::notify_show, crate::attention::call_attention, crate::attention::auto_answer_window, crate::updater::update_install, crate::updater::update_status, crate::updater::update_check, crate::links::take_launch_link, ui_log, voice_mask,
+    ; extra: [crate::media::read_media, crate::picked::pick_files, crate::picked::pick_save_path, crate::picked::pick_folder, crate::picked::save_png, crate::video_shrink::video_shrink_supported, crate::video_shrink::video_shrink, crate::video_shrink::video_shrink_progress, crate::video_shrink::video_shrink_cancel, crate::video_shrink::video_shrink_forget, crate::transfers::transfer_sources, crate::transfers::transfer_forget, crate::transfers::transfer_seal_begin, crate::transfers::transfer_seal_next, crate::transfers::transfer_seal_end, crate::transfers::transfer_restart, crate::transfers::transfer_remember, crate::transfers::transfer_restore, crate::transfers::transfer_pick_folder, crate::transfers::transfer_begin, crate::transfers::transfer_write, crate::transfers::transfer_finish, crate::transfers::transfer_close, crate::transfers::transfer_reveal, crate::transfers::transfer_busy, crate::transfers::transfer_quit, crate::sounds::play_sound, crate::sounds::stop_sound, crate::badge::set_unread_badge, crate::clipboard::clipboard_write_text, crate::attention::notify_permission, crate::attention::notify_show, crate::attention::take_notification_chat, crate::attention::call_attention, crate::attention::auto_answer_window, crate::tray::tray_update, crate::updater::update_install, crate::updater::update_status, crate::updater::update_check, crate::links::take_launch_link, ui_log, voice_mask,
         crate::profiles::profiles_list, crate::profiles::profile_open, crate::profiles::profile_open_by_number, crate::profiles::profile_close,
         crate::profiles::profile_forget, crate::profiles::profile_current, crate::profiles::profile_set_visible, crate::profiles::profiles_check_revoked, crate::profiles::profile_switch,
         crate::profiles::profile_open_auto, crate::profiles::profiles_auto_open, crate::profiles::app_lock_unlock, crate::profiles::guard_get,

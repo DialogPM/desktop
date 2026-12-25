@@ -160,6 +160,13 @@ describe("chat export", () => {
     expect(r.media).toEqual([]);
   });
 
+  it("names a video message, sent or quoted", () => {
+    const note = file({ mime: "video/mp4", file_name: "clip.mp4", note: true });
+    const quote = { id: "q", sender_name: "You", kind: "video" as const, text: null, thumbnail: null, note: true };
+    const r = buildTranscript(conv(), [msg({ kind: "video", attachments: [note] }), msg({ text: "da", reply_to: quote })], t, { withMedia: false, now: NOW });
+    expect(body(r.text)).toBe(["[2026-11-27 14:03] Ana Pop: [Video message]", "[2026-11-27 14:03] Ana Pop: > You: Video message", "da", ""].join("\n"));
+  });
+
   it("with media: downloaded files get numbered names the transcript points to", () => {
     const photo = file({ file_name: "../../etc/passwd" });
     const doc = file({ mime: "application/pdf", file_name: "contract.pdf" });

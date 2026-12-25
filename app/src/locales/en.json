@@ -99,6 +99,7 @@
   "kinds": {
     "photo": "Photo",
     "video": "Video",
+    "videoNote": "Video message",
     "file": "Document",
     "voice": "Voice message",
     "location": "Location",
@@ -420,7 +421,9 @@
       "peek": "Peek",
       "banner": "Reading without receipts",
       "bannerHint": "No read receipts are sent and the chat stays unread on your other devices until you turn this off or reply."
-    }
+    },
+    "markUnread": "Mark as unread",
+    "unread": "Unread"
   },
   "composer": {
     "placeholder": "Type a message",
@@ -441,7 +444,12 @@
     "pastedImages": "Images to send",
     "openImage": "Image {{n}}: preview and edit",
     "editImage": "Preview and edit",
-    "removeImage": "Remove image"
+    "removeImage": "Remove image",
+    "sendSilent": "Send without sound",
+    "compressVideo": "Compress video",
+    "compressVideoHint": "Smaller and faster to send, at 720p. Turn off to send the original.",
+    "compressing": "Compressing…",
+    "sendOriginal": "Send original"
   },
   "annotate": {
     "title": "Edit image",
@@ -524,6 +532,15 @@
     "slideToLock": "Slide up to lock",
     "slideToCancel": "Slide left to cancel"
   },
+  "videoNote": {
+    "record": "Record video message",
+    "send": "Send video message",
+    "draft": "Recorded video message, not sent yet",
+    "starting": "Starting the camera…",
+    "review": "Stop and watch",
+    "cameraError": "Could not access the camera or the microphone. Check the permissions and try again.",
+    "failed": "The video message could not be recorded."
+  },
   "message": {
     "deleted": "This message was deleted",
     "deletedByYou": "You deleted this message",
@@ -568,7 +585,7 @@
     "sendRetrying": "The message could not be sent yet, retrying",
     "suspiciousLink": "Check this link: its address uses unusual characters or a user name, and may imitate another site.",
     "dangerousTitle": "Potentially dangerous file",
-    "dangerousBody": "“{{name}}” is a program, script or installer. Opening it can harm your computer. Save it only if you trust the sender and expected this file.",
+    "dangerousBody": "“{{name}}” is a type of file that can carry harmful code, such as a program, script, installer, disk image, web page or document with macros. Opening it can harm your computer. Save it only if you trust the sender and expected this file.",
     "dangerousConfirm": "Save anyway",
     "recipient": "The recipient",
     "accountGone": "This account no longer exists. The message can't be delivered.",
@@ -583,7 +600,8 @@
     "backfillBody": "This file can no longer be downloaded from the server. One of your other devices that still has it can send it again, end-to-end encrypted.",
     "backfillAsk": "Request from my other devices",
     "backfillRequested": "Asked your other devices…",
-    "backfillUnavailable": "None of your other devices has this file."
+    "backfillUnavailable": "None of your other devices has this file.",
+    "sentSilent": "Sent without sound"
   },
   "lightbox": {
     "zoomIn": "Zoom in",
@@ -646,7 +664,9 @@
     "scanBack": "The security key in their code matches. Show them your code now, so that you are verified on their phone too.",
     "showMyCode": "Show my code",
     "openChat": "Open chat",
-    "scanBackHint": "Ask {{name}} to scan this code with their phone."
+    "scanBackHint": "Ask {{name}} to scan this code with their phone.",
+    "showCode": "Show QR code",
+    "saveImage": "Save image"
   },
   "newChat": {
     "title": "New chat",
@@ -1123,6 +1143,10 @@
     "assistant": {
       "title": "AI assistants",
       "hint": "Answers for you while you are busy"
+    },
+    "storage": {
+      "title": "Storage",
+      "hint": "Space used and clearing media"
     }
   },
   "link": {
@@ -1158,7 +1182,9 @@
     "locked": "{{appName}} is locked",
     "title": "App lock",
     "unlock": "Unlock",
-    "wrongPassword": "Wrong password."
+    "wrongPassword": "Wrong password.",
+    "inCall": "End the call first, then lock the app.",
+    "now": "Lock now"
   },
   "notifications": {
     "hidden": "New message"
@@ -1333,6 +1359,17 @@
       "end_dropped": "Connection lost",
       "end_failed": "Could not connect",
       "videoAdapt": "Video quality lowered"
+    },
+    "shareScreenSound": "Share screen with sound",
+    "noScreenSound": "The screen is shared without sound.",
+    "declineWith": {
+      "title": "Decline with a message",
+      "cantTalk": "Can't talk right now",
+      "callBack": "I'll call you back",
+      "meeting": "In a meeting",
+      "callLater": "Call me later",
+      "own": "Your own message",
+      "send": "Decline and send"
     }
   },
   "kt": {
@@ -1687,7 +1724,11 @@
       "nextPage": "Next page",
       "speakerView": "Speaker view",
       "gridView": "Grid view"
-    }
+    },
+    "volume": "Volume",
+    "muteForMe": "Mute for me",
+    "unmuteForMe": "Unmute for me",
+    "mutedForMe": "Muted for me"
   },
   "viewOnce": {
     "toggle": "View once",
@@ -2752,5 +2793,76 @@
     "active": "Auto-answer is on",
     "answered": "Answered automatically",
     "addAgain": "Add again"
+  },
+  "tray": {
+    "open": "Open {{appName}}",
+    "quit": "Quit {{appName}}",
+    "background": "Keep running in the background",
+    "backgroundHint": "Messages and calls keep arriving when the window is closed. To quit, use the icon in the menu bar or system tray.",
+    "stillRunning": "{{appName}} is still running, so messages and calls keep arriving. Open it or quit from its tray icon."
+  },
+  "shortcuts": {
+    "title": "Keyboard shortcuts",
+    "hint": "Move between chats without the mouse",
+    "nextChat": "Next chat",
+    "prevChat": "Previous chat",
+    "chatByNumber": "Go to chat 1–9 in the list",
+    "searchChats": "Search chats and messages",
+    "close": "Close the open chat or panel"
+  },
+  "inviteFriends": {
+    "copyText": "Copy invitation",
+    "title": "Invite friends",
+    "hint": "Share your link or show its QR code",
+    "text": "Let's talk on {{appName}} — it's private and end-to-end encrypted. Add me here: {{link}}",
+    "needName": "Your invite link is made from your username. Set one first."
+  },
+  "chatBackground": {
+    "title": "Chat background",
+    "forChat": "Background: {{name}}",
+    "hint": "Only on this device. Other people do not see it.",
+    "image": "Your image",
+    "badImage": "This image could not be opened.",
+    "blur": "Blur",
+    "dim": "Fade",
+    "useDefault": "Use the default background",
+    "reset": "Reset",
+    "preset": {
+      "none": "None",
+      "sand": "Sand",
+      "sky": "Sky",
+      "mint": "Mint",
+      "rose": "Rose",
+      "graphite": "Graphite",
+      "dusk": "Dusk",
+      "dawn": "Dawn"
+    }
+  },
+  "storage": {
+    "total": "used by {{appName}} on this device",
+    "recordings": "Call recordings",
+    "other": "Other",
+    "database": "Messages and database",
+    "allMedia": "All media",
+    "clearCache": "Clear cache",
+    "clearCacheHint": "Deletes media that can be downloaded again. Your messages stay.",
+    "clear": "Clear",
+    "olderThan": "Clear media older than",
+    "age": {
+      "week": "1 week",
+      "month": "1 month",
+      "months3": "3 months",
+      "months6": "6 months"
+    },
+    "byChat": "Chats by size",
+    "empty": "No media on this device.",
+    "confirmTitle": "Clear media",
+    "again": "Messages and previews stay. Media can be downloaded again only while the server still has it: at most 30 days after it was sent.",
+    "kept": "{{size}} cannot be downloaded again, so it is kept.",
+    "permanent": "Delete these files too",
+    "permanentWarn": "There is no copy of them on the server. They will be removed from this device for good, and {{appName}} cannot bring them back.",
+    "deleteForGood": "Delete for good",
+    "nothing": "There is nothing to clear here.",
+    "freed": "Freed {{size}}"
   }
 }

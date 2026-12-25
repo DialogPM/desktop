@@ -99,6 +99,7 @@
   "kinds": {
     "photo": "Fotoğraf",
     "video": "Video",
+    "videoNote": "Video mesaj",
     "file": "Belge",
     "voice": "Sesli mesaj",
     "location": "Konum",
@@ -420,7 +421,9 @@
       "peek": "Göz at",
       "banner": "Okundu bilgisi olmadan okuyorsun",
       "bannerHint": "Okundu bilgisi gönderilmez ve sohbet, bunu kapatana ya da yanıtlayana kadar diğer cihazlarında okunmamış kalır."
-    }
+    },
+    "markUnread": "Okunmadı olarak işaretle",
+    "unread": "Okunmadı"
   },
   "composer": {
     "placeholder": "Bir mesaj yazın",
@@ -441,7 +444,12 @@
     "pastedImages": "Gönderilecek görseller",
     "openImage": "Görsel {{n}}: önizle ve düzenle",
     "editImage": "Önizle ve düzenle",
-    "removeImage": "Görseli kaldır"
+    "removeImage": "Görseli kaldır",
+    "sendSilent": "Sessiz gönder",
+    "compressVideo": "Videoyu sıkıştır",
+    "compressVideoHint": "720p ile daha küçük ve daha hızlı gönderilir. Orijinali göndermek için kapatın.",
+    "compressing": "Sıkıştırılıyor…",
+    "sendOriginal": "Orijinali gönder"
   },
   "annotate": {
     "title": "Görseli düzenle",
@@ -524,6 +532,15 @@
     "slideToLock": "Kilitlemek için yukarı kaydır",
     "slideToCancel": "İptal etmek için sola kaydır"
   },
+  "videoNote": {
+    "record": "Video mesaj kaydet",
+    "send": "Video mesajı gönder",
+    "draft": "Kaydedilmiş video mesaj, henüz gönderilmedi",
+    "starting": "Kamera başlatılıyor…",
+    "review": "Durdur ve izle",
+    "cameraError": "Kameraya veya mikrofona erişilemedi. İzinleri kontrol edip tekrar deneyin.",
+    "failed": "Video mesaj kaydedilemedi."
+  },
   "message": {
     "deleted": "Bu mesaj silindi",
     "deletedByYou": "Bu mesajı sildiniz",
@@ -568,7 +585,7 @@
     "sendRetrying": "Mesaj henüz gönderilemedi, tekrar deneniyor",
     "suspiciousLink": "Bu bağlantıyı kontrol edin: adresi alışılmadık karakterler veya bir kullanıcı adı içeriyor ve başka bir siteyi taklit ediyor olabilir.",
     "dangerousTitle": "Tehlikeli olabilecek dosya",
-    "dangerousBody": "“{{name}}” bir program, betik veya yükleyici. Açmak bilgisayarınıza zarar verebilir. Yalnızca gönderene güveniyorsanız ve bu dosyayı bekliyorsanız kaydedin.",
+    "dangerousBody": "“{{name}}”, zararlı kod içerebilen bir dosya türüdür; örneğin program, betik, yükleyici, disk görüntüsü, web sayfası veya makro içeren belge. Açmak bilgisayarınıza zarar verebilir. Yalnızca gönderene güveniyorsanız ve bu dosyayı bekliyorsanız kaydedin.",
     "dangerousConfirm": "Yine de kaydet",
     "recipient": "Alıcı",
     "accountGone": "Bu hesap artık mevcut değil. Mesaj iletilemez.",
@@ -583,7 +600,8 @@
     "backfillBody": "Bu dosya artık sunucudan indirilemiyor. Hâlâ ona sahip olan diğer cihazlarından biri onu uçtan uca şifreli olarak yeniden gönderebilir.",
     "backfillAsk": "Diğer cihazlarımdan iste",
     "backfillRequested": "Diğer cihazlarına soruldu…",
-    "backfillUnavailable": "Diğer cihazlarının hiçbirinde bu dosya yok."
+    "backfillUnavailable": "Diğer cihazlarının hiçbirinde bu dosya yok.",
+    "sentSilent": "Sessiz gönderildi"
   },
   "lightbox": {
     "zoomIn": "Yakınlaştır",
@@ -646,7 +664,9 @@
     "scanBack": "Kodundaki güvenlik anahtarı eşleşiyor. Şimdi kendi kodunuzu gösterin, böylece onun telefonunda da doğrulanırsınız.",
     "showMyCode": "Kodumu göster",
     "openChat": "Sohbeti aç",
-    "scanBackHint": "{{name}} kişisinden bu kodu telefonuyla taramasını isteyin."
+    "scanBackHint": "{{name}} kişisinden bu kodu telefonuyla taramasını isteyin.",
+    "showCode": "QR kodunu göster",
+    "saveImage": "Görseli kaydet"
   },
   "newChat": {
     "title": "Yeni sohbet",
@@ -1123,6 +1143,10 @@
     "assistant": {
       "title": "Yapay zekâ asistanları",
       "hint": "Sen meşgulken senin yerine yanıt verir"
+    },
+    "storage": {
+      "title": "Depolama",
+      "hint": "Kullanılan alan ve medya temizliği"
     }
   },
   "link": {
@@ -1158,7 +1182,9 @@
     "locked": "{{appName}} kilitli",
     "title": "Uygulama kilidi",
     "unlock": "Kilidi aç",
-    "wrongPassword": "Yanlış parola."
+    "wrongPassword": "Yanlış parola.",
+    "inCall": "Önce aramayı bitirin, sonra uygulamayı kilitleyin.",
+    "now": "Şimdi kilitle"
   },
   "notifications": {
     "hidden": "Yeni mesaj"
@@ -1333,6 +1359,17 @@
       "end_dropped": "Bağlantı koptu",
       "end_failed": "Bağlanılamadı",
       "videoAdapt": "Video kalitesi düşürüldü"
+    },
+    "shareScreenSound": "Ekranı sesle paylaş",
+    "noScreenSound": "Ekran sessiz paylaşılıyor.",
+    "declineWith": {
+      "title": "Mesajla reddet",
+      "cantTalk": "Şu an konuşamam",
+      "callBack": "Seni geri ararım",
+      "meeting": "Toplantıdayım",
+      "callLater": "Beni sonra ara",
+      "own": "Kendi mesajınız",
+      "send": "Reddet ve gönder"
     }
   },
   "kt": {
@@ -1687,7 +1724,11 @@
       "nextPage": "Sonraki sayfa",
       "speakerView": "Konuşmacı görünümü",
       "gridView": "Izgara görünümü"
-    }
+    },
+    "volume": "Ses düzeyi",
+    "muteForMe": "Benim için sessize al",
+    "unmuteForMe": "Benim için sesi aç",
+    "mutedForMe": "Benim için sessizde"
   },
   "viewOnce": {
     "toggle": "Bir kez görüntüle",
@@ -2752,5 +2793,76 @@
     "active": "Otomatik yanıt açık",
     "answered": "Otomatik yanıtlandı",
     "addAgain": "Yeniden ekle"
+  },
+  "tray": {
+    "open": "{{appName}} uygulamasını aç",
+    "quit": "{{appName}} uygulamasından çık",
+    "background": "Arka planda çalışmaya devam et",
+    "backgroundHint": "Pencere kapalıyken de mesajlar ve aramalar gelir. Çıkmak için menü çubuğundaki veya sistem tepsisindeki simgeyi kullanın.",
+    "stillRunning": "{{appName}} çalışmaya devam ediyor, mesajlar ve aramalar gelir. Tepsi simgesinden açabilir veya çıkabilirsiniz."
+  },
+  "shortcuts": {
+    "title": "Klavye kısayolları",
+    "hint": "Fare kullanmadan sohbetler arasında geçin",
+    "nextChat": "Sonraki sohbet",
+    "prevChat": "Önceki sohbet",
+    "chatByNumber": "Listedeki 1–9. sohbete git",
+    "searchChats": "Sohbetlerde ve mesajlarda ara",
+    "close": "Açık sohbeti veya paneli kapat"
+  },
+  "inviteFriends": {
+    "copyText": "Daveti kopyala",
+    "title": "Arkadaşlarını davet et",
+    "hint": "Bağlantını paylaş veya QR kodunu göster",
+    "text": "{{appName}} üzerinden konuşalım — özel ve uçtan uca şifreli. Beni buradan ekle: {{link}}",
+    "needName": "Davet bağlantın kullanıcı adından oluşur. Önce bir kullanıcı adı belirle."
+  },
+  "chatBackground": {
+    "title": "Sohbet arka planı",
+    "forChat": "Arka plan: {{name}}",
+    "hint": "Yalnızca bu cihazda. Başkaları görmez.",
+    "image": "Kendi görseliniz",
+    "badImage": "Görsel açılamadı.",
+    "blur": "Bulanıklık",
+    "dim": "Soldurma",
+    "useDefault": "Varsayılan arka planı kullan",
+    "reset": "Sıfırla",
+    "preset": {
+      "none": "Yok",
+      "sand": "Kum",
+      "sky": "Gökyüzü",
+      "mint": "Nane",
+      "rose": "Gül",
+      "graphite": "Grafit",
+      "dusk": "Alacakaranlık",
+      "dawn": "Şafak"
+    }
+  },
+  "storage": {
+    "total": "bu cihazda {{appName}} tarafından kullanılıyor",
+    "recordings": "Arama kayıtları",
+    "other": "Diğer",
+    "database": "Mesajlar ve veritabanı",
+    "allMedia": "Tüm medya",
+    "clearCache": "Önbelleği temizle",
+    "clearCacheHint": "Yeniden indirilebilen medyayı siler. Mesajlarınız kalır.",
+    "clear": "Temizle",
+    "olderThan": "Şundan eski medyayı temizle",
+    "age": {
+      "week": "1 hafta",
+      "month": "1 ay",
+      "months3": "3 ay",
+      "months6": "6 ay"
+    },
+    "byChat": "Boyuta göre sohbetler",
+    "empty": "Bu cihazda medya yok.",
+    "confirmTitle": "Medyayı temizle",
+    "again": "Mesajlar ve önizlemeler kalır. Medya yalnızca sunucuda bulunduğu sürece yeniden indirilebilir: gönderildikten sonra en fazla 30 gün.",
+    "kept": "{{size}} yeniden indirilemediği için saklanıyor.",
+    "permanent": "Bu dosyaları da sil",
+    "permanentWarn": "Sunucuda kopyaları yok. Bu cihazdan kalıcı olarak silinecekler ve {{appName}} bunları geri getiremez.",
+    "deleteForGood": "Kalıcı olarak sil",
+    "nothing": "Burada temizlenecek bir şey yok.",
+    "freed": "{{size}} boşaltıldı"
   }
 }

@@ -1,16 +1,16 @@
 import { Tooltip } from "@mantine/core";
 import { useDebouncedValue } from "@mantine/hooks";
 import { IconArchive, IconBellCog, IconLink, IconMoonStars, IconPhoneIncoming, IconStar } from "@tabler/icons-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Virtuoso } from "react-virtuoso";
+import { Virtuoso, type VirtuosoHandle } from "react-virtuoso";
 import { Icon } from "../../components/Icon";
 import { AdaptiveMenu } from "../../components/Menus";
 import { UserAvatar } from "../../components/UserAvatar";
 import { api } from "../../lib/api";
 import { formatListTime } from "../../lib/format";
 import { useIsMobile, useLocale } from "../../lib/hooks";
-import { isolate, previewText } from "../../lib/messageText";
+import { isolate, isVideoNote, previewText } from "../../lib/messageText";
 import type { Conversation, Message } from "../../lib/types";
 import { openConversation, openNoteToSelf, openNotices, openSettings } from "../../store/actions";
 import { setApp, useApp, type ChatFilter } from "../../store/app";
@@ -18,6 +18,7 @@ import { accountQueryKind } from "./accountLookup";
 import { AccountLookupRow } from "./AccountLookupRow";
 import { ChatListItem } from "./ChatListItem";
 import { ConvOfficialBadge } from "./ConvOfficialBadge";
+import { openInviteFriends } from "./InviteFriends";
 import { openMyQr } from "./MyQrModal";
 import { matchesNoteToSelf, NewChatPane, NoteToSelfRow } from "./NewChatPane";
 import { NewGroupPane } from "./NewGroupPane";
@@ -30,8 +31,11 @@ import { openConferences, openNewConference } from "../conferences/Conferences";
 import { isRequest } from "../conversation/requestActions";
 import { isEmptyChat } from "./emptyChat";
 import { dndUntilText, useDnd } from "../../lib/dnd";
+import { useAppLock } from "../../lib/appLock";
+import { setVisibleChats } from "../../lib/shortcuts";
 import { useAutoAnswer } from "../../lib/autoAnswer";
 import { activeProfile, profileUntilText, useProfiles } from "../../lib/notificationProfiles";
+import { lockAppNow } from "../lock/lockNow";
 import { toggleDnd } from "../settings/dndDialog";
 import { TransferBar } from "../transfers/TransferBar";
 import { folderName, folderOfFilter, folderUnread, inFolder, useChatFolders } from "../../lib/chatFolders";
@@ -67,6 +71,8 @@ function ChatsPane() {
   const temporary = useApp((s) => s.temporaryMode);
   const dndUntil = useDnd((s) => s.until);
   const autoAnswer = useAutoAnswer((s) => s.enabled);
+  const canLock = useAppLock((s) => s.enabled);
+  const listRef = useRef<VirtuosoHandle>(null);
   const profiles = useProfiles();
   const onProfile = activeProfile(profiles);
   const noticesSupported = useNotices((s) => s.supported);
@@ -116,6 +122,14 @@ function ChatsPane() {
     } else out = all.filter((c) => !c.archived);
     return sortConversations(out);
   }, [conversations, shown, current, folder, q]);
+
+  // The order the shortcuts "next chat" and "chat 1…9" follow (lib/shortcuts.ts).
+  useEffect(() => {
+    setVisibleChats(
+      list.map((c) => c.id),
+      (index) => listRef.current?.scrollIntoView({ index }),
+    );
+  }, [list]);
 
   // "All", the user's folders (lib/chatFolders.ts; the starting ones are Unread and Groups),
   // then Archived.
@@ -184,6 +198,7 @@ function ChatsPane() {
               { key: "group", label: t("newGroup.title"), icon: <Icon name="users" size={18} />, onClick: () => setApp({ sidebar: "new_group" }) },
               { key: "qr", label: t("qr.myCode"), icon: <Icon name="qr" size={18} />, onClick: () => openMyQr() },
               { key: "scan", label: t("qr.scan"), icon: <Icon name="scan" size={18} />, onClick: () => openMyQr("scan") },
+              { key: "invite", label: t("inviteFriends.title"), icon: <Icon name="share" size={18} />, onClick: openInviteFriends },
               { key: "conference", label: t("conference.newTitle"), icon: <Icon name="video" size={18} />, onClick: () => openNewConference() },
               { key: "conferences", label: t("conference.listTitle"), icon: <Icon name="clock" size={18} />, onClick: () => openConferences() },
               { key: "join", label: t("invite.joinTitle"), icon: <IconLink size={18} />, onClick: () => openJoinLink() },
@@ -204,6 +219,7 @@ function ChatsPane() {
                 icon: <IconArchive size={18} />,
                 onClick: () => setApp({ chatFilter: "archived" }),
               },
+              { key: "lock", label: t("lock.now"), icon: <Icon name="lock" size={18} />, hidden: !canLock, onClick: lockAppNow },
               { key: "settings", label: t("settings.title"), icon: <Icon name="gear" size={18} />, onClick: () => openSettings(mobile ? null : "account") },
             ]}
           />
@@ -216,6 +232,7 @@ function ChatsPane() {
             placeholder={t("chats.search")}
             value={query}
             aria-label={t("chats.search")}
+            data-chat-search
             onChange={(e) => setQuery(e.currentTarget.value)}
             onKeyDown={(e) => e.key === "Escape" && setQuery("")}
           />
@@ -265,6 +282,7 @@ function ChatsPane() {
           <EmptyList filter={current} />
         ) : (
           <Virtuoso
+            ref={listRef}
             style={{ height: "100%" }}
             data={list}
             computeItemKey={(_, c) => c.id}
@@ -376,7 +394,7 @@ function SearchResults({
               <div className="chat-row-bottom">
                 <span className="chat-row-preview">
                   {m.outgoing ? `${t("common.you")}: ` : c.kind === "group" ? `${isolate(m.sender_name)}: ` : ""}
-                  <Highlighted text={previewText(m.kind, m.text, t)} query={query} />
+                  <Highlighted text={previewText(m.kind, m.text, t, null, isVideoNote(m))} query={query} />
                 </span>
               </div>
             </div>

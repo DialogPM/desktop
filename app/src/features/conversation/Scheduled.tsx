@@ -2,7 +2,8 @@
 // this device and sent by the core at their time while the app runs (at the next start when it
 // was closed then). The list is not synced to the other devices: the UI says so.
 
-import { Button, Group, Modal, Stack, Text, Textarea } from "@mantine/core";
+import { Button, Checkbox, Group, Modal, Stack, Text, Textarea } from "@mantine/core";
+import { IconBellOff } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "../../components/Icon";
@@ -16,10 +17,11 @@ import { attempt } from "../../store/actions";
 import { upsertMessage } from "../../store/app";
 
 /** Picks when a message goes: presets, or a date and time. */
-export function SendLaterDialog({ onPick, onClose, initial }: { onPick: (sendAt: number) => void; onClose: () => void; initial?: number }) {
+export function SendLaterDialog({ onPick, onClose, initial }: { onPick: (sendAt: number, silent: boolean) => void; onClose: () => void; initial?: number }) {
   const { t } = useTranslation();
   const locale = useLocale();
   const mobile = useIsMobile();
+  const [silent, setSilent] = useState(false);
   const [now] = useState(() => Date.now());
   const presets = sendLaterPresets(now);
   const [custom, setCustom] = useState(() => toLocalInput(initial ?? presets.inOneHour));
@@ -27,7 +29,7 @@ export function SendLaterDialog({ onPick, onClose, initial }: { onPick: (sendAt:
   const customOk = validSendAt(customAt, Date.now());
 
   const preset = (label: string, at: number) => (
-    <button type="button" className="row" onClick={() => onPick(at)}>
+    <button type="button" className="row" onClick={() => onPick(at, silent)}>
       <span className="row-icon" data-tone="soft">
         <Icon name="clock" size={20} />
       </span>
@@ -41,6 +43,8 @@ export function SendLaterDialog({ onPick, onClose, initial }: { onPick: (sendAt:
   return (
     <Modal opened onClose={onClose} title={t("scheduled.sendLater")} size="sm" fullScreen={mobile}>
       <Stack gap="xs">
+        {/* Only for a new one: a scheduled message keeps what it was given. */}
+        {initial === undefined && <Checkbox label={t("composer.sendSilent")} checked={silent} onChange={(e) => setSilent(e.currentTarget.checked)} />}
         {initial === undefined && (
           <div>
             {preset(t("scheduled.inOneHour"), presets.inOneHour)}
@@ -67,7 +71,7 @@ export function SendLaterDialog({ onPick, onClose, initial }: { onPick: (sendAt:
           <Button variant="default" onClick={onClose}>
             {t("common.cancel")}
           </Button>
-          <Button disabled={!customOk} onClick={() => customOk && onPick(customAt)}>
+          <Button disabled={!customOk} onClick={() => customOk && onPick(customAt, silent)}>
             {t("scheduled.schedule")}
           </Button>
         </Group>
@@ -176,6 +180,7 @@ function ScheduledList({ conv, onClose }: { conv: Conversation; onClose: () => v
               <div className="scheduled-when">
                 <Icon name="clock" size={15} />
                 {t("scheduled.sendsAt", { when: formatDateTime(s.send_at, locale) })}
+                {s.silent && <IconBellOff size={14} role="img" aria-label={t("composer.sendSilent")} />}
               </div>
               <div className="scheduled-text">{summary(s)}</div>
               {s.error && <div className="error-text">{t("scheduled.failed", { error: s.error })}</div>}

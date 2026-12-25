@@ -15,6 +15,7 @@ import { setApp, upsertContact } from "../../store/app";
 import { useSortedContacts } from "../../store/selectors";
 import { accountQueryKind } from "./accountLookup";
 import { AccountLookupRow } from "./AccountLookupRow";
+import { openInviteFriends } from "./InviteFriends";
 import { openMyQr } from "./MyQrModal";
 import { openNewConference } from "../conferences/Conferences";
 
@@ -144,6 +145,7 @@ export function NewChatPane() {
               </div>
             </Collapse>
             {action(<Icon name="scan" size={21} />, t("newChat.byQr"), t("newChat.byQrHint"), () => openMyQr("scan"))}
+            {action(<Icon name="share" size={21} />, t("inviteFriends.title"), t("inviteFriends.hint"), openInviteFriends)}
             {action(<IconAddressBook size={21} />, t("newChat.byPhone"), t("newChat.byPhoneHint"), () => openSettings("chats"), true)}
           </>
         )}

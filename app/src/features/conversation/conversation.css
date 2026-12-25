@@ -358,6 +358,36 @@ mark {
   color: #fff;
 }
 
+/* A video message alone (MessageBubble `noteOnly`): only its circle, on the chat's background.
+   The sender's name, "forwarded" and the quote above it get a background of their own. */
+.bubble[data-note="true"] {
+  --meta: var(--muted);
+  --reply-bg: var(--pane);
+  --reply-bar: var(--accent-text);
+  color: var(--ink);
+  padding: 0;
+}
+
+.bubble[data-note="true"] > .bubble-sender,
+.bubble[data-note="true"] > .bubble-forwarded {
+  width: max-content;
+  max-width: 100%;
+  margin-bottom: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--pane);
+}
+
+.bubble[data-note="true"] .reply-block {
+  max-width: 240px;
+}
+
+.bubble[data-note="true"] .bubble-meta {
+  background: rgba(0, 0, 0, 0.45);
+  box-shadow: none;
+  padding: 3px 8px;
+}
+
 .reply-block {
   display: flex;
   gap: 8px;

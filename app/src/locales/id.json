@@ -97,6 +97,7 @@
   "kinds": {
     "photo": "Foto",
     "video": "Video",
+    "videoNote": "Pesan video",
     "file": "Dokumen",
     "voice": "Pesan suara",
     "location": "Lokasi",
@@ -417,7 +418,9 @@
       "peek": "Intip",
       "banner": "Membaca tanpa laporan dibaca",
       "bannerHint": "Laporan dibaca tidak dikirim dan obrolan tetap belum dibaca di perangkat Anda yang lain sampai Anda menonaktifkannya atau membalas."
-    }
+    },
+    "markUnread": "Tandai belum dibaca",
+    "unread": "Belum dibaca"
   },
   "composer": {
     "placeholder": "Ketik pesan",
@@ -438,7 +441,12 @@
     "pastedImages": "Gambar yang akan dikirim",
     "openImage": "Gambar {{n}}: pratinjau dan edit",
     "editImage": "Pratinjau dan edit",
-    "removeImage": "Hapus gambar"
+    "removeImage": "Hapus gambar",
+    "sendSilent": "Kirim tanpa suara",
+    "compressVideo": "Kompres video",
+    "compressVideoHint": "Lebih kecil dan cepat dikirim, pada 720p. Matikan untuk mengirim yang asli.",
+    "compressing": "Mengompres…",
+    "sendOriginal": "Kirim yang asli"
   },
   "annotate": {
     "title": "Edit gambar",
@@ -521,6 +529,15 @@
     "slideToLock": "Geser ke atas untuk mengunci",
     "slideToCancel": "Geser ke kiri untuk membatalkan"
   },
+  "videoNote": {
+    "record": "Rekam pesan video",
+    "send": "Kirim pesan video",
+    "draft": "Pesan video terekam, belum dikirim",
+    "starting": "Menyalakan kamera…",
+    "review": "Hentikan dan tonton",
+    "cameraError": "Tidak dapat mengakses kamera atau mikrofon. Periksa izin dan coba lagi.",
+    "failed": "Pesan video tidak dapat direkam."
+  },
   "message": {
     "deleted": "Pesan ini telah dihapus",
     "deletedByYou": "Anda menghapus pesan ini",
@@ -561,7 +578,7 @@
     "sendRetrying": "Pesan belum dapat dikirim, mencoba lagi",
     "suspiciousLink": "Periksa tautan ini: alamatnya memakai karakter yang tidak biasa atau nama pengguna, dan mungkin meniru situs lain.",
     "dangerousTitle": "File yang berpotensi berbahaya",
-    "dangerousBody": "“{{name}}” adalah program, skrip, atau penginstal. Membukanya dapat membahayakan komputer Anda. Simpan hanya jika Anda memercayai pengirimnya dan memang menunggu file ini.",
+    "dangerousBody": "“{{name}}” adalah jenis file yang dapat berisi kode berbahaya, seperti program, skrip, penginstal, image disk, halaman web, atau dokumen dengan makro. Membukanya dapat membahayakan komputer Anda. Simpan hanya jika Anda memercayai pengirimnya dan memang menunggu file ini.",
     "dangerousConfirm": "Tetap simpan",
     "recipient": "Penerima",
     "accountGone": "Akun ini sudah tidak ada. Pesan tidak dapat dikirimkan.",
@@ -576,7 +593,8 @@
     "backfillBody": "File ini tidak bisa lagi diunduh dari server. Perangkat Anda yang lain yang masih memilikinya dapat mengirimnya lagi, terenkripsi end-to-end.",
     "backfillAsk": "Minta dari perangkat saya yang lain",
     "backfillRequested": "Perangkat Anda yang lain sudah ditanya…",
-    "backfillUnavailable": "Tidak ada perangkat Anda yang lain yang memiliki file ini."
+    "backfillUnavailable": "Tidak ada perangkat Anda yang lain yang memiliki file ini.",
+    "sentSilent": "Dikirim tanpa suara"
   },
   "lightbox": {
     "zoomIn": "Perbesar",
@@ -639,7 +657,9 @@
     "scanBack": "Kunci keamanan di kodenya cocok. Tunjukkan kode Anda sekarang agar Anda juga terverifikasi di ponselnya.",
     "showMyCode": "Tampilkan kode saya",
     "openChat": "Buka obrolan",
-    "scanBackHint": "Minta {{name}} memindai kode ini dengan ponselnya."
+    "scanBackHint": "Minta {{name}} memindai kode ini dengan ponselnya.",
+    "showCode": "Tampilkan kode QR",
+    "saveImage": "Simpan gambar"
   },
   "newChat": {
     "title": "Chat baru",
@@ -1108,6 +1128,10 @@
     "assistant": {
       "title": "Asisten AI",
       "hint": "Menjawab untuk Anda saat Anda sibuk"
+    },
+    "storage": {
+      "title": "Penyimpanan",
+      "hint": "Ruang terpakai dan pembersihan media"
     }
   },
   "link": {
@@ -1143,7 +1167,9 @@
     "locked": "{{appName}} terkunci",
     "title": "Kunci aplikasi",
     "unlock": "Buka kunci",
-    "wrongPassword": "Kata sandi salah."
+    "wrongPassword": "Kata sandi salah.",
+    "inCall": "Akhiri panggilan dulu, lalu kunci aplikasi.",
+    "now": "Kunci sekarang"
   },
   "notifications": {
     "hidden": "Pesan baru"
@@ -1318,6 +1344,17 @@
       "end_dropped": "Koneksi terputus",
       "end_failed": "Tidak dapat tersambung",
       "videoAdapt": "Kualitas video diturunkan"
+    },
+    "shareScreenSound": "Bagikan layar dengan suara",
+    "noScreenSound": "Layar dibagikan tanpa suara.",
+    "declineWith": {
+      "title": "Tolak dengan pesan",
+      "cantTalk": "Tidak bisa bicara sekarang",
+      "callBack": "Nanti saya telepon balik",
+      "meeting": "Sedang rapat",
+      "callLater": "Telepon saya nanti",
+      "own": "Pesan Anda sendiri",
+      "send": "Tolak dan kirim"
     }
   },
   "kt": {
@@ -1670,7 +1707,11 @@
       "nextPage": "Halaman berikutnya",
       "speakerView": "Tampilan pembicara",
       "gridView": "Tampilan kisi"
-    }
+    },
+    "volume": "Volume",
+    "muteForMe": "Bisukan untuk saya",
+    "unmuteForMe": "Bunyikan untuk saya",
+    "mutedForMe": "Dibisukan untuk saya"
   },
   "viewOnce": {
     "toggle": "Sekali lihat",
@@ -2723,5 +2764,76 @@
     "active": "Jawab otomatis aktif",
     "answered": "Dijawab otomatis",
     "addAgain": "Tambahkan lagi"
+  },
+  "tray": {
+    "open": "Buka {{appName}}",
+    "quit": "Keluar dari {{appName}}",
+    "background": "Tetap berjalan di latar belakang",
+    "backgroundHint": "Pesan dan panggilan tetap masuk saat jendela ditutup. Untuk keluar, gunakan ikon di bilah menu atau baki sistem.",
+    "stillRunning": "{{appName}} masih berjalan agar pesan dan panggilan tetap masuk. Buka atau keluar lewat ikon baki."
+  },
+  "shortcuts": {
+    "title": "Pintasan keyboard",
+    "hint": "Berpindah chat tanpa mouse",
+    "nextChat": "Chat berikutnya",
+    "prevChat": "Chat sebelumnya",
+    "chatByNumber": "Buka chat 1–9 dalam daftar",
+    "searchChats": "Cari chat dan pesan",
+    "close": "Tutup chat atau panel yang terbuka"
+  },
+  "inviteFriends": {
+    "copyText": "Salin undangan",
+    "title": "Undang teman",
+    "hint": "Bagikan tautan Anda atau tampilkan kode QR-nya",
+    "text": "Yuk ngobrol di {{appName}} — privat dan terenkripsi end-to-end. Tambahkan saya di sini: {{link}}",
+    "needName": "Tautan undangan dibuat dari nama pengguna Anda. Atur dulu nama pengguna."
+  },
+  "chatBackground": {
+    "title": "Latar belakang chat",
+    "forChat": "Latar belakang: {{name}}",
+    "hint": "Hanya di perangkat ini. Orang lain tidak melihatnya.",
+    "image": "Gambar Anda",
+    "badImage": "Gambar ini tidak dapat dibuka.",
+    "blur": "Buram",
+    "dim": "Pudar",
+    "useDefault": "Gunakan latar belakang default",
+    "reset": "Atur ulang",
+    "preset": {
+      "none": "Tidak ada",
+      "sand": "Pasir",
+      "sky": "Langit",
+      "mint": "Mint",
+      "rose": "Mawar",
+      "graphite": "Grafit",
+      "dusk": "Senja",
+      "dawn": "Fajar"
+    }
+  },
+  "storage": {
+    "total": "dipakai {{appName}} di perangkat ini",
+    "recordings": "Rekaman panggilan",
+    "other": "Lainnya",
+    "database": "Pesan dan basis data",
+    "allMedia": "Semua media",
+    "clearCache": "Bersihkan cache",
+    "clearCacheHint": "Menghapus media yang bisa diunduh lagi. Pesan Anda tetap ada.",
+    "clear": "Hapus",
+    "olderThan": "Hapus media yang lebih lama dari",
+    "age": {
+      "week": "1 minggu",
+      "month": "1 bulan",
+      "months3": "3 bulan",
+      "months6": "6 bulan"
+    },
+    "byChat": "Chat menurut ukuran",
+    "empty": "Tidak ada media di perangkat ini.",
+    "confirmTitle": "Hapus media",
+    "again": "Pesan dan pratinjau tetap ada. Media hanya bisa diunduh lagi selama masih ada di server: paling lama 30 hari setelah dikirim.",
+    "kept": "{{size}} tidak bisa diunduh lagi, jadi disimpan.",
+    "permanent": "Hapus juga file ini",
+    "permanentWarn": "Tidak ada salinannya di server. File akan dihapus permanen dari perangkat ini dan {{appName}} tidak dapat mengembalikannya.",
+    "deleteForGood": "Hapus permanen",
+    "nothing": "Tidak ada yang perlu dihapus di sini.",
+    "freed": "{{size}} dikosongkan"
   }
 }

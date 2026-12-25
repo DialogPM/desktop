@@ -101,6 +101,7 @@
   "kinds": {
     "photo": "Fotografie",
     "video": "Videoclip",
+    "videoNote": "Mesaj video",
     "file": "Document",
     "voice": "Mesaj vocal",
     "location": "Locație",
@@ -423,7 +424,9 @@
       "peek": "Aruncă o privire",
       "banner": "Citești fără confirmări",
       "bannerHint": "Nu se trimit confirmări de citire, iar conversația rămâne necitită pe celelalte dispozitive până dezactivezi această opțiune sau răspunzi."
-    }
+    },
+    "markUnread": "Marchează ca necitit",
+    "unread": "Necitit"
   },
   "composer": {
     "placeholder": "Scrie un mesaj",
@@ -444,7 +447,12 @@
     "pastedImages": "Imagini de trimis",
     "openImage": "Imaginea {{n}}: previzualizare și editare",
     "editImage": "Previzualizează și editează",
-    "removeImage": "Elimină imaginea"
+    "removeImage": "Elimină imaginea",
+    "sendSilent": "Trimite fără sunet",
+    "compressVideo": "Comprimă videoclipul",
+    "compressVideoHint": "Mai mic și mai rapid de trimis, la 720p. Dezactivează pentru a trimite originalul.",
+    "compressing": "Se comprimă…",
+    "sendOriginal": "Trimite originalul"
   },
   "annotate": {
     "title": "Editează imaginea",
@@ -527,6 +535,15 @@
     "slideToLock": "Glisează în sus pentru blocare",
     "slideToCancel": "Glisează la stânga pentru anulare"
   },
+  "videoNote": {
+    "record": "Înregistrează mesaj video",
+    "send": "Trimite mesajul video",
+    "draft": "Mesaj video înregistrat, încă netrimis",
+    "starting": "Se pornește camera…",
+    "review": "Oprește și vizionează",
+    "cameraError": "Nu s-a putut accesa camera sau microfonul. Verifică permisiunile și încearcă din nou.",
+    "failed": "Mesajul video nu a putut fi înregistrat."
+  },
   "message": {
     "deleted": "Acest mesaj a fost șters",
     "deletedByYou": "Ai șters acest mesaj",
@@ -575,7 +592,7 @@
     "sendRetrying": "Mesajul nu a putut fi trimis încă, se reîncearcă",
     "suspiciousLink": "Verifică acest link: adresa lui folosește caractere neobișnuite sau un nume de utilizator și poate imita alt site.",
     "dangerousTitle": "Fișier posibil periculos",
-    "dangerousBody": "„{{name}}” este un program, un script sau un program de instalare. Deschiderea lui îți poate afecta calculatorul. Salvează-l doar dacă ai încredere în expeditor și te așteptai la acest fișier.",
+    "dangerousBody": "„{{name}}” este un tip de fișier care poate conține cod dăunător, cum ar fi un program, un script, un program de instalare, o imagine de disc, o pagină web sau un document cu macrocomenzi. Deschiderea lui îți poate afecta calculatorul. Salvează-l doar dacă ai încredere în expeditor și te așteptai la acest fișier.",
     "dangerousConfirm": "Salvează oricum",
     "recipient": "Destinatarul",
     "accountGone": "Acest cont nu mai există. Mesajul nu poate fi livrat.",
@@ -590,7 +607,8 @@
     "backfillBody": "Fișierul nu mai poate fi descărcat de pe server. Unul dintre celelalte dispozitive ale tale care îl mai are îl poate trimite din nou, criptat end-to-end.",
     "backfillAsk": "Cere de la celelalte dispozitive",
     "backfillRequested": "Am întrebat celelalte dispozitive…",
-    "backfillUnavailable": "Niciunul dintre celelalte dispozitive nu are acest fișier."
+    "backfillUnavailable": "Niciunul dintre celelalte dispozitive nu are acest fișier.",
+    "sentSilent": "Trimis fără sunet"
   },
   "lightbox": {
     "zoomIn": "Mărește",
@@ -653,7 +671,9 @@
     "scanBack": "Cheia de securitate din codul lor se potrivește. Arată-le acum codul tău, ca să fii verificat și pe telefonul lor.",
     "showMyCode": "Arată codul meu",
     "openChat": "Deschide conversația",
-    "scanBackHint": "Roagă-l pe {{name}} să scaneze acest cod cu telefonul."
+    "scanBackHint": "Roagă-l pe {{name}} să scaneze acest cod cu telefonul.",
+    "showCode": "Arată codul QR",
+    "saveImage": "Salvează imaginea"
   },
   "newChat": {
     "title": "Conversație nouă",
@@ -1138,6 +1158,10 @@
     "assistant": {
       "title": "Asistenți AI",
       "hint": "Răspund în locul tău cât ești ocupat"
+    },
+    "storage": {
+      "title": "Stocare",
+      "hint": "Spațiul folosit și ștergerea fișierelor media"
     }
   },
   "link": {
@@ -1173,7 +1197,9 @@
     "locked": "{{appName}} e blocat",
     "title": "Blocare aplicație",
     "unlock": "Deblochează",
-    "wrongPassword": "Parolă greșită."
+    "wrongPassword": "Parolă greșită.",
+    "inCall": "Încheie mai întâi apelul, apoi blochează aplicația.",
+    "now": "Blochează acum"
   },
   "notifications": {
     "hidden": "Mesaj nou"
@@ -1348,6 +1374,17 @@
       "end_dropped": "Conexiune pierdută",
       "end_failed": "Nu s-a putut conecta",
       "videoAdapt": "Calitate video redusă"
+    },
+    "shareScreenSound": "Partajează ecranul cu sunet",
+    "noScreenSound": "Ecranul este partajat fără sunet.",
+    "declineWith": {
+      "title": "Respinge cu un mesaj",
+      "cantTalk": "Nu pot vorbi acum",
+      "callBack": "Te sun eu înapoi",
+      "meeting": "Sunt într-o ședință",
+      "callLater": "Sună-mă mai târziu",
+      "own": "Mesajul tău",
+      "send": "Respinge și trimite"
     }
   },
   "kt": {
@@ -1704,7 +1741,11 @@
       "nextPage": "Pagina următoare",
       "speakerView": "Vorbitorul",
       "gridView": "Grilă"
-    }
+    },
+    "volume": "Volum",
+    "muteForMe": "Oprește sunetul pentru mine",
+    "unmuteForMe": "Repornește sunetul pentru mine",
+    "mutedForMe": "Fără sunet pentru mine"
   },
   "viewOnce": {
     "toggle": "Vizualizare unică",
@@ -2781,5 +2822,76 @@
     "active": "Răspunsul automat este activat",
     "answered": "Răspuns automat",
     "addAgain": "Adaugă din nou"
+  },
+  "tray": {
+    "open": "Deschide {{appName}}",
+    "quit": "Închide {{appName}}",
+    "background": "Rulează în fundal",
+    "backgroundHint": "Mesajele și apelurile sosesc și cu fereastra închisă. Ca să închizi aplicația, folosește pictograma din bara de meniu sau din zona de notificări.",
+    "stillRunning": "{{appName}} rulează în continuare, așa că mesajele și apelurile sosesc. O deschizi sau o închizi din pictograma din zona de notificări."
+  },
+  "shortcuts": {
+    "title": "Scurtături de tastatură",
+    "hint": "Treci de la un chat la altul fără mouse",
+    "nextChat": "Chatul următor",
+    "prevChat": "Chatul anterior",
+    "chatByNumber": "Mergi la chatul 1–9 din listă",
+    "searchChats": "Caută în chaturi și mesaje",
+    "close": "Închide chatul sau panoul deschis"
+  },
+  "inviteFriends": {
+    "copyText": "Copiază invitația",
+    "title": "Invită prieteni",
+    "hint": "Trimite linkul tău sau arată-i codul QR",
+    "text": "Hai să vorbim pe {{appName}} — e privat și criptat de la un capăt la altul. Adaugă-mă aici: {{link}}",
+    "needName": "Linkul de invitație se face din numele tău de utilizator. Setează-l mai întâi."
+  },
+  "chatBackground": {
+    "title": "Fundalul chatului",
+    "forChat": "Fundal: {{name}}",
+    "hint": "Doar pe acest dispozitiv. Ceilalți nu îl văd.",
+    "image": "Imaginea ta",
+    "badImage": "Imaginea nu a putut fi deschisă.",
+    "blur": "Neclaritate",
+    "dim": "Estompare",
+    "useDefault": "Folosește fundalul implicit",
+    "reset": "Resetează",
+    "preset": {
+      "none": "Fără",
+      "sand": "Nisip",
+      "sky": "Cer",
+      "mint": "Mentă",
+      "rose": "Roz",
+      "graphite": "Grafit",
+      "dusk": "Amurg",
+      "dawn": "Zori"
+    }
+  },
+  "storage": {
+    "total": "folosiți de {{appName}} pe acest dispozitiv",
+    "recordings": "Înregistrări de apeluri",
+    "other": "Altele",
+    "database": "Mesaje și baza de date",
+    "allMedia": "Toate fișierele media",
+    "clearCache": "Golește memoria cache",
+    "clearCacheHint": "Șterge fișierele media care pot fi descărcate din nou. Mesajele rămân.",
+    "clear": "Șterge",
+    "olderThan": "Șterge fișierele media mai vechi de",
+    "age": {
+      "week": "1 săptămână",
+      "month": "1 lună",
+      "months3": "3 luni",
+      "months6": "6 luni"
+    },
+    "byChat": "Chaturi după mărime",
+    "empty": "Nu există fișiere media pe acest dispozitiv.",
+    "confirmTitle": "Șterge fișierele media",
+    "again": "Mesajele și previzualizările rămân. Fișierele pot fi descărcate din nou doar cât timp serverul le mai are: cel mult 30 de zile de la trimitere.",
+    "kept": "{{size}} nu mai pot fi descărcați din nou, așa că se păstrează.",
+    "permanent": "Șterge și aceste fișiere",
+    "permanentWarn": "Pe server nu există nicio copie a lor. Vor fi șterse definitiv de pe acest dispozitiv, iar {{appName}} nu le mai poate aduce înapoi.",
+    "deleteForGood": "Șterge definitiv",
+    "nothing": "Nu e nimic de șters aici.",
+    "freed": "S-au eliberat {{size}}"
   }
 }

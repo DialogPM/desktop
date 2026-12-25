@@ -10,6 +10,7 @@ import { useLocale } from "../../lib/hooks";
 import type { Message } from "../../lib/types";
 import { loadOlder } from "../../store/actions";
 import { getApp, setApp, useApp } from "../../store/app";
+import { BackgroundPicture } from "./ChatBackground";
 import { MessageRow } from "./MessageBubble";
 import { AgentWorkingRow } from "../agent/AgentWorkingRow";
 import { useWorkingStatus } from "../agent/useWorkingStatus";
@@ -194,6 +195,7 @@ export function MessageList({ conversationId, group }: { conversationId: string;
 
   return (
     <div className="message-list">
+      <BackgroundPicture conversationId={conversationId} />
       <Virtuoso
         ref={virtuoso}
         style={{ height: "100%" }}

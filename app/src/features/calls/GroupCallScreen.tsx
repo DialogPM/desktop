@@ -9,16 +9,18 @@
 
 import { Menu } from "@mantine/core";
 import { modals } from "@mantine/modals";
+import { IconVolume, IconVolumeOff } from "@tabler/icons-react";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "../../components/Icon";
+import { RangeRow } from "../../components/RangeRow";
 import { UserAvatar } from "../../components/UserAvatar";
 import { pageCount, pageOf, visibleTiles } from "../../lib/callPaging";
 import { megabytesPerMinute, recordingSupport } from "../../lib/callRecorder";
 import { useCallSettings } from "../../lib/callSettings";
 import { formatDuration } from "../../lib/format";
 import { useApp } from "../../store/app";
-import { screenShareSupported, useCall } from "../../store/calls";
+import { useCall } from "../../store/calls";
 import {
   askGroupMute,
   declineGroupCall,
@@ -30,6 +32,7 @@ import {
   refreshGroupCall,
   removeFromGroupCall,
   sendGroupReaction,
+  setPeerVolume,
   setGroupLayout,
   setGroupVisibleTiles,
   setGroupVoiceEffect,
@@ -56,6 +59,7 @@ import { useElapsed } from "./callStatus";
 import { DeviceButton, SwitchCameraButton } from "./DeviceButton";
 import { LobbyRequests } from "./LobbyRequests";
 import { openPreJoin } from "./PreJoin";
+import { ScreenShareButton } from "./ScreenShareButton";
 import { VoiceFxButton } from "./VoiceFxButton";
 import { FloatingReactions, ReactionButton } from "./CallReactions";
 
@@ -134,6 +138,7 @@ function RecordButton({ call }: { call: GroupCallUi }) {
 function TileMenu({ call, tileKey, peer }: { call: GroupCallUi; tileKey: string; peer?: GroupPeer }) {
   const { t } = useTranslation();
   const pinned = call.pinned === tileKey;
+  const volume = (peer && call.volumes[peer.accountId]) ?? { level: 1, muted: false };
   const remove = () => {
     if (!peer) return;
     modals.openConfirmModal({
@@ -160,6 +165,28 @@ function TileMenu({ call, tileKey, peer }: { call: GroupCallUi; tileKey: string;
           <Menu.Item leftSection={<Icon name="micoff" size={16} />} onClick={() => askGroupMute(peer.key)} data-testid="ask-mute">
             {t("groupCall.askMute")}
           </Menu.Item>
+        )}
+        {peer && (
+          <>
+            <Menu.Divider />
+            <div className="gcall-volume" data-testid="peer-volume">
+              <RangeRow
+                label={t("groupCall.volume")}
+                value={volume.muted ? 0 : Math.round(volume.level * 100)}
+                max={100}
+                step={5}
+                text={`${volume.muted ? 0 : Math.round(volume.level * 100)}%`}
+                onChange={(v) => setPeerVolume(peer.accountId, { level: v / 100, muted: false })}
+              />
+            </div>
+            <Menu.Item
+              leftSection={volume.muted ? <IconVolume size={16} /> : <IconVolumeOff size={16} />}
+              onClick={() => setPeerVolume(peer.accountId, { muted: !volume.muted })}
+              data-testid="mute-for-me"
+            >
+              {t(volume.muted ? "groupCall.unmuteForMe" : "groupCall.muteForMe")}
+            </Menu.Item>
+          </>
         )}
         {peer && call.canRemove && (
           <Menu.Item color="red" leftSection={<Icon name="logout" size={16} />} onClick={remove} data-testid="remove-from-call">
@@ -193,6 +220,7 @@ function Tile({ call, peer, recording, strip }: { call: GroupCallUi; peer: Group
         {recording && <span className="gcall-rec-dot" title={t("recording.tile")} aria-label={t("recording.tile")} />}
         {screen && <Icon name="screen" size={13} />}
         <span>{screen ? t("call.peerScreen", { name: peer.name }) : peer.name}</span>
+        {call.volumes[peer.accountId]?.muted && <IconVolumeOff size={14} role="img" aria-label={t("groupCall.mutedForMe")} />}
         {peer.outdated ? (
           <span className="gcall-tile-state" data-testid="tile-outdated">
             {t("groupCall.large.outdated")}
@@ -483,21 +511,12 @@ export function GroupCallScreen() {
           onSpeaker={(id) => void switchGroupSpeaker(id)}
           disabled={!call.localStream}
         />
-        {screenShareSupported() && (
-          <button
-            type="button"
-            className="call-btn"
-            data-tone="soft"
-            data-on={call.screenOn}
-            onClick={() => void (call.screenOn ? stopGroupScreenShare() : startGroupScreenShare())}
-            disabled={call.phase !== "active"}
-            aria-pressed={call.screenOn}
-            aria-label={call.screenOn ? t("call.stopSharing") : t("call.shareScreen")}
-          >
-            <Icon name="screen" size={24} />
-            <span>{call.screenOn ? t("call.stopSharing") : t("call.shareScreen")}</span>
-          </button>
-        )}
+        <ScreenShareButton
+          on={call.screenOn}
+          disabled={call.phase !== "active"}
+          start={(sound) => void startGroupScreenShare(sound)}
+          stop={() => void stopGroupScreenShare()}
+        />
         <button
           type="button"
           className="call-btn"

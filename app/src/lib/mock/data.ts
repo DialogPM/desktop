@@ -19,6 +19,8 @@ import type {
   SystemEvent,
 } from "../types";
 import { avatarPic, groupPic, photo, rng, textFile, thumb, voiceWav, waveform } from "./media";
+import { isVideoNote } from "../messageText";
+import { SAMPLE_VIDEO, SAMPLE_VIDEO_POSTER } from "./sampleVideo";
 
 export const DEFAULT_SERVER = "https://chat.example.org";
 export const ME_ID = "acc-me";
@@ -78,9 +80,9 @@ function contact(
   return c;
 }
 
-/** "1234 5678 9012 3456", like the core's number label for contacts without a name. */
+/** "1234 5678 9012 3456" with no-break spaces, like the core's number label for contacts without a name. */
 export function formatNumber(n: string): string {
-  return n.replace(/(\d{4})(?=\d)/g, "$1 ");
+  return n.replace(/(\d{4})(?=\d)/g, "$1\u00a0");
 }
 
 export function preview(m: Message): Conversation["last_message"] {
@@ -103,6 +105,7 @@ export function preview(m: Message): Conversation["last_message"] {
     view_once: !!m.view_once,
     assistant: m.assistant ?? null,
     ...(m.poll && !m.deleted ? { poll: true } : {}),
+    ...(isVideoNote(m) ? { note: true } : {}),
     prompt: m.prompt ? (m.prompt.state === "open" && m.prompt.expires_at != null && m.prompt.expires_at <= Date.now() ? "expired" : m.prompt.state) : null,
   };
 }
@@ -298,6 +301,20 @@ export function buildDb(): MockDb {
       progress: null,
     };
   };
+  const video = (name: string, done: boolean, poster: boolean): Attachment => ({
+    id: newId("att"),
+    mime: "video/mp4",
+    file_name: name,
+    size: 6_400_000,
+    width: poster ? 480 : null,
+    height: poster ? 270 : null,
+    duration_ms: poster ? 4000 : null,
+    waveform: null,
+    thumbnail: poster ? SAMPLE_VIDEO_POSTER : null,
+    local_path: done ? SAMPLE_VIDEO : null,
+    download_state: done ? "done" : "pending",
+    progress: null,
+  });
   const file = (name: string, mime: string, size: number, done: boolean): Attachment => ({
     id: newId("att"),
     mime,
@@ -340,6 +357,7 @@ export function buildDb(): MockDb {
     kind: m.kind,
     text: m.text ?? (m.kind === "location" ? (m.location?.name ?? null) : null),
     thumbnail: m.attachments[0]?.thumbnail ?? null,
+    note: isVideoNote(m),
   });
   const push = (conv: Conversation, p: MsgInput): Message => {
     const outgoing = p.from === "me";
@@ -424,6 +442,16 @@ export function buildDb(): MockDb {
   push(cMaria, { from: "me", at: t + 5 * MIN, text: "I'll leave around 7 so we avoid traffic", edited: true, reactions: [["👍", maria], ["👍", "me"]] });
   push(cMaria, { from: "me", at: t + 6 * MIN, kind: "voice", attachments: [voice(9, 4_000)], status: "read" });
   push(cMaria, { from: maria, at: t + 20 * MIN, text: "Forwarding this from the hiking group", forwarded: true, attachments: [image()] });
+  // Videos: not downloaded yet; on this device; on this device from before they had a frame.
+  push(cMaria, { from: maria, at: t + 20.5 * MIN, kind: "video", attachments: [video("VID_2401.mp4", false, true)] });
+  push(cMaria, { from: "me", at: t + 21 * MIN, kind: "video", attachments: [video("VID_2402.mp4", true, true)] });
+  push(cMaria, { from: maria, at: t + 21.5 * MIN, kind: "video", attachments: [video("VID_2399.mp4", true, false)] });
+  // Video messages: not downloaded yet; on this device; without a frame, quoted by an answer.
+  const note = (done: boolean, poster: boolean): Attachment => ({ ...video("video-note.mp4", done, poster), size: 1_900_000, duration_ms: 4000, note: true });
+  push(cMaria, { from: maria, at: t + 21.6 * MIN, kind: "video", attachments: [note(false, true)] });
+  push(cMaria, { from: "me", at: t + 21.7 * MIN, kind: "video", attachments: [note(true, true)], status: "read" });
+  const bare = push(cMaria, { from: maria, at: t + 21.8 * MIN, kind: "video", attachments: [note(false, false)], reactions: [["❤️", "me"]] });
+  push(cMaria, { from: "me", at: t + 21.9 * MIN, text: "You look frozen 😄", reply: bare });
   // View-once photo: no thumbnail or path until opened (see mock openViewOnce).
   const viewOnce = push(cMaria, {
     from: maria,

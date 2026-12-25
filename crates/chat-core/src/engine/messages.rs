@@ -86,6 +86,8 @@ pub struct MessageRow {
     pub deleted_by: Option<String>,
     /// View-once only: seconds it stays visible once opened (0: until closed).
     pub visible_for: i64,
+    /// Sent without sound.
+    pub silent: bool,
 }
 
 impl MessageRow {
@@ -98,7 +100,7 @@ impl MessageRow {
 
 pub const MESSAGE_COLUMNS: &str = "id, conversation_id, sender_account_id, outgoing, kind, body, attachments_json, \
     location_json, reply_to_id, forwarded, status, sent_at, received_at, edited_at, deleted, expires_in, expires_at, system_json, contacts_json, mentions_json, view_once, status_reason, \
-    assistant, wants_human, assistant_meta, session_id, deleted_by, visible_for";
+    assistant, wants_human, assistant_meta, session_id, deleted_by, visible_for, silent";
 
 pub fn message_from_row(r: &Row) -> rusqlite::Result<MessageRow> {
     let atts: String = r.get(6)?;
@@ -136,6 +138,7 @@ pub fn message_from_row(r: &Row) -> rusqlite::Result<MessageRow> {
         session_id: r.get(25)?,
         deleted_by: r.get(26)?,
         visible_for: r.get(27)?,
+        silent: r.get(28)?,
     })
 }
 
@@ -281,6 +284,7 @@ impl Inner {
             // A view-once message is never quoted with its content (engine/view_once.rs).
             text: if q.deleted || q.view_once != 0 { None } else { q.body.clone() },
             thumbnail: if q.deleted || q.view_once != 0 { None } else { q.attachments.first().and_then(|a| a.thumbnail.clone()) },
+            note: !q.deleted && q.attachments.first().is_some_and(|a| a.note),
             group_id,
             group_name,
         };
@@ -313,6 +317,7 @@ impl Inner {
                         kind: "text".into(),
                         text: Some(text),
                         thumbnail: None,
+                        note: false,
                         group_id: Some(v.group_id),
                         group_name: None,
                     }),
@@ -399,6 +404,7 @@ impl Inner {
             starred: marks.starred_until.is_some(),
             view_once: super::view_once::state_label(row.view_once),
             visible_for: (view_once && row.visible_for > 0).then_some(row.visible_for),
+            silent: row.silent,
             buttons: if row.outgoing || row.deleted { Vec::new() } else { self.bot_buttons(&row.id) },
             assistant: row.assistant.clone(),
             wants_human: row.wants_human,
@@ -414,6 +420,13 @@ impl Inner {
                 .map(|a| if *a == me { "You".into() } else { self.member_name(&row.conversation_id, a) }),
             sender_label: if row.kind == "system" { None } else { self.sender_label(&row.conversation_id, &row.sender_account_id) },
         })
+    }
+
+    /// Notes that a message just stored was sent without sound (before it is queued to be sent,
+    /// or shown).
+    pub(super) fn mark_silent(&self, id: &str) -> Result<()> {
+        self.db.borrow().conn.execute("UPDATE messages SET silent = 1 WHERE id = ?1", [id])?;
+        Ok(())
     }
 
     pub fn get_message(&self, id: &str) -> Result<Message> {
@@ -864,7 +877,7 @@ impl Inner {
         let (text, mentions, contacts, visible_for) = self.check_send_request(&conv, &req, &kinds)?;
         // Replying to a message request accepts it.
         self.accept_on_send(&conv.id)?;
-        let attachments = match prepared {
+        let mut attachments = match prepared {
             Some(p) => p,
             None => {
                 let mut attachments = Vec::new();
@@ -874,6 +887,7 @@ impl Inner {
                 attachments
             }
         };
+        super::attachments::limit_thumbnails(&mut attachments, req.view_once);
         let mut private_quote = None;
         if let Some(r) = &req.reply_to {
             let Some(quoted) = self.message_row(r)? else {
@@ -929,6 +943,9 @@ impl Inner {
         if req.view_once {
             self.mark_view_once(&id, visible_for)?;
         }
+        if req.silent {
+            self.mark_silent(&id)?;
+        }
         self.db.borrow().conn.execute("UPDATE conversations SET draft = NULL WHERE id = ?1", [&conv.id])?;
         self.enqueue(&Job::Message { message_id: id.clone() })?;
         self.emit_conversation(&conv.id);
@@ -982,6 +999,7 @@ impl Inner {
                 prompt: self.prompt_of(&row.id),
                 poll: self.poll_of(&row.id),
                 session: self.session_ref_of(&row),
+                silent: row.silent,
                 sent_at: row.sent_at,
                 ..Default::default()
             },
@@ -1109,6 +1127,11 @@ impl Inner {
     }
 
     pub fn forward_messages(&self, ids: &[String], conv_ids: &[String]) -> Result<()> {
+        self.forward_messages_as(ids, conv_ids, false)
+    }
+
+    /// [`Self::forward_messages`]; `silent`: without sound for the recipients.
+    pub fn forward_messages_as(&self, ids: &[String], conv_ids: &[String], silent: bool) -> Result<()> {
         let me = self.me()?;
         let device = self.session()?.account.device_id;
         let mut rows = Vec::new();
@@ -1177,6 +1200,9 @@ impl Inner {
                 if let Some(poll) = self.poll_of(&r.id) {
                     self.store_poll(&id, &conv.id, &poll)?;
                 }
+                if silent {
+                    self.mark_silent(&id)?;
+                }
                 self.enqueue(&Job::Message { message_id: id.clone() })?;
                 self.emit_message(&id, false);
             }
@@ -1188,7 +1214,12 @@ impl Inner {
         Ok(())
     }
 
+    /// The chat was opened, or marked read from the list. Also takes back "marked as unread"
+    /// (engine/mark_unread.rs), which is private and goes whatever is read here.
     pub fn mark_read(&self, conv_id: &str) -> Result<()> {
+        if self.clear_unread_mark(conv_id)? {
+            self.emit_conversation(conv_id);
+        }
         // Reading without receipts (engine/chat_alerts.rs): nothing is marked read and no
         // receipt goes out. The disappearing timers of what is on screen start all the same:
         // they are kept on this device, and without them a disappearing message could be read

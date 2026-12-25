@@ -97,6 +97,7 @@
   "kinds": {
     "photo": "사진",
     "video": "동영상",
+    "videoNote": "영상 메시지",
     "file": "문서",
     "voice": "음성 메시지",
     "location": "위치",
@@ -417,7 +418,9 @@
       "peek": "미리 보기",
       "banner": "읽음 표시 없이 읽는 중",
       "bannerHint": "읽음 표시가 전송되지 않으며, 이 기능을 끄거나 답장하기 전까지 다른 기기에서도 대화가 읽지 않음으로 유지됩니다."
-    }
+    },
+    "markUnread": "읽지 않음으로 표시",
+    "unread": "읽지 않음"
   },
   "composer": {
     "placeholder": "메시지 입력",
@@ -438,7 +441,12 @@
     "pastedImages": "보낼 이미지",
     "openImage": "이미지 {{n}}: 미리보기 및 편집",
     "editImage": "미리보기 및 편집",
-    "removeImage": "이미지 삭제"
+    "removeImage": "이미지 삭제",
+    "sendSilent": "소리 없이 보내기",
+    "compressVideo": "동영상 압축",
+    "compressVideoHint": "720p로 더 작고 빠르게 보냅니다. 원본을 보내려면 끄세요.",
+    "compressing": "압축 중…",
+    "sendOriginal": "원본 보내기"
   },
   "annotate": {
     "title": "이미지 편집",
@@ -521,6 +529,15 @@
     "slideToLock": "위로 밀어서 고정",
     "slideToCancel": "왼쪽으로 밀어서 취소"
   },
+  "videoNote": {
+    "record": "영상 메시지 녹화",
+    "send": "영상 메시지 보내기",
+    "draft": "녹화된 영상 메시지, 아직 보내지 않음",
+    "starting": "카메라를 켜는 중…",
+    "review": "중지하고 보기",
+    "cameraError": "카메라 또는 마이크에 접근할 수 없습니다. 권한을 확인하고 다시 시도해 주세요.",
+    "failed": "영상 메시지를 녹화할 수 없습니다."
+  },
   "message": {
     "deleted": "삭제된 메시지입니다",
     "deletedByYou": "이 메시지를 삭제했습니다",
@@ -561,7 +578,7 @@
     "sendRetrying": "메시지를 아직 보내지 못했습니다. 다시 시도하는 중입니다",
     "suspiciousLink": "이 링크를 확인하세요. 주소에 특이한 문자나 사용자 이름이 포함되어 있어 다른 사이트를 사칭한 것일 수 있습니다.",
     "dangerousTitle": "위험할 수 있는 파일",
-    "dangerousBody": "“{{name}}” 파일은 프로그램, 스크립트 또는 설치 프로그램입니다. 열면 컴퓨터에 해를 끼칠 수 있습니다. 보낸 사람을 신뢰하고 이 파일을 받을 예정이었던 경우에만 저장하세요.",
+    "dangerousBody": "“{{name}}” 파일은 프로그램, 스크립트, 설치 프로그램, 디스크 이미지, 웹페이지, 매크로가 포함된 문서처럼 유해한 코드가 들어 있을 수 있는 유형입니다. 열면 컴퓨터에 해를 끼칠 수 있습니다. 보낸 사람을 신뢰하고 이 파일을 받을 예정이었던 경우에만 저장하세요.",
     "dangerousConfirm": "그래도 저장",
     "recipient": "받는 사람",
     "accountGone": "이 계정은 더 이상 존재하지 않습니다. 메시지를 전달할 수 없습니다.",
@@ -576,7 +593,8 @@
     "backfillBody": "이 파일은 더 이상 서버에서 다운로드할 수 없습니다. 아직 파일이 있는 내 다른 기기가 종단 간 암호화로 다시 보낼 수 있습니다.",
     "backfillAsk": "내 다른 기기에 요청",
     "backfillRequested": "다른 기기에 요청했습니다…",
-    "backfillUnavailable": "다른 기기 중 이 파일을 가진 기기가 없습니다."
+    "backfillUnavailable": "다른 기기 중 이 파일을 가진 기기가 없습니다.",
+    "sentSilent": "소리 없이 보냄"
   },
   "lightbox": {
     "zoomIn": "확대",
@@ -639,7 +657,9 @@
     "scanBack": "상대 코드의 보안 키가 일치합니다. 이제 내 코드를 보여 주어 상대 휴대폰에서도 인증되도록 하세요.",
     "showMyCode": "내 코드 보기",
     "openChat": "채팅 열기",
-    "scanBackHint": "{{name}} 님에게 휴대폰으로 이 코드를 스캔해 달라고 하세요."
+    "scanBackHint": "{{name}} 님에게 휴대폰으로 이 코드를 스캔해 달라고 하세요.",
+    "showCode": "QR 코드 표시",
+    "saveImage": "이미지 저장"
   },
   "newChat": {
     "title": "새 대화",
@@ -1108,6 +1128,10 @@
     "assistant": {
       "title": "AI 어시스턴트",
       "hint": "바쁠 때 대신 답장합니다"
+    },
+    "storage": {
+      "title": "저장 공간",
+      "hint": "사용 공간 및 미디어 삭제"
     }
   },
   "link": {
@@ -1143,7 +1167,9 @@
     "locked": "{{appName}} 잠김",
     "title": "앱 잠금",
     "unlock": "잠금 해제",
-    "wrongPassword": "비밀번호가 올바르지 않습니다."
+    "wrongPassword": "비밀번호가 올바르지 않습니다.",
+    "inCall": "먼저 통화를 종료한 다음 앱을 잠그세요.",
+    "now": "지금 잠그기"
   },
   "notifications": {
     "hidden": "새 메시지"
@@ -1318,6 +1344,17 @@
       "end_dropped": "연결 끊김",
       "end_failed": "연결할 수 없음",
       "videoAdapt": "영상 화질 낮춤"
+    },
+    "shareScreenSound": "소리와 함께 화면 공유",
+    "noScreenSound": "화면이 소리 없이 공유됩니다.",
+    "declineWith": {
+      "title": "메시지로 거절",
+      "cantTalk": "지금은 통화할 수 없어요",
+      "callBack": "제가 다시 전화할게요",
+      "meeting": "회의 중이에요",
+      "callLater": "나중에 전화해 주세요",
+      "own": "직접 입력",
+      "send": "거절하고 보내기"
     }
   },
   "kt": {
@@ -1670,7 +1707,11 @@
       "nextPage": "다음 페이지",
       "speakerView": "발표자 보기",
       "gridView": "그리드 보기"
-    }
+    },
+    "volume": "음량",
+    "muteForMe": "나에게만 음소거",
+    "unmuteForMe": "나에게만 음소거 해제",
+    "mutedForMe": "나에게만 음소거됨"
   },
   "viewOnce": {
     "toggle": "한 번 보기",
@@ -2723,5 +2764,76 @@
     "active": "자동 응답이 켜져 있음",
     "answered": "자동으로 응답함",
     "addAgain": "다시 추가"
+  },
+  "tray": {
+    "open": "{{appName}} 열기",
+    "quit": "{{appName}} 종료",
+    "background": "백그라운드에서 계속 실행",
+    "backgroundHint": "창을 닫아도 메시지와 통화를 받을 수 있습니다. 종료하려면 메뉴 막대나 시스템 트레이의 아이콘을 사용하세요.",
+    "stillRunning": "{{appName}}이(가) 계속 실행 중이라 메시지와 통화를 받을 수 있습니다. 트레이 아이콘에서 열거나 종료하세요."
+  },
+  "shortcuts": {
+    "title": "키보드 단축키",
+    "hint": "마우스 없이 채팅 사이를 이동",
+    "nextChat": "다음 채팅",
+    "prevChat": "이전 채팅",
+    "chatByNumber": "목록의 1–9번째 채팅으로 이동",
+    "searchChats": "채팅 및 메시지 검색",
+    "close": "열린 채팅이나 패널 닫기"
+  },
+  "inviteFriends": {
+    "copyText": "초대 문구 복사",
+    "title": "친구 초대",
+    "hint": "링크를 공유하거나 QR 코드를 보여 주세요",
+    "text": "{{appName}}에서 대화해요 — 비공개이고 종단간 암호화됩니다. 여기에서 저를 추가하세요: {{link}}",
+    "needName": "초대 링크는 사용자 이름으로 만들어집니다. 먼저 사용자 이름을 설정하세요."
+  },
+  "chatBackground": {
+    "title": "채팅 배경",
+    "forChat": "배경: {{name}}",
+    "hint": "이 기기에만 적용되며 다른 사람에게는 보이지 않습니다.",
+    "image": "내 이미지",
+    "badImage": "이 이미지를 열 수 없습니다.",
+    "blur": "흐림",
+    "dim": "옅게",
+    "useDefault": "기본 배경 사용",
+    "reset": "재설정",
+    "preset": {
+      "none": "없음",
+      "sand": "모래",
+      "sky": "하늘",
+      "mint": "민트",
+      "rose": "장미",
+      "graphite": "흑연",
+      "dusk": "황혼",
+      "dawn": "새벽"
+    }
+  },
+  "storage": {
+    "total": "이 기기에서 {{appName}} 사용 중",
+    "recordings": "통화 녹음",
+    "other": "기타",
+    "database": "메시지 및 데이터베이스",
+    "allMedia": "모든 미디어",
+    "clearCache": "캐시 비우기",
+    "clearCacheHint": "다시 다운로드할 수 있는 미디어를 삭제합니다. 메시지는 유지됩니다.",
+    "clear": "삭제",
+    "olderThan": "다음보다 오래된 미디어 삭제",
+    "age": {
+      "week": "1주",
+      "month": "1개월",
+      "months3": "3개월",
+      "months6": "6개월"
+    },
+    "byChat": "크기순 채팅",
+    "empty": "이 기기에 미디어가 없습니다.",
+    "confirmTitle": "미디어 삭제",
+    "again": "메시지와 미리보기는 유지됩니다. 미디어는 서버에 남아 있는 동안에만 다시 다운로드할 수 있습니다(보낸 후 최대 30일).",
+    "kept": "{{size}}은(는) 다시 다운로드할 수 없어 보관됩니다.",
+    "permanent": "이 파일도 삭제",
+    "permanentWarn": "서버에 사본이 없습니다. 이 기기에서 영구적으로 삭제되며 {{appName}}에서 복구할 수 없습니다.",
+    "deleteForGood": "영구 삭제",
+    "nothing": "삭제할 항목이 없습니다.",
+    "freed": "{{size}} 확보됨"
   }
 }

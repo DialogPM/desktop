@@ -97,6 +97,7 @@
   "kinds": {
     "photo": "Foto",
     "video": "Video",
+    "videoNote": "Mesej video",
     "file": "Dokumen",
     "voice": "Mesej suara",
     "location": "Lokasi",
@@ -417,7 +418,9 @@
       "peek": "Intai",
       "banner": "Membaca tanpa resit baca",
       "bannerHint": "Tiada resit baca dihantar dan sembang kekal belum dibaca pada peranti anda yang lain sehingga anda mematikannya atau membalas."
-    }
+    },
+    "markUnread": "Tandai belum dibaca",
+    "unread": "Belum dibaca"
   },
   "composer": {
     "placeholder": "Taip mesej",
@@ -438,7 +441,12 @@
     "pastedImages": "Imej untuk dihantar",
     "openImage": "Imej {{n}}: pratonton dan sunting",
     "editImage": "Pratonton dan sunting",
-    "removeImage": "Alih keluar imej"
+    "removeImage": "Alih keluar imej",
+    "sendSilent": "Hantar tanpa bunyi",
+    "compressVideo": "Mampatkan video",
+    "compressVideoHint": "Lebih kecil dan pantas dihantar, pada 720p. Matikan untuk menghantar yang asal.",
+    "compressing": "Memampatkan…",
+    "sendOriginal": "Hantar yang asal"
   },
   "annotate": {
     "title": "Sunting imej",
@@ -521,6 +529,15 @@
     "slideToLock": "Leret ke atas untuk mengunci",
     "slideToCancel": "Leret ke kiri untuk membatalkan"
   },
+  "videoNote": {
+    "record": "Rakam mesej video",
+    "send": "Hantar mesej video",
+    "draft": "Mesej video dirakam, belum dihantar",
+    "starting": "Menghidupkan kamera…",
+    "review": "Henti dan tonton",
+    "cameraError": "Tidak dapat mengakses kamera atau mikrofon. Semak kebenaran dan cuba lagi.",
+    "failed": "Mesej video tidak dapat dirakam."
+  },
   "message": {
     "deleted": "Mesej ini telah dipadam",
     "deletedByYou": "Anda memadam mesej ini",
@@ -561,7 +578,7 @@
     "sendRetrying": "Mesej belum dapat dihantar, mencuba semula",
     "suspiciousLink": "Semak pautan ini: alamatnya menggunakan aksara luar biasa atau nama pengguna, dan mungkin meniru laman lain.",
     "dangerousTitle": "Fail yang mungkin berbahaya",
-    "dangerousBody": "“{{name}}” ialah program, skrip atau pemasang. Membukanya boleh merosakkan komputer anda. Simpan hanya jika anda mempercayai pengirim dan memang menjangkakan fail ini.",
+    "dangerousBody": "“{{name}}” ialah jenis fail yang boleh mengandungi kod berbahaya, seperti program, skrip, pemasang, imej cakera, halaman web atau dokumen dengan makro. Membukanya boleh merosakkan komputer anda. Simpan hanya jika anda mempercayai pengirim dan memang menjangkakan fail ini.",
     "dangerousConfirm": "Simpan juga",
     "recipient": "Penerima",
     "accountGone": "Akaun ini tidak lagi wujud. Mesej tidak dapat dihantar.",
@@ -576,7 +593,8 @@
     "backfillBody": "Fail ini tidak boleh dimuat turun dari pelayan lagi. Peranti anda yang lain yang masih memilikinya boleh menghantarnya semula, tersulit hujung ke hujung.",
     "backfillAsk": "Minta daripada peranti saya yang lain",
     "backfillRequested": "Peranti anda yang lain telah ditanya…",
-    "backfillUnavailable": "Tiada peranti anda yang lain mempunyai fail ini."
+    "backfillUnavailable": "Tiada peranti anda yang lain mempunyai fail ini.",
+    "sentSilent": "Dihantar tanpa bunyi"
   },
   "lightbox": {
     "zoomIn": "Zum masuk",
@@ -639,7 +657,9 @@
     "scanBack": "Kunci keselamatan dalam kod mereka sepadan. Tunjukkan kod anda kepada mereka sekarang, supaya anda juga disahkan pada telefon mereka.",
     "showMyCode": "Tunjukkan kod saya",
     "openChat": "Buka sembang",
-    "scanBackHint": "Minta {{name}} mengimbas kod ini dengan telefon mereka."
+    "scanBackHint": "Minta {{name}} mengimbas kod ini dengan telefon mereka.",
+    "showCode": "Tunjukkan kod QR",
+    "saveImage": "Simpan imej"
   },
   "newChat": {
     "title": "Sembang baharu",
@@ -1108,6 +1128,10 @@
     "assistant": {
       "title": "Pembantu AI",
       "hint": "Menjawab bagi pihak anda semasa anda sibuk"
+    },
+    "storage": {
+      "title": "Storan",
+      "hint": "Ruang digunakan dan pembersihan media"
     }
   },
   "link": {
@@ -1143,7 +1167,9 @@
     "locked": "{{appName}} dikunci",
     "title": "Kunci apl",
     "unlock": "Buka kunci",
-    "wrongPassword": "Kata laluan salah."
+    "wrongPassword": "Kata laluan salah.",
+    "inCall": "Tamatkan panggilan dahulu, kemudian kunci aplikasi.",
+    "now": "Kunci sekarang"
   },
   "notifications": {
     "hidden": "Mesej baharu"
@@ -1318,6 +1344,17 @@
       "end_dropped": "Sambungan terputus",
       "end_failed": "Tidak dapat menyambung",
       "videoAdapt": "Kualiti video dikurangkan"
+    },
+    "shareScreenSound": "Kongsi skrin dengan bunyi",
+    "noScreenSound": "Skrin dikongsi tanpa bunyi.",
+    "declineWith": {
+      "title": "Tolak dengan mesej",
+      "cantTalk": "Tidak boleh bercakap sekarang",
+      "callBack": "Saya akan telefon semula",
+      "meeting": "Sedang bermesyuarat",
+      "callLater": "Telefon saya nanti",
+      "own": "Mesej anda sendiri",
+      "send": "Tolak dan hantar"
     }
   },
   "kt": {
@@ -1670,7 +1707,11 @@
       "nextPage": "Halaman seterusnya",
       "speakerView": "Paparan penceramah",
       "gridView": "Paparan grid"
-    }
+    },
+    "volume": "Kelantangan",
+    "muteForMe": "Redam untuk saya",
+    "unmuteForMe": "Nyahredam untuk saya",
+    "mutedForMe": "Diredam untuk saya"
   },
   "viewOnce": {
     "toggle": "Lihat sekali",
@@ -2723,5 +2764,76 @@
     "active": "Jawab automatik dihidupkan",
     "answered": "Dijawab secara automatik",
     "addAgain": "Tambah semula"
+  },
+  "tray": {
+    "open": "Buka {{appName}}",
+    "quit": "Keluar daripada {{appName}}",
+    "background": "Terus berjalan di latar belakang",
+    "backgroundHint": "Mesej dan panggilan terus diterima apabila tetingkap ditutup. Untuk keluar, gunakan ikon pada bar menu atau dulang sistem.",
+    "stillRunning": "{{appName}} masih berjalan supaya mesej dan panggilan terus diterima. Buka atau keluar melalui ikon dulang."
+  },
+  "shortcuts": {
+    "title": "Pintasan papan kekunci",
+    "hint": "Bertukar sembang tanpa tetikus",
+    "nextChat": "Sembang seterusnya",
+    "prevChat": "Sembang sebelumnya",
+    "chatByNumber": "Pergi ke sembang 1–9 dalam senarai",
+    "searchChats": "Cari sembang dan mesej",
+    "close": "Tutup sembang atau panel yang terbuka"
+  },
+  "inviteFriends": {
+    "copyText": "Salin jemputan",
+    "title": "Jemput rakan",
+    "hint": "Kongsi pautan anda atau tunjukkan kod QRnya",
+    "text": "Jom berbual di {{appName}} — peribadi dan disulitkan hujung ke hujung. Tambah saya di sini: {{link}}",
+    "needName": "Pautan jemputan dibuat daripada nama pengguna anda. Tetapkan nama dahulu."
+  },
+  "chatBackground": {
+    "title": "Latar belakang sembang",
+    "forChat": "Latar belakang: {{name}}",
+    "hint": "Hanya pada peranti ini. Orang lain tidak melihatnya.",
+    "image": "Imej anda",
+    "badImage": "Imej ini tidak dapat dibuka.",
+    "blur": "Kabur",
+    "dim": "Pudar",
+    "useDefault": "Guna latar belakang lalai",
+    "reset": "Tetapkan semula",
+    "preset": {
+      "none": "Tiada",
+      "sand": "Pasir",
+      "sky": "Langit",
+      "mint": "Pudina",
+      "rose": "Ros",
+      "graphite": "Grafit",
+      "dusk": "Senja",
+      "dawn": "Fajar"
+    }
+  },
+  "storage": {
+    "total": "digunakan oleh {{appName}} pada peranti ini",
+    "recordings": "Rakaman panggilan",
+    "other": "Lain-lain",
+    "database": "Mesej dan pangkalan data",
+    "allMedia": "Semua media",
+    "clearCache": "Kosongkan cache",
+    "clearCacheHint": "Memadamkan media yang boleh dimuat turun semula. Mesej anda kekal.",
+    "clear": "Padam",
+    "olderThan": "Padam media yang lebih lama daripada",
+    "age": {
+      "week": "1 minggu",
+      "month": "1 bulan",
+      "months3": "3 bulan",
+      "months6": "6 bulan"
+    },
+    "byChat": "Sembang mengikut saiz",
+    "empty": "Tiada media pada peranti ini.",
+    "confirmTitle": "Padam media",
+    "again": "Mesej dan pratonton kekal. Media hanya boleh dimuat turun semula selagi ada pada pelayan: paling lama 30 hari selepas dihantar.",
+    "kept": "{{size}} tidak boleh dimuat turun semula, jadi ia disimpan.",
+    "permanent": "Padam fail ini juga",
+    "permanentWarn": "Tiada salinannya pada pelayan. Fail akan dibuang selama-lamanya daripada peranti ini dan {{appName}} tidak dapat memulihkannya.",
+    "deleteForGood": "Padam selama-lamanya",
+    "nothing": "Tiada apa-apa untuk dipadam di sini.",
+    "freed": "{{size}} dikosongkan"
   }
 }

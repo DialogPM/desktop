@@ -1,16 +1,18 @@
 import { Loader, RingProgress } from "@mantine/core";
 import { IconDownload, IconMicrophoneOff, IconPhotoOff } from "@tabler/icons-react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "../../components/Icon";
 import { extOf, formatBytes, formatDuration } from "../../lib/format";
 import { useLocale } from "../../lib/hooks";
 import { MediaImg } from "../../components/MediaImg";
-import { useMediaSrc } from "../../lib/media";
+import { resolveMediaSrc, useMediaSrc } from "../../lib/media";
+import { keepVideoFrame } from "../../lib/videoFrame";
 import type { Attachment, Message } from "../../lib/types";
 import { downloadAttachment, requestFromDevices, saveAttachment } from "./attachmentActions";
 import { useLightbox } from "./uiStore";
 
-function DownloadBadge({ a, onClick }: { a: Attachment; onClick: () => void }) {
+export function DownloadBadge({ a, onClick }: { a: Attachment; onClick: () => void }) {
   const { t } = useTranslation();
   if (a.download_state === "downloading") {
     const p = Math.round((a.progress ?? 0) * 100);
@@ -115,16 +117,71 @@ export function ImageGrid({ message, attachments, locale }: { message: Message; 
   );
 }
 
+/**
+ * A video: a frame of it (its thumbnail) until it is played, so that the file is read only then.
+ * One on this device without a frame (from before videos were sent with one) is loaded at once,
+ * and a frame is kept for the next time.
+ */
 export function VideoAttachment({ message, a }: { message: Message; a: Attachment }) {
-  const src = useMediaSrc(a.local_path, a.mime);
+  const { t } = useTranslation();
   const locale = useLocale();
-  if (src) return <video className="video-inline" src={src} controls preload="metadata" />;
+  // The file in the player. It stays there when the frame taken from it arrives.
+  const [inline, setInline] = useState<string | null>(null);
+  const [play, setPlay] = useState(false);
+  const [loading, setLoading] = useState(false);
+  // The frame's own proportions, when the message does not say the video's.
+  const [natural, setNatural] = useState<number | null>(null);
+  if (a.local_path && !a.thumbnail && inline !== a.local_path) setInline(a.local_path);
+  const src = useMediaSrc(inline === a.local_path ? inline : null, a.mime);
+  if (src) {
+    return (
+      <video
+        className="video-inline"
+        src={src}
+        controls
+        autoPlay={play}
+        preload="metadata"
+        onLoadedMetadata={a.thumbnail ? undefined : () => keepVideoFrame(message.id, a.id, src)}
+      />
+    );
+  }
+
+  const open = async () => {
+    if (loading) return;
+    if (a.local_path && a.thumbnail) {
+      setLoading(true);
+      const ready = await resolveMediaSrc(a.local_path, a.mime);
+      setLoading(false);
+      if (ready) {
+        setPlay(true);
+        setInline(a.local_path);
+        return;
+      }
+    }
+    // Not here, or its file cannot be read any more.
+    downloadAttachment(message, a);
+  };
+  const ratio = a.width && a.height ? a.width / a.height : natural;
   return (
     <div className="image-grid" data-count="1">
-      <div className="image-tile" style={{ aspectRatio: "16 / 10" }} onClick={() => downloadAttachment(message, a)}>
-        {a.thumbnail && <img src={a.thumbnail} alt="" className="blurred" />}
+      <div
+        className="image-tile"
+        style={{ aspectRatio: a.thumbnail && ratio ? String(Math.max(0.6, Math.min(1.9, ratio))) : "16 / 10" }}
+        role="button"
+        aria-label={t("notices.playVideo")}
+        onClick={() => void open()}
+      >
+        {a.thumbnail && (
+          <img src={a.thumbnail} alt="" draggable={false} onLoad={(e) => setNatural(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight || null)} />
+        )}
         <div className="image-tile-overlay">
-          {a.download_state === "downloading" ? <DownloadBadge a={a} onClick={() => undefined} /> : <Icon name="play" size={40} />}
+          {a.download_state === "downloading" ? (
+            <DownloadBadge a={a} onClick={() => undefined} />
+          ) : loading ? (
+            <Loader color="white" size="md" />
+          ) : (
+            <Icon name="play" size={40} />
+          )}
           <small>
             {a.duration_ms ? `${formatDuration(a.duration_ms)} · ` : ""}
             {formatBytes(a.size, locale)}
@@ -132,6 +189,18 @@ export function VideoAttachment({ message, a }: { message: Message; a: Attachmen
         </div>
       </div>
     </div>
+  );
+}
+
+/** A video in a media grid: its frame, with the play sign. */
+export function VideoThumb({ thumbnail }: { thumbnail: string }) {
+  return (
+    <span style={{ display: "block", position: "relative", height: "100%" }}>
+      <img src={thumbnail} alt="" loading="lazy" />
+      <span className="image-tile-overlay">
+        <Icon name="play" size={24} />
+      </span>
+    </span>
   );
 }
 

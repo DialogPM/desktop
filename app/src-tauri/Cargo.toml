@@ -15,7 +15,8 @@ tauri-build = { version = "2", features = [] }
 
 [dependencies]
 chat-core = { path = "../../crates/chat-core" }
-tauri = { version = "2", features = [] }
+# tray-icon: running in the background with the window closed (src/tray.rs).
+tauri = { version = "2", features = ["tray-icon"] }
 tauri-plugin-dialog = "2"
 tauri-plugin-notification = "2"
 tauri-plugin-opener = "2"
@@ -52,6 +53,10 @@ custom-protocol = ["tauri/custom-protocol"]
 keyring = { version = "3", default-features = false, features = ["async-secret-service", "tokio", "crypto-rust"] }
 # Same version Tauri/wry use: enables microphone/camera capture in WebKitGTK.
 webkit2gtk = "2.0"
+# Looks for the tray library before using it (src/tray.rs); the version the tray crate uses.
+libloading = "0.7"
+# Notifications that report a click (src/attention.rs); what the notification plugin uses.
+notify-rust = "4.18"
 # Copied text marked to stay out of clipboard history (src/clipboard.rs).
 arboard = { version = "3.7", default-features = false }
 
@@ -68,6 +73,8 @@ objc2-foundation = { version = "0.3", features = ["NSString", "NSUUID", "NSBundl
 objc2-user-notifications = { version = "0.3", default-features = false, features = ["std", "bitflags", "block2", "UNNotification", "UNNotificationContent", "UNNotificationRequest", "UNNotificationSettings", "UNNotificationTrigger", "UNUserNotificationCenter", "UNNotificationResponse"] }
 
 [target.'cfg(target_os = "windows")'.dependencies]
+# Notifications that report a click (src/attention.rs); what the notification plugin uses.
+tauri-winrt-notification = "0.8"
 keyring = { version = "3", default-features = false, features = ["windows-native"] }
 # Copied text marked to stay out of clipboard history and cloud sync (src/clipboard.rs).
 arboard = { version = "3.7", default-features = false }

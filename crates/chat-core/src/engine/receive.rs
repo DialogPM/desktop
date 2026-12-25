@@ -428,6 +428,7 @@ impl Inner {
             // Attachments asked of our other devices (engine/attachment_backfill.rs).
             SyncMessage::AttachmentRequest { sender, id, attachment } => self.on_attachment_request(sender, id, attachment),
             SyncMessage::AttachmentReupload { sender, id, attachment, upload } => self.on_attachment_reupload(sender, id, attachment, upload),
+            SyncMessage::MarkedUnread { peer, group_id, unread, at } => self.apply_marked_unread_sync(peer.as_deref(), group_id.as_deref(), unread, at),
         }
     }
 
@@ -725,6 +726,7 @@ impl Inner {
                     if dm.view_once {
                         // No preview of view-once media, and our own sent copy is not kept.
                         st.thumbnail = None;
+                        st.note = false;
                         if outgoing {
                             st.download_state = "done".into();
                         }
@@ -769,6 +771,9 @@ impl Inner {
         }
         if dm.view_once {
             self.mark_view_once(&id, dm.visible_for)?;
+        }
+        if dm.silent {
+            self.mark_silent(&id)?;
         }
         if !outgoing {
             self.clear_undecryptable(sender, dm.sent_at)?;

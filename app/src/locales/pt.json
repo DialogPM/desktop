@@ -99,6 +99,7 @@
   "kinds": {
     "photo": "Foto",
     "video": "Vídeo",
+    "videoNote": "Mensagem de vídeo",
     "file": "Documento",
     "voice": "Mensagem de voz",
     "location": "Localização",
@@ -420,7 +421,9 @@
       "peek": "Espiar",
       "banner": "Lendo sem confirmações",
       "bannerHint": "Nenhuma confirmação de leitura é enviada e a conversa continua não lida nos seus outros dispositivos até você desativar isto ou responder."
-    }
+    },
+    "markUnread": "Marcar como não lida",
+    "unread": "Não lida"
   },
   "composer": {
     "placeholder": "Digite uma mensagem",
@@ -441,7 +444,12 @@
     "pastedImages": "Imagens para enviar",
     "openImage": "Imagem {{n}}: visualizar e editar",
     "editImage": "Visualizar e editar",
-    "removeImage": "Remover imagem"
+    "removeImage": "Remover imagem",
+    "sendSilent": "Enviar sem som",
+    "compressVideo": "Comprimir vídeo",
+    "compressVideoHint": "Mais pequeno e rápido de enviar, a 720p. Desative para enviar o original.",
+    "compressing": "A comprimir…",
+    "sendOriginal": "Enviar original"
   },
   "annotate": {
     "title": "Editar imagem",
@@ -524,6 +532,15 @@
     "slideToLock": "Deslize para cima para bloquear",
     "slideToCancel": "Deslize para a esquerda para cancelar"
   },
+  "videoNote": {
+    "record": "Gravar mensagem de vídeo",
+    "send": "Enviar mensagem de vídeo",
+    "draft": "Mensagem de vídeo gravada, ainda não enviada",
+    "starting": "Iniciando a câmera…",
+    "review": "Parar e assistir",
+    "cameraError": "Não foi possível acessar a câmera ou o microfone. Verifique as permissões e tente novamente.",
+    "failed": "Não foi possível gravar a mensagem de vídeo."
+  },
   "message": {
     "deleted": "Esta mensagem foi apagada",
     "deletedByYou": "Você apagou esta mensagem",
@@ -568,7 +585,7 @@
     "sendRetrying": "Ainda não foi possível enviar a mensagem, tentando novamente",
     "suspiciousLink": "Verifique este link: o endereço usa caracteres incomuns ou um nome de usuário e pode estar imitando outro site.",
     "dangerousTitle": "Arquivo potencialmente perigoso",
-    "dangerousBody": "“{{name}}” é um programa, script ou instalador. Abri-lo pode prejudicar seu computador. Salve-o somente se você confia no remetente e esperava este arquivo.",
+    "dangerousBody": "“{{name}}” é um tipo de arquivo que pode conter código nocivo, como um programa, script, instalador, imagem de disco, página da web ou documento com macros. Abri-lo pode prejudicar seu computador. Salve-o somente se você confia no remetente e esperava este arquivo.",
     "dangerousConfirm": "Salvar mesmo assim",
     "recipient": "O destinatário",
     "accountGone": "Esta conta não existe mais. A mensagem não pode ser entregue.",
@@ -583,7 +600,8 @@
     "backfillBody": "Este ficheiro já não pode ser descarregado do servidor. Outro dos seus dispositivos que ainda o tenha pode enviá-lo de novo, cifrado ponta a ponta.",
     "backfillAsk": "Pedir aos meus outros dispositivos",
     "backfillRequested": "Pedido enviado aos outros dispositivos…",
-    "backfillUnavailable": "Nenhum dos seus outros dispositivos tem este ficheiro."
+    "backfillUnavailable": "Nenhum dos seus outros dispositivos tem este ficheiro.",
+    "sentSilent": "Enviada sem som"
   },
   "lightbox": {
     "zoomIn": "Aumentar zoom",
@@ -646,7 +664,9 @@
     "scanBack": "A chave de segurança no código corresponde. Mostre agora o seu código para ficar verificado também no telefone da outra pessoa.",
     "showMyCode": "Mostrar o meu código",
     "openChat": "Abrir conversa",
-    "scanBackHint": "Peça a {{name}} para ler este código com o telefone."
+    "scanBackHint": "Peça a {{name}} para ler este código com o telefone.",
+    "showCode": "Mostrar código QR",
+    "saveImage": "Salvar imagem"
   },
   "newChat": {
     "title": "Nova conversa",
@@ -1123,6 +1143,10 @@
     "assistant": {
       "title": "Assistentes de IA",
       "hint": "Respondem por você enquanto está ocupado"
+    },
+    "storage": {
+      "title": "Armazenamento",
+      "hint": "Espaço usado e limpeza de multimédia"
     }
   },
   "link": {
@@ -1158,7 +1182,9 @@
     "locked": "{{appName}} está bloqueado",
     "title": "Bloqueio do app",
     "unlock": "Desbloquear",
-    "wrongPassword": "Senha incorreta."
+    "wrongPassword": "Senha incorreta.",
+    "inCall": "Termine primeiro a chamada e depois bloqueie a app.",
+    "now": "Bloquear agora"
   },
   "notifications": {
     "hidden": "Nova mensagem"
@@ -1333,6 +1359,17 @@
       "end_dropped": "Ligação perdida",
       "end_failed": "Não foi possível ligar",
       "videoAdapt": "Qualidade de vídeo reduzida"
+    },
+    "shareScreenSound": "Partilhar ecrã com som",
+    "noScreenSound": "O ecrã está a ser partilhado sem som.",
+    "declineWith": {
+      "title": "Recusar com uma mensagem",
+      "cantTalk": "Não posso falar agora",
+      "callBack": "Já lhe ligo",
+      "meeting": "Estou numa reunião",
+      "callLater": "Ligue-me mais tarde",
+      "own": "A sua mensagem",
+      "send": "Recusar e enviar"
     }
   },
   "kt": {
@@ -1687,7 +1724,11 @@
       "nextPage": "Próxima página",
       "speakerView": "Visualização do orador",
       "gridView": "Visualização em grade"
-    }
+    },
+    "volume": "Volume",
+    "muteForMe": "Silenciar para mim",
+    "unmuteForMe": "Reativar som para mim",
+    "mutedForMe": "Silenciado para mim"
   },
   "viewOnce": {
     "toggle": "Visualização única",
@@ -2752,5 +2793,76 @@
     "active": "O atendimento automático está ativado",
     "answered": "Atendida automaticamente",
     "addAgain": "Adicionar de novo"
+  },
+  "tray": {
+    "open": "Abrir {{appName}}",
+    "quit": "Sair do {{appName}}",
+    "background": "Continuar em segundo plano",
+    "backgroundHint": "As mensagens e chamadas continuam a chegar com a janela fechada. Para sair, use o ícone na barra de menus ou na bandeja do sistema.",
+    "stillRunning": "{{appName}} continua em execução para que as mensagens e chamadas cheguem. Abra ou saia pelo ícone da bandeja."
+  },
+  "shortcuts": {
+    "title": "Atalhos de teclado",
+    "hint": "Mude de conversa sem o rato",
+    "nextChat": "Conversa seguinte",
+    "prevChat": "Conversa anterior",
+    "chatByNumber": "Ir para a conversa 1–9 da lista",
+    "searchChats": "Pesquisar conversas e mensagens",
+    "close": "Fechar a conversa ou painel aberto"
+  },
+  "inviteFriends": {
+    "copyText": "Copiar convite",
+    "title": "Convidar amigos",
+    "hint": "Compartilhe seu link ou mostre o código QR",
+    "text": "Vamos conversar no {{appName}} — é privado e criptografado de ponta a ponta. Me adicione aqui: {{link}}",
+    "needName": "Seu link de convite é feito com seu nome de usuário. Defina um primeiro."
+  },
+  "chatBackground": {
+    "title": "Fundo da conversa",
+    "forChat": "Fundo: {{name}}",
+    "hint": "Apenas neste dispositivo. As outras pessoas não o veem.",
+    "image": "A sua imagem",
+    "badImage": "Não foi possível abrir a imagem.",
+    "blur": "Desfoque",
+    "dim": "Atenuação",
+    "useDefault": "Usar o fundo predefinido",
+    "reset": "Repor",
+    "preset": {
+      "none": "Nenhum",
+      "sand": "Areia",
+      "sky": "Céu",
+      "mint": "Menta",
+      "rose": "Rosa",
+      "graphite": "Grafite",
+      "dusk": "Crepúsculo",
+      "dawn": "Amanhecer"
+    }
+  },
+  "storage": {
+    "total": "usados por {{appName}} neste dispositivo",
+    "recordings": "Gravações de chamadas",
+    "other": "Outros",
+    "database": "Mensagens e base de dados",
+    "allMedia": "Toda a multimédia",
+    "clearCache": "Limpar cache",
+    "clearCacheHint": "Apaga a multimédia que pode ser transferida de novo. As mensagens ficam.",
+    "clear": "Apagar",
+    "olderThan": "Apagar multimédia com mais de",
+    "age": {
+      "week": "1 semana",
+      "month": "1 mês",
+      "months3": "3 meses",
+      "months6": "6 meses"
+    },
+    "byChat": "Conversas por tamanho",
+    "empty": "Não há multimédia neste dispositivo.",
+    "confirmTitle": "Apagar multimédia",
+    "again": "As mensagens e as pré-visualizações ficam. A multimédia só pode ser transferida de novo enquanto o servidor a tiver: no máximo 30 dias após o envio.",
+    "kept": "{{size}} não podem ser transferidos de novo, por isso são mantidos.",
+    "permanent": "Apagar também estes ficheiros",
+    "permanentWarn": "Não há cópia deles no servidor. Serão removidos definitivamente deste dispositivo e {{appName}} não os poderá recuperar.",
+    "deleteForGood": "Apagar definitivamente",
+    "nothing": "Não há nada para apagar aqui.",
+    "freed": "{{size}} libertados"
   }
 }

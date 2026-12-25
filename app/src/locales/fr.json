@@ -99,6 +99,7 @@
   "kinds": {
     "photo": "Photo",
     "video": "Vidéo",
+    "videoNote": "Message vidéo",
     "file": "Document",
     "voice": "Message vocal",
     "location": "Position",
@@ -420,7 +421,9 @@
       "peek": "Jeter un œil",
       "banner": "Lecture sans confirmation",
       "bannerHint": "Aucune confirmation de lecture n'est envoyée et la discussion reste non lue sur vos autres appareils jusqu'à ce que vous désactiviez cette option ou répondiez."
-    }
+    },
+    "markUnread": "Marquer comme non lu",
+    "unread": "Non lu"
   },
   "composer": {
     "placeholder": "Écrivez un message",
@@ -441,7 +444,12 @@
     "pastedImages": "Images à envoyer",
     "openImage": "Image {{n}} : aperçu et modification",
     "editImage": "Aperçu et modification",
-    "removeImage": "Retirer l'image"
+    "removeImage": "Retirer l'image",
+    "sendSilent": "Envoyer sans son",
+    "compressVideo": "Compresser la vidéo",
+    "compressVideoHint": "Plus légère et plus rapide à envoyer, en 720p. Désactivez pour envoyer l'original.",
+    "compressing": "Compression…",
+    "sendOriginal": "Envoyer l'original"
   },
   "annotate": {
     "title": "Modifier l'image",
@@ -524,6 +532,15 @@
     "slideToLock": "Glissez vers le haut pour verrouiller",
     "slideToCancel": "Glissez vers la gauche pour annuler"
   },
+  "videoNote": {
+    "record": "Enregistrer un message vidéo",
+    "send": "Envoyer le message vidéo",
+    "draft": "Message vidéo enregistré, pas encore envoyé",
+    "starting": "Démarrage de la caméra…",
+    "review": "Arrêter et regarder",
+    "cameraError": "Impossible d'accéder à la caméra ou au micro. Vérifiez les autorisations et réessayez.",
+    "failed": "Le message vidéo n'a pas pu être enregistré."
+  },
   "message": {
     "deleted": "Ce message a été supprimé",
     "deletedByYou": "Vous avez supprimé ce message",
@@ -568,7 +585,7 @@
     "sendRetrying": "Le message n'a pas encore pu être envoyé, nouvelle tentative",
     "suspiciousLink": "Vérifiez ce lien : son adresse utilise des caractères inhabituels ou un nom d'utilisateur, et pourrait imiter un autre site.",
     "dangerousTitle": "Fichier potentiellement dangereux",
-    "dangerousBody": "« {{name}} » est un programme, un script ou un programme d'installation. L'ouvrir peut endommager votre ordinateur. Enregistrez-le uniquement si vous faites confiance à l'expéditeur et attendiez ce fichier.",
+    "dangerousBody": "« {{name}} » est un type de fichier qui peut contenir du code nuisible, comme un programme, un script, un programme d'installation, une image disque, une page web ou un document avec des macros. L'ouvrir peut endommager votre ordinateur. Enregistrez-le uniquement si vous faites confiance à l'expéditeur et attendiez ce fichier.",
     "dangerousConfirm": "Enregistrer quand même",
     "recipient": "Le destinataire",
     "accountGone": "Ce compte n'existe plus. Le message ne peut pas être distribué.",
@@ -583,7 +600,8 @@
     "backfillBody": "Ce fichier ne peut plus être téléchargé depuis le serveur. Un autre de vos appareils qui l'a encore peut le renvoyer, chiffré de bout en bout.",
     "backfillAsk": "Demander à mes autres appareils",
     "backfillRequested": "Demande envoyée à vos autres appareils…",
-    "backfillUnavailable": "Aucun de vos autres appareils n'a ce fichier."
+    "backfillUnavailable": "Aucun de vos autres appareils n'a ce fichier.",
+    "sentSilent": "Envoyé sans son"
   },
   "lightbox": {
     "zoomIn": "Zoom avant",
@@ -646,7 +664,9 @@
     "scanBack": "La clé de sécurité de son code correspond. Montrez-lui maintenant votre code pour être vérifié aussi sur son téléphone.",
     "showMyCode": "Montrer mon code",
     "openChat": "Ouvrir la discussion",
-    "scanBackHint": "Demandez à {{name}} de scanner ce code avec son téléphone."
+    "scanBackHint": "Demandez à {{name}} de scanner ce code avec son téléphone.",
+    "showCode": "Afficher le code QR",
+    "saveImage": "Enregistrer l'image"
   },
   "newChat": {
     "title": "Nouvelle discussion",
@@ -1123,6 +1143,10 @@
     "assistant": {
       "title": "Assistants IA",
       "hint": "Répondent à ta place quand tu es occupé"
+    },
+    "storage": {
+      "title": "Stockage",
+      "hint": "Espace utilisé et suppression des médias"
     }
   },
   "link": {
@@ -1158,7 +1182,9 @@
     "locked": "{{appName}} est verrouillé",
     "title": "Verrouillage de l'application",
     "unlock": "Déverrouiller",
-    "wrongPassword": "Mot de passe incorrect."
+    "wrongPassword": "Mot de passe incorrect.",
+    "inCall": "Terminez d'abord l'appel, puis verrouillez l'application.",
+    "now": "Verrouiller maintenant"
   },
   "notifications": {
     "hidden": "Nouveau message"
@@ -1333,6 +1359,17 @@
       "end_dropped": "Connexion perdue",
       "end_failed": "Connexion impossible",
       "videoAdapt": "Qualité vidéo réduite"
+    },
+    "shareScreenSound": "Partager l'écran avec le son",
+    "noScreenSound": "L'écran est partagé sans le son.",
+    "declineWith": {
+      "title": "Refuser avec un message",
+      "cantTalk": "Je ne peux pas parler pour l'instant",
+      "callBack": "Je vous rappelle",
+      "meeting": "Je suis en réunion",
+      "callLater": "Appelez-moi plus tard",
+      "own": "Votre message",
+      "send": "Refuser et envoyer"
     }
   },
   "kt": {
@@ -1687,7 +1724,11 @@
       "nextPage": "Page suivante",
       "speakerView": "Vue intervenant",
       "gridView": "Vue grille"
-    }
+    },
+    "volume": "Volume",
+    "muteForMe": "Couper le son pour moi",
+    "unmuteForMe": "Rétablir le son pour moi",
+    "mutedForMe": "Son coupé pour moi"
   },
   "viewOnce": {
     "toggle": "Vue unique",
@@ -2752,5 +2793,76 @@
     "active": "La réponse automatique est activée",
     "answered": "Répondu automatiquement",
     "addAgain": "Ajouter à nouveau"
+  },
+  "tray": {
+    "open": "Ouvrir {{appName}}",
+    "quit": "Quitter {{appName}}",
+    "background": "Continuer en arrière-plan",
+    "backgroundHint": "Les messages et les appels arrivent même quand la fenêtre est fermée. Pour quitter, utilisez l'icône de la barre des menus ou de la zone de notification.",
+    "stillRunning": "{{appName}} fonctionne toujours, pour que les messages et les appels arrivent. Ouvrez ou quittez l'application depuis son icône de la zone de notification."
+  },
+  "shortcuts": {
+    "title": "Raccourcis clavier",
+    "hint": "Passer d'une discussion à l'autre sans la souris",
+    "nextChat": "Discussion suivante",
+    "prevChat": "Discussion précédente",
+    "chatByNumber": "Aller à la discussion 1–9 de la liste",
+    "searchChats": "Rechercher dans les discussions et messages",
+    "close": "Fermer la discussion ou le panneau ouvert"
+  },
+  "inviteFriends": {
+    "copyText": "Copier l'invitation",
+    "title": "Inviter des amis",
+    "hint": "Partagez votre lien ou montrez son code QR",
+    "text": "Discutons sur {{appName}} : c'est privé et chiffré de bout en bout. Ajoute-moi ici : {{link}}",
+    "needName": "Votre lien d'invitation est créé à partir de votre nom d'utilisateur. Définissez-en un d'abord."
+  },
+  "chatBackground": {
+    "title": "Arrière-plan des discussions",
+    "forChat": "Arrière-plan : {{name}}",
+    "hint": "Uniquement sur cet appareil. Les autres ne le voient pas.",
+    "image": "Votre image",
+    "badImage": "Impossible d'ouvrir cette image.",
+    "blur": "Flou",
+    "dim": "Atténuation",
+    "useDefault": "Utiliser l'arrière-plan par défaut",
+    "reset": "Réinitialiser",
+    "preset": {
+      "none": "Aucun",
+      "sand": "Sable",
+      "sky": "Ciel",
+      "mint": "Menthe",
+      "rose": "Rose",
+      "graphite": "Graphite",
+      "dusk": "Crépuscule",
+      "dawn": "Aube"
+    }
+  },
+  "storage": {
+    "total": "utilisés par {{appName}} sur cet appareil",
+    "recordings": "Enregistrements d'appels",
+    "other": "Autres",
+    "database": "Messages et base de données",
+    "allMedia": "Tous les médias",
+    "clearCache": "Vider le cache",
+    "clearCacheHint": "Supprime les médias qui peuvent être téléchargés à nouveau. Vos messages restent.",
+    "clear": "Supprimer",
+    "olderThan": "Supprimer les médias de plus de",
+    "age": {
+      "week": "1 semaine",
+      "month": "1 mois",
+      "months3": "3 mois",
+      "months6": "6 mois"
+    },
+    "byChat": "Discussions par taille",
+    "empty": "Aucun média sur cet appareil.",
+    "confirmTitle": "Supprimer les médias",
+    "again": "Les messages et les aperçus restent. Les médias ne peuvent être téléchargés à nouveau que tant que le serveur les conserve : 30 jours au plus après l'envoi.",
+    "kept": "{{size}} ne peuvent pas être téléchargés à nouveau et sont donc conservés.",
+    "permanent": "Supprimer aussi ces fichiers",
+    "permanentWarn": "Il n'en existe aucune copie sur le serveur. Ils seront supprimés définitivement de cet appareil et {{appName}} ne pourra pas les récupérer.",
+    "deleteForGood": "Supprimer définitivement",
+    "nothing": "Il n'y a rien à supprimer ici.",
+    "freed": "{{size}} libérés"
   }
 }

@@ -179,6 +179,9 @@ interface Side {
   /** Entry status by transfer id, as its core would keep it. */
   status: Map<string, string>;
   toasts: string[];
+  /** Titles of the questions its user was asked, and of those they say no to. */
+  asked: string[];
+  refuses: Set<string>;
   /** Whether its window refuses to close (a transfer is running). */
   busy: boolean;
   online: boolean;
@@ -203,7 +206,7 @@ function concat(a: Uint8Array, b: Uint8Array): Uint8Array {
 }
 
 async function makeSide(account: string, device: number): Promise<Side> {
-  const side: Side = { engine: null as unknown as Engine, account, device, outbox: new Map(), folder: new Map(), status: new Map(), toasts: [], busy: false, online: true, kept: new Map(), peerDevice: new Map(), read: new Map(), lie: false };
+  const side: Side = { engine: null as unknown as Engine, account, device, outbox: new Map(), folder: new Map(), status: new Map(), toasts: [], asked: [], refuses: new Set(), busy: false, online: true, kept: new Map(), peerDevice: new Map(), read: new Map(), lie: false };
   const sources = new Map<string, string>();
   const reading = new Map<string, { name: string; index: number; at: number }>();
   const writing = new Map<string, { name: string; size: number; index: number }>();
@@ -252,6 +255,9 @@ async function makeSide(account: string, device: number): Promise<Side> {
       case "transfer_pick_folder":
         return { token: "folder", name: "Downloads" };
       case "transfer_begin": {
+        // As the shell: every argument is required, and the core has a key only for an open transfer.
+        if (typeof a.transfer !== "string" || typeof a.index !== "number") throw new Error("invalid args for command transfer_begin");
+        if (!["offered", "active"].includes(side.status.get(a.transfer) ?? "")) throw new Error("not_found: no such transfer");
         const part = `${a.name as string}.part`;
         if (!side.folder.has(part) || side.folder.get(part)!.length > (a.size as number)) side.folder.set(part, new Uint8Array(0));
         const file = `file-${ids++}`;
@@ -323,7 +329,11 @@ async function makeSide(account: string, device: number): Promise<Side> {
   vi.resetModules();
   vi.doMock("@tauri-apps/api/core", () => ({ invoke }));
   vi.doMock("@tauri-apps/api/event", () => ({ listen: async () => () => undefined }));
-  vi.doMock("@mantine/modals", () => ({ modals: { openConfirmModal: (o: { onConfirm?: () => void }) => o.onConfirm?.() } }));
+  vi.doMock("@mantine/modals", () => ({ modals: { openConfirmModal: (o: { title: string; onConfirm?: () => void; onClose?: () => void }) => {
+      side.asked.push(o.title);
+      if (!side.refuses.has(o.title)) o.onConfirm?.();
+      o.onClose?.();
+    } } }));
   vi.doMock("@mantine/notifications", () => ({ notifications: { show: (n: { message: string }) => side.toasts.push(n.message) } }));
   vi.doMock("../i18n", () => ({ default: { t: (k: string) => k } }));
   vi.doMock("../lib/api", () => ({ api, IS_TAURI: true, parseError: (e: unknown) => ({ code: "internal", message: String(e) }) }));
@@ -675,6 +685,21 @@ describe("direct file transfer between two apps", () => {
     await until(() => bob.status.get(again) === "done", "the second transfer to finish");
     arrived();
     expect(gets().at(-3)!.o).toBeGreaterThanOrEqual(4 * MB);
+  });
+
+  it("asks before receiving a program, and takes nothing when the user says no", async () => {
+    alice.outbox.set("setup.exe", pattern(100, 5));
+    await alice.engine.offerFiles(CONV);
+    const id = lastOffer!.id;
+    bob.refuses.add("message.dangerousTitle");
+    await bob.engine.acceptTransfer(CONV, entry(alice));
+    expect(bob.asked).toEqual(["message.dangerousTitle"]);
+    expect(runsOf(bob)).toEqual([]);
+    expect(bob.status.get(id)).not.toBe("active");
+    bob.refuses.clear();
+    await bob.engine.acceptTransfer(CONV, entry(alice));
+    await until(() => bob.status.get(id) === "done", "the transfer to finish");
+    arrived();
   });
 
   it("an accepted offer that the sender's app can no longer serve is cancelled on both sides", async () => {

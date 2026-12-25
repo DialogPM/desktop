@@ -99,6 +99,7 @@
   "kinds": {
     "photo": "Foto",
     "video": "Video",
+    "videoNote": "Videobericht",
     "file": "Document",
     "voice": "Spraakbericht",
     "location": "Locatie",
@@ -420,7 +421,9 @@
       "peek": "Even kijken",
       "banner": "Lezen zonder leesbevestigingen",
       "bannerHint": "Er worden geen leesbevestigingen verstuurd en de chat blijft ongelezen op je andere apparaten totdat je dit uitzet of antwoordt."
-    }
+    },
+    "markUnread": "Markeren als ongelezen",
+    "unread": "Ongelezen"
   },
   "composer": {
     "placeholder": "Typ een bericht",
@@ -441,7 +444,12 @@
     "pastedImages": "Te verzenden afbeeldingen",
     "openImage": "Afbeelding {{n}}: bekijken en bewerken",
     "editImage": "Bekijken en bewerken",
-    "removeImage": "Afbeelding verwijderen"
+    "removeImage": "Afbeelding verwijderen",
+    "sendSilent": "Verzenden zonder geluid",
+    "compressVideo": "Video comprimeren",
+    "compressVideoHint": "Kleiner en sneller te verzenden, in 720p. Zet uit om het origineel te verzenden.",
+    "compressing": "Comprimeren…",
+    "sendOriginal": "Origineel verzenden"
   },
   "annotate": {
     "title": "Afbeelding bewerken",
@@ -524,6 +532,15 @@
     "slideToLock": "Schuif omhoog om te vergrendelen",
     "slideToCancel": "Schuif naar links om te annuleren"
   },
+  "videoNote": {
+    "record": "Videobericht opnemen",
+    "send": "Videobericht verzenden",
+    "draft": "Opgenomen videobericht, nog niet verzonden",
+    "starting": "Camera wordt gestart…",
+    "review": "Stoppen en bekijken",
+    "cameraError": "Geen toegang tot de camera of de microfoon. Controleer de machtigingen en probeer het opnieuw.",
+    "failed": "Het videobericht kon niet worden opgenomen."
+  },
   "message": {
     "deleted": "Dit bericht is verwijderd",
     "deletedByYou": "Je hebt dit bericht verwijderd",
@@ -568,7 +585,7 @@
     "sendRetrying": "Het bericht kon nog niet worden verzonden, nieuwe poging",
     "suspiciousLink": "Controleer deze link: het adres bevat ongebruikelijke tekens of een gebruikersnaam en kan een andere site nabootsen.",
     "dangerousTitle": "Mogelijk gevaarlijk bestand",
-    "dangerousBody": "“{{name}}” is een programma, script of installatieprogramma. Het openen ervan kan je computer beschadigen. Sla het alleen op als je de afzender vertrouwt en dit bestand verwachtte.",
+    "dangerousBody": "“{{name}}” is een type bestand dat schadelijke code kan bevatten, zoals een programma, script, installatieprogramma, schijfkopie, webpagina of document met macro's. Het openen ervan kan je computer beschadigen. Sla het alleen op als je de afzender vertrouwt en dit bestand verwachtte.",
     "dangerousConfirm": "Toch opslaan",
     "recipient": "De ontvanger",
     "accountGone": "Dit account bestaat niet meer. Het bericht kan niet worden afgeleverd.",
@@ -583,7 +600,8 @@
     "backfillBody": "Dit bestand kan niet meer van de server worden gedownload. Een ander apparaat van je dat het nog heeft kan het opnieuw sturen, end-to-end versleuteld.",
     "backfillAsk": "Opvragen bij mijn andere apparaten",
     "backfillRequested": "Je andere apparaten zijn gevraagd…",
-    "backfillUnavailable": "Geen van je andere apparaten heeft dit bestand."
+    "backfillUnavailable": "Geen van je andere apparaten heeft dit bestand.",
+    "sentSilent": "Verzonden zonder geluid"
   },
   "lightbox": {
     "zoomIn": "Inzoomen",
@@ -646,7 +664,9 @@
     "scanBack": "De beveiligingssleutel in hun code klopt. Laat nu jouw code zien, zodat jij ook op hun telefoon geverifieerd bent.",
     "showMyCode": "Mijn code tonen",
     "openChat": "Chat openen",
-    "scanBackHint": "Vraag {{name}} om deze code met de telefoon te scannen."
+    "scanBackHint": "Vraag {{name}} om deze code met de telefoon te scannen.",
+    "showCode": "QR-code tonen",
+    "saveImage": "Afbeelding opslaan"
   },
   "newChat": {
     "title": "Nieuwe chat",
@@ -1123,6 +1143,10 @@
     "assistant": {
       "title": "AI-assistenten",
       "hint": "Antwoorden voor je terwijl je bezig bent"
+    },
+    "storage": {
+      "title": "Opslag",
+      "hint": "Gebruikte ruimte en media wissen"
     }
   },
   "link": {
@@ -1158,7 +1182,9 @@
     "locked": "{{appName}} is vergrendeld",
     "title": "App-vergrendeling",
     "unlock": "Ontgrendelen",
-    "wrongPassword": "Onjuist wachtwoord."
+    "wrongPassword": "Onjuist wachtwoord.",
+    "inCall": "Beëindig eerst het gesprek en vergrendel dan de app.",
+    "now": "Nu vergrendelen"
   },
   "notifications": {
     "hidden": "Nieuw bericht"
@@ -1333,6 +1359,17 @@
       "end_dropped": "Verbinding verbroken",
       "end_failed": "Kon geen verbinding maken",
       "videoAdapt": "Videokwaliteit verlaagd"
+    },
+    "shareScreenSound": "Scherm delen met geluid",
+    "noScreenSound": "Het scherm wordt zonder geluid gedeeld.",
+    "declineWith": {
+      "title": "Weigeren met een bericht",
+      "cantTalk": "Ik kan nu niet praten",
+      "callBack": "Ik bel je terug",
+      "meeting": "Ik zit in een vergadering",
+      "callLater": "Bel me later",
+      "own": "Je eigen bericht",
+      "send": "Weigeren en verzenden"
     }
   },
   "kt": {
@@ -1687,7 +1724,11 @@
       "nextPage": "Volgende pagina",
       "speakerView": "Sprekersweergave",
       "gridView": "Rasterweergave"
-    }
+    },
+    "volume": "Volume",
+    "muteForMe": "Dempen voor mij",
+    "unmuteForMe": "Dempen voor mij opheffen",
+    "mutedForMe": "Gedempt voor mij"
   },
   "viewOnce": {
     "toggle": "Eenmalige weergave",
@@ -2752,5 +2793,76 @@
     "active": "Automatisch opnemen staat aan",
     "answered": "Automatisch opgenomen",
     "addAgain": "Opnieuw toevoegen"
+  },
+  "tray": {
+    "open": "{{appName}} openen",
+    "quit": "{{appName}} afsluiten",
+    "background": "Op de achtergrond blijven draaien",
+    "backgroundHint": "Berichten en oproepen blijven binnenkomen als het venster gesloten is. Afsluiten doe je via het pictogram in de menubalk of het systeemvak.",
+    "stillRunning": "{{appName}} draait nog, zodat berichten en oproepen binnenkomen. Open de app of sluit die af via het pictogram in het systeemvak."
+  },
+  "shortcuts": {
+    "title": "Sneltoetsen",
+    "hint": "Wissel van chat zonder muis",
+    "nextChat": "Volgende chat",
+    "prevChat": "Vorige chat",
+    "chatByNumber": "Naar chat 1–9 in de lijst",
+    "searchChats": "Zoeken in chats en berichten",
+    "close": "Open chat of paneel sluiten"
+  },
+  "inviteFriends": {
+    "copyText": "Uitnodiging kopiëren",
+    "title": "Vrienden uitnodigen",
+    "hint": "Deel je link of toon de QR-code",
+    "text": "Laten we praten op {{appName}} — privé en end-to-end versleuteld. Voeg me hier toe: {{link}}",
+    "needName": "Je uitnodigingslink wordt gemaakt van je gebruikersnaam. Stel er eerst een in."
+  },
+  "chatBackground": {
+    "title": "Chatachtergrond",
+    "forChat": "Achtergrond: {{name}}",
+    "hint": "Alleen op dit apparaat. Anderen zien het niet.",
+    "image": "Je eigen afbeelding",
+    "badImage": "Deze afbeelding kon niet worden geopend.",
+    "blur": "Onscherpte",
+    "dim": "Vervagen",
+    "useDefault": "Standaardachtergrond gebruiken",
+    "reset": "Herstellen",
+    "preset": {
+      "none": "Geen",
+      "sand": "Zand",
+      "sky": "Lucht",
+      "mint": "Munt",
+      "rose": "Roze",
+      "graphite": "Grafiet",
+      "dusk": "Schemering",
+      "dawn": "Dageraad"
+    }
+  },
+  "storage": {
+    "total": "gebruikt door {{appName}} op dit apparaat",
+    "recordings": "Gespreksopnamen",
+    "other": "Overig",
+    "database": "Berichten en database",
+    "allMedia": "Alle media",
+    "clearCache": "Cache wissen",
+    "clearCacheHint": "Verwijdert media die opnieuw kunnen worden gedownload. Je berichten blijven.",
+    "clear": "Wissen",
+    "olderThan": "Media wissen ouder dan",
+    "age": {
+      "week": "1 week",
+      "month": "1 maand",
+      "months3": "3 maanden",
+      "months6": "6 maanden"
+    },
+    "byChat": "Chats op grootte",
+    "empty": "Geen media op dit apparaat.",
+    "confirmTitle": "Media wissen",
+    "again": "Berichten en voorbeelden blijven. Media kunnen alleen opnieuw worden gedownload zolang de server ze heeft: hoogstens 30 dagen na verzending.",
+    "kept": "{{size}} kan niet opnieuw worden gedownload en blijft daarom bewaard.",
+    "permanent": "Deze bestanden ook verwijderen",
+    "permanentWarn": "Er staat geen kopie op de server. Ze worden definitief van dit apparaat verwijderd en {{appName}} kan ze niet terughalen.",
+    "deleteForGood": "Definitief verwijderen",
+    "nothing": "Hier valt niets te wissen.",
+    "freed": "{{size}} vrijgemaakt"
   }
 }

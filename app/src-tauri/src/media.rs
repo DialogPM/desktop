@@ -90,14 +90,31 @@ fn allowed_origin(request: &Request<Vec<u8>>) -> Option<header::HeaderValue> {
 /// may be hundreds of megabytes; it gets the beginning of that and asks again for the rest.
 const MAX_RANGE: u64 = 4 * 1024 * 1024;
 
-/// Upper bound for media returned over IPC (videos larger than this need the protocol).
+/// Upper bound for media held in memory whole: returned over IPC, or by the protocol to a
+/// request without a range. It is the largest attachment there is (chat_core); the longer videos
+/// of the operator's notices are read by range or in pieces.
 const MAX_IPC_MEDIA: u64 = 100 * 1024 * 1024;
 
-/// Image types the UI may preview from outside the data directory (files the user just
-/// picked in the file dialog, before sending them).
-const PREVIEW_EXTENSIONS: &[&str] = &["png", "jpg", "jpeg", "gif", "webp", "bmp", "heic", "heif"];
+/// The whole plaintext of a media file; `None` when it is over `MAX_IPC_MEDIA`, which is known
+/// from the file's header, before anything is read or decrypted.
+async fn read_whole(core: &Core, path: PathBuf) -> Result<Option<Vec<u8>>, String> {
+    core.run(move |i| async move {
+        let (_, len) = i.read_media_range(&path, 0, Some(0)).await?;
+        if len > MAX_IPC_MEDIA {
+            return Ok(None);
+        }
+        i.read_media_range(&path, 0, Some(len)).await.map(|(bytes, _)| Some(bytes))
+    })
+    .await
+    .map_err(|e| e.to_string())
+}
 
-fn is_preview_image(path: &Path) -> bool {
+/// Image and video types the UI may read from outside the data directory (files the user just
+/// picked in the file dialog, before sending them): to preview the images, and to take the frame
+/// a video is sent with (app/src/lib/videoFrame.ts).
+const PREVIEW_EXTENSIONS: &[&str] = &["png", "jpg", "jpeg", "gif", "webp", "bmp", "heic", "heif", "mp4", "m4v", "mov", "webm"];
+
+fn is_preview_media(path: &Path) -> bool {
     path.extension()
         .and_then(|e| e.to_str())
         .map(|e| PREVIEW_EXTENSIONS.contains(&e.to_ascii_lowercase().as_str()))
@@ -115,10 +132,10 @@ pub async fn read_media(
     start: Option<u64>,
     end: Option<u64>,
 ) -> Result<tauri::ipc::Response, String> {
-    // An image the user just picked (preview before sending): only through its token.
+    // An image or video the user just picked (before sending): only through its token.
     if let Some(p) = picked.file(&path) {
-        if !p.is_file() || !is_preview_image(&p) {
-            return Err("forbidden: only picked images can be previewed".to_string());
+        if !p.is_file() || !is_preview_media(&p) {
+            return Err("forbidden: only picked images and videos can be previewed".to_string());
         }
         let len = std::fs::metadata(&p).map_err(|e| e.to_string())?.len();
         if len > MAX_IPC_MEDIA {
@@ -128,32 +145,22 @@ pub async fn read_media(
     }
     // Only the active profile's media directory (and its core to decrypt).
     let (core, root) = (profiles.core(), profiles.data_dir());
-    let checked = {
-        let path = path.clone();
-        tauri::async_runtime::spawn_blocking(move || resolve(&root, &path).map(|_| ()))
-            .await
-            .map_err(|e| e.to_string())?
-    };
-    if let Err(s) = checked {
-        return Err(format!("forbidden: media unavailable ({s})"));
-    }
+    // From here on the path that was checked, not the one that was asked for.
+    let path = tauri::async_runtime::spawn_blocking(move || resolve(&root, &path))
+        .await
+        .map_err(|e| e.to_string())?
+        .map_err(|s| format!("forbidden: media unavailable ({s})"))?;
     if let (Some(start), Some(end)) = (start, end) {
         if end.saturating_sub(start) > MAX_IPC_MEDIA {
             return Err("payload_too_large: media range is too large".to_string());
         }
         return core
-            .run(move |i| async move { i.read_media_range(Path::new(&path), start, Some(end)).await })
+            .run(move |i| async move { i.read_media_range(&path, start, Some(end)).await })
             .await
             .map(|(bytes, _)| tauri::ipc::Response::new(bytes))
             .map_err(|e| e.to_string());
     }
-    let bytes = core
-        .run(move |i| async move { i.read_media_file(Path::new(&path)).await })
-        .await
-        .map_err(|e| e.to_string())?;
-    if bytes.len() as u64 > MAX_IPC_MEDIA {
-        return Err("payload_too_large: media file is too large".to_string());
-    }
+    let bytes = read_whole(&core, path).await?.ok_or("payload_too_large: media file is too large")?;
     Ok(tauri::ipc::Response::new(bytes))
 }
 
@@ -205,7 +212,12 @@ pub fn serve(core: &Core, data_dir: &Path, request: &Request<Vec<u8>>) -> Respon
                 .expect("valid response")
         }
         None => {
-            let Ok((buf, _)) = read(0, None) else { return error(StatusCode::INTERNAL_SERVER_ERROR) };
+            // Whole or not at all: a part would be taken for the file.
+            let buf = match tauri::async_runtime::block_on(read_whole(core, path.clone())) {
+                Ok(Some(buf)) => buf,
+                Ok(None) => return error(StatusCode::PAYLOAD_TOO_LARGE),
+                Err(_) => return error(StatusCode::INTERNAL_SERVER_ERROR),
+            };
             builder.status(StatusCode::OK).body(buf).expect("valid response")
         }
     }
@@ -223,6 +235,16 @@ mod tests {
         assert_eq!(parse_range("bytes=0-5000", 1000), Some((0, 999)));
         assert_eq!(parse_range("bytes=2000-", 1000), None);
         assert_eq!(percent_decode("%2Fhome%2Fa%20b.png").as_deref(), Some("/home/a b.png"));
+    }
+
+    #[test]
+    fn picked_files_the_ui_may_read() {
+        for ok in ["/a/photo.JPG", "/a/clip.mp4", "/a/clip.MOV", "/a/clip.webm"] {
+            assert!(is_preview_media(Path::new(ok)), "{ok}");
+        }
+        for no in ["/a/id_rsa", "/a/notes.txt", "/a/page.html", "/a/mp4", "/a/clip.mp4.pdf"] {
+            assert!(!is_preview_media(Path::new(no)), "{no}");
+        }
     }
 
     struct NoEvents;
@@ -265,6 +287,18 @@ mod tests {
         let part = serve(&core, &dir, &Request::builder().uri(&long_uri).header(header::RANGE, "bytes=5-").body(Vec::new()).unwrap());
         assert_eq!(part.body().len() as u64, MAX_RANGE);
         assert_eq!(part.headers()[header::CONTENT_RANGE], format!("bytes 5-{}/{}", MAX_RANGE + 4, MAX_RANGE + 10));
+        // Without a range it comes whole, however long, up to what may be held in memory.
+        let whole = serve(&core, &dir, &Request::builder().uri(&long_uri).body(Vec::new()).unwrap());
+        assert_eq!((whole.status(), whole.body().len() as u64), (StatusCode::OK, MAX_RANGE + 10));
+        // Only a header, naming a size over the limit: refused before any of it is read.
+        let huge = dir.join("media").join("huge.mp4");
+        let header = |len: u64| [b"CAMEDIA1".as_slice(), &[0u8; 16], &len.to_le_bytes()].concat();
+        std::fs::write(&huge, header(MAX_IPC_MEDIA + 1)).unwrap();
+        let huge_uri = format!("chatmedia://localhost/{}", huge.to_string_lossy().replace('/', "%2F"));
+        let refused = serve(&core, &dir, &Request::builder().uri(&huge_uri).body(Vec::new()).unwrap());
+        assert_eq!(refused.status(), StatusCode::PAYLOAD_TOO_LARGE);
+        assert_eq!(tauri::async_runtime::block_on(read_whole(&core, huge.clone())), Ok(None));
+        assert_eq!(tauri::async_runtime::block_on(read_whole(&core, path.clone())).unwrap().as_ref(), Some(&plain));
         // Unencrypted files (even inside media/) and other files of the data directory: refused.
         let plain_file = dir.join("media").join("plain.png");
         std::fs::write(&plain_file, b"not encrypted").unwrap();

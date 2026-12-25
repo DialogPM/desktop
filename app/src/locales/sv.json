@@ -99,6 +99,7 @@
   "kinds": {
     "photo": "Foto",
     "video": "Video",
+    "videoNote": "Videomeddelande",
     "file": "Dokument",
     "voice": "Röstmeddelande",
     "location": "Plats",
@@ -420,7 +421,9 @@
       "peek": "Titta",
       "banner": "Läser utan läskvitton",
       "bannerHint": "Inga läskvitton skickas och chatten förblir oläst på dina andra enheter tills du slår av det här eller svarar."
-    }
+    },
+    "markUnread": "Markera som oläst",
+    "unread": "Oläst"
   },
   "composer": {
     "placeholder": "Skriv ett meddelande",
@@ -441,7 +444,12 @@
     "pastedImages": "Bilder att skicka",
     "openImage": "Bild {{n}}: förhandsgranska och redigera",
     "editImage": "Förhandsgranska och redigera",
-    "removeImage": "Ta bort bild"
+    "removeImage": "Ta bort bild",
+    "sendSilent": "Skicka utan ljud",
+    "compressVideo": "Komprimera video",
+    "compressVideoHint": "Mindre och snabbare att skicka, i 720p. Stäng av för att skicka originalet.",
+    "compressing": "Komprimerar…",
+    "sendOriginal": "Skicka originalet"
   },
   "annotate": {
     "title": "Redigera bild",
@@ -524,6 +532,15 @@
     "slideToLock": "Dra uppåt för att låsa",
     "slideToCancel": "Dra åt vänster för att avbryta"
   },
+  "videoNote": {
+    "record": "Spela in videomeddelande",
+    "send": "Skicka videomeddelande",
+    "draft": "Inspelat videomeddelande, inte skickat ännu",
+    "starting": "Startar kameran…",
+    "review": "Stoppa och titta",
+    "cameraError": "Det gick inte att komma åt kameran eller mikrofonen. Kontrollera behörigheterna och försök igen.",
+    "failed": "Videomeddelandet kunde inte spelas in."
+  },
   "message": {
     "deleted": "Det här meddelandet har raderats",
     "deletedByYou": "Du raderade det här meddelandet",
@@ -568,7 +585,7 @@
     "sendRetrying": "Meddelandet kunde inte skickas än, försöker igen",
     "suspiciousLink": "Kontrollera den här länken: adressen innehåller ovanliga tecken eller ett användarnamn och kan efterlikna en annan webbplats.",
     "dangerousTitle": "Fil som kan vara farlig",
-    "dangerousBody": "”{{name}}” är ett program, ett skript eller ett installationsprogram. Att öppna den kan skada din dator. Spara den bara om du litar på avsändaren och väntade dig den här filen.",
+    "dangerousBody": "”{{name}}” är en filtyp som kan innehålla skadlig kod, till exempel ett program, ett skript, ett installationsprogram, en skivavbild, en webbsida eller ett dokument med makron. Att öppna den kan skada din dator. Spara den bara om du litar på avsändaren och väntade dig den här filen.",
     "dangerousConfirm": "Spara ändå",
     "recipient": "Mottagaren",
     "accountGone": "Det här kontot finns inte längre. Meddelandet kan inte levereras.",
@@ -583,7 +600,8 @@
     "backfillBody": "Filen kan inte längre laddas ner från servern. En annan av dina enheter som fortfarande har den kan skicka den igen, totalsträckskrypterad.",
     "backfillAsk": "Begär från mina andra enheter",
     "backfillRequested": "Dina andra enheter har tillfrågats…",
-    "backfillUnavailable": "Ingen av dina andra enheter har den här filen."
+    "backfillUnavailable": "Ingen av dina andra enheter har den här filen.",
+    "sentSilent": "Skickat utan ljud"
   },
   "lightbox": {
     "zoomIn": "Zooma in",
@@ -646,7 +664,9 @@
     "scanBack": "Säkerhetsnyckeln i personens kod stämmer. Visa din kod nu, så att du blir verifierad på personens telefon också.",
     "showMyCode": "Visa min kod",
     "openChat": "Öppna chatt",
-    "scanBackHint": "Be {{name}} att skanna den här koden med sin telefon."
+    "scanBackHint": "Be {{name}} att skanna den här koden med sin telefon.",
+    "showCode": "Visa QR-kod",
+    "saveImage": "Spara bild"
   },
   "newChat": {
     "title": "Ny chatt",
@@ -1123,6 +1143,10 @@
     "assistant": {
       "title": "AI-assistenter",
       "hint": "Svarar åt dig när du är upptagen"
+    },
+    "storage": {
+      "title": "Lagring",
+      "hint": "Använt utrymme och rensning av media"
     }
   },
   "link": {
@@ -1158,7 +1182,9 @@
     "locked": "{{appName}} är låst",
     "title": "Applås",
     "unlock": "Lås upp",
-    "wrongPassword": "Fel lösenord."
+    "wrongPassword": "Fel lösenord.",
+    "inCall": "Avsluta samtalet först och lås sedan appen.",
+    "now": "Lås nu"
   },
   "notifications": {
     "hidden": "Nytt meddelande"
@@ -1333,6 +1359,17 @@
       "end_dropped": "Anslutningen förlorades",
       "end_failed": "Kunde inte ansluta",
       "videoAdapt": "Videokvaliteten sänktes"
+    },
+    "shareScreenSound": "Dela skärm med ljud",
+    "noScreenSound": "Skärmen delas utan ljud.",
+    "declineWith": {
+      "title": "Avvisa med ett meddelande",
+      "cantTalk": "Kan inte prata just nu",
+      "callBack": "Jag ringer upp",
+      "meeting": "Jag sitter i möte",
+      "callLater": "Ring mig senare",
+      "own": "Eget meddelande",
+      "send": "Avvisa och skicka"
     }
   },
   "kt": {
@@ -1687,7 +1724,11 @@
       "nextPage": "Nästa sida",
       "speakerView": "Talarvy",
       "gridView": "Rutnätsvy"
-    }
+    },
+    "volume": "Volym",
+    "muteForMe": "Stäng av ljudet för mig",
+    "unmuteForMe": "Slå på ljudet för mig",
+    "mutedForMe": "Ljudet avstängt för mig"
   },
   "viewOnce": {
     "toggle": "Visa en gång",
@@ -2752,5 +2793,76 @@
     "active": "Autosvar är på",
     "answered": "Besvarat automatiskt",
     "addAgain": "Lägg till igen"
+  },
+  "tray": {
+    "open": "Öppna {{appName}}",
+    "quit": "Avsluta {{appName}}",
+    "background": "Fortsätt köra i bakgrunden",
+    "backgroundHint": "Meddelanden och samtal kommer fram även när fönstret är stängt. Avsluta via ikonen i menyraden eller systemfältet.",
+    "stillRunning": "{{appName}} körs fortfarande så att meddelanden och samtal kommer fram. Öppna eller avsluta från ikonen i systemfältet."
+  },
+  "shortcuts": {
+    "title": "Kortkommandon",
+    "hint": "Växla mellan chattar utan mus",
+    "nextChat": "Nästa chatt",
+    "prevChat": "Föregående chatt",
+    "chatByNumber": "Gå till chatt 1–9 i listan",
+    "searchChats": "Sök i chattar och meddelanden",
+    "close": "Stäng den öppna chatten eller panelen"
+  },
+  "inviteFriends": {
+    "copyText": "Kopiera inbjudan",
+    "title": "Bjud in vänner",
+    "hint": "Dela din länk eller visa dess QR-kod",
+    "text": "Låt oss prata på {{appName}} — det är privat och totalsträckskrypterat. Lägg till mig här: {{link}}",
+    "needName": "Din inbjudningslänk skapas från ditt användarnamn. Ange ett först."
+  },
+  "chatBackground": {
+    "title": "Chattbakgrund",
+    "forChat": "Bakgrund: {{name}}",
+    "hint": "Bara på den här enheten. Andra ser den inte.",
+    "image": "Egen bild",
+    "badImage": "Bilden kunde inte öppnas.",
+    "blur": "Oskärpa",
+    "dim": "Toning",
+    "useDefault": "Använd standardbakgrunden",
+    "reset": "Återställ",
+    "preset": {
+      "none": "Ingen",
+      "sand": "Sand",
+      "sky": "Himmel",
+      "mint": "Mynta",
+      "rose": "Rosa",
+      "graphite": "Grafit",
+      "dusk": "Skymning",
+      "dawn": "Gryning"
+    }
+  },
+  "storage": {
+    "total": "används av {{appName}} på den här enheten",
+    "recordings": "Samtalsinspelningar",
+    "other": "Övrigt",
+    "database": "Meddelanden och databas",
+    "allMedia": "All media",
+    "clearCache": "Rensa cacheminnet",
+    "clearCacheHint": "Tar bort media som kan laddas ner igen. Dina meddelanden finns kvar.",
+    "clear": "Rensa",
+    "olderThan": "Rensa media äldre än",
+    "age": {
+      "week": "1 vecka",
+      "month": "1 månad",
+      "months3": "3 månader",
+      "months6": "6 månader"
+    },
+    "byChat": "Chattar efter storlek",
+    "empty": "Ingen media på den här enheten.",
+    "confirmTitle": "Rensa media",
+    "again": "Meddelanden och förhandsvisningar finns kvar. Media kan bara laddas ner igen så länge servern har den: högst 30 dagar efter att den skickades.",
+    "kept": "{{size}} kan inte laddas ner igen och behålls därför.",
+    "permanent": "Ta bort även dessa filer",
+    "permanentWarn": "Det finns ingen kopia av dem på servern. De tas bort permanent från den här enheten och {{appName}} kan inte återställa dem.",
+    "deleteForGood": "Ta bort permanent",
+    "nothing": "Det finns inget att rensa här.",
+    "freed": "{{size}} frigjordes"
   }
 }

@@ -1984,7 +1984,7 @@ html[data-theme="dark"] .asst-tile {
 
 .ai-approval-args {
   margin: 0;
-  max-height: 140px;
+  max-height: min(320px, 40vh);
   overflow: auto;
   font-family: var(--mono);
   font-size: 12px;

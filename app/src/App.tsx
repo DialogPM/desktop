@@ -1,10 +1,12 @@
 import { Center, Loader } from "@mantine/core";
 import { useEffect } from "react";
 import { startAppLockWatcher, useAppLock } from "./lib/appLock";
+import { startBackground } from "./lib/background";
 import { startHiddenCloseWatcher } from "./lib/hiddenClose";
 import { MainLayout } from "./features/layout/MainLayout";
 import { DataLockScreen } from "./features/lock/DataLockScreen";
 import { LockScreen } from "./features/lock/LockScreen";
+import { lockAppNow } from "./features/lock/lockNow";
 import { Onboarding } from "./features/onboarding/Onboarding";
 import { SetupScreen } from "./features/onboarding/SetupScreen";
 import { useSetup } from "./lib/setup";
@@ -13,6 +15,7 @@ import { useApp } from "./store/app";
 import { useCall } from "./store/calls";
 import { startEventBridge } from "./store/events";
 import { inGroupCall } from "./store/groupCalls";
+import { startNotificationClicks } from "./store/notificationClicks";
 import { startRemoteWipeWatcher } from "./lib/remoteWipe";
 import { startUserLinks } from "./lib/userLinks";
 
@@ -24,16 +27,20 @@ export function App() {
   useEffect(() => {
     const stop = startEventBridge();
     const stopLock = startAppLockWatcher(() => useCall.getState().call !== null || inGroupCall());
+    const stopBackground = startBackground(lockAppNow);
     const stopHidden = startHiddenCloseWatcher();
     const stopWipe = startRemoteWipeWatcher();
     const stopLinks = startUserLinks();
+    const stopClicks = startNotificationClicks();
     void bootstrap();
     return () => {
       stop();
       stopLock();
+      stopBackground();
       stopHidden();
       stopWipe();
       stopLinks();
+      stopClicks();
     };
   }, []);
 

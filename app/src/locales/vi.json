@@ -97,6 +97,7 @@
   "kinds": {
     "photo": "Ảnh",
     "video": "Video",
+    "videoNote": "Tin nhắn video",
     "file": "Tài liệu",
     "voice": "Tin nhắn thoại",
     "location": "Vị trí",
@@ -417,7 +418,9 @@
       "peek": "Xem lén",
       "banner": "Đang đọc không báo đã đọc",
       "bannerHint": "Không có thông báo đã đọc nào được gửi và cuộc trò chuyện vẫn chưa đọc trên các thiết bị khác của bạn cho đến khi bạn tắt chế độ này hoặc trả lời."
-    }
+    },
+    "markUnread": "Đánh dấu là chưa đọc",
+    "unread": "Chưa đọc"
   },
   "composer": {
     "placeholder": "Nhập tin nhắn",
@@ -438,7 +441,12 @@
     "pastedImages": "Ảnh sẽ gửi",
     "openImage": "Ảnh {{n}}: xem trước và chỉnh sửa",
     "editImage": "Xem trước và chỉnh sửa",
-    "removeImage": "Gỡ ảnh"
+    "removeImage": "Gỡ ảnh",
+    "sendSilent": "Gửi không kèm âm thanh",
+    "compressVideo": "Nén video",
+    "compressVideoHint": "Nhỏ hơn và gửi nhanh hơn, ở 720p. Tắt để gửi bản gốc.",
+    "compressing": "Đang nén…",
+    "sendOriginal": "Gửi bản gốc"
   },
   "annotate": {
     "title": "Chỉnh sửa ảnh",
@@ -521,6 +529,15 @@
     "slideToLock": "Vuốt lên để khóa",
     "slideToCancel": "Vuốt sang trái để hủy"
   },
+  "videoNote": {
+    "record": "Quay tin nhắn video",
+    "send": "Gửi tin nhắn video",
+    "draft": "Tin nhắn video đã quay, chưa gửi",
+    "starting": "Đang bật camera…",
+    "review": "Dừng và xem lại",
+    "cameraError": "Không truy cập được camera hoặc micrô. Hãy kiểm tra quyền và thử lại.",
+    "failed": "Không quay được tin nhắn video."
+  },
   "message": {
     "deleted": "Tin nhắn này đã bị xóa",
     "deletedByYou": "Bạn đã xóa tin nhắn này",
@@ -561,7 +578,7 @@
     "sendRetrying": "Chưa gửi được tin nhắn, đang thử lại",
     "suspiciousLink": "Hãy kiểm tra liên kết này: địa chỉ của nó dùng ký tự bất thường hoặc có tên người dùng, và có thể giả mạo một trang khác.",
     "dangerousTitle": "Tệp có thể nguy hiểm",
-    "dangerousBody": "“{{name}}” là một chương trình, tập lệnh hoặc trình cài đặt. Mở tệp này có thể gây hại cho máy tính của bạn. Chỉ lưu nếu bạn tin tưởng người gửi và đang chờ tệp này.",
+    "dangerousBody": "“{{name}}” là loại tệp có thể chứa mã độc hại, chẳng hạn như chương trình, tập lệnh, trình cài đặt, ảnh đĩa, trang web hoặc tài liệu có macro. Mở tệp này có thể gây hại cho máy tính của bạn. Chỉ lưu nếu bạn tin tưởng người gửi và đang chờ tệp này.",
     "dangerousConfirm": "Vẫn lưu",
     "recipient": "Người nhận",
     "accountGone": "Tài khoản này không còn tồn tại. Không thể gửi tin nhắn.",
@@ -576,7 +593,8 @@
     "backfillBody": "Không thể tải tệp này từ máy chủ nữa. Một thiết bị khác của bạn vẫn còn tệp có thể gửi lại, được mã hóa đầu cuối.",
     "backfillAsk": "Yêu cầu từ các thiết bị khác của tôi",
     "backfillRequested": "Đã hỏi các thiết bị khác của bạn…",
-    "backfillUnavailable": "Không thiết bị nào khác của bạn có tệp này."
+    "backfillUnavailable": "Không thiết bị nào khác của bạn có tệp này.",
+    "sentSilent": "Đã gửi không kèm âm thanh"
   },
   "lightbox": {
     "zoomIn": "Phóng to",
@@ -639,7 +657,9 @@
     "scanBack": "Khóa bảo mật trong mã của họ khớp. Hãy cho họ xem mã của bạn ngay bây giờ để bạn cũng được xác minh trên điện thoại của họ.",
     "showMyCode": "Hiện mã của tôi",
     "openChat": "Mở cuộc trò chuyện",
-    "scanBackHint": "Nhờ {{name}} quét mã này bằng điện thoại."
+    "scanBackHint": "Nhờ {{name}} quét mã này bằng điện thoại.",
+    "showCode": "Hiện mã QR",
+    "saveImage": "Lưu ảnh"
   },
   "newChat": {
     "title": "Trò chuyện mới",
@@ -1108,6 +1128,10 @@
     "assistant": {
       "title": "Trợ lý AI",
       "hint": "Trả lời thay bạn khi bạn bận"
+    },
+    "storage": {
+      "title": "Bộ nhớ",
+      "hint": "Dung lượng đã dùng và xóa tệp phương tiện"
     }
   },
   "link": {
@@ -1143,7 +1167,9 @@
     "locked": "{{appName}} đang bị khóa",
     "title": "Khóa ứng dụng",
     "unlock": "Mở khóa",
-    "wrongPassword": "Sai mật khẩu."
+    "wrongPassword": "Sai mật khẩu.",
+    "inCall": "Hãy kết thúc cuộc gọi trước rồi khóa ứng dụng.",
+    "now": "Khóa ngay"
   },
   "notifications": {
     "hidden": "Tin nhắn mới"
@@ -1318,6 +1344,17 @@
       "end_dropped": "Mất kết nối",
       "end_failed": "Không thể kết nối",
       "videoAdapt": "Đã giảm chất lượng video"
+    },
+    "shareScreenSound": "Chia sẻ màn hình kèm âm thanh",
+    "noScreenSound": "Màn hình đang được chia sẻ không có âm thanh.",
+    "declineWith": {
+      "title": "Từ chối kèm tin nhắn",
+      "cantTalk": "Hiện tôi không nói chuyện được",
+      "callBack": "Tôi sẽ gọi lại",
+      "meeting": "Tôi đang họp",
+      "callLater": "Gọi lại cho tôi sau nhé",
+      "own": "Tin nhắn của bạn",
+      "send": "Từ chối và gửi"
     }
   },
   "kt": {
@@ -1670,7 +1707,11 @@
       "nextPage": "Trang sau",
       "speakerView": "Chế độ người nói",
       "gridView": "Chế độ lưới"
-    }
+    },
+    "volume": "Âm lượng",
+    "muteForMe": "Tắt tiếng với tôi",
+    "unmuteForMe": "Bật tiếng với tôi",
+    "mutedForMe": "Đã tắt tiếng với tôi"
   },
   "viewOnce": {
     "toggle": "Xem một lần",
@@ -2723,5 +2764,76 @@
     "active": "Tự động trả lời đang bật",
     "answered": "Đã tự động trả lời",
     "addAgain": "Thêm lại"
+  },
+  "tray": {
+    "open": "Mở {{appName}}",
+    "quit": "Thoát {{appName}}",
+    "background": "Tiếp tục chạy trong nền",
+    "backgroundHint": "Tin nhắn và cuộc gọi vẫn đến khi đóng cửa sổ. Để thoát, dùng biểu tượng trên thanh menu hoặc khay hệ thống.",
+    "stillRunning": "{{appName}} vẫn đang chạy để nhận tin nhắn và cuộc gọi. Mở hoặc thoát từ biểu tượng ở khay hệ thống."
+  },
+  "shortcuts": {
+    "title": "Phím tắt",
+    "hint": "Chuyển giữa các cuộc trò chuyện không cần chuột",
+    "nextChat": "Cuộc trò chuyện tiếp theo",
+    "prevChat": "Cuộc trò chuyện trước",
+    "chatByNumber": "Đến cuộc trò chuyện 1–9 trong danh sách",
+    "searchChats": "Tìm cuộc trò chuyện và tin nhắn",
+    "close": "Đóng cuộc trò chuyện hoặc bảng đang mở"
+  },
+  "inviteFriends": {
+    "copyText": "Sao chép lời mời",
+    "title": "Mời bạn bè",
+    "hint": "Chia sẻ liên kết hoặc hiện mã QR của bạn",
+    "text": "Hãy trò chuyện trên {{appName}} — riêng tư và mã hóa đầu cuối. Thêm mình tại đây: {{link}}",
+    "needName": "Liên kết mời được tạo từ tên người dùng của bạn. Hãy đặt tên trước."
+  },
+  "chatBackground": {
+    "title": "Hình nền trò chuyện",
+    "forChat": "Hình nền: {{name}}",
+    "hint": "Chỉ trên thiết bị này. Người khác không thấy.",
+    "image": "Ảnh của bạn",
+    "badImage": "Không thể mở ảnh này.",
+    "blur": "Làm mờ",
+    "dim": "Làm nhạt",
+    "useDefault": "Dùng hình nền mặc định",
+    "reset": "Đặt lại",
+    "preset": {
+      "none": "Không có",
+      "sand": "Cát",
+      "sky": "Bầu trời",
+      "mint": "Bạc hà",
+      "rose": "Hồng",
+      "graphite": "Than chì",
+      "dusk": "Hoàng hôn",
+      "dawn": "Bình minh"
+    }
+  },
+  "storage": {
+    "total": "được {{appName}} sử dụng trên thiết bị này",
+    "recordings": "Bản ghi cuộc gọi",
+    "other": "Khác",
+    "database": "Tin nhắn và cơ sở dữ liệu",
+    "allMedia": "Tất cả tệp phương tiện",
+    "clearCache": "Xóa bộ nhớ đệm",
+    "clearCacheHint": "Xóa tệp phương tiện có thể tải lại. Tin nhắn của bạn vẫn còn.",
+    "clear": "Xóa",
+    "olderThan": "Xóa tệp phương tiện cũ hơn",
+    "age": {
+      "week": "1 tuần",
+      "month": "1 tháng",
+      "months3": "3 tháng",
+      "months6": "6 tháng"
+    },
+    "byChat": "Cuộc trò chuyện theo dung lượng",
+    "empty": "Không có tệp phương tiện trên thiết bị này.",
+    "confirmTitle": "Xóa tệp phương tiện",
+    "again": "Tin nhắn và bản xem trước vẫn còn. Chỉ có thể tải lại khi máy chủ còn giữ tệp: tối đa 30 ngày sau khi gửi.",
+    "kept": "{{size}} không thể tải lại nên được giữ lại.",
+    "permanent": "Xóa cả những tệp này",
+    "permanentWarn": "Máy chủ không có bản sao của chúng. Chúng sẽ bị xóa vĩnh viễn khỏi thiết bị này và {{appName}} không thể khôi phục.",
+    "deleteForGood": "Xóa vĩnh viễn",
+    "nothing": "Không có gì để xóa ở đây.",
+    "freed": "Đã giải phóng {{size}}"
   }
 }

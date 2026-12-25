@@ -3,7 +3,7 @@
 
 import { Text } from "@mantine/core";
 import { modals } from "@mantine/modals";
-import { IconArchive, IconArchiveOff, IconBan, IconBellCog, IconEraser, IconEyeOff, IconFileExport, IconFolderPlus, IconPinnedOff } from "@tabler/icons-react";
+import { IconArchive, IconArchiveOff, IconBan, IconBellCog, IconEraser, IconEyeOff, IconFileExport, IconFolderPlus, IconMail, IconPhoto, IconPinnedOff } from "@tabler/icons-react";
 import { openAddToFolder } from "./folders";
 import { Icon } from "../../components/Icon";
 import type { TFunction } from "i18next";
@@ -12,9 +12,11 @@ import { OptionsDialog } from "../../components/OptionsDialog";
 import { askPassword } from "../../components/PasswordPrompt";
 import i18n from "../../i18n";
 import { api } from "../../lib/api";
-import { isMuted } from "../../lib/format";
+import { useChatBackgrounds } from "../../lib/chatBackground";
+import { isMuted, isUnread } from "../../lib/format";
 import type { Conversation } from "../../lib/types";
-import { attempt, loadMessages, notifyOk, openConversation, patchConversation, peekConversation, setBlocked, setReadIncognito } from "../../store/actions";
+import { attempt, loadMessages, markUnread, notifyOk, openConversation, patchConversation, peekConversation, setBlocked, setReadIncognito } from "../../store/actions";
+import { openChatBackground } from "../conversation/ChatBackground";
 import { MuteExceptions } from "./MuteExceptions";
 import { getApp, setApp, upsertContact, upsertConversation } from "../../store/app";
 import { openExportChat } from "./exportDialog";
@@ -338,8 +340,16 @@ export function listActions(conv: Conversation, t: TFunction): MenuAction[] {
       icon: <Icon name="check" size={18} />,
       // While reading without receipts the core marks nothing read (that is the mode): the
       // menu offers "Stop reading without receipts" instead of an action that would do nothing.
-      hidden: conv.unread_count === 0 || !!conv.read_incognito,
+      // A mark set by hand can always be taken back.
+      hidden: !conv.marked_unread && (conv.unread_count === 0 || !!conv.read_incognito),
       onClick: () => void attempt(() => api.markRead({ conversation_id: conv.id })),
+    },
+    {
+      key: "unread",
+      label: t("chat.markUnread"),
+      icon: <IconMail size={18} />,
+      hidden: isUnread(conv),
+      onClick: () => void markUnread(conv.id),
     },
     {
       key: "block",
@@ -413,6 +423,13 @@ export function headerActions(conv: Conversation, t: TFunction, blocked: boolean
       onClick: () => (muted ? void patchConversation(conv.id, { muted_until: null }) : openMuteDialog(conv)),
     },
     exceptionsAction(conv, muted, t),
+    {
+      key: "background",
+      label: t("chatBackground.title"),
+      icon: <IconPhoto size={18} />,
+      hidden: !useChatBackgrounds.getState().available,
+      onClick: () => openChatBackground(conv),
+    },
     incognitoAction(conv, t),
     {
       key: "disappearing",

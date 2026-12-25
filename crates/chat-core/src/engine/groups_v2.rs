@@ -497,7 +497,7 @@ impl Inner {
         self.attest_local(gid, |a| {
             a.tofu = false;
             a.revision = rev;
-            a.members.remove(account_id);
+            a.remove_by_admin(account_id);
         })?;
         // The removed member is told too (it learns it is out when its sync is refused).
         let id = self.broadcast_group_control(gid, GroupChange::MemberRemoved { account: account_id.to_string() }, &[account_id.to_string()])?;
@@ -526,13 +526,16 @@ impl Inner {
     pub(super) async fn put_group_messages_any(&self, group_id: &str, req: &GroupSendReq) -> std::result::Result<Value, ApiErrorOrNet> {
         let s = self.session().map_err(ApiErrorOrNet::Net)?;
         if self.is_group_v2(group_id) {
-            let body = json!({
+            let mut body = json!({
                 "group_id": group_id,
                 "timestamp": req.timestamp,
                 "online": req.online,
                 "content": req.content,
                 "recipients": req.recipients,
             });
+            if req.quiet {
+                body["quiet"] = json!(true);
+            }
             s.api.send_json(reqwest::Method::PUT, "/v2/groups/messages", Some(&body)).await
         } else {
             s.api.put_group_messages(group_id, req).await

@@ -182,7 +182,21 @@ Response `200`:
 ```
 
 `401 unauthorized` on wrong number/password (same response for both).
-`409 too_many_devices` when the device limit is reached.
+
+**At the device limit** a login makes room instead of being refused, because whoever signs in
+with the password may have no device left to unlink another from (a device whose app was
+uninstalled stays in the list). Once the password, and the two-step verification code if the
+account has one, are verified, the server unlinks **one** device: the one idle the longest,
+provided that it has no open connection and was not used for
+`login_replaces_idle_device_hours` (default 24; a server setting, docs/ADMIN-API.md). Idle is
+counted from the later of `last_seen_at` and `created_at`. It is an unlink like any other
+(`DELETE /v1/devices/{device_id}`): the device's keys and queue are deleted, it learns that it
+was removed (revocation status) and the other devices get `devices_changed`. An account over
+its limit (the operator lowered it) has one device replaced too, so a login never raises the
+number. The same applies when an approved login is collected (`POST /v1/auth/login/poll`).
+Linking from a signed-in device (`POST /v1/auth/link`) never replaces a device.
+`409 too_many_devices` when no device qualifies, or the setting is 0.
+
 After a successful login the server pushes `{"kind":"devices_changed"}` to the account's
 other connected devices.
 
@@ -278,6 +292,7 @@ clients (a passkey would open them without the passphrase).
 | DELETE | `/v1/account/passkeys/{id}` | device | `id` = credential id, base64url without padding → 204 |
 | POST | `/v1/auth/passkey/challenge` | none | → `{challenge, rp_id}` (32 bytes, valid 5 minutes) |
 | POST | `/v1/auth/passkey` | none | `{challenge, credential_id, authenticator_data, client_data_json, signature}` → `{number, wrapped_key}` |
+| POST | `/v1/auth/passkey/device` | none | see "Adding a device with a passkey" below |
 
 * Adding asks for the password again (`auth_key`, as `DELETE /v1/account`): a passkey can take
   the account over, so a session token alone must not add one. `platform` is `ios`, `android`
@@ -293,6 +308,40 @@ clients (a passkey would open them without the passphrase).
 * Passkeys survive a password change but not a recovery (with the words or with a passkey):
   each holds a copy of the secret its holder can open. They are deleted with the account,
   including an account deleted for inactivity: that one is restored only with the 24 words.
+
+**Adding a device with a passkey.** The same passkey can add a device and leave everything else
+as it is: the other devices, the password, the 24 words and the passkeys. The client asks for a
+challenge, shows the system's passkey dialog and opens the copy of the account key with
+`POST /v1/auth/passkey`, as above. It then proves that it holds the recovery key: it takes a
+challenge from `POST /v1/auth/recover/challenge` (`{number}`), gets the recovery box from
+`POST /v1/auth/recover/box` when the phrase was replaced, and sends both proofs together:
+
+```
+POST /v1/auth/passkey/device
+{
+  "challenge", "credential_id", "authenticator_data", "client_data_json", "signature",
+  "recover_challenge": "<base64>",
+  "recover_signature": "<base64, Ed25519 of the recovery key>",
+  "device": { ... as in /v1/auth/login ... }
+}
+→ { "account_id", "number", "device_id", "token", "wrapped_account_key", "identity_key", "kdf" }
+
+recover_signature = Ed25519(recovery key, "chatapp-passkey-device-v1:" || recover_challenge || challenge)
+```
+
+* The answer is that of `/v1/auth/link`. The account key stays wrapped with the password, so the
+  app still asks for the password, to lock the data on the new device.
+* The passkey's signature alone is not enough: the recovery signature shows that the client
+  really opened the copy. Its context is its own, so a signature made for a recovery does not
+  add a device, nor the other way round.
+* 401 `passkey not accepted` for every failed check, whatever the reason. Both challenges work
+  once: an answer of the passkey sent a second time gets the same 401. The recovery rate limit
+  applies.
+* Login approval and two-step verification are not asked for, as in a recovery: a passkey is
+  already confirmed with the phone's biometrics or code. The other devices get
+  `devices_changed` and show the new device.
+* At the device limit an idle device gives way as at a login, otherwise 409 `too_many_devices`.
+  403 for a banned account. A server without this endpoint answers 404.
 
 ### Account
 
@@ -408,8 +457,8 @@ SHA-256:
 
 `PUT /v1/devices/current/revocation` (auth) — `{ "hash": "<base64 SHA-256 of the secret>" }` → 204
 
-When devices are removed (`DELETE /v1/devices/{id}`, all old devices on account recovery, all
-devices on account deletion) their hashes are kept in `device_revocations` (about 400 days).
+When devices are removed (`DELETE /v1/devices/{id}`, the idle device a login replaces, all old
+devices on account recovery, all devices on account deletion) their hashes are kept in `device_revocations` (about 400 days).
 Inactive devices unlinked by the server's cleanup job are not recorded.
 
 `POST /v1/devices/revocation-status` (no auth) — `{ "secret": "<base64, 32 bytes>" }` →
@@ -876,8 +925,9 @@ Creates the link, or replaces it (a new token makes the old link stop working).
 `DELETE /v1/groups/{group_id}/invite` (auth, admins) — turns the link off.
 
 `POST /v1/invites/lookup` (auth, 30 per 10 min per account) — `{ "token": "..." }`
-→ `{ "group_id", "approval", "blob", "member_count", "is_member", "requested" }`; `404` for an
-unknown or replaced link.
+→ `{ "group_id", "approval", "blob", "member_count", "is_member", "requested", "banned" }`; `404`
+for an unknown or replaced link. `blob` is `null` for an account banned from the group
+(`"banned": true`): without approval the blob holds the group's current key.
 
 `POST /v1/invites/join` (auth, same limit) — `{ "token": "...", "intro": "<base64, max 4 KiB>" }`
 → `{ "status": "joined" | "requested" | "member", "group_id": "..." }`. Without approval the
@@ -1053,7 +1103,8 @@ account (valid 5 minutes). State becomes `approved`.
 ```
 
 → same response as login plus `"kdf": { ... }`. Pushes `devices_changed` to the other devices.
-Errors: `401` invalid/expired token, `409 too_many_devices`.
+Errors: `401` invalid/expired token, `409 too_many_devices` (no device is replaced here: the
+signed-in device can unlink one).
 
 Encrypted payload (JSON before encryption):
 `{ "account_secret": "<base64 32 bytes>", "account_id": "...", "number": "...", "server_url": "..." }`
@@ -1102,6 +1153,12 @@ client adds `"no_push": true` to the same send requests. The envelopes are store
 delivered as usual, but no push is sent for them: the offer's call push already wakes the
 device, and a "New message" alert for them would be wrong. Ignored together with `call_id`.
 
+A message its sender sent without sound: the client adds `"quiet": true` to the send request
+(`PUT /v1/messages/...`, sealed ones too, `PUT /v1/groups/{id}/messages` and
+`PUT /v2/groups/messages`). The server sends the push without sound (below). The bit is used for
+the push only: it is not stored and not part of the envelope; the recipient's app reads the
+sender's choice in the encrypted content. Absent means false, and an older server ignores it.
+
 FCM message sent by the server for new messages (`message` object of the HTTP v1 API):
 
 ```json
@@ -1116,6 +1173,9 @@ FCM message sent by the server for new messages (`message` object of the HTTP v1
 }
 ```
 
+For a message sent without sound (`quiet`): `data` also has `"quiet": "1"` (the Android app then
+notifies without sound), `collapse_key` is `new_message_quiet`, and `aps` has no `sound`.
+
 For calls: `data` is `{ "type": "call", "call_id": "...", "p": "<tag>" }`, Android `ttl`
 `60s`, APNs alert `loc-key` `INCOMING_CALL` with `apns-expiration` now + 60 s. With a VoIP
 token and `CHATAPP_APNS_KEY_FILE` configured, the server first sends the APNs VoIP push
@@ -1126,7 +1186,8 @@ Rules
 
 * Only for stored (non-`online`) envelopes, when the destination device has no open
   WebSocket or has not acknowledged the envelope within 10 s (3 s for a call offer).
-* At most one message push per device every 10 seconds (coalescing bursts); one call push
+* At most one message push per device every 10 seconds (coalescing bursts; a quiet push never
+  holds back one with sound); one call push
   per device every 30 seconds, whatever the call id.
 * Group envelopes and 1:1 envelopes are treated the same. Receipts/typing are not pushed
   (the client marks them by `content`… the server cannot tell them apart, so every stored
@@ -1517,7 +1578,8 @@ change, removal or account deletion stays reserved for its previous owner for
 
 **Inactive devices.** The maintenance job (every 10 minutes) unlinks devices not seen for `CHATAPP_INACTIVE_DEVICE_DAYS`
 (default 30, 0 = off), keeping the most recently active device of each account; the other
-devices get `devices_changed`.
+devices get `devices_changed`. A login to an account at its device limit may unlink an idle
+device sooner (section "Login").
 
 ---
 

@@ -25,6 +25,7 @@ import { api, IS_TAURI, parseError } from "../lib/api";
 import type { FileTransferSignalEvent, FileTransferSignalKind } from "../lib/backend";
 import { cleanCandidate, isRelayCandidate, MAX_REMOTE_ICE, validDataSdp } from "../lib/callChecks";
 import { relayOnly } from "../lib/callSettings";
+import { confirmDangerous } from "../lib/confirmDangerous";
 import { IS_WEB } from "../lib/ipc";
 import { pickFiles } from "../lib/platform";
 import {
@@ -266,7 +267,7 @@ async function closeIncoming(r: Run, discard: boolean) {
   const next = r.files[r.index];
   if (!discard || !next || !r.folder) return;
   try {
-    const begun = await tauriInvoke<{ file: string }>("transfer_begin", { folder: r.folder, name: next.name, size: next.size });
+    const begun = await tauriInvoke<{ file: string }>("transfer_begin", { folder: r.folder, name: next.name, size: next.size, transfer: r.id, index: r.index });
     await tauriInvoke("transfer_close", { file: begun.file, discard: true });
   } catch {
     // The folder is gone; there is nothing to remove.
@@ -870,6 +871,8 @@ export async function offerFiles(conversationId: string) {
 export async function acceptTransfer(conversationId: string, entry: TransferEntry) {
   const peer = conversationPeer(conversationId);
   if (!TRANSFERS_AVAILABLE || !peer || entry.device === null || runs.has(entry.id)) return;
+  // Programs and the like are asked about here, before any byte is written, as for attachments.
+  if (!(await confirmDangerous(entry.files.map((f) => f.name)))) return;
   const yes = await agreed();
   if (!yes) return;
   const folder = await tauriInvoke<{ token: string; name: string } | null>("transfer_pick_folder");

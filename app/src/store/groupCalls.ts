@@ -64,6 +64,7 @@ import { startRingtone } from "../lib/sounds";
 import { getApp } from "./app";
 import { AUDIO, callMovedTo, callMoveLeft, callsSupported, deviceFallbackNotice, hasTurn, iceServers, localMedia, screenShareSupported, useCall } from "./calls";
 import { applySpeaker, onDeviceChange, openDevice, replaceDeviceTrack, speakerAfterChange, trackDeviceGone, useDevicePrefs, watchDevices, type MediaDeviceEntry } from "../lib/mediaDevices";
+import { displayOptions, usableSound } from "../lib/screenSound";
 import { audioSenders, CallVoiceFx, useCallAudioPrefs, type VoiceEffect } from "../lib/voiceFx";
 import { AudioBitrate, onCellular, peerBitrateCap, prioritizeAudio, QualityMeter, tuned, videoBudget, type SenderCaps } from "../lib/callAudio";
 import { preferVideoCodecs, VideoAdapter } from "../lib/callVideo";
@@ -167,6 +168,14 @@ export interface GroupCallUi {
   activeSpeaker: string | null;
   /** A large call through the media server. */
   sfu: boolean;
+  /** How loud we hear someone (by account; absent: as they are). Only here, for this call. */
+  volumes: Record<string, PeerVolume>;
+}
+
+/** `level` 0-1; `muted`: "mute for me". */
+export interface PeerVolume {
+  level: number;
+  muted: boolean;
 }
 
 interface GroupCallStore {
@@ -355,6 +364,7 @@ function newPair(accountId: string, deviceId: number, relay: boolean): Pair | nu
   const audio = new Audio();
   audio.autoplay = true;
   void applySpeaker(audio, s.speaker);
+  applyVolume(audio, accountId);
   const pair: Pair = {
     key,
     accountId,
@@ -755,6 +765,7 @@ function uiFor(info: GroupCallInfo, phase: GroupCallUi["phase"]): GroupCallUi {
     layout: savedLayout(),
     pinned: null,
     activeSpeaker: null,
+    volumes: {},
     sfu: info.sfu ?? false,
   };
 }
@@ -1062,6 +1073,7 @@ function sfuTrack(s: Session, tag: string, track: MediaStreamTrack, stream: Medi
       audio.autoplay = true;
       void applySpeaker(audio, s.speaker);
       sfu.audios.set(tag, audio);
+      applyVolume(audio, accountOfTag(sfu, tag));
     }
     if (audio.srcObject !== stream) {
       audio.srcObject = stream;
@@ -1129,6 +1141,8 @@ function syncSfuParticipants(s: Session, info: GroupCallInfo) {
     if (p.tag) byTag.set(p.tag, key);
   }
   sfu.byTag = byTag;
+  // A voice may arrive before the list says whose it is.
+  for (const [tag, audio] of sfu.audios) applyVolume(audio, accountOfTag(sfu, tag));
   for (const [tag, audio] of [...sfu.audios.entries()]) {
     if (byTag.has(tag)) continue;
     audio.srcObject = null;
@@ -1469,6 +1483,29 @@ export async function switchGroupCamera(deviceId: string | null, remember = true
   if (swapped.fellBack) deviceFallbackNotice();
 }
 
+const accountOfTag = (sfu: SfuState, tag: string) => {
+  const key = sfu.byTag.get(tag);
+  // An account id has no colon (keyOf).
+  return key ? key.slice(0, key.lastIndexOf(":")) : null;
+};
+
+function applyVolume(audio: HTMLAudioElement, accountId: string | null) {
+  const v = accountId ? useGroupCall.getState().call?.volumes[accountId] : undefined;
+  audio.volume = v?.level ?? 1;
+  audio.muted = v?.muted ?? false;
+}
+
+/** How loud we hear one person, on all their devices: nobody else notices. */
+export function setPeerVolume(accountId: string, patch: Partial<PeerVolume>) {
+  const s = session;
+  const call = useGroupCall.getState().call;
+  if (!s || !call) return;
+  const next: PeerVolume = { ...(call.volumes[accountId] ?? { level: 1, muted: false }), ...patch };
+  setCall({ volumes: { ...call.volumes, [accountId]: { ...next, level: Math.min(1, Math.max(0, next.level)) } } });
+  for (const p of s.pairs.values()) if (p.accountId === accountId) applyVolume(p.audio, accountId);
+  if (s.sfu) for (const [tag, audio] of s.sfu.audios) if (accountOfTag(s.sfu, tag) === accountId) applyVolume(audio, accountId);
+}
+
 /** Plays everyone's voice on another output (null: the default; only where the webview can). */
 export async function switchGroupSpeaker(deviceId: string | null, remember = true) {
   if (remember) useDevicePrefs.getState().setPref("speaker", deviceId);
@@ -1500,7 +1537,6 @@ function groupDevicesChanged(devices: MediaDeviceEntry[]) {
 }
 onDeviceChange(groupDevicesChanged);
 
-const SCREEN: MediaTrackConstraints = { frameRate: { ideal: 15, max: 30 } };
 const CAMERA: MediaTrackConstraints = { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 }, facingMode: "user" };
 
 /** Puts `track` (our screen, our camera, or nothing) on the video section of a pair. False
@@ -1518,7 +1554,7 @@ async function sendVideo(pair: Pair, track: MediaStreamTrack | null): Promise<bo
 }
 
 /** Shares our screen with everyone in the call (the system asks which screen or window). */
-export async function startGroupScreenShare() {
+export async function startGroupScreenShare(sound = false) {
   const s = session;
   const call = useGroupCall.getState().call;
   if (!s || !call || s.ended || call.phase !== "active" || call.screenOn) return;
@@ -1528,7 +1564,7 @@ export async function startGroupScreenShare() {
   }
   let stream: MediaStream;
   try {
-    stream = await navigator.mediaDevices.getDisplayMedia({ video: SCREEN, audio: false });
+    stream = await navigator.mediaDevices.getDisplayMedia(displayOptions(sound));
   } catch (e) {
     // Cancelled in the system's picker: nothing to say.
     if (!(e instanceof DOMException && e.name === "NotAllowedError")) {
@@ -1549,6 +1585,28 @@ export async function startGroupScreenShare() {
   track.onended = () => {
     if (session === s && s.screen === stream) void stopGroupScreenShare();
   };
+  // The sound, mixed into our voice. Without it (not chosen in the picker, or it would carry
+  // the call's own voices) the screen is shared all the same.
+  if (sound) {
+    const extra = usableSound(stream);
+    try {
+      if (extra) {
+        await s.fx.share(extra);
+        extra.onended = () => {
+          if (session === s && s.screen === stream) void s.fx.share(null).catch(() => undefined);
+        };
+      }
+    } catch (e) {
+      console.warn("screen sound", e);
+      extra?.stop();
+      void s.fx.share(null).catch(() => undefined);
+    }
+    if (session !== s || s.ended || s.screen !== stream) {
+      if (session !== s || s.ended) s.fx.stop();
+      return;
+    }
+    if (!extra || extra.readyState === "ended") notifications.show({ message: i18n.t("call.noScreenSound") });
+  }
   setCall({ screenOn: true });
   if (s.sfu) {
     await s.sfu.link?.video.replaceTrack(track).catch((e: unknown) => console.warn("sfu: screen", e));
@@ -1577,6 +1635,7 @@ export async function stopGroupScreenShare() {
   });
   setCall({ screenOn: false });
   if (s.ended) return;
+  void s.fx.share(null).catch((e: unknown) => console.warn("screen sound", e));
   const camera = s.stream?.getVideoTracks()[0] ?? null;
   if (s.sfu) {
     await s.sfu.link?.video.replaceTrack(camera).catch((e: unknown) => console.warn("sfu: camera back", e));

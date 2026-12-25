@@ -21,18 +21,13 @@ import { api, IS_TAURI } from "./api";
 import { openJoinLink } from "../features/groups/InviteDialogs";
 import { useAppLock } from "./appLock";
 import { INVITE_LINK_RE, isWebInviteLink } from "./inviteLinks";
+import { sessionReady } from "./sessionReady";
 import { useSetup } from "./setup";
 import { USER_LINK_SERVER, userLinksAvailable, usernameOfLink } from "./userLinkParse";
 
 /** What waits to be opened: a username, or a group invite link. */
 let pending: { name: string } | { join: string } | null = null;
 let asking = false;
-
-function ready(): boolean {
-  const s = useApp.getState().appState;
-  if (!s || s.status !== "ready" || !s.account || !s.local_protected || s.pending_mnemonic?.length) return false;
-  return !useAppLock.getState().locked && !useSetup.getState().pending.includes(s.account.account_id);
-}
 
 function warn(message: string) {
   notifications.show({ color: "red", message });
@@ -93,7 +88,7 @@ async function open(name: string) {
 }
 
 async function drain() {
-  if (!pending || asking || !ready()) return;
+  if (!pending || asking || !sessionReady()) return;
   const next = pending;
   pending = null;
   asking = true;

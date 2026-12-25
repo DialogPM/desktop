@@ -99,6 +99,7 @@
   "kinds": {
     "photo": "Foto",
     "video": "Video",
+    "videoNote": "Mesazh video",
     "file": "Dokument",
     "voice": "Mesazh zanor",
     "location": "Vendndodhja",
@@ -420,7 +421,9 @@
       "peek": "Hidhi një sy",
       "banner": "Duke lexuar pa konfirmim leximi",
       "bannerHint": "Nuk dërgohen konfirmime leximi dhe biseda mbetet e palexuar në pajisjet e tua të tjera derisa ta çaktivizosh ose të përgjigjesh."
-    }
+    },
+    "markUnread": "Shëno si të palexuar",
+    "unread": "E palexuar"
   },
   "composer": {
     "placeholder": "Shkruaj një mesazh",
@@ -441,7 +444,12 @@
     "pastedImages": "Imazhe për t'u dërguar",
     "openImage": "Imazhi {{n}}: pamje paraprake dhe redaktim",
     "editImage": "Pamje paraprake dhe redaktim",
-    "removeImage": "Hiq imazhin"
+    "removeImage": "Hiq imazhin",
+    "sendSilent": "Dërgo pa zë",
+    "compressVideo": "Ngjesh videon",
+    "compressVideoHint": "Më e vogël dhe më e shpejtë për t'u dërguar, në 720p. Çaktivizoje për të dërguar origjinalin.",
+    "compressing": "Po ngjeshet…",
+    "sendOriginal": "Dërgo origjinalin"
   },
   "annotate": {
     "title": "Redakto imazhin",
@@ -524,6 +532,15 @@
     "slideToLock": "Rrëshqit lart për ta kyçur",
     "slideToCancel": "Rrëshqit majtas për ta anuluar"
   },
+  "videoNote": {
+    "record": "Regjistro mesazh video",
+    "send": "Dërgo mesazhin video",
+    "draft": "Mesazh video i regjistruar, ende i padërguar",
+    "starting": "Kamera po niset…",
+    "review": "Ndalo dhe shiko",
+    "cameraError": "Nuk u arrit qasja te kamera ose mikrofoni. Kontrollo lejet dhe provo sërish.",
+    "failed": "Mesazhi video nuk u regjistrua dot."
+  },
   "message": {
     "deleted": "Ky mesazh u fshi",
     "deletedByYou": "E fshive këtë mesazh",
@@ -568,7 +585,7 @@
     "sendRetrying": "Mesazhi nuk u dërgua dot ende, po riprovohet",
     "suspiciousLink": "Kontrollo këtë lidhje: adresa e saj përdor karaktere të pazakonta ose një emër përdoruesi dhe mund të imitojë një sajt tjetër.",
     "dangerousTitle": "Skedar potencialisht i rrezikshëm",
-    "dangerousBody": "“{{name}}” është program, skript ose instalues. Hapja e tij mund ta dëmtojë kompjuterin. Ruaje vetëm nëse i beson dërguesit dhe e prisje këtë skedar.",
+    "dangerousBody": "“{{name}}” është një lloj skedari që mund të përmbajë kod të dëmshëm, si program, skript, instalues, imazh disku, faqe uebi ose dokument me makro. Hapja e tij mund ta dëmtojë kompjuterin. Ruaje vetëm nëse i beson dërguesit dhe e prisje këtë skedar.",
     "dangerousConfirm": "Ruaje gjithsesi",
     "recipient": "Marrësi",
     "accountGone": "Kjo llogari nuk ekziston më. Mesazhi nuk mund të dorëzohet.",
@@ -583,7 +600,8 @@
     "backfillBody": "Ky skedar nuk mund të shkarkohet më nga serveri. Një pajisje tjetër e jotja që e ka ende mund ta dërgojë përsëri, e enkriptuar skaj më skaj.",
     "backfillAsk": "Kërkoje nga pajisjet e mia të tjera",
     "backfillRequested": "U pyetën pajisjet e tua të tjera…",
-    "backfillUnavailable": "Asnjë nga pajisjet e tua të tjera nuk e ka këtë skedar."
+    "backfillUnavailable": "Asnjë nga pajisjet e tua të tjera nuk e ka këtë skedar.",
+    "sentSilent": "Dërguar pa zë"
   },
   "lightbox": {
     "zoomIn": "Zmadho",
@@ -646,7 +664,9 @@
     "scanBack": "Çelësi i sigurisë në kodin e tij përputhet. Tregoji tani kodin tënd, që të verifikohesh edhe në telefonin e tij.",
     "showMyCode": "Shfaq kodin tim",
     "openChat": "Hap bisedën",
-    "scanBackHint": "Kërkoji {{name}} ta skanojë këtë kod me telefonin e vet."
+    "scanBackHint": "Kërkoji {{name}} ta skanojë këtë kod me telefonin e vet.",
+    "showCode": "Shfaq kodin QR",
+    "saveImage": "Ruaj imazhin"
   },
   "newChat": {
     "title": "Bisedë e re",
@@ -1123,6 +1143,10 @@
     "assistant": {
       "title": "Asistentët AI",
       "hint": "Përgjigjen për ty kur je i zënë"
+    },
+    "storage": {
+      "title": "Hapësira",
+      "hint": "Hapësira e përdorur dhe fshirja e mediave"
     }
   },
   "link": {
@@ -1158,7 +1182,9 @@
     "locked": "{{appName}} është i kyçur",
     "title": "Kyçja e aplikacionit",
     "unlock": "Shkyç",
-    "wrongPassword": "Fjalëkalim i gabuar."
+    "wrongPassword": "Fjalëkalim i gabuar.",
+    "inCall": "Mbylle së pari thirrjen, pastaj kyçe aplikacionin.",
+    "now": "Kyç tani"
   },
   "notifications": {
     "hidden": "Mesazh i ri"
@@ -1333,6 +1359,17 @@
       "end_dropped": "Lidhja humbi",
       "end_failed": "Nuk u lidh dot",
       "videoAdapt": "Cilësia e videos u ul"
+    },
+    "shareScreenSound": "Ndaj ekranin me zë",
+    "noScreenSound": "Ekrani po ndahet pa zë.",
+    "declineWith": {
+      "title": "Refuzo me një mesazh",
+      "cantTalk": "Nuk flas dot tani",
+      "callBack": "Të telefonoj unë",
+      "meeting": "Jam në mbledhje",
+      "callLater": "Më telefono më vonë",
+      "own": "Mesazhi yt",
+      "send": "Refuzo dhe dërgo"
     }
   },
   "kt": {
@@ -1687,7 +1724,11 @@
       "nextPage": "Faqja tjetër",
       "speakerView": "Pamja e folësit",
       "gridView": "Pamja rrjetë"
-    }
+    },
+    "volume": "Volumi",
+    "muteForMe": "Hiqi zërin për mua",
+    "unmuteForMe": "Ktheji zërin për mua",
+    "mutedForMe": "Pa zë për mua"
   },
   "viewOnce": {
     "toggle": "Shiko një herë",
@@ -2752,5 +2793,76 @@
     "active": "Përgjigjja automatike është aktive",
     "answered": "U përgjigj automatikisht",
     "addAgain": "Shto sërish"
+  },
+  "tray": {
+    "open": "Hap {{appName}}",
+    "quit": "Mbyll {{appName}}",
+    "background": "Vazhdo në sfond",
+    "backgroundHint": "Mesazhet dhe thirrjet vijnë edhe kur dritarja është e mbyllur. Për ta mbyllur aplikacionin përdor ikonën në shiritin e menysë ose në zonën e njoftimeve.",
+    "stillRunning": "{{appName}} është ende në punë, ndaj mesazhet dhe thirrjet vijnë. Hape ose mbylle nga ikona në zonën e njoftimeve."
+  },
+  "shortcuts": {
+    "title": "Shkurtore tastiere",
+    "hint": "Kalo mes bisedave pa miun",
+    "nextChat": "Biseda tjetër",
+    "prevChat": "Biseda e mëparshme",
+    "chatByNumber": "Shko te biseda 1–9 e listës",
+    "searchChats": "Kërko biseda dhe mesazhe",
+    "close": "Mbyll bisedën ose panelin e hapur"
+  },
+  "inviteFriends": {
+    "copyText": "Kopjo ftesën",
+    "title": "Fto miq",
+    "hint": "Ndaj lidhjen tënde ose trego kodin e saj QR",
+    "text": "Le të flasim në {{appName}} — është private dhe e enkriptuar skaj më skaj. Më shto këtu: {{link}}",
+    "needName": "Lidhja e ftesës krijohet nga emri yt i përdoruesit. Vendose atë së pari."
+  },
+  "chatBackground": {
+    "title": "Sfondi i bisedës",
+    "forChat": "Sfondi: {{name}}",
+    "hint": "Vetëm në këtë pajisje. Të tjerët nuk e shohin.",
+    "image": "Imazhi yt",
+    "badImage": "Imazhi nuk u hap dot.",
+    "blur": "Turbullimi",
+    "dim": "Zbehja",
+    "useDefault": "Përdor sfondin e parazgjedhur",
+    "reset": "Rivendos",
+    "preset": {
+      "none": "Asnjë",
+      "sand": "Rërë",
+      "sky": "Qiell",
+      "mint": "Mente",
+      "rose": "Trëndafil",
+      "graphite": "Grafit",
+      "dusk": "Muzg",
+      "dawn": "Agim"
+    }
+  },
+  "storage": {
+    "total": "të përdorura nga {{appName}} në këtë pajisje",
+    "recordings": "Regjistrimet e thirrjeve",
+    "other": "Të tjera",
+    "database": "Mesazhet dhe baza e të dhënave",
+    "allMedia": "Të gjitha mediat",
+    "clearCache": "Pastro memorien e përkohshme",
+    "clearCacheHint": "Fshin mediat që mund të shkarkohen sërish. Mesazhet mbeten.",
+    "clear": "Fshi",
+    "olderThan": "Fshi mediat më të vjetra se",
+    "age": {
+      "week": "1 javë",
+      "month": "1 muaj",
+      "months3": "3 muaj",
+      "months6": "6 muaj"
+    },
+    "byChat": "Bisedat sipas madhësisë",
+    "empty": "Nuk ka media në këtë pajisje.",
+    "confirmTitle": "Fshi mediat",
+    "again": "Mesazhet dhe pamjet paraprake mbeten. Mediat mund të shkarkohen sërish vetëm sa kohë i ka serveri: e shumta 30 ditë pas dërgimit.",
+    "kept": "{{size}} nuk mund të shkarkohen sërish, prandaj ruhen.",
+    "permanent": "Fshi edhe këta skedarë",
+    "permanentWarn": "Në server nuk ka kopje të tyre. Do të hiqen përgjithmonë nga kjo pajisje dhe {{appName}} nuk mund t'i kthejë.",
+    "deleteForGood": "Fshi përgjithmonë",
+    "nothing": "Këtu s'ka asgjë për të fshirë.",
+    "freed": "U liruan {{size}}"
   }
 }

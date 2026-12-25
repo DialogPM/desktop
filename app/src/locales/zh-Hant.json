@@ -97,6 +97,7 @@
   "kinds": {
     "photo": "相片",
     "video": "影片",
+    "videoNote": "影片訊息",
     "file": "文件",
     "voice": "語音訊息",
     "location": "位置",
@@ -417,7 +418,9 @@
       "peek": "偷看",
       "banner": "正在不傳送已讀回執閱讀",
       "bannerHint": "不會傳送已讀回執，在你關閉此模式或回覆之前，該聊天在你的其他裝置上仍保持未讀。"
-    }
+    },
+    "markUnread": "標示為未讀",
+    "unread": "未讀"
   },
   "composer": {
     "placeholder": "輸入訊息",
@@ -438,7 +441,12 @@
     "pastedImages": "要傳送的圖片",
     "openImage": "圖片 {{n}}：預覽和編輯",
     "editImage": "預覽和編輯",
-    "removeImage": "移除圖片"
+    "removeImage": "移除圖片",
+    "sendSilent": "靜音傳送",
+    "compressVideo": "壓縮影片",
+    "compressVideoHint": "以 720p 傳送，更小更快。關閉可傳送原始檔案。",
+    "compressing": "正在壓縮…",
+    "sendOriginal": "傳送原始檔案"
   },
   "annotate": {
     "title": "編輯圖片",
@@ -521,6 +529,15 @@
     "slideToLock": "向上滑動以鎖定",
     "slideToCancel": "向左滑動以取消"
   },
+  "videoNote": {
+    "record": "錄製影片訊息",
+    "send": "傳送影片訊息",
+    "draft": "已錄製的影片訊息，尚未傳送",
+    "starting": "正在啟動相機…",
+    "review": "停止並觀看",
+    "cameraError": "無法存取相機或麥克風。請檢查權限後再試。",
+    "failed": "無法錄製影片訊息。"
+  },
   "message": {
     "deleted": "此訊息已被刪除",
     "deletedByYou": "你刪除了此訊息",
@@ -561,7 +578,7 @@
     "sendRetrying": "暫時未能傳送訊息，正在重試",
     "suspiciousLink": "請檢查此連結：其地址使用了不尋常的字元或用戶名稱，可能在冒充其他網站。",
     "dangerousTitle": "可能有危險的檔案",
-    "dangerousBody": "「{{name}}」是程式、指令碼或安裝程式。開啟它可能會損害你的電腦。只有在你信任傳送者並正在等待此檔案時，才儲存它。",
+    "dangerousBody": "「{{name}}」屬於可能包含有害程式碼的檔案類型，例如程式、指令碼、安裝程式、磁碟映像檔、網頁或含有巨集的文件。開啟它可能會損害你的電腦。只有在你信任傳送者並正在等待此檔案時，才儲存它。",
     "dangerousConfirm": "仍要儲存",
     "recipient": "收件人",
     "accountGone": "此帳戶已不存在。訊息無法送達。",
@@ -576,7 +593,8 @@
     "backfillBody": "此檔案已無法從伺服器下載。你其他仍保有它的裝置可以端對端加密方式再次傳送。",
     "backfillAsk": "向我的其他裝置要求",
     "backfillRequested": "已詢問你的其他裝置…",
-    "backfillUnavailable": "你的其他裝置都沒有這個檔案。"
+    "backfillUnavailable": "你的其他裝置都沒有這個檔案。",
+    "sentSilent": "已靜音傳送"
   },
   "lightbox": {
     "zoomIn": "放大",
@@ -639,7 +657,9 @@
     "scanBack": "對方代碼中的安全金鑰相符。現在向對方出示你的代碼，讓你在對方的手機上亦獲驗證。",
     "showMyCode": "顯示我的代碼",
     "openChat": "開啟聊天",
-    "scanBackHint": "請 {{name}} 用手機掃描此代碼。"
+    "scanBackHint": "請 {{name}} 用手機掃描此代碼。",
+    "showCode": "顯示 QR 碼",
+    "saveImage": "儲存圖片"
   },
   "newChat": {
     "title": "新聊天",
@@ -1108,6 +1128,10 @@
     "assistant": {
       "title": "AI 助理",
       "hint": "在你忙碌時代你回覆"
+    },
+    "storage": {
+      "title": "儲存空間",
+      "hint": "已用空間和清除媒體"
     }
   },
   "link": {
@@ -1143,7 +1167,9 @@
     "locked": "{{appName}} 已上鎖",
     "title": "App 鎖",
     "unlock": "解鎖",
-    "wrongPassword": "密碼錯誤。"
+    "wrongPassword": "密碼錯誤。",
+    "inCall": "請先結束通話，再鎖定應用程式。",
+    "now": "立即鎖定"
   },
   "notifications": {
     "hidden": "新訊息"
@@ -1318,6 +1344,17 @@
       "end_dropped": "連線中斷",
       "end_failed": "無法連線",
       "videoAdapt": "視訊品質降低"
+    },
+    "shareScreenSound": "分享螢幕和聲音",
+    "noScreenSound": "正在分享螢幕，但沒有聲音。",
+    "declineWith": {
+      "title": "拒接並回覆訊息",
+      "cantTalk": "現在不方便通話",
+      "callBack": "我稍後回電",
+      "meeting": "正在開會",
+      "callLater": "請晚點打給我",
+      "own": "自訂訊息",
+      "send": "拒接並傳送"
     }
   },
   "kt": {
@@ -1670,7 +1707,11 @@
       "nextPage": "下一頁",
       "speakerView": "講者檢視",
       "gridView": "格狀檢視"
-    }
+    },
+    "volume": "音量",
+    "muteForMe": "僅對我靜音",
+    "unmuteForMe": "取消對我靜音",
+    "mutedForMe": "已對我靜音"
   },
   "viewOnce": {
     "toggle": "單次檢視",
@@ -2723,5 +2764,76 @@
     "active": "自動接聽已開啟",
     "answered": "已自動接聽",
     "addAgain": "重新新增"
+  },
+  "tray": {
+    "open": "開啟 {{appName}}",
+    "quit": "結束 {{appName}}",
+    "background": "在背景繼續執行",
+    "backgroundHint": "關閉視窗後仍能收到訊息和通話。要結束，請使用選單列或系統匣中的圖示。",
+    "stillRunning": "{{appName}} 仍在執行，可繼續接收訊息和通話。可透過系統匣圖示開啟或結束。"
+  },
+  "shortcuts": {
+    "title": "鍵盤快速鍵",
+    "hint": "不用滑鼠即可切換聊天",
+    "nextChat": "下一個聊天",
+    "prevChat": "上一個聊天",
+    "chatByNumber": "前往清單中的第 1–9 個聊天",
+    "searchChats": "搜尋聊天和訊息",
+    "close": "關閉開啟的聊天或面板"
+  },
+  "inviteFriends": {
+    "copyText": "複製邀請",
+    "title": "邀請好友",
+    "hint": "分享你的連結或出示其 QR 碼",
+    "text": "來 {{appName}} 聊天吧——私密且端對端加密。在這裡加我：{{link}}",
+    "needName": "邀請連結由你的使用者名稱產生，請先設定使用者名稱。"
+  },
+  "chatBackground": {
+    "title": "聊天背景",
+    "forChat": "背景：{{name}}",
+    "hint": "僅在此裝置上，其他人看不到。",
+    "image": "自選圖片",
+    "badImage": "無法開啟此圖片。",
+    "blur": "模糊",
+    "dim": "淡化",
+    "useDefault": "使用預設背景",
+    "reset": "重設",
+    "preset": {
+      "none": "無",
+      "sand": "沙色",
+      "sky": "天空",
+      "mint": "薄荷",
+      "rose": "玫瑰",
+      "graphite": "石墨",
+      "dusk": "黃昏",
+      "dawn": "黎明"
+    }
+  },
+  "storage": {
+    "total": "{{appName}} 在此裝置上占用",
+    "recordings": "通話錄音",
+    "other": "其他",
+    "database": "訊息和資料庫",
+    "allMedia": "所有媒體",
+    "clearCache": "清除快取",
+    "clearCacheHint": "刪除可以重新下載的媒體，訊息會保留。",
+    "clear": "清除",
+    "olderThan": "清除早於以下時間的媒體",
+    "age": {
+      "week": "1 週",
+      "month": "1 個月",
+      "months3": "3 個月",
+      "months6": "6 個月"
+    },
+    "byChat": "依大小排列的聊天",
+    "empty": "此裝置上沒有媒體。",
+    "confirmTitle": "清除媒體",
+    "again": "訊息和預覽會保留。只有伺服器仍保存時才能重新下載媒體：最多為傳送後 30 天。",
+    "kept": "{{size}} 無法重新下載，因此會保留。",
+    "permanent": "同時刪除這些檔案",
+    "permanentWarn": "伺服器上沒有它們的副本。它們將從此裝置永久刪除，{{appName}} 無法復原。",
+    "deleteForGood": "永久刪除",
+    "nothing": "這裡沒有可清除的內容。",
+    "freed": "已釋放 {{size}}"
   }
 }

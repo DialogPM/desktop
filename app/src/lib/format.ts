@@ -1,12 +1,27 @@
 import type { TFunction } from "i18next";
 import type { Conversation } from "./types";
 
+/**
+ * "1234 5678 9012 3456". The groups are separated by no-break spaces: in a right-to-left
+ * language an ordinary space between two groups of digits takes the direction of the text
+ * around it, and the groups are then shown in reverse order.
+ */
 export function formatAccountNumber(n: string): string {
-  return n.replace(/\D/g, "").replace(/(\d{4})(?=\d)/g, "$1 ");
+  return n.replace(/\D/g, "").replace(/(\d{4})(?=\d)/g, "$1\u00a0");
 }
 
 export function digitsOnly(s: string): string {
   return s.replace(/\D/g, "");
+}
+
+/** Shown as unread: unread messages, or marked by hand ("Mark as unread"). */
+export function isUnread(c: { unread_count: number; marked_unread?: boolean }): boolean {
+  return c.unread_count > 0 || !!c.marked_unread;
+}
+
+/** What a chat adds to an unread total: its messages, or one when only marked by hand. */
+export function unreadTotal(c: { unread_count: number; marked_unread?: boolean }): number {
+  return c.unread_count || (c.marked_unread ? 1 : 0);
 }
 
 export function formatBytes(bytes: number, locale: string): string {

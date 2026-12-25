@@ -64,8 +64,8 @@ export const useComposerImages = create<ComposerImagesState>()((set) => ({
 }));
 
 /**
- * A voice message recorded and stopped but not sent yet (the recorder's "stop and listen"),
- * per conversation. Kept in memory only, so it survives leaving the chat: never written to
+ * A voice or video message recorded and stopped but not sent yet (the recorder's "stop and
+ * listen"), per conversation. Kept in memory only, so it survives leaving the chat: never written to
  * disk, dropped when sent or deleted, at logout and when the app quits.
  */
 export interface VoiceDraft {

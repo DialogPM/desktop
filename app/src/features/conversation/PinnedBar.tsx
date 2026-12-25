@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "../../components/Icon";
 import { api } from "../../lib/api";
-import { previewText } from "../../lib/messageText";
+import { isVideoNote, previewText } from "../../lib/messageText";
 import type { Conversation, Message } from "../../lib/types";
 import { useApp } from "../../store/app";
 import { jumpTo, pinMessage } from "./messageActions";
@@ -56,7 +56,7 @@ export function PinnedBar({ conv }: { conv: Conversation }) {
           <span className="pinned-label">{label}</span>
           <span className="pinned-preview truncate">
             {conv.kind === "group" ? `${who}: ` : ""}
-            {previewText(live.kind, live.text, t, live.view_once)}
+            {previewText(live.kind, live.text, t, live.view_once, isVideoNote(live))}
           </span>
         </span>
       </button>

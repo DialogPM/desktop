@@ -20,7 +20,6 @@ import {
   askForScreen,
   declineCall,
   hangUp,
-  screenShareSupported,
   sendCallReaction,
   setVoiceEffect,
   startScreenShare,
@@ -36,6 +35,8 @@ import {
 import { openCallChat, useCallView } from "../../store/callView";
 import { statusText, useElapsed } from "./callStatus";
 import { DeviceButton, SwitchCameraButton } from "./DeviceButton";
+import { DeclineWithMessage } from "./DeclineWithMessage";
+import { ScreenShareButton } from "./ScreenShareButton";
 import { VoiceFxButton } from "./VoiceFxButton";
 import { VoiceWaves } from "./VoiceWaves";
 import { PipButton } from "./PipButton";
@@ -204,23 +205,14 @@ function AddPersonButton({ call, small }: { call: CallState; small?: boolean }) 
 
 /** Share / stop sharing our screen (desktop webviews only). */
 function ScreenButton({ call, small }: { call: CallState; small?: boolean }) {
-  const { t } = useTranslation();
-  if (!screenShareSupported()) return null;
   return (
-    <button
-      type="button"
-      className="call-btn"
-      data-tone="soft"
-      data-size={small ? "sm" : undefined}
-      data-on={call.screenOn}
-      onClick={() => void (call.screenOn ? stopScreenShare() : startScreenShare())}
+    <ScreenShareButton
+      on={call.screenOn}
+      small={small}
       disabled={call.phase !== "active" && call.phase !== "connecting"}
-      aria-pressed={call.screenOn}
-      aria-label={call.screenOn ? t("call.stopSharing") : t("call.shareScreen")}
-    >
-      <Icon name="screen" size={small ? 20 : 24} />
-      <span>{call.screenOn ? t("call.stopSharing") : t("call.shareScreen")}</span>
-    </button>
+      start={(sound) => void startScreenShare(sound)}
+      stop={() => void stopScreenShare()}
+    />
   );
 }
 
@@ -447,6 +439,7 @@ export function CallScreen() {
             </>
           )}
         </div>
+        {incoming && <DeclineWithMessage key={call.callId} call={call} />}
         {!incoming && (
           <div className="call-actions call-actions-secondary">
             <ChatButton call={call} small />

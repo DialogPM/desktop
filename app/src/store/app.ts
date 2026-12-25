@@ -5,6 +5,7 @@ import { create } from "zustand";
 import { useAppLock } from "../lib/appLock";
 import { applyCallSettings, DEFAULT_CALL_SETTINGS } from "../lib/callSettings";
 import { applyAutoAnswer, DEFAULT_AUTO_ANSWER } from "../lib/autoAnswer";
+import { resetChatBackgrounds } from "../lib/chatBackground";
 import { applyMediaSettings, DEFAULT_MEDIA_SETTINGS } from "../lib/mediaSettings";
 import { applyDnd } from "../lib/dnd";
 import { applyProfiles, EMPTY_PROFILES } from "../lib/notificationProfiles";
@@ -37,6 +38,8 @@ export type SettingsSection =
   | "notifications"
   | "devices"
   | "chats"
+  /** Space used on this device (features/settings/StorageSection). */
+  | "storage"
   | "appearance"
   | "language"
   | "about"
@@ -281,6 +284,7 @@ export function resetSession() {
   applyCallSettings(DEFAULT_CALL_SETTINGS);
   applyAutoAnswer(DEFAULT_AUTO_ANSWER);
   applyMediaSettings(DEFAULT_MEDIA_SETTINGS);
+  resetChatBackgrounds();
   resetNotices();
   resetCallLog();
   useVoiceDrafts.setState({ byConv: {} });

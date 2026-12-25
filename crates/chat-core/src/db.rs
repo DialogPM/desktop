@@ -501,6 +501,14 @@ ALTER TABLE notices ADD COLUMN media_mime TEXT;
 -- 38: whether the server was told that a notice was read here (engine/operator.rs). Notices read
 -- before this version are reported once.
 ALTER TABLE notices ADD COLUMN read_reported INTEGER NOT NULL DEFAULT 0;
+"#, r#"
+-- 39: chats marked as unread by hand (engine/mark_unread.rs) and when that last changed (0:
+-- never), so that the latest change of any of our devices wins.
+ALTER TABLE conversations ADD COLUMN marked_unread INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE conversations ADD COLUMN marked_unread_at INTEGER NOT NULL DEFAULT 0;
+"#, r#"
+-- 40: messages sent without sound (content.rs `DataMessage::silent`).
+ALTER TABLE messages ADD COLUMN silent INTEGER NOT NULL DEFAULT 0;
 "#];
 
 pub struct Db {

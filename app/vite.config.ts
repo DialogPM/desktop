@@ -118,6 +118,7 @@ function webRelease(): Plugin {
         [
           "/*",
           `  Content-Security-Policy: ${webCsp()}; frame-ancestors 'self'`,
+          "  Strict-Transport-Security: max-age=31536000; includeSubDomains",
           "  X-Content-Type-Options: nosniff",
           "  Referrer-Policy: no-referrer",
           "  X-Frame-Options: SAMEORIGIN",
@@ -172,7 +173,12 @@ function withoutWebClient(): Plugin {
 
 export default defineConfig(() => ({
   plugins: [react(), ...(WEB ? [webCspMeta(), webRelease()] : [withoutWebClient()])],
-  define: { __APP_VERSION__: JSON.stringify(pkg.version) },
+  define: {
+    __APP_VERSION__: JSON.stringify(pkg.version),
+    // The Mac App Store build (scripts/build-mas.sh) sends no crash reports: see src/lib/sentry.ts,
+    // and init_sentry in src-tauri/src/lib.rs for the native side.
+    __STORE_BUILD__: JSON.stringify(!!process.env.DIALOG_STORE_BUILD),
+  },
   // Prevent Vite from obscuring Rust errors.
   clearScreen: false,
   resolve: {

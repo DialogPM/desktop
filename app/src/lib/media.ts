@@ -56,14 +56,26 @@ function probeMode(): Promise<Mode> {
 
 const MIME: Record<string, string> = {
   png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", gif: "image/gif", webp: "image/webp", heic: "image/heic",
-  bmp: "image/bmp", svg: "image/svg+xml", mp4: "video/mp4", m4v: "video/mp4", mov: "video/quicktime", webm: "video/webm",
+  bmp: "image/bmp", mp4: "video/mp4", m4v: "video/mp4", mov: "video/quicktime", webm: "video/webm",
   ogg: "audio/ogg", oga: "audio/ogg", opus: "audio/ogg", m4a: "audio/mp4", mp3: "audio/mpeg", wav: "audio/wav", aac: "audio/aac",
 };
 
-function mimeOf(path: string, hint?: string): string {
+const RASTER = /^image\/(png|apng|jpeg|gif|webp|avif|heic|heif|heic-sequence|heif-sequence|bmp|x-ms-bmp|tiff|x-icon|vnd\.microsoft\.icon|jxl)$/;
+
+/**
+ * The type a blob: URL may carry. Such a URL has the app's own origin, so only pictures made of
+ * pixels, audio and video keep theirs; anything else (svg, html, xml) becomes an opaque download
+ * that can never run as a page. As safe_mime in src-tauri/src/media.rs.
+ */
+export function safeMime(mime: string | undefined): string {
+  const essence = (mime ?? "").split(";")[0].trim().toLowerCase();
+  return RASTER.test(essence) || /^(audio|video)\/[\w.+-]+$/.test(essence) ? mime! : "application/octet-stream";
+}
+
+export function mimeOf(path: string, hint?: string): string {
   const ext = path.split(".").pop()?.toLowerCase() ?? "";
   if (ext === "webm" && hint?.startsWith("audio/")) return "audio/webm";
-  return MIME[ext] ?? hint ?? "application/octet-stream";
+  return MIME[ext] ?? safeMime(hint);
 }
 
 // Media files are written once under unique names, so a path always maps to the same bytes.
@@ -163,13 +175,13 @@ export function videoStreamUrl(path: string): string | null {
  * caller makes its blob: URL and revokes it when the player goes away.
  */
 export async function readVideoBlob(path: string, size: number, mime: string): Promise<Blob> {
-  if (!IS_TAURI) return new Blob([await invoke<ArrayBuffer>("read_media", { path })], { type: mime });
+  if (!IS_TAURI) return new Blob([await invoke<ArrayBuffer>("read_media", { path })], { type: safeMime(mime) });
   const parts: Blob[] = [];
   for (let start = 0; start < size; start += PIECE) {
     const buf = await invoke<ArrayBuffer>("read_media", { path, start, end: Math.min(size, start + PIECE) });
     parts.push(new Blob([buf]));
   }
-  return new Blob(parts, { type: mime });
+  return new Blob(parts, { type: safeMime(mime) });
 }
 
 /** React hook: a loadable URL for a local media path (undefined while loading or missing). */

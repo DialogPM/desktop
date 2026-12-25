@@ -9,6 +9,7 @@ import { MediaImg } from "../../components/MediaImg";
 import type { Conversation, Message } from "../../lib/types";
 import { useApp } from "../../store/app";
 import { openDisappearingDialog } from "../chats/dialogs";
+import { VideoThumb } from "../conversation/Attachments";
 import { useLightbox } from "../conversation/uiStore";
 import { patchConversation } from "../../store/actions";
 import { toggleMute } from "./infoActions";
@@ -83,8 +84,12 @@ export function MediaSection({ conversationId, onView }: { conversationId: strin
         <div className="media-thumbs">
           {thumbs.map(({ m, a, i }) => (
             <button type="button" key={a.id} onClick={() => a.local_path && a.mime.startsWith("image/") && openLightbox(m, i)} aria-label={a.file_name}>
-              {(a.local_path || a.thumbnail) && (
-                <MediaImg path={a.local_path} fallback={a.thumbnail} mime={a.mime} style={a.local_path ? undefined : { filter: "blur(4px)" }} />
+              {a.mime.startsWith("video/") && a.thumbnail ? (
+                <VideoThumb thumbnail={a.thumbnail} />
+              ) : (
+                (a.local_path || a.thumbnail) && (
+                  <MediaImg path={a.local_path} fallback={a.thumbnail} mime={a.mime} style={a.local_path ? undefined : { filter: "blur(4px)" }} />
+                )
               )}
             </button>
           ))}

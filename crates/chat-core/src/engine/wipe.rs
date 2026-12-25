@@ -31,6 +31,9 @@ impl Inner {
     pub async fn reset_local_data_checked(&self, password: Option<&str>) -> Result<()> {
         if !self.locked.get() {
             self.require_password(password.unwrap_or_default()).await?;
+            // Unlocked, so there is a token to unlink the device with. (While locked there is
+            // none: the device stays in the account's list, as the dialogs say.)
+            self.unlink_this_device().await;
         }
         self.reset_local_data()
     }

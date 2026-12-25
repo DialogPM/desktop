@@ -37,6 +37,11 @@ impl Picked {
         token
     }
 
+    /// A token for a file the app itself made from a picked one (video_shrink.rs).
+    pub fn issue(&self, path: PathBuf) -> PickedFileDto {
+        dto(self, path)
+    }
+
     /// The picked file behind an open token.
     pub fn file(&self, token: &str) -> Option<PathBuf> {
         token.starts_with(OPEN).then(|| self.0.lock().unwrap().0.get(token).cloned()).flatten()
@@ -151,6 +156,20 @@ pub async fn pick_save_path(app: AppHandle, picked: State<'_, Picked>, default_n
     let name = std::path::Path::new(&default_name).file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
     let path = app.dialog().file().set_file_name(&name).blocking_save_file().and_then(|f| f.into_path().ok());
     Ok(path.map(|p| picked.register(SAVE, p)))
+}
+
+/// Saves a picture the UI drew (a QR code) where the user chooses. False when they cancel.
+#[tauri::command]
+pub async fn save_png(app: AppHandle, default_name: String, data: Vec<u8>) -> Result<bool, String> {
+    if !data.starts_with(b"\x89PNG\r\n\x1a\n") {
+        return Err("invalid_input: not a PNG".into());
+    }
+    let name = std::path::Path::new(&default_name).file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+    let Some(path) = app.dialog().file().set_file_name(&name).add_filter("PNG", &["png"]).blocking_save_file().and_then(|f| f.into_path().ok()) else {
+        return Ok(false);
+    };
+    std::fs::write(path, data).map_err(|e| format!("internal: {e}"))?;
+    Ok(true)
 }
 
 #[cfg(test)]

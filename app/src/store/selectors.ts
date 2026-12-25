@@ -1,6 +1,7 @@
 // Derived data hooks.
 
 import { useMemo } from "react";
+import { isUnread } from "../lib/format";
 import type { Contact, Conversation } from "../lib/types";
 import { useApp, type AppStore } from "./app";
 
@@ -46,7 +47,7 @@ export function useSortedContacts(filter: string, includeChats = false): Contact
 
 /** Number of (not archived) conversations with unread messages. */
 export function useUnreadChats(): number {
-  return useApp((s) => Object.values(s.conversations).filter((c) => !c.archived && !c.call_link && c.unread_count > 0).length);
+  return useApp((s) => Object.values(s.conversations).filter((c) => !c.archived && !c.call_link && isUnread(c)).length);
 }
 
 /**

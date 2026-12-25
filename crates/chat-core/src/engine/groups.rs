@@ -605,7 +605,7 @@ impl Inner {
                     self.share_profile_key_in_group(&gid, Some(vec![sender.to_string()]))?;
                     // Hand the newcomer the attested member list (it only has the server's).
                     if let Some(snapshot) = self.outgoing_snapshot(&gid) {
-                        self.send_group_control_to(&gid, GroupChange::Snapshot, &[sender.to_string()], Some(snapshot), None)?;
+                        self.send_group_control_to(&gid, GroupChange::Snapshot, &[sender.to_string()], Some(snapshot), None, vec![])?;
                     }
                     // And the member labels (admins only, engine/group_admin.rs).
                     self.send_labels_to(&gid, &[sender.to_string()])?;
@@ -654,7 +654,7 @@ impl Inner {
         }
         targets.retain(|t| *t != me);
         let snapshot = self.outgoing_snapshot(group_id);
-        let id = self.send_group_control_to(group_id, change, &targets, snapshot, join_proof)?;
+        let id = self.send_group_control_to(group_id, change, &targets, snapshot, join_proof, vec![])?;
         Ok(id)
     }
 
@@ -666,6 +666,7 @@ impl Inner {
         targets: &[String],
         members: Option<Vec<crate::content::AttestedMember>>,
         join_proof: Option<String>,
+        readmitted: Vec<String>,
     ) -> Result<String> {
         let g = self.group_row(group_id)?.ok_or_else(|| CoreError::not_found("group"))?;
         let key = g.group_key.ok_or_else(|| CoreError::internal("group key unknown"))?;
@@ -675,8 +676,10 @@ impl Inner {
             revision: g.revision,
             change,
             id: new_id(),
+            removed: members.is_some().then(|| self.outgoing_removed(group_id)),
             members,
             join_proof,
+            readmitted,
         };
         let me = self.me()?;
         for t in targets.iter().filter(|t| **t != me) {
@@ -1033,6 +1036,7 @@ impl Inner {
             a.revision = rev;
             for acc in accounts {
                 a.members.entry(acc.clone()).or_insert_with(|| "member".into());
+                a.removed.remove(acc);
             }
         })
     }
@@ -1057,7 +1061,9 @@ impl Inner {
         let new_key = crypto::random_bytes::<32>();
         // The removed member may know the invite link: it is replaced by a new one. A conference
         // keeps the link its creator handed out (the removed account is banned from joining
-        // with it, and the creator can replace the link); its blob still gets the new key.
+        // with it, the server no longer gives it the blob, the members refuse it, see
+        // engine/attest.rs, and the creator can replace the link); its blob still gets the new
+        // key.
         // A call link likewise (engine/call_links.rs).
         let keeps_link = g.conference.is_some() || self.call_link_meta(&gid).is_some();
         let new_secret = match (keeps_link, g.invite_on) {
@@ -1090,7 +1096,7 @@ impl Inner {
         self.attest_local(&gid, |a| {
             a.tofu = false;
             a.revision = rev;
-            a.members.remove(account_id);
+            a.remove_by_admin(account_id);
         })?;
         let id = self.broadcast_group_control(&gid, GroupChange::MemberRemoved { account: account_id.to_string() }, &[])?;
         self.insert_system_message(conv_id, "group_member_removed", Some(me), vec![account_id.to_string()], None, Some(format!("grp-{id}")), now_ms())?;

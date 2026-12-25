@@ -1,12 +1,14 @@
-import { ActionIcon, Button, Group, Image, Modal, ScrollArea, SimpleGrid, Stack, Text, Textarea, Tooltip } from "@mantine/core";
+import { ActionIcon, Button, Checkbox, Group, Image, Modal, Progress, ScrollArea, SimpleGrid, Stack, Text, Textarea, Tooltip } from "@mantine/core";
 import { IconMovie } from "@tabler/icons-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "../../components/Icon";
 import { formatBytes } from "../../lib/format";
 import { useIsMobile, useLocale } from "../../lib/hooks";
 import { useMediaSettings } from "../../lib/mediaSettings";
 import { pickFiles, toOutgoingAttachment, type PickedFile } from "../../lib/platform";
+import { canShrinkVideos, forgetShrunk, ShrinkJob, shrinkVideo, worthShrinking } from "../../lib/videoShrink";
+import { pickedVideoFrame } from "../../lib/videoFrame";
 import type { OutgoingAttachment } from "../../lib/types";
 import { sendMessage } from "../../store/actions";
 import { useApp } from "../../store/app";
@@ -30,8 +32,24 @@ function SendMediaInner() {
   const [caption, setCaption] = useState("");
   const [sending, setSending] = useState(false);
   const [viewOnceOn, setViewOnce] = useState(false);
+  const [silent, setSilent] = useState(false);
   // HD: this send in high (or standard) quality instead of the media setting.
   const [hd, setHd] = useState(() => useMediaSettings.getState().high_quality);
+  // Large videos are compressed first, where the system has an encoder for it.
+  const [canShrink, setCanShrink] = useState(false);
+  const [compress, setCompress] = useState(() => !useMediaSettings.getState().high_quality);
+  const [progress, setProgress] = useState<number | null>(null);
+  const job = useRef<ShrinkJob | null>(null);
+  useEffect(() => {
+    let alive = true;
+    void canShrinkVideos().then((ok) => alive && setCanShrink(ok));
+    return () => {
+      alive = false;
+      // Closed while compressing: nothing is sent.
+      job.current?.cancel();
+    };
+  }, []);
+  const offerCompress = canShrink && mode === "media" && files.some(worthShrinking);
   const hasPhoto = mode === "media" && files.some(isImg);
   const photo = async (f: PickedFile): Promise<OutgoingAttachment> => ({ ...(await imageAttachment(f)), hd });
   // Image being annotated (index into `files`).
@@ -43,13 +61,34 @@ function SendMediaInner() {
 
   const send = async () => {
     if (!conversationId) return;
-    if (rejectTooBig(files, t, locale)) return;
+    const quiet = silent ? { silent } : {};
+    const toShrink = offerCompress && compress ? files.filter(worthShrinking) : [];
+    // A video that is too big may fit once compressed: checked again below.
+    if (rejectTooBig(files.filter((f) => !toShrink.includes(f)), t, locale)) return;
     setSending(true);
+    const copies = new Map<PickedFile, PickedFile>();
+    // With a frame of it, seen before it is downloaded; a view-once video shows nothing.
+    const video = async (f: PickedFile) => {
+      const file = copies.get(f) ?? f;
+      return toOutgoingAttachment(file, "video", viewOnce ? {} : await pickedVideoFrame(file));
+    };
     try {
+      if (toShrink.length) {
+        const current = new ShrinkJob();
+        job.current = current;
+        for (const [i, f] of toShrink.entries()) {
+          setProgress(i / toShrink.length);
+          const copy = await shrinkVideo(f, current, (p) => setProgress((i + p) / toShrink.length));
+          if (copy) copies.set(f, copy);
+        }
+        job.current = null;
+        setProgress(null);
+        if (current.cancelled || rejectTooBig(toShrink.map((f) => copies.get(f) ?? f), t, locale)) return;
+      }
       if (viewOnce) {
         const f = files[0];
-        const att = isImg(f) ? await photo(f) : await toOutgoingAttachment(f, "video");
-        await sendMessage({ conversation_id: conversationId, attachments: [att], view_once: true });
+        const att = isImg(f) ? await photo(f) : await video(f);
+        await sendMessage({ conversation_id: conversationId, attachments: [att], view_once: true, ...quiet });
         close();
         return;
       }
@@ -61,14 +100,15 @@ function SendMediaInner() {
       if (images.length) {
         const atts: OutgoingAttachment[] = [];
         for (const f of images) atts.push(await photo(f));
-        await sendMessage({ conversation_id: conversationId, text, attachments: atts });
+        await sendMessage({ conversation_id: conversationId, text, attachments: atts, ...quiet });
         captionUsed = true;
       }
       for (const f of videos) {
         await sendMessage({
           conversation_id: conversationId,
           text: captionUsed ? undefined : text,
-          attachments: [await toOutgoingAttachment(f, "video")],
+          attachments: [await video(f)],
+          ...quiet,
         });
         captionUsed = true;
       }
@@ -77,11 +117,13 @@ function SendMediaInner() {
           conversation_id: conversationId,
           text: captionUsed ? undefined : text,
           attachments: [await toOutgoingAttachment(f, "file")],
+          ...quiet,
         });
         captionUsed = true;
       }
       close();
     } finally {
+      copies.forEach(forgetShrunk);
       setSending(false);
     }
   };
@@ -175,6 +217,19 @@ function SendMediaInner() {
             </Stack>
           )}
         </ScrollArea.Autosize>
+        {offerCompress && (
+          <Checkbox label={t("composer.compressVideo")} description={t("composer.compressVideoHint")} checked={compress} disabled={sending} onChange={(e) => setCompress(e.currentTarget.checked)} />
+        )}
+        {progress !== null && (
+          <Group gap="sm" wrap="nowrap" role="status">
+            <Text size="sm">{t("composer.compressing")}</Text>
+            <Progress value={progress * 100} style={{ flex: 1 }} aria-label={t("composer.compressing")} />
+            <Button size="xs" variant="default" onClick={() => job.current?.sendOriginal()}>
+              {t("composer.sendOriginal")}
+            </Button>
+          </Group>
+        )}
+        <Checkbox label={t("composer.sendSilent")} checked={silent} onChange={(e) => setSilent(e.currentTarget.checked)} />
         <Group gap="xs" wrap="nowrap" align="flex-end">
           <button type="button" className="composer-round" style={{ background: "var(--sunk)" }} onClick={addMore} aria-label={t("composer.addMore")}>
             <Icon name="plus" size={20} />

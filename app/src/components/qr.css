@@ -77,3 +77,47 @@
   transform: translateX(-50%);
   z-index: 2;
 }
+
+/* A link as a QR code (components/LinkQr.tsx, features/chats/InviteFriends.tsx). */
+.link-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 0 2px;
+}
+
+.link-qr .invite-link-text {
+  flex: none;
+  max-width: 100%;
+  text-align: center;
+}
+
+.link-qr-hint {
+  max-width: 320px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.link-qr-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+}
+
+.link-qr-buttons .btn {
+  flex: 1;
+}
+
+.invite-text {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--r-card);
+  background: var(--sunk);
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  user-select: text;
+}

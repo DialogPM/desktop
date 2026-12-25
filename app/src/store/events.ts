@@ -14,12 +14,13 @@ import { applyMediaCheck, applyMediaRetention } from "../lib/mediaRetention";
 import { applyMediaSettings } from "../lib/mediaSettings";
 import { applyDefaultTimer } from "../lib/defaultTimer";
 import { applyChatFolders } from "../lib/chatFolders";
-import { isMuted } from "../lib/format";
-import { previewText } from "../lib/messageText";
+import { isMuted, isUnread, unreadTotal } from "../lib/format";
+import { isVideoNote, previewText } from "../lib/messageText";
 import { promptPreview } from "../features/prompts/promptText";
 import { pollPreview } from "../features/polls/pollText";
 import { getNotifyPrefs } from "../lib/notifyPrefs";
 import { setAppBadge, showNotification } from "../lib/platform";
+import type { NotificationChat } from "../lib/notificationOpen";
 import { playInChat, playIncoming } from "../lib/sounds";
 import { openConversation, openNotices, reloadConversations } from "./actions";
 import { applyNotice, applyNoticeProgress, applyNoticesUnread, markNoticesRead, useNotices } from "./notices";
@@ -60,9 +61,15 @@ function windowFocused() {
   return document.visibilityState === "visible" && document.hasFocus();
 }
 
+/** The chat a click on a notification opens. */
+function chatOf(conversationId: string): NotificationChat | undefined {
+  const accountId = getApp().appState?.account?.account_id;
+  return accountId ? { account_id: accountId, conversation_id: conversationId } : undefined;
+}
+
 function markActiveRead() {
   const { activeId, conversations } = getApp();
-  if (activeId && conversations[activeId]?.unread_count && windowFocused()) {
+  if (activeId && conversations[activeId] && isUnread(conversations[activeId]) && windowFocused()) {
     void api.markRead({ conversation_id: activeId }).catch(() => undefined);
   }
 }
@@ -153,8 +160,8 @@ function onConferenceReminder(r: ConferenceReminder) {
   if (prefs.sound) playIncoming();
   if (windowFocused() || !prefs.desktop) return;
   // "Notification preview" off: the OS may show it on the lock screen, so no title.
-  if (getAppearance().notifPreview) void showNotification(title, r.title);
-  else void showNotification(BRAND_NAME, title);
+  if (getAppearance().notifPreview) void showNotification(title, r.title, chatOf(r.conversation_id));
+  else void showNotification(BRAND_NAME, title, chatOf(r.conversation_id));
 }
 
 /**
@@ -179,7 +186,7 @@ function onMissedCall(ev: MissedCallEvent) {
     },
     i18n.t.bind(i18n),
   );
-  if (n) void showNotification(n.title, n.body);
+  if (n) void showNotification(n.title, n.body, chatOf(ev.conversation_id));
 }
 
 export function startEventBridge(): () => void {
@@ -201,23 +208,24 @@ export function startEventBridge(): () => void {
       const active = s.activeId === ev.conversation_id && messageInView(ev.message, conv);
       if (active && windowFocused()) {
         void api.markRead({ conversation_id: ev.conversation_id }).catch(() => undefined);
-        if (!muted && prefs.soundInChat) playInChat();
+        if (!muted && prefs.soundInChat && !ev.message.silent) playInChat();
         return;
       }
       if (muted) return;
-      if (prefs.sound) playIncoming();
+      // Sent without sound: the notification shows (always silent itself), nothing plays.
+      if (prefs.sound && !ev.message.silent) playIncoming();
       if (!prefs.desktop) return;
       const m = ev.message;
       const t = i18n.t.bind(i18n);
       // "Notification preview" off: neither the content nor who sent it (sender or group name)
       // goes into the notification, which the OS may show on the lock screen or keep in its history.
       if (!getAppearance().notifPreview) {
-        void showNotification(BRAND_NAME, t("notifications.hidden"));
+        void showNotification(BRAND_NAME, t("notifications.hidden"), chatOf(ev.conversation_id));
         return;
       }
-      const body = m.deleted ? t("message.deleted") : m.prompt ? promptPreview(m.prompt.text, t) : m.poll ? pollPreview(m.poll.question, t) : previewText(m.kind, m.text, t, m.view_once);
+      const body = m.deleted ? t("message.deleted") : m.prompt ? promptPreview(m.prompt.text, t) : m.poll ? pollPreview(m.poll.question, t) : previewText(m.kind, m.text, t, m.view_once, isVideoNote(m));
       const title = conv?.kind === "group" ? `${m.sender_name} @ ${conv.title}` : (conv?.title ?? m.sender_name);
-      void showNotification(title, body);
+      void showNotification(title, body, chatOf(ev.conversation_id));
     })),
     onEvent("message_deleted", (p) =>
       later(() => {
@@ -329,7 +337,7 @@ export function startEventBridge(): () => void {
   // Unread count in the document title.
   const updateTitle = () => {
     const convs = Object.values(getApp().conversations);
-    const unread = convs.filter((c) => !c.archived && !isMuted(c)).reduce((n, c) => n + c.unread_count, 0);
+    const unread = convs.filter((c) => !c.archived && !isMuted(c)).reduce((n, c) => n + unreadTotal(c), 0);
     const title = unread > 0 ? `(${unread}) ${BRAND_NAME}` : BRAND_NAME;
     if (document.title !== title) document.title = title;
     void setAppBadge(getNotifyPrefs().badge ? unread : 0);

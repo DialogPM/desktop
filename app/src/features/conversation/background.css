@@ -1,0 +1,108 @@
+/* Chat backgrounds (ChatBackground.tsx, lib/chatBackground.ts). The tints are far enough from
+   both bubbles of every style, in the light and the dark theme. */
+
+[data-bg="sand"] { --bg-fill: linear-gradient(#efe3cc, #efe3cc); }
+[data-bg="sky"] { --bg-fill: linear-gradient(#d6e7f5, #d6e7f5); }
+[data-bg="mint"] { --bg-fill: linear-gradient(#bfe0cc, #bfe0cc); }
+[data-bg="rose"] { --bg-fill: linear-gradient(#f5dadd, #f5dadd); }
+[data-bg="graphite"] { --bg-fill: linear-gradient(#cfd4da, #cfd4da); }
+[data-bg="dusk"] { --bg-fill: linear-gradient(165deg, #d3c9ef, #f3cfd6); }
+[data-bg="dawn"] { --bg-fill: linear-gradient(165deg, #fce3bd, #f7d3d9 55%, #d6e3f5); }
+
+html[data-theme="dark"] [data-bg="sand"] { --bg-fill: linear-gradient(#211b10, #211b10); }
+html[data-theme="dark"] [data-bg="sky"] { --bg-fill: linear-gradient(#0c1a27, #0c1a27); }
+html[data-theme="dark"] [data-bg="mint"] { --bg-fill: linear-gradient(#0c1e15, #0c1e15); }
+html[data-theme="dark"] [data-bg="rose"] { --bg-fill: linear-gradient(#261216, #261216); }
+html[data-theme="dark"] [data-bg="graphite"] { --bg-fill: linear-gradient(#16181b, #16181b); }
+html[data-theme="dark"] [data-bg="dusk"] { --bg-fill: linear-gradient(165deg, #171331, #2c1420); }
+html[data-theme="dark"] [data-bg="dawn"] { --bg-fill: linear-gradient(165deg, #291b0c, #1d1525 55%, #0d1a2a); }
+
+.conversation[data-bg]:not([data-bg="image"]) .message-list {
+  background-image: var(--bg-fill);
+  background-size: 100% 100%;
+}
+
+/* An outline for the bubbles whose own colour comes near the tint. */
+.conversation[data-bg] {
+  --bubble-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.16);
+}
+
+/* A picture: behind the messages, blurred, with the theme's own colour over it
+   (BackgroundPicture in ChatBackground.tsx, the first child of the list). */
+.conversation[data-bg="image"] .message-list {
+  background-image: none;
+}
+
+.chat-bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.chat-bg-pic,
+.chat-bg-dim {
+  position: absolute;
+  inset: 0;
+}
+
+.chat-bg-pic {
+  background: center / cover no-repeat;
+}
+
+.chat-bg-dim {
+  background: var(--chat-bg);
+}
+
+/* What is written straight on the background gets one of its own. */
+.conversation[data-bg] .sys-note {
+  background: color-mix(in srgb, var(--pane) 92%, transparent);
+  color: var(--ink);
+}
+
+.conversation[data-bg] .status-reason {
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: var(--pane);
+}
+
+.bg-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bg-swatch {
+  background: var(--bg-fill, var(--chat-bg)) center / cover no-repeat;
+}
+
+.bg-swatch-add {
+  margin: auto;
+  color: var(--muted);
+}
+
+/* components/RangeRow.tsx */
+.range-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13.5px;
+}
+
+.range-row-label {
+  min-width: 72px;
+}
+
+.range-row input {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--accent);
+}
+
+.range-row-value {
+  min-width: 44px;
+  text-align: end;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}

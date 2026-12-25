@@ -1,6 +1,6 @@
 // Forward, delete and "message info" dialogs (global, driven by useMessageDialogs).
 
-import { Button, Group, Loader, Modal, ScrollArea, Stack, Text, TextInput, UnstyledButton } from "@mantine/core";
+import { Button, Checkbox, Group, Loader, Modal, ScrollArea, Stack, Text, TextInput, UnstyledButton } from "@mantine/core";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StatusTicks } from "../../components/StatusTicks";
@@ -10,7 +10,7 @@ import { UserAvatar } from "../../components/UserAvatar";
 import { api } from "../../lib/api";
 import { formatDateTime } from "../../lib/format";
 import { useIsMobile, useLocale } from "../../lib/hooks";
-import { previewText } from "../../lib/messageText";
+import { isVideoNote, previewText } from "../../lib/messageText";
 import type { MessageInfo, MessageReceipt } from "../../lib/types";
 import { attempt, deleteMessages, notifyOk } from "../../store/actions";
 import { setApp, useApp } from "../../store/app";
@@ -39,6 +39,7 @@ function ForwardInner({ ids }: { ids: string[] }) {
   const conversations = useApp((s) => s.conversations);
   const [query, setQuery] = useState("");
   const [targets, setTargets] = useState<string[]>([]);
+  const [silent, setSilent] = useState(false);
   const [busy, setBusy] = useState(false);
 
   const list = useMemo(() => {
@@ -53,7 +54,7 @@ function ForwardInner({ ids }: { ids: string[] }) {
   const send = async () => {
     setBusy(true);
     const ok = await attempt(async () => {
-      await api.forwardMessages({ message_ids: ids, conversation_ids: targets });
+      await api.forwardMessages({ message_ids: ids, conversation_ids: targets, ...(silent ? { silent } : {}) });
       return true;
     });
     setBusy(false);
@@ -86,6 +87,7 @@ function ForwardInner({ ids }: { ids: string[] }) {
             </UnstyledButton>
           ))}
         </ScrollArea.Autosize>
+        <Checkbox label={t("composer.sendSilent")} checked={silent} onChange={(e) => setSilent(e.currentTarget.checked)} />
         <Group justify="flex-end">
           <Button variant="default" onClick={close}>
             {t("common.cancel")}
@@ -196,9 +198,14 @@ function InfoInner({ id }: { id: string }) {
       ) : (
         <Stack gap="md">
           <div className="bubble" data-out="true" style={{ alignSelf: "flex-end", maxWidth: "90%" }}>
-            <div className="bubble-text">{info.message.deleted ? t("message.deletedByYou") : previewText(info.message.kind, info.message.text, t)}</div>
+            <div className="bubble-text">{info.message.deleted ? t("message.deletedByYou") : previewText(info.message.kind, info.message.text, t, null, isVideoNote(info.message))}</div>
             <div className="bubble-meta">{formatDateTime(info.message.sent_at, locale)}</div>
           </div>
+          {info.message.silent && (
+            <Text size="sm" c="dimmed">
+              {t("message.sentSilent")}
+            </Text>
+          )}
           {read.length > 0 && (
             <div>
               <Group gap={6} mb={4}>

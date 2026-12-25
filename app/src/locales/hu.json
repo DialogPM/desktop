@@ -99,6 +99,7 @@
   "kinds": {
     "photo": "Fénykép",
     "video": "Videó",
+    "videoNote": "Videóüzenet",
     "file": "Dokumentum",
     "voice": "Hangüzenet",
     "location": "Helyzet",
@@ -420,7 +421,9 @@
       "peek": "Betekintés",
       "banner": "Olvasás visszaigazolás nélkül",
       "bannerHint": "Nem küldünk olvasási visszaigazolást, és a csevegés olvasatlan marad a többi eszközödön, amíg ezt ki nem kapcsolod vagy nem válaszolsz."
-    }
+    },
+    "markUnread": "Megjelölés olvasatlanként",
+    "unread": "Olvasatlan"
   },
   "composer": {
     "placeholder": "Írj üzenetet",
@@ -441,7 +444,12 @@
     "pastedImages": "Küldendő képek",
     "openImage": "{{n}}. kép: előnézet és szerkesztés",
     "editImage": "Előnézet és szerkesztés",
-    "removeImage": "Kép eltávolítása"
+    "removeImage": "Kép eltávolítása",
+    "sendSilent": "Küldés hang nélkül",
+    "compressVideo": "Videó tömörítése",
+    "compressVideoHint": "Kisebb és gyorsabban elküldhető, 720p felbontásban. Kapcsolja ki az eredeti küldéséhez.",
+    "compressing": "Tömörítés…",
+    "sendOriginal": "Eredeti küldése"
   },
   "annotate": {
     "title": "Kép szerkesztése",
@@ -524,6 +532,15 @@
     "slideToLock": "Csúsztasd felfelé a zároláshoz",
     "slideToCancel": "Csúsztasd balra a megszakításhoz"
   },
+  "videoNote": {
+    "record": "Videóüzenet felvétele",
+    "send": "Videóüzenet küldése",
+    "draft": "Felvett videóüzenet, még nincs elküldve",
+    "starting": "A kamera indítása…",
+    "review": "Leállítás és megtekintés",
+    "cameraError": "Nem sikerült hozzáférni a kamerához vagy a mikrofonhoz. Ellenőrizd az engedélyeket, és próbáld újra.",
+    "failed": "A videóüzenetet nem sikerült felvenni."
+  },
   "message": {
     "deleted": "Ez az üzenet törölve lett",
     "deletedByYou": "Törölted ezt az üzenetet",
@@ -568,7 +585,7 @@
     "sendRetrying": "Az üzenetet még nem sikerült elküldeni, újrapróbálkozás",
     "suspiciousLink": "Ellenőrizd ezt a linket: a címe szokatlan karaktereket vagy felhasználónevet tartalmaz, és egy másik oldalt utánozhat.",
     "dangerousTitle": "Potenciálisan veszélyes fájl",
-    "dangerousBody": "A(z) „{{name}}” program, szkript vagy telepítő. A megnyitása kárt tehet a számítógépedben. Csak akkor mentsd el, ha megbízol a küldőben, és számítottál erre a fájlra.",
+    "dangerousBody": "A(z) „{{name}}” olyan fájltípus, amely kártékony kódot tartalmazhat, például program, szkript, telepítő, lemezkép, weboldal vagy makrókat tartalmazó dokumentum. A megnyitása kárt tehet a számítógépedben. Csak akkor mentsd el, ha megbízol a küldőben, és számítottál erre a fájlra.",
     "dangerousConfirm": "Mentés mégis",
     "recipient": "A címzett",
     "accountGone": "Ez a fiók már nem létezik. Az üzenetet nem lehet kézbesíteni.",
@@ -583,7 +600,8 @@
     "backfillBody": "Ez a fájl már nem tölthető le a szerverről. Egy másik eszközöd, amelyen még megvan, újra elküldheti végpontok közötti titkosítással.",
     "backfillAsk": "Kérés a többi eszközömtől",
     "backfillRequested": "Megkérdeztük a többi eszközödet…",
-    "backfillUnavailable": "Egyik másik eszközödön sincs meg ez a fájl."
+    "backfillUnavailable": "Egyik másik eszközödön sincs meg ez a fájl.",
+    "sentSilent": "Hang nélkül elküldve"
   },
   "lightbox": {
     "zoomIn": "Nagyítás",
@@ -646,7 +664,9 @@
     "scanBack": "A kódjában lévő biztonsági kulcs egyezik. Most mutasd meg neki a saját kódodat, hogy az ő telefonján is ellenőrzött legyél.",
     "showMyCode": "Saját kódom megjelenítése",
     "openChat": "Csevegés megnyitása",
-    "scanBackHint": "Kérd meg, hogy olvassa be ezt a kódot a telefonjával: {{name}}."
+    "scanBackHint": "Kérd meg, hogy olvassa be ezt a kódot a telefonjával: {{name}}.",
+    "showCode": "QR-kód megjelenítése",
+    "saveImage": "Kép mentése"
   },
   "newChat": {
     "title": "Új csevegés",
@@ -1123,6 +1143,10 @@
     "assistant": {
       "title": "MI-asszisztensek",
       "hint": "Válaszol helyetted, amíg elfoglalt vagy"
+    },
+    "storage": {
+      "title": "Tárhely",
+      "hint": "Felhasznált hely és média törlése"
     }
   },
   "link": {
@@ -1158,7 +1182,9 @@
     "locked": "{{appName}} zárolva",
     "title": "Alkalmazászár",
     "unlock": "Feloldás",
-    "wrongPassword": "Hibás jelszó."
+    "wrongPassword": "Hibás jelszó.",
+    "inCall": "Előbb fejezze be a hívást, majd zárolja az alkalmazást.",
+    "now": "Zárolás most"
   },
   "notifications": {
     "hidden": "Új üzenet"
@@ -1333,6 +1359,17 @@
       "end_dropped": "Megszakadt a kapcsolat",
       "end_failed": "Nem sikerült kapcsolódni",
       "videoAdapt": "Csökkentett videóminőség"
+    },
+    "shareScreenSound": "Képernyő megosztása hanggal",
+    "noScreenSound": "A képernyő hang nélkül van megosztva.",
+    "declineWith": {
+      "title": "Elutasítás üzenettel",
+      "cantTalk": "Most nem tudok beszélni",
+      "callBack": "Visszahívlak",
+      "meeting": "Megbeszélésen vagyok",
+      "callLater": "Hívj később",
+      "own": "Saját üzenet",
+      "send": "Elutasítás és küldés"
     }
   },
   "kt": {
@@ -1687,7 +1724,11 @@
       "nextPage": "Következő oldal",
       "speakerView": "Beszélő nézet",
       "gridView": "Rácsnézet"
-    }
+    },
+    "volume": "Hangerő",
+    "muteForMe": "Némítás nekem",
+    "unmuteForMe": "Némítás feloldása nekem",
+    "mutedForMe": "Nekem némítva"
   },
   "viewOnce": {
     "toggle": "Egyszer megtekinthető",
@@ -2752,5 +2793,76 @@
     "active": "Az automatikus fogadás be van kapcsolva",
     "answered": "Automatikusan fogadva",
     "addAgain": "Újbóli hozzáadás"
+  },
+  "tray": {
+    "open": "{{appName}} megnyitása",
+    "quit": "Kilépés a(z) {{appName}} alkalmazásból",
+    "background": "Futás a háttérben",
+    "backgroundHint": "Az üzenetek és hívások bezárt ablaknál is megérkeznek. Kilépni a menüsor vagy az értesítési terület ikonjával lehet.",
+    "stillRunning": "A(z) {{appName}} tovább fut, így az üzenetek és hívások megérkeznek. Az értesítési terület ikonjával megnyithatja vagy kiléphet."
+  },
+  "shortcuts": {
+    "title": "Billentyűparancsok",
+    "hint": "Váltás a csevegések között egér nélkül",
+    "nextChat": "Következő csevegés",
+    "prevChat": "Előző csevegés",
+    "chatByNumber": "Ugrás a lista 1–9. csevegésére",
+    "searchChats": "Keresés csevegésekben és üzenetekben",
+    "close": "A megnyitott csevegés vagy panel bezárása"
+  },
+  "inviteFriends": {
+    "copyText": "Meghívó másolása",
+    "title": "Barátok meghívása",
+    "hint": "Oszd meg a linkedet, vagy mutasd meg a QR-kódját",
+    "text": "Beszélgessünk a {{appName}} alkalmazásban — privát és végpontok között titkosított. Itt vehetsz fel: {{link}}",
+    "needName": "A meghívó link a felhasználónevedből készül. Előbb állíts be egyet."
+  },
+  "chatBackground": {
+    "title": "Csevegés háttere",
+    "forChat": "Háttér: {{name}}",
+    "hint": "Csak ezen az eszközön. Mások nem látják.",
+    "image": "Saját kép",
+    "badImage": "A képet nem sikerült megnyitni.",
+    "blur": "Elmosás",
+    "dim": "Halványítás",
+    "useDefault": "Alapértelmezett háttér használata",
+    "reset": "Visszaállítás",
+    "preset": {
+      "none": "Nincs",
+      "sand": "Homok",
+      "sky": "Ég",
+      "mint": "Menta",
+      "rose": "Rózsa",
+      "graphite": "Grafit",
+      "dusk": "Alkonyat",
+      "dawn": "Hajnal"
+    }
+  },
+  "storage": {
+    "total": "a(z) {{appName}} által használva ezen az eszközön",
+    "recordings": "Hívásfelvételek",
+    "other": "Egyéb",
+    "database": "Üzenetek és adatbázis",
+    "allMedia": "Minden média",
+    "clearCache": "Gyorsítótár ürítése",
+    "clearCacheHint": "Törli az újra letölthető médiát. Az üzenetek megmaradnak.",
+    "clear": "Törlés",
+    "olderThan": "Ennél régebbi média törlése",
+    "age": {
+      "week": "1 hét",
+      "month": "1 hónap",
+      "months3": "3 hónap",
+      "months6": "6 hónap"
+    },
+    "byChat": "Csevegések méret szerint",
+    "empty": "Nincs média ezen az eszközön.",
+    "confirmTitle": "Média törlése",
+    "again": "Az üzenetek és előnézetek megmaradnak. A média csak addig tölthető le újra, amíg a kiszolgálón megvan: legfeljebb a küldéstől számított 30 napig.",
+    "kept": "{{size}} nem tölthető le újra, ezért megmarad.",
+    "permanent": "Ezeknek a fájloknak a törlése is",
+    "permanentWarn": "Nincs róluk másolat a kiszolgálón. Véglegesen törlődnek erről az eszközről, és a(z) {{appName}} nem tudja visszahozni őket.",
+    "deleteForGood": "Végleges törlés",
+    "nothing": "Itt nincs mit törölni.",
+    "freed": "{{size}} felszabadítva"
   }
 }

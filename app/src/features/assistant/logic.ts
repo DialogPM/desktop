@@ -326,8 +326,13 @@ export function reasonText(state: Pick<AssistantConvState, "reason_code" | "reas
   }
 }
 
-/** Pretty-prints the JSON arguments of a tool call waiting for approval (as is when not JSON). */
+/**
+ * Pretty-prints the JSON arguments of a tool call waiting for approval (as is when not JSON).
+ * The core's text is already pretty and stays untouched: parsing it here would round long
+ * numbers and undo the escapes of invisible characters, so the owner would not see what runs.
+ */
 export function prettyArgs(args: string): string {
+  if (args.includes("\n")) return args;
   try {
     return JSON.stringify(JSON.parse(args), null, 2);
   } catch {

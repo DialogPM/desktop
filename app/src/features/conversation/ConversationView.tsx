@@ -7,6 +7,7 @@ import type { Conversation } from "../../lib/types";
 import { useApp } from "../../store/app";
 import { confirmBlock, confirmDeleteChat, confirmDeleteEnded } from "../chats/dialogs";
 import { BotFooter, BotLanding } from "../bots/BotConversation";
+import { useBackgroundProps } from "./ChatBackground";
 import { ChatHeader } from "./ChatHeader";
 import { Composer } from "./Composer";
 import { MessageList } from "./MessageList";
@@ -82,6 +83,8 @@ export function ConversationView({ conversationId }: { conversationId: string })
     if (!cm?.loaded && !cm?.loading) void loadMessages(conversationId);
   }, [conversationId, view]);
 
+  const background = useBackgroundProps(conversationId);
+
   if (!conv) return null;
   // Message request / group invite from a stranger: accept (or not) before writing.
   const request = !block && isRequest(conv);
@@ -90,7 +93,7 @@ export function ConversationView({ conversationId }: { conversationId: string })
   const assistant = conv.kind === "direct" && !conv.bot && !block ? (conv.assistant_mode ?? null) : null;
 
   const body = (
-    <div className="conversation">
+    <div className="conversation" {...background}>
       {selecting ? <SelectionBar conversationId={conv.id} /> : <ChatHeader conv={conv} />}
       <PinnedBar conv={conv} />
       <ScheduledBar conv={conv} />

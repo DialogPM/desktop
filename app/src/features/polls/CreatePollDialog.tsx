@@ -16,6 +16,7 @@ export function CreatePollDialog({ conversationId, onClose }: { conversationId: 
   const [question, setQuestion] = useState("");
   const [options, setOptions] = useState<string[]>(["", ""]);
   const [multi, setMulti] = useState(false);
+  const [silent, setSilent] = useState(false);
   const [sending, setSending] = useState(false);
   const draft = pollDraft(question, options);
 
@@ -31,7 +32,7 @@ export function CreatePollDialog({ conversationId, onClose }: { conversationId: 
     if (!draft || sending) return;
     setSending(true);
     const replyTo = getApp().composing[conversationId]?.replyTo?.id ?? null;
-    const m = await attempt(() => api.pollSend({ conversation_id: conversationId, question: draft.question, options: draft.options, multi, reply_to: replyTo }));
+    const m = await attempt(() => api.pollSend({ conversation_id: conversationId, question: draft.question, options: draft.options, multi, reply_to: replyTo, ...(silent ? { silent } : {}) }));
     setSending(false);
     if (m) {
       setComposing(conversationId, { replyTo: null });
@@ -72,6 +73,7 @@ export function CreatePollDialog({ conversationId, onClose }: { conversationId: 
           </Group>
         ))}
         <Checkbox label={t("poll.multi")} checked={multi} onChange={(e) => setMulti(e.currentTarget.checked)} />
+        <Checkbox label={t("composer.sendSilent")} checked={silent} onChange={(e) => setSilent(e.currentTarget.checked)} />
         <Text size="xs" c="dimmed">
           {t("poll.visibleHint")}
         </Text>

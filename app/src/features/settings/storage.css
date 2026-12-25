@@ -1,0 +1,67 @@
+/* Settings → Storage (StorageSection.tsx). */
+.storage-total {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.storage-total b {
+  font-size: 28px;
+}
+
+.storage-bar {
+  display: flex;
+  gap: 2px;
+  height: 14px;
+  border-radius: 7px;
+  overflow: hidden;
+  background: var(--sunk);
+}
+
+.storage-bar i {
+  flex: 0 1 0;
+  min-width: 2px;
+}
+
+[data-kind="photos"]:is(.storage-bar i, .storage-dot) { background: #3f83c9; }
+[data-kind="videos"]:is(.storage-bar i, .storage-dot) { background: #8c62d3; }
+[data-kind="voice"]:is(.storage-bar i, .storage-dot) { background: #d88d2f; }
+[data-kind="files"]:is(.storage-bar i, .storage-dot) { background: #37a078; }
+[data-kind="recordings"]:is(.storage-bar i, .storage-dot) { background: #cb5670; }
+[data-kind="other"]:is(.storage-bar i, .storage-dot) { background: #a3a7ae; }
+[data-kind="database"]:is(.storage-bar i, .storage-dot) { background: #69707c; }
+
+.storage-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 8px 14px;
+}
+
+.storage-row + .storage-row {
+  border-top: 1px solid var(--line);
+}
+
+.storage-row > .flex1 {
+  min-width: 0;
+}
+
+.storage-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.storage-size {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.storage-ages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

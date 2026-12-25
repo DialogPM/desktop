@@ -118,6 +118,7 @@ function NoticeItem({ n, fresh }: { n: Notice; fresh: boolean }) {
               <a
                 key={i}
                 href={p.href}
+                rel="noopener noreferrer"
                 title={p.href}
                 onClick={(e) => {
                   e.preventDefault();

@@ -99,6 +99,7 @@
   "kinds": {
     "photo": "Larawan",
     "video": "Video",
+    "videoNote": "Video message",
     "file": "Dokumento",
     "voice": "Voice message",
     "location": "Lokasyon",
@@ -420,7 +421,9 @@
       "peek": "Silip",
       "banner": "Nagbabasa nang walang read receipt",
       "bannerHint": "Walang read receipt na ipinapadala at mananatiling hindi pa nababasa ang chat sa iba mong device hanggang i-off mo ito o sumagot ka."
-    }
+    },
+    "markUnread": "Markahan bilang hindi pa nabasa",
+    "unread": "Hindi pa nabasa"
   },
   "composer": {
     "placeholder": "Mag-type ng mensahe",
@@ -441,7 +444,12 @@
     "pastedImages": "Mga larawang ipapadala",
     "openImage": "Larawan {{n}}: i-preview at i-edit",
     "editImage": "I-preview at i-edit",
-    "removeImage": "Alisin ang larawan"
+    "removeImage": "Alisin ang larawan",
+    "sendSilent": "Ipadala nang walang tunog",
+    "compressVideo": "I-compress ang video",
+    "compressVideoHint": "Mas maliit at mas mabilis ipadala, sa 720p. I-off para ipadala ang orihinal.",
+    "compressing": "Kino-compress…",
+    "sendOriginal": "Ipadala ang orihinal"
   },
   "annotate": {
     "title": "I-edit ang larawan",
@@ -524,6 +532,15 @@
     "slideToLock": "I-slide pataas para i-lock",
     "slideToCancel": "I-slide pakaliwa para kanselahin"
   },
+  "videoNote": {
+    "record": "Mag-record ng video message",
+    "send": "Ipadala ang video message",
+    "draft": "Na-record na video message, hindi pa naipapadala",
+    "starting": "Binubuksan ang camera…",
+    "review": "Ihinto at panoorin",
+    "cameraError": "Hindi ma-access ang camera o mikropono. Tingnan ang mga pahintulot at subukang muli.",
+    "failed": "Hindi ma-record ang video message."
+  },
   "message": {
     "deleted": "Na-delete ang mensaheng ito",
     "deletedByYou": "Na-delete mo ang mensaheng ito",
@@ -568,7 +585,7 @@
     "sendRetrying": "Hindi pa maipadala ang mensahe, sinusubukang muli",
     "suspiciousLink": "Suriin ang link na ito: gumagamit ang address nito ng kakaibang character o user name, at maaaring ginagaya nito ang ibang site.",
     "dangerousTitle": "File na maaaring mapanganib",
-    "dangerousBody": "Ang “{{name}}” ay isang program, script o installer. Maaaring makasira sa iyong computer ang pagbukas nito. I-save lang ito kung pinagkakatiwalaan mo ang nagpadala at inaasahan mo ang file na ito.",
+    "dangerousBody": "Ang “{{name}}” ay uri ng file na puwedeng maglaman ng mapaminsalang code, gaya ng program, script, installer, disk image, web page o dokumentong may mga macro. Maaaring makasira sa iyong computer ang pagbukas nito. I-save lang ito kung pinagkakatiwalaan mo ang nagpadala at inaasahan mo ang file na ito.",
     "dangerousConfirm": "I-save pa rin",
     "recipient": "Ang tatanggap",
     "accountGone": "Wala na ang account na ito. Hindi maihahatid ang mensahe.",
@@ -583,7 +600,8 @@
     "backfillBody": "Hindi na ma-download ang file na ito mula sa server. Ang isa mo pang device na mayroon pa nito ay maaaring ipadala ulit ito, naka-encrypt end-to-end.",
     "backfillAsk": "Hilingin sa iba ko pang device",
     "backfillRequested": "Tinanong na ang iba mong device…",
-    "backfillUnavailable": "Wala sa iba mong device ang may file na ito."
+    "backfillUnavailable": "Wala sa iba mong device ang may file na ito.",
+    "sentSilent": "Ipinadala nang walang tunog"
   },
   "lightbox": {
     "zoomIn": "Mag-zoom in",
@@ -646,7 +664,9 @@
     "scanBack": "Tugma ang susi sa seguridad sa kanyang code. Ipakita mo ngayon ang iyong code para ma-verify ka rin sa kanyang telepono.",
     "showMyCode": "Ipakita ang aking code",
     "openChat": "Buksan ang chat",
-    "scanBackHint": "Hilingin kay {{name}} na i-scan ang code na ito gamit ang kanyang telepono."
+    "scanBackHint": "Hilingin kay {{name}} na i-scan ang code na ito gamit ang kanyang telepono.",
+    "showCode": "Ipakita ang QR code",
+    "saveImage": "I-save ang larawan"
   },
   "newChat": {
     "title": "Bagong chat",
@@ -1123,6 +1143,10 @@
     "assistant": {
       "title": "Mga AI assistant",
       "hint": "Sumasagot para sa iyo habang abala ka"
+    },
+    "storage": {
+      "title": "Storage",
+      "hint": "Nagamit na espasyo at pagbura ng media"
     }
   },
   "link": {
@@ -1158,7 +1182,9 @@
     "locked": "Naka-lock ang {{appName}}",
     "title": "Lock ng app",
     "unlock": "I-unlock",
-    "wrongPassword": "Maling password."
+    "wrongPassword": "Maling password.",
+    "inCall": "Tapusin muna ang tawag, saka i-lock ang app.",
+    "now": "I-lock ngayon"
   },
   "notifications": {
     "hidden": "Bagong mensahe"
@@ -1333,6 +1359,17 @@
       "end_dropped": "Nawala ang koneksyon",
       "end_failed": "Hindi makakonekta",
       "videoAdapt": "Ibinaba ang kalidad ng video"
+    },
+    "shareScreenSound": "Ibahagi ang screen na may tunog",
+    "noScreenSound": "Ibinabahagi ang screen nang walang tunog.",
+    "declineWith": {
+      "title": "Tanggihan nang may mensahe",
+      "cantTalk": "Hindi ako makakausap ngayon",
+      "callBack": "Tatawagan kita",
+      "meeting": "Nasa meeting ako",
+      "callLater": "Tawagan mo ako mamaya",
+      "own": "Sarili mong mensahe",
+      "send": "Tanggihan at ipadala"
     }
   },
   "kt": {
@@ -1687,7 +1724,11 @@
       "nextPage": "Susunod na pahina",
       "speakerView": "View ng nagsasalita",
       "gridView": "Grid view"
-    }
+    },
+    "volume": "Volume",
+    "muteForMe": "I-mute para sa akin",
+    "unmuteForMe": "I-unmute para sa akin",
+    "mutedForMe": "Naka-mute para sa akin"
   },
   "viewOnce": {
     "toggle": "Isang beses tingnan",
@@ -2752,5 +2793,76 @@
     "active": "Naka-on ang awtomatikong pagsagot",
     "answered": "Awtomatikong sinagot",
     "addAgain": "Idagdag ulit"
+  },
+  "tray": {
+    "open": "Buksan ang {{appName}}",
+    "quit": "Isara ang {{appName}}",
+    "background": "Patuloy na tumakbo sa background",
+    "backgroundHint": "Dumarating pa rin ang mga mensahe at tawag kahit sarado ang window. Para isara, gamitin ang icon sa menu bar o system tray.",
+    "stillRunning": "Tumatakbo pa rin ang {{appName}} kaya dumarating ang mga mensahe at tawag. Buksan o isara ito mula sa tray icon."
+  },
+  "shortcuts": {
+    "title": "Mga keyboard shortcut",
+    "hint": "Lumipat ng chat nang walang mouse",
+    "nextChat": "Susunod na chat",
+    "prevChat": "Nakaraang chat",
+    "chatByNumber": "Pumunta sa chat 1–9 sa listahan",
+    "searchChats": "Maghanap ng mga chat at mensahe",
+    "close": "Isara ang bukas na chat o panel"
+  },
+  "inviteFriends": {
+    "copyText": "Kopyahin ang imbitasyon",
+    "title": "Mag-imbita ng mga kaibigan",
+    "hint": "Ibahagi ang iyong link o ipakita ang QR code nito",
+    "text": "Mag-usap tayo sa {{appName}} — pribado at end-to-end encrypted. Idagdag ako rito: {{link}}",
+    "needName": "Ginagawa ang invite link mula sa iyong username. Magtakda muna ng isa."
+  },
+  "chatBackground": {
+    "title": "Background ng chat",
+    "forChat": "Background: {{name}}",
+    "hint": "Sa device na ito lang. Hindi ito nakikita ng iba.",
+    "image": "Sarili mong larawan",
+    "badImage": "Hindi mabuksan ang larawan.",
+    "blur": "Labo",
+    "dim": "Pagkupas",
+    "useDefault": "Gamitin ang default na background",
+    "reset": "I-reset",
+    "preset": {
+      "none": "Wala",
+      "sand": "Buhangin",
+      "sky": "Langit",
+      "mint": "Mint",
+      "rose": "Rosas",
+      "graphite": "Grapito",
+      "dusk": "Takipsilim",
+      "dawn": "Bukang-liwayway"
+    }
+  },
+  "storage": {
+    "total": "ginagamit ng {{appName}} sa device na ito",
+    "recordings": "Mga recording ng tawag",
+    "other": "Iba pa",
+    "database": "Mga mensahe at database",
+    "allMedia": "Lahat ng media",
+    "clearCache": "I-clear ang cache",
+    "clearCacheHint": "Binubura ang media na puwedeng i-download ulit. Mananatili ang mga mensahe mo.",
+    "clear": "Burahin",
+    "olderThan": "Burahin ang media na mas luma sa",
+    "age": {
+      "week": "1 linggo",
+      "month": "1 buwan",
+      "months3": "3 buwan",
+      "months6": "6 na buwan"
+    },
+    "byChat": "Mga chat ayon sa laki",
+    "empty": "Walang media sa device na ito.",
+    "confirmTitle": "Burahin ang media",
+    "again": "Mananatili ang mga mensahe at preview. Mada-download lang ulit ang media habang nasa server pa: hanggang 30 araw pagkatapos ipadala.",
+    "kept": "Hindi na mada-download ulit ang {{size}}, kaya itinatago ito.",
+    "permanent": "Burahin din ang mga file na ito",
+    "permanentWarn": "Walang kopya ng mga ito sa server. Permanenteng aalisin ang mga ito sa device na ito at hindi na maibabalik ng {{appName}}.",
+    "deleteForGood": "Permanenteng burahin",
+    "nothing": "Walang mabubura dito.",
+    "freed": "Nabakante ang {{size}}"
   }
 }

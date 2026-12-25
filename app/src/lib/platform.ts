@@ -10,6 +10,7 @@ import {
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { IS_TAURI } from "./api";
 import { peekMediaSrc, resolveMediaSrc } from "./media";
+import type { NotificationChat } from "./notificationOpen";
 import type { OutgoingAttachment } from "./types";
 
 /**
@@ -240,14 +241,32 @@ export function ensureNotificationPermission(): Promise<boolean> {
   return permission;
 }
 
-export async function showNotification(title: string, body: string) {
+let onChatClick: ((chat: NotificationChat) => void) | null = null;
+
+/** Web client: called with the chat of a clicked notification (store/notificationClicks.ts). In
+ *  the desktop app the native side reports clicks. */
+export function onNotificationClick(handler: (chat: NotificationChat) => void): () => void {
+  onChatClick = handler;
+  return () => {
+    if (onChatClick === handler) onChatClick = null;
+  };
+}
+
+/** `chat`: the one a click opens; without it a click only brings the window back. */
+export async function showNotification(title: string, body: string, chat?: NotificationChat) {
   if (!(await ensureNotificationPermission())) return;
   try {
     if (IS_TAURI) {
-      if ((await nativePermission(false)) === "plugin") sendNotification({ title, body });
-      else await invoke("notify_show", { title, body });
+      // Natively, so that a click brings the window back (src-tauri/src/attention.rs).
+      if (!(await invoke<boolean>("notify_show", { title, body, target: chat ?? null }))) sendNotification({ title, body });
+    } else {
+      const n = new Notification(title, { body, icon: "/icon.svg" });
+      n.onclick = () => {
+        window.focus();
+        n.close();
+        if (chat) onChatClick?.(chat);
+      };
     }
-    else new Notification(title, { body, icon: "/icon.svg" });
   } catch {
     /* notifications are best effort */
   }

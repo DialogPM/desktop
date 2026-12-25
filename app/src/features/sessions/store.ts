@@ -5,6 +5,7 @@
 import { useMediaQuery } from "@mantine/hooks";
 import { create } from "zustand";
 import { api } from "../../lib/api";
+import { isUnread } from "../../lib/format";
 import type { Conversation, Session } from "../../lib/types";
 import { attempt } from "../../store/actions";
 import { getApp, upsertConversation } from "../../store/app";
@@ -96,7 +97,7 @@ export async function openSession(conversationId: string, sessionId: string) {
   if (!c) return;
   upsertConversation(c);
   sessionsChanged(conversationId);
-  if (c.unread_count > 0 && getApp().activeId === conversationId) void api.markRead({ conversation_id: conversationId }).catch(() => undefined);
+  if (isUnread(c) && getApp().activeId === conversationId) void api.markRead({ conversation_id: conversationId }).catch(() => undefined);
 }
 
 /** Keeps the header in step after a rename or a pin of the current session. */

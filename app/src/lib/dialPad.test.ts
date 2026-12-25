@@ -5,8 +5,8 @@ describe("dial pad", () => {
   it("groups the digits by four as they are typed", () => {
     expect(formatDialed("")).toBe("");
     expect(formatDialed("8978")).toBe("8978");
-    expect(formatDialed("89786")).toBe("8978 6");
-    expect(formatDialed("8978661549618667")).toBe("8978 6615 4961 8667");
+    expect(formatDialed("89786")).toBe("8978\u00a06");
+    expect(formatDialed("8978661549618667")).toBe("8978\u00a06615\u00a04961\u00a08667");
   });
 
   it("takes digits up to 16, nothing else", () => {

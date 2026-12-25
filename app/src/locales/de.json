@@ -99,6 +99,7 @@
   "kinds": {
     "photo": "Foto",
     "video": "Video",
+    "videoNote": "Videonachricht",
     "file": "Dokument",
     "voice": "Sprachnachricht",
     "location": "Standort",
@@ -420,7 +421,9 @@
       "peek": "Reinschauen",
       "banner": "Lesen ohne Lesebestätigung",
       "bannerHint": "Es werden keine Lesebestätigungen gesendet und der Chat bleibt auf deinen anderen Geräten ungelesen, bis du dies deaktivierst oder antwortest."
-    }
+    },
+    "markUnread": "Als ungelesen markieren",
+    "unread": "Ungelesen"
   },
   "composer": {
     "placeholder": "Nachricht schreiben",
@@ -441,7 +444,12 @@
     "pastedImages": "Zu sendende Bilder",
     "openImage": "Bild {{n}}: Vorschau und Bearbeiten",
     "editImage": "Vorschau und Bearbeiten",
-    "removeImage": "Bild entfernen"
+    "removeImage": "Bild entfernen",
+    "sendSilent": "Ohne Ton senden",
+    "compressVideo": "Video komprimieren",
+    "compressVideoHint": "Kleiner und schneller gesendet, in 720p. Ausschalten, um das Original zu senden.",
+    "compressing": "Wird komprimiert…",
+    "sendOriginal": "Original senden"
   },
   "annotate": {
     "title": "Bild bearbeiten",
@@ -524,6 +532,15 @@
     "slideToLock": "Zum Sperren nach oben schieben",
     "slideToCancel": "Zum Abbrechen nach links schieben"
   },
+  "videoNote": {
+    "record": "Videonachricht aufnehmen",
+    "send": "Videonachricht senden",
+    "draft": "Aufgenommene Videonachricht, noch nicht gesendet",
+    "starting": "Kamera wird gestartet…",
+    "review": "Stoppen und ansehen",
+    "cameraError": "Kein Zugriff auf Kamera oder Mikrofon. Prüfe die Berechtigungen und versuche es erneut.",
+    "failed": "Die Videonachricht konnte nicht aufgenommen werden."
+  },
   "message": {
     "deleted": "Diese Nachricht wurde gelöscht",
     "deletedByYou": "Du hast diese Nachricht gelöscht",
@@ -568,7 +585,7 @@
     "sendRetrying": "Die Nachricht konnte noch nicht gesendet werden, neuer Versuch läuft",
     "suspiciousLink": "Prüfe diesen Link: Seine Adresse enthält ungewöhnliche Zeichen oder einen Benutzernamen und könnte eine andere Website nachahmen.",
     "dangerousTitle": "Möglicherweise gefährliche Datei",
-    "dangerousBody": "„{{name}}“ ist ein Programm, Skript oder Installationsprogramm. Das Öffnen kann deinem Computer schaden. Speichere es nur, wenn du dem Absender vertraust und diese Datei erwartet hast.",
+    "dangerousBody": "„{{name}}“ ist ein Dateityp, der schädlichen Code enthalten kann, etwa ein Programm, ein Skript, ein Installationsprogramm, ein Datenträgerabbild, eine Webseite oder ein Dokument mit Makros. Das Öffnen kann deinem Computer schaden. Speichere sie nur, wenn du dem Absender vertraust und diese Datei erwartet hast.",
     "dangerousConfirm": "Trotzdem speichern",
     "recipient": "Der Empfänger",
     "accountGone": "Dieses Konto existiert nicht mehr. Die Nachricht kann nicht zugestellt werden.",
@@ -583,7 +600,8 @@
     "backfillBody": "Diese Datei kann nicht mehr vom Server geladen werden. Ein anderes deiner Geräte, das sie noch hat, kann sie erneut senden, Ende-zu-Ende-verschlüsselt.",
     "backfillAsk": "Von meinen anderen Geräten anfordern",
     "backfillRequested": "Deine anderen Geräte wurden gefragt…",
-    "backfillUnavailable": "Keines deiner anderen Geräte hat diese Datei."
+    "backfillUnavailable": "Keines deiner anderen Geräte hat diese Datei.",
+    "sentSilent": "Ohne Ton gesendet"
   },
   "lightbox": {
     "zoomIn": "Vergrößern",
@@ -646,7 +664,9 @@
     "scanBack": "Der Sicherheitsschlüssel in ihrem Code stimmt. Zeig jetzt deinen Code, damit du auch auf ihrem Telefon verifiziert bist.",
     "showMyCode": "Meinen Code zeigen",
     "openChat": "Chat öffnen",
-    "scanBackHint": "Bitte {{name}}, diesen Code mit dem Telefon zu scannen."
+    "scanBackHint": "Bitte {{name}}, diesen Code mit dem Telefon zu scannen.",
+    "showCode": "QR-Code anzeigen",
+    "saveImage": "Bild speichern"
   },
   "newChat": {
     "title": "Neuer Chat",
@@ -1123,6 +1143,10 @@
     "assistant": {
       "title": "KI-Assistenten",
       "hint": "Antworten für dich, während du beschäftigt bist"
+    },
+    "storage": {
+      "title": "Speicher",
+      "hint": "Belegter Platz und Medien löschen"
     }
   },
   "link": {
@@ -1158,7 +1182,9 @@
     "locked": "{{appName}} ist gesperrt",
     "title": "App-Sperre",
     "unlock": "Entsperren",
-    "wrongPassword": "Falsches Passwort."
+    "wrongPassword": "Falsches Passwort.",
+    "inCall": "Beende zuerst den Anruf, dann sperre die App.",
+    "now": "Jetzt sperren"
   },
   "notifications": {
     "hidden": "Neue Nachricht"
@@ -1333,6 +1359,17 @@
       "end_dropped": "Verbindung verloren",
       "end_failed": "Verbindung nicht möglich",
       "videoAdapt": "Videoqualität verringert"
+    },
+    "shareScreenSound": "Bildschirm mit Ton teilen",
+    "noScreenSound": "Der Bildschirm wird ohne Ton geteilt.",
+    "declineWith": {
+      "title": "Mit Nachricht ablehnen",
+      "cantTalk": "Kann gerade nicht sprechen",
+      "callBack": "Ich rufe zurück",
+      "meeting": "Bin in einer Besprechung",
+      "callLater": "Ruf mich später an",
+      "own": "Eigene Nachricht",
+      "send": "Ablehnen und senden"
     }
   },
   "kt": {
@@ -1687,7 +1724,11 @@
       "nextPage": "Nächste Seite",
       "speakerView": "Sprecheransicht",
       "gridView": "Rasteransicht"
-    }
+    },
+    "volume": "Lautstärke",
+    "muteForMe": "Für mich stummschalten",
+    "unmuteForMe": "Stummschaltung für mich aufheben",
+    "mutedForMe": "Für mich stumm"
   },
   "viewOnce": {
     "toggle": "Einmal ansehen",
@@ -2752,5 +2793,76 @@
     "active": "Automatisch annehmen ist aktiv",
     "answered": "Automatisch angenommen",
     "addAgain": "Erneut hinzufügen"
+  },
+  "tray": {
+    "open": "{{appName}} öffnen",
+    "quit": "{{appName}} beenden",
+    "background": "Im Hintergrund weiterlaufen",
+    "backgroundHint": "Nachrichten und Anrufe kommen auch bei geschlossenem Fenster an. Beenden kannst du die App über das Symbol in der Menüleiste oder im Infobereich.",
+    "stillRunning": "{{appName}} läuft weiter, damit Nachrichten und Anrufe ankommen. Öffnen oder beenden kannst du die App über das Symbol im Infobereich."
+  },
+  "shortcuts": {
+    "title": "Tastenkürzel",
+    "hint": "Ohne Maus zwischen Chats wechseln",
+    "nextChat": "Nächster Chat",
+    "prevChat": "Vorheriger Chat",
+    "chatByNumber": "Zu Chat 1–9 der Liste gehen",
+    "searchChats": "Chats und Nachrichten durchsuchen",
+    "close": "Offenen Chat oder Bereich schließen"
+  },
+  "inviteFriends": {
+    "copyText": "Einladung kopieren",
+    "title": "Freunde einladen",
+    "hint": "Link teilen oder QR-Code zeigen",
+    "text": "Lass uns auf {{appName}} schreiben – privat und Ende-zu-Ende-verschlüsselt. Füge mich hier hinzu: {{link}}",
+    "needName": "Dein Einladungslink entsteht aus deinem Benutzernamen. Lege zuerst einen fest."
+  },
+  "chatBackground": {
+    "title": "Chat-Hintergrund",
+    "forChat": "Hintergrund: {{name}}",
+    "hint": "Nur auf diesem Gerät. Andere sehen ihn nicht.",
+    "image": "Eigenes Bild",
+    "badImage": "Das Bild konnte nicht geöffnet werden.",
+    "blur": "Unschärfe",
+    "dim": "Abschwächen",
+    "useDefault": "Standardhintergrund verwenden",
+    "reset": "Zurücksetzen",
+    "preset": {
+      "none": "Keiner",
+      "sand": "Sand",
+      "sky": "Himmel",
+      "mint": "Minze",
+      "rose": "Rosé",
+      "graphite": "Graphit",
+      "dusk": "Abenddämmerung",
+      "dawn": "Morgenröte"
+    }
+  },
+  "storage": {
+    "total": "von {{appName}} auf diesem Gerät belegt",
+    "recordings": "Anrufaufzeichnungen",
+    "other": "Sonstiges",
+    "database": "Nachrichten und Datenbank",
+    "allMedia": "Alle Medien",
+    "clearCache": "Cache leeren",
+    "clearCacheHint": "Löscht Medien, die erneut heruntergeladen werden können. Deine Nachrichten bleiben.",
+    "clear": "Löschen",
+    "olderThan": "Medien löschen, die älter sind als",
+    "age": {
+      "week": "1 Woche",
+      "month": "1 Monat",
+      "months3": "3 Monate",
+      "months6": "6 Monate"
+    },
+    "byChat": "Chats nach Größe",
+    "empty": "Keine Medien auf diesem Gerät.",
+    "confirmTitle": "Medien löschen",
+    "again": "Nachrichten und Vorschauen bleiben. Medien können nur erneut geladen werden, solange der Server sie noch hat: höchstens 30 Tage nach dem Senden.",
+    "kept": "{{size}} können nicht erneut heruntergeladen werden und bleiben erhalten.",
+    "permanent": "Auch diese Dateien löschen",
+    "permanentWarn": "Auf dem Server gibt es keine Kopie davon. Sie werden endgültig von diesem Gerät entfernt, und {{appName}} kann sie nicht wiederherstellen.",
+    "deleteForGood": "Endgültig löschen",
+    "nothing": "Hier gibt es nichts zu löschen.",
+    "freed": "{{size}} freigegeben"
   }
 }

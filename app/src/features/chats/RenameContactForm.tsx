@@ -38,7 +38,7 @@ export function RenameContactForm({ contact }: { contact: Contact }) {
         description={
           contact.profile_name
             ? t("contact.profileName", { name: contact.profile_name })
-            : t("contact.numberOnly", { number: formatAccountNumber(contact.number).replace(/ /g, "\u00a0") })
+            : t("contact.numberOnly", { number: formatAccountNumber(contact.number) })
         }
         value={name}
         onChange={(e) => setName(e.currentTarget.value)}

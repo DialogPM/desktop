@@ -43,6 +43,7 @@ import { burstOk, clearReactions, showReaction } from "../lib/callReactions";
 import { blockedByCallSettings, lowData, relayCandidate, relayOnly, relayStrangers } from "../lib/callSettings";
 import { autoAnswerBringForward, autoAnswerWindow, showNotification } from "../lib/platform";
 import { playAutoAnswered, startRingback, startRingtone } from "../lib/sounds";
+import { displayOptions, usableSound } from "../lib/screenSound";
 import { audioSenders, CallVoiceFx, useCallAudioPrefs, type VoiceEffect } from "../lib/voiceFx";
 import { CallDiagnostics, networkKind, thisComputer, type CallDevice, type CallEnd, type CallRole } from "../lib/callStats";
 import { AudioBitrate, onCellular, peerBitrateCap, prioritizeAudio, QualityMeter, tuned, VIDEO_MIN_BITRATE, videoBudget, type Quality, type SenderCaps } from "../lib/callAudio";
@@ -1119,7 +1120,6 @@ export function callMoveLeft(conversationId: string) {
   void hangUp();
 }
 
-const SCREEN: MediaTrackConstraints = { frameRate: { ideal: 15, max: 30 } };
 
 function inProgress(call: CallState): boolean {
   return call.phase === "connecting" || call.phase === "active";
@@ -1127,7 +1127,7 @@ function inProgress(call: CallState): boolean {
 
 /** Shares our screen with the peer (the system asks which screen or window). In a video call the
  *  screen takes the camera's place on the wire; in a voice call a video section is added once. */
-export async function startScreenShare() {
+export async function startScreenShare(sound = false) {
   const call = useCall.getState().call;
   const s = session;
   if (!call || !s || s.ended || !s.pc || call.screenOn || !inProgress(call)) return;
@@ -1137,7 +1137,7 @@ export async function startScreenShare() {
   }
   let stream: MediaStream;
   try {
-    stream = await navigator.mediaDevices.getDisplayMedia({ video: SCREEN, audio: false });
+    stream = await navigator.mediaDevices.getDisplayMedia(displayOptions(sound));
   } catch (e) {
     // Cancelled in the system's picker: nothing to say.
     if (!(e instanceof DOMException && e.name === "NotAllowedError")) {
@@ -1159,6 +1159,28 @@ export async function startScreenShare() {
   track.onended = () => {
     if (session === s && s.screen === stream) void stopScreenShare();
   };
+  // The sound, mixed into our voice. Without it (not chosen in the picker, or it would carry
+  // the call's own voices) the screen is shared all the same.
+  if (sound) {
+    const extra = usableSound(stream);
+    try {
+      if (extra) {
+        await s.fx.share(extra);
+        extra.onended = () => {
+          if (session === s && s.screen === stream) void s.fx.share(null).catch(() => undefined);
+        };
+      }
+    } catch (e) {
+      console.warn("screen sound", e);
+      extra?.stop();
+      void s.fx.share(null).catch(() => undefined);
+    }
+    if (session !== s || s.ended || s.screen !== stream) {
+      if (session !== s || s.ended) s.fx.stop();
+      return;
+    }
+    if (!extra || extra.readyState === "ended") notifications.show({ message: i18n.t("call.noScreenSound") });
+  }
   let needOffer = false;
   const videoTx = pc.getTransceivers().find((t) => t.receiver.track.kind === "video");
   try {
@@ -1177,6 +1199,7 @@ export async function startScreenShare() {
   } catch (e) {
     console.warn("screen share", e);
     s.screen = null;
+    void s.fx.share(null).catch(() => undefined);
     stream.getTracks().forEach((t) => t.stop());
     notifications.show({ color: "red", message: i18n.t("call.screenError") });
     return;
@@ -1198,6 +1221,7 @@ export async function stopScreenShare() {
     t.stop();
   });
   set({ screenOn: false });
+  void s.fx.share(null).catch((e: unknown) => console.warn("screen sound", e));
   const pc = s.pc;
   if (!pc || s.ended) return;
   // The video section stays (sending nothing in a voice call) for a later share.

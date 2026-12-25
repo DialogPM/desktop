@@ -99,6 +99,7 @@
   "kinds": {
     "photo": "Rasm",
     "video": "Video",
+    "videoNote": "Video xabar",
     "file": "Hujjat",
     "voice": "Ovozli xabar",
     "location": "Joylashuv",
@@ -420,7 +421,9 @@
       "peek": "Qarab chiqish",
       "banner": "Oʻqilgan belgisisiz oʻqilmoqda",
       "bannerHint": "Oʻqilgan belgilari yuborilmaydi va siz buni oʻchirmaguningizcha yoki javob bermaguningizcha chat boshqa qurilmalaringizda oʻqilmagan boʻlib qoladi."
-    }
+    },
+    "markUnread": "O‘qilmagan deb belgilash",
+    "unread": "O‘qilmagan"
   },
   "composer": {
     "placeholder": "Xabar yozing",
@@ -441,7 +444,12 @@
     "pastedImages": "Yuboriladigan rasmlar",
     "openImage": "{{n}}-rasm: koʻrish va tahrirlash",
     "editImage": "Koʻrish va tahrirlash",
-    "removeImage": "Rasmni olib tashlash"
+    "removeImage": "Rasmni olib tashlash",
+    "sendSilent": "Ovozsiz yuborish",
+    "compressVideo": "Videoni siqish",
+    "compressVideoHint": "720p sifatida kichikroq va tezroq yuboriladi. Aslini yuborish uchun o‘chiring.",
+    "compressing": "Siqilmoqda…",
+    "sendOriginal": "Aslini yuborish"
   },
   "annotate": {
     "title": "Rasmni tahrirlash",
@@ -524,6 +532,15 @@
     "slideToLock": "Qulflash uchun yuqoriga suring",
     "slideToCancel": "Bekor qilish uchun chapga suring"
   },
+  "videoNote": {
+    "record": "Video xabar yozish",
+    "send": "Video xabarni yuborish",
+    "draft": "Yozib olingan video xabar, hali yuborilmagan",
+    "starting": "Kamera ishga tushmoqda…",
+    "review": "Toʻxtatib koʻrish",
+    "cameraError": "Kamera yoki mikrofonga ruxsat olinmadi. Ruxsatlarni tekshirib, qayta urining.",
+    "failed": "Video xabarni yozib boʻlmadi."
+  },
   "message": {
     "deleted": "Bu xabar oʻchirildi",
     "deletedByYou": "Siz bu xabarni oʻchirdingiz",
@@ -568,7 +585,7 @@
     "sendRetrying": "Xabar hali yuborilmadi, qayta urinilmoqda",
     "suspiciousLink": "Bu havolani tekshiring: uning manzilida gʻayrioddiy belgilar yoki foydalanuvchi nomi bor va u boshqa saytga taqlid qilishi mumkin.",
     "dangerousTitle": "Xavfli boʻlishi mumkin boʻlgan fayl",
-    "dangerousBody": "“{{name}}” dastur, skript yoki oʻrnatuvchi. Uni ochish kompyuteringizga zarar yetkazishi mumkin. Faqat yuboruvchiga ishonsangiz va bu faylni kutgan boʻlsangiz saqlang.",
+    "dangerousBody": "“{{name}}” zararli kod boʻlishi mumkin boʻlgan fayl turi, masalan, dastur, skript, oʻrnatuvchi, disk tasviri, veb-sahifa yoki makrosli hujjat. Uni ochish kompyuteringizga zarar yetkazishi mumkin. Faqat yuboruvchiga ishonsangiz va bu faylni kutgan boʻlsangiz saqlang.",
     "dangerousConfirm": "Baribir saqlash",
     "recipient": "Qabul qiluvchi",
     "accountGone": "Bu hisob endi mavjud emas. Xabarni yetkazib boʻlmaydi.",
@@ -583,7 +600,8 @@
     "backfillBody": "Bu faylni endi serverdan yuklab bo‘lmaydi. Uni hali saqlayotgan boshqa qurilmangiz uni oxiridan oxirigacha shifrlangan holda qayta yuborishi mumkin.",
     "backfillAsk": "Boshqa qurilmalarimdan so‘rash",
     "backfillRequested": "Boshqa qurilmalaringizdan so‘raldi…",
-    "backfillUnavailable": "Boshqa qurilmalaringizning hech birida bu fayl yo‘q."
+    "backfillUnavailable": "Boshqa qurilmalaringizning hech birida bu fayl yo‘q.",
+    "sentSilent": "Ovozsiz yuborilgan"
   },
   "lightbox": {
     "zoomIn": "Kattalashtirish",
@@ -646,7 +664,9 @@
     "scanBack": "Uning kodidagi xavfsizlik kaliti mos keldi. Endi unga oʻz kodingizni koʻrsating, shunda uning telefonida siz ham tasdiqlangan boʻlasiz.",
     "showMyCode": "Kodimni koʻrsatish",
     "openChat": "Chatni ochish",
-    "scanBackHint": "{{name}}dan bu kodni telefoni bilan skanerlashini soʻrang."
+    "scanBackHint": "{{name}}dan bu kodni telefoni bilan skanerlashini soʻrang.",
+    "showCode": "QR kodni ko‘rsatish",
+    "saveImage": "Rasmni saqlash"
   },
   "newChat": {
     "title": "Yangi chat",
@@ -1123,6 +1143,10 @@
     "assistant": {
       "title": "AI yordamchilar",
       "hint": "Band boʻlganingizda siz uchun javob beradi"
+    },
+    "storage": {
+      "title": "Xotira",
+      "hint": "Band joy va mediani tozalash"
     }
   },
   "link": {
@@ -1158,7 +1182,9 @@
     "locked": "{{appName}} qulflangan",
     "title": "Ilova qulfi",
     "unlock": "Qulfdan chiqarish",
-    "wrongPassword": "Parol notoʻgʻri."
+    "wrongPassword": "Parol notoʻgʻri.",
+    "inCall": "Avval qo‘ng‘iroqni tugating, keyin ilovani qulflang.",
+    "now": "Hozir qulflash"
   },
   "notifications": {
     "hidden": "Yangi xabar"
@@ -1333,6 +1359,17 @@
       "end_dropped": "Ulanish uzildi",
       "end_failed": "Ulanib bo'lmadi",
       "videoAdapt": "Video sifati pasaytirildi"
+    },
+    "shareScreenSound": "Ekranni ovoz bilan ulashish",
+    "noScreenSound": "Ekran ovozsiz ulashilmoqda.",
+    "declineWith": {
+      "title": "Xabar bilan rad etish",
+      "cantTalk": "Hozir gaplasha olmayman",
+      "callBack": "O‘zim qo‘ng‘iroq qilaman",
+      "meeting": "Majlisdaman",
+      "callLater": "Keyinroq qo‘ng‘iroq qiling",
+      "own": "O‘z xabaringiz",
+      "send": "Rad etish va yuborish"
     }
   },
   "kt": {
@@ -1687,7 +1724,11 @@
       "nextPage": "Keyingi sahifa",
       "speakerView": "Ma'ruzachi ko'rinishi",
       "gridView": "To'r ko'rinishi"
-    }
+    },
+    "volume": "Ovoz balandligi",
+    "muteForMe": "Men uchun ovozini o‘chirish",
+    "unmuteForMe": "Men uchun ovozini yoqish",
+    "mutedForMe": "Men uchun ovozsiz"
   },
   "viewOnce": {
     "toggle": "Bir martalik koʻrish",
@@ -2752,5 +2793,76 @@
     "active": "Avtojavob yoqilgan",
     "answered": "Avtomatik javob berildi",
     "addAgain": "Qayta qoʻshish"
+  },
+  "tray": {
+    "open": "{{appName}} ilovasini ochish",
+    "quit": "{{appName}} ilovasidan chiqish",
+    "background": "Fonda ishlashda davom etish",
+    "backgroundHint": "Oyna yopiq bo‘lsa ham xabarlar va qo‘ng‘iroqlar keladi. Chiqish uchun menyu satri yoki tizim panelidagi belgidan foydalaning.",
+    "stillRunning": "{{appName}} hali ishlayapti, xabarlar va qo‘ng‘iroqlar kelaveradi. Uni tizim panelidagi belgidan oching yoki yoping."
+  },
+  "shortcuts": {
+    "title": "Klaviatura yorliqlari",
+    "hint": "Chatlar orasida sichqonchasiz o‘ting",
+    "nextChat": "Keyingi chat",
+    "prevChat": "Oldingi chat",
+    "chatByNumber": "Ro‘yxatdagi 1–9-chatga o‘tish",
+    "searchChats": "Chat va xabarlardan qidirish",
+    "close": "Ochiq chat yoki panelni yopish"
+  },
+  "inviteFriends": {
+    "copyText": "Taklifni nusxalash",
+    "title": "Do‘stlarni taklif qilish",
+    "hint": "Havolangizni ulashing yoki uning QR kodini ko‘rsating",
+    "text": "Keling, {{appName}}’da gaplashaylik — bu shaxsiy va boshidan oxirigacha shifrlangan. Meni shu yerda qo‘shing: {{link}}",
+    "needName": "Taklif havolasi foydalanuvchi nomingizdan yasaladi. Avval uni o‘rnating."
+  },
+  "chatBackground": {
+    "title": "Chat foni",
+    "forChat": "Fon: {{name}}",
+    "hint": "Faqat shu qurilmada. Boshqalar buni ko‘rmaydi.",
+    "image": "O‘z rasmingiz",
+    "badImage": "Rasmni ochib bo‘lmadi.",
+    "blur": "Xiralik",
+    "dim": "Och qilish",
+    "useDefault": "Standart fondan foydalanish",
+    "reset": "Tiklash",
+    "preset": {
+      "none": "Yo‘q",
+      "sand": "Qum",
+      "sky": "Osmon",
+      "mint": "Yalpiz",
+      "rose": "Atirgul",
+      "graphite": "Grafit",
+      "dusk": "Shom",
+      "dawn": "Tong"
+    }
+  },
+  "storage": {
+    "total": "bu qurilmada {{appName}} band qilgan",
+    "recordings": "Qo‘ng‘iroq yozuvlari",
+    "other": "Boshqa",
+    "database": "Xabarlar va ma’lumotlar bazasi",
+    "allMedia": "Barcha media",
+    "clearCache": "Keshni tozalash",
+    "clearCacheHint": "Qayta yuklab olish mumkin bo‘lgan mediani o‘chiradi. Xabarlar qoladi.",
+    "clear": "O‘chirish",
+    "olderThan": "Quyidagidan eski mediani o‘chirish",
+    "age": {
+      "week": "1 hafta",
+      "month": "1 oy",
+      "months3": "3 oy",
+      "months6": "6 oy"
+    },
+    "byChat": "Hajmi bo‘yicha chatlar",
+    "empty": "Bu qurilmada media yo‘q.",
+    "confirmTitle": "Mediani o‘chirish",
+    "again": "Xabarlar va ko‘rinishlar qoladi. Media faqat serverda turgan vaqtda qayta yuklab olinadi: yuborilgandan keyin ko‘pi bilan 30 kun.",
+    "kept": "{{size}} qayta yuklab olinmaydi, shuning uchun saqlanadi.",
+    "permanent": "Bu fayllarni ham o‘chirish",
+    "permanentWarn": "Serverda ularning nusxasi yo‘q. Ular bu qurilmadan butunlay o‘chiriladi va {{appName}} ularni qaytara olmaydi.",
+    "deleteForGood": "Butunlay o‘chirish",
+    "nothing": "Bu yerda o‘chiradigan narsa yo‘q.",
+    "freed": "{{size}} bo‘shatildi"
   }
 }

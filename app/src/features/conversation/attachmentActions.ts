@@ -1,6 +1,6 @@
 import { modals } from "@mantine/modals";
 import { api, parseError } from "../../lib/api";
-import { isFileDangerous } from "../../lib/fileSafety";
+import { confirmDangerous } from "../../lib/confirmDangerous";
 import { pickSavePath } from "../../lib/platform";
 import type { Attachment, Message } from "../../lib/types";
 import { attempt, notifyOk } from "../../store/actions";
@@ -46,32 +46,13 @@ function offerBackfill(m: Message, a: Attachment) {
   });
 }
 
-/** Programs, scripts and installers: asks before saving them (they can harm the computer). */
-function confirmDangerous(fileName: string): Promise<boolean> {
-  if (!isFileDangerous(fileName)) return Promise.resolve(true);
-  const t = i18n.t.bind(i18n);
-  return new Promise((resolve) => {
-    let confirmed = false;
-    modals.openConfirmModal({
-      title: t("message.dangerousTitle"),
-      children: t("message.dangerousBody", { name: fileName }),
-      labels: { confirm: t("message.dangerousConfirm"), cancel: t("common.cancel") },
-      confirmProps: { color: "red" },
-      onConfirm: () => {
-        confirmed = true;
-      },
-      onClose: () => resolve(confirmed),
-    });
-  });
-}
-
 /** Asks for a destination and copies the decrypted attachment there. */
 export async function saveAttachment(m: Message, a: Attachment) {
   if (!a.local_path) {
     downloadAttachment(m, a);
     return;
   }
-  if (!(await confirmDangerous(a.file_name))) return;
+  if (!(await confirmDangerous([a.file_name]))) return;
   const dest = await attempt(() => pickSavePath(a.file_name));
   if (!dest) return;
   const ok = await attempt(async () => {

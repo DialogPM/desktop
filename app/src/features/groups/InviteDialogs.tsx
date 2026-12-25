@@ -12,6 +12,7 @@ import { api, parseError } from "../../lib/api";
 import { formatConferenceTime, timeZoneLabel } from "../../lib/conference";
 import { formatListTime } from "../../lib/format";
 import { useLocale } from "../../lib/hooks";
+import { ShowQrButton } from "../../components/LinkQr";
 import { INVITE_LINK_RE, publicGroupName } from "../../lib/inviteLinks";
 import { openCallLinkPreJoin } from "../calls/PreJoin";
 import { copyText } from "../../lib/platform";
@@ -140,6 +141,7 @@ function InviteLinkForm({ conversationId }: { conversationId: string }) {
           {t("common.copy")}
         </button>
       </div>
+      <ShowQrButton link={link} name={group.name} />
       <div className="hint" style={{ fontSize: 13 }}>{t("invite.shareHint")}</div>
       <ToggleRow
         label={t("invite.approval")}
