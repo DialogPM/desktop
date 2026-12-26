@@ -294,8 +294,17 @@ impl Inner {
     /// not one of the core's files.
     fn database_size(&self) -> Result<u64> {
         let db = self.db.borrow();
-        let pages: i64 = db.conn.query_row("PRAGMA main.page_count", [], |r| r.get(0))?;
-        let page: i64 = db.conn.query_row("PRAGMA main.page_size", [], |r| r.get(0))?;
+        // On an encrypted database SQLCipher answers `page_size` itself, as text.
+        let number = |sql: &str| -> Result<i64> {
+            Ok(db.conn.query_row(sql, [], |r| {
+                Ok(match r.get_ref(0)? {
+                    rusqlite::types::ValueRef::Integer(n) => n,
+                    rusqlite::types::ValueRef::Text(t) => std::str::from_utf8(t).ok().and_then(|t| t.trim().parse().ok()).unwrap_or(0),
+                    _ => 0,
+                })
+            })?)
+        };
+        let (pages, page) = (number("PRAGMA main.page_count")?, number("PRAGMA main.page_size")?);
         let wal = crate::platform::fs::metadata(self.data_dir.join("chat.db-wal")).map(|m| m.len()).unwrap_or(0);
         Ok((pages * page).max(0) as u64 + wal)
     }
