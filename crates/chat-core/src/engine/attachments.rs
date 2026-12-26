@@ -10,7 +10,7 @@ use crate::content::{AttachmentPointer, AvatarRef};
 use crate::crypto::{self, b64, unb64};
 use crate::error::{Context, CoreError, ErrorCode, Result};
 use crate::model::{OutgoingAttachment, StoredAttachment};
-use crate::sanitize;
+use crate::{media_scrub, sanitize};
 
 /// Local upper bound; the server may enforce a lower one.
 const MAX_ATTACHMENT: usize = 100 * 1024 * 1024;
@@ -94,11 +94,31 @@ fn resize_avatar(bytes: &[u8]) -> Result<Vec<u8>> {
     Ok(out.into_inner())
 }
 
+fn metadata_error() -> CoreError {
+    CoreError::new(
+        ErrorCode::MediaMetadata,
+        "The details hidden in this photo or video (such as where and when it was made) could not be removed, so it was not sent. To send it unchanged, send it as a file.",
+    )
+}
+
+/// A video without its metadata (crate::media_scrub), or an error: never the original.
+async fn clean_video(mut data: Vec<u8>) -> Result<Vec<u8>> {
+    crate::platform::rt::spawn_blocking(move || media_scrub::clean_video(&mut data).then_some(data))
+        .await
+        .ctx("video task")?
+        .ok_or_else(metadata_error)
+}
+
 impl Inner {
     fn media_path(&self, name: &str) -> PathBuf {
         self.media_dir().join(name)
     }
 
+    /// Reads an attachment the user is about to send and stores it as it goes.
+    ///
+    /// Photos and videos lose their metadata here, whatever app or path they come from; one it
+    /// cannot be removed from is refused ([`ErrorCode::MediaMetadata`]). Only what the user sends
+    /// as a file (kind "file") goes as it is: that is the choice of the exact original.
     pub async fn prepare_outgoing_attachment(
         &self,
         message_id: &str,
@@ -148,13 +168,15 @@ impl Inner {
             // qualities (engine/media_settings.rs).
             let high = a.hd.unwrap_or_else(|| self.send_high_quality());
             let processed = crate::platform::rt::spawn_blocking(move || {
+                let mut data = data;
                 let p = sanitize::process_outgoing_image_q(&data, high);
-                (data, p)
+                let clean = p.is_some() || media_scrub::clean_heif(&mut data);
+                (data, p, clean)
             })
             .await
             .ctx("image task")?;
             match processed {
-                (_, Some(p)) => {
+                (_, Some(p), _) => {
                     data = p.bytes;
                     if p.mime != mime {
                         file_name = with_extension_for(&file_name, &p.mime);
@@ -164,11 +186,17 @@ impl Inner {
                     height = Some(p.height as i64);
                     thumbnail = Some(p.thumbnail);
                 }
-                (orig, None) => {
-                    data = orig;
-                    kind = "file".into(); // not decodable: send as a plain file
+                // HEIC and AVIF cannot be decoded here, nor by every app: sent as a plain file,
+                // without their metadata.
+                (cleaned, None, true) => {
+                    data = cleaned;
+                    kind = "file".into();
                 }
+                (_, None, false) => return Err(metadata_error()),
             }
+        }
+        if kind == "video" {
+            data = clean_video(data).await?;
         }
         if let Some(frame) = a.thumbnail.filter(|_| kind == "video") {
             // The UI's frame, made again here; without a usable one the video goes without.
@@ -202,25 +230,41 @@ impl Inner {
     /// Uploads not-yet-uploaded attachments of a message and returns the wire pointers.
     pub async fn upload_message_attachments(&self, message_id: &str) -> Result<Vec<AttachmentPointer>> {
         let Some(row) = self.message_row(message_id)? else { return Ok(vec![]) };
-        let mut atts = row.attachments.clone();
-        let api = self.session()?.api.clone();
-        for i in 0..atts.len() {
+        for a in &row.attachments {
             // Erased by the retention: nothing left to send (engine/retention.rs).
-            if atts[i].cdn_id.is_some() || retention::is_expired(&atts[i]) {
+            if a.cdn_id.is_some() || retention::is_expired(a) {
                 continue;
             }
-            let path = atts[i].local_path.clone().ok_or_else(|| CoreError::internal("attachment file missing"))?;
-            let plain = self.read_media_file(Path::new(&path)).await?;
-            let cap = self.max_attachment_bytes();
-            let enc = crate::platform::rt::spawn_blocking(move || crypto::encrypt_attachment_padded(&plain, cap)).await.ctx("encrypt task")?;
-            let id = api.upload_attachment(enc.ciphertext, "message").await?;
-            atts[i].cdn_id = Some(id);
-            atts[i].key = Some(b64(enc.key));
-            atts[i].digest = Some(b64(enc.digest));
-            // Persist after each upload so a retry does not upload again.
+            let path = a.local_path.clone().ok_or_else(|| CoreError::internal("attachment file missing"))?;
+            let path = Path::new(&path);
+            // Again: it may have been stored by a version that did not clean videos (a message
+            // still waiting or scheduled when the app was updated). One whose upload has begun
+            // was cleaned then, and must not change any more.
+            let mut size = a.size;
+            if a.kind == "video" && !self.upload_begun(&a.id) {
+                let before = self.read_media_file(path).await?;
+                let hash = crypto::sha256(&before);
+                let clean = clean_video(before).await?;
+                if crypto::sha256(&clean) != hash {
+                    size = clean.len() as i64;
+                    self.write_media_file(path, clean).await?;
+                }
+            }
+            let Some(up) = self.upload_media(path, None, Some((message_id, &a.id))).await? else { return Ok(vec![]) };
+            // Persist after each upload so a retry does not upload again. The row is read again:
+            // it may have changed (or gone) while the file was sent.
+            let Some(now) = self.message_row(message_id)?.filter(|r| !r.deleted) else { return Ok(vec![]) };
+            let mut atts = now.attachments;
+            for a in atts.iter_mut().filter(|x| x.id == a.id && !retention::is_expired(x)) {
+                a.size = size;
+                a.cdn_id = Some(up.cdn_id.clone());
+                a.key = Some(up.key.clone());
+                a.digest = Some(up.digest.clone());
+            }
             self.update_attachments(message_id, &atts)?;
+            self.upload_done(&a.id);
         }
-        let mut atts = self.message_row(message_id)?.map(|r| r.attachments).unwrap_or(atts);
+        let Some(mut atts) = self.message_row(message_id)?.map(|r| r.attachments) else { return Ok(vec![]) };
         // Whatever is stored: a preview of view-once media never leaves this device.
         limit_thumbnails(&mut atts, row.view_once != 0);
         Ok(atts
@@ -384,29 +428,47 @@ impl Inner {
         if a.download_state == "done" && a.local_path.as_ref().map(|p| crate::platform::fs::exists(p)).unwrap_or(false) {
             return Ok(());
         }
-        if a.download_state == "downloading" {
-            return Ok(());
+        // Defense in depth: local file names only from safe characters.
+        if att_id.is_empty() || !att_id.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-') {
+            return Err(CoreError::invalid("invalid attachment id"));
         }
+        // None: on its way already.
+        self.as_download(att_id, self.download_now(message_id, row.outgoing, &row.sender_account_id, a)).await.unwrap_or(Ok(()))
+    }
+
+    async fn download_now(&self, message_id: &str, outgoing: bool, sender: &str, a: StoredAttachment) -> Result<()> {
+        let att_id = a.id.as_str();
         let (Some(cdn), Some(key), Some(digest)) = (a.cdn_id.clone(), a.key.clone(), a.digest.clone()) else {
             return Err(CoreError::internal("attachment has no remote copy"));
         };
         // A bot's picture is stored on the server as the bot uploaded it: nothing to decrypt
         // (engine/bots.rs). Only for messages of a bot: anyone else's attachment has a key.
-        let from_bot = key.is_empty() && !row.outgoing && self.is_bot(&row.sender_account_id);
+        let from_bot = key.is_empty() && !outgoing && self.is_bot(sender);
+        if !from_bot {
+            self.show_earlier_progress(att_id, &cdn, &digest)?;
+        }
         self.set_attachment_state(message_id, att_id, "downloading", None)?;
         let declared_image = a.kind == "image" || a.mime.starts_with("image/");
         let result: Result<(String, Option<Option<(&'static str, u32, u32)>>)> = async {
-            let api = self.session()?.api.clone();
             let padded = crypto::padded_attachment_size(a.size.max(0) as usize, usize::MAX);
-            let data = api.download_attachment(&cdn, padded + 1024 * 1024).await?;
+            let max = padded + 1024 * 1024;
             let mut plain = if from_bot {
-                data
+                self.session()?.api.clone().download_attachment(&cdn, max).await?
+            } else if declared_image {
+                self.fetch_checked(message_id, att_id, &cdn, &digest, max as u64, {
+                    let (key, digest) = (unb64(&key)?, unb64(&digest)?);
+                    move |p| crypto::decrypt_attachment(&key, &digest, &p.read()?)
+                })
+                .await?
             } else {
-                let key = unb64(&key)?;
-                let digest = unb64(&digest)?;
-                crate::platform::rt::spawn_blocking(move || crypto::decrypt_attachment(&key, &digest, &data))
-                    .await
-                    .ctx("decrypt task")??
+                // Never whole in memory: a video may be large.
+                let path = self.attachment_dir().join(format!("{att_id}.{}", safe_extension(&a.file_name, &a.mime)));
+                self.fetch_checked(message_id, att_id, &cdn, &digest, max as u64, {
+                    let (key, digest, master, dest, size) = (unb64(&key)?, unb64(&digest)?, self.media_key()?, path.clone(), a.size.max(0) as u64);
+                    move |p| p.open_into(&dest, &key, &digest, size, &master)
+                })
+                .await?;
+                return Ok((path.to_string_lossy().to_string(), None));
             };
             // Cut the size padding off (the real size travels inside the encrypted message).
             if a.size >= 0 && plain.len() > a.size as usize {
@@ -430,16 +492,17 @@ impl Inner {
                 Some(None) => "bin".into(),
                 None => safe_extension(&a.file_name, &a.mime),
             };
-            // Defense in depth: local file names only from safe characters.
-            if att_id.is_empty() || !att_id.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-') {
-                return Err(CoreError::invalid("invalid attachment id"));
-            }
             let path = self.attachment_dir().join(format!("{att_id}.{ext}"));
             self.write_media_file(&path, plain).await?;
             Ok((path.to_string_lossy().to_string(), check))
         }
         .await;
         match result {
+            Ok((path, _)) if self.message_row(message_id)?.is_none_or(|r| r.deleted) => {
+                // Deleted meanwhile: its file goes too.
+                let _ = crate::platform::fs::remove_file(path);
+                Err(CoreError::not_found("message not found"))
+            }
             Ok((path, check)) => {
                 if let Some(check) = check {
                     self.apply_image_check(message_id, att_id, check)?;
@@ -449,8 +512,43 @@ impl Inner {
             }
             Err(e) => {
                 let state = if e.code == ErrorCode::NotFound { "failed" } else { "pending" };
+                self.note_interrupted(message_id, att_id, &e);
                 self.set_attachment_state(message_id, att_id, state, None)?;
                 Err(e)
+            }
+        }
+    }
+
+    /// Downloads the ciphertext of an attachment and hands it to `open`, which must check all of
+    /// it. If it is not right although each part looked it, and it came in several, it is
+    /// downloaded once more from the beginning.
+    async fn fetch_checked<T: Send + 'static>(
+        &self,
+        message_id: &str,
+        att_id: &str,
+        cdn_id: &str,
+        digest: &str,
+        max: u64,
+        open: impl Fn(&mut super::attachment_transfer::Partial) -> Result<T> + Send + Clone + 'static,
+    ) -> Result<T> {
+        let mut again = false;
+        loop {
+            let mut partial = self.fetch_attachment(message_id, att_id, cdn_id, digest, max).await?;
+            let open = open.clone();
+            let (partial, opened) = crate::platform::rt::spawn_blocking(move || {
+                let r = open(&mut partial);
+                (partial, r)
+            })
+            .await
+            .ctx("decrypt task")?;
+            let resumed = partial.resumed;
+            self.drop_partial(partial);
+            match opened {
+                Err(e) if resumed && !again => {
+                    log::warn!("attachment {att_id} put together from parts is not right ({e}): once more");
+                    again = true;
+                }
+                r => return r,
             }
         }
     }
@@ -499,7 +597,7 @@ impl Inner {
     }
 
     /// The server's attachment size limit (padding never goes above it).
-    fn max_attachment_bytes(&self) -> usize {
+    pub(super) fn max_attachment_bytes(&self) -> usize {
         let v: Option<i64> = self.db.borrow().kv_get_json("max_attachment_bytes").ok().flatten();
         v.filter(|v| *v > 0).map(|v| v as usize).unwrap_or(100 * 1024 * 1024)
     }
@@ -528,7 +626,12 @@ mod tests {
     }
 
     fn attachment(kind: &str, mime: &str, thumbnail: Value) -> Value {
-        json!({ "data_base64": b64(b"clip"), "file_name": "clip.mp4", "mime": mime, "kind": kind,
+        let data = match kind {
+            "video" => media_scrub::tests::video_with_place(),
+            "image" => unb64(frame(20, 10).split_once("base64,").unwrap().1).unwrap(),
+            _ => b"clip".to_vec(),
+        };
+        json!({ "data_base64": b64(data), "file_name": "clip.mp4", "mime": mime, "kind": kind,
             "width": 1280, "height": 720, "duration_ms": 4000, "thumbnail": thumbnail })
     }
 
@@ -591,6 +694,61 @@ mod tests {
             // Only videos take the UI's frame.
             let m = i.send_message(request(false, vec![attachment("file", "application/pdf", json!(given))])).await?;
             assert!(m.attachments[0].thumbnail.is_none());
+            Ok(())
+        })
+        .await
+        .unwrap();
+    }
+
+    /// Whatever app sends it: no photo or video leaves with its metadata, and one it cannot be
+    /// removed from does not leave. A file goes as it is.
+    #[tokio::test]
+    async fn photos_and_videos_are_cleaned_or_refused_and_files_are_not_touched() {
+        let dir = tempfile::tempdir().unwrap();
+        let (core, _) = core(dir.path());
+        core.run(|i| async move {
+            sign_in(&i)?;
+            add_chat(&i, PEER, "a")?;
+            let has = |hay: &[u8]| hay.windows(6).any(|w| w == b"SECRET");
+            let given = |kind: &str, mime: &str, name: &str, data: &[u8]| json!({ "data_base64": b64(data), "file_name": name, "mime": mime, "kind": kind });
+            let (video, heic) = (media_scrub::tests::video_with_place(), media_scrub::tests::heic_with_place());
+            assert!(has(&video) && has(&heic));
+
+            // (sent as, data, goes as)
+            for (kind, mime, name, data, goes_as) in [
+                ("video", "video/mp4", "clip.mp4", &video, "video"),
+                // The type is what the bytes say, not what the app says.
+                ("video", "video/webm", "clip.webm", &video, "video"),
+                ("image", "image/heic", "photo.heic", &heic, "file"),
+            ] {
+                for view_once in [false, true] {
+                    let m = i.send_message(request(view_once, vec![given(kind, mime, name, data)])).await?;
+                    let a = i.message_row(&m.id)?.unwrap().attachments.remove(0);
+                    assert_eq!((a.kind.as_str(), a.size as usize), (goes_as, data.len()));
+                    let sent = i.read_media_file(Path::new(a.local_path.as_ref().unwrap())).await?;
+                    assert!(sent.len() == data.len() && !has(&sent), "{name}");
+                }
+            }
+            // The user's choice of the exact original.
+            for data in [&video, &heic] {
+                let m = i.send_message(request(false, vec![given("file", "video/mp4", "clip.mp4", data)])).await?;
+                assert_eq!(&i.read_media_file(Path::new(m.attachments[0].local_path.as_ref().unwrap())).await?, data);
+            }
+
+            // Not understood: nothing is sent, scheduled or left behind.
+            let count = || std::fs::read_dir(i.attachment_dir()).map(|d| d.count()).unwrap_or(0);
+            let messages = || i.db.borrow().conn.query_row("SELECT COUNT(*) FROM messages", [], |r| r.get::<_, i64>(0)).unwrap();
+            let before = (count(), messages());
+            let broken_jpeg = [&[0xFF, 0xD8, 0xFF, 0xE1, 0, 16][..], b"Exif\0\0SECRET-GPS"].concat();
+            let good = given("video", "video/mp4", "clip.mp4", &video);
+            for (kind, mime, data) in [("video", "video/x-msvideo", b"RIFF\x10\0\0\0AVI LIST SECRET".to_vec()), ("image", "image/jpeg", broken_jpeg), ("image", "image/tiff", b"II*\0SECRET".to_vec())] {
+                let bad = given(kind, mime, "x", &data);
+                let e = i.send_message(request(false, vec![good.clone(), bad.clone()])).await.unwrap_err();
+                assert_eq!(e.code, ErrorCode::MediaMetadata, "{mime}");
+                let e = i.schedule_message(request(false, vec![bad]), crate::util::now_ms() + 3_600_000).await.unwrap_err();
+                assert_eq!(e.code, ErrorCode::MediaMetadata);
+            }
+            assert_eq!((count(), messages()), before);
             Ok(())
         })
         .await

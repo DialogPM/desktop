@@ -13,6 +13,7 @@ mod commands;
 mod media;
 mod picked;
 mod profiles;
+mod quarantine;
 mod sounds;
 mod transfers;
 mod tray;
@@ -79,6 +80,43 @@ fn data_dir(app: &AppHandle) -> tauri::Result<PathBuf> {
     }
 }
 
+/// Creates the data folder for this user only, and closes one made by an earlier version, which
+/// other users of the computer could read (the databases are encrypted, but not the list of
+/// profiles). New files need nothing more: nobody else can enter the folder. Of the old ones, those
+/// next to the databases are closed too; the media deeper down is only behind the folders.
+fn private_data_dir(dir: &std::path::Path) -> std::io::Result<()> {
+    std::fs::create_dir_all(dir)?;
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        let close = |path: &std::path::Path, mode: u32| {
+            if let Err(e) = std::fs::set_permissions(path, std::fs::Permissions::from_mode(mode)) {
+                log::warn!("permissions of {}: {e}", path.display());
+            }
+        };
+        close(dir, 0o700);
+        let mut folders = vec![dir.to_path_buf()];
+        // The base folder, "profiles" and the folder of each profile.
+        for depth in 0..3 {
+            for folder in std::mem::take(&mut folders) {
+                for entry in std::fs::read_dir(folder).into_iter().flatten().flatten() {
+                    // Of the entry itself, not of what a link leads to.
+                    let Ok(kind) = entry.file_type() else { continue };
+                    if kind.is_dir() {
+                        close(&entry.path(), 0o700);
+                        if depth > 0 || entry.file_name() == "profiles" {
+                            folders.push(entry.path());
+                        }
+                    } else if kind.is_file() {
+                        close(&entry.path(), 0o600);
+                    }
+                }
+            }
+        }
+    }
+    Ok(())
+}
+
 /// Moves the data of an earlier folder name into the current directory (once, if the current one
 /// does not exist yet), so a rename keeps the accounts on this device.
 fn migrate_legacy_data_dir(dir: &std::path::Path, legacy: &[PathBuf]) {
@@ -94,7 +132,40 @@ fn migrate_legacy_data_dir(dir: &std::path::Path, legacy: &[PathBuf]) {
 
 #[cfg(test)]
 mod data_dir_tests {
-    use super::{migrate_legacy_data_dir, LEGACY_IDENTIFIERS};
+    use super::{migrate_legacy_data_dir, private_data_dir, LEGACY_IDENTIFIERS};
+
+    #[cfg(unix)]
+    #[test]
+    fn the_data_folder_is_closed_to_other_users() {
+        use std::os::unix::fs::PermissionsExt;
+        let tmp = tempfile::tempdir().unwrap();
+        let open = |p: &std::path::Path, mode| std::fs::set_permissions(p, std::fs::Permissions::from_mode(mode)).unwrap();
+        let mode = |p: &std::path::Path| std::fs::metadata(p).unwrap().permissions().mode() & 0o777;
+        let dir = tmp.path().join("new").join("dialog");
+        private_data_dir(&dir).unwrap();
+        assert_eq!(mode(&dir), 0o700);
+        // An install of an earlier version.
+        let profile = dir.join("profiles/p1");
+        std::fs::create_dir_all(profile.join("media")).unwrap();
+        let files = [dir.join("profiles.json"), profile.join("chat.db"), profile.join("chat.db-wal")];
+        for f in &files {
+            std::fs::write(f, b"x").unwrap();
+            open(f, 0o644);
+        }
+        let outside = tmp.path().join("outside");
+        std::fs::write(&outside, b"x").unwrap();
+        open(&outside, 0o644);
+        std::os::unix::fs::symlink(&outside, dir.join("link")).unwrap();
+        open(&dir, 0o755);
+        private_data_dir(&dir).unwrap();
+        for f in &files {
+            assert_eq!(mode(f), 0o600, "{}", f.display());
+        }
+        for d in [dir.clone(), dir.join("profiles"), profile.clone(), profile.join("media")] {
+            assert_eq!(mode(&d), 0o700, "{}", d.display());
+        }
+        assert_eq!(mode(&outside), 0o644, "not through a link");
+    }
 
     /// macOS: the folder is named after the identifier; the one of the previous identifier
     /// (what users have installed today) is renamed to it.
@@ -142,8 +213,10 @@ mod data_dir_tests {
 /// WebKitGTK ships with media capture (and WebRTC) disabled and denies permission requests nobody
 /// handles, so getUserMedia (voice notes, QR scanning) would never work on Linux. macOS and
 /// Windows ask the user through the OS instead.
+///
+/// Only the microphone and the camera, and only for the app's own page.
 #[cfg(target_os = "linux")]
-fn enable_media_capture(webview: tauri::webview::PlatformWebview) {
+fn enable_media_capture(webview: tauri::webview::PlatformWebview, dev_url: Option<tauri::Url>) {
     use webkit2gtk::glib::prelude::*;
     use webkit2gtk::{PermissionRequestExt, SettingsExt, UserMediaPermissionRequest, WebViewExt};
     let view = webview.inner();
@@ -161,12 +234,19 @@ fn enable_media_capture(webview: tauri::webview::PlatformWebview) {
             log::warn!("this WebKitGTK has no WebRTC support: voice calls are unavailable");
         }
     }
-    view.connect_permission_request(|_, request| {
-        if request.downcast_ref::<UserMediaPermissionRequest>().is_some() {
-            request.allow();
-            return true;
+    view.connect_permission_request(move |view, request| {
+        // Anything else is left to WebKitGTK, which denies it.
+        if request.downcast_ref::<UserMediaPermissionRequest>().is_none() {
+            return false;
         }
-        false
+        let page = view.uri().and_then(|uri| tauri::Url::parse(uri.as_str()).ok());
+        if page.is_some_and(|url| is_app_url(&url, dev_url.as_ref())) {
+            request.allow();
+        } else {
+            log::warn!("denied the microphone or camera to a page that is not the app's");
+            request.deny();
+        }
+        true
     });
 }
 
@@ -174,12 +254,52 @@ fn enable_media_capture(webview: tauri::webview::PlatformWebview) {
 /// navigate only there: a message link, a dropped file or injected markup must never replace
 /// the app with another page that could then call the commands.
 fn is_app_url(url: &tauri::Url, dev_url: Option<&tauri::Url>) -> bool {
-    let app_origin = match url.scheme() {
-        "tauri" => url.host_str() == Some("localhost"),
-        "http" | "https" => url.host_str() == Some("tauri.localhost"),
-        _ => false,
-    };
-    app_origin || (cfg!(debug_assertions) && dev_url.is_some_and(|dev| dev.origin() == url.origin()))
+    is_bundled_ui(url, cfg!(any(target_os = "windows", target_os = "android")))
+        || (cfg!(debug_assertions) && dev_url.is_some_and(|dev| dev.origin() == url.origin()))
+}
+
+/// The address Tauri serves the bundled UI at: http://tauri.localhost where the webview has no
+/// schemes of its own (`over_http`: Windows and Android; https only with `useHttpsScheme`, which
+/// is not set), tauri://localhost elsewhere. Never with a port: that would be another server.
+fn is_bundled_ui(url: &tauri::Url, over_http: bool) -> bool {
+    let (scheme, host) = if over_http { ("http", "tauri.localhost") } else { ("tauri", "localhost") };
+    url.scheme() == scheme && url.host_str() == Some(host) && url.port().is_none()
+}
+
+#[cfg(test)]
+mod navigation_tests {
+    use super::{is_app_url, is_bundled_ui};
+
+    #[test]
+    fn only_the_bundled_ui_is_the_app() {
+        let is = |u: &str, over_http| is_bundled_ui(&tauri::Url::parse(u).unwrap(), over_http);
+        assert!(is("tauri://localhost/index.html#x", false));
+        assert!(is("http://tauri.localhost/", true));
+        assert!(is("http://tauri.localhost:80/", true), "the default port");
+        // The address of another system, another port or scheme.
+        assert!(!is("http://tauri.localhost/", false));
+        assert!(!is("tauri://localhost/", true));
+        for (u, over_http) in [
+            ("http://tauri.localhost:8080/", true),
+            ("https://tauri.localhost/", true),
+            ("tauri://localhost:8080/", false),
+            ("tauri://evil/", false),
+            ("http://tauri.localhost.evil.example/", true),
+            ("https://dialog.pm/", true),
+            ("file:///etc/passwd", false),
+        ] {
+            assert!(!is(u, over_http), "{u}");
+        }
+    }
+
+    #[test]
+    fn the_dev_server_only_in_debug_builds() {
+        let url = |u: &str| tauri::Url::parse(u).unwrap();
+        let dev = url("http://localhost:1420");
+        assert_eq!(is_app_url(&url("http://localhost:1420/x"), Some(&dev)), cfg!(debug_assertions));
+        assert!(!is_app_url(&url("http://localhost:1421/"), Some(&dev)));
+        assert!(!is_app_url(&url("http://localhost:1420/"), None));
+    }
 }
 
 /// Creates the main window (configured with `"create": false` in tauri.conf.json) with the
@@ -236,6 +356,58 @@ impl EventSink for TauriEvents {
     }
 }
 
+/// What is left of a report before it is sent: the kind of error and the functions it went
+/// through. A panic's message can quote what the code was working on (slicing a string at a wrong
+/// place prints the string), so no text goes along.
+fn scrub_report(mut event: sentry::protocol::Event<'static>) -> sentry::protocol::Event<'static> {
+    event.message = None;
+    event.logentry = None;
+    event.culprit = None;
+    event.transaction = None;
+    event.user = None;
+    event.request = None;
+    event.extra.clear();
+    event.breadcrumbs.values.clear();
+    let stacks = event.exception.values.iter_mut().flat_map(|e| {
+        e.value = None;
+        if let Some(m) = &mut e.mechanism {
+            m.description = None;
+            m.data.clear();
+        }
+        [&mut e.stacktrace, &mut e.raw_stacktrace]
+    });
+    let threads = event.threads.values.iter_mut().flat_map(|t| [&mut t.stacktrace, &mut t.raw_stacktrace]);
+    for frame in stacks.chain(threads).chain([&mut event.stacktrace]).flatten().flat_map(|s| s.frames.iter_mut()) {
+        frame.vars.clear();
+    }
+    event
+}
+
+#[cfg(test)]
+mod report_tests {
+    use super::scrub_report;
+    use sentry::protocol::{Event, Exception, Frame, LogEntry, Stacktrace};
+
+    #[test]
+    fn a_report_says_where_not_what() {
+        let frame = Frame { function: Some("chat_core::parse".into()), vars: [("s".to_string(), "secret".into())].into(), ..Default::default() };
+        let stack = Stacktrace { frames: vec![frame], ..Default::default() };
+        let mut event = Event { message: Some("secret".into()), logentry: Some(LogEntry { message: "secret".into(), params: vec!["secret".into()] }), ..Default::default() };
+        event.extra.insert("x".into(), "secret".into());
+        event.exception.values.push(Exception {
+            ty: "panic".into(),
+            value: Some("byte index 1 is not a char boundary; it is inside 'ă' of `secret`".into()),
+            stacktrace: Some(stack),
+            ..Default::default()
+        });
+        let out = scrub_report(event);
+        assert!(!serde_json::to_string(&out).unwrap().contains("secret"));
+        let e = &out.exception.values[0];
+        assert_eq!(e.ty, "panic");
+        assert_eq!(e.stacktrace.as_ref().unwrap().frames[0].function.as_deref(), Some("chat_core::parse"));
+    }
+}
+
 /// Crash reporting (Sentry) for release builds outside the Mac App Store: panics with their stack traces only. No IP
 /// address or other personal data, and the device name is replaced by a fixed label.
 /// `version` is the app's version (tauri.conf.json), not the crate's: reports then say which
@@ -251,6 +423,9 @@ fn init_sentry(version: &str) -> Option<sentry::ClientInitGuard> {
     options.send_default_pii = false;
     options.server_name = Some("desktop".into());
     options.max_breadcrumbs = 0;
+    // With the user's proxy on nothing connects around it (chat_core::proxy), so no report is
+    // sent; nor before that setting is read.
+    options.before_send = Some(Arc::new(|event| chat_core::proxy::direct_allowed().then(|| scrub_report(event))));
     Some(sentry::init(("https://4f7f66bdfaeb3fcdbd9b481365af0e47@o667654.ingest.us.sentry.io/4512205463486464", options)))
 }
 
@@ -309,7 +484,7 @@ pub fn run() {
         })
         .setup(move |app| {
             let data_dir = data_dir(app.handle())?;
-            std::fs::create_dir_all(&data_dir)?;
+            private_data_dir(&data_dir)?;
             app.manage(picked::Picked::default());
             app.manage(transfers::Transfers::default());
             app.manage(links::Links::default());
@@ -361,7 +536,8 @@ pub fn run() {
             }
             #[cfg(target_os = "linux")]
             for window in app.webview_windows().values() {
-                window.with_webview(enable_media_capture)?;
+                let dev_url = app.config().build.dev_url.clone();
+                window.with_webview(move |webview| enable_media_capture(webview, dev_url))?;
             }
             Ok(())
         })

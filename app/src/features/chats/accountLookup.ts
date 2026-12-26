@@ -27,9 +27,22 @@ export function accountQueryKind(raw: string): AccountQueryKind | null {
   return null;
 }
 
+/**
+ * Whether the server may be asked about a search text without a click: only for what can be
+ * nothing but an account ("@name", a whole account number, a whole phone number). A plain word
+ * is most often a search in one's own chats, and the server must not learn it.
+ */
+export function isAccountQuery(raw: string): boolean {
+  const kind = accountQueryKind(raw);
+  // The shortest numbers with a country or trunk prefix; a shorter one may still be being typed.
+  if (kind === "phone") return raw.replace(/\D/g, "").length >= 9;
+  return kind === "number" || (kind === "username" && raw.trim().startsWith("@"));
+}
+
 type Lookup = { query: string; state: "loading" } | { query: string; state: "done"; found: FoundAccount | null } | { query: string; state: "error" };
 
-/** Debounced (400 ms) findAccount for queries that look like a number or a username. */
+/** Debounced (400 ms) findAccount for queries that look like a number or a username. Every text
+ *  given here reaches the server: see isAccountQuery. */
 export function useAccountLookup(query: string): Lookup | null {
   const kind = accountQueryKind(query);
   const normalized =

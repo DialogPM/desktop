@@ -60,7 +60,11 @@
     "invalid": "Skontrolujte, čo ste zadali, a skúste to znova.",
     "keystore_unavailable": "Heslo nie je možné zapamätať: tento systém nemá službu úložiska kľúčov, ktorá by kľúč bezpečne uchovala. Nič sa neuložilo.",
     "key_mismatch": "Bezpečnostný kľúč sa nezhoduje s tým, ktorý server uvádza pre tento účet, preto kontakt nebol pridaný. Požiadajte túto osobu, aby vám osobne ukázala svoj vlastný kód.",
-    "call_link_ended": "Tento odkaz na hovor už nefunguje."
+    "call_link_ended": "Tento odkaz na hovor už nefunguje.",
+    "proxy_unreachable": "Proxy je nedostupné. Skontrolujte jeho adresu a port.",
+    "proxy_auth_failed": "Proxy neprijalo používateľské meno a heslo.",
+    "proxy_server_unreachable": "Proxy odpovedá, ale nedokáže sa spojiť so serverom.",
+    "media_metadata": "Skryté údaje v tejto fotke alebo videu (napríklad kde a kedy vznikli) sa nepodarilo odstrániť, preto sa súbor neodoslal. Ak ho chcete odoslať bez zmeny, priložte ho ako „Dokument“."
   },
   "connection": {
     "connecting": "Pripája sa…",
@@ -1141,6 +1145,8 @@
       "allowHint": "Hlasové hovory a videohovory vrátane skupinových. Keď je to vypnuté, hovory nezvonia v žiadnom vašom zariadení a volajúci uvidia, že hovory neprijímate.",
       "relayOnly": "Vždy prenášať hovory cez relay (všetky kontakty)",
       "relayOnlyHint": "Priame hovory sú rýchlejšie, ale zariadenie druhej strany môže zistiť vašu IP adresu. Hovory cez server ju skryjú, no môžu mať o niečo nižšiu kvalitu.",
+      "relayPolicy_direct": "O tomto rozhoduje server: hovory sa spájajú priamo, keď je to možné, takže zariadenie druhej strany môže zistiť vašu IP adresu.",
+      "relayPolicy_relay": "O tomto rozhoduje server: všetky hovory idú cez relay, ktoré skrýva vašu IP adresu.",
       "lowData": "Používať menej dát pri hovoroch",
       "lowData_always": "Vždy",
       "lowData_mobile": "Na mobilných dátach",
@@ -1177,6 +1183,10 @@
     "storage": {
       "title": "Úložisko",
       "hint": "Využité miesto a mazanie médií"
+    },
+    "proxy": {
+      "title": "Proxy",
+      "hint": "Pripojenie cez vlastný server SOCKS5"
     }
   },
   "link": {
@@ -2922,5 +2932,23 @@
     "deleteForGood": "Natrvalo odstrániť",
     "nothing": "Nie je tu čo vymazať.",
     "freed": "Uvoľnené {{size}}"
+  },
+  "proxy": {
+    "open": "Pripojenie a proxy",
+    "lead": "Všetko, čo aplikácia posiela na server, ide iba cez toto proxy. Ak proxy neodpovedá, aplikácia zostane offline.",
+    "enable": "Používať proxy SOCKS5",
+    "host": "Názov hostiteľa alebo IP adresa",
+    "port": "Port",
+    "username": "Používateľské meno (voliteľné)",
+    "password": "Heslo (voliteľné)",
+    "passwordHint": "Heslo k proxy je v tomto zariadení uložené nešifrovane, pretože proxy je potrebné ešte pred prihlásením.",
+    "passwordKept": "Uložené. Ak ho chcete ponechať, nechajte pole prázdne.",
+    "notCovered": "Mimo proxy: hlasové hovory, videohovory a priame prenosy súborov.",
+    "test": "Otestovať pripojenie",
+    "testOk": "Server odpovedá cez proxy.",
+    "badHost": "Zadajte iba názov hostiteľa alebo IP adresu. Fungujú iba proxy SOCKS5.",
+    "badPort": "Port je číslo od 1 do 65535.",
+    "badUsername": "K heslu je potrebné používateľské meno.",
+    "broken": "Uložené nastavenie proxy sa nedá prečítať, preto sa nič nepripája. Zadajte ho znova alebo proxy vypnite."
   }
 }

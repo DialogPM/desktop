@@ -20,10 +20,11 @@
 //! back to the caller, whose ring timeout ends the call.
 //!
 //! Calls turned off (engine/call_settings.rs): offers do not ring and leave no history; the
-//! caller's device is told `hangup` with reason `calls_disabled`. Relay-only calls: every call
-//! event says `relay`, and what we send carries relay candidates only. The same goes for the
-//! calls with people who are not our contacts while the server's `calls_relay_strangers`
-//! setting is on (`relays_stranger`, engine/call_settings.rs); it is off by default.
+//! caller's device is told `hangup` with reason `calls_disabled`. Relay-only calls (the user's
+//! setting, unless the server's policy decides: `calls_relay_only`): every call event says
+//! `relay`, and what we send carries relay candidates only. The same goes for the calls with
+//! people who are not our contacts while the server's `calls_relay_strangers` setting is on
+//! (`relays_stranger`, engine/call_settings.rs); it is off by default.
 //!
 //! Auto-answer (engine/auto_answer.rs, this device only): an offer from a caller the user chose
 //! says `auto_answer` on its `call_signal` event and the UI answers it without a tap. Such an
@@ -173,8 +174,8 @@ pub struct CallSignalEvent {
     pub data: Value,
     /// Sent by one of our own devices (e.g. answered or declined there).
     pub from_me: bool,
-    /// We take calls through the relay only, or the server relays the calls with strangers and
-    /// the caller is not in our contacts (engine/call_settings.rs): media must go through the TURN relay only
+    /// Our calls go through the relay only (`calls_relay_only`), or the server relays the calls
+    /// with strangers and the caller is not in our contacts (engine/call_settings.rs): media must go through the TURN relay only
     /// (iceTransportPolicy "relay"), so the peer does not learn our IP address.
     pub relay: bool,
     /// Answer this offer without asking (engine/auto_answer.rs). Only ever true on an "offer"
@@ -239,11 +240,11 @@ impl Inner {
             }
         }
         let mut data = req.data;
-        // Our relay-only setting, or the server relays the calls with strangers and the peer is
+        // Our calls are relay-only, or the server relays the calls with strangers and the peer is
         // not our contact (a message request, someone we called without adding them): only
         // relay candidates leave, so the peer never learns our IP address. The UIs ask WebRTC
         // for relay candidates only in both cases.
-        if !req.to_own_devices && (self.relay_only() || self.relays_stranger(&to)) {
+        if !req.to_own_devices && (self.calls_relay_only() || self.relays_stranger(&to)) {
             match req.kind.as_str() {
                 "offer" | "answer" | "reoffer" | "renegotiate" => data = call_checks::relay_only_sdp_signal(&data),
                 "ice" => match call_checks::relay_only_ice_signal(&data) {
@@ -404,7 +405,7 @@ impl Inner {
             }
             return Ok(());
         }
-        let relay = !from_me && (self.relay_only() || self.relays_stranger(from));
+        let relay = !from_me && (self.calls_relay_only() || self.relays_stranger(from));
         self.emit(
             "call_signal",
             &CallSignalEvent {

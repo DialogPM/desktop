@@ -60,7 +60,11 @@
     "invalid": "Tarkista syöttämäsi tiedot ja yritä uudelleen.",
     "keystore_unavailable": "Salasanaa ei voi muistaa: tässä järjestelmässä ei ole avainsäilöpalvelua, jossa avain pysyisi turvassa. Mitään ei tallennettu.",
     "key_mismatch": "Suojausavain ei vastaa avainta, jonka palvelin antaa tälle tilille, joten yhteystietoa ei lisätty. Pyydä henkilöä näyttämään oma koodinsa kasvotusten.",
-    "call_link_ended": "Tämä puhelulinkki ei enää toimi."
+    "call_link_ended": "Tämä puhelulinkki ei enää toimi.",
+    "proxy_unreachable": "Välityspalvelimeen ei saada yhteyttä. Tarkista sen osoite ja portti.",
+    "proxy_auth_failed": "Välityspalvelin ei hyväksynyt käyttäjätunnusta ja salasanaa.",
+    "proxy_server_unreachable": "Välityspalvelin vastaa, mutta ei saa yhteyttä palvelimeen.",
+    "media_metadata": "Tämän kuvan tai videon piilotietoja (kuten missä ja milloin se on otettu) ei voitu poistaa, joten sitä ei lähetetty. Jos haluat lähettää sen muuttamattomana, liitä se valinnalla ”Asiakirja”."
   },
   "connection": {
     "connecting": "Yhdistetään…",
@@ -1111,6 +1115,8 @@
       "allowHint": "Ääni- ja videopuhelut, myös ryhmäpuhelut. Kun asetus on pois, puhelut eivät soi millään laitteellasi ja soittajat näkevät, ettet ota vastaan puheluita.",
       "relayOnly": "Välitä puhelut aina releen kautta (kaikki yhteystiedot)",
       "relayOnlyHint": "Suorat puhelut ovat nopeampia, mutta toisen osapuolen laite voi saada selville IP-osoitteesi. Välitetyt puhelut piilottavat sen, mutta laatu voi olla hieman heikompi.",
+      "relayPolicy_direct": "Palvelin päättää tästä: puhelut yhdistetään suoraan, kun se on mahdollista, joten toisen osapuolen laite voi saada selville IP-osoitteesi.",
+      "relayPolicy_relay": "Palvelin päättää tästä: kaikki puhelut kulkevat releen kautta, mikä piilottaa IP-osoitteesi.",
       "lowData": "Käytä vähemmän dataa puheluissa",
       "lowData_always": "Aina",
       "lowData_mobile": "Mobiilidatalla",
@@ -1147,6 +1153,10 @@
     "storage": {
       "title": "Tallennustila",
       "hint": "Käytetty tila ja median poistaminen"
+    },
+    "proxy": {
+      "title": "Välityspalvelin",
+      "hint": "Yhdistä oman SOCKS5-palvelimesi kautta"
     }
   },
   "link": {
@@ -2864,5 +2874,23 @@
     "deleteForGood": "Poista pysyvästi",
     "nothing": "Täällä ei ole mitään poistettavaa.",
     "freed": "Vapautettu {{size}}"
+  },
+  "proxy": {
+    "open": "Yhteys ja välityspalvelin",
+    "lead": "Kaikki, mitä sovellus lähettää palvelimelle, kulkee vain tämän välityspalvelimen kautta. Jos se ei vastaa, sovellus pysyy offline-tilassa.",
+    "enable": "Käytä SOCKS5-välityspalvelinta",
+    "host": "Isäntänimi tai IP-osoite",
+    "port": "Portti",
+    "username": "Käyttäjätunnus (valinnainen)",
+    "password": "Salasana (valinnainen)",
+    "passwordHint": "Välityspalvelimen salasana tallennetaan tälle laitteelle salaamattomana, koska välityspalvelinta tarvitaan ennen kirjautumista.",
+    "passwordKept": "Tallennettu. Säilytä se jättämällä kenttä tyhjäksi.",
+    "notCovered": "Välityspalvelimen ohi kulkevat ääni- ja videopuhelut sekä suorat tiedostonsiirrot.",
+    "test": "Testaa yhteys",
+    "testOk": "Palvelin vastaa välityspalvelimen kautta.",
+    "badHost": "Anna vain isäntänimi tai IP-osoite. Vain SOCKS5-välityspalvelimet toimivat.",
+    "badPort": "Portti on luku väliltä 1–65535.",
+    "badUsername": "Salasana vaatii käyttäjätunnuksen.",
+    "broken": "Tallennettua välityspalvelinasetusta ei voi lukea, joten mitään yhteyttä ei muodosteta. Anna se uudelleen tai poista se käytöstä."
   }
 }

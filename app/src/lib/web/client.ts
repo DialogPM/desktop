@@ -28,6 +28,11 @@ export function startProblem(): { kind: StartProblem; detail: string } | null {
   }
 }
 
+/** Deletes the picked files, which wait in the core's store in the clear until they are used. */
+export function forgetPicked(): void {
+  host().forgetPicked();
+}
+
 function pickFiles(multiple: boolean, extensions: string[] | null): Promise<File[]> {
   return new Promise((resolve) => {
     const input = document.createElement("input");

@@ -60,7 +60,11 @@
     "invalid": "Provjerite što ste unijeli i pokušajte ponovno.",
     "keystore_unavailable": "Lozinka se ne može zapamtiti: ovaj sustav nema uslugu spremišta ključeva koja bi sigurno čuvala ključ. Ništa nije spremljeno.",
     "key_mismatch": "Sigurnosni ključ ne odgovara onome koji poslužitelj daje za ovaj račun pa kontakt nije dodan. Zamolite osobu da vam uživo pokaže svoj kôd.",
-    "call_link_ended": "Ova poveznica za poziv više ne radi."
+    "call_link_ended": "Ova poveznica za poziv više ne radi.",
+    "proxy_unreachable": "Proxy nije dostupan. Provjerite njegovu adresu i priključak.",
+    "proxy_auth_failed": "Proxy nije prihvatio korisničko ime i lozinku.",
+    "proxy_server_unreachable": "Proxy odgovara, ali ne može doći do poslužitelja.",
+    "media_metadata": "Skriveni podaci u ovoj fotografiji ili videozapisu (primjerice gdje i kada je nastao) nisu se mogli ukloniti pa datoteka nije poslana. Da biste je poslali nepromijenjenu, priložite je kao „Dokument”."
   },
   "connection": {
     "connecting": "Povezivanje…",
@@ -1126,6 +1130,8 @@
       "allowHint": "Glasovni i videopozivi, uključujući grupne pozive. Kada je isključeno, pozivi ne zvone ni na jednom vašem uređaju, a pozivatelji vide da ne primate pozive.",
       "relayOnly": "Uvijek prenosi pozive preko releja (svi kontakti)",
       "relayOnlyHint": "Izravni pozivi su brži, ali uređaj druge osobe može saznati vašu IP adresu. Preusmjereni pozivi je skrivaju, ali mogu imati nešto slabiju kvalitetu.",
+      "relayPolicy_direct": "O ovome odlučuje poslužitelj: pozivi se povezuju izravno kad je moguće, pa uređaj druge osobe može saznati vašu IP adresu.",
+      "relayPolicy_relay": "O ovome odlučuje poslužitelj: svi pozivi idu preko releja, koji skriva vašu IP adresu.",
       "lowData": "Koristi manje podataka za pozive",
       "lowData_always": "Uvijek",
       "lowData_mobile": "Na mobilnim podacima",
@@ -1162,6 +1168,10 @@
     "storage": {
       "title": "Pohrana",
       "hint": "Iskorišteni prostor i brisanje medija"
+    },
+    "proxy": {
+      "title": "Proxy",
+      "hint": "Povežite se putem vlastitog SOCKS5 poslužitelja"
     }
   },
   "link": {
@@ -2893,5 +2903,23 @@
     "deleteForGood": "Trajno izbriši",
     "nothing": "Ovdje nema ničega za brisanje.",
     "freed": "Oslobođeno {{size}}"
+  },
+  "proxy": {
+    "open": "Veza i proxy",
+    "lead": "Sve što aplikacija šalje poslužitelju ide samo kroz ovaj proxy. Ako proxy ne odgovara, aplikacija ostaje izvan mreže.",
+    "enable": "Koristi SOCKS5 proxy",
+    "host": "Naziv računala ili IP adresa",
+    "port": "Priključak",
+    "username": "Korisničko ime (neobavezno)",
+    "password": "Lozinka (neobavezno)",
+    "passwordHint": "Lozinka za proxy sprema se nešifrirana na ovaj uređaj jer je proxy potreban prije prijave.",
+    "passwordKept": "Spremljeno. Ostavite prazno da biste je zadržali.",
+    "notCovered": "Ne idu kroz proxy: glasovni i videopozivi te izravni prijenosi datoteka.",
+    "test": "Provjeri vezu",
+    "testOk": "Poslužitelj odgovara putem proxyja.",
+    "badHost": "Unesite samo naziv računala ili IP adresu. Rade samo SOCKS5 proxyji.",
+    "badPort": "Priključak je broj od 1 do 65535.",
+    "badUsername": "Uz lozinku je potrebno korisničko ime.",
+    "broken": "Spremljena postavka proxyja ne može se pročitati pa se ništa ne povezuje. Unesite je ponovno ili je isključite."
   }
 }

@@ -60,7 +60,11 @@
     "invalid": "Sjekk det du skrev inn, og prøv igjen.",
     "keystore_unavailable": "Passordet kan ikke huskes: dette systemet har ingen nøkkellagringstjeneste som kan oppbevare nøkkelen trygt. Ingenting ble lagret.",
     "key_mismatch": "Sikkerhetsnøkkelen stemmer ikke med den serveren oppgir for denne kontoen, så kontakten ble ikke lagt til. Be personen vise deg sin egen kode, ansikt til ansikt.",
-    "call_link_ended": "Denne samtalelenken virker ikke lenger."
+    "call_link_ended": "Denne samtalelenken virker ikke lenger.",
+    "proxy_unreachable": "Får ikke kontakt med proxyen. Sjekk adressen og porten.",
+    "proxy_auth_failed": "Proxyen godtok ikke brukernavnet og passordet.",
+    "proxy_server_unreachable": "Proxyen svarer, men får ikke kontakt med serveren.",
+    "media_metadata": "De skjulte opplysningene i bildet eller videoen (som hvor og når det ble tatt) kunne ikke fjernes, så det ble ikke sendt. Legg det ved som «Dokument» for å sende det uendret."
   },
   "connection": {
     "connecting": "Kobler til …",
@@ -1111,6 +1115,8 @@
       "allowHint": "Tale- og videoanrop, også gruppeanrop. Når dette er av, ringer det ikke på noen av enhetene dine, og de som ringer, ser at du ikke tar imot anrop.",
       "relayOnly": "Send alltid samtaler via relé (alle kontakter)",
       "relayOnlyHint": "Direkte anrop er raskere, men den andre personens enhet kan få vite IP-adressen din. Videreformidlede anrop skjuler den, men kan ha litt lavere kvalitet.",
+      "relayPolicy_direct": "Serveren bestemmer dette: anrop kobles direkte når det er mulig, så den andre personens enhet kan få vite IP-adressen din.",
+      "relayPolicy_relay": "Serveren bestemmer dette: alle anrop går via relé, som skjuler IP-adressen din.",
       "lowData": "Bruk mindre data i samtaler",
       "lowData_always": "Alltid",
       "lowData_mobile": "På mobildata",
@@ -1147,6 +1153,10 @@
     "storage": {
       "title": "Lagring",
       "hint": "Brukt plass og sletting av medier"
+    },
+    "proxy": {
+      "title": "Proxy",
+      "hint": "Koble til via din egen SOCKS5-server"
     }
   },
   "link": {
@@ -2864,5 +2874,23 @@
     "deleteForGood": "Slett permanent",
     "nothing": "Det er ingenting å slette her.",
     "freed": "{{size}} frigjort"
+  },
+  "proxy": {
+    "open": "Tilkobling og proxy",
+    "lead": "Alt appen sender til serveren, går bare gjennom denne proxyen. Hvis proxyen ikke svarer, forblir appen frakoblet.",
+    "enable": "Bruk en SOCKS5-proxy",
+    "host": "Vertsnavn eller IP-adresse",
+    "port": "Port",
+    "username": "Brukernavn (valgfritt)",
+    "password": "Passord (valgfritt)",
+    "passwordHint": "Proxypassordet lagres ukryptert på denne enheten, fordi proxyen trengs før du logger inn.",
+    "passwordKept": "Lagret. La feltet stå tomt for å beholde det.",
+    "notCovered": "Går ikke gjennom proxyen: tale- og videoanrop og direkte filoverføringer.",
+    "test": "Test tilkoblingen",
+    "testOk": "Serveren svarer gjennom proxyen.",
+    "badHost": "Skriv bare inn et vertsnavn eller en IP-adresse. Bare SOCKS5-proxyer fungerer.",
+    "badPort": "Porten er et tall fra 1 til 65535.",
+    "badUsername": "Et passord krever et brukernavn.",
+    "broken": "Den lagrede proxyinnstillingen kan ikke leses, så ingenting kobler til. Skriv den inn på nytt eller slå den av."
   }
 }

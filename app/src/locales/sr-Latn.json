@@ -60,7 +60,11 @@
     "invalid": "Proverite šta ste uneli i pokušajte ponovo.",
     "keystore_unavailable": "Lozinka ne može da se zapamti: ovaj sistem nema uslugu za bezbedno čuvanje ključeva. Ništa nije sačuvano.",
     "key_mismatch": "Bezbednosni ključ se ne poklapa sa onim koji server daje za ovaj nalog, pa kontakt nije dodat. Zamolite osobu da vam lično pokaže svoj kod.",
-    "call_link_ended": "Ovaj link za poziv više ne radi."
+    "call_link_ended": "Ovaj link za poziv više ne radi.",
+    "proxy_unreachable": "Proksi nije dostupan. Proverite njegovu adresu i port.",
+    "proxy_auth_failed": "Proksi nije prihvatio korisničko ime i lozinku.",
+    "proxy_server_unreachable": "Proksi odgovara, ali ne može da dođe do servera.",
+    "media_metadata": "Skriveni podaci u ovoj fotografiji ili videu (na primer gde i kada je nastao) nisu mogli da se uklone, pa fajl nije poslat. Da biste ga poslali nepromenjenog, priložite ga kao „Dokument“."
   },
   "connection": {
     "connecting": "Povezivanje…",
@@ -1126,6 +1130,8 @@
       "allowHint": "Glasovni i video pozivi, uključujući grupne. Kada je isključeno, pozivi ne zvone ni na jednom vašem uređaju, a pozivaoci vide da ne primate pozive.",
       "relayOnly": "Uvek prenosi pozive preko releja (svi kontakti)",
       "relayOnlyHint": "Direktni pozivi su brži, ali uređaj druge osobe može da sazna vašu IP adresu. Prosleđeni pozivi je skrivaju, ali kvalitet može biti malo slabiji.",
+      "relayPolicy_direct": "O ovome odlučuje server: pozivi se povezuju direktno kad je moguće, pa uređaj druge osobe može da sazna vašu IP adresu.",
+      "relayPolicy_relay": "O ovome odlučuje server: svi pozivi idu preko releja, koji skriva vašu IP adresu.",
       "lowData": "Koristi manje podataka za pozive",
       "lowData_always": "Uvek",
       "lowData_mobile": "Na mobilnim podacima",
@@ -1162,6 +1168,10 @@
     "storage": {
       "title": "Skladište",
       "hint": "Zauzet prostor i brisanje medija"
+    },
+    "proxy": {
+      "title": "Proksi",
+      "hint": "Povežite se preko sopstvenog SOCKS5 servera"
     }
   },
   "link": {
@@ -2893,5 +2903,23 @@
     "deleteForGood": "Trajno obriši",
     "nothing": "Ovde nema šta da se obriše.",
     "freed": "Oslobođeno {{size}}"
+  },
+  "proxy": {
+    "open": "Veza i proksi",
+    "lead": "Sve što aplikacija šalje serveru ide samo preko ovog proksija. Ako proksi ne odgovara, aplikacija ostaje van mreže.",
+    "enable": "Koristi SOCKS5 proksi",
+    "host": "Ime hosta ili IP adresa",
+    "port": "Port",
+    "username": "Korisničko ime (opcionalno)",
+    "password": "Lozinka (opcionalno)",
+    "passwordHint": "Lozinka za proksi se čuva nešifrovana na ovom uređaju, jer je proksi potreban pre prijave.",
+    "passwordKept": "Sačuvana. Ostavite prazno da biste je zadržali.",
+    "notCovered": "Ne idu preko proksija: glasovni i video pozivi i direktni prenosi fajlova.",
+    "test": "Proveri vezu",
+    "testOk": "Server odgovara preko proksija.",
+    "badHost": "Unesite samo ime hosta ili IP adresu. Rade samo SOCKS5 proksiji.",
+    "badPort": "Port je broj od 1 do 65535.",
+    "badUsername": "Uz lozinku je potrebno korisničko ime.",
+    "broken": "Sačuvano podešavanje proksija ne može da se pročita, pa se ništa ne povezuje. Unesite ga ponovo ili ga isključite."
   }
 }

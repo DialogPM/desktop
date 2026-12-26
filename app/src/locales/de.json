@@ -60,7 +60,11 @@
     "invalid": "Überprüfe deine Eingaben und versuche es erneut.",
     "keystore_unavailable": "Das Passwort kann nicht gemerkt werden: Dieses System hat keinen Schlüsselspeicherdienst, in dem der Schlüssel sicher aufbewahrt werden kann. Es wurde nichts gespeichert.",
     "key_mismatch": "Der Sicherheitsschlüssel stimmt nicht mit dem überein, den der Server für dieses Konto angibt. Der Kontakt wurde daher nicht hinzugefügt. Bitte die Person, dir ihren eigenen Code persönlich zu zeigen.",
-    "call_link_ended": "Dieser Anruflink funktioniert nicht mehr."
+    "call_link_ended": "Dieser Anruflink funktioniert nicht mehr.",
+    "proxy_unreachable": "Der Proxy ist nicht erreichbar. Prüfe Adresse und Port.",
+    "proxy_auth_failed": "Der Proxy hat Benutzername und Passwort nicht akzeptiert.",
+    "proxy_server_unreachable": "Der Proxy antwortet, erreicht aber den Server nicht.",
+    "media_metadata": "Die verborgenen Angaben in diesem Foto oder Video (etwa wo und wann es entstanden ist) konnten nicht entfernt werden, daher wurde es nicht gesendet. Um es unverändert zu senden, hänge es als „Dokument“ an."
   },
   "connection": {
     "connecting": "Verbinden…",
@@ -1111,6 +1115,8 @@
       "allowHint": "Sprach- und Videoanrufe, einschließlich Gruppenanrufen. Wenn deaktiviert, klingeln Anrufe auf keinem deiner Geräte und Anrufende sehen, dass du keine Anrufe annimmst.",
       "relayOnly": "Anrufe immer über Relay leiten (alle Kontakte)",
       "relayOnlyHint": "Direkte Anrufe sind schneller, aber das Gerät der anderen Person kann deine IP-Adresse erfahren. Weitergeleitete Anrufe verbergen sie, haben aber eventuell eine etwas geringere Qualität.",
+      "relayPolicy_direct": "Das legt der Server fest: Anrufe werden nach Möglichkeit direkt verbunden, daher kann das Gerät der anderen Person deine IP-Adresse erfahren.",
+      "relayPolicy_relay": "Das legt der Server fest: Alle Anrufe laufen über das Relay, das deine IP-Adresse verbirgt.",
       "lowData": "Weniger Daten für Anrufe verwenden",
       "lowData_always": "Immer",
       "lowData_mobile": "Bei mobilen Daten",
@@ -1147,6 +1153,10 @@
     "storage": {
       "title": "Speicher",
       "hint": "Belegter Platz und Medien löschen"
+    },
+    "proxy": {
+      "title": "Proxy",
+      "hint": "Über deinen eigenen SOCKS5-Server verbinden"
     }
   },
   "link": {
@@ -2864,5 +2874,23 @@
     "deleteForGood": "Endgültig löschen",
     "nothing": "Hier gibt es nichts zu löschen.",
     "freed": "{{size}} freigegeben"
+  },
+  "proxy": {
+    "open": "Verbindung und Proxy",
+    "lead": "Alles, was die App an den Server sendet, läuft nur über diesen Proxy. Antwortet der Proxy nicht, bleibt die App offline.",
+    "enable": "SOCKS5-Proxy verwenden",
+    "host": "Hostname oder IP-Adresse",
+    "port": "Port",
+    "username": "Benutzername (optional)",
+    "password": "Passwort (optional)",
+    "passwordHint": "Das Proxy-Passwort wird unverschlüsselt auf diesem Gerät gespeichert, weil der Proxy schon vor der Anmeldung gebraucht wird.",
+    "passwordKept": "Gespeichert. Leer lassen, um es zu behalten.",
+    "notCovered": "Nicht über den Proxy: Sprach- und Videoanrufe sowie direkte Dateiübertragungen.",
+    "test": "Verbindung testen",
+    "testOk": "Der Server antwortet über den Proxy.",
+    "badHost": "Gib nur einen Hostnamen oder eine IP-Adresse ein. Nur SOCKS5-Proxys funktionieren.",
+    "badPort": "Der Port ist eine Zahl von 1 bis 65535.",
+    "badUsername": "Zu einem Passwort gehört ein Benutzername.",
+    "broken": "Die gespeicherte Proxy-Einstellung ist nicht lesbar, daher wird keine Verbindung aufgebaut. Gib sie neu ein oder schalte sie aus."
   }
 }

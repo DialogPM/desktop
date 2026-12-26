@@ -34,6 +34,7 @@ export type SidebarView = "chats" | "settings" | "new_chat" | "new_group" | "sta
 export type SettingsSection =
   | "profile"
   | "account"
+  | "proxy"
   | "privacy"
   | "notifications"
   | "devices"

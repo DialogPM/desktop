@@ -60,7 +60,11 @@
     "invalid": "Controleer wat je hebt ingevuld en probeer het opnieuw.",
     "keystore_unavailable": "Het wachtwoord kan niet worden onthouden: dit systeem heeft geen sleutelopslagdienst om de sleutel veilig te bewaren. Er is niets opgeslagen.",
     "key_mismatch": "De beveiligingssleutel komt niet overeen met de sleutel die de server voor dit account geeft, dus het contact is niet toegevoegd. Vraag de persoon om je de eigen code persoonlijk te laten zien.",
-    "call_link_ended": "Deze gesprekslink werkt niet meer."
+    "call_link_ended": "Deze gesprekslink werkt niet meer.",
+    "proxy_unreachable": "Kan de proxy niet bereiken. Controleer het adres en de poort.",
+    "proxy_auth_failed": "De proxy heeft de gebruikersnaam en het wachtwoord niet geaccepteerd.",
+    "proxy_server_unreachable": "De proxy antwoordt, maar kan de server niet bereiken.",
+    "media_metadata": "De verborgen gegevens in deze foto of video (zoals waar en wanneer die is gemaakt) konden niet worden verwijderd, dus het bestand is niet verzonden. Voeg het toe als ‘Document’ om het ongewijzigd te verzenden."
   },
   "connection": {
     "connecting": "Verbinden…",
@@ -1111,6 +1115,8 @@
       "allowHint": "Spraak- en video-oproepen, inclusief groepsoproepen. Als dit uit staat, gaan oproepen op geen van je apparaten over en zien bellers dat je geen oproepen accepteert.",
       "relayOnly": "Gesprekken altijd via relay (alle contacten)",
       "relayOnlyHint": "Directe oproepen zijn sneller, maar het apparaat van de ander kan je IP-adres te weten komen. Doorgestuurde oproepen verbergen het, maar kunnen een iets lagere kwaliteit hebben.",
+      "relayPolicy_direct": "De server bepaalt dit: gesprekken verbinden waar mogelijk rechtstreeks, dus het apparaat van de ander kan je IP-adres te weten komen.",
+      "relayPolicy_relay": "De server bepaalt dit: alle gesprekken lopen via de relay, die je IP-adres verbergt.",
       "lowData": "Minder data gebruiken voor gesprekken",
       "lowData_always": "Altijd",
       "lowData_mobile": "Op mobiele data",
@@ -1147,6 +1153,10 @@
     "storage": {
       "title": "Opslag",
       "hint": "Gebruikte ruimte en media wissen"
+    },
+    "proxy": {
+      "title": "Proxy",
+      "hint": "Verbinden via je eigen SOCKS5-server"
     }
   },
   "link": {
@@ -2864,5 +2874,23 @@
     "deleteForGood": "Definitief verwijderen",
     "nothing": "Hier valt niets te wissen.",
     "freed": "{{size}} vrijgemaakt"
+  },
+  "proxy": {
+    "open": "Verbinding en proxy",
+    "lead": "Alles wat de app naar de server stuurt, gaat alleen via deze proxy. Als de proxy niet antwoordt, blijft de app offline.",
+    "enable": "SOCKS5-proxy gebruiken",
+    "host": "Hostnaam of IP-adres",
+    "port": "Poort",
+    "username": "Gebruikersnaam (optioneel)",
+    "password": "Wachtwoord (optioneel)",
+    "passwordHint": "Het proxywachtwoord wordt onversleuteld op dit apparaat bewaard, omdat de proxy al vóór het inloggen nodig is.",
+    "passwordKept": "Opgeslagen. Laat leeg om het te behouden.",
+    "notCovered": "Niet via de proxy: spraak- en videogesprekken en directe bestandsoverdrachten.",
+    "test": "Verbinding testen",
+    "testOk": "De server antwoordt via de proxy.",
+    "badHost": "Voer alleen een hostnaam of IP-adres in. Alleen SOCKS5-proxy's werken.",
+    "badPort": "De poort is een getal van 1 tot 65535.",
+    "badUsername": "Bij een wachtwoord hoort een gebruikersnaam.",
+    "broken": "De opgeslagen proxy-instelling is niet leesbaar, dus er wordt geen verbinding gemaakt. Voer de instelling opnieuw in of zet de proxy uit."
   }
 }

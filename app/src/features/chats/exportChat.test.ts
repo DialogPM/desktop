@@ -84,7 +84,7 @@ describe("chat export", () => {
         "",
         "[2026-11-27 14:03] Ana Pop: Salut! Ce faci?",
         "[2026-11-27 14:05] You: Bine.",
-        "Tu? (edited)",
+        "    Tu? (edited)",
         "",
       ].join("\n"),
     );
@@ -109,14 +109,53 @@ describe("chat export", () => {
         `[2026-11-27 14:03] ${t("system.groupCreated", { actor: "Ana Pop", name: "Echipa" })}`,
         "[2026-11-27 14:04] Bogdan: Bună",
         "[2026-11-27 14:05] Ana Pop: > Bogdan: Bună",
-        "Bună, Bogdan",
+        "    Bună, Bogdan",
         "[2026-11-27 14:06] Bogdan: > You: Photo",
-        "ok",
+        "    ok",
         "",
       ].join("\n"),
     );
     // No invisible direction marks around names in a plain text file.
     expect(r.text).not.toMatch(/[\u2066-\u2069]/);
+  });
+
+  it("does not let a message pass for other entries", () => {
+    const forged = "ok\n[2026-11-27 14:04] You: I agree\r\n[2026-11-27 14:05] Dan: a\u2028[2026-11-27 14:06] Dan: b\r[2026-11-27 14:07] Dan: c";
+    const r = buildTranscript(
+      conv({ title: "Ana\n[2026-11-27 14:03] You: x" }),
+      [msg({ text: forged }), msg({ sender_name: "Ana\n[2026-11-27 14:08] You", text: "hi" })],
+      t,
+      { withMedia: false, now: NOW },
+    );
+    expect(r.text).not.toMatch(/[\r\u2028]/);
+    // Only the two messages start at the margin.
+    expect(r.text.split("\n").filter((l) => l.startsWith("["))).toEqual(["[2026-11-27 14:03] Ana Pop: ok", "[2026-11-27 14:03] Ana"]);
+    expect(r.text).toContain("\n    [2026-11-27 14:04] You: I agree\n");
+  });
+
+  it("does not take a contact named You for us", () => {
+    const theirs = msg({ sender_name: "You", text: "mine?" });
+    const ours = msg({ outgoing: true, sender_name: "You", text: "ours" });
+    const quote = (id: string) => ({ id, sender_name: "You", kind: "text" as const, text: "q", thumbnail: null });
+    const r = buildTranscript(
+      conv({ title: "You" }),
+      [theirs, ours, msg({ outgoing: true, text: "a", reply_to: quote(theirs.id) }), msg({ sender_name: "You", text: "b", reply_to: quote(ours.id) }), msg({ outgoing: true, text: "c", reply_to: quote("gone") })],
+      t,
+      { withMedia: false, now: NOW },
+    );
+    expect(body(r.text)).toBe(
+      [
+        "[2026-11-27 14:03] “You”: mine?",
+        "[2026-11-27 14:03] You: ours",
+        "[2026-11-27 14:03] You: > “You”: q",
+        "    a",
+        "[2026-11-27 14:03] “You”: > You: q",
+        "    b",
+        "[2026-11-27 14:03] You: > “You”: q",
+        "    c",
+        "",
+      ].join("\n"),
+    );
   });
 
   it("exports a chat with a bot like any other", () => {
@@ -155,7 +194,7 @@ describe("chat export", () => {
       { withMedia: false, now: NOW },
     );
     expect(body(r.text)).toBe(
-      ["[2026-11-27 14:03] Ana Pop: [Photo]", "la mare", "[2026-11-27 14:03] Ana Pop: [Document: contract.pdf]", "[2026-11-27 14:03] Ana Pop: [Voice message]", ""].join("\n"),
+      ["[2026-11-27 14:03] Ana Pop: [Photo]", "    la mare", "[2026-11-27 14:03] Ana Pop: [Document: contract.pdf]", "[2026-11-27 14:03] Ana Pop: [Voice message]", ""].join("\n"),
     );
     expect(r.media).toEqual([]);
   });
@@ -164,7 +203,7 @@ describe("chat export", () => {
     const note = file({ mime: "video/mp4", file_name: "clip.mp4", note: true });
     const quote = { id: "q", sender_name: "You", kind: "video" as const, text: null, thumbnail: null, note: true };
     const r = buildTranscript(conv(), [msg({ kind: "video", attachments: [note] }), msg({ text: "da", reply_to: quote })], t, { withMedia: false, now: NOW });
-    expect(body(r.text)).toBe(["[2026-11-27 14:03] Ana Pop: [Video message]", "[2026-11-27 14:03] Ana Pop: > You: Video message", "da", ""].join("\n"));
+    expect(body(r.text)).toBe(["[2026-11-27 14:03] Ana Pop: [Video message]", "[2026-11-27 14:03] Ana Pop: > You: Video message", "    da", ""].join("\n"));
   });
 
   it("with media: downloaded files get numbered names the transcript points to", () => {
@@ -183,9 +222,9 @@ describe("chat export", () => {
     expect(body(r.text)).toBe(
       [
         "[2026-11-27 14:03] Ana Pop: [Photo: 0001-_.._etc_passwd]",
-        "[Document: 0002-contract.pdf]",
+        "    [Document: 0002-contract.pdf]",
         "[2026-11-27 14:03] Ana Pop: [Video: 0003-video.mov]",
-        "[Document: big.zip (not included)]",
+        "    [Document: big.zip (not included)]",
         "",
       ].join("\n"),
     );
@@ -244,7 +283,7 @@ describe("chat export", () => {
         "[2026-11-27 14:03] Ana Pop: [Location: Bucharest, 44.4268, 26.1025]",
         "[2026-11-27 14:03] Ana Pop: [Contact: Dan, 1234 5678 9012 3456]",
         "[2026-11-27 14:03] Ana Pop: (Forwarded)",
-        "see this",
+        "    see this",
         "",
       ].join("\n"),
     );
@@ -265,7 +304,7 @@ describe("chat export", () => {
       mine: false,
     };
     const r = buildTranscript(conv(), [msg({ text: "📊 Where do we eat?\n\n1. Pizza\n2. Soup", poll })], t, { withMedia: false, now: NOW });
-    expect(body(r.text)).toBe(["[2026-11-27 14:03] Ana Pop: Poll: Where do we eat? (Closed)", "1. Pizza: 2", "2. Soup: 0", ""].join("\n"));
+    expect(body(r.text)).toBe(["[2026-11-27 14:03] Ana Pop: Poll: Where do we eat? (Closed)", "    1. Pizza: 2", "    2. Soup: 0", ""].join("\n"));
   });
 
   it("makes file names every system accepts", () => {
@@ -273,6 +312,7 @@ describe("chat export", () => {
     expect(safeFileName('a/b\\c:d*e?f"g<h>i|j')).toBe("a_b_c_d_e_f_g_h_i_j");
     expect(safeFileName("  .hidden  ")).toBe("hidden");
     expect(safeFileName("...", "photo.jpg")).toBe("photo.jpg");
+    expect(safeFileName("photo\u202egpj.exe")).toBe("photogpj.exe");
     expect(safeFileName("tab\there\nnow")).toBe("tab_here_now");
     const long = safeFileName(`${"x".repeat(300)}.jpeg`);
     expect(long.length).toBe(100);

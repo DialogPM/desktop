@@ -60,7 +60,11 @@
     "invalid": "Vérifie ta saisie et réessaie.",
     "keystore_unavailable": "Impossible de mémoriser le mot de passe : ce système n'a pas de service de trousseau pour conserver la clé en sécurité. Rien n'a été enregistré.",
     "key_mismatch": "La clé de sécurité ne correspond pas à celle que le serveur donne pour ce compte : le contact n'a pas été ajouté. Demandez à la personne de vous montrer son propre code, en personne.",
-    "call_link_ended": "Ce lien d’appel ne fonctionne plus."
+    "call_link_ended": "Ce lien d’appel ne fonctionne plus.",
+    "proxy_unreachable": "Impossible de joindre le proxy. Vérifiez son adresse et son port.",
+    "proxy_auth_failed": "Le proxy n'a pas accepté le nom d'utilisateur et le mot de passe.",
+    "proxy_server_unreachable": "Le proxy répond, mais il ne peut pas joindre le serveur.",
+    "media_metadata": "Les informations cachées dans cette photo ou cette vidéo (comme le lieu et la date de prise de vue) n'ont pas pu être supprimées ; elle n'a donc pas été envoyée. Pour l'envoyer telle quelle, joignez-la en tant que « Document »."
   },
   "connection": {
     "connecting": "Connexion…",
@@ -1111,6 +1115,8 @@
       "allowHint": "Appels vocaux et vidéo, y compris les appels de groupe. Si cette option est désactivée, les appels ne sonnent sur aucun de vos appareils et les appelants voient que vous n'acceptez pas d'appels.",
       "relayOnly": "Toujours relayer les appels (tous les contacts)",
       "relayOnlyHint": "Les appels directs sont plus rapides, mais l'appareil de votre interlocuteur peut connaître votre adresse IP. Les appels relayés la masquent mais peuvent être de qualité légèrement inférieure.",
+      "relayPolicy_direct": "C'est le serveur qui décide : les appels se connectent directement quand c'est possible, l'appareil de votre interlocuteur peut donc connaître votre adresse IP.",
+      "relayPolicy_relay": "C'est le serveur qui décide : tous les appels sont relayés, ce qui masque votre adresse IP.",
       "lowData": "Utiliser moins de données pour les appels",
       "lowData_always": "Toujours",
       "lowData_mobile": "Sur données mobiles",
@@ -1147,6 +1153,10 @@
     "storage": {
       "title": "Stockage",
       "hint": "Espace utilisé et suppression des médias"
+    },
+    "proxy": {
+      "title": "Proxy",
+      "hint": "Se connecter via votre propre serveur SOCKS5"
     }
   },
   "link": {
@@ -2864,5 +2874,23 @@
     "deleteForGood": "Supprimer définitivement",
     "nothing": "Il n'y a rien à supprimer ici.",
     "freed": "{{size}} libérés"
+  },
+  "proxy": {
+    "open": "Connexion et proxy",
+    "lead": "Tout ce que l'application envoie au serveur passe uniquement par ce proxy. S'il ne répond pas, l'application reste hors ligne.",
+    "enable": "Utiliser un proxy SOCKS5",
+    "host": "Nom d'hôte ou adresse IP",
+    "port": "Port",
+    "username": "Nom d'utilisateur (facultatif)",
+    "password": "Mot de passe (facultatif)",
+    "passwordHint": "Le mot de passe du proxy est enregistré sans chiffrement sur cet appareil, car le proxy est nécessaire avant la connexion au compte.",
+    "passwordKept": "Enregistré. Laissez vide pour le conserver.",
+    "notCovered": "Ne passent pas par le proxy : les appels audio et vidéo et les transferts directs de fichiers.",
+    "test": "Tester la connexion",
+    "testOk": "Le serveur répond via le proxy.",
+    "badHost": "Saisissez seulement un nom d'hôte ou une adresse IP. Seuls les proxys SOCKS5 fonctionnent.",
+    "badPort": "Le port est un nombre de 1 à 65535.",
+    "badUsername": "Un mot de passe nécessite un nom d'utilisateur.",
+    "broken": "Le réglage de proxy enregistré est illisible, donc rien ne se connecte. Saisissez-le à nouveau ou désactivez-le."
   }
 }

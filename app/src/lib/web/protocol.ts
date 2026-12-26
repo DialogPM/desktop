@@ -5,6 +5,7 @@ export type WorkerRequest =
   | { type: "invoke"; id: number; cmd: string; req: unknown }
   | { type: "read_media"; id: number; path: string }
   | { type: "put_picked"; id: number; name: string; data: ArrayBuffer }
+  | { type: "forget_picked"; id: number }
   | { type: "save_target"; id: number; name: string };
 
 export type WorkerReply =

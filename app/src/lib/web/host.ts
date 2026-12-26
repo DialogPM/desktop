@@ -24,6 +24,8 @@ export interface CoreHost {
   readMedia(path: string): Promise<ArrayBuffer>;
   putPicked(name: string, data: ArrayBuffer): Promise<string>;
   saveTarget(name: string): Promise<string>;
+  /** Deletes the picked files from the core's store, where they wait in the clear. */
+  forgetPicked(): void;
   /** Events as (name, payload JSON text). */
   listen(handler: (event: string, payload: string) => void): () => void;
 }
@@ -100,12 +102,21 @@ export function startHost(): CoreHost {
   });
   ready.catch(() => undefined);
 
+  const forgetPicked = () => {
+    // Before the core runs nothing was picked.
+    ready.then(
+      () => void request({ type: "forget_picked" }).catch(() => undefined),
+      () => undefined,
+    );
+  };
+
   return {
     ready,
     problem: () => problem,
     invoke: (cmd, req) => request<string>({ type: "invoke", cmd, req: req ? (JSON.parse(req) as unknown) : null }),
     readMedia: (path) => request<ArrayBuffer>({ type: "read_media", path }),
     putPicked: (name, data) => request<string>({ type: "put_picked", name, data }, [data]),
+    forgetPicked,
     saveTarget: (name) => request<string>({ type: "save_target", name }),
     listen(h) {
       handlers.add(h);

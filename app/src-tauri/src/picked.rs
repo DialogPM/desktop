@@ -154,6 +154,8 @@ pub async fn pick_folder(app: AppHandle, picked: State<'_, Picked>) -> Result<Op
 #[tauri::command]
 pub async fn pick_save_path(app: AppHandle, picked: State<'_, Picked>, default_name: String) -> Result<Option<String>, String> {
     let name = std::path::Path::new(&default_name).file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+    // The sender chose the name: its end must be shown at its end.
+    let name = crate::transfers::without_bidi(&name);
     let path = app.dialog().file().set_file_name(&name).blocking_save_file().and_then(|f| f.into_path().ok());
     Ok(path.map(|p| picked.register(SAVE, p)))
 }

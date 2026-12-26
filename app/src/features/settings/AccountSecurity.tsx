@@ -145,7 +145,7 @@ export function UpdateBanner() {
       </span>
       {!installing && (
         <>
-          <button type="button" className="chip-btn" onClick={() => void attempt(installUpdate)}>
+          <button type="button" className="chip-btn" onClick={() => void attempt(() => installUpdate(update.version))}>
             {t("security.updateInstall")}
           </button>
           <button type="button" className="chip-btn" onClick={() => setDismissed(update.version)}>

@@ -22,7 +22,7 @@ import { formatTime, isEmojiOnly, mapsUrl } from "../../lib/format";
 import { parseBlocks, parseRich, plainText, type Seg } from "../../lib/richText";
 import { MarkdownBlocks } from "./Markdown";
 import { useLocale, useLongPress } from "../../lib/hooks";
-import { kindLabel, systemText } from "../../lib/messageText";
+import { kindLabel, nameOfOther, quoteIsOurs, systemText } from "../../lib/messageText";
 import { openExternal } from "../../lib/platform";
 import type { Mention, Message, QuotedMessage, Reaction } from "../../lib/types";
 import { attempt, react, toggleSelect } from "../../store/actions";
@@ -168,10 +168,12 @@ export function InlineRichText({ text, mentions }: { text: string; mentions?: Me
   return <Segs segs={segs} me={me} />;
 }
 
-/** Quoted message inside a bubble (or above the composer). */
-export function QuoteBlock({ q, onClick }: { q: QuotedMessage; onClick?: () => void }) {
+/** Quoted message inside a bubble, or above the composer (`mine`: whose message it is, when known). */
+export function QuoteBlock({ q, mine, onClick }: { q: QuotedMessage; mine?: boolean; onClick?: () => void }) {
   const { t } = useTranslation();
-  const you = q.sender_name === "You";
+  const you = useApp(
+    (s) => mine ?? quoteIsOurs(q, s.messages[q.id], () => [...Object.values(s.contacts), ...Object.values(s.groups).flatMap((g) => g.members.filter((x) => !x.is_me))].some((c) => c.display_name === "You")),
+  );
   // Without formatting markers, and never the text of a spoiler.
   const text = (q.text ? plainText(q.text) : "") || kindLabel(q.kind, t, q.note) || "";
   return (
@@ -195,7 +197,7 @@ export function QuoteBlock({ q, onClick }: { q: QuotedMessage; onClick?: () => v
           </div>
         )}
         {/* No author: a private quote of a message that is not on this device. */}
-        {(you || q.sender_name) && <div className="reply-who">{you ? t("common.you") : q.sender_name}</div>}
+        {(you || q.sender_name) && <div className="reply-who">{you ? t("common.you") : nameOfOther(q.sender_name, t("common.you"))}</div>}
         <div className="reply-text">{text}</div>
       </div>
       {q.thumbnail && <img className="reply-thumb" src={q.thumbnail} alt="" />}

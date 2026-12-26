@@ -152,8 +152,9 @@ async fn call_links() {
     let p = cris.preview(&link).await;
     assert!(p.banned && !p.requested);
     assert_eq!(cris.join(&link).await.unwrap_err().code, ErrorCode::Banned);
+    // The blob of a link with approval has no key in it, and the apps need it to say so.
     let raw = cris.raw_lookup(&link).await;
-    assert!(raw["banned"] == true && raw["blob"].is_null(), "no blob for a banned account: {raw}");
+    assert!(raw["banned"] == true && raw["approval"] == true && raw["blob"].is_string(), "the blob stays: {raw}");
 
     // --- the call ------------------------------------------------------------------------------
     let conv = cl.conversation_id.clone();

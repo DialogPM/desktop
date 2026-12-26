@@ -7,7 +7,7 @@ import "@fontsource-variable/figtree";
 import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/500.css";
 import "@fontsource/jetbrains-mono/600.css";
-import "./lib/sentry";
+import { allowReports } from "./lib/sentry";
 import "./lib/consoleBridge";
 import "./lib/appearance";
 import "./lib/screenProtection";
@@ -18,6 +18,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { CrashBoundary } from "./components/CrashBoundary";
 import { Root } from "./Root";
+import { api } from "./lib/api";
 import { IS_WEB } from "./lib/ipc";
 import { installCopyGuard } from "./lib/clipboard";
 
@@ -40,6 +41,9 @@ for (const type of ["dragover", "drop"] as const) {
 
 // Text copied out of the app is marked to stay out of clipboard history and sync (lib/clipboard.ts).
 installCopyGuard();
+
+// Error reports leave only while no proxy is set (lib/sentry.ts).
+if (!IS_WEB) api.proxyGet().then((s) => allowReports(!s.enabled), () => undefined);
 
 const root = createRoot(document.getElementById("root")!);
 if (IS_WEB && window.parent === window) {

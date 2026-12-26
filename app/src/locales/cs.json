@@ -60,7 +60,11 @@
     "invalid": "Zkontrolujte, co jste zadali, a zkuste to znovu.",
     "keystore_unavailable": "Heslo nelze zapamatovat: tento systém nemá službu úložiště klíčů, která by klíč bezpečně uchovala. Nic nebylo uloženo.",
     "key_mismatch": "Bezpečnostní klíč neodpovídá klíči, který server pro tento účet uvádí, proto kontakt nebyl přidán. Požádejte tuto osobu, aby vám osobně ukázala svůj kód.",
-    "call_link_ended": "Tento odkaz na hovor už nefunguje."
+    "call_link_ended": "Tento odkaz na hovor už nefunguje.",
+    "proxy_unreachable": "Proxy není dostupná. Zkontrolujte její adresu a port.",
+    "proxy_auth_failed": "Proxy nepřijala uživatelské jméno a heslo.",
+    "proxy_server_unreachable": "Proxy odpovídá, ale nemůže se spojit se serverem.",
+    "media_metadata": "Skryté údaje v této fotce nebo videu (například kde a kdy vznikly) se nepodařilo odstranit, proto se soubor neodeslal. Chcete-li ho odeslat beze změny, přiložte ho jako „Dokument“."
   },
   "connection": {
     "connecting": "Připojování…",
@@ -1141,6 +1145,8 @@
       "allowHint": "Hlasové a video hovory včetně skupinových. Když je vypnuto, hovory nevyzvání na žádném vašem zařízení a volající uvidí, že hovory nepřijímáte.",
       "relayOnly": "Vždy přenášet hovory přes relay (všechny kontakty)",
       "relayOnlyHint": "Přímé hovory jsou rychlejší, ale zařízení druhé strany může zjistit vaši IP adresu. Přenášené hovory ji skryjí, ale mohou mít o něco nižší kvalitu.",
+      "relayPolicy_direct": "O tomto rozhoduje server: hovory se spojují přímo, když je to možné, takže zařízení druhé strany může zjistit vaši IP adresu.",
+      "relayPolicy_relay": "O tomto rozhoduje server: všechny hovory jdou přes relay, které skrývá vaši IP adresu.",
       "lowData": "Používat méně dat při hovorech",
       "lowData_always": "Vždy",
       "lowData_mobile": "Na mobilních datech",
@@ -1177,6 +1183,10 @@
     "storage": {
       "title": "Úložiště",
       "hint": "Využité místo a mazání médií"
+    },
+    "proxy": {
+      "title": "Proxy",
+      "hint": "Připojení přes vlastní server SOCKS5"
     }
   },
   "link": {
@@ -2922,5 +2932,23 @@
     "deleteForGood": "Trvale smazat",
     "nothing": "Není tu co mazat.",
     "freed": "Uvolněno {{size}}"
+  },
+  "proxy": {
+    "open": "Připojení a proxy",
+    "lead": "Vše, co aplikace posílá na server, jde pouze přes tuto proxy. Pokud proxy neodpovídá, aplikace zůstane offline.",
+    "enable": "Používat proxy SOCKS5",
+    "host": "Název hostitele nebo IP adresa",
+    "port": "Port",
+    "username": "Uživatelské jméno (volitelné)",
+    "password": "Heslo (volitelné)",
+    "passwordHint": "Heslo k proxy je v tomto zařízení uloženo nešifrovaně, protože proxy je potřeba už před přihlášením.",
+    "passwordKept": "Uloženo. Chcete-li ho ponechat, nechte pole prázdné.",
+    "notCovered": "Mimo proxy: hlasové hovory, videohovory a přímé přenosy souborů.",
+    "test": "Otestovat připojení",
+    "testOk": "Server přes proxy odpovídá.",
+    "badHost": "Zadejte jen název hostitele nebo IP adresu. Fungují pouze proxy SOCKS5.",
+    "badPort": "Port je číslo od 1 do 65535.",
+    "badUsername": "K heslu je potřeba uživatelské jméno.",
+    "broken": "Uložené nastavení proxy nelze přečíst, proto se nic nepřipojuje. Zadejte ho znovu, nebo proxy vypněte."
   }
 }

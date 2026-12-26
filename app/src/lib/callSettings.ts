@@ -8,9 +8,9 @@ import { create } from "zustand";
 import i18n from "../i18n";
 import { api } from "./api";
 import { callsFromOf } from "./newPeople";
-import type { CallSettings } from "./types";
+import type { CallSettings, RelayPolicy } from "./types";
 
-export const DEFAULT_CALL_SETTINGS: CallSettings = { allow_calls: true, relay_only: false, low_data: "mobile", calls_from: "everyone", relay_strangers: false };
+export const DEFAULT_CALL_SETTINGS: CallSettings = { allow_calls: true, relay_only: false, low_data: "mobile", calls_from: "everyone", relay_strangers: false, relay_policy: "user" };
 
 export const useCallSettings = create<CallSettings>(() => ({ ...DEFAULT_CALL_SETTINGS }));
 
@@ -24,15 +24,34 @@ export function applyCallSettings(s: CallSettings) {
     low_data: s.low_data ?? "mobile",
     calls_from: callsFromOf(s),
     relay_strangers: s.relay_strangers === true,
+    relay_policy: relayPolicyOf(s),
   });
+}
+
+/** The server's relay policy; missing (an older core) or unknown = the user decides. */
+export function relayPolicyOf(s: Pick<CallSettings, "relay_policy">): RelayPolicy {
+  return s.relay_policy === "direct" || s.relay_policy === "relay" ? s.relay_policy : "user";
+}
+
+/** Whether calls are relay-only: the user's own choice, unless the server's policy decides (the
+ *  core's `calls_relay_only`). */
+export function callsRelayOnly(s: Pick<CallSettings, "relay_only" | "relay_policy">): boolean {
+  const policy = relayPolicyOf(s);
+  return policy === "user" ? s.relay_only : policy === "relay";
 }
 
 export function callsAllowed(): boolean {
   return useCallSettings.getState().allow_calls;
 }
 
-/** Every call of ours goes through the TURN relay only. */
+/** Every call of ours goes through the TURN relay only (our choice or the server's policy). */
 export function relayOnly(): boolean {
+  return callsRelayOnly(useCallSettings.getState());
+}
+
+/** Our own relay-only choice, whatever the server's policy for calls: direct file transfers
+ *  follow it. */
+export function ownRelayOnly(): boolean {
   return useCallSettings.getState().relay_only;
 }
 

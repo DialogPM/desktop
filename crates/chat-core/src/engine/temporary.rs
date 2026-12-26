@@ -137,6 +137,7 @@ impl Inner {
             self.move_content_to_memory()?;
             self.move_media(&self.media_dir(), &self.temp_media_dir())?;
             self.db.borrow().kv_set_json("temporary_mode", &true)?;
+            self.forget_old_uploads(true)?;
             self.compact_database()?;
         } else {
             self.db.borrow().kv_set_json("temporary_mode", &false)?;

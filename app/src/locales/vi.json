@@ -60,7 +60,11 @@
     "invalid": "Kiểm tra thông tin đã nhập và thử lại.",
     "keystore_unavailable": "Không thể ghi nhớ mật khẩu: hệ thống này không có dịch vụ kho khóa để giữ khóa an toàn. Chưa lưu gì cả.",
     "key_mismatch": "Khóa bảo mật không khớp với khóa mà máy chủ cung cấp cho tài khoản này, nên liên hệ chưa được thêm. Hãy nhờ người đó cho bạn xem mã của chính họ, trực tiếp.",
-    "call_link_ended": "Liên kết cuộc gọi này không còn hoạt động."
+    "call_link_ended": "Liên kết cuộc gọi này không còn hoạt động.",
+    "proxy_unreachable": "Không kết nối được với proxy. Hãy kiểm tra địa chỉ và cổng.",
+    "proxy_auth_failed": "Proxy không chấp nhận tên người dùng và mật khẩu.",
+    "proxy_server_unreachable": "Proxy có phản hồi nhưng không kết nối được với máy chủ.",
+    "media_metadata": "Không thể xóa thông tin ẩn trong ảnh hoặc video này (chẳng hạn nơi và lúc tạo), nên chưa gửi. Để gửi nguyên bản, hãy đính kèm dưới dạng “Tài liệu”."
   },
   "connection": {
     "connecting": "Đang kết nối…",
@@ -1096,6 +1100,8 @@
       "allowHint": "Cuộc gọi thoại và video, kể cả cuộc gọi nhóm. Khi tắt, cuộc gọi không đổ chuông trên bất kỳ thiết bị nào của bạn và người gọi sẽ thấy bạn không nhận cuộc gọi.",
       "relayOnly": "Luôn chuyển tiếp cuộc gọi qua relay (mọi liên hệ)",
       "relayOnlyHint": "Cuộc gọi trực tiếp nhanh hơn, nhưng thiết bị của người kia có thể biết địa chỉ IP của bạn. Cuộc gọi chuyển tiếp qua máy chủ ẩn địa chỉ này nhưng chất lượng có thể thấp hơn một chút.",
+      "relayPolicy_direct": "Máy chủ quyết định điều này: cuộc gọi kết nối trực tiếp khi có thể, nên thiết bị của người kia có thể biết địa chỉ IP của bạn.",
+      "relayPolicy_relay": "Máy chủ quyết định điều này: mọi cuộc gọi đều được chuyển tiếp, nhờ đó địa chỉ IP của bạn được ẩn.",
       "lowData": "Dùng ít dữ liệu hơn cho cuộc gọi",
       "lowData_always": "Luôn luôn",
       "lowData_mobile": "Khi dùng dữ liệu di động",
@@ -1132,6 +1138,10 @@
     "storage": {
       "title": "Bộ nhớ",
       "hint": "Dung lượng đã dùng và xóa tệp phương tiện"
+    },
+    "proxy": {
+      "title": "Proxy",
+      "hint": "Kết nối qua máy chủ SOCKS5 của riêng bạn"
     }
   },
   "link": {
@@ -2835,5 +2845,23 @@
     "deleteForGood": "Xóa vĩnh viễn",
     "nothing": "Không có gì để xóa ở đây.",
     "freed": "Đã giải phóng {{size}}"
+  },
+  "proxy": {
+    "open": "Kết nối và proxy",
+    "lead": "Mọi thứ ứng dụng gửi đến máy chủ chỉ đi qua proxy này. Nếu proxy không phản hồi, ứng dụng sẽ ngoại tuyến.",
+    "enable": "Dùng proxy SOCKS5",
+    "host": "Tên máy chủ hoặc địa chỉ IP",
+    "port": "Cổng",
+    "username": "Tên người dùng (không bắt buộc)",
+    "password": "Mật khẩu (không bắt buộc)",
+    "passwordHint": "Mật khẩu proxy được lưu không mã hóa trên thiết bị này, vì cần đến proxy trước khi bạn đăng nhập.",
+    "passwordKept": "Đã lưu. Để trống để giữ nguyên.",
+    "notCovered": "Không đi qua proxy: cuộc gọi thoại và video, truyền tệp trực tiếp.",
+    "test": "Kiểm tra kết nối",
+    "testOk": "Máy chủ phản hồi qua proxy.",
+    "badHost": "Chỉ nhập tên máy chủ hoặc địa chỉ IP. Chỉ proxy SOCKS5 hoạt động.",
+    "badPort": "Cổng là một số từ 1 đến 65535.",
+    "badUsername": "Mật khẩu cần có tên người dùng.",
+    "broken": "Không đọc được cài đặt proxy đã lưu nên không có kết nối nào. Hãy nhập lại hoặc tắt đi."
   }
 }

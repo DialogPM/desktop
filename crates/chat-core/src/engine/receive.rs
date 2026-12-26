@@ -168,6 +168,10 @@ impl Inner {
                 }
             }
             Content::SenderKey { group_id, skdm } => {
+                if !crate::util::is_id(&group_id) {
+                    log::warn!("ignoring a sender key with a malformed group id from {}", env.source_account);
+                    return Ok(());
+                }
                 // Only from members an admin confirmed: a server-added account must not be
                 // able to post into the group.
                 if !self.is_attested_member(&group_id, &env.source_account) {

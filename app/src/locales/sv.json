@@ -60,7 +60,11 @@
     "invalid": "Kontrollera det du angav och försök igen.",
     "keystore_unavailable": "Lösenordet kan inte kommas ihåg: systemet saknar en nyckelringstjänst som kan förvara nyckeln säkert. Inget sparades.",
     "key_mismatch": "Säkerhetsnyckeln stämmer inte med den som servern anger för det här kontot, så kontakten lades inte till. Be personen visa dig sin egen kod, ansikte mot ansikte.",
-    "call_link_ended": "Den här samtalslänken fungerar inte längre."
+    "call_link_ended": "Den här samtalslänken fungerar inte längre.",
+    "proxy_unreachable": "Det går inte att nå proxyn. Kontrollera adressen och porten.",
+    "proxy_auth_failed": "Proxyn godkände inte användarnamnet och lösenordet.",
+    "proxy_server_unreachable": "Proxyn svarar, men den når inte servern.",
+    "media_metadata": "De dolda uppgifterna i fotot eller videon (till exempel var och när den togs) kunde inte tas bort, så den skickades inte. Bifoga den som ”Dokument” för att skicka den oförändrad."
   },
   "connection": {
     "connecting": "Ansluter…",
@@ -1111,6 +1115,8 @@
       "allowHint": "Röst- och videosamtal, även gruppsamtal. När det är av ringer samtal inte på någon av dina enheter och den som ringer ser att du inte tar emot samtal.",
       "relayOnly": "Vidarebefordra alltid samtal via relä (alla kontakter)",
       "relayOnlyHint": "Direkta samtal är snabbare, men den andra personens enhet kan få veta din IP-adress. Vidarebefordrade samtal döljer den men kan ha något sämre kvalitet.",
+      "relayPolicy_direct": "Servern bestämmer detta: samtal kopplas direkt när det går, så den andra personens enhet kan få veta din IP-adress.",
+      "relayPolicy_relay": "Servern bestämmer detta: alla samtal går via relä, vilket döljer din IP-adress.",
       "lowData": "Använd mindre data för samtal",
       "lowData_always": "Alltid",
       "lowData_mobile": "På mobildata",
@@ -1147,6 +1153,10 @@
     "storage": {
       "title": "Lagring",
       "hint": "Använt utrymme och rensning av media"
+    },
+    "proxy": {
+      "title": "Proxy",
+      "hint": "Anslut via din egen SOCKS5-server"
     }
   },
   "link": {
@@ -2864,5 +2874,23 @@
     "deleteForGood": "Ta bort permanent",
     "nothing": "Det finns inget att rensa här.",
     "freed": "{{size}} frigjordes"
+  },
+  "proxy": {
+    "open": "Anslutning och proxy",
+    "lead": "Allt som appen skickar till servern går endast genom den här proxyn. Om proxyn inte svarar förblir appen offline.",
+    "enable": "Använd en SOCKS5-proxy",
+    "host": "Värdnamn eller IP-adress",
+    "port": "Port",
+    "username": "Användarnamn (valfritt)",
+    "password": "Lösenord (valfritt)",
+    "passwordHint": "Proxylösenordet sparas okrypterat på den här enheten, eftersom proxyn behövs innan du loggar in.",
+    "passwordKept": "Sparat. Lämna tomt för att behålla det.",
+    "notCovered": "Går inte genom proxyn: röst- och videosamtal och direkta filöverföringar.",
+    "test": "Testa anslutningen",
+    "testOk": "Servern svarar genom proxyn.",
+    "badHost": "Ange bara ett värdnamn eller en IP-adress. Endast SOCKS5-proxyer fungerar.",
+    "badPort": "Porten är ett tal från 1 till 65535.",
+    "badUsername": "Ett lösenord kräver ett användarnamn.",
+    "broken": "Den sparade proxyinställningen kan inte läsas, så ingenting ansluts. Ange den igen eller stäng av den."
   }
 }

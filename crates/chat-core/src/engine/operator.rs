@@ -247,7 +247,7 @@ impl<W: std::io::Write> Incoming<W> {
 
 /// A failure after which asking again can help: the network's, or a passing one of the server.
 fn may_pass(e: &CoreError) -> bool {
-    matches!(e.code, ErrorCode::Network | ErrorCode::RateLimited | ErrorCode::Internal)
+    e.is_network() || matches!(e.code, ErrorCode::RateLimited | ErrorCode::Internal)
 }
 
 /// The valid 32-byte Ed25519 keys of a list in base64, without duplicates.

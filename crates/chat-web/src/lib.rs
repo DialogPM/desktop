@@ -11,7 +11,7 @@
 #![cfg(target_arch = "wasm32")]
 
 use std::cell::RefCell;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
@@ -23,7 +23,9 @@ use wasm_bindgen::prelude::*;
 
 /// Base directory of the profiles in the file store.
 const BASE: &str = "/dialog";
-/// Picked files and save targets; emptied at every start.
+/// Picked files and save targets. Unlike what the core keeps, these are in the clear: a picked
+/// file goes away when the command that took it is done ([`InUse`]), and all of them when the app
+/// locks, the page goes away ([`forget_picked`]), a profile closes, and at every start.
 const TMP: &str = "/tmp";
 const OPEN: &str = "picked-file:";
 const SAVE: &str = "picked-save:";
@@ -37,6 +39,10 @@ thread_local! {
     static ON_EVENT: RefCell<Option<js_sys::Function>> = const { RefCell::new(None) };
     /// token -> path in the file store, oldest first.
     static PICKS: RefCell<(HashMap<String, PathBuf>, Vec<String>)> = RefCell::new(Default::default());
+    /// Tokens a running command is reading or writing, with how many commands do.
+    static USED: RefCell<HashMap<String, usize>> = RefCell::new(Default::default());
+    /// Tokens forgotten while in use: deleted when the last command using them is over.
+    static DOOMED: RefCell<HashSet<String>> = RefCell::new(Default::default());
 }
 
 use std::rc::Rc;
@@ -115,9 +121,94 @@ pub async fn invoke(cmd: String, req: String) -> Result<JsValue, JsValue> {
         let path = req.get("path").and_then(Value::as_str).unwrap_or_default().to_string();
         return read_media(&profiles, &path).await.map(|b| js_sys::Uint8Array::from(&b[..]).into());
     }
+    let used = InUse::new(tokens(&cmd, &req));
     resolve_request(&cmd, &mut req)?;
-    let out = profiles.invoke(&cmd, req).await.map_err(|e| JsValue::from_str(&e))?;
+    let out = match profiles.invoke(&cmd, req).await {
+        Ok(out) => out,
+        Err(e) => {
+            used.failed();
+            return Err(JsValue::from_str(&e));
+        }
+    };
+    // The core has its own (encrypted) copy now. After an error the pick stays, to try again.
+    if cmd != "local_backup_inspect" {
+        used.consumed();
+    }
+    if matches!(cmd.as_str(), "profile_close" | "profile_switch" | "logout") {
+        forget_picked();
+    }
     Ok(JsValue::from_str(&out.to_string()))
+}
+
+/// Deletes every picked file: the app locked, or its page is going away. One that a command is
+/// reading right now goes when that command is over.
+#[wasm_bindgen]
+pub fn forget_picked() {
+    let all: Vec<String> = PICKS.with(|p| p.borrow().1.clone());
+    for token in all.iter().filter(|t| t.starts_with(OPEN)) {
+        forget(token);
+    }
+}
+
+/// The picked files and the save target named by a command's request.
+fn tokens(command: &str, req: &Value) -> Vec<String> {
+    let mut found: Vec<&Value> = Vec::new();
+    match command {
+        "send_message" | "schedule_message" => {
+            found.extend(req.get("attachments").and_then(Value::as_array).into_iter().flatten().filter_map(|a| a.get("path")));
+        }
+        _ => found.extend(["avatar_path", "path", "dest_path"].iter().filter_map(|f| req.get(f))),
+    }
+    let known = |t: &&str| PICKS.with(|p| p.borrow().0.contains_key(*t));
+    found.into_iter().filter_map(Value::as_str).filter(known).map(str::to_string).collect()
+}
+
+/// The tokens of a running command: their files are not deleted under it.
+struct InUse(Vec<String>);
+
+impl InUse {
+    fn new(tokens: Vec<String>) -> Self {
+        USED.with(|u| {
+            for t in &tokens {
+                *u.borrow_mut().entry(t.clone()).or_default() += 1;
+            }
+        });
+        Self(tokens)
+    }
+
+    /// The command took what it needed: its picked files go (a saved file waits for [`take_saved`]).
+    fn consumed(self) {
+        for t in self.0.iter().filter(|t| t.starts_with(OPEN)) {
+            forget(t);
+        }
+    }
+
+    /// Nothing will be downloaded: what may have been written so far goes.
+    fn failed(self) {
+        for t in self.0.iter().filter(|t| t.starts_with(SAVE)) {
+            forget(t);
+        }
+    }
+}
+
+impl Drop for InUse {
+    fn drop(&mut self) {
+        for t in &self.0 {
+            let last = USED.with(|u| {
+                let mut u = u.borrow_mut();
+                let n = u.get(t).copied().unwrap_or(1) - 1;
+                if n == 0 {
+                    u.remove(t);
+                } else {
+                    u.insert(t.clone(), n);
+                }
+                n == 0
+            });
+            if last && DOOMED.with(|d| d.borrow_mut().remove(t)) {
+                forget(t);
+            }
+        }
+    }
 }
 
 /// A file the user picked (its bytes, read by the page): stored, returned as an open token.
@@ -172,7 +263,12 @@ fn register(prefix: &str, id: &str, path: PathBuf) -> String {
     token
 }
 
+/// Deletes a token's file, or has it deleted once no command uses it.
 fn forget(token: &str) {
+    if USED.with(|u| u.borrow().contains_key(token)) {
+        DOOMED.with(|d| d.borrow_mut().insert(token.to_string()));
+        return;
+    }
     let path = PICKS.with(|p| {
         let mut p = p.borrow_mut();
         p.1.retain(|t| t != token);

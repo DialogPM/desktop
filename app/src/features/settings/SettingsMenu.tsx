@@ -7,6 +7,7 @@ import { UserAvatar } from "../../components/UserAvatar";
 import { LANGUAGES } from "../../i18n";
 import { api } from "../../lib/api";
 import { useIsMobile } from "../../lib/hooks";
+import { IS_WEB } from "../../lib/ipc";
 import { openSettings } from "../../store/actions";
 import { useApp, type SettingsSection } from "../../store/app";
 import { confirmRemoveProfile, switchAccount } from "./logoutDialog";
@@ -24,6 +25,8 @@ const SECTIONS: { key: MenuSection; icon: IconName }[] = [
   { key: "devices", icon: "devices" },
   { key: "chats", icon: "chat" },
   { key: "storage", icon: "download" },
+  // A browser gives a page no say in how it connects.
+  ...(IS_WEB ? [] : [{ key: "proxy" as const, icon: "server" as const }]),
   { key: "bots", icon: "bot" },
   { key: "assistant", icon: "spark" },
   { key: "appearance", icon: "palette" },

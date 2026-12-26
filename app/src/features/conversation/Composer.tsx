@@ -396,6 +396,7 @@ export function Composer({ conv }: { conv: Conversation }) {
           ) : (
             replyTo && (
               <QuoteBlock
+                mine={replyTo.outgoing}
                 q={{
                   id: replyTo.id,
                   sender_name: replyTo.outgoing ? "You" : replyTo.sender_name,

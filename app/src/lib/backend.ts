@@ -21,6 +21,8 @@ import type {
   AppState,
   Attachment,
   ConnectionState,
+  ProxyInput,
+  ProxySettings,
   BotCommand,
   BotCreated,
   BotInfo,
@@ -202,6 +204,15 @@ export const backend = {
   /** "Show this account on the start screen". */
   setProfileVisible: (req: { visible: boolean }) => call<void>("profile_set_visible", req),
 
+  // --- connection (chat-core proxy.rs) ------------------------------------------
+  // The user's own SOCKS5 proxy: one setting for this computer, usable before logging in.
+  proxyGet: () => call<ProxySettings>("proxy_get"),
+  /** Saves and applies at once (everything reconnects). Error: "invalid_input". */
+  proxySet: (req: ProxyInput) => call<ProxySettings>("proxy_set", req),
+  /** Whether the server answers through the proxy as entered, saved or not. Without
+   *  `server_url`: the server of the open account. Errors: the proxy_* codes. */
+  proxyTest: (req: ProxyInput & { server_url?: string }) => call<void>("proxy_test", req),
+
   // --- protection under pressure (chat-core guard.rs, native profiles) ---------
   /** The app lock: checks the account password and, at the same time, the emergency password
    *  (which unlocks too, after destroying the hidden accounts on this computer). Wrong
@@ -305,9 +316,10 @@ export const backend = {
   answerLoginRequest: (req: { id: string; approve: boolean }) => call<void>("answer_login_request", req),
   setLoginApproval: (req: { enabled: boolean }) => call<void>("set_login_approval", req),
   /** Downloads, verifies (signature) and installs the update announced by update_available,
-   * then restarts (event: update_progress). Errors with "forbidden" in a copy of the app that
-   * does not update itself. */
-  installUpdate: () => call<void>("update_install"),
+   * then restarts (event: update_progress). `version` is the one the user agreed to: with another
+   * one available by now, nothing is installed ("update_changed", after update_available). Errors
+   * with "forbidden" in a copy of the app that does not update itself. */
+  installUpdate: (req: { version: string }) => call<void>("update_install", req),
   /** Whether this copy of the app updates itself, and the update the last check found. */
   updateStatus: () => call<UpdateStatus>("update_status"),
   /** Looks for an update now. */

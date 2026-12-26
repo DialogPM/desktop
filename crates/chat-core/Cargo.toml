@@ -45,6 +45,8 @@ chrono = { version = "0.4", default-features = false, features = ["clock", "std"
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 tokio = { version = "1", features = ["rt", "sync", "time", "macros", "fs", "net", "io-util"] }
 tokio-tungstenite = { version = "0.26", features = ["rustls-tls-webpki-roots"] }
+# The user's SOCKS5 proxy (src/proxy.rs); a browser has no use for it.
+reqwest = { version = "0.12", default-features = false, features = ["socks"] }
 
 [target.'cfg(not(any(target_arch = "wasm32", target_os = "watchos")))'.dependencies]
 rusqlite = { version = "0.39", features = ["bundled-sqlcipher-vendored-openssl"] }

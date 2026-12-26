@@ -60,7 +60,11 @@
     "invalid": "Sprawdź wprowadzone dane i spróbuj ponownie.",
     "keystore_unavailable": "Nie można zapamiętać hasła: ten system nie ma usługi magazynu kluczy, w której klucz byłby bezpieczny. Nic nie zostało zapisane.",
     "key_mismatch": "Klucz bezpieczeństwa nie zgadza się z kluczem, który serwer podaje dla tego konta, więc kontakt nie został dodany. Poproś tę osobę, aby pokazała Ci swój kod osobiście.",
-    "call_link_ended": "Ten link do rozmowy już nie działa."
+    "call_link_ended": "Ten link do rozmowy już nie działa.",
+    "proxy_unreachable": "Nie można połączyć się z proxy. Sprawdź adres i port.",
+    "proxy_auth_failed": "Proxy nie przyjęło nazwy użytkownika i hasła.",
+    "proxy_server_unreachable": "Proxy odpowiada, ale nie może połączyć się z serwerem.",
+    "media_metadata": "Nie udało się usunąć danych ukrytych w tym zdjęciu lub filmie (np. gdzie i kiedy powstały), więc plik nie został wysłany. Aby wysłać go bez zmian, załącz go jako „Dokument”."
   },
   "connection": {
     "connecting": "Łączenie…",
@@ -1141,6 +1145,8 @@
       "allowHint": "Połączenia głosowe i wideo, w tym grupowe. Po wyłączeniu połączenia nie dzwonią na żadnym z twoich urządzeń, a dzwoniący widzą, że nie przyjmujesz połączeń.",
       "relayOnly": "Zawsze przekazuj połączenia przez przekaźnik (wszystkie kontakty)",
       "relayOnlyHint": "Połączenia bezpośrednie są szybsze, ale urządzenie rozmówcy może poznać twój adres IP. Połączenia przekazywane ukrywają go, ale mogą mieć nieco niższą jakość.",
+      "relayPolicy_direct": "Decyduje o tym serwer: połączenia są zestawiane bezpośrednio, gdy to możliwe, więc urządzenie rozmówcy może poznać twój adres IP.",
+      "relayPolicy_relay": "Decyduje o tym serwer: wszystkie połączenia przechodzą przez przekaźnik, który ukrywa twój adres IP.",
       "lowData": "Zużywaj mniej danych podczas połączeń",
       "lowData_always": "Zawsze",
       "lowData_mobile": "Na danych komórkowych",
@@ -1177,6 +1183,10 @@
     "storage": {
       "title": "Pamięć",
       "hint": "Zajęte miejsce i usuwanie multimediów"
+    },
+    "proxy": {
+      "title": "Proxy",
+      "hint": "Połączenie przez własny serwer SOCKS5"
     }
   },
   "link": {
@@ -2922,5 +2932,23 @@
     "deleteForGood": "Usuń trwale",
     "nothing": "Nie ma tu nic do usunięcia.",
     "freed": "Zwolniono {{size}}"
+  },
+  "proxy": {
+    "open": "Połączenie i proxy",
+    "lead": "Wszystko, co aplikacja wysyła do serwera, przechodzi tylko przez to proxy. Jeśli proxy nie odpowiada, aplikacja pozostaje offline.",
+    "enable": "Używaj proxy SOCKS5",
+    "host": "Nazwa hosta lub adres IP",
+    "port": "Port",
+    "username": "Nazwa użytkownika (opcjonalnie)",
+    "password": "Hasło (opcjonalnie)",
+    "passwordHint": "Hasło proxy jest zapisane na tym urządzeniu bez szyfrowania, ponieważ proxy jest potrzebne przed zalogowaniem.",
+    "passwordKept": "Zapisane. Zostaw puste, aby je zachować.",
+    "notCovered": "Poza proxy: połączenia głosowe i wideo oraz bezpośrednie transfery plików.",
+    "test": "Testuj połączenie",
+    "testOk": "Serwer odpowiada przez proxy.",
+    "badHost": "Wpisz tylko nazwę hosta lub adres IP. Działają tylko proxy SOCKS5.",
+    "badPort": "Port to liczba od 1 do 65535.",
+    "badUsername": "Hasło wymaga nazwy użytkownika.",
+    "broken": "Nie można odczytać zapisanego ustawienia proxy, więc nic się nie łączy. Wpisz je ponownie lub wyłącz proxy."
   }
 }

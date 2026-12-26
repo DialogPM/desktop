@@ -120,12 +120,19 @@ static FOLLOWED: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize
 #[cfg(target_os = "linux")]
 const MAX_FOLLOWED: usize = 20;
 
+/// The body of a freedesktop notification is markup (links, images, bold): the text of a message
+/// must stay text. The summary is plain text by the specification.
+#[cfg(any(target_os = "linux", test))]
+fn escape_markup(text: &str) -> String {
+    text.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;")
+}
+
 #[cfg(target_os = "linux")]
 fn show_bubble(app: AppHandle, title: String, body: String, target: Option<ChatTarget>) {
     use std::sync::atomic::Ordering;
     std::thread::spawn(move || {
         let mut n = notify_rust::Notification::new();
-        n.summary(&title).body(&body).auto_icon().action("default", "");
+        n.summary(&title).body(&escape_markup(&body)).auto_icon().action("default", "");
         let handle = match n.show() {
             Ok(handle) => handle,
             Err(e) => {
@@ -228,4 +235,16 @@ pub fn auto_answer_window(app: AppHandle, on: bool) {
             crate::tray::hide_main(&app);
         }
     });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::escape_markup;
+
+    #[test]
+    fn a_message_is_not_markup() {
+        assert_eq!(escape_markup("<a href=\"https://x\">hi</a> & <img src='y'/>"), "&lt;a href=\"https://x\"&gt;hi&lt;/a&gt; &amp; &lt;img src='y'/&gt;");
+        assert_eq!(escape_markup("&lt;b&gt;"), "&amp;lt;b&amp;gt;", "already escaped text is shown as written");
+        assert_eq!(escape_markup("Salut!"), "Salut!");
+    }
 }

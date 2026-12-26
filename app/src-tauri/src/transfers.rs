@@ -173,16 +173,38 @@ fn id() -> String {
     uuid::Uuid::new_v4().simple().to_string()
 }
 
-/// A received name as a plain file name: no path, nothing special to a file system, not empty,
-/// and never one of ours in progress.
+/// A name without the invisible characters that change the direction of text: with them
+/// "photo\u{202e}gpj.exe" is shown as "photoexe.jpg".
+pub(crate) fn without_bidi(name: &str) -> String {
+    name.chars().filter(|c| !matches!(c, '\u{061c}' | '\u{200e}' | '\u{200f}' | '\u{202a}'..='\u{202e}' | '\u{2066}'..='\u{2069}')).collect()
+}
+
+/// Names Windows keeps for devices, with any extension ("nul.txt" too).
+fn is_reserved(name: &str) -> bool {
+    let stem = name.split('.').next().unwrap_or("").trim_end().to_uppercase();
+    if matches!(stem.as_str(), "CON" | "PRN" | "AUX" | "NUL" | "CONIN$" | "CONOUT$") {
+        return true;
+    }
+    let Some(port) = stem.strip_prefix("COM").or_else(|| stem.strip_prefix("LPT")) else { return false };
+    let mut digits = port.chars();
+    matches!((digits.next(), digits.next()), (Some('0'..='9' | '¹' | '²' | '³'), None))
+}
+
+/// A received name as a plain file name: no path, nothing special to a file system, nothing that
+/// hides its real ending, not empty, and never one of ours in progress. The same on every
+/// system, since the folder may be on a disk of another one.
 fn clean_name(name: &str) -> String {
+    let name = without_bidi(name);
     let base = name.rsplit(['/', '\\']).next().unwrap_or("");
     let cleaned: String = base
         .chars()
         .map(|c| if c.is_control() || "/\\:*?\"<>|".contains(c) { '_' } else { c })
         .take(200)
         .collect();
-    let cleaned = cleaned.trim().trim_end_matches('.').to_string();
+    let mut cleaned = cleaned.trim().trim_end_matches(|c: char| c == '.' || c.is_whitespace()).to_string();
+    if is_reserved(&cleaned) {
+        cleaned.insert(0, '_');
+    }
     if cleaned.is_empty() || cleaned == "." || cleaned == ".." {
         "file".into()
     } else if cleaned.ends_with(PART) {
@@ -525,6 +547,8 @@ impl Incoming {
             return Err("invalid_input: fingerprint: the file is not the one that was sent".into());
         }
         self.part.file.sync_all().map_err(|e| format!("io: {e}"))?;
+        // Before it has a name that can be opened.
+        crate::quarantine::mark(&self.part.path);
         let dest = free_path(&self.dir, &self.name, MAX_NAMES)?;
         std::fs::rename(&self.part.path, &dest).map_err(|e| format!("io: {e}"))?;
         Ok(dest.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_else(|| self.name.clone()))
@@ -702,6 +726,27 @@ mod tests {
         assert_eq!(clean_name("a:b*c?.txt"), "a_b_c_.txt");
         assert_eq!(clean_name("movie.part"), "movie.part_");
         assert_eq!(clean_name("trailing..."), "trailing");
+        assert_eq!(clean_name("trailing. . ."), "trailing");
+    }
+
+    #[test]
+    fn names_do_not_hide_their_ending() {
+        assert_eq!(clean_name("photo\u{202e}gpj.exe"), "photogpj.exe");
+        assert_eq!(clean_name("\u{2066}a\u{2069}\u{200f}.txt"), "a.txt");
+        assert_eq!(clean_name("\u{202e}"), "file");
+        // Letters of right-to-left scripts stay.
+        assert_eq!(clean_name("שלום.txt"), "שלום.txt");
+    }
+
+    #[test]
+    fn device_names_of_windows_are_avoided() {
+        for name in ["CON", "nul.txt", "Aux.tar.gz", "com1", "LPT9.log", "COM¹", "prn .txt", "nul. "] {
+            let clean = clean_name(name);
+            assert!(clean.starts_with('_'), "{name}: {clean}");
+        }
+        for name in ["console.txt", "COM10", "COM", "nullable.rs", "a.con"] {
+            assert_eq!(clean_name(name), name);
+        }
     }
 
     #[test]

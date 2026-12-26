@@ -38,8 +38,10 @@ Conventions
   "registration_enabled": true,
   "phone_verification_enabled": true,
   "max_attachment_bytes": 104857600,
+  "attachment_resumable": true,
   "max_devices": 6,
   "calls_relay_strangers": false,
+  "calls_relay_policy": "user",
   "defaults": {"call_show_caller": true, "call_system_history": true},
   "kt_public_key": "base64 (32-byte Ed25519 key)",
   "client_versions": {
@@ -49,6 +51,9 @@ Conventions
   }
 }
 ```
+
+`attachment_resumable` (server-rs): attachments can be uploaded in pieces (§10, "Uploads in
+pieces"). Absent on an older server: the app sends them whole.
 
 `client_versions` (server-rs) is what the operator announces in the admin settings, per platform
 (`desktop`, `android`, `ios`), as plain `major.minor.patch` versions; the object, a platform or
@@ -62,7 +67,23 @@ send every call with someone who is not in the user's contacts through the TURN 
 (`iceTransportPolicy: "relay"`, and no other candidate leaves the device), so that a stranger
 does not learn the user's IP address; it costs the relay's bandwidth. When `false` or absent
 (an older server) such calls connect like any other. The user's own "relay only" setting is
-separate and always applies. Apps read the value each time they connect.
+separate (`calls_relay_policy` below says whether it counts). Apps read the value each time they
+connect.
+
+`calls_relay_policy` (server-rs) is an admin setting that says who decides whether calls (one-to-one
+and group calls) go through the TURN relay only:
+
+- `user` (default): each user's own "relay only" setting is respected.
+- `direct`: that setting is ignored for calls. Every call tries the direct path, and the relay
+  carries it only when no direct path can be established (`GET /v1/calls/ice` still hands out the
+  TURN servers). People who call each other may then learn each other's IP address, whatever they
+  chose; the apps say so in the call settings. `calls_relay_strangers` still applies.
+- `relay`: every call goes through the relay only, whatever the user chose.
+
+An absent key (an older server) or an unknown value means `user`. Apps read the value each time
+they connect. The user's stored setting is not changed: it counts again when the policy goes back
+to `user`, and direct file transfers (section 16) always follow it. Apps from before this setting
+ignore the key and keep respecting the user's choice.
 
 `defaults` (server-rs) holds the defaults of per-device settings of the apps, chosen by the
 operator in the admin settings; an app follows a default until its user changes that setting on
@@ -359,6 +380,7 @@ recover_signature = Ed25519(recovery key, "chatapp-passkey-device-v1:" || recove
   "privacy": { "last_seen": "everyone" | "nobody" },
   "username": "name" | null,
   "totp_enabled": false,
+  "fresh_auth": false,
   "kdf": { "alg": "argon2id", "salt": "...", "m": 65536, "t": 3, "p": 1 },
   "wrapped_account_key": "..."
 }
@@ -370,8 +392,32 @@ made on another device; the wrapped key is useless without the password.
 `PUT /v1/account/password` (auth)
 
 ```json
-{ "auth_key": "<current>", "kdf": { ... }, "new_auth_key": "...", "wrapped_account_key": "..." }
+{ "auth_key": "<current>", "kdf": { ... }, "new_auth_key": "...", "wrapped_account_key": "...", "totp_code": "123456" }
 ```
+
+`totp_code` is optional: when it is sent and two-step verification is on, it must be right (`401
+invalid_totp`). The other devices stay linked: a token belongs to a device, and revoking it
+unlinks the device, which then wipes itself. Unlink the ones that are not yours.
+
+**Asking for the password again.** The token of a device is enough for the changes below, unless
+the account asks for more. `PUT /v1/account/fresh-auth` (auth) — `{ "enabled": true, "auth_key":
+"<current>", "totp_code": "123456" }` turns that on or off; it always needs the password's auth key
+(403 when wrong) and, with two-step verification on, a code (`401 totp_required` /
+`invalid_totp`). `fresh_auth` of `GET /v1/account` tells the state; a server without the field does
+not have the setting. These requests take an optional `auth_key` in their JSON body (the body may
+be empty without it):
+
+- `PUT /v1/account/login-approval`, when it turns the approval off;
+- `POST /v1/account/totp/enable`;
+- `DELETE /v1/devices/{device_id}`, for another device than the caller's;
+- `DELETE /v1/account/passkeys/{id}`.
+
+A wrong `auth_key` is always a 403. A missing one is `403 fresh_auth_required` when the account has
+`fresh_auth` on, and so is a password change without `totp_code` while two-step verification is on.
+Otherwise it is accepted, because apps released before December 2026 send none. Planned: the apps
+send the proof; then new accounts start with `fresh_auth` on and the apps offer it to the others;
+once the versions that cannot send it are gone, the server requires it from everyone, and leaves
+`wrapped_account_key`, `kdf` and `recovery_box` out of `GET /v1/account` for a request without it.
 
 `PUT /v1/account/privacy` (auth) — `{ "last_seen": "everyone" | "nobody" }`
 
@@ -927,7 +973,8 @@ Creates the link, or replaces it (a new token makes the old link stop working).
 `POST /v1/invites/lookup` (auth, 30 per 10 min per account) — `{ "token": "..." }`
 → `{ "group_id", "approval", "blob", "member_count", "is_member", "requested", "banned" }`; `404`
 for an unknown or replaced link. `blob` is `null` for an account banned from the group
-(`"banned": true`): without approval the blob holds the group's current key.
+(`"banned": true`) when the link needs no approval: that blob holds the group's current key. A
+link with approval has no key in its blob, and a banned account still gets it, with `"banned": true`.
 
 `POST /v1/invites/join` (auth, same limit) — `{ "token": "...", "intro": "<base64, max 4 KiB>" }`
 → `{ "status": "joined" | "requested" | "member", "group_id": "..." }`. Without approval the
@@ -982,11 +1029,59 @@ upload; the server streams opaque bytes to/from MinIO (S3 API). Object key = att
 (`Content-Type: application/octet-stream`), must be exactly `size` bytes.
 
 `GET /v1/attachments/{id}` (auth) — raw body stream. Any authenticated user may download
-(ids are unguessable 128-bit random values).
+(ids are unguessable 128-bit random values). The answer has an `ETag` (what is behind an id never
+changes) and `Accept-Ranges: bytes`. With `Range: bytes=N-` (also `N-M` and `-N`, one range) it is
+`206` with `Content-Range`, so that a download that broke off goes on from there; `416` when
+nothing is in the range. With an `If-Range` that is not the `ETag` it is `200` and the whole.
+Older servers ignore `Range` and answer `200`: a client must look at the status and at
+`Content-Range`, and start again when the size or the `ETag` is not the one it had. Whatever the
+way it arrived, the digest of the whole is checked before anything is decrypted.
+
+### Uploads in pieces
+
+An upload that broke off can go on after the last piece the server holds. Offered by servers
+with `attachment_resumable` in `GET /v1/info`.
+
+`POST /v1/attachments` (auth) — `{ "size": 12345678, "kind": "message", "resumable": true }`
+
+→ `{ "id": "<32 hex chars>", "upload": { "piece_min": 262144, "piece_max": 4194304, "expires_at": 0 } }`
+
+A server that does not know `resumable` answers without `upload`: the attachment is then sent
+whole, with `PUT /v1/attachments/{id}`. Otherwise that request is refused (`409`) and the
+attachment is sent with the requests below. Only the device that opened the upload may use them
+(`403` for any other, also of the same account); `404` for an unknown id, `409 conflict` for an
+attachment that is not uploaded in pieces, `410` once the upload has ended.
+
+`GET /v1/attachments/{id}/upload`
+→ `{ "size": 12345678, "received": 1048576, "complete": false, "piece_min": 262144, "piece_max": 4194304, "expires_at": 0 }`
+
+`PUT /v1/attachments/{id}/upload?offset=1048576` — raw body, the next piece → `{ "received": 2097152 }`.
+It is kept whole or not at all. `offset` must be `received`, else
+`409 offset_mismatch {"received": n}` (a client whose last answer was lost goes on from `n`): there
+are no gaps, and a byte held is never replaced. `413` for more than `piece_max` bytes or past
+`size`; `400` for fewer than `piece_min`, except for the last piece.
+
+`POST /v1/attachments/{id}/upload/complete` — `{ "sha256": "<hex, of the whole>" }` → `204`; only now
+can the attachment be downloaded. Repeating it is harmless. `409 offset_mismatch` while bytes are
+missing; `400 digest_mismatch` when the bytes held are not the ones meant, which ends the upload.
+`429` while the same upload is being completed: ask again.
+
+`DELETE /v1/attachments/{id}/upload` — gives the upload up → `204`.
+
+An upload can be continued for 23 hours after it was opened (`expires_at`, ms), whatever arrives
+meanwhile; its pieces are removed at the latest a day after it was opened, plus the interval of
+the background job. Its whole `size` counts for the daily quota from the start, also when it is
+given up or never completed. The limit of uploads in progress per account (8) covers pieces too.
 
 `kind = message` attachments expire after 30 days (configurable) — a background job deletes
 the object and the row. `kind = avatar` attachments do not expire; they are deleted when
-their owner deletes the account.
+their owner deletes the account, and 30 days after their owner put another avatar (or none)
+in their place on the profile or on a group (v1), unless a profile or a group names them again
+by then. The server cannot tell which other avatars are unused: a private group (v2) names its
+avatar only inside encrypted attributes.
+
+The avatars of an account may take up 256 MiB in all (`CHATAPP_AVATAR_TOTAL_BYTES`); beyond it
+`POST /v1/attachments` with `kind = avatar` answers `429 quota_exceeded`, like the daily quota.
 
 ---
 
@@ -1038,6 +1133,7 @@ contact record's `trust_origin` (§5, "Contact link and QR code").
 | pre-key bundle fetch (`GET /v1/keys/{account}/{device}`, sealed variant) | 20 / hour per (fetching account, target account) and 1 000 / hour per target account (all fetchers) |
 | call offers (sends with `call_id`) | 10 / min per sender and 3 / min per (sender, destination); sender = account, or IP for sealed sends. Pushes: one call push per device per 30 s, whatever the call id |
 | group v2 sends (`PUT /v2/groups/messages`) | 20 000 envelopes (recipient devices) / 10 min / account |
+| accounts without a visible relation to the sender (no common v1 group, no message from them waiting) in its group v2 sends | 3 000 different ones / day / account |
 | `POST /v2/groups/devices` | 60 / min / account |
 | key transparency (`/v1/kt/*`) | 600 / min / IP; `/v1/kt/entries` additionally 120 pages / 10 min / IP |
 | stored message content (1:1, group v1 and v2 sends with `online: false`) | 1 GiB / 10 min per sender (account, or IP for sealed sends) |
@@ -1045,7 +1141,7 @@ contact record's `trust_origin` (§5, "Contact link and QR code").
 | `PATCH /v2/groups` | 60 / min per group |
 | device-linking sessions | 20 / 10 min / IP, at most 10 000 open at once |
 | device revocation checks | 60 / 10 min / IP |
-| attachment uploads | `CHATAPP_ATTACHMENT_DAILY_BYTES` per account and 24 h (`429 quota_exceeded`) |
+| attachment uploads | `CHATAPP_ATTACHMENT_DAILY_BYTES` per account and 24 h (`429 quota_exceeded`), by the announced size, also of uploads in pieces that are never completed; 8 requests with a body at once per account |
 | map tiles (`GET /v1/tiles/…`, §23) | 600 / min / IP (`CHATAPP_TILES_PER_IP_PER_MINUTE`); upstream fetches 300 / min for the whole server |
 | everything else (authenticated) | 600 / min / device |
 
@@ -1677,7 +1773,8 @@ zkgroup notary signature (`ServerSecretParams::sign`) over
 `{"server_timestamp"}`. Both are rate limited per account (section 12): the server cannot
 check that the sender and the recipients share a group, so the fan-out is budgeted instead.
 Every device of each named account must be listed (409
-`{"missing", "extra"}`, 410 `{"stale"}`, as for `PUT /v1/groups/{id}/messages`); envelopes are type 7
+`{"missing", "extra"}`, 410 `{"stale"}`, as for `PUT /v1/groups/{id}/messages`; the 409 lists only
+devices of accounts the server can see the sender deals with, so on any 409 ask for the devices again); envelopes are type 7
 with `group_id` set to the client-side id (derived from the master key; the server cannot link
 it to the GroupIdentifier).
 
@@ -1687,6 +1784,12 @@ The operator of a server can mark an account as official (a badge with a short l
 "Dialog Support") and send notices to one account or to everyone. The server is not trusted
 to say either by itself: both are signed with an admin key (docs/ADMIN-API.md), whose private
 half exists only in the operator's admin app, and clients verify the signature.
+
+The keys that apps pin at first contact (`sealed_sender_trust_root`, `zkgroup_public_params`,
+`kt_public_key`) are derived from `CHATAPP_SERVER_SECRET`, unless `CHATAPP_SEALED_SENDER_SECRET`,
+`CHATAPP_ZKGROUP_SECRET` or `CHATAPP_KT_SECRET` is set. On a server with users such a variable may only be
+a copy of the server secret its key was derived from (which then lets the server secret change
+without that key): any other value gives keys the installed apps refuse.
 
 `GET /v1/info` → `"operator_keys": ["<base64 Ed25519 public key>", …]` (absent when the server
 has no admin API). A client pins the first non-empty set it sees and keeps it: a different set

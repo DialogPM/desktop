@@ -60,7 +60,11 @@
     "invalid": "Kiritganingizni tekshirib, qayta urining.",
     "keystore_unavailable": "Parolni eslab qolib boʻlmaydi: bu tizimda kalitni xavfsiz saqlaydigan kalitlar ombori xizmati yoʻq. Hech narsa saqlanmadi.",
     "key_mismatch": "Xavfsizlik kaliti server bu hisob uchun bergan kalitga mos kelmaydi, shuning uchun kontakt qoʻshilmadi. Odamdan oʻz kodini sizga yuzma-yuz koʻrsatishini soʻrang.",
-    "call_link_ended": "Bu qo‘ng‘iroq havolasi endi ishlamaydi."
+    "call_link_ended": "Bu qo‘ng‘iroq havolasi endi ishlamaydi.",
+    "proxy_unreachable": "Proksiga ulanib boʻlmadi. Manzili va portini tekshiring.",
+    "proxy_auth_failed": "Proksi foydalanuvchi nomi va parolni qabul qilmadi.",
+    "proxy_server_unreachable": "Proksi javob bermoqda, lekin serverga ulana olmayapti.",
+    "media_metadata": "Bu rasm yoki videodagi yashirin maʼlumotlarni (masalan, qayerda va qachon olingani) olib tashlab boʻlmadi, shuning uchun u yuborilmadi. Oʻzgarishsiz yuborish uchun uni “Hujjat” sifatida biriktiring."
   },
   "connection": {
     "connecting": "Ulanmoqda…",
@@ -1111,6 +1115,8 @@
       "allowHint": "Ovozli va video qoʻngʻiroqlar, jumladan guruh qoʻngʻiroqlari. Oʻchiq boʻlganda qoʻngʻiroqlar hech bir qurilmangizda jiringlamaydi va qoʻngʻiroq qiluvchilar siz qoʻngʻiroq qabul qilmasligingizni koʻradi.",
       "relayOnly": "Qo'ng'iroqlarni doim reley orqali o'tkazish (barcha kontaktlar)",
       "relayOnlyHint": "Toʻgʻridan-toʻgʻri qoʻngʻiroqlar tezroq, lekin suhbatdoshingiz qurilmasi IP manzilingizni bilib olishi mumkin. Server orqali qoʻngʻiroqlar uni yashiradi, ammo sifati biroz pastroq boʻlishi mumkin.",
+      "relayPolicy_direct": "Buni server hal qiladi: qoʻngʻiroqlar imkon boʻlganda toʻgʻridan-toʻgʻri ulanadi, shuning uchun suhbatdoshingiz qurilmasi IP manzilingizni bilib olishi mumkin.",
+      "relayPolicy_relay": "Buni server hal qiladi: barcha qoʻngʻiroqlar reley orqali oʻtadi va bu IP manzilingizni yashiradi.",
       "lowData": "Qo‘ng‘iroqlarda kamroq trafik ishlatish",
       "lowData_always": "Doim",
       "lowData_mobile": "Mobil internetda",
@@ -1147,6 +1153,10 @@
     "storage": {
       "title": "Xotira",
       "hint": "Band joy va mediani tozalash"
+    },
+    "proxy": {
+      "title": "Proksi",
+      "hint": "Oʻz SOCKS5 serveringiz orqali ulaning"
     }
   },
   "link": {
@@ -2864,5 +2874,23 @@
     "deleteForGood": "Butunlay o‘chirish",
     "nothing": "Bu yerda o‘chiradigan narsa yo‘q.",
     "freed": "{{size}} bo‘shatildi"
+  },
+  "proxy": {
+    "open": "Ulanish va proksi",
+    "lead": "Ilova serverga yuboradigan hamma narsa faqat shu proksi orqali oʻtadi. Proksi javob bermasa, ilova oflayn qoladi.",
+    "enable": "SOCKS5 proksidan foydalanish",
+    "host": "Xost nomi yoki IP manzil",
+    "port": "Port",
+    "username": "Foydalanuvchi nomi (ixtiyoriy)",
+    "password": "Parol (ixtiyoriy)",
+    "passwordHint": "Proksi paroli bu qurilmada shifrlanmagan holda saqlanadi, chunki proksi hisobga kirishdan oldin kerak boʻladi.",
+    "passwordKept": "Saqlangan. Oʻzgartirmaslik uchun boʻsh qoldiring.",
+    "notCovered": "Proksi orqali oʻtmaydi: ovozli va video qoʻngʻiroqlar hamda fayllarni toʻgʻridan-toʻgʻri uzatish.",
+    "test": "Ulanishni tekshirish",
+    "testOk": "Server proksi orqali javob bermoqda.",
+    "badHost": "Faqat xost nomi yoki IP manzilni kiriting. Faqat SOCKS5 proksilar ishlaydi.",
+    "badPort": "Port 1 dan 65535 gacha boʻlgan son.",
+    "badUsername": "Parol uchun foydalanuvchi nomi kerak.",
+    "broken": "Saqlangan proksi sozlamasini oʻqib boʻlmadi, shuning uchun hech narsa ulanmaydi. Uni qayta kiriting yoki oʻchirib qoʻying."
   }
 }

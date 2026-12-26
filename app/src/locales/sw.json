@@ -60,7 +60,11 @@
     "invalid": "Angalia ulichoweka kisha ujaribu tena.",
     "keystore_unavailable": "Nenosiri haliwezi kukumbukwa: mfumo huu hauna huduma ya hifadhi ya funguo ya kuweka ufunguo salama. Hakuna kilichohifadhiwa.",
     "key_mismatch": "Ufunguo wa usalama haulingani na ule ambao seva inatoa kwa akaunti hii, kwa hiyo mwasiliani hakuongezwa. Mwombe mtu huyo akuonyeshe msimbo wake mwenyewe, ana kwa ana.",
-    "call_link_ended": "Kiungo hiki cha simu hakifanyi kazi tena."
+    "call_link_ended": "Kiungo hiki cha simu hakifanyi kazi tena.",
+    "proxy_unreachable": "Haiwezi kufikia proksi. Angalia anwani na mlango wake.",
+    "proxy_auth_failed": "Proksi haikukubali jina la mtumiaji na nenosiri.",
+    "proxy_server_unreachable": "Proksi inajibu, lakini haiwezi kufikia seva.",
+    "media_metadata": "Maelezo yaliyofichwa kwenye picha au video hii (kama vile mahali na wakati ilipotengenezwa) hayakuweza kuondolewa, kwa hiyo haikutumwa. Ili kuituma bila mabadiliko, iambatishe kama “Hati”."
   },
   "connection": {
     "connecting": "Inaunganisha…",
@@ -1111,6 +1115,8 @@
       "allowHint": "Simu za sauti na video, zikiwemo simu za vikundi. Ikizimwa, simu hazilii kwenye kifaa chako chochote na wanaopiga wanaona kuwa hupokei simu.",
       "relayOnly": "Pitisha simu kupitia relei kila wakati (watu wote)",
       "relayOnlyHint": "Simu za moja kwa moja ni za kasi zaidi, lakini kifaa cha mtu mwingine kinaweza kujua anwani yako ya IP. Simu zinazopitishwa kwenye seva huificha lakini huenda zikawa na ubora wa chini kidogo.",
+      "relayPolicy_direct": "Seva ndiyo inayoamua hili: simu huunganishwa moja kwa moja inapowezekana, kwa hiyo kifaa cha mtu mwingine kinaweza kujua anwani yako ya IP.",
+      "relayPolicy_relay": "Seva ndiyo inayoamua hili: simu zote hupitia relei, ambayo huficha anwani yako ya IP.",
       "lowData": "Tumia data kidogo kwa simu",
       "lowData_always": "Kila mara",
       "lowData_mobile": "Kwenye data ya simu",
@@ -1147,6 +1153,10 @@
     "storage": {
       "title": "Hifadhi",
       "hint": "Nafasi iliyotumika na kufuta media"
+    },
+    "proxy": {
+      "title": "Proksi",
+      "hint": "Unganisha kupitia seva yako mwenyewe ya SOCKS5"
     }
   },
   "link": {
@@ -2864,5 +2874,23 @@
     "deleteForGood": "Futa kabisa",
     "nothing": "Hakuna cha kufuta hapa.",
     "freed": "{{size}} imeachiliwa"
+  },
+  "proxy": {
+    "open": "Muunganisho na proksi",
+    "lead": "Kila kitu ambacho programu inatuma kwa seva hupitia proksi hii pekee. Proksi isipojibu, programu hubaki nje ya mtandao.",
+    "enable": "Tumia proksi ya SOCKS5",
+    "host": "Jina la mwenyeji au anwani ya IP",
+    "port": "Mlango",
+    "username": "Jina la mtumiaji (si lazima)",
+    "password": "Nenosiri (si lazima)",
+    "passwordHint": "Nenosiri la proksi huhifadhiwa bila kusimbwa kwenye kifaa hiki, kwa sababu proksi inahitajika kabla ya kuingia.",
+    "passwordKept": "Limehifadhiwa. Acha wazi ili kulibakisha.",
+    "notCovered": "Havipiti kwenye proksi: simu za sauti na video na uhamisho wa faili wa moja kwa moja.",
+    "test": "Jaribu muunganisho",
+    "testOk": "Seva inajibu kupitia proksi.",
+    "badHost": "Weka jina la mwenyeji au anwani ya IP pekee. Proksi za SOCKS5 pekee ndizo zinazofanya kazi.",
+    "badPort": "Mlango ni nambari kuanzia 1 hadi 65535.",
+    "badUsername": "Nenosiri linahitaji jina la mtumiaji.",
+    "broken": "Mpangilio wa proksi uliohifadhiwa hausomeki, kwa hiyo hakuna kinachounganishwa. Uweke tena au uuzime."
   }
 }

@@ -7,7 +7,8 @@
 //!   (iceTransportPolicy "relay"), so no peer learns our IP address. The core reports it to the
 //!   UIs as `relay` on call events and also drops any non-relay candidate we would send, in
 //!   ICE signals and inside the SDP (defense in depth: with the relay policy WebRTC gathers none).
-//!   It is the user's own choice and does not depend on the server.
+//!   It is the user's own choice; whether it counts for calls is the server's `relay_policy`
+//!   below. Direct file transfers (engine/file_transfers.rs) always follow the choice itself.
 //! * `relay_strangers` (read only, default off) is not ours but the server's: the operator's
 //!   `calls_relay_strangers` setting, announced in `/v1/info` and read each time the connection
 //!   comes up. While it is on, calls with anyone who is not our contact are relayed the same
@@ -15,6 +16,11 @@
 //!   never learns our IP address. A server that does not say (an older one) means off: such
 //!   calls then connect like any other. Relaying costs the operator's relay bandwidth, which
 //!   is why it is theirs to turn on.
+//! * `relay_policy` (read only, default `user`) is the server's too: the operator's
+//!   `calls_relay_policy` setting, read the same way. `user` respects each user's `relay_only`;
+//!   `direct` ignores it, so every call tries the direct path and the relay is only the usual
+//!   fallback; `relay` relays every call. It never changes the stored `relay_only`.
+//!   `calls_relay_only` is the answer the call paths use; `relay_strangers` applies beside it.
 //! * `calls_from` (default `everyone`): who may ring us one-to-one. `everyone` keeps the rule
 //!   of message requests (engine/calls.rs): the first few calls of someone whose chat we have
 //!   not accepted ring, the rest are refused, and their offers are rate limited. `accepted`
@@ -46,6 +52,8 @@ use crate::util::now_ms;
 const KV_KEY: &str = "call_settings";
 /// The server's `calls_relay_strangers` as last read from `/v1/info` (bool; absent = off).
 const RELAY_STRANGERS_KEY: &str = "calls_relay_strangers";
+/// The server's `calls_relay_policy` as last read from `/v1/info` ([`RelayPolicy`]; absent = user).
+const RELAY_POLICY_KEY: &str = "calls_relay_policy";
 /// The server's `defaults` as last read from `/v1/info` (absent = none).
 const CLIENT_DEFAULTS_KEY: &str = "client_defaults";
 
@@ -62,6 +70,20 @@ pub enum LowData {
     #[default]
     #[serde(other)]
     Mobile,
+}
+
+/// The server's rule for relaying calls: whether the user's own relay-only setting counts.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum RelayPolicy {
+    /// The user's setting is ignored: calls connect directly when they can.
+    Direct,
+    /// Every call goes through the relay only.
+    Relay,
+    /// The user's setting is respected. Also what an unknown value (from a newer server) reads as.
+    #[default]
+    #[serde(other)]
+    User,
 }
 
 /// Who may ring us one-to-one.
@@ -114,6 +136,9 @@ pub struct CallSettings {
     /// who are not our contacts go through the relay only. The UIs use it for the calls they
     /// place; for the others the call events say `relay`.
     pub relay_strangers: bool,
+    /// The server's setting, not ours either: whether `relay_only` counts for calls. The UIs
+    /// apply it to the calls they place and show the switch accordingly.
+    pub relay_policy: RelayPolicy,
     /// The server's defaults for settings the apps keep on the device (each null when the
     /// server does not say).
     pub defaults: ClientDefaultsDto,
@@ -145,6 +170,7 @@ impl Inner {
             low_data: r.low_data,
             calls_from: r.calls_from,
             relay_strangers: self.relay_strangers(),
+            relay_policy: self.relay_policy(),
             defaults: self.client_defaults(),
         }
     }
@@ -159,9 +185,27 @@ impl Inner {
         self.call_settings_record().calls_from == CallsFrom::Accepted
     }
 
-    /// Every call of ours goes through the TURN relay only.
+    /// The user's own choice that every call goes through the TURN relay only. For calls ask
+    /// [`Inner::calls_relay_only`], which also applies the server's policy.
     pub fn relay_only(&self) -> bool {
         self.call_settings_record().relay_only
+    }
+
+    /// Whether every call of ours goes through the TURN relay only: the user's choice, unless the
+    /// server's policy decides. Relaying strangers ([`Inner::relays_stranger`]) is separate and
+    /// checked beside it.
+    pub fn calls_relay_only(&self) -> bool {
+        match self.relay_policy() {
+            RelayPolicy::User => self.relay_only(),
+            RelayPolicy::Direct => false,
+            RelayPolicy::Relay => true,
+        }
+    }
+
+    /// The server's relay policy for calls (its `calls_relay_policy` setting, as last read; the
+    /// user decides when it never said, or when it cannot be read).
+    pub fn relay_policy(&self) -> RelayPolicy {
+        self.db.borrow().kv_get_json(RELAY_POLICY_KEY).ok().flatten().unwrap_or_default()
     }
 
     /// The server relays the calls with people who are not contacts (its `calls_relay_strangers`
@@ -172,7 +216,7 @@ impl Inner {
 
     /// Whether a call with `account_id` must go through the TURN relay only because they are a
     /// stranger: the server's setting is on and the account is neither a contact nor ourselves.
-    /// Our own relay-only setting ([`Inner::relay_only`]) is separate and checked beside it.
+    /// The rule for all calls ([`Inner::calls_relay_only`]) is separate and checked beside it.
     pub(super) fn relays_stranger(&self, account_id: &str) -> bool {
         self.relay_strangers() && !self.is_contact(account_id) && !self.session().is_ok_and(|s| s.account.account_id == account_id)
     }
@@ -184,6 +228,16 @@ impl Inner {
             return Ok(());
         }
         self.db.borrow().kv_set_json(RELAY_STRANGERS_KEY, &on)?;
+        self.emit("call_settings_changed", &self.get_call_settings());
+        Ok(())
+    }
+
+    /// Remembers the server's relay policy, and tells the UIs when it changed.
+    pub(super) fn note_relay_policy(&self, policy: RelayPolicy) -> Result<()> {
+        if self.relay_policy() == policy {
+            return Ok(());
+        }
+        self.db.borrow().kv_set_json(RELAY_POLICY_KEY, &policy)?;
         self.emit("call_settings_changed", &self.get_call_settings());
         Ok(())
     }
@@ -207,6 +261,7 @@ impl Inner {
     pub(super) async fn refresh_relay_strangers(&self) -> Result<()> {
         let info = self.session()?.api.info().await?;
         self.note_relay_strangers(info.calls_relay_strangers)?;
+        self.note_relay_policy(info.calls_relay_policy)?;
         self.note_client_defaults(info.defaults.unwrap_or_default())
     }
 
@@ -290,16 +345,16 @@ mod tests {
         })
         .unwrap();
         core.run(|i| async move {
-            assert_eq!(i.get_call_settings(), CallSettings { allow_calls: true, relay_only: false, low_data: LowData::Mobile, calls_from: CallsFrom::Everyone, relay_strangers: false, defaults: Default::default() });
+            assert_eq!(i.get_call_settings(), CallSettings { allow_calls: true, relay_only: false, low_data: LowData::Mobile, calls_from: CallsFrom::Everyone, relay_strangers: false, relay_policy: RelayPolicy::User, defaults: Default::default() });
             assert!(i.calls_allowed() && !i.relay_only());
 
             let st = i.set_call_settings(CallSettingsPatch { allow_calls: Some(false), ..Default::default() }).await?;
-            assert_eq!(st, CallSettings { allow_calls: false, relay_only: false, low_data: LowData::Mobile, calls_from: CallsFrom::Everyone, relay_strangers: false, defaults: Default::default() });
+            assert_eq!(st, CallSettings { allow_calls: false, relay_only: false, low_data: LowData::Mobile, calls_from: CallsFrom::Everyone, relay_strangers: false, relay_policy: RelayPolicy::User, defaults: Default::default() });
             let st = i.set_call_settings(CallSettingsPatch { relay_only: Some(true), ..Default::default() }).await?;
-            assert_eq!(st, CallSettings { allow_calls: false, relay_only: true, low_data: LowData::Mobile, calls_from: CallsFrom::Everyone, relay_strangers: false, defaults: Default::default() }, "a patch keeps the other field");
+            assert_eq!(st, CallSettings { allow_calls: false, relay_only: true, low_data: LowData::Mobile, calls_from: CallsFrom::Everyone, relay_strangers: false, relay_policy: RelayPolicy::User, defaults: Default::default() }, "a patch keeps the other field");
             let patch: CallSettingsPatch = serde_json::from_value(serde_json::json!({ "low_data": "always" })).unwrap();
             let st = i.set_call_settings(patch).await?;
-            assert_eq!(st, CallSettings { allow_calls: false, relay_only: true, low_data: LowData::Always, calls_from: CallsFrom::Everyone, relay_strangers: false, defaults: Default::default() });
+            assert_eq!(st, CallSettings { allow_calls: false, relay_only: true, low_data: LowData::Always, calls_from: CallsFrom::Everyone, relay_strangers: false, relay_policy: RelayPolicy::User, defaults: Default::default() });
             assert!(!i.calls_allowed() && i.relay_only());
             assert!(!i.calls_from_accepted_only());
             let patch: CallSettingsPatch = serde_json::from_value(serde_json::json!({ "calls_from": "accepted" })).unwrap();
@@ -364,7 +419,7 @@ mod tests {
             assert!(!i.relay_only(), "the user's own setting is not touched");
             // Changing our own settings neither changes nor loses the server's.
             let st = i.set_call_settings(CallSettingsPatch { relay_only: Some(true), ..Default::default() }).await?;
-            assert_eq!(st, CallSettings { allow_calls: true, relay_only: true, low_data: LowData::Mobile, calls_from: CallsFrom::Everyone, relay_strangers: true, defaults: Default::default() });
+            assert_eq!(st, CallSettings { allow_calls: true, relay_only: true, low_data: LowData::Mobile, calls_from: CallsFrom::Everyone, relay_strangers: true, relay_policy: RelayPolicy::User, defaults: Default::default() });
             i.note_relay_strangers(true)?;
 
             // And off again: back to direct, while the user's relay-only stays on.
@@ -384,6 +439,88 @@ mod tests {
             .map(|(_, v)| v["relay_strangers"] == true)
             .collect();
         assert_eq!(changes, [true, true, false], "the UIs hear of each change, and only of changes");
+    }
+
+    /// The server's relay policy decides for calls only: the user's stored choice stays as it
+    /// is, keeps syncing, and still governs direct file transfers.
+    #[tokio::test]
+    async fn relay_policy_decides_for_calls_only() {
+        let dir = tempfile::tempdir().unwrap();
+        let events = Arc::new(Events::default());
+        let core = Core::start(CoreConfig {
+            data_dir: dir.path().to_path_buf(),
+            db_key: [8u8; 32],
+            default_server_url: String::new(),
+            platform: "test".into(),
+            events: events.clone(),
+        })
+        .unwrap();
+        core.run(|i| async move {
+            assert_eq!(i.relay_policy(), RelayPolicy::User, "a server that never said: the user decides");
+            i.note_relay_policy(RelayPolicy::User)?;
+            for own in [false, true] {
+                i.set_call_settings(CallSettingsPatch { relay_only: Some(own), ..Default::default() }).await?;
+                let stored = i.call_settings_record();
+                for (policy, relayed) in [(RelayPolicy::Direct, false), (RelayPolicy::Relay, true), (RelayPolicy::User, own)] {
+                    i.note_relay_policy(policy)?;
+                    i.note_relay_policy(policy)?;
+                    assert_eq!(i.calls_relay_only(), relayed, "{policy:?}, own setting {own}");
+                    let st = i.get_call_settings();
+                    assert_eq!((st.relay_policy, st.relay_only), (policy, own), "the UIs get both");
+                    assert_eq!(i.call_settings_record(), stored, "the user's choice is not touched");
+                    assert_eq!(i.relay_only(), own);
+                    assert_eq!(i.transfer_may_go_direct("t"), !own, "file transfers follow the user's choice under {policy:?}");
+                }
+            }
+
+            // Under a policy the user's choice still changes and syncs; it counts again later.
+            i.note_relay_policy(RelayPolicy::Direct)?;
+            let newer = CallSettingsRecord { relay_only: false, updated_at: i.call_settings_record().updated_at + 1, ..Default::default() };
+            i.apply_synced_call_settings(newer)?;
+            assert!(!i.relay_only() && i.relay_policy() == RelayPolicy::Direct);
+            i.set_call_settings(CallSettingsPatch { relay_only: Some(true), ..Default::default() }).await?;
+            assert!(i.relay_only() && !i.calls_relay_only());
+            // Relaying strangers is a setting of its own.
+            i.note_relay_strangers(true)?;
+            assert!(i.relays_stranger("stranger") && !i.calls_relay_only());
+            i.note_relay_policy(RelayPolicy::User)?;
+            assert!(i.calls_relay_only());
+            Ok(())
+        })
+        .await
+        .unwrap();
+        let seen: Vec<String> = events
+            .0
+            .lock()
+            .unwrap()
+            .iter()
+            .filter(|(e, _)| e == "call_settings_changed")
+            .map(|(_, v)| v["relay_policy"].as_str().unwrap().to_string())
+            .collect();
+        assert_eq!(
+            seen,
+            ["user", "direct", "relay", "user", "user", "direct", "relay", "user", "direct", "direct", "direct", "direct", "user"],
+            "the UIs hear of each change, and only of changes"
+        );
+    }
+
+    /// The policy in `/v1/info`: absent (an older server) or unknown (a newer one) means the
+    /// user decides.
+    #[test]
+    fn server_info_relay_policy() {
+        let read = |v: Option<&str>| {
+            let mut info = serde_json::json!({ "name": "s", "version": "1", "registration_enabled": true, "max_attachment_bytes": 1, "max_devices": 6 });
+            if let Some(v) = v {
+                info["calls_relay_policy"] = v.into();
+            }
+            serde_json::from_value::<crate::api::ServerInfoDto>(info).unwrap().calls_relay_policy
+        };
+        assert_eq!(read(None), RelayPolicy::User);
+        assert_eq!(read(Some("user")), RelayPolicy::User);
+        assert_eq!(read(Some("direct")), RelayPolicy::Direct);
+        assert_eq!(read(Some("relay")), RelayPolicy::Relay);
+        assert_eq!(read(Some("relay_on_weekends")), RelayPolicy::User);
+        assert_eq!(serde_json::to_value(RelayPolicy::Direct).unwrap(), "direct");
     }
 
     /// `/v1/info` of a server without the setting reads as off.

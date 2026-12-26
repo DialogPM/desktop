@@ -1,6 +1,6 @@
 import type { TFunction } from "i18next";
 import { plainText } from "./richText";
-import type { Message, MessageKind, SystemEvent } from "./types";
+import type { Message, MessageKind, QuotedMessage, SystemEvent } from "./types";
 
 /** A video message (lib/videoNote.ts): there is no message kind for it, `kind` is "video". */
 export const isVideoNote = (m: Pick<Message, "attachments">): boolean => m.attachments[0]?.note === true;
@@ -62,6 +62,24 @@ export function previewText(kind: MessageKind, raw: string | null, t: TFunction,
  * it cannot reorder the sentence around it.
  */
 export const isolate = (name: string): string => `\u2068${name}\u2069`;
+
+/**
+ * Whether a quoted message is one of ours. The core names our messages "You" in quotes and gives
+ * no account id with them, but a contact can take that name too: the quoted message itself
+ * decides (`quoted`, when it is at hand). Without it the name counts, unless someone else is
+ * known to have it.
+ */
+export function quoteIsOurs(q: Pick<QuotedMessage, "sender_name">, quoted: Pick<Message, "outgoing"> | undefined, nameTaken: () => boolean): boolean {
+  if (quoted) return quoted.outgoing;
+  return q.sender_name === "You" && !nameTaken();
+}
+
+/** The name of someone else, in quotation marks when it is the word used for us (`you`). */
+export function nameOfOther(name: string, you: string): string {
+  // Compared without the invisible characters a name could be told apart by.
+  const word = (s: string) => s.replace(/\p{Cf}/gu, "").trim().toLowerCase();
+  return word(name) === "you" || word(name) === word(you) ? `“${name}”` : name;
+}
 
 /** The event is about us alone ("X added you"). */
 const onlyYou = (list: string[]) => list.length === 1 && list[0] === "You";

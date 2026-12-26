@@ -10,9 +10,9 @@ export function ConnectionBanner() {
   return (
     <>
       {connection !== "online" && (
-        <div className={`banner banner-${connection}`} role="status">
+        <div className={`banner ${connection === "connecting" ? "banner-connecting" : "banner-offline"}`} role="status">
           {connection === "connecting" ? <Loader size={14} color="currentColor" /> : <IconWifiOff size={16} />}
-          <span>{connection === "connecting" ? t("connection.connecting") : t("connection.offline")}</span>
+          <span>{t(connection === "connecting" || connection === "offline" ? `connection.${connection}` : `errors.${connection}`)}</span>
         </div>
       )}
       {sync && (

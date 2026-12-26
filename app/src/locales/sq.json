@@ -60,7 +60,11 @@
     "invalid": "Kontrollo çfarë fute dhe provo sërish.",
     "keystore_unavailable": "Fjalëkalimi nuk mund të mbahet mend: ky sistem nuk ka shërbim depozitimi çelësash për ta ruajtur çelësin në mënyrë të sigurt. Nuk u ruajt asgjë.",
     "key_mismatch": "Çelësi i sigurisë nuk përputhet me atë që jep serveri për këtë llogari, ndaj kontakti nuk u shtua. Kërkoji personit të të tregojë kodin e vet, ballë për ballë.",
-    "call_link_ended": "Kjo lidhje telefonate nuk funksionon më."
+    "call_link_ended": "Kjo lidhje telefonate nuk funksionon më.",
+    "proxy_unreachable": "Proxy nuk arrihet. Kontrollo adresën dhe portën e tij.",
+    "proxy_auth_failed": "Proxy nuk e pranoi emrin e përdoruesit dhe fjalëkalimin.",
+    "proxy_server_unreachable": "Proxy përgjigjet, por nuk e arrin dot serverin.",
+    "media_metadata": "Të dhënat e fshehura në këtë foto ose video (si vendi dhe koha kur u bë) nuk u hoqën dot, prandaj nuk u dërgua. Për ta dërguar të pandryshuar, bashkëngjite si “Dokument”."
   },
   "connection": {
     "connecting": "Po lidhet…",
@@ -1111,6 +1115,8 @@
       "allowHint": "Thirrjet zanore dhe me video, përfshirë thirrjet në grup. Kur janë joaktive, thirrjet nuk bien në asnjë pajisje dhe telefonuesit shohin që nuk pranon thirrje.",
       "relayOnly": "Kalo gjithmonë thirrjet përmes relesë (të gjithë kontaktet)",
       "relayOnlyHint": "Thirrjet e drejtpërdrejta janë më të shpejta, por pajisja e personit tjetër mund ta mësojë adresën tënde IP. Thirrjet e përcjella e fshehin, por mund të kenë cilësi pak më të ulët.",
+      "relayPolicy_direct": "Këtë e vendos serveri: thirrjet lidhen drejtpërdrejt kur është e mundur, prandaj pajisja e personit tjetër mund ta mësojë adresën tënde IP.",
+      "relayPolicy_relay": "Këtë e vendos serveri: të gjitha thirrjet kalojnë përmes relesë, që e fsheh adresën tënde IP.",
       "lowData": "Përdor më pak të dhëna për thirrjet",
       "lowData_always": "Gjithmonë",
       "lowData_mobile": "Me të dhëna celulare",
@@ -1147,6 +1153,10 @@
     "storage": {
       "title": "Hapësira",
       "hint": "Hapësira e përdorur dhe fshirja e mediave"
+    },
+    "proxy": {
+      "title": "Proxy",
+      "hint": "Lidhu përmes serverit tënd SOCKS5"
     }
   },
   "link": {
@@ -2864,5 +2874,23 @@
     "deleteForGood": "Fshi përgjithmonë",
     "nothing": "Këtu s'ka asgjë për të fshirë.",
     "freed": "U liruan {{size}}"
+  },
+  "proxy": {
+    "open": "Lidhja dhe proxy",
+    "lead": "Gjithçka që aplikacioni i dërgon serverit kalon vetëm përmes këtij proxy-t. Nëse proxy nuk përgjigjet, aplikacioni mbetet jashtë linje.",
+    "enable": "Përdor një proxy SOCKS5",
+    "host": "Emri i hostit ose adresa IP",
+    "port": "Porta",
+    "username": "Emri i përdoruesit (opsional)",
+    "password": "Fjalëkalimi (opsional)",
+    "passwordHint": "Fjalëkalimi i proxy-t ruhet i pakriptuar në këtë pajisje, sepse proxy nevojitet para hyrjes.",
+    "passwordKept": "U ruajt. Lëre bosh për ta mbajtur.",
+    "notCovered": "Nuk kalojnë përmes proxy-t: thirrjet me zë dhe video dhe transferimet e drejtpërdrejta të skedarëve.",
+    "test": "Testo lidhjen",
+    "testOk": "Serveri përgjigjet përmes proxy-t.",
+    "badHost": "Shkruaj vetëm emrin e hostit ose adresën IP. Funksionojnë vetëm proxy-t SOCKS5.",
+    "badPort": "Porta është një numër nga 1 deri në 65535.",
+    "badUsername": "Fjalëkalimi kërkon një emër përdoruesi.",
+    "broken": "Cilësimi i ruajtur i proxy-t nuk lexohet, prandaj asgjë nuk lidhet. Shkruaje sërish ose çaktivizoje."
   }
 }

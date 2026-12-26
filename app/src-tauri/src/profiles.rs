@@ -5,6 +5,7 @@
 //! only exposes them as Tauri commands. The base directory is `CHATAPP_DATA_DIR`, else the app
 //! data directory (lib.rs).
 
+use chat_core::proxy::{ProxyReq, ProxySettings, ProxyTestReq};
 use tauri::State;
 
 pub use chat_core::profiles::{AppUnlock, CurrentProfile, GuardSettings, IdReq, OpenByNumberReq, OpenReq, PasswordReq, ProfileCard, Profiles, SetAttemptsReq, SetDuressAllReq, SetDuressReq, VisibleReq};
@@ -67,6 +68,23 @@ pub fn profile_current(profiles: State<'_, Profiles>) -> CurrentProfile {
 #[tauri::command]
 pub async fn profile_set_visible(profiles: State<'_, Profiles>, req: VisibleReq) -> Result<(), String> {
     profiles.set_visible(req.visible).await
+}
+
+/// The SOCKS5 proxy of this computer (chat_core::proxy), for every account and before any.
+#[tauri::command]
+pub fn proxy_get(profiles: State<'_, Profiles>) -> ProxySettings {
+    profiles.proxy_settings()
+}
+
+#[tauri::command]
+pub fn proxy_set(profiles: State<'_, Profiles>, req: ProxyReq) -> Result<ProxySettings, String> {
+    profiles.set_proxy(req)
+}
+
+/// Whether the server answers through the proxy as entered, saved or not.
+#[tauri::command]
+pub async fn proxy_test(profiles: State<'_, Profiles>, req: ProxyTestReq) -> Result<(), String> {
+    profiles.test_proxy(req).await
 }
 
 /// The app lock: the account password, or the emergency password (chat_core::guard).

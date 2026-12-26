@@ -6,7 +6,7 @@ import { pollPreview } from "../polls/pollText";
 import type { TFunction } from "i18next";
 import { BRAND_NAME } from "../../brand";
 import { formatAccountNumber } from "../../lib/format";
-import { kindLabel, previewText, systemText } from "../../lib/messageText";
+import { kindLabel, nameOfOther, previewText, quoteIsOurs, systemText } from "../../lib/messageText";
 import type { Attachment, Conversation, Message, MessageKind } from "../../lib/types";
 
 /** An attachment that goes into the archive, under the name the transcript mentions. */
@@ -39,13 +39,16 @@ function extOfMime(mime: string): string {
   return /^[a-z0-9]{2,5}$/.test(sub) ? sub : "bin";
 }
 
+/** Invisible characters that change the direction of text: they can hide a name's real ending. */
+const BIDI = /[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/g;
+
 /**
  * A file name every system accepts: no path, no reserved characters, not hidden, of a sane
  * length (the extension survives the cut).
  */
 export function safeFileName(name: string, fallback = "file"): string {
   // eslint-disable-next-line no-control-regex
-  let s = name.replace(/[\\/:*?"<>|\u0000-\u001f\u007f]/g, "_").replace(/\s+/g, " ").trim().replace(/^\.+/, "").replace(/[. ]+$/, "");
+  let s = name.replace(BIDI, "").replace(/[\\/:*?"<>|\u0000-\u001f\u007f]/g, "_").replace(/\s+/g, " ").trim().replace(/^\.+/, "").replace(/[. ]+$/, "");
   if (!s) s = fallback;
   if (s.length > 100) {
     const dot = s.lastIndexOf(".");
@@ -71,6 +74,15 @@ const oneLine = (s: string, max = 80) => {
   return flat.length > max ? `${flat.slice(0, max - 1)}…` : flat;
 };
 
+/** Every line break a text viewer may show as one. */
+const LINE_BREAK = /\r\n|[\n\r\v\f\u0085\u2028\u2029]/g;
+
+/**
+ * An entry of the transcript. Only the first line of an entry starts at the margin: a message
+ * with a line like "[2026-11-28 14:03] Ana: yes" in it must not look like a message of Ana's.
+ */
+const entry = (at: string, text: string) => `[${at}] ${text.replace(LINE_BREAK, "\n    ")}`;
+
 /** File name of the export, without extension: "Dialog - Ana Pop". */
 export function exportBaseName(conv: Pick<Conversation, "title">): string {
   return safeFileName(`${BRAND_NAME} - ${conv.title}`, BRAND_NAME);
@@ -90,26 +102,28 @@ export function buildTranscript(
   const now = opts.now ?? Date.now();
   const media: ExportMediaItem[] = [];
   const lines: string[] = [];
+  const add = (m: Message, text: string) => lines.push(entry(exportTimestamp(m.sent_at), text));
+  const you = t("common.you");
+  const byId = new Map(messages.map((m) => [m.id, m]));
+  const others = new Set([conv.title, ...messages.filter((m) => !m.outgoing).map((m) => m.sender_name)]);
   let count = 0;
 
   for (const m of messages) {
     if (m.expires_at !== null && m.expires_at <= now) continue;
-    const at = `[${exportTimestamp(m.sent_at)}]`;
     count++;
     if (m.kind === "system") {
-      lines.push(`${at} ${plain((m.system && systemText(m.system, t)) || t("message.groupEvent"))}`);
+      add(m, plain((m.system && systemText(m.system, t)) || t("message.groupEvent")));
       continue;
     }
-    const sender = m.outgoing ? t("common.you") : m.sender_name || conv.title;
+    const sender = m.outgoing ? you : nameOfOther(m.sender_name || conv.title, you);
     if (m.deleted) {
-      lines.push(`${at} ${sender}: ${t(m.outgoing ? "message.deletedByYou" : "message.deleted")}`);
+      add(m, `${sender}: ${t(m.outgoing ? "message.deletedByYou" : "message.deleted")}`);
       continue;
     }
     const parts: string[] = [];
     if (m.reply_to) {
       const q = m.reply_to;
-      // The core names us "You" in quotes (as the conversation's QuoteBlock expects).
-      const who = q.sender_name === "You" ? t("common.you") : q.sender_name;
+      const who = quoteIsOurs(q, byId.get(q.id), () => others.has("You")) ? you : nameOfOther(q.sender_name, you);
       parts.push(`> ${who}: ${oneLine(q.text || kindLabel(q.kind, t, q.note))}`);
     }
     if (m.forwarded) parts.push(`(${t("message.forwarded")})`);
@@ -149,11 +163,11 @@ export function buildTranscript(
       parts.push(`${pollPreview(p.question, t)}${p.closed ? ` (${t("poll.closed")})` : ""}`);
       p.options.forEach((o, i) => parts.push(`${i + 1}. ${o.label}: ${o.votes}`));
     } else if (m.text) parts.push(m.edited_at ? `${m.text} (${t("message.edited")})` : m.text);
-    lines.push(`${at} ${sender}: ${parts.join("\n")}`);
+    add(m, `${sender}: ${parts.join("\n")}`);
   }
 
   const header = [
-    t("chat.export.header", { app: BRAND_NAME, name: conv.title }),
+    t("chat.export.header", { app: BRAND_NAME, name: conv.title.replace(LINE_BREAK, " ") }),
     t("chat.export.exportedOn", { date: exportTimestamp(now) }),
     t("chat.export.messageCount", { count }),
     "",

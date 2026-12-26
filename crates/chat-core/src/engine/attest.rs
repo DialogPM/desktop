@@ -11,7 +11,8 @@
 //! * JoinedByLink with a proof derived from the invite link secret (unknown to the server),
 //!   from a member who also holds the group key, in a group whose link needs no approval, and
 //!   whom no admin removed (a removed member may still know a link that was kept, and learn the
-//!   new group key through somebody else's account: only an admin lets it back in);
+//!   new group key through somebody else's account: only an admin lets it back in). A list
+//!   written before its author heard of the join does not undo it (`LinkJoin`);
 //! * Left from the member who leaves.
 //! Sender keys, the metadata key and profile keys go only to attested members, and group
 //! content from anyone else is dropped. A ghost still receives the (server-routed) group
@@ -77,6 +78,62 @@ impl Attested {
     }
 }
 
+/// A sender key kept aside until an admin confirms its sender: account, device, the base64
+/// distribution message, and when it came (ms, our clock; absent in keys held by older versions).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+struct Held(String, u32, String, #[serde(default)] i64);
+
+const HELD_PREFIX: &str = "held_skdm:";
+/// A distribution message takes about 130 characters.
+const MAX_HELD_SKDM: usize = 1024;
+/// Keys held for one group.
+const MAX_HELD_PER_GROUP: usize = 256;
+/// Groups we have no member list of, for which one account's keys are held. Whoever really
+/// shares more new groups with us at once is asked to send again when a message cannot be read.
+const MAX_HELD_GROUPS_PER_SENDER: usize = 64;
+/// The same from all accounts together, and the keys held for those groups.
+const MAX_HELD_GROUPS: usize = 512;
+const MAX_HELD_KEYS: usize = 4096;
+/// A confirmation arrives soon after the key, or once whoever adds us is online again.
+const HELD_FOR_MS: i64 = 30 * 24 * 3600 * 1000;
+
+/// Bounds the held sender keys after one from `sender` was added. Anyone can send us a key for
+/// a group that does not exist, so the groups we have no member list of (not in `known`) are
+/// limited, for this sender and in all; the oldest go first.
+fn bound_held(held: &mut BTreeMap<String, Vec<Held>>, known: &BTreeSet<String>, sender: &str, now: i64) {
+    for keys in held.values_mut() {
+        for k in keys.iter_mut().filter(|k| k.3 <= 0 || k.3 > now) {
+            k.3 = now;
+        }
+        keys.retain(|k| now - k.3 < HELD_FOR_MS);
+        if keys.len() > MAX_HELD_PER_GROUP {
+            keys.drain(..keys.len() - MAX_HELD_PER_GROUP);
+        }
+    }
+    let last = |keys: &[Held], of: Option<&str>| keys.iter().filter(|k| of.is_none_or(|s| s == k.0)).map(|k| k.3).max();
+    let mut theirs: Vec<(i64, String)> =
+        held.iter().filter(|(g, _)| !known.contains(*g)).filter_map(|(g, keys)| Some((last(keys, Some(sender))?, g.clone()))).collect();
+    theirs.sort();
+    for (_, g) in theirs.iter().take(theirs.len().saturating_sub(MAX_HELD_GROUPS_PER_SENDER)) {
+        if let Some(keys) = held.get_mut(g) {
+            keys.retain(|k| k.0 != sender);
+        }
+    }
+    let mut unknown: Vec<(i64, String, usize)> =
+        held.iter().filter(|(g, _)| !known.contains(*g)).filter_map(|(g, keys)| Some((last(keys, None)?, g.clone(), keys.len()))).collect();
+    unknown.sort();
+    let (mut groups, mut keys) = (unknown.len(), unknown.iter().map(|u| u.2).sum::<usize>());
+    for (_, g, n) in unknown {
+        if groups <= MAX_HELD_GROUPS && keys <= MAX_HELD_KEYS {
+            break;
+        }
+        held.remove(&g);
+        groups -= 1;
+        keys -= n;
+    }
+    held.retain(|_, keys| !keys.is_empty());
+}
+
 const BOOTSTRAP_FLAG: &str = "group_attest_bootstrapped";
 
 fn key(group_id: &str) -> String {
@@ -93,6 +150,40 @@ fn pending_key(group_id: &str) -> String {
 /// in the group; members of the first list we knew are absent (they were there before us).
 fn since_key(group_id: &str) -> String {
     format!("group_member_since:{group_id}")
+}
+
+/// Members the invite link let in, with what their JoinedByLink proved (`LinkJoin`).
+fn link_joins_key(group_id: &str) -> String {
+    format!("group_link_joins:{group_id}")
+}
+
+/// A member of our list that came by the link. It tells every member by itself, so an admin's
+/// snapshot (or our other device's list) can be written before its author hears of the join
+/// and reach us after it. Such a list says nothing of the newcomer, and nobody would name it to
+/// us again until an admin changes something: it stays, as long as its proof still holds.
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
+pub(super) struct LinkJoin {
+    /// The group key it sent (base64).
+    group_key: String,
+    proof: String,
+    /// Accounts whose list has named it since: they know of the join, so when a later list of
+    /// theirs lacks it, it is gone.
+    #[serde(default)]
+    known_to: BTreeSet<String>,
+}
+
+/// Puts back into `next`, a list from `author` about to replace `before`, the members that came
+/// by the link and that `author` has never named. Only as ordinary members (a role in `before`
+/// may be the server's word), only while `holds` says that the author would accept the same
+/// join, and never an account known as removed.
+fn keep_link_joins(joins: &mut BTreeMap<String, LinkJoin>, before: &Attested, next: &mut Attested, author: &str, holds: impl Fn(&str, &LinkJoin) -> bool) {
+    for (account, join) in joins.iter_mut() {
+        if next.is_member(account) {
+            join.known_to.insert(author.to_string());
+        } else if before.is_member(account) && !next.removed.contains(account) && !join.known_to.contains(author) && holds(account, join) {
+            next.members.insert(account.clone(), "member".into());
+        }
+    }
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
@@ -193,6 +284,10 @@ impl Inner {
         // a removed member listed so that nobody rotates).
         if before.is_some_and(|b| b.members.keys().any(|m| !a.is_member(m))) {
             self.rotate_distribution(group_id)?;
+            // Whoever comes back later needs a new proof.
+            let mut joins = self.link_joins(group_id)?;
+            joins.retain(|m, _| a.is_member(m));
+            self.db.borrow().kv_set_json(&link_joins_key(group_id), &joins)?;
         }
         // Our other devices (and newly linked ones) share the list through the vault.
         self.vault_put_group(group_id);
@@ -229,6 +324,35 @@ impl Inner {
             log::warn!("group {group_id}: dropping the member list {} sent; the server does not list us with it as admin", p.sender);
         } else if self.attested(group_id).is_none() {
             self.set_attested(group_id, &p.state)?;
+        }
+        Ok(())
+    }
+
+    /// Whether the attested list claims a later revision than any state of the group this
+    /// device got from the server.
+    pub(super) fn attested_ahead(&self, group_id: &str) -> Result<bool> {
+        let Some(a) = self.attested(group_id) else { return Ok(false) };
+        Ok(a.revision > self.group_revision_seen(group_id)?)
+    }
+
+    /// After a sync: an admin takes the revision of a snapshot from the server before sending
+    /// it, and revisions only grow, so by now we have seen that one or a later one. A list
+    /// still ahead got a made-up revision, which would refuse the snapshots of the other
+    /// admins (the one removing its author, say) until the group really got there. It comes
+    /// back to what the server has. A bound with a margin when the snapshot arrives would not
+    /// do: the margin itself could be used to shut the others out, and a device that was
+    /// offline for long would refuse honest snapshots. A server that hides revisions could use
+    /// this only to have an older snapshot it held back accepted: no more than it gets by not
+    /// delivering the newer one.
+    pub(super) fn settle_attested_revision(&self, group_id: &str) -> Result<()> {
+        if self.group_left(group_id) || !self.attested_ahead(group_id)? {
+            return Ok(());
+        }
+        let seen = self.group_revision_seen(group_id)?;
+        if let Some(mut a) = self.attested(group_id) {
+            log::warn!("group {group_id}: the member list claims revision {}, the server is at {seen}", a.revision);
+            a.revision = seen;
+            self.set_attested(group_id, &a)?;
         }
         Ok(())
     }
@@ -365,6 +489,35 @@ impl Inner {
         link_join_acceptable(removed, proof_valid, approval, &ctrl.group_key, our_key.as_deref())
     }
 
+    fn link_joins(&self, group_id: &str) -> Result<BTreeMap<String, LinkJoin>> {
+        Ok(self.db.borrow().kv_get_json(&link_joins_key(group_id))?.unwrap_or_default())
+    }
+
+    /// Before a list from `author` (an attested admin, or our other device) replaces ours: see
+    /// `keep_link_joins`. `group_key`: the key that came with the list. The author would refuse
+    /// a join made with another key, with a link replaced since, or once the link needs
+    /// approval; and a member the server no longer lists has left without telling us (the
+    /// server can only take a member away with this, as it always could).
+    pub(super) fn keep_link_joins(&self, group_id: &str, next: &mut Attested, author: &str, group_key: &str) -> Result<()> {
+        let Some(before) = self.attested(group_id) else { return Ok(()) };
+        let mut joins = self.link_joins(group_id)?;
+        if joins.is_empty() {
+            return Ok(());
+        }
+        let had = joins.clone();
+        let approval = self.group_row(group_id)?.is_some_and(|g| g.invite_approval);
+        let listed = self.group_member_ids(group_id)?;
+        let key = unb64(group_key).ok();
+        keep_link_joins(&mut joins, &before, next, author, |account, join| {
+            let proof_valid = self.valid_join_proof(group_id, account, &join.proof);
+            listed.iter().any(|m| m == account) && link_join_acceptable(false, proof_valid, approval, &join.group_key, key.as_deref())
+        });
+        if joins != had {
+            self.db.borrow().kv_set_json(&link_joins_key(group_id), &joins)?;
+        }
+        Ok(())
+    }
+
     /// Whether `sender` just introduced us to the group and the server has yet to confirm it
     /// (`settle_first_contact`).
     pub(super) fn first_contact_pending(&self, group_id: &str, sender: &str) -> bool {
@@ -386,6 +539,7 @@ impl Inner {
         let sender_admin = before.as_ref().is_some_and(|a| a.is_admin(sender));
         let mut next = before.clone();
         let mut introduced = false;
+        let mut replaced = false;
         if let Some(snap) = &ctrl.members {
             let lists_me = snap.iter().any(|m| m.account == me);
             let acceptable = match &before {
@@ -408,6 +562,7 @@ impl Inner {
             if acceptable {
                 let known = before.as_ref().map(|a| a.removed.clone()).unwrap_or_default();
                 next = Some(after_snapshot(&known, &me, ctrl, snap));
+                replaced = true;
             } else if !introduced {
                 log::warn!("ignoring group snapshot for {gid} from {sender} (not an attested admin)");
             }
@@ -415,12 +570,24 @@ impl Inner {
         if let (true, Some(a)) = (sender_admin, next.as_mut()) {
             note_removals(a, ctrl);
         }
+        // An admin whose client does not send its removals, or not all of them, may have left
+        // a member out because it was removed: its list counts as it is.
+        let tells_removals = ctrl.removed.as_ref().is_some_and(|r| r.len() < MAX_REMOVED_SENT);
+        if let (true, true, Some(a)) = (replaced, tells_removals, next.as_mut()) {
+            self.keep_link_joins(gid, a, sender, &ctrl.group_key)?;
+        }
         match &ctrl.change {
             GroupChange::JoinedByLink => {
                 let removed = sender != me && next.as_ref().is_some_and(|a| a.removed.contains(sender));
                 let valid = self.valid_link_join(gid, sender, removed, ctrl);
                 if let (true, Some(a)) = (valid, next.as_mut()) {
                     a.members.entry(sender.to_string()).or_insert_with(|| "member".into());
+                    if sender != me {
+                        let mut joins = self.link_joins(gid)?;
+                        let proof = ctrl.join_proof.clone().unwrap_or_default();
+                        joins.insert(sender.to_string(), LinkJoin { group_key: ctrl.group_key.clone(), proof, ..Default::default() });
+                        self.db.borrow().kv_set_json(&link_joins_key(gid), &joins)?;
+                    }
                 } else if !valid {
                     log::warn!("JoinedByLink in {gid} from {sender} not accepted (removed by an admin, no valid link proof, an approval link, or not the group key)");
                 }
@@ -445,28 +612,52 @@ impl Inner {
 
     /// Keeps a sender key from a not (yet) attested member.
     pub(super) fn hold_sender_key(&self, group_id: &str, account: &str, device: u32, skdm: &str) -> Result<()> {
-        let k = format!("held_skdm:{group_id}");
-        let mut held: Vec<(String, u32, String)> = self.db.borrow().kv_get_json(&k)?.unwrap_or_default();
-        held.retain(|(a, d, _)| !(a == account && *d == device));
-        held.push((account.to_string(), device, skdm.to_string()));
-        // Bounded: a server could flood us with keys from accounts of its own.
-        if held.len() > 256 {
-            held.drain(..held.len() - 256);
+        if !crate::util::is_id(group_id) || skdm.len() > MAX_HELD_SKDM {
+            log::warn!("not holding a sender key from {account}: malformed group id or too large");
+            return Ok(());
         }
-        self.db.borrow().kv_set_json(&k, &held)
+        let now = now_ms();
+        let db = self.db.borrow();
+        let mut held: BTreeMap<String, Vec<Held>> = db
+            .conn
+            // ';' follows ':': every key with the prefix.
+            .prepare("SELECT key, value FROM kv WHERE key >= 'held_skdm:' AND key < 'held_skdm;'")?
+            .query_map([], |r| Ok((r.get::<_, String>(0)?, r.get::<_, Vec<u8>>(1)?)))?
+            .collect::<rusqlite::Result<Vec<_>>>()?
+            .into_iter()
+            .map(|(k, v)| (k[HELD_PREFIX.len()..].to_string(), serde_json::from_slice(&v).unwrap_or_default()))
+            .collect();
+        let before = held.clone();
+        let keys = held.entry(group_id.to_string()).or_default();
+        keys.retain(|k| !(k.0 == account && k.1 == device));
+        keys.push(Held(account.to_string(), device, skdm.to_string(), now));
+        let known: BTreeSet<String> = held.keys().filter(|g| db.kv_get(&key(g)).ok().flatten().is_some()).cloned().collect();
+        // Bounded: a server could flood us with keys from accounts of its own.
+        bound_held(&mut held, &known, account, now);
+        for g in before.keys().filter(|g| !held.contains_key(*g)) {
+            db.kv_delete(&format!("{HELD_PREFIX}{g}"))?;
+        }
+        for (g, keys) in held.iter().filter(|(g, keys)| before.get(*g) != Some(*keys)) {
+            db.kv_set_json(&format!("{HELD_PREFIX}{g}"), keys)?;
+        }
+        Ok(())
     }
 
     /// Processes held sender keys of members that are attested now.
     pub(super) async fn release_held_sender_keys(&self, group_id: &str) -> Result<()> {
         use libsignal_protocol::{process_sender_key_distribution_message, DeviceId, ProtocolAddress, SenderKeyDistributionMessage};
-        let k = format!("held_skdm:{group_id}");
-        let held: Vec<(String, u32, String)> = self.db.borrow().kv_get_json(&k)?.unwrap_or_default();
+        let k = format!("{HELD_PREFIX}{group_id}");
+        let held: Vec<Held> = self.db.borrow().kv_get_json(&k)?.unwrap_or_default();
         if held.is_empty() {
             return Ok(());
         }
-        let (ready, keep): (Vec<_>, Vec<_>) = held.into_iter().partition(|(a, _, _)| self.is_attested_member(group_id, a));
-        self.db.borrow().kv_set_json(&k, &keep)?;
-        for (account, device, skdm) in ready {
+        let (ready, keep): (Vec<_>, Vec<_>) = held.into_iter().partition(|h| self.is_attested_member(group_id, &h.0));
+        if keep.is_empty() {
+            self.db.borrow().kv_delete(&k)?;
+        } else {
+            self.db.borrow().kv_set_json(&k, &keep)?;
+        }
+        for Held(account, device, skdm, _) in ready {
             let Ok(dev) = DeviceId::new(device as u8) else { continue };
             let addr = ProtocolAddress::new(account.clone(), dev);
             let Ok(msg) = unb64(&skdm).map_err(|_| ()).and_then(|b| SenderKeyDistributionMessage::try_from(&b[..]).map_err(|_| ())) else { continue };
@@ -549,6 +740,46 @@ mod tests {
         assert!(!server_confirms("ana", ME, true, &server));
     }
 
+    /// Sender keys for groups that do not exist (or that we do not know yet) stay bounded, per
+    /// sender and in all, and never push out the keys of the groups we are in.
+    #[test]
+    fn held_sender_keys_are_bounded() {
+        let now = 100 * HELD_FOR_MS;
+        let k = |who: &str, at: i64| Held(who.into(), 1, "x".into(), at);
+        let known: BTreeSet<String> = set(&["ours"]);
+        let mut held: BTreeMap<String, Vec<Held>> = BTreeMap::new();
+        held.insert("ours".into(), vec![k("ana", now - 10), k("eve", now - 10)]);
+        for n in 0..(MAX_HELD_GROUPS_PER_SENDER as i64 + 5) {
+            held.insert(format!("g{n:03}"), vec![k("eve", now - 1000 + n)]);
+        }
+        held.get_mut("g000").unwrap().push(k("bob", now - 1000));
+        bound_held(&mut held, &known, "eve", now);
+        assert_eq!(held["ours"].len(), 2);
+        assert_eq!(held.values().flatten().filter(|h| h.0 == "eve").count(), MAX_HELD_GROUPS_PER_SENDER + 1);
+        assert_eq!(held["g000"], vec![k("bob", now - 1000)], "only eve's oldest go");
+        assert!(!held.contains_key("g001") && held.contains_key("g005"));
+
+        // Many accounts together.
+        for n in 0..(MAX_HELD_GROUPS as i64 * 2) {
+            held.insert(format!("h{n:04}"), vec![k(&format!("a{n}"), now - 500 + n / 4)]);
+        }
+        bound_held(&mut held, &known, "a0", now);
+        assert_eq!(held.len(), MAX_HELD_GROUPS + 1);
+        assert!(held.contains_key("ours") && held.contains_key("h1023") && !held.contains_key("h0000"));
+        for g in 0..20 {
+            held.insert(format!("full{g:02}"), (0..300).map(|n| k(&format!("m{n}"), now)).collect());
+        }
+        bound_held(&mut held, &known, "m0", now);
+        assert!(held.values().all(|keys| keys.len() <= MAX_HELD_PER_GROUP));
+        assert!(held.iter().filter(|(g, _)| *g != "ours").map(|(_, keys)| keys.len()).sum::<usize>() <= MAX_HELD_KEYS);
+
+        // Old ones expire; one of an older version (no time) starts counting now.
+        let old: Vec<Held> = serde_json::from_str(r#"[["ana",1,"x"]]"#).unwrap();
+        let mut held: BTreeMap<String, Vec<Held>> = [("ours".to_string(), old), ("gone".to_string(), vec![k("eve", now - HELD_FOR_MS)])].into();
+        bound_held(&mut held, &known, "eve", now);
+        assert_eq!(held, [("ours".to_string(), vec![k("ana", now)])].into());
+    }
+
     /// F-29afe56480: a link proof alone does not make a member of a group whose link needs an
     /// admin's approval, nor of one whose key the sender does not hold.
     #[test]
@@ -578,6 +809,33 @@ mod tests {
             removed: removed.map(|r| r.iter().map(|a| a.to_string()).collect()),
             readmitted: vec![],
         }
+    }
+
+    /// A list written before its author heard of a link join does not undo the join; one whose
+    /// author knew of it, or knows the account as removed, does.
+    #[test]
+    fn a_list_that_crossed_a_link_join_does_not_undo_it() {
+        let before = Attested::from_snapshot(4, &snap(&[("ana", "admin"), ("dan", "admin"), (ME, "member"), ("cris", "admin")]));
+        let without = Attested::from_snapshot(5, &snap(&[("ana", "admin"), ("dan", "admin"), (ME, "member")]));
+        let with = Attested::from_snapshot(5, &snap(&[("ana", "admin"), ("dan", "admin"), (ME, "member"), ("cris", "member")]));
+        let mut joins: BTreeMap<String, LinkJoin> = [("cris".to_string(), LinkJoin::default())].into();
+        let mut apply = |before: &Attested, list: &Attested, author: &str, holds: bool| {
+            let mut next = list.clone();
+            keep_link_joins(&mut joins, before, &mut next, author, |_, _| holds);
+            next.members.get("cris").cloned()
+        };
+        // Never with a role from the replaced list (it may be the server's).
+        assert_eq!(apply(&before, &without, "ana", true).as_deref(), Some("member"));
+        assert_eq!(apply(&before, &without, "ana", false), None, "the proof no longer holds");
+        // Not someone who is no longer in our list (it left).
+        assert_eq!(apply(&without, &without, "ana", true), None);
+        let mut removed = without.clone();
+        removed.remove_by_admin("cris");
+        assert_eq!(apply(&before, &removed, "ana", true), None, "an admin removed it");
+        // Ana's list names cris now: her later list without cris counts; Dan has yet to hear.
+        assert_eq!(apply(&before, &with, "ana", true).as_deref(), Some("member"));
+        assert_eq!(apply(&before, &without, "ana", true), None);
+        assert_eq!(apply(&before, &without, "dan", true).as_deref(), Some("member"));
     }
 
     fn set(list: &[&str]) -> BTreeSet<String> {

@@ -16,8 +16,13 @@ macro_rules! forward {
                 picked.resolve_request(stringify!($name), &mut req)?;
                 // A compressed video stays on disk until the command that sends it is over.
                 let _held = crate::video_shrink::hold_attachments(&req);
+                let received = crate::quarantine::destination(stringify!($name), &req);
                 // Runs on the active profile's core (profiles.rs).
-                profiles.dispatch(stringify!($name), req).await
+                let done = profiles.dispatch(stringify!($name), req).await;
+                if let (Ok(_), Some(path)) = (&done, received) {
+                    crate::quarantine::mark(&path);
+                }
+                done
             }
         )*
 
@@ -320,7 +325,8 @@ forward!(
         crate::profiles::profile_forget, crate::profiles::profile_current, crate::profiles::profile_set_visible, crate::profiles::profiles_check_revoked, crate::profiles::profile_switch,
         crate::profiles::profile_open_auto, crate::profiles::profiles_auto_open, crate::profiles::app_lock_unlock, crate::profiles::guard_get,
         crate::profiles::guard_set_duress, crate::profiles::guard_clear_duress, crate::profiles::guard_set_duress_all,
-        crate::profiles::guard_set_attempts]
+        crate::profiles::guard_set_attempts,
+        crate::profiles::proxy_get, crate::profiles::proxy_set, crate::profiles::proxy_test]
 );
 
 /// Masks the voice in a WAV voice note before it is sent (chat_core::voice_mask).
@@ -376,6 +382,9 @@ mod tests {
             "guard_clear_duress",
             "guard_set_duress_all",
             "guard_set_attempts",
+            "proxy_get",
+            "proxy_set",
+            "proxy_test",
         ];
         let mut missing = Vec::new();
         // Matches `call("name"` and `call<T>("name"`.

@@ -56,7 +56,33 @@ export interface RegisterResult {
   replaced?: boolean;
 }
 
-export type ConnectionState = "connecting" | "online" | "offline";
+/** The proxy_* ones: the user's proxy is on and is what keeps us offline (chat-core proxy.rs). */
+export type ConnectionState = "connecting" | "online" | "offline" | ProxyFailure;
+
+export type ProxyFailure = "proxy_unreachable" | "proxy_auth_failed" | "proxy_server_unreachable";
+
+/** The SOCKS5 proxy of this computer, for every account. Never the saved password itself. */
+export interface ProxySettings {
+  /** False in the browser: a page cannot choose a proxy. */
+  supported: boolean;
+  enabled: boolean;
+  host: string;
+  /** 0: not set. */
+  port: number;
+  username: string;
+  has_password: boolean;
+  /** The saved setting cannot be read: nothing connects until it is saved again. */
+  broken: boolean;
+}
+
+export interface ProxyInput {
+  enabled: boolean;
+  host: string;
+  port: number;
+  username: string;
+  /** Left out: the saved one stays. */
+  password?: string;
+}
 
 export interface Profile {
   name: string;
@@ -916,7 +942,8 @@ export interface DeviceInfo {
 export interface CallSettings {
   /** Calls ring and can be placed (default on). */
   allow_calls: boolean;
-  /** Every call goes through the TURN relay only, hiding our IP address (default off). */
+  /** Every call goes through the TURN relay only, hiding our IP address (default off). Our own
+   *  choice; `relay_policy` says whether it counts. */
   relay_only: boolean;
   /** "Use less data for calls": always, only on mobile data (the default), never. */
   low_data: "always" | "mobile" | "never";
@@ -926,7 +953,13 @@ export interface CallSettings {
   /** Not ours to set: the server's operator has calls with people who are not our contacts go
    *  through the TURN relay only (default off; absent from an older core). */
   relay_strangers?: boolean;
+  /** Not ours to set either: the server's operator respects `relay_only` ("user", the default,
+   *  also when absent: an older core), ignores it so that calls connect directly when they can
+   *  ("direct"), or relays every call ("relay"). */
+  relay_policy?: RelayPolicy;
 }
+
+export type RelayPolicy = "user" | "direct" | "relay";
 
 export type CallsFrom = "everyone" | "accepted";
 
@@ -1488,6 +1521,7 @@ export interface HistorySyncEvent {
 /** Errors thrown by invoke() are strings of the form "<code>: <message>". */
 export type ErrorCode =
   | "network"
+  | ProxyFailure
   | "unauthorized"
   | "invalid_password"
   | "invalid_mnemonic"

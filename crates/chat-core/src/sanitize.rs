@@ -570,7 +570,8 @@ fn encode_png(img: &DynamicImage) -> Option<Vec<u8>> {
 /// - PNG keeps its pixels bit for bit, without its text / EXIF chunks (up to 8 MB);
 /// - GIF keeps its frames and animation, without comments and application extensions.
 ///
-/// None when the bytes are not a decodable image (they are then sent as a plain file).
+/// None when the bytes are not a decodable image (HEIC and AVIF: crate::media_scrub; anything
+/// else is not sent as a photo, engine/attachments.rs).
 pub fn process_outgoing_image(bytes: &[u8]) -> Option<ProcessedImage> {
     process_outgoing_image_q(bytes, false)
 }

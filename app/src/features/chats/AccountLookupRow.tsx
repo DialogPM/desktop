@@ -15,15 +15,18 @@ import { openBot } from "../bots/botActions";
 import { looksLikeBotName } from "../bots/botText";
 import { openDirect } from "../../store/actions";
 import { useApp } from "../../store/app";
-import { accountQueryKind, useAccountLookup } from "./accountLookup";
+import { accountQueryKind, isAccountQuery, useAccountLookup } from "./accountLookup";
 
 /**
- * The lookup row. For plain words (no "@", could just be a name being searched) nothing is
- * shown unless an account is actually found.
+ * The lookup row. A plain word (no "@", could just be something searched in the chats) is not sent
+ * to the server: the row offers to look for an account of that name, on a click.
  */
 export function AccountLookupRow({ query, onOpened }: { query: string; onOpened?: () => void }) {
   const { t } = useTranslation();
-  const lookup = useAccountLookup(query);
+  // The plain word the user asked to look for; typing on takes it back.
+  const [asked, setAsked] = useState<string | null>(null);
+  const ask = isAccountQuery(query) || asked === query;
+  const lookup = useAccountLookup(ask ? query : "");
   const kind = accountQueryKind(query);
   const [busy, setBusy] = useState(false);
   const myName = useApp((s) => s.profile?.name);
@@ -42,8 +45,24 @@ export function AccountLookupRow({ query, onOpened }: { query: string; onOpened?
     };
   }, [botName]);
   const bot = botName && botHit?.username === botName ? botHit : null;
-  if (!lookup || !kind) return null;
-  const explicit = kind === "number" || kind === "phone" || query.trim().startsWith("@");
+  if (!kind) return null;
+  if (!ask) {
+    return (
+      <div className="lookup">
+        <div className="section-label">{t("lookup.title")}</div>
+        <button type="button" className="row lookup-row" data-lookup-ask onClick={() => setAsked(query)}>
+          <span className="row-icon" data-tone="soft">
+            <Icon name="search" size={19} />
+          </span>
+          <div className="flex1">
+            <div className="row-title truncate">{kind === "username" ? `@${query.trim().toLowerCase()}` : query.trim()}</div>
+          </div>
+          <span className="lookup-go">{t("info.search")}</span>
+        </button>
+      </div>
+    );
+  }
+  if (!lookup) return null;
   const found = lookup.state === "done" ? lookup.found : null;
   if (bot) {
     return (
@@ -76,7 +95,6 @@ export function AccountLookupRow({ query, onOpened }: { query: string; onOpened?
       </div>
     );
   }
-  if (!explicit && !found) return null;
 
   let body;
   if (lookup.state === "loading") {

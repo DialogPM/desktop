@@ -60,7 +60,11 @@
     "invalid": "Ellenőrizd a megadott adatokat, és próbáld újra.",
     "keystore_unavailable": "A jelszót nem lehet megjegyezni: ezen a rendszeren nincs kulcstároló szolgáltatás, amely biztonságban őrizné a kulcsot. Semmi sem lett mentve.",
     "key_mismatch": "A biztonsági kulcs nem egyezik azzal, amelyet a szerver ehhez a fiókhoz ad, ezért a partner nem lett hozzáadva. Kérd meg az illetőt, hogy személyesen mutassa meg a saját kódját.",
-    "call_link_ended": "Ez a híváslink már nem működik."
+    "call_link_ended": "Ez a híváslink már nem működik.",
+    "proxy_unreachable": "A proxy nem érhető el. Ellenőrizd a címét és a portját.",
+    "proxy_auth_failed": "A proxy nem fogadta el a felhasználónevet és a jelszót.",
+    "proxy_server_unreachable": "A proxy válaszol, de nem éri el a szervert.",
+    "media_metadata": "A fotóban vagy videóban rejlő adatokat (például hol és mikor készült) nem sikerült eltávolítani, ezért nem lett elküldve. Ha változatlanul szeretnéd elküldeni, csatold „Dokumentum” típusként."
   },
   "connection": {
     "connecting": "Kapcsolódás…",
@@ -1111,6 +1115,8 @@
       "allowHint": "Hang- és videohívások, csoportos hívásokkal együtt. Kikapcsolva a hívások egyik eszközödön sem csengenek, és a hívók látják, hogy nem fogadsz hívásokat.",
       "relayOnly": "Hívások mindig továbbítón át (minden ismerős)",
       "relayOnlyHint": "A közvetlen hívások gyorsabbak, de a másik fél eszköze megtudhatja az IP-címedet. A továbbított hívások elrejtik, de a minőségük kissé gyengébb lehet.",
+      "relayPolicy_direct": "Erről a szerver dönt: a hívások lehetőség szerint közvetlenül kapcsolódnak, ezért a másik fél eszköze megtudhatja az IP-címedet.",
+      "relayPolicy_relay": "Erről a szerver dönt: minden hívás továbbítón megy át, ami elrejti az IP-címedet.",
       "lowData": "Kevesebb adat használata hívásokhoz",
       "lowData_always": "Mindig",
       "lowData_mobile": "Mobilneten",
@@ -1147,6 +1153,10 @@
     "storage": {
       "title": "Tárhely",
       "hint": "Felhasznált hely és média törlése"
+    },
+    "proxy": {
+      "title": "Proxy",
+      "hint": "Csatlakozás a saját SOCKS5-szervereden keresztül"
     }
   },
   "link": {
@@ -2864,5 +2874,23 @@
     "deleteForGood": "Végleges törlés",
     "nothing": "Itt nincs mit törölni.",
     "freed": "{{size}} felszabadítva"
+  },
+  "proxy": {
+    "open": "Kapcsolat és proxy",
+    "lead": "Minden, amit az alkalmazás a szervernek küld, csak ezen a proxyn megy át. Ha a proxy nem válaszol, az alkalmazás offline marad.",
+    "enable": "SOCKS5-proxy használata",
+    "host": "Gazdagépnév vagy IP-cím",
+    "port": "Port",
+    "username": "Felhasználónév (nem kötelező)",
+    "password": "Jelszó (nem kötelező)",
+    "passwordHint": "A proxy jelszava titkosítatlanul tárolódik ezen az eszközön, mert a proxyra már a bejelentkezés előtt szükség van.",
+    "passwordKept": "Elmentve. Hagyd üresen, ha meg szeretnéd tartani.",
+    "notCovered": "Nem a proxyn mennek át: a hang- és videóhívások, valamint a közvetlen fájlátvitelek.",
+    "test": "Kapcsolat tesztelése",
+    "testOk": "A szerver válaszol a proxyn keresztül.",
+    "badHost": "Csak gazdagépnevet vagy IP-címet adj meg. Csak SOCKS5-proxyk működnek.",
+    "badPort": "A port 1 és 65535 közötti szám.",
+    "badUsername": "A jelszóhoz felhasználónév is kell.",
+    "broken": "A mentett proxybeállítás nem olvasható, ezért semmi sem csatlakozik. Add meg újra, vagy kapcsold ki."
   }
 }

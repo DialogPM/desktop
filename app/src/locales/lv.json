@@ -60,7 +60,11 @@
     "invalid": "Pārbaudiet ievadīto un mēģiniet vēlreiz.",
     "keystore_unavailable": "Paroli nevar atcerēties: šajā sistēmā nav atslēgu glabātuves, kur droši glabāt atslēgu. Nekas netika saglabāts.",
     "key_mismatch": "Drošības atslēga nesakrīt ar to, ko serveris norāda šim kontam, tāpēc kontakts netika pievienots. Palūdziet šim cilvēkam klātienē parādīt jums savu kodu.",
-    "call_link_ended": "Šī zvana saite vairs nedarbojas."
+    "call_link_ended": "Šī zvana saite vairs nedarbojas.",
+    "proxy_unreachable": "Nevar sasniegt starpniekserveri. Pārbaudiet tā adresi un portu.",
+    "proxy_auth_failed": "Starpniekserveris nepieņēma lietotājvārdu un paroli.",
+    "proxy_server_unreachable": "Starpniekserveris atbild, bet nevar sasniegt serveri.",
+    "media_metadata": "Šajā fotoattēlā vai video paslēptās ziņas (piemēram, kur un kad tas uzņemts) neizdevās noņemt, tāpēc tas netika nosūtīts. Lai to nosūtītu nemainītu, pievienojiet to kā “Dokuments”."
   },
   "connection": {
     "connecting": "Savienojas…",
@@ -1126,6 +1130,8 @@
       "allowHint": "Balss un video zvani, arī grupu zvani. Kad izslēgts, zvani nezvana nevienā jūsu ierīcē, un zvanītāji redz, ka jūs zvanus nepieņemat.",
       "relayOnly": "Vienmēr pārsūtīt zvanus caur releju (visi kontakti)",
       "relayOnlyHint": "Tiešie zvani ir ātrāki, bet otra cilvēka ierīce var uzzināt jūsu IP adresi. Pārsūtītie zvani to slēpj, bet kvalitāte var būt nedaudz zemāka.",
+      "relayPolicy_direct": "To nosaka serveris: zvani, ja iespējams, savienojas tieši, tāpēc otra cilvēka ierīce var uzzināt jūsu IP adresi.",
+      "relayPolicy_relay": "To nosaka serveris: visi zvani iet caur releju, kas slēpj jūsu IP adresi.",
       "lowData": "Izmantot mazāk datu zvaniem",
       "lowData_always": "Vienmēr",
       "lowData_mobile": "Mobilajos datos",
@@ -1162,6 +1168,10 @@
     "storage": {
       "title": "Krātuve",
       "hint": "Aizņemtā vieta un multivides dzēšana"
+    },
+    "proxy": {
+      "title": "Starpniekserveris",
+      "hint": "Savienojums caur jūsu SOCKS5 serveri"
     }
   },
   "link": {
@@ -2893,5 +2903,23 @@
     "deleteForGood": "Dzēst neatgriezeniski",
     "nothing": "Šeit nav ko dzēst.",
     "freed": "Atbrīvoti {{size}}"
+  },
+  "proxy": {
+    "open": "Savienojums un starpniekserveris",
+    "lead": "Viss, ko lietotne sūta serverim, iet tikai caur šo starpniekserveri. Ja tas neatbild, lietotne paliek bezsaistē.",
+    "enable": "Izmantot SOCKS5 starpniekserveri",
+    "host": "Resursdatora nosaukums vai IP adrese",
+    "port": "Ports",
+    "username": "Lietotājvārds (neobligāti)",
+    "password": "Parole (neobligāti)",
+    "passwordHint": "Starpniekservera parole šajā ierīcē tiek glabāta nešifrēta, jo starpniekserveris ir vajadzīgs pirms pieteikšanās.",
+    "passwordKept": "Saglabāta. Atstājiet tukšu, lai to paturētu.",
+    "notCovered": "Caur starpniekserveri neiet: balss un video zvani un tiešā failu pārsūtīšana.",
+    "test": "Pārbaudīt savienojumu",
+    "testOk": "Serveris atbild caur starpniekserveri.",
+    "badHost": "Ievadiet tikai resursdatora nosaukumu vai IP adresi. Darbojas tikai SOCKS5 starpniekserveri.",
+    "badPort": "Ports ir skaitlis no 1 līdz 65535.",
+    "badUsername": "Parolei ir vajadzīgs lietotājvārds.",
+    "broken": "Saglabāto starpniekservera iestatījumu nevar nolasīt, tāpēc nekas nesavienojas. Ievadiet to vēlreiz vai izslēdziet."
   }
 }

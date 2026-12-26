@@ -6,7 +6,7 @@
 // One tab at a time: the store's files are opened exclusively. The worker takes a Web Lock
 // first; a second tab is told so instead of corrupting the store.
 
-import init, { invoke, put_picked, save_target, start, take_saved } from "chat-web-core";
+import init, { forget_picked, invoke, put_picked, save_target, start, take_saved } from "chat-web-core";
 import type { WorkerReply, WorkerRequest } from "./protocol";
 
 // The worker's global scope (typed by hand: the app is compiled with the DOM library).
@@ -83,6 +83,8 @@ async function handle(m: Exclude<WorkerRequest, { type: "start" }>): Promise<{ v
     }
     case "put_picked":
       return { value: put_picked(m.name, new Uint8Array(m.data)) };
+    case "forget_picked":
+      return { value: forget_picked() };
     case "save_target": {
       const token = save_target(m.name);
       saveNames.set(token, m.name.split(/[\\/]/).pop() || "file");

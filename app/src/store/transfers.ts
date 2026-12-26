@@ -24,7 +24,7 @@ import i18n from "../i18n";
 import { api, IS_TAURI, parseError } from "../lib/api";
 import type { FileTransferSignalEvent, FileTransferSignalKind } from "../lib/backend";
 import { cleanCandidate, isRelayCandidate, MAX_REMOTE_ICE, validDataSdp } from "../lib/callChecks";
-import { relayOnly } from "../lib/callSettings";
+import { ownRelayOnly } from "../lib/callSettings";
 import { confirmDangerous } from "../lib/confirmDangerous";
 import { IS_WEB } from "../lib/ipc";
 import { pickFiles } from "../lib/platform";
@@ -821,7 +821,7 @@ function notice(): Promise<boolean> {
  * (the core wants it as `direct_ok`) and the setting stays as it is. `null`: the user said no.
  */
 async function agreed(): Promise<{ direct_ok: boolean } | null> {
-  if (!relayOnly()) return (await notice()) ? { direct_ok: false } : null;
+  if (!ownRelayOnly()) return (await notice()) ? { direct_ok: false } : null;
   const yes = await new Promise<boolean>((resolve) => {
     modals.openConfirmModal({
       title: i18n.t("transfer.noticeTitle"),

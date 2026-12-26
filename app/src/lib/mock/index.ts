@@ -36,6 +36,7 @@ import type {
   ProfileCard,
   ScheduledMessage,
   SystemEvent,
+  ProxySettings,
 } from "../types";
 import { buildDb, DEFAULT_SERVER, formatNumber, ME_ID, MY_NUMBER, newId, preview, type DirectoryEntry, type MockDb } from "./data";
 import { photo, WORDS } from "./media";
@@ -84,6 +85,7 @@ const clone = <T>(v: T): T => structuredClone(v);
 
 let db: MockDb | null = null;
 let connection: ConnectionState = "offline";
+let mockProxy: ProxySettings = { supported: true, enabled: false, host: "", port: 0, username: "", has_password: false, broken: false };
 let loggedIn = readSession();
 let timers: number[] = [];
 let mockTemporary = false;
@@ -155,7 +157,7 @@ function account(): AccountInfo {
 }
 
 function mockCallSettings(): CallSettings {
-  const fallback: CallSettings = { allow_calls: true, relay_only: false, low_data: "mobile", calls_from: "everyone" };
+  const fallback: CallSettings = { allow_calls: true, relay_only: false, low_data: "mobile", calls_from: "everyone", relay_policy: "user" };
   try {
     return { ...fallback, ...(JSON.parse(localStorage.getItem("mock.callSettings") ?? "{}") as Partial<CallSettings>) };
   } catch {
@@ -1203,6 +1205,18 @@ export const mockBackend: Backend = {
   async currentProfile() {
     const p = loggedIn ? readProfiles().find((x) => x.id === MOCK_PROFILE_ID) : undefined;
     return { registered: !!p, visible: p ? !p.hidden : true };
+  },
+  async proxyGet() {
+    return { ...mockProxy };
+  },
+  async proxySet({ password, ...req }) {
+    await latency();
+    mockProxy = { ...mockProxy, ...req, has_password: password === undefined ? mockProxy.has_password && !!req.username : !!password, broken: false };
+    return { ...mockProxy };
+  },
+  async proxyTest() {
+    await sleep(700);
+    fail("proxy_unreachable", "there is no proxy in the browser preview");
   },
   async appLockUnlock(req) {
     await sleep(500);

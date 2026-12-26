@@ -39,8 +39,18 @@ describe("error reports", () => {
     expect(sdk.captureException).not.toHaveBeenCalled();
   });
 
+  it("are dropped while the proxy is on, and until that is known", async () => {
+    const { allowReports } = await build({});
+    const { beforeSend } = sdk.init.mock.calls[0][0] as { beforeSend: (e: object) => object | null };
+    expect(beforeSend({ message: "x" })).toBeNull();
+    allowReports(true);
+    expect(beforeSend({ message: "x" })).not.toBeNull();
+    allowReports(false);
+    expect(beforeSend({ message: "x" })).toBeNull();
+  });
+
   it("carry no home directory paths and no ids", async () => {
-    await build({});
+    (await build({})).allowReports(true);
     const { beforeSend } = sdk.init.mock.calls[0][0] as { beforeSend: (e: object) => object };
     const id = "3F2504E0-4f89-41d3-9a0c-0305e82c3301";
     const out = beforeSend({
@@ -55,7 +65,7 @@ describe("error reports", () => {
   });
 
   it("leave out what was attached from a thrown object", async () => {
-    await build({});
+    (await build({})).allowReports(true);
     const { beforeSend } = sdk.init.mock.calls[0][0] as { beforeSend: (e: object) => object };
     const react = { version: "19", componentStack: "at Chat" };
     const out = beforeSend({

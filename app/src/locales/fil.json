@@ -60,7 +60,11 @@
     "invalid": "Tingnan ang inilagay mo at subukang muli.",
     "keystore_unavailable": "Hindi matandaan ang password: walang keystore service ang system na ito para ligtas na itago ang key. Walang na-save.",
     "key_mismatch": "Hindi tugma ang susi sa seguridad sa ibinibigay ng server para sa account na ito, kaya hindi naidagdag ang contact. Hilingin sa tao na ipakita sa iyo nang personal ang sarili niyang code.",
-    "call_link_ended": "Hindi na gumagana ang call link na ito."
+    "call_link_ended": "Hindi na gumagana ang call link na ito.",
+    "proxy_unreachable": "Hindi maabot ang proxy. Tingnan ang address at port nito.",
+    "proxy_auth_failed": "Hindi tinanggap ng proxy ang username at password.",
+    "proxy_server_unreachable": "Sumasagot ang proxy, pero hindi nito maabot ang server.",
+    "media_metadata": "Hindi naalis ang mga nakatagong detalye sa larawan o video na ito (gaya ng kung saan at kailan ito ginawa), kaya hindi ito naipadala. Para maipadala ito nang walang pagbabago, i-attach ito bilang “Dokumento”."
   },
   "connection": {
     "connecting": "Kumokonekta…",
@@ -1111,6 +1115,8 @@
       "allowHint": "Mga voice at video call, kasama ang mga tawag ng grupo. Kapag naka-off, hindi magri-ring ang mga tawag sa alinman sa iyong mga device at makikita ng tumatawag na hindi ka tumatanggap ng tawag.",
       "relayOnly": "Laging i-relay ang mga tawag (lahat ng contact)",
       "relayOnlyHint": "Mas mabilis ang mga direktang tawag, pero maaaring malaman ng device ng kausap mo ang iyong IP address. Itinatago ito ng mga relay na tawag pero maaaring bahagyang mas mababa ang kalidad.",
+      "relayPolicy_direct": "Ang server ang nagpapasya nito: direktang kumokonekta ang mga tawag kapag posible, kaya maaaring malaman ng device ng kausap mo ang iyong IP address.",
+      "relayPolicy_relay": "Ang server ang nagpapasya nito: dumadaan sa relay ang lahat ng tawag, na nagtatago ng iyong IP address.",
       "lowData": "Gumamit ng mas kaunting data sa mga tawag",
       "lowData_always": "Palagi",
       "lowData_mobile": "Kapag mobile data",
@@ -1147,6 +1153,10 @@
     "storage": {
       "title": "Storage",
       "hint": "Nagamit na espasyo at pagbura ng media"
+    },
+    "proxy": {
+      "title": "Proxy",
+      "hint": "Kumonekta sa sarili mong SOCKS5 server"
     }
   },
   "link": {
@@ -2864,5 +2874,23 @@
     "deleteForGood": "Permanenteng burahin",
     "nothing": "Walang mabubura dito.",
     "freed": "Nabakante ang {{size}}"
+  },
+  "proxy": {
+    "open": "Koneksyon at proxy",
+    "lead": "Ang lahat ng ipinapadala ng app sa server ay dumadaan lang sa proxy na ito. Kung hindi sumagot ang proxy, mananatiling offline ang app.",
+    "enable": "Gumamit ng SOCKS5 proxy",
+    "host": "Pangalan ng host o IP address",
+    "port": "Port",
+    "username": "Username (opsyonal)",
+    "password": "Password (opsyonal)",
+    "passwordHint": "Naka-save nang hindi naka-encrypt ang password ng proxy sa device na ito, dahil kailangan ang proxy bago ka mag-log in.",
+    "passwordKept": "Naka-save. Iwanang blangko para panatilihin.",
+    "notCovered": "Hindi dumadaan sa proxy: mga voice at video call at direktang paglipat ng file.",
+    "test": "Subukan ang koneksyon",
+    "testOk": "Sumasagot ang server sa pamamagitan ng proxy.",
+    "badHost": "Pangalan ng host o IP address lang ang ilagay. Mga SOCKS5 proxy lang ang gumagana.",
+    "badPort": "Ang port ay numero mula 1 hanggang 65535.",
+    "badUsername": "Kailangan ng username ang password.",
+    "broken": "Hindi mabasa ang naka-save na setting ng proxy, kaya walang kumokonekta. Ilagay itong muli o i-off."
   }
 }

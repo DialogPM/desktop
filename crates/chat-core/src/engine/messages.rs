@@ -380,6 +380,7 @@ impl Inner {
                         thumbnail: if request || view_once { None } else { a.thumbnail.clone() },
                         local_path: if view_once { None } else { a.local_path.clone() },
                         backfill: self.backfill_state(&row.id, &a.id),
+                        progress: self.download_progress(&a.id).filter(|_| a.download_state == "downloading"),
                         ..Attachment::from(a)
                     })
                     .collect()
@@ -571,6 +572,7 @@ impl Inner {
     /// forwarded copy) still uses them.
     pub(super) fn remove_attachment_files(&self, message_id: &str, atts: &[StoredAttachment]) {
         for a in atts {
+            self.drop_transfers(&a.id);
             if let Some(p) = &a.local_path {
                 let path = std::path::Path::new(p);
                 // Only delete files we own (inside our media directory).
@@ -882,7 +884,13 @@ impl Inner {
             None => {
                 let mut attachments = Vec::new();
                 for (i, a) in req.attachments.into_iter().enumerate() {
-                    attachments.push(self.prepare_outgoing_attachment(&id, i, a).await?);
+                    match self.prepare_outgoing_attachment(&id, i, a).await {
+                        Ok(a) => attachments.push(a),
+                        Err(e) => {
+                            self.remove_attachment_files(&id, &attachments);
+                            return Err(e);
+                        }
+                    }
                 }
                 attachments
             }
@@ -971,6 +979,10 @@ impl Inner {
             return Ok(None);
         }
         let pointers = self.upload_message_attachments(id).await?;
+        // Deleted while it was uploaded, which may take long: nothing to send.
+        if !row.attachments.is_empty() && self.message_row(id)?.is_none_or(|r| r.deleted) {
+            return Ok(None);
+        }
         Ok(Some((
             row.conversation_id.clone(),
             DataMessage {

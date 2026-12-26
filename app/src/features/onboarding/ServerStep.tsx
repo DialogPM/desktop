@@ -2,8 +2,10 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "../../components/Icon";
 import { api } from "../../lib/api";
+import { IS_WEB } from "../../lib/ipc";
 import type { ServerInfo } from "../../lib/types";
 import { errorText } from "../../store/actions";
+import { openProxyDialog } from "../settings/ProxyForm";
 
 function normalizeUrl(raw: string): string {
   let u = raw.trim();
@@ -35,6 +37,7 @@ export function WelcomeScreen({ defaultServer, serverUrl, server, onServer, hasP
   const [tested, setTested] = useState<ServerInfo | null>(custom ? server : null);
   const [testError, setTestError] = useState<string | null>(null);
   const [checkError, setCheckError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
 
   // Check the chosen server once (tells whether it accepts new accounts).
   useEffect(() => {
@@ -47,7 +50,15 @@ export function WelcomeScreen({ defaultServer, serverUrl, server, onServer, hasP
     return () => {
       alive = false;
     };
-  }, [server, serverUrl, onServer]);
+  }, [server, serverUrl, onServer, attempt]);
+
+  // Another way to the server: what was found over the old one no longer counts.
+  const proxyChanged = () => {
+    setCheckError(null);
+    setTestError(null);
+    onServer(serverUrl, null);
+    setAttempt((n) => n + 1);
+  };
 
   const test = async (picked?: string) => {
     const u = normalizeUrl(picked ?? url);
@@ -161,6 +172,11 @@ export function WelcomeScreen({ defaultServer, serverUrl, server, onServer, hasP
               {t("onboarding.server.reset")}
             </button>
           </div>
+        )}
+        {!IS_WEB && (
+          <button type="button" className="underline-btn" style={{ alignSelf: "flex-start", fontSize: 12.5 }} onClick={() => openProxyDialog(serverUrl, proxyChanged)}>
+            {t("proxy.open")}
+          </button>
         )}
       </div>
     </div>

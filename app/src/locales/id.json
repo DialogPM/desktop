@@ -60,7 +60,11 @@
     "invalid": "Periksa isian Anda dan coba lagi.",
     "keystore_unavailable": "Kata sandi tidak dapat diingat: sistem ini tidak memiliki layanan penyimpanan kunci untuk menyimpan kunci dengan aman. Tidak ada yang disimpan.",
     "key_mismatch": "Kunci keamanan tidak cocok dengan kunci yang diberikan server untuk akun ini, jadi kontak tidak ditambahkan. Minta orang tersebut menunjukkan kodenya sendiri secara langsung.",
-    "call_link_ended": "Tautan panggilan ini tidak berfungsi lagi."
+    "call_link_ended": "Tautan panggilan ini tidak berfungsi lagi.",
+    "proxy_unreachable": "Tidak dapat menghubungi proxy. Periksa alamat dan port-nya.",
+    "proxy_auth_failed": "Proxy tidak menerima nama pengguna dan kata sandi.",
+    "proxy_server_unreachable": "Proxy menjawab, tetapi tidak dapat menghubungi server.",
+    "media_metadata": "Detail tersembunyi dalam foto atau video ini (seperti tempat dan waktu pembuatannya) tidak dapat dihapus, jadi tidak dikirim. Untuk mengirimnya tanpa perubahan, lampirkan sebagai “Dokumen”."
   },
   "connection": {
     "connecting": "Menghubungkan…",
@@ -1096,6 +1100,8 @@
       "allowHint": "Panggilan suara dan video, termasuk panggilan grup. Jika dimatikan, panggilan tidak berdering di perangkat Anda mana pun dan penelepon melihat bahwa Anda tidak menerima panggilan.",
       "relayOnly": "Selalu teruskan panggilan lewat relay (semua kontak)",
       "relayOnlyHint": "Panggilan langsung lebih cepat, tetapi perangkat lawan bicara dapat mengetahui alamat IP Anda. Panggilan melalui relai menyembunyikannya, tetapi kualitasnya mungkin sedikit lebih rendah.",
+      "relayPolicy_direct": "Server yang menentukan ini: panggilan tersambung langsung jika memungkinkan, sehingga perangkat lawan bicara dapat mengetahui alamat IP Anda.",
+      "relayPolicy_relay": "Server yang menentukan ini: semua panggilan melewati relai, yang menyembunyikan alamat IP Anda.",
       "lowData": "Hemat data untuk panggilan",
       "lowData_always": "Selalu",
       "lowData_mobile": "Saat data seluler",
@@ -1132,6 +1138,10 @@
     "storage": {
       "title": "Penyimpanan",
       "hint": "Ruang terpakai dan pembersihan media"
+    },
+    "proxy": {
+      "title": "Proxy",
+      "hint": "Terhubung melalui server SOCKS5 Anda sendiri"
     }
   },
   "link": {
@@ -2835,5 +2845,23 @@
     "deleteForGood": "Hapus permanen",
     "nothing": "Tidak ada yang perlu dihapus di sini.",
     "freed": "{{size}} dikosongkan"
+  },
+  "proxy": {
+    "open": "Koneksi dan proxy",
+    "lead": "Semua yang dikirim aplikasi ke server hanya melewati proxy ini. Jika proxy tidak menjawab, aplikasi tetap offline.",
+    "enable": "Gunakan proxy SOCKS5",
+    "host": "Nama host atau alamat IP",
+    "port": "Port",
+    "username": "Nama pengguna (opsional)",
+    "password": "Kata sandi (opsional)",
+    "passwordHint": "Kata sandi proxy disimpan tanpa enkripsi di perangkat ini, karena proxy diperlukan sebelum Anda masuk.",
+    "passwordKept": "Tersimpan. Kosongkan untuk mempertahankannya.",
+    "notCovered": "Tidak melalui proxy: panggilan suara dan video serta transfer file langsung.",
+    "test": "Uji koneksi",
+    "testOk": "Server menjawab melalui proxy.",
+    "badHost": "Masukkan hanya nama host atau alamat IP. Hanya proxy SOCKS5 yang berfungsi.",
+    "badPort": "Port adalah angka dari 1 sampai 65535.",
+    "badUsername": "Kata sandi memerlukan nama pengguna.",
+    "broken": "Setelan proxy yang tersimpan tidak dapat dibaca, jadi tidak ada yang terhubung. Masukkan lagi atau matikan."
   }
 }

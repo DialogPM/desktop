@@ -60,7 +60,11 @@
     "invalid": "Controlla i dati inseriti e riprova.",
     "keystore_unavailable": "Impossibile ricordare la password: questo sistema non ha un servizio di archiviazione delle chiavi in cui conservare la chiave in sicurezza. Non è stato salvato nulla.",
     "key_mismatch": "La chiave di sicurezza non corrisponde a quella che il server fornisce per questo account, quindi il contatto non è stato aggiunto. Chiedi alla persona di mostrarti il suo codice, di persona.",
-    "call_link_ended": "Questo link di chiamata non funziona più."
+    "call_link_ended": "Questo link di chiamata non funziona più.",
+    "proxy_unreachable": "Impossibile raggiungere il proxy. Controlla indirizzo e porta.",
+    "proxy_auth_failed": "Il proxy non ha accettato il nome utente e la password.",
+    "proxy_server_unreachable": "Il proxy risponde, ma non riesce a raggiungere il server.",
+    "media_metadata": "Non è stato possibile rimuovere i dettagli nascosti in questa foto o in questo video (ad esempio dove e quando è stato fatto), quindi non è stato inviato. Per inviarlo senza modifiche, allegalo come «Documento»."
   },
   "connection": {
     "connecting": "Connessione in corso…",
@@ -1123,6 +1127,8 @@
       "allowHint": "Chiamate vocali e video, comprese quelle di gruppo. Se disattivate, le chiamate non squillano su nessuno dei tuoi dispositivi e chi ti chiama vede che non accetti chiamate.",
       "relayOnly": "Inoltra sempre le chiamate tramite relay (tutti i contatti)",
       "relayOnlyHint": "Le chiamate dirette sono più veloci, ma il dispositivo dell'altra persona può conoscere il tuo indirizzo IP. Le chiamate tramite relay lo nascondono ma possono avere una qualità leggermente inferiore.",
+      "relayPolicy_direct": "Lo decide il server: le chiamate si collegano direttamente quando è possibile, quindi il dispositivo dell'altra persona può conoscere il tuo indirizzo IP.",
+      "relayPolicy_relay": "Lo decide il server: tutte le chiamate passano dal relay, che nasconde il tuo indirizzo IP.",
       "lowData": "Usa meno dati per le chiamate",
       "lowData_always": "Sempre",
       "lowData_mobile": "Con dati mobili",
@@ -1159,6 +1165,10 @@
     "storage": {
       "title": "Archiviazione",
       "hint": "Spazio usato e pulizia dei media"
+    },
+    "proxy": {
+      "title": "Proxy",
+      "hint": "Connettiti tramite il tuo server SOCKS5"
     }
   },
   "link": {
@@ -2885,5 +2895,23 @@
     "deleteForGood": "Elimina definitivamente",
     "nothing": "Qui non c'è nulla da eliminare.",
     "freed": "Liberati {{size}}"
+  },
+  "proxy": {
+    "open": "Connessione e proxy",
+    "lead": "Tutto ciò che l'app invia al server passa solo da questo proxy. Se il proxy non risponde, l'app resta offline.",
+    "enable": "Usa un proxy SOCKS5",
+    "host": "Nome host o indirizzo IP",
+    "port": "Porta",
+    "username": "Nome utente (facoltativo)",
+    "password": "Password (facoltativa)",
+    "passwordHint": "La password del proxy è salvata senza crittografia su questo dispositivo, perché il proxy serve prima dell'accesso.",
+    "passwordKept": "Salvata. Lascia vuoto per mantenerla.",
+    "notCovered": "Non passano dal proxy: chiamate vocali e video e trasferimenti diretti di file.",
+    "test": "Prova la connessione",
+    "testOk": "Il server risponde tramite il proxy.",
+    "badHost": "Inserisci solo un nome host o un indirizzo IP. Funzionano solo i proxy SOCKS5.",
+    "badPort": "La porta è un numero da 1 a 65535.",
+    "badUsername": "La password richiede un nome utente.",
+    "broken": "L'impostazione del proxy salvata non è leggibile, quindi nulla si connette. Inseriscila di nuovo o disattivala."
   }
 }

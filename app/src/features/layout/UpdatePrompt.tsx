@@ -39,6 +39,9 @@ export function UpdatePrompt() {
   const version = isOlder(__APP_VERSION__, info?.client_latest) ? info?.client_latest : info?.client_min;
   if (!offered || !version || (!required && postponed === version)) return null;
 
+  // What the button installs: the signed update this copy found, which the server does not choose.
+  const shown = signed?.version ?? version;
+
   const later = () => {
     postponed = version;
     refresh((n) => n + 1);
@@ -62,14 +65,14 @@ export function UpdatePrompt() {
           {t(required ? "update.requiredTitle" : "update.title")}
         </h3>
         <p className="hint" style={{ margin: 0 }}>
-          {t(required ? "update.requiredBody" : "update.body", { version, current: __APP_VERSION__ })}
+          {t(required ? "update.requiredBody" : "update.body", { version: shown, current: __APP_VERSION__ })}
         </p>
         <button
           type="button"
           className="btn btn-primary"
           style={{ width: "100%" }}
           disabled={installing}
-          onClick={() => void (signed ? attempt(installUpdate) : openExternal(DOWNLOAD_URL))}
+          onClick={() => void (signed ? attempt(() => installUpdate(signed.version)) : openExternal(DOWNLOAD_URL))}
         >
           {!installing
             ? t(signed ? "security.updateInstall" : "update.now")

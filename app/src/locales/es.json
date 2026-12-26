@@ -60,7 +60,11 @@
     "invalid": "Revisa lo que has introducido e inténtalo de nuevo.",
     "keystore_unavailable": "No se puede recordar la contraseña: este sistema no tiene un servicio de almacén de claves donde guardar la clave de forma segura. No se ha guardado nada.",
     "key_mismatch": "La clave de seguridad no coincide con la que da el servidor para esta cuenta, así que el contacto no se añadió. Pide a la persona que te muestre su propio código, en persona.",
-    "call_link_ended": "Este enlace de llamada ya no funciona."
+    "call_link_ended": "Este enlace de llamada ya no funciona.",
+    "proxy_unreachable": "No se puede conectar con el proxy. Revisa la dirección y el puerto.",
+    "proxy_auth_failed": "El proxy no aceptó el nombre de usuario y la contraseña.",
+    "proxy_server_unreachable": "El proxy responde, pero no puede llegar al servidor.",
+    "media_metadata": "No se pudieron quitar los datos ocultos de esta foto o este vídeo (como dónde y cuándo se hizo), así que no se envió. Para enviarlo sin cambios, adjúntalo como «Documento»."
   },
   "connection": {
     "connecting": "Conectando…",
@@ -1111,6 +1115,8 @@
       "allowHint": "Llamadas de voz y video, incluidas las grupales. Si está desactivado, las llamadas no sonarán en ninguno de tus dispositivos y quien llame verá que no aceptas llamadas.",
       "relayOnly": "Retransmitir siempre las llamadas (todos los contactos)",
       "relayOnlyHint": "Las llamadas directas son más rápidas, pero el dispositivo de la otra persona puede conocer tu dirección IP. Las llamadas retransmitidas la ocultan, aunque pueden tener una calidad algo menor.",
+      "relayPolicy_direct": "Lo decide el servidor: las llamadas se conectan directamente cuando es posible, así que el dispositivo de la otra persona puede conocer tu dirección IP.",
+      "relayPolicy_relay": "Lo decide el servidor: todas las llamadas se retransmiten, lo que oculta tu dirección IP.",
       "lowData": "Usar menos datos en las llamadas",
       "lowData_always": "Siempre",
       "lowData_mobile": "Con datos móviles",
@@ -1147,6 +1153,10 @@
     "storage": {
       "title": "Almacenamiento",
       "hint": "Espacio usado y limpieza de archivos multimedia"
+    },
+    "proxy": {
+      "title": "Proxy",
+      "hint": "Conéctate a través de tu propio servidor SOCKS5"
     }
   },
   "link": {
@@ -2864,5 +2874,23 @@
     "deleteForGood": "Borrar para siempre",
     "nothing": "Aquí no hay nada que borrar.",
     "freed": "Se liberaron {{size}}"
+  },
+  "proxy": {
+    "open": "Conexión y proxy",
+    "lead": "Todo lo que la app envía al servidor pasa solo por este proxy. Si el proxy no responde, la app se queda sin conexión.",
+    "enable": "Usar un proxy SOCKS5",
+    "host": "Nombre de host o dirección IP",
+    "port": "Puerto",
+    "username": "Nombre de usuario (opcional)",
+    "password": "Contraseña (opcional)",
+    "passwordHint": "La contraseña del proxy se guarda sin cifrar en este dispositivo, porque el proxy hace falta antes de iniciar sesión.",
+    "passwordKept": "Guardada. Déjalo vacío para conservarla.",
+    "notCovered": "No pasan por el proxy: las llamadas de voz y vídeo y las transferencias directas de archivos.",
+    "test": "Probar conexión",
+    "testOk": "El servidor responde a través del proxy.",
+    "badHost": "Introduce solo un nombre de host o una dirección IP. Solo funcionan los proxies SOCKS5.",
+    "badPort": "El puerto es un número del 1 al 65535.",
+    "badUsername": "La contraseña necesita un nombre de usuario.",
+    "broken": "No se puede leer el ajuste de proxy guardado, así que nada se conecta. Introdúcelo de nuevo o desactívalo."
   }
 }

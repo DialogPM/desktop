@@ -13,7 +13,51 @@ use crate::media_crypto;
 /// Files younger than this are never swept (a download or a send may be writing them).
 pub(super) const SWEEP_MIN_AGE: Duration = Duration::from_secs(120);
 
+/// Reads a media file decrypted, from its beginning, in pieces.
+pub(super) struct MediaReader {
+    file: crate::platform::fs::File,
+    master: [u8; 32],
+    encrypted: bool,
+    len: u64,
+    at: u64,
+}
+
+impl MediaReader {
+    /// Size of the content.
+    pub(super) fn len(&self) -> u64 {
+        self.len
+    }
+}
+
+impl std::io::Read for MediaReader {
+    fn read(&mut self, out: &mut [u8]) -> std::io::Result<usize> {
+        let n = if self.encrypted {
+            let end = self.at + out.len() as u64;
+            let piece = media_crypto::decrypt_range(&self.master, &mut self.file, self.at, end).map_err(|e| std::io::Error::other(e.to_string()))?;
+            out[..piece.len()].copy_from_slice(&piece);
+            piece.len()
+        } else {
+            self.file.read(out)?
+        };
+        self.at += n as u64;
+        Ok(n)
+    }
+}
+
 impl Inner {
+    /// Opens a media file to be read from the beginning to the end (as `read_media_file`: one
+    /// that is not encrypted is read as it is).
+    pub(super) fn open_media(&self, path: &Path) -> Result<MediaReader> {
+        use std::io::{Read, Seek, SeekFrom};
+        let mut file = crate::platform::fs::File::open(path)?;
+        let mut head = Vec::new();
+        (&mut file).take(media_crypto::HEADER_LEN as u64).read_to_end(&mut head)?;
+        let encrypted = media_crypto::is_encrypted(&head);
+        let len = if encrypted { media_crypto::plain_len(&head)? } else { file.seek(SeekFrom::End(0))? };
+        file.seek(SeekFrom::Start(0))?;
+        Ok(MediaReader { file, master: self.media_key()?, encrypted, len, at: 0 })
+    }
+
     /// The media master key (random, created on first use, stored in the database).
     pub fn media_key(&self) -> Result<[u8; 32]> {
         let db = self.db.borrow();
@@ -168,6 +212,7 @@ impl Inner {
         out.extend(self.referenced_scheduled_media()?);
         out.extend(self.referenced_avatars()?);
         out.extend(self.referenced_notice_media()?);
+        out.extend(self.referenced_partials()?);
         Ok(out)
     }
 
@@ -289,6 +334,9 @@ impl Inner {
             Ok(0) => {}
             Ok(n) => log::info!("encrypted {n} media files left unencrypted by an older version"),
             Err(e) => log::warn!("media migration: {e}"),
+        }
+        if let Err(e) = self.forget_old_uploads(false) {
+            log::warn!("old uploads: {e}");
         }
         // Recordings (engine/recordings.rs): finish interrupted ones, drop expired ones.
         loop {

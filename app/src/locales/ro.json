@@ -60,7 +60,11 @@
     "invalid": "Verifică ce ai completat și încearcă din nou.",
     "keystore_unavailable": "Parola nu poate fi reținută: acest sistem nu are un serviciu de păstrare a cheilor în care cheia să stea în siguranță. Nu s-a salvat nimic.",
     "key_mismatch": "Cheia de securitate nu se potrivește cu cea pe care o dă serverul pentru acest cont, așa că persoana nu a fost adăugată. Roagă persoana să-ți arate propriul cod, față în față.",
-    "call_link_ended": "Acest link de apel nu mai funcționează."
+    "call_link_ended": "Acest link de apel nu mai funcționează.",
+    "proxy_unreachable": "Proxy-ul nu poate fi contactat. Verifică adresa și portul.",
+    "proxy_auth_failed": "Proxy-ul nu a acceptat numele de utilizator și parola.",
+    "proxy_server_unreachable": "Proxy-ul răspunde, dar nu poate ajunge la server.",
+    "media_metadata": "Detaliile ascunse în această fotografie sau în acest videoclip (de exemplu unde și când a fost făcut) nu au putut fi eliminate, așa că nu a fost trimis. Ca să îl trimiți neschimbat, atașează-l ca „Document”."
   },
   "connection": {
     "connecting": "Se conectează…",
@@ -1126,6 +1130,8 @@
       "allowHint": "Apeluri vocale și video, inclusiv apelurile de grup. Când sunt dezactivate, apelurile nu sună pe niciunul dintre dispozitivele tale, iar cei care te sună văd că nu accepți apeluri.",
       "relayOnly": "Trimite mereu apelurile prin releu (toate contactele)",
       "relayOnlyHint": "Apelurile directe sunt mai rapide, dar dispozitivul celeilalte persoane poate afla adresa ta IP. Apelurile prin releu o ascund, dar pot avea o calitate puțin mai scăzută.",
+      "relayPolicy_direct": "Serverul decide aici: apelurile se conectează direct când se poate, deci dispozitivul celeilalte persoane poate afla adresa ta IP.",
+      "relayPolicy_relay": "Serverul decide aici: toate apelurile trec prin releu, care îți ascunde adresa IP.",
       "lowData": "Folosește mai puține date pentru apeluri",
       "lowData_always": "Mereu",
       "lowData_mobile": "Pe date mobile",
@@ -1162,6 +1168,10 @@
     "storage": {
       "title": "Stocare",
       "hint": "Spațiul folosit și ștergerea fișierelor media"
+    },
+    "proxy": {
+      "title": "Proxy",
+      "hint": "Conectare prin propriul server SOCKS5"
     }
   },
   "link": {
@@ -2893,5 +2903,23 @@
     "deleteForGood": "Șterge definitiv",
     "nothing": "Nu e nimic de șters aici.",
     "freed": "S-au eliberat {{size}}"
+  },
+  "proxy": {
+    "open": "Conexiune și proxy",
+    "lead": "Tot ce trimite aplicația către server trece numai prin acest proxy. Dacă proxy-ul nu răspunde, aplicația rămâne offline.",
+    "enable": "Folosește un proxy SOCKS5",
+    "host": "Nume de gazdă sau adresă IP",
+    "port": "Port",
+    "username": "Utilizator (opțional)",
+    "password": "Parolă (opțional)",
+    "passwordHint": "Parola proxy-ului este salvată necriptată pe acest dispozitiv, pentru că proxy-ul e necesar înainte de autentificare.",
+    "passwordKept": "Salvată. Lasă gol ca să o păstrezi.",
+    "notCovered": "Nu trec prin proxy: apelurile vocale și video și transferurile directe de fișiere.",
+    "test": "Testează conexiunea",
+    "testOk": "Serverul răspunde prin proxy.",
+    "badHost": "Introdu doar un nume de gazdă sau o adresă IP. Funcționează numai proxy-urile SOCKS5.",
+    "badPort": "Portul este un număr de la 1 la 65535.",
+    "badUsername": "Parola are nevoie de un nume de utilizator.",
+    "broken": "Setarea de proxy salvată nu poate fi citită, așa că nimic nu se conectează. Introdu-o din nou sau dezactiveaz-o."
   }
 }

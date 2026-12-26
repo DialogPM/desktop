@@ -16,6 +16,7 @@ use serde_json::{json, Value};
 use super::store::ProviderModel;
 use super::tools::{AssistantTool, ToolPermission, Tools};
 use crate::error::{CoreError, ErrorCode, Result};
+use crate::proxy::Cut;
 
 const CONNECT_TIMEOUT: Duration = Duration::from_secs(10);
 const TOTAL_TIMEOUT: Duration = Duration::from_secs(60);
@@ -111,7 +112,7 @@ pub fn endpoint(kind: &str, base_url: Option<&str>, key: &str) -> Result<Endpoin
 }
 
 fn client() -> Result<reqwest::Client> {
-    crate::platform::http::client_builder(CONNECT_TIMEOUT, TOTAL_TIMEOUT)
+    crate::platform::http::outside_client_builder(CONNECT_TIMEOUT, TOTAL_TIMEOUT)
         .build()
         .map_err(|e| CoreError::internal(format!("http client: {e}")))
 }
@@ -157,7 +158,13 @@ fn request(ep: &Endpoint, rb: reqwest::RequestBuilder) -> reqwest::RequestBuilde
 
 /// Sends and reads the answer (at most [`MAX_RESPONSE_BYTES`]): (status, JSON body; a
 /// non-JSON body becomes a string).
-async fn send(ep: &Endpoint, rb: reqwest::RequestBuilder) -> Result<(u16, Value)> {
+async fn send(ep: &Endpoint, rb: impl FnOnce() -> Result<reqwest::RequestBuilder>) -> Result<(u16, Value)> {
+    // Taken before the client is made (crate::proxy).
+    let cut = Cut::new();
+    cut.run(send_uncut(ep, rb()?)).await.map_err(|e| unreachable(e.message))?
+}
+
+async fn send_uncut(ep: &Endpoint, rb: reqwest::RequestBuilder) -> Result<(u16, Value)> {
     let net = |e: reqwest::Error| unreachable(scrub(&format!("cannot reach the provider: {e}"), &ep.key));
     let resp = request(ep, rb).send().await.map_err(net)?;
     let status = resp.status().as_u16();
@@ -174,7 +181,7 @@ async fn send(ep: &Endpoint, rb: reqwest::RequestBuilder) -> Result<(u16, Value)
 }
 
 async fn get(ep: &Endpoint, url: &str) -> Result<Value> {
-    let (status, body) = send(ep, client()?.get(url)).await?;
+    let (status, body) = send(ep, || Ok(client()?.get(url))).await?;
     if !(200..300).contains(&status) {
         return Err(status_error(ep, status, &body));
     }
@@ -331,7 +338,7 @@ impl Quirks {
 async fn post(ep: &Endpoint, url: &str, mut build: impl FnMut(&Quirks) -> Value, quirks: &mut Quirks) -> Result<Value> {
     for _ in 0..3 {
         let body = build(quirks);
-        let (status, answer) = send(ep, client()?.post(url).json(&body)).await?;
+        let (status, answer) = send(ep, || Ok(client()?.post(url).json(&body))).await?;
         if (200..300).contains(&status) {
             return Ok(answer);
         }

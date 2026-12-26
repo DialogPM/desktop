@@ -519,11 +519,30 @@ impl Db {
     /// Opens (or creates) the encrypted database with a 32-byte key.
     #[cfg(not(target_arch = "wasm32"))]
     pub fn open(path: &Path, key: &[u8; 32]) -> Result<Self> {
+        Self::owner_only(path);
         let conn = Connection::open(path)?;
         // Wipe SQLCipher's buffers on free and keep key material out of swap.
         conn.execute_batch("PRAGMA cipher_memory_security = ON;")?;
         conn.execute_batch(&format!("PRAGMA key = \"x'{}'\";", hex::encode(key)))?;
         Self::init(conn)
+    }
+
+    /// The database file belongs to its owner only: created so when it is not there (SQLite
+    /// gives the WAL and its index the modes of the database), tightened when an older version
+    /// left it readable by others. An existing file is never opened here: closing a descriptor
+    /// on it would drop the locks of a connection this process already has.
+    #[cfg(not(target_arch = "wasm32"))]
+    fn owner_only(path: &Path) {
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::OpenOptionsExt;
+            let _ = std::fs::OpenOptions::new().write(true).create_new(true).mode(0o600).open(path);
+        }
+        for suffix in ["", "-wal", "-shm"] {
+            let mut p = path.as_os_str().to_os_string();
+            p.push(suffix);
+            crate::platform::restrict_to_owner(Path::new(&p));
+        }
     }
 
     /// Tests of upgrades: a database as an older version of the app left it, with only the
@@ -555,6 +574,7 @@ impl Db {
     /// nothing is ever stored unencrypted or under another key.
     #[cfg(not(target_arch = "wasm32"))]
     pub fn export_to(&self, path: &Path, key: &[u8; 32]) -> Result<()> {
+        Self::owner_only(path);
         let p = path.to_string_lossy().replace('\'', "''");
         self.conn.execute_batch(&format!(
             "ATTACH DATABASE '{p}' AS enc KEY \"x'{}'\"; SELECT sqlcipher_export('enc'); DETACH DATABASE enc;",
@@ -571,6 +591,32 @@ impl Db {
         self.conn.execute_batch(&format!("PRAGMA rekey = \"x'{}'\";", hex::encode(key)))?;
         self.conn.execute_batch("PRAGMA wal_checkpoint(TRUNCATE);")?;
         Ok(())
+    }
+
+    /// Re-encrypts the open database with `new`, for a caller that keeps both keys on disk
+    /// until this returns Ok (engine/local_lock.rs). The rewrite is one SQLite transaction: a
+    /// crash leaves the file entirely under `old` or, once committed, entirely under `new`.
+    ///
+    /// Ok: every page is under `new` in the database file itself, flushed, and `new` was tried.
+    /// Err(true): under `new` too, but part of it may still sit in the WAL (both keys must be
+    /// kept). Err(false): nothing changed, still under `old`; this connection must not be used
+    /// any more (SQLCipher may keep the new key for writing after a failed rekey).
+    #[cfg(not(target_arch = "wasm32"))]
+    pub fn rekey_checked(&self, path: &Path, new: &[u8; 32]) -> std::result::Result<(), bool> {
+        // A commit must be on the disk before the old key can be dropped.
+        let _ = self.conn.execute_batch("PRAGMA synchronous = FULL;");
+        // The pragma does not report a failed rewrite: what counts is what opens the file.
+        let _ = self.rekey(new);
+        if Self::open(path, new).is_err() {
+            return Err(false);
+        }
+        let busy = self.conn.query_row("PRAGMA wal_checkpoint(TRUNCATE)", [], |r| r.get::<_, i64>(0));
+        let _ = self.conn.execute_batch("PRAGMA synchronous = NORMAL;");
+        if matches!(busy, Ok(0)) {
+            Ok(())
+        } else {
+            Err(true)
+        }
     }
 
     /// In-memory database: before the local data is locked with the password (nothing is

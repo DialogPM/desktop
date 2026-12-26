@@ -27,6 +27,9 @@ tauri-plugin-single-instance = "2"
 # Signed auto-updates: the plugin is registered only when an updater public key and endpoint
 # are set at build time (src/updater.rs, docs/DESKTOP-UPDATER.md).
 tauri-plugin-updater = "2.10"
+# The HTTP client of the updater plugin and of Sentry, only to put the updater on the user's
+# SOCKS5 proxy (src/updater.rs).
+reqwest = { version = "0.13", default-features = false, features = ["socks"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 uuid = { version = "1", features = ["v4"] }

@@ -7,6 +7,8 @@ declare module "chat-web-core" {
   /** JSON text, or the bytes for `read_media`. Rejects with "<code>: <message>". */
   export function invoke(cmd: string, req: string): Promise<string | Uint8Array>;
   export function put_picked(name: string, data: Uint8Array): string;
+  /** Deletes the picked files (one being read by a command: when that command is over). */
+  export function forget_picked(): void;
   export function save_target(default_name: string): string;
   export function take_saved(token: string): Uint8Array | undefined;
 }

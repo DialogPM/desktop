@@ -60,7 +60,11 @@
     "invalid": "Check what you entered and try again.",
     "keystore_unavailable": "The password can't be remembered: this system has no keystore service to keep the key safely. Nothing was saved.",
     "key_mismatch": "The security key does not match the one the server gives for this account, so the contact was not added. Ask the person to show you their own code, in person.",
-    "call_link_ended": "This call link no longer works."
+    "call_link_ended": "This call link no longer works.",
+    "proxy_unreachable": "Can't reach the proxy. Check its address and port.",
+    "proxy_auth_failed": "The proxy did not accept the username and password.",
+    "proxy_server_unreachable": "The proxy answers, but it cannot reach the server.",
+    "media_metadata": "The details hidden in this photo or video (such as where and when it was made) could not be removed, so it was not sent. To send it unchanged, attach it as “Document”."
   },
   "connection": {
     "connecting": "Connecting…",
@@ -1111,6 +1115,8 @@
       "allowHint": "Voice and video calls, including group calls. When off, calls don't ring on any of your devices and callers see that you don't accept calls.",
       "relayOnly": "Always relay calls (all contacts)",
       "relayOnlyHint": "Direct calls are faster, but the other person's device can learn your IP address. Relayed calls hide it but may have slightly lower quality.",
+      "relayPolicy_direct": "The server decides this: calls connect directly when possible, so the other person's device can learn your IP address.",
+      "relayPolicy_relay": "The server decides this: all calls are relayed, which hides your IP address.",
       "lowData": "Use less data for calls",
       "lowData_always": "Always",
       "lowData_mobile": "On mobile data",
@@ -1147,6 +1153,10 @@
     "storage": {
       "title": "Storage",
       "hint": "Space used and clearing media"
+    },
+    "proxy": {
+      "title": "Proxy",
+      "hint": "Connect through your own SOCKS5 server"
     }
   },
   "link": {
@@ -2864,5 +2874,23 @@
     "deleteForGood": "Delete for good",
     "nothing": "There is nothing to clear here.",
     "freed": "Freed {{size}}"
+  },
+  "proxy": {
+    "open": "Connection and proxy",
+    "lead": "Everything the app sends to the server goes through this proxy only. If the proxy does not answer, the app stays offline.",
+    "enable": "Use a SOCKS5 proxy",
+    "host": "Host name or IP address",
+    "port": "Port",
+    "username": "Username (optional)",
+    "password": "Password (optional)",
+    "passwordHint": "The proxy password is saved unencrypted on this device, because the proxy is needed before you log in.",
+    "passwordKept": "Saved. Leave empty to keep it.",
+    "notCovered": "Not through the proxy: voice and video calls, and direct file transfers.",
+    "test": "Test connection",
+    "testOk": "The server answers through the proxy.",
+    "badHost": "Enter only a host name or an IP address. Only SOCKS5 proxies work.",
+    "badPort": "The port is a number from 1 to 65535.",
+    "badUsername": "A password needs a username.",
+    "broken": "The saved proxy setting cannot be read, so nothing connects. Enter it again or turn it off."
   }
 }

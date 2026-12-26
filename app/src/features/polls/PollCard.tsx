@@ -9,14 +9,16 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "../../components/Icon";
 import { api } from "../../lib/api";
+import { nameOfOther } from "../../lib/messageText";
 import type { Message } from "../../lib/types";
 import { attempt } from "../../store/actions";
-import { upsertMessage } from "../../store/app";
+import { upsertMessage, useApp } from "../../store/app";
 import { pollPercents, toggleChoice } from "./pollText";
 import "./polls.css";
 
 export function PollCard({ message, disabled, canVote }: { message: Message; disabled?: boolean; canVote: boolean }) {
   const { t } = useTranslation();
+  const me = useApp((s) => s.details?.account.account_id);
   const p = message.poll!;
   const [busy, setBusy] = useState(false);
   // A multiple-choice vote is put together first, then sent; a single choice is sent at once.
@@ -61,7 +63,7 @@ export function PollCard({ message, disabled, canVote }: { message: Message; dis
         <div className="poll-voters">
           {o.voters.map((v) => (
             <div key={v.account_id} className="poll-voter">
-              {v.name === "You" ? t("common.you") : v.name}
+              {v.account_id === me ? t("common.you") : nameOfOther(v.name, t("common.you"))}
             </div>
           ))}
         </div>

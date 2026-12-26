@@ -39,7 +39,7 @@ import { AssistantSection } from "../assistant/AssistantSection";
 import { useNotifyPrefs } from "../../lib/notifyPrefs";
 import { ensureNotificationPermission, notificationPermission, showNotification } from "../../lib/platform";
 import { playIncoming } from "../../lib/sounds";
-import { setCallSettings, useCallSettings } from "../../lib/callSettings";
+import { callsRelayOnly, relayPolicyOf, setCallSettings, useCallSettings } from "../../lib/callSettings";
 import { CALLS_FROM, MESSAGES_FROM, callsFromOf, messagesFromOf } from "../../lib/newPeople";
 import { runMediaCheck, setMediaRetention, useMediaRetention } from "../../lib/mediaRetention";
 import { setDefaultTimer, useDefaultTimer } from "../../lib/defaultTimer";
@@ -47,6 +47,7 @@ import { DISAPPEARING_OPTIONS, disappearingLabel } from "../../lib/messageText";
 import { dndUntilText, setDnd, useDnd } from "../../lib/dnd";
 import { DefaultChatBackground } from "../conversation/ChatBackground";
 import { openDndDialog } from "./dndDialog";
+import { ProxyForm } from "./ProxyForm";
 import { StorageSection } from "./StorageSection";
 import { ProfilesSettings } from "./profiles";
 import { maskVoice, recordSample, useVoiceMask, VOICE_MASK_AVAILABLE } from "../../lib/voiceMask";
@@ -80,6 +81,9 @@ export function SettingsPage({ section }: { section: SettingsSection }) {
       break;
     case "storage":
       body = <StorageSection />;
+      break;
+    case "proxy":
+      body = <ProxyForm />;
       break;
     case "appearance":
       body = <AppearanceSection />;
@@ -622,7 +626,8 @@ function MediaRetentionPrivacy() {
 function CallsPrivacy() {
   const { t } = useTranslation();
   const allow = useCallSettings((s) => s.allow_calls);
-  const relay = useCallSettings((s) => s.relay_only);
+  const relay = useCallSettings(callsRelayOnly);
+  const relayPolicy = useCallSettings(relayPolicyOf);
   const lowData = useCallSettings((s) => s.low_data);
   const callsFrom = useCallSettings((s) => callsFromOf(s));
   const denoise = useCallAudioPrefs((s) => s.denoise);
@@ -636,9 +641,10 @@ function CallsPrivacy() {
         <PrivacyRow label={t("settings.calls.allow")} sub={t("settings.calls.allowHint")} on={allow} onToggle={() => void attempt(() => setCallSettings({ allow_calls: !allow }))} />
         <PrivacyRow
           label={t("settings.calls.relayOnly")}
-          sub={t("settings.calls.relayOnlyHint")}
+          // The server may decide for everyone: the switch then shows what applies, and cannot change it.
+          sub={t(relayPolicy === "user" ? "settings.calls.relayOnlyHint" : `settings.calls.relayPolicy_${relayPolicy}`)}
           on={relay}
-          disabled={!allow}
+          disabled={!allow || relayPolicy !== "user"}
           onToggle={() => void attempt(() => setCallSettings({ relay_only: !relay }))}
         />
         {VOICE_MASK_AVAILABLE && <PrivacyRow label={t("voiceFx.denoiseSetting")} sub={t("voiceFx.denoiseHint")} on={denoise} onToggle={() => setDenoise(!denoise)} />}
@@ -989,7 +995,7 @@ function AboutSection() {
             type="button"
             className="list-card-row"
             disabled={checking || installing}
-            onClick={() => void (update ? attempt(installUpdate) : checkNow())}
+            onClick={() => void (update ? attempt(() => installUpdate(update.version)) : checkNow())}
           >
             <span className="ic">
               <Icon name="download" size={19} />

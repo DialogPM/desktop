@@ -23,6 +23,14 @@ export function scrubText(text: string): string {
 /** Default integrations that send more than an error: what led to it, and that the app was opened. */
 export const DROPPED_INTEGRATIONS = ["Breadcrumbs", "BrowserSession"];
 
+let allowed = false;
+
+/** With the user's proxy on, nothing connects around it: reports, which the webview would send
+ *  directly, are dropped. So they are until the setting is known. */
+export function allowReports(on: boolean) {
+  allowed = on;
+}
+
 if (ENABLED) {
   Sentry.init({
     dsn: DSN,
@@ -34,6 +42,7 @@ if (ENABLED) {
     sendClientReports: false,
     maxBreadcrumbs: 0,
     beforeSend(event) {
+      if (!allowed) return null;
       delete event.user;
       delete event.server_name;
       if (event.request) event.request = { url: event.request.url?.split(/[?#]/)[0] };

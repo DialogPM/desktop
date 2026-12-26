@@ -20,10 +20,8 @@ import { attempt, errorText, goBack } from "../../store/actions";
 import { useApp } from "../../store/app";
 import { BotBadge } from "./BotBadge";
 import { openBot } from "./botActions";
-import { botSlug } from "./botText";
+import { botSlug, snippet, type Lang } from "./botText";
 import "./bots.css";
-
-type Lang = "curl" | "js" | "py";
 
 /** "Copy" that says "Copied" for a moment. */
 function useCopied(): [string | null, (key: string, value: string) => void] {
@@ -36,15 +34,6 @@ function useCopied(): [string | null, (key: string, value: string) => void] {
     });
   }, []);
   return [copied, copy];
-}
-
-function snippet(lang: Lang, base: string, token: string, chat: string, text: string): string {
-  const url = `${base}/bot/${token}/sendMessage`;
-  const q = JSON.stringify(text);
-  if (lang === "curl") return `curl ${url} \\\n  -d chat_id=${chat} \\\n  --data-urlencode text=${q}`;
-  if (lang === "js")
-    return `await fetch("${url}", {\n  method: "POST",\n  headers: { "Content-Type": "application/json" },\n  body: JSON.stringify({ chat_id: "${chat}", text: ${q} })\n});`;
-  return `import requests\n\nrequests.post(\n    "${url}",\n    json={"chat_id": "${chat}", "text": ${q}},\n)`;
 }
 
 function mask(token: string): string {
@@ -198,7 +187,7 @@ function BotDetail({ bot, onChange, onDeleted }: { bot: OwnedBot; onChange: (b: 
   const shownLink = webLinks ? `${USER_LINK_HOST}/@${bot.username}` : `@${bot.username}`;
   const token = bot.token ?? null;
   const code = useMemo(
-    () => snippet(lang, server.replace(/\/+$/, ""), showToken && token ? token : "<TOKEN>", target?.chat_id ?? "<CHAT_ID>", text.trim() || t("bots.testDefault")),
+    () => snippet(lang, server, showToken ? token : null, target?.chat_id ?? null, text.trim() || t("bots.testDefault")),
     [lang, server, showToken, token, target, text, t],
   );
   const subName = (s: BotSubscriber, i: number) => (s.mine ? t("bots.subscriberYou") : `${t("bots.subscriber")} ${(subs?.length ?? 0) - i}`);
@@ -361,7 +350,7 @@ function BotDetail({ bot, onChange, onDeleted }: { bot: OwnedBot; onChange: (b: 
         </div>
         <div className="bots-code">
           {code}
-          <button type="button" onClick={() => copy("code", snippet(lang, server.replace(/\/+$/, ""), token ?? "<TOKEN>", target?.chat_id ?? "<CHAT_ID>", text.trim() || t("bots.testDefault")))}>
+          <button type="button" onClick={() => copy("code", snippet(lang, server, token, target?.chat_id ?? null, text.trim() || t("bots.testDefault")))}>
             {copied === "code" ? t("common.copied") : t("common.copy")}
           </button>
         </div>

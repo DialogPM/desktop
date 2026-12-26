@@ -1117,6 +1117,8 @@ impl Inner {
                         }
                     };
                     if take {
+                        // Written before that device heard of a join by link that we know of.
+                        self.keep_link_joins(&group_id, &mut a, &self.me()?, &group_key)?;
                         self.set_attested(&group_id, &a)?;
                     }
                 }

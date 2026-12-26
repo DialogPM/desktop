@@ -144,6 +144,7 @@ impl Inner {
                     continue;
                 }
             };
+            self.transfers.advanced.set(false);
             match self.run_job(&job).await {
                 Ok(()) => {
                     self.db.borrow().conn.execute("DELETE FROM outbox WHERE id = ?1", [id])?;
@@ -194,6 +195,9 @@ impl Inner {
                     // Includes network errors while the server is otherwise reachable (e.g. an
                     // upload the server or a proxy cuts off): retrying forever would leave the
                     // message pending with no explanation.
+                    // An upload that got further goes on there: only tries that bring nothing
+                    // count (engine/attachment_transfer.rs).
+                    let attempts = if self.transfers.advanced.get() { 0 } else { attempts };
                     log::warn!("job {id} failed (attempt {}): {e}", attempts + 1);
                     let permanent = matches!(
                         e.code,
@@ -203,6 +207,7 @@ impl Inner {
                             | ErrorCode::Forbidden
                             | ErrorCode::InvalidInput
                             | ErrorCode::PayloadTooLarge
+                            | ErrorCode::MediaMetadata
                             | ErrorCode::UntrustedIdentity
                     );
                     let give_up = permanent || attempts + 1 >= MAX_ATTEMPTS;
@@ -228,8 +233,8 @@ impl Inner {
                     } else {
                         let delay = 2i64.pow((attempts + 1) as u32).min(300) * 1000;
                         self.db.borrow().conn.execute(
-                            "UPDATE outbox SET attempts = attempts + 1, next_attempt_at = ?2 WHERE id = ?1",
-                            params![id, now_ms() + delay],
+                            "UPDATE outbox SET attempts = ?3, next_attempt_at = ?2 WHERE id = ?1",
+                            params![id, now_ms() + delay, attempts + 1],
                         )?;
                     }
                 }

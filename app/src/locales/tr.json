@@ -60,7 +60,11 @@
     "invalid": "Girdiklerini kontrol edip tekrar dene.",
     "keystore_unavailable": "Parola hatırlanamıyor: bu sistemde anahtarı güvenle saklayacak bir anahtar deposu hizmeti yok. Hiçbir şey kaydedilmedi.",
     "key_mismatch": "Güvenlik anahtarı, sunucunun bu hesap için verdiği anahtarla eşleşmiyor; bu yüzden kişi eklenmedi. Kişiden kendi kodunu size yüz yüze göstermesini isteyin.",
-    "call_link_ended": "Bu arama bağlantısı artık çalışmıyor."
+    "call_link_ended": "Bu arama bağlantısı artık çalışmıyor.",
+    "proxy_unreachable": "Proxy'ye ulaşılamıyor. Adresini ve bağlantı noktasını kontrol edin.",
+    "proxy_auth_failed": "Proxy, kullanıcı adını ve parolayı kabul etmedi.",
+    "proxy_server_unreachable": "Proxy yanıt veriyor ama sunucuya ulaşamıyor.",
+    "media_metadata": "Bu fotoğraf veya videodaki gizli bilgiler (nerede ve ne zaman çekildiği gibi) kaldırılamadı, bu yüzden gönderilmedi. Değiştirmeden göndermek için “Belge” olarak ekleyin."
   },
   "connection": {
     "connecting": "Bağlanıyor…",
@@ -1111,6 +1115,8 @@
       "allowHint": "Grup aramaları dahil sesli ve görüntülü aramalar. Kapalıyken aramalar hiçbir cihazınızda çalmaz ve arayanlar arama kabul etmediğinizi görür.",
       "relayOnly": "Aramaları her zaman aktarıcı üzerinden yap (tüm kişiler)",
       "relayOnlyHint": "Doğrudan aramalar daha hızlıdır, ancak karşı tarafın cihazı IP adresinizi öğrenebilir. Aktarılan aramalar onu gizler ancak kalitesi biraz daha düşük olabilir.",
+      "relayPolicy_direct": "Buna sunucu karar verir: aramalar mümkün olduğunda doğrudan bağlanır, bu yüzden karşı tarafın cihazı IP adresinizi öğrenebilir.",
+      "relayPolicy_relay": "Buna sunucu karar verir: tüm aramalar aktarıcı üzerinden geçer ve bu IP adresinizi gizler.",
       "lowData": "Aramalarda daha az veri kullan",
       "lowData_always": "Her zaman",
       "lowData_mobile": "Mobil veride",
@@ -1147,6 +1153,10 @@
     "storage": {
       "title": "Depolama",
       "hint": "Kullanılan alan ve medya temizliği"
+    },
+    "proxy": {
+      "title": "Proxy",
+      "hint": "Kendi SOCKS5 sunucunuz üzerinden bağlanın"
     }
   },
   "link": {
@@ -2864,5 +2874,23 @@
     "deleteForGood": "Kalıcı olarak sil",
     "nothing": "Burada temizlenecek bir şey yok.",
     "freed": "{{size}} boşaltıldı"
+  },
+  "proxy": {
+    "open": "Bağlantı ve proxy",
+    "lead": "Uygulamanın sunucuya gönderdiği her şey yalnızca bu proxy üzerinden gider. Proxy yanıt vermezse uygulama çevrimdışı kalır.",
+    "enable": "SOCKS5 proxy kullan",
+    "host": "Ana makine adı veya IP adresi",
+    "port": "Bağlantı noktası",
+    "username": "Kullanıcı adı (isteğe bağlı)",
+    "password": "Parola (isteğe bağlı)",
+    "passwordHint": "Proxy, giriş yapmadan önce gerektiği için parolası bu cihazda şifrelenmeden saklanır.",
+    "passwordKept": "Kaydedildi. Korumak için boş bırakın.",
+    "notCovered": "Proxy üzerinden gitmeyenler: sesli ve görüntülü aramalar ile doğrudan dosya aktarımları.",
+    "test": "Bağlantıyı test et",
+    "testOk": "Sunucu proxy üzerinden yanıt veriyor.",
+    "badHost": "Yalnızca bir ana makine adı veya IP adresi girin. Yalnızca SOCKS5 proxy'leri çalışır.",
+    "badPort": "Bağlantı noktası 1 ile 65535 arasında bir sayıdır.",
+    "badUsername": "Parola için bir kullanıcı adı gerekir.",
+    "broken": "Kayıtlı proxy ayarı okunamıyor, bu yüzden hiçbir bağlantı kurulmuyor. Yeniden girin veya kapatın."
   }
 }

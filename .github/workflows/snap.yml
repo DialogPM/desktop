@@ -21,6 +21,10 @@ on:
         required: false
         default: "edge"
 
+# Everything here reads: the repository, and the release the package is made from.
+permissions:
+  contents: read
+
 jobs:
   snap:
     if: >-
@@ -36,7 +40,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_branch || github.event.inputs.tag }}
         run: |
-          gh release download $TAG -R ${{ github.repository }} -p Dialog-linux-amd64.deb -O dialog.deb
+          # No tag given: the latest release.
+          gh release download ${TAG:+"$TAG"} -R "$GITHUB_REPOSITORY" -p Dialog-linux-amd64.deb -O dialog.deb
           dpkg-deb -f dialog.deb Package Version
 
       - name: Build snap
@@ -56,10 +61,14 @@ jobs:
         id: channel
         env:
           HAS_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS != '' }}
+          CHANNEL: ${{ github.event.inputs.channel }}
         run: |
           echo "publish=$HAS_STORE_CREDENTIALS" >> "$GITHUB_OUTPUT"
-          if [ "${{ github.event_name }}" = "workflow_run" ]; then echo "value=stable" >> "$GITHUB_OUTPUT";
-          else echo "value=${{ github.event.inputs.channel }}" >> "$GITHUB_OUTPUT"; fi
+          if [ "$GITHUB_EVENT_NAME" = "workflow_run" ]; then CHANNEL=stable; fi
+          case "$CHANNEL" in
+            ""|edge|beta|candidate|stable) echo "value=$CHANNEL" >> "$GITHUB_OUTPUT" ;;
+            *) echo "unknown channel (edge, beta, candidate, stable)" >&2; exit 1 ;;
+          esac
 
       - name: Publish to Snap Store
         if: ${{ steps.channel.outputs.publish == 'true' && steps.channel.outputs.value != '' }}

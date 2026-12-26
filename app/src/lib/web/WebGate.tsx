@@ -3,7 +3,9 @@
 // exclusively), or a browser without what the core needs.
 
 import { useEffect, useState, type ReactNode } from "react";
-import { startProblem, startWebCore, type StartProblem } from "./client";
+import { useSendMedia } from "../../features/conversation/uiStore";
+import { useAppLock } from "../appLock";
+import { forgetPicked, startProblem, startWebCore, type StartProblem } from "./client";
 
 const TEXT: Record<"en" | "ro", Record<StartProblem | "loading", string>> = {
   en: {
@@ -25,6 +27,22 @@ function text(key: StartProblem | "loading"): string {
   return TEXT[lang][key];
 }
 
+/** Files picked but not used yet go when the app locks and when this document goes away (the tab
+ *  closed, or the interface reloaded for another profile). */
+function watchPickedFiles(): () => void {
+  window.addEventListener("pagehide", forgetPicked);
+  const stop = useAppLock.subscribe((s, prev) => {
+    if (!s.locked || prev.locked) return;
+    // The dialog that was about to send them would offer them again after unlocking.
+    useSendMedia.getState().close();
+    forgetPicked();
+  });
+  return () => {
+    window.removeEventListener("pagehide", forgetPicked);
+    stop();
+  };
+}
+
 export function WebGate({ children }: { children: ReactNode }) {
   const [state, setState] = useState<"loading" | "ready" | StartProblem>("loading");
   useEffect(() => {
@@ -33,6 +51,7 @@ export function WebGate({ children }: { children: ReactNode }) {
       () => setState(startProblem()?.kind ?? "storage"),
     );
   }, []);
+  useEffect(() => (state === "ready" ? watchPickedFiles() : undefined), [state]);
   if (state === "ready") return <>{children}</>;
   const detail = state === "loading" ? null : startProblem()?.detail;
   return (

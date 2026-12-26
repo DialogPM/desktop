@@ -4,7 +4,9 @@
 // `enabled` stays false and the app points at the download page instead.
 
 import { create } from "zustand";
-import { api, onEvent } from "./api";
+import { notifications } from "@mantine/notifications";
+import i18n from "../i18n";
+import { api, onEvent, parseError } from "./api";
 import { downloadPercent } from "./updateProgress";
 
 export interface AvailableUpdate {
@@ -53,12 +55,18 @@ export async function checkForUpdate(): Promise<AvailableUpdate | null> {
   return s.available;
 }
 
-/** Downloads, verifies and installs the update; the app restarts when it succeeds. */
-export async function installUpdate(): Promise<void> {
+/** Downloads, verifies and installs `version`, the update the user was shown; the app restarts when
+ *  it succeeds. When another one was published meanwhile, that one is offered instead. */
+export async function installUpdate(version: string): Promise<void> {
   if (useUpdater.getState().installing) return;
   useUpdater.setState({ installing: true, percent: null });
   try {
-    await api.installUpdate();
+    await api.installUpdate({ version });
+  } catch (e) {
+    if (parseError(e).code !== "update_changed") throw e;
+    const { available } = await api.updateStatus();
+    useUpdater.setState({ available });
+    if (available) notifications.show({ message: i18n.t("security.updateAvailable", { version: available.version }) });
   } finally {
     useUpdater.setState({ installing: false, percent: null });
   }

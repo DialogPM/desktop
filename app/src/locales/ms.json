@@ -60,7 +60,11 @@
     "invalid": "Semak apa yang anda masukkan dan cuba lagi.",
     "keystore_unavailable": "Kata laluan tidak dapat diingati: sistem ini tiada perkhidmatan stor kunci untuk menyimpan kunci dengan selamat. Tiada apa-apa yang disimpan.",
     "key_mismatch": "Kunci keselamatan tidak sepadan dengan kunci yang diberikan oleh pelayan untuk akaun ini, jadi kenalan tidak ditambah. Minta orang itu menunjukkan kod mereka sendiri, secara bersemuka.",
-    "call_link_ended": "Pautan panggilan ini tidak berfungsi lagi."
+    "call_link_ended": "Pautan panggilan ini tidak berfungsi lagi.",
+    "proxy_unreachable": "Tidak dapat menghubungi proksi. Semak alamat dan portnya.",
+    "proxy_auth_failed": "Proksi tidak menerima nama pengguna dan kata laluan.",
+    "proxy_server_unreachable": "Proksi menjawab, tetapi tidak dapat menghubungi pelayan.",
+    "media_metadata": "Butiran tersembunyi dalam foto atau video ini (seperti tempat dan masa ia dibuat) tidak dapat dibuang, jadi ia tidak dihantar. Untuk menghantarnya tanpa perubahan, lampirkannya sebagai “Dokumen”."
   },
   "connection": {
     "connecting": "Menyambung…",
@@ -1096,6 +1100,8 @@
       "allowHint": "Panggilan suara dan video, termasuk panggilan kumpulan. Apabila dimatikan, panggilan tidak berdering pada mana-mana peranti anda dan pemanggil melihat bahawa anda tidak menerima panggilan.",
       "relayOnly": "Sentiasa geganti panggilan (semua kenalan)",
       "relayOnlyHint": "Panggilan terus lebih pantas, tetapi peranti orang lain boleh mengetahui alamat IP anda. Panggilan melalui geganti menyembunyikannya tetapi kualitinya mungkin sedikit rendah.",
+      "relayPolicy_direct": "Pelayan yang menentukan perkara ini: panggilan disambung terus apabila boleh, jadi peranti orang lain boleh mengetahui alamat IP anda.",
+      "relayPolicy_relay": "Pelayan yang menentukan perkara ini: semua panggilan melalui geganti, yang menyembunyikan alamat IP anda.",
       "lowData": "Guna kurang data untuk panggilan",
       "lowData_always": "Sentiasa",
       "lowData_mobile": "Semasa data mudah alih",
@@ -1132,6 +1138,10 @@
     "storage": {
       "title": "Storan",
       "hint": "Ruang digunakan dan pembersihan media"
+    },
+    "proxy": {
+      "title": "Proksi",
+      "hint": "Sambung melalui pelayan SOCKS5 anda sendiri"
     }
   },
   "link": {
@@ -2835,5 +2845,23 @@
     "deleteForGood": "Padam selama-lamanya",
     "nothing": "Tiada apa-apa untuk dipadam di sini.",
     "freed": "{{size}} dikosongkan"
+  },
+  "proxy": {
+    "open": "Sambungan dan proksi",
+    "lead": "Semua yang dihantar oleh aplikasi ke pelayan hanya melalui proksi ini. Jika proksi tidak menjawab, aplikasi kekal di luar talian.",
+    "enable": "Gunakan proksi SOCKS5",
+    "host": "Nama hos atau alamat IP",
+    "port": "Port",
+    "username": "Nama pengguna (pilihan)",
+    "password": "Kata laluan (pilihan)",
+    "passwordHint": "Kata laluan proksi disimpan tanpa penyulitan pada peranti ini, kerana proksi diperlukan sebelum anda log masuk.",
+    "passwordKept": "Disimpan. Biarkan kosong untuk mengekalkannya.",
+    "notCovered": "Tidak melalui proksi: panggilan suara dan video serta pemindahan fail terus.",
+    "test": "Uji sambungan",
+    "testOk": "Pelayan menjawab melalui proksi.",
+    "badHost": "Masukkan nama hos atau alamat IP sahaja. Hanya proksi SOCKS5 berfungsi.",
+    "badPort": "Port ialah nombor dari 1 hingga 65535.",
+    "badUsername": "Kata laluan memerlukan nama pengguna.",
+    "broken": "Tetapan proksi yang disimpan tidak dapat dibaca, jadi tiada apa-apa yang bersambung. Masukkan semula atau matikannya."
   }
 }
