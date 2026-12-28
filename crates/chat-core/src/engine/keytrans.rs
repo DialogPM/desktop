@@ -422,6 +422,14 @@ impl Inner {
         }
     }
 
+    /// Whether `identity_key` (the pinned one of `account_id`) was found in the log, asking
+    /// nobody: for a contact met without a server (engine/nearby.rs). Without a log every pinned
+    /// key counts, as in [`Self::kt_require_pinned`].
+    pub(super) fn kt_vouched(&self, account_id: &str, identity_key: &[u8]) -> bool {
+        self.kt_key().is_none()
+            || self.kt_record(account_id).is_some_and(|r| r.status == VERIFIED && r.identity_key.as_deref() == Some(&b64(identity_key)))
+    }
+
     /// Whether two heads signed by the server are views of one append-only log: the same head,
     /// or the server proves that the larger extends the smaller. `false` also when the server
     /// cannot be asked.

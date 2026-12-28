@@ -665,7 +665,7 @@ impl Inner {
         Ok(())
     }
 
-    fn new_signed_prekey(&self) -> Result<SignedKeyDto> {
+    pub(super) fn new_signed_prekey(&self) -> Result<SignedKeyDto> {
         let s = self.session()?;
         let id = self.db.borrow().next_counter("next_signed_prekey_id", rand::rng().random_range(1..1_000_000))? as u32;
         let mut rng = rand::rng();
@@ -685,7 +685,7 @@ impl Inner {
         Ok(SignedKeyDto { id, public_key: b64(kp.public_key.serialize()), signature: b64(&signature) })
     }
 
-    fn new_kyber_prekey(&self, last_resort: bool) -> Result<SignedKeyDto> {
+    pub(super) fn new_kyber_prekey(&self, last_resort: bool) -> Result<SignedKeyDto> {
         let s = self.session()?;
         let id = self.db.borrow().next_counter("next_kyber_prekey_id", rand::rng().random_range(1..1_000_000))? as u32;
         #[cfg(not(target_arch = "wasm32"))]

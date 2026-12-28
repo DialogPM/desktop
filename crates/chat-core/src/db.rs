@@ -509,6 +509,23 @@ ALTER TABLE conversations ADD COLUMN marked_unread_at INTEGER NOT NULL DEFAULT 0
 "#, r#"
 -- 40: messages sent without sound (content.rs `DataMessage::silent`).
 ALTER TABLE messages ADD COLUMN silent INTEGER NOT NULL DEFAULT 0;
+"#, r#"
+-- 41: messages straight between phones (engine/nearby.rs). `messages.nearby`: it came or went
+-- that way. `outbox.nearby`: 0 not yet, 1 the recipient's device has it, 2 left to the server.
+-- `nearby_seen`: what came over a link, to drop the server's copy; `change` and `target` say
+-- what an edit, a reaction... changed. The rows outlive the messages (deleted, disappeared):
+-- `id` and `target` are hashes of the messages' ids.
+ALTER TABLE messages ADD COLUMN nearby INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE outbox ADD COLUMN nearby INTEGER NOT NULL DEFAULT 0;
+CREATE TABLE nearby_seen (
+    sender TEXT NOT NULL,
+    id BLOB NOT NULL,
+    change TEXT,
+    target BLOB,
+    sent_at INTEGER NOT NULL,
+    at INTEGER NOT NULL,
+    PRIMARY KEY (sender, id)
+);
 "#];
 
 pub struct Db {

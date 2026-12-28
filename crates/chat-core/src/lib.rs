@@ -17,6 +17,7 @@ pub mod media_crypto;
 pub mod media_scrub;
 pub mod error;
 pub mod model;
+mod nearby_wire;
 pub mod platform;
 pub mod profiles;
 pub mod proxy;

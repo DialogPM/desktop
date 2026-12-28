@@ -24,6 +24,7 @@
 use std::rc::Rc;
 use std::time::Duration;
 
+use libsignal_protocol::IdentityKey;
 use rusqlite::{params, OptionalExtension};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
@@ -33,7 +34,7 @@ use super::Inner;
 use crate::api::{VaultPageDto, VaultRecordDto};
 use crate::content::{Content, SyncMessage};
 use crate::crypto::{self, b64, unb64};
-use crate::error::Result;
+use crate::error::{CoreError, Result};
 use crate::model::*;
 
 /// Pages of 500 records one pull applies before yielding to the next sync.
@@ -1067,7 +1068,10 @@ impl Inner {
             }
             Record::Contact { account_id, number, local_name, phone, blocked, verified, is_contact, profile_key, updated_at, identity_key, via_alias, found_alias, found_alias_name, trust_origin } => {
                 if let Some(key) = identity_key.as_deref().and_then(|k| unb64(k).ok()) {
-                    self.pin_identity(&account_id, &key)?;
+                    // The rest of the record is still good.
+                    if let Err(e) = self.pin_identity(&account_id, &key) {
+                        log::error!("vault identity for {account_id}: {e}");
+                    }
                 }
                 let local_updated: Option<i64> = self
                     .db
@@ -1098,6 +1102,7 @@ impl Inner {
                 )?;
                 if let Ok(c) = self.contact_model(&account_id) {
                     self.emit("contact_updated", &c);
+                    self.nearby_check_contact(&account_id);
                 }
                 // The chat with them shows the saved name and whether they are a contact:
                 // the interface is told, as on the device where the contact was saved.
@@ -1501,6 +1506,10 @@ impl Inner {
     /// Pins an identity learned by another of our devices (or checked against the key
     /// transparency log for the safety number); never replaces a pinned one.
     pub(super) fn pin_identity(&self, account_id: &str, key: &[u8]) -> Result<()> {
+        // No honest account has a key that agrees with every other key on the same value.
+        if IdentityKey::decode(key).is_ok_and(|k| !crate::nearby_wire::usable_key(k.public_key())) {
+            return Err(CoreError::invalid("not a usable identity key"));
+        }
         let db = self.db.borrow();
         let existing: Option<Vec<u8>> = db
             .conn

@@ -118,6 +118,7 @@ impl Inner {
         if self.conn_state.get() != state {
             self.conn_state.set(state);
             self.emit("connection", &state);
+            self.nearby_connection_changed();
         }
     }
 
@@ -404,6 +405,7 @@ impl Inner {
                         if let Err(e) = me.refresh_keys().await {
                             log::warn!("key refresh: {e}");
                         }
+                        me.nearby_keep_certificate();
                         me.sync_all_groups().await;
                     });
                 }
@@ -502,7 +504,9 @@ impl Inner {
 
     pub(super) async fn maintenance_loop(self: Rc<Self>) {
         loop {
+            self.nearby_prune();
             crate::platform::rt::sleep(Duration::from_secs(6 * 3600)).await;
+            self.nearby_keep_certificate();
             if let Err(e) = self.refresh_keys().await {
                 log::warn!("key refresh: {e}");
             }

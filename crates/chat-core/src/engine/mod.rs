@@ -53,6 +53,7 @@ mod local_ui;
 mod mark_unread;
 mod marks;
 mod messages;
+pub mod nearby;
 mod net;
 pub mod operator;
 pub mod passkey;
@@ -448,6 +449,8 @@ pub struct Inner {
     pub(crate) backfill: attachment_backfill::Runtime,
     /// Uploads and downloads that go on after a break (engine/attachment_transfer.rs).
     pub(crate) transfers: attachment_transfer::Runtime,
+    /// Links to phones nearby (engine/nearby.rs).
+    pub(crate) nearby: nearby::Runtime,
     /// Ends the engine loop ([`Core::shutdown`]).
     shutdown: Notify,
 }
@@ -522,6 +525,7 @@ impl Inner {
             backup_rt: backup::Runtime::default(),
             backfill: attachment_backfill::Runtime::default(),
             transfers: attachment_transfer::Runtime::default(),
+            nearby: nearby::Runtime::default(),
             shutdown: Notify::new(),
         };
         if !locked {
@@ -672,6 +676,7 @@ impl Inner {
             t.abort();
         }
         self.assistant_stop();
+        self.nearby_close_all("stopped");
         *self.ws_out.borrow_mut() = None;
     }
 

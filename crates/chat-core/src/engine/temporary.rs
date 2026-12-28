@@ -31,6 +31,7 @@ const TABLES: &[&str] = &[
     "outbox",
     "message_marks",
     "scheduled_messages",
+    "nearby_seen",
 ];
 
 impl Inner {
@@ -211,6 +212,7 @@ mod tests {
         "live_locations",
         "chat_sessions",
         "peer_sessions",
+        "nearby_seen",
     ];
 
     fn count(i: &Inner, table: &str) -> i64 {

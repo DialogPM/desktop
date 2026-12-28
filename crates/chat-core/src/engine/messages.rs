@@ -88,6 +88,8 @@ pub struct MessageRow {
     pub visible_for: i64,
     /// Sent without sound.
     pub silent: bool,
+    /// Came or went over a link between the phones (engine/nearby.rs).
+    pub nearby: bool,
 }
 
 impl MessageRow {
@@ -100,7 +102,7 @@ impl MessageRow {
 
 pub const MESSAGE_COLUMNS: &str = "id, conversation_id, sender_account_id, outgoing, kind, body, attachments_json, \
     location_json, reply_to_id, forwarded, status, sent_at, received_at, edited_at, deleted, expires_in, expires_at, system_json, contacts_json, mentions_json, view_once, status_reason, \
-    assistant, wants_human, assistant_meta, session_id, deleted_by, visible_for, silent";
+    assistant, wants_human, assistant_meta, session_id, deleted_by, visible_for, silent, nearby";
 
 pub fn message_from_row(r: &Row) -> rusqlite::Result<MessageRow> {
     let atts: String = r.get(6)?;
@@ -139,6 +141,7 @@ pub fn message_from_row(r: &Row) -> rusqlite::Result<MessageRow> {
         deleted_by: r.get(26)?,
         visible_for: r.get(27)?,
         silent: r.get(28)?,
+        nearby: r.get(29)?,
     })
 }
 
@@ -406,6 +409,7 @@ impl Inner {
             view_once: super::view_once::state_label(row.view_once),
             visible_for: (view_once && row.visible_for > 0).then_some(row.visible_for),
             silent: row.silent,
+            nearby: row.nearby,
             buttons: if row.outgoing || row.deleted { Vec::new() } else { self.bot_buttons(&row.id) },
             assistant: row.assistant.clone(),
             wants_human: row.wants_human,
@@ -425,6 +429,11 @@ impl Inner {
 
     /// Notes that a message just stored was sent without sound (before it is queued to be sent,
     /// or shown).
+    pub(super) fn mark_nearby(&self, id: &str) -> Result<()> {
+        self.db.borrow().conn.execute("UPDATE messages SET nearby = 1 WHERE id = ?1", [id])?;
+        Ok(())
+    }
+
     pub(super) fn mark_silent(&self, id: &str) -> Result<()> {
         self.db.borrow().conn.execute("UPDATE messages SET silent = 1 WHERE id = ?1", [id])?;
         Ok(())

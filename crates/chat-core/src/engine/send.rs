@@ -108,6 +108,8 @@ impl Inner {
                     Err(e) => log::warn!("outbox: {e}"),
                 }
             }
+            // What waits may go to phones nearby meanwhile (their own tasks, engine/nearby.rs).
+            self.nearby_wake();
             let notify = self.outbox_notify.clone();
             tokio::select! {
                 _ = notify.notified() => {}
@@ -145,9 +147,12 @@ impl Inner {
                 }
             };
             self.transfers.advanced.set(false);
+            // The recipient may be next to us and without the server (engine/nearby.rs).
+            self.nearby_offer(id, &job);
             match self.run_job(&job).await {
                 Ok(()) => {
                     self.db.borrow().conn.execute("DELETE FROM outbox WHERE id = ?1", [id])?;
+                    self.nearby_server_failing(false);
                 }
                 Err(e) if e.code == ErrorCode::NoDevices && matches!(job, Job::Message { .. } | Job::Data { .. }) => {
                     // The peer logged out everywhere: keep the message pending (with the reason
@@ -198,6 +203,9 @@ impl Inner {
                     // An upload that got further goes on there: only tries that bring nothing
                     // count (engine/attachment_transfer.rs).
                     let attempts = if self.transfers.advanced.get() { 0 } else { attempts };
+                    if e.is_network() {
+                        self.nearby_server_failing(true);
+                    }
                     log::warn!("job {id} failed (attempt {}): {e}", attempts + 1);
                     let permanent = matches!(
                         e.code,
@@ -327,19 +335,28 @@ impl Inner {
         for &d in devices {
             let Ok(device_id) = DeviceId::new(d as u8) else { continue };
             let address = ProtocolAddress::new(account_id.to_string(), device_id);
-            let usable = match self.signal_store()?.load_session(&address).await? {
-                Some(record) => record
-                    .has_usable_sender_chain(self.session_now(), libsignal_protocol::SessionUsabilityRequirements::all())
-                    .unwrap_or(false),
-                None => false,
-            };
-            if !usable {
+            if !self.usable_session(&address).await? {
                 log::info!("the session with {account_id}.{d} can no longer be used; starting a new one");
                 self.delete_session(account_id, d)?;
                 dropped.push(d);
             }
         }
         Ok(dropped)
+    }
+
+    async fn usable_session(&self, address: &ProtocolAddress) -> Result<bool> {
+        Ok(match self.signal_store()?.load_session(address).await? {
+            Some(record) => record
+                .has_usable_sender_chain(self.session_now(), libsignal_protocol::SessionUsabilityRequirements::all())
+                .unwrap_or(false),
+            None => false,
+        })
+    }
+
+    /// Whether there is a session to encrypt for this device with.
+    pub(super) async fn has_usable_session(&self, account_id: &str, device: u32) -> Result<bool> {
+        let device = DeviceId::new(device as u8).map_err(|_| CoreError::internal("invalid device id"))?;
+        self.usable_session(&ProtocolAddress::new(account_id.to_string(), device)).await
     }
 
     fn session_devices(&self, account_id: &str) -> Result<Vec<u32>> {
@@ -392,43 +409,11 @@ impl Inner {
         let identity = IdentityKey::decode(&unb64(&bundles.identity_key)?)?;
         // Key transparency: a key we have not pinned yet must be the one the public log holds.
         self.kt_require(account_id, &identity.serialize()).await?;
-        let local = s.local_address();
         for d in bundles.devices {
             if account_id == s.account.account_id && d.device_id == s.account.device_id {
                 continue;
             }
-            let device_id =
-                DeviceId::new(d.device_id as u8).map_err(|_| CoreError::internal("invalid device id from server"))?;
-            let prekey = match &d.prekey {
-                Some(p) => Some((PreKeyId::from(p.id), PublicKey::deserialize(&unb64(&p.public_key)?)?)),
-                None => None,
-            };
-            let bundle = PreKeyBundle::new(
-                d.registration_id,
-                device_id,
-                prekey,
-                SignedPreKeyId::from(d.signed_prekey.id),
-                PublicKey::deserialize(&unb64(&d.signed_prekey.public_key)?)?,
-                unb64(&d.signed_prekey.signature)?,
-                KyberPreKeyId::from(d.kyber_prekey.id),
-                kem::PublicKey::deserialize(&unb64(&d.kyber_prekey.public_key)?)?,
-                unb64(&d.kyber_prekey.signature)?,
-                identity,
-            )?;
-            let address = ProtocolAddress::new(account_id.to_string(), device_id);
-            let mut sessions = self.signal_store()?;
-            let mut identities = self.signal_store()?;
-            if let Err(e) = process_prekey_bundle(
-                &address,
-                &local,
-                &mut sessions,
-                &mut identities,
-                &bundle,
-                self.session_now(),
-                &mut rand::rng(),
-            )
-            .await
-            {
+            if let Err(e) = self.start_session(account_id, identity, &d).await? {
                 if matches!(e, libsignal_protocol::SignalProtocolError::UntrustedIdentity(_)) {
                     // A device that does not belong to the account (pinned identity): refuse to
                     // send to the account at all rather than leak messages to it.
@@ -436,13 +421,58 @@ impl Inner {
                     return Err(e.into());
                 }
                 // A bad signature means the server served keys not signed by the account identity.
-                log::error!("rejecting bundle for {address}: {e}");
+                log::error!("rejecting bundle for {account_id}.{}: {e}", d.device_id);
                 continue;
             }
-            self.delete_sender_key_shared(account_id, d.device_id)?;
         }
         self.process_identity_conflicts()?;
         Ok(())
+    }
+
+    /// Starts a session with a device from its pre-key bundle. The inner error: libsignal refuses
+    /// the bundle (a signature not by `identity`, or not the identity pinned for the account).
+    pub(super) async fn start_session(
+        &self,
+        account_id: &str,
+        identity: IdentityKey,
+        d: &DeviceBundleDto,
+    ) -> Result<std::result::Result<(), libsignal_protocol::SignalProtocolError>> {
+        let local = self.session()?.local_address();
+        let device_id =
+            DeviceId::new(d.device_id as u8).map_err(|_| CoreError::internal("invalid device id from server"))?;
+        let prekey = match &d.prekey {
+            Some(p) => Some((PreKeyId::from(p.id), PublicKey::deserialize(&unb64(&p.public_key)?)?)),
+            None => None,
+        };
+        let bundle = PreKeyBundle::new(
+            d.registration_id,
+            device_id,
+            prekey,
+            SignedPreKeyId::from(d.signed_prekey.id),
+            PublicKey::deserialize(&unb64(&d.signed_prekey.public_key)?)?,
+            unb64(&d.signed_prekey.signature)?,
+            KyberPreKeyId::from(d.kyber_prekey.id),
+            kem::PublicKey::deserialize(&unb64(&d.kyber_prekey.public_key)?)?,
+            unb64(&d.kyber_prekey.signature)?,
+            identity,
+        )?;
+        let address = ProtocolAddress::new(account_id.to_string(), device_id);
+        let mut sessions = self.signal_store()?;
+        let mut identities = self.signal_store()?;
+        let started = process_prekey_bundle(
+            &address,
+            &local,
+            &mut sessions,
+            &mut identities,
+            &bundle,
+            self.session_now(),
+            &mut rand::rng(),
+        )
+        .await;
+        if started.is_ok() {
+            self.delete_sender_key_shared(account_id, d.device_id)?;
+        }
+        Ok(started)
     }
 
     fn delete_sender_key_shared(&self, account_id: &str, device_id: u32) -> Result<()> {
@@ -453,7 +483,7 @@ impl Inner {
         Ok(())
     }
 
-    async fn encrypt_for(&self, account_id: &str, devices: &[u32], plaintext: &[u8]) -> Result<Vec<OutgoingMessageDto>> {
+    pub(super) async fn encrypt_for(&self, account_id: &str, devices: &[u32], plaintext: &[u8]) -> Result<Vec<OutgoingMessageDto>> {
         let s = self.session()?;
         let local = s.local_address();
         let mut out = Vec::with_capacity(devices.len());
@@ -811,7 +841,11 @@ impl Inner {
                 return Ok(());
             }
             let status = status.filter(|_| typing).map(super::agent_control::clean_status);
-            self.send_to_account(&peer, &Content::Typing { typing, group_id: None, status }, true).await
+            let content = Content::Typing { typing, group_id: None, status };
+            if self.nearby_ephemeral(&peer, &content).await? {
+                return Ok(());
+            }
+            self.send_to_account(&peer, &content, true).await
         } else {
             Ok(())
         }
@@ -841,7 +875,7 @@ fn is_silent(content: &Content) -> bool {
 
 /// Envelope timestamp: for data messages it equals `sent_at`, so that a recipient that fails to
 /// decrypt can ask for exactly that message again (see `ResendRequest`).
-fn content_timestamp(content: &Content) -> i64 {
+pub(super) fn content_timestamp(content: &Content) -> i64 {
     match content {
         Content::Data(d) => d.sent_at,
         Content::Sync(SyncMessage::Sent { message, .. }) => message.sent_at,

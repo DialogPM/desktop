@@ -542,6 +542,8 @@ pub struct Message {
     pub visible_for: Option<i64>,
     /// Sent without sound: an incoming one is announced without sound or vibration.
     pub silent: bool,
+    /// It came or went straight between the two phones (engine/nearby.rs).
+    pub nearby: bool,
     /// A bot's message: the rows of buttons under it (engine/bots.rs).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub buttons: Vec<Vec<BotButton>>,
