@@ -77,6 +77,7 @@ import type {
   KtOverview,
   HistorySyncEvent,
   LoggedOutEvent,
+  EveryoneMention,
   Mention,
   Message,
   ScheduledMessage,
@@ -480,7 +481,7 @@ export const backend = {
     call<ScheduledMessage>("update_scheduled_message", req),
   sendScheduledNow: (req: { id: string }) => call<Message>("send_scheduled_now", req),
   deleteScheduledMessage: (req: { id: string }) => call<void>("delete_scheduled_message", req),
-  editMessage: (req: { message_id: string; text: string; mentions?: Mention[] }) => call<Message>("edit_message", req),
+  editMessage: (req: { message_id: string; text: string; mentions?: Mention[]; everyone?: EveryoneMention }) => call<Message>("edit_message", req),
   deleteMessage: (req: { message_id: string; for_everyone: boolean }) =>
     call<void>("delete_message", req),
   react: (req: { message_id: string; emoji: string | null }) => call<Message>("react", req),

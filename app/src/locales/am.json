@@ -415,6 +415,7 @@
       "title": "የማሳወቂያ ልዩ ሁኔታዎች",
       "hint": "ይህ ውይይት ድምፅ አልባ ተደርጓል። አሁንም ስለሚከተሉት ማሳወቂያ ሊደርስዎት ይችላል፦",
       "mentions": "ለ@መጥቀሶች አሳውቀኝ",
+      "everyone": "ለ@ሁሉም አሳውቀኝ",
       "replies": "ለመልዕክቶቼ ለሚሰጡ ምላሾች አሳውቅ",
       "calls": "ለጥሪዎች ደውል"
     },
@@ -605,7 +606,9 @@
     "backfillAsk": "ከሌሎች መሣሪያዎቼ ጠይቅ",
     "backfillRequested": "ሌሎች መሣሪያዎችዎ ተጠይቀዋል…",
     "backfillUnavailable": "ከሌሎች መሣሪያዎችዎ አንዳቸውም ይህ ፋይል የላቸውም።",
-    "sentSilent": "ያለ ድምፅ ተልኳል"
+    "sentSilent": "ያለ ድምፅ ተልኳል",
+    "quoteMissing": "ዋናው መልዕክት ከእንግዲህ አይገኝም",
+    "notFound": "መልዕክቱ ሊገኝ አልቻለም"
   },
   "lightbox": {
     "zoomIn": "አቅርብ",
@@ -1584,7 +1587,11 @@
   },
   "mention": {
     "suggestions": "አባል ይጥቀሱ",
-    "unread": "ተጠቅሰዋል"
+    "unread": "ተጠቅሰዋል",
+    "everyone": "ሁሉም",
+    "everyoneHint": "ለሁሉም አባላት ማሳወቂያ ይላካል",
+    "everyoneWait": "ከጥቂት ጊዜ በፊት ሁሉም ተጠቅሰዋል። ከ{{minutes}} ደቂቃ በኋላ እንደገና ይሞክሩ።",
+    "noProfile": "ይህ መገለጫ አይገኝም"
   },
   "format": {
     "bold": "ደማቅ",

@@ -415,6 +415,7 @@
       "title": "Përjashtimet e njoftimeve",
       "hint": "Kjo bisedë është e heshtur. Mund të njoftohesh ende për:",
       "mentions": "Më njofto për @përmendjet",
+      "everyone": "Më njofto për @të gjithë",
       "replies": "Njofto për përgjigjet ndaj mesazheve të mia",
       "calls": "Bie zilja për thirrjet"
     },
@@ -605,7 +606,9 @@
     "backfillAsk": "Kërkoje nga pajisjet e mia të tjera",
     "backfillRequested": "U pyetën pajisjet e tua të tjera…",
     "backfillUnavailable": "Asnjë nga pajisjet e tua të tjera nuk e ka këtë skedar.",
-    "sentSilent": "Dërguar pa zë"
+    "sentSilent": "Dërguar pa zë",
+    "quoteMissing": "Mesazhi origjinal nuk është më i disponueshëm",
+    "notFound": "Mesazhi nuk u gjet"
   },
   "lightbox": {
     "zoomIn": "Zmadho",
@@ -1584,7 +1587,11 @@
   },
   "mention": {
     "suggestions": "Përmend një anëtar",
-    "unread": "U përmende"
+    "unread": "U përmende",
+    "everyone": "të gjithë",
+    "everyoneHint": "Njofton të gjithë anëtarët",
+    "everyoneWait": "Të gjithë u përmendën pak më parë. Provo përsëri pas {{minutes}} min.",
+    "noProfile": "Ky profil nuk është i disponueshëm"
   },
   "format": {
     "bold": "I trashë",

@@ -415,6 +415,7 @@
       "title": "Ausnahmen für Benachrichtigungen",
       "hint": "Dieser Chat ist stummgeschaltet. Du kannst trotzdem benachrichtigt werden bei:",
       "mentions": "Bei @Erwähnungen benachrichtigen",
+      "everyone": "Bei @alle benachrichtigen",
       "replies": "Bei Antworten auf meine Nachrichten benachrichtigen",
       "calls": "Bei Anrufen klingeln"
     },
@@ -605,7 +606,9 @@
     "backfillAsk": "Von meinen anderen Geräten anfordern",
     "backfillRequested": "Deine anderen Geräte wurden gefragt…",
     "backfillUnavailable": "Keines deiner anderen Geräte hat diese Datei.",
-    "sentSilent": "Ohne Ton gesendet"
+    "sentSilent": "Ohne Ton gesendet",
+    "quoteMissing": "Die ursprüngliche Nachricht ist nicht mehr verfügbar",
+    "notFound": "Die Nachricht wurde nicht gefunden"
   },
   "lightbox": {
     "zoomIn": "Vergrößern",
@@ -1584,7 +1587,11 @@
   },
   "mention": {
     "suggestions": "Mitglied erwähnen",
-    "unread": "Du wurdest erwähnt"
+    "unread": "Du wurdest erwähnt",
+    "everyone": "alle",
+    "everyoneHint": "Benachrichtigt alle Mitglieder",
+    "everyoneWait": "Alle wurden vor Kurzem erwähnt. Versuche es in {{minutes}} Min. erneut.",
+    "noProfile": "Dieses Profil ist nicht verfügbar"
   },
   "format": {
     "bold": "Fett",

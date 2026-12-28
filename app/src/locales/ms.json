@@ -412,6 +412,7 @@
       "title": "Pengecualian pemberitahuan",
       "hint": "Sembang ini diredam. Anda masih boleh dimaklumkan untuk:",
       "mentions": "Beritahu saya untuk @sebutan",
+      "everyone": "Beritahu saya untuk @semua",
       "replies": "Beritahu untuk balasan kepada mesej saya",
       "calls": "Berdering untuk panggilan"
     },
@@ -598,7 +599,9 @@
     "backfillAsk": "Minta daripada peranti saya yang lain",
     "backfillRequested": "Peranti anda yang lain telah ditanya…",
     "backfillUnavailable": "Tiada peranti anda yang lain mempunyai fail ini.",
-    "sentSilent": "Dihantar tanpa bunyi"
+    "sentSilent": "Dihantar tanpa bunyi",
+    "quoteMissing": "Mesej asal tidak lagi tersedia",
+    "notFound": "Mesej tidak ditemui"
   },
   "lightbox": {
     "zoomIn": "Zum masuk",
@@ -1569,7 +1572,11 @@
   },
   "mention": {
     "suggestions": "Sebut seorang ahli",
-    "unread": "Anda telah disebut"
+    "unread": "Anda telah disebut",
+    "everyone": "semua",
+    "everyoneHint": "Memberitahu semua ahli",
+    "everyoneWait": "Semua ahli baru sahaja disebut. Cuba lagi dalam {{minutes}} min.",
+    "noProfile": "Profil ini tidak tersedia"
   },
   "format": {
     "bold": "Tebal",

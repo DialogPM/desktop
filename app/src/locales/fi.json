@@ -415,6 +415,7 @@
       "title": "Ilmoitusten poikkeukset",
       "hint": "Tämä keskustelu on mykistetty. Voit silti saada ilmoituksen:",
       "mentions": "Ilmoita minulle @maininnoista",
+      "everyone": "Ilmoita minulle, kun mainitaan @kaikki",
       "replies": "Ilmoita vastauksista viesteihini",
       "calls": "Soita puheluista"
     },
@@ -605,7 +606,9 @@
     "backfillAsk": "Pyydä muilta laitteiltani",
     "backfillRequested": "Muilta laitteiltasi kysyttiin…",
     "backfillUnavailable": "Millään muulla laitteellasi ei ole tätä tiedostoa.",
-    "sentSilent": "Lähetetty ilman ääntä"
+    "sentSilent": "Lähetetty ilman ääntä",
+    "quoteMissing": "Alkuperäinen viesti ei ole enää saatavilla",
+    "notFound": "Viestiä ei löytynyt"
   },
   "lightbox": {
     "zoomIn": "Lähennä",
@@ -1584,7 +1587,11 @@
   },
   "mention": {
     "suggestions": "Mainitse jäsen",
-    "unread": "Sinut mainittiin"
+    "unread": "Sinut mainittiin",
+    "everyone": "kaikki",
+    "everyoneHint": "Ilmoittaa kaikille jäsenille",
+    "everyoneWait": "Kaikki mainittiin hetki sitten. Yritä uudelleen {{minutes}} min kuluttua.",
+    "noProfile": "Tämä profiili ei ole saatavilla"
   },
   "format": {
     "bold": "Lihavointi",

@@ -415,6 +415,7 @@
       "title": "Értesítési kivételek",
       "hint": "Ez a csevegés némítva van. Ezekről továbbra is kaphatsz értesítést:",
       "mentions": "Értesítés @említésekről",
+      "everyone": "Értesítés @mindenki említésekor",
       "replies": "Értesítés a saját üzeneteimre adott válaszokról",
       "calls": "Csengés híváskor"
     },
@@ -605,7 +606,9 @@
     "backfillAsk": "Kérés a többi eszközömtől",
     "backfillRequested": "Megkérdeztük a többi eszközödet…",
     "backfillUnavailable": "Egyik másik eszközödön sincs meg ez a fájl.",
-    "sentSilent": "Hang nélkül elküldve"
+    "sentSilent": "Hang nélkül elküldve",
+    "quoteMissing": "Az eredeti üzenet már nem érhető el",
+    "notFound": "Az üzenet nem található"
   },
   "lightbox": {
     "zoomIn": "Nagyítás",
@@ -1584,7 +1587,11 @@
   },
   "mention": {
     "suggestions": "Tag megemlítése",
-    "unread": "Megemlítettek"
+    "unread": "Megemlítettek",
+    "everyone": "mindenki",
+    "everyoneHint": "Minden tag értesítést kap",
+    "everyoneWait": "Nemrég mindenkit megemlítettek. Próbálja újra {{minutes}} perc múlva.",
+    "noProfile": "Ez a profil nem érhető el"
   },
   "format": {
     "bold": "Félkövér",

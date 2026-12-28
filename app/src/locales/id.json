@@ -412,6 +412,7 @@
       "title": "Pengecualian notifikasi",
       "hint": "Obrolan ini dibisukan. Anda masih bisa diberi notifikasi untuk:",
       "mentions": "Beri tahu saya untuk @sebutan",
+      "everyone": "Beri tahu saya untuk @semua",
       "replies": "Beri notifikasi untuk balasan pesan saya",
       "calls": "Berdering untuk panggilan"
     },
@@ -598,7 +599,9 @@
     "backfillAsk": "Minta dari perangkat saya yang lain",
     "backfillRequested": "Perangkat Anda yang lain sudah ditanya…",
     "backfillUnavailable": "Tidak ada perangkat Anda yang lain yang memiliki file ini.",
-    "sentSilent": "Dikirim tanpa suara"
+    "sentSilent": "Dikirim tanpa suara",
+    "quoteMissing": "Pesan asli tidak lagi tersedia",
+    "notFound": "Pesan tidak ditemukan"
   },
   "lightbox": {
     "zoomIn": "Perbesar",
@@ -1569,7 +1572,11 @@
   },
   "mention": {
     "suggestions": "Sebut anggota",
-    "unread": "Anda disebut"
+    "unread": "Anda disebut",
+    "everyone": "semua",
+    "everyoneHint": "Memberi tahu semua anggota",
+    "everyoneWait": "Semua anggota baru saja disebut. Coba lagi dalam {{minutes}} mnt.",
+    "noProfile": "Profil ini tidak tersedia"
   },
   "format": {
     "bold": "Tebal",

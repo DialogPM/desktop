@@ -415,6 +415,7 @@
       "title": "Mga exception sa notification",
       "hint": "Naka-mute ang chat na ito. Maaari ka pa ring ma-notify para sa:",
       "mentions": "I-notify ako para sa mga @mention",
+      "everyone": "I-notify ako para sa @lahat",
       "replies": "Mag-notify para sa mga reply sa mga mensahe ko",
       "calls": "Tumunog para sa mga tawag"
     },
@@ -605,7 +606,9 @@
     "backfillAsk": "Hilingin sa iba ko pang device",
     "backfillRequested": "Tinanong na ang iba mong device…",
     "backfillUnavailable": "Wala sa iba mong device ang may file na ito.",
-    "sentSilent": "Ipinadala nang walang tunog"
+    "sentSilent": "Ipinadala nang walang tunog",
+    "quoteMissing": "Hindi na available ang orihinal na mensahe",
+    "notFound": "Hindi nahanap ang mensahe"
   },
   "lightbox": {
     "zoomIn": "Mag-zoom in",
@@ -1584,7 +1587,11 @@
   },
   "mention": {
     "suggestions": "Banggitin ang isang miyembro",
-    "unread": "Nabanggit ka"
+    "unread": "Nabanggit ka",
+    "everyone": "lahat",
+    "everyoneHint": "Ino-notify ang lahat ng miyembro",
+    "everyoneWait": "Kababanggit lang sa lahat. Subukan ulit pagkalipas ng {{minutes}} min.",
+    "noProfile": "Hindi available ang profile na ito"
   },
   "format": {
     "bold": "Makapal",

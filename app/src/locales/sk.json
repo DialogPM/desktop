@@ -421,6 +421,7 @@
       "title": "Výnimky upozornení",
       "hint": "Tento chat je stlmený. Upozornenia môžete stále dostávať pre:",
       "mentions": "Upozorniť ma na @zmienky",
+      "everyone": "Upozorniť ma na @všetci",
       "replies": "Upozorniť na odpovede na moje správy",
       "calls": "Zvoniť pri hovoroch"
     },
@@ -619,7 +620,9 @@
     "backfillAsk": "Vyžiadať z mojich ďalších zariadení",
     "backfillRequested": "Vaše ďalšie zariadenia boli požiadané…",
     "backfillUnavailable": "Žiadne z vašich ďalších zariadení tento súbor nemá.",
-    "sentSilent": "Odoslané bez zvuku"
+    "sentSilent": "Odoslané bez zvuku",
+    "quoteMissing": "Pôvodná správa už nie je dostupná",
+    "notFound": "Správa sa nenašla"
   },
   "lightbox": {
     "zoomIn": "Priblížiť",
@@ -1614,7 +1617,11 @@
   },
   "mention": {
     "suggestions": "Označiť člena",
-    "unread": "Boli ste označení"
+    "unread": "Boli ste označení",
+    "everyone": "všetci",
+    "everyoneHint": "Upozorní všetkých členov",
+    "everyoneWait": "Všetci boli označení pred chvíľou. Skúste to znova o {{minutes}} min.",
+    "noProfile": "Tento profil nie je dostupný"
   },
   "format": {
     "bold": "Tučné",

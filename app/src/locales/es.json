@@ -415,6 +415,7 @@
       "title": "Excepciones de notificaciones",
       "hint": "Este chat está silenciado. Aun así, puedes recibir notificaciones de:",
       "mentions": "Avisarme de @menciones",
+      "everyone": "Avisarme de @todos",
       "replies": "Notificar respuestas a mis mensajes",
       "calls": "Sonar en llamadas"
     },
@@ -605,7 +606,9 @@
     "backfillAsk": "Pedir a mis otros dispositivos",
     "backfillRequested": "Se preguntó a tus otros dispositivos…",
     "backfillUnavailable": "Ninguno de tus otros dispositivos tiene este archivo.",
-    "sentSilent": "Enviado sin sonido"
+    "sentSilent": "Enviado sin sonido",
+    "quoteMissing": "El mensaje original ya no está disponible",
+    "notFound": "No se encontró el mensaje"
   },
   "lightbox": {
     "zoomIn": "Acercar",
@@ -1584,7 +1587,11 @@
   },
   "mention": {
     "suggestions": "Mencionar a un miembro",
-    "unread": "Te mencionaron"
+    "unread": "Te mencionaron",
+    "everyone": "todos",
+    "everyoneHint": "Avisa a todos los miembros",
+    "everyoneWait": "Se mencionó a todos hace poco. Inténtalo de nuevo en {{minutes}} min.",
+    "noProfile": "Este perfil no está disponible"
   },
   "format": {
     "bold": "Negrita",

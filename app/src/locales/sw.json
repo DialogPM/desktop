@@ -415,6 +415,7 @@
       "title": "Vighairi vya arifa",
       "hint": "Gumzo hili limenyamazishwa. Bado unaweza kuarifiwa kuhusu:",
       "mentions": "Niarifu kwa @kutajwa",
+      "everyone": "Niarifu kwa @wote",
       "replies": "Arifu kuhusu majibu ya ujumbe wangu",
       "calls": "Lia kwa simu"
     },
@@ -605,7 +606,9 @@
     "backfillAsk": "Omba kutoka kwa vifaa vyangu vingine",
     "backfillRequested": "Vifaa vyako vingine vimeulizwa…",
     "backfillUnavailable": "Hakuna kifaa chako kingine kilicho na faili hii.",
-    "sentSilent": "Imetumwa bila sauti"
+    "sentSilent": "Imetumwa bila sauti",
+    "quoteMissing": "Ujumbe asili haupatikani tena",
+    "notFound": "Ujumbe haukupatikana"
   },
   "lightbox": {
     "zoomIn": "Kuza",
@@ -1584,7 +1587,11 @@
   },
   "mention": {
     "suggestions": "Mtaje mwanachama",
-    "unread": "Ulitajwa"
+    "unread": "Ulitajwa",
+    "everyone": "wote",
+    "everyoneHint": "Huwaarifu wanachama wote",
+    "everyoneWait": "Wote walitajwa muda mfupi uliopita. Jaribu tena baada ya dakika {{minutes}}.",
+    "noProfile": "Wasifu huu haupatikani"
   },
   "format": {
     "bold": "Herufi nzito",

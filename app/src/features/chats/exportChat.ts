@@ -123,8 +123,9 @@ export function buildTranscript(
     const parts: string[] = [];
     if (m.reply_to) {
       const q = m.reply_to;
+      const said = q.deleted ? t("message.deleted") : q.text || kindLabel(q.kind, t, q.note);
       const who = quoteIsOurs(q, byId.get(q.id), () => others.has("You")) ? you : nameOfOther(q.sender_name, you);
-      parts.push(`> ${who}: ${oneLine(q.text || kindLabel(q.kind, t, q.note))}`);
+      parts.push(q.missing ? `> ${t("message.quoteMissing")}` : `> ${who}: ${oneLine(said)}`);
     }
     if (m.forwarded) parts.push(`(${t("message.forwarded")})`);
     // A view-once text: its placeholder, never its text (the core never hands it out here).

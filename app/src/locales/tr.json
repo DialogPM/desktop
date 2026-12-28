@@ -415,6 +415,7 @@
       "title": "Bildirim istisnaları",
       "hint": "Bu sohbet sessize alındı. Yine de şunlar için bildirim alabilirsin:",
       "mentions": "@bahsetmeler için bildir",
+      "everyone": "@herkes için bildir",
       "replies": "Mesajlarıma verilen yanıtlar için bildir",
       "calls": "Aramalarda çal"
     },
@@ -605,7 +606,9 @@
     "backfillAsk": "Diğer cihazlarımdan iste",
     "backfillRequested": "Diğer cihazlarına soruldu…",
     "backfillUnavailable": "Diğer cihazlarının hiçbirinde bu dosya yok.",
-    "sentSilent": "Sessiz gönderildi"
+    "sentSilent": "Sessiz gönderildi",
+    "quoteMissing": "Orijinal mesaj artık mevcut değil",
+    "notFound": "Mesaj bulunamadı"
   },
   "lightbox": {
     "zoomIn": "Yakınlaştır",
@@ -1584,7 +1587,11 @@
   },
   "mention": {
     "suggestions": "Bir üyeden bahset",
-    "unread": "Sizden bahsedildi"
+    "unread": "Sizden bahsedildi",
+    "everyone": "herkes",
+    "everyoneHint": "Tüm üyelere bildirim gönderir",
+    "everyoneWait": "Kısa süre önce herkesten bahsedildi. {{minutes}} dk sonra tekrar deneyin.",
+    "noProfile": "Bu profil kullanılamıyor"
   },
   "format": {
     "bold": "Kalın",

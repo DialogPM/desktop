@@ -264,6 +264,12 @@ export interface Conversation {
   notify_mentions?: boolean;
   /** While muted, replies to our messages still notify. */
   notify_replies?: boolean;
+  /** Groups: while muted, a mention of everyone still notifies (absent with an older core: true). */
+  notify_everyone?: boolean;
+  /** We may mention everyone here (group admins only). Absent with an older core. */
+  can_mention_everyone?: boolean;
+  /** Everyone was mentioned a short time ago: not again before this time (ms). */
+  everyone_wait_until?: number | null;
   /** While muted, calls ring or not; null = as before (direct calls ring, group calls do not). */
   ring_calls?: boolean | null;
   /** Reading without receipts is on (this device only): opening the chat marks nothing read. */
@@ -281,6 +287,8 @@ export interface ScheduledMessage {
   send_at: number;
   text: string | null;
   mentions: Mention[];
+  /** The mention of everyone in `text`, if any. */
+  everyone?: EveryoneMention | null;
   reply_to: string | null;
   attachments: { kind: string; file_name: string; mime: string; size: number }[];
   has_location: boolean;
@@ -433,6 +441,11 @@ export interface QuotedMessage {
   group_id?: string | null;
   /** That group's name, only while we are a member and have the message there. */
   group_name?: string | null;
+  /** The quoted message was deleted for everyone: its author stays, its text is gone. */
+  deleted?: boolean;
+  /** The quoted message is not on this device (it expired, was deleted here, or never came):
+   *  neither its author nor its text is known. */
+  missing?: boolean;
 }
 
 export type SystemEventType =
@@ -515,6 +528,10 @@ export interface Message {
   mentions: Mention[];
   /** We are mentioned. */
   mentions_me: boolean;
+  /** Where `text` mentions everyone in the group (written by an admin). */
+  everyone?: EveryoneMention | null;
+  /** That mention notifies like one of us; false when everyone was mentioned a short time before. */
+  everyone_alert?: boolean;
   /** An incoming reply to one of our messages (absent with an older core). */
   replies_to_me?: boolean;
   /** Pinned in its chat (this device only) until this time (ms). */
@@ -1274,6 +1291,8 @@ export interface SendMessageRequest {
   text?: string;
   /** @mentions inside `text`. */
   mentions?: Mention[];
+  /** A mention of everyone inside `text`: group admins only, and not too often. */
+  everyone?: EveryoneMention;
   reply_to?: string;
   attachments?: OutgoingAttachment[];
   location?: Location;
@@ -1299,6 +1318,7 @@ export interface ConversationSettingsPatch {
   /** Exceptions while muted (crates/chat-core/src/engine/chat_alerts.rs). */
   notify_mentions?: boolean;
   notify_replies?: boolean;
+  notify_everyone?: boolean;
   /** null = back to the default. */
   ring_calls?: boolean | null;
 }
@@ -1539,6 +1559,12 @@ export type ErrorCode =
 /** An @mention: `text.slice(start, start + length)` names `account_id`. */
 export interface Mention {
   account_id: string;
+  start: number;
+  length: number;
+}
+
+/** The "@everyone" of a message, in the sender's language: `text.slice(start, start + length)`. */
+export interface EveryoneMention {
   start: number;
   length: number;
 }

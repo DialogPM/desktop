@@ -421,6 +421,7 @@
       "title": "Výjimky oznámení",
       "hint": "Tento chat je ztlumený. Oznámení můžete přesto dostávat:",
       "mentions": "Upozornit mě na @zmínky",
+      "everyone": "Upozornit mě na @všichni",
       "replies": "Upozornit na odpovědi na mé zprávy",
       "calls": "Zvonit při hovorech"
     },
@@ -619,7 +620,9 @@
     "backfillAsk": "Vyžádat z mých dalších zařízení",
     "backfillRequested": "Vaše další zařízení byla požádána…",
     "backfillUnavailable": "Žádné z vašich dalších zařízení tento soubor nemá.",
-    "sentSilent": "Odesláno bez zvuku"
+    "sentSilent": "Odesláno bez zvuku",
+    "quoteMissing": "Původní zpráva už není dostupná",
+    "notFound": "Zprávu se nepodařilo najít"
   },
   "lightbox": {
     "zoomIn": "Přiblížit",
@@ -1614,7 +1617,11 @@
   },
   "mention": {
     "suggestions": "Zmínit člena",
-    "unread": "Byli jste zmíněni"
+    "unread": "Byli jste zmíněni",
+    "everyone": "všichni",
+    "everyoneHint": "Upozorní všechny členy",
+    "everyoneWait": "Všichni byli zmíněni před chvílí. Zkuste to znovu za {{minutes}} min.",
+    "noProfile": "Tento profil není dostupný"
   },
   "format": {
     "bold": "Tučné",

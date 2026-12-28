@@ -415,6 +415,7 @@
       "title": "Exceptions de notifications",
       "hint": "Cette discussion est en sourdine. Vous pouvez quand même être notifié pour :",
       "mentions": "Me notifier pour les @mentions",
+      "everyone": "Me notifier pour @tous",
       "replies": "Notifier pour les réponses à mes messages",
       "calls": "Faire sonner pour les appels"
     },
@@ -605,7 +606,9 @@
     "backfillAsk": "Demander à mes autres appareils",
     "backfillRequested": "Demande envoyée à vos autres appareils…",
     "backfillUnavailable": "Aucun de vos autres appareils n'a ce fichier.",
-    "sentSilent": "Envoyé sans son"
+    "sentSilent": "Envoyé sans son",
+    "quoteMissing": "Le message d’origine n’est plus disponible",
+    "notFound": "Le message est introuvable"
   },
   "lightbox": {
     "zoomIn": "Zoom avant",
@@ -1584,7 +1587,11 @@
   },
   "mention": {
     "suggestions": "Mentionner un membre",
-    "unread": "Vous avez été mentionné"
+    "unread": "Vous avez été mentionné",
+    "everyone": "tous",
+    "everyoneHint": "Notifie tous les membres",
+    "everyoneWait": "Tout le monde a été mentionné il y a peu. Réessayez dans {{minutes}} min.",
+    "noProfile": "Ce profil n’est pas disponible"
   },
   "format": {
     "bold": "Gras",

@@ -412,6 +412,7 @@
       "title": "通知例外",
       "hint": "此聊天已靜音。以下情況你仍會收到通知：",
       "mentions": "有人 @提及我時通知我",
+      "everyone": "有人 @所有人時通知我",
       "replies": "有人回覆我的訊息時通知",
       "calls": "來電時響鈴"
     },
@@ -598,7 +599,9 @@
     "backfillAsk": "向我的其他裝置要求",
     "backfillRequested": "已詢問你的其他裝置…",
     "backfillUnavailable": "你的其他裝置都沒有這個檔案。",
-    "sentSilent": "已靜音傳送"
+    "sentSilent": "已靜音傳送",
+    "quoteMissing": "原始訊息已無法查看",
+    "notFound": "找不到該訊息"
   },
   "lightbox": {
     "zoomIn": "放大",
@@ -1569,7 +1572,11 @@
   },
   "mention": {
     "suggestions": "提及成員",
-    "unread": "有人提及你"
+    "unread": "有人提及你",
+    "everyone": "所有人",
+    "everyoneHint": "通知所有成員",
+    "everyoneWait": "不久前已提及所有人。請在 {{minutes}} 分鐘後再試。",
+    "noProfile": "此個人檔案無法查看"
   },
   "format": {
     "bold": "粗體",

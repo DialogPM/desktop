@@ -418,6 +418,7 @@
       "title": "Iznimke za obavijesti",
       "hint": "Ovaj je razgovor utišan. I dalje možete dobivati obavijesti za:",
       "mentions": "Obavijesti me za @spominjanja",
+      "everyone": "Obavijesti me za @svi",
       "replies": "Obavijesti za odgovore na moje poruke",
       "calls": "Zvoni za pozive"
     },
@@ -612,7 +613,9 @@
     "backfillAsk": "Zatraži od mojih drugih uređaja",
     "backfillRequested": "Vaši drugi uređaji su upitani…",
     "backfillUnavailable": "Nijedan od vaših drugih uređaja nema ovu datoteku.",
-    "sentSilent": "Poslano bez zvuka"
+    "sentSilent": "Poslano bez zvuka",
+    "quoteMissing": "Izvorna poruka više nije dostupna",
+    "notFound": "Poruka nije pronađena"
   },
   "lightbox": {
     "zoomIn": "Povećaj",
@@ -1599,7 +1602,11 @@
   },
   "mention": {
     "suggestions": "Spomenite člana",
-    "unread": "Spomenuti ste"
+    "unread": "Spomenuti ste",
+    "everyone": "svi",
+    "everyoneHint": "Obavještava sve članove",
+    "everyoneWait": "Svi su spomenuti nedavno. Pokušajte ponovno za {{minutes}} min.",
+    "noProfile": "Ovaj profil nije dostupan"
   },
   "format": {
     "bold": "Podebljano",

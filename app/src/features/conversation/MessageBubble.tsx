@@ -6,8 +6,9 @@ import { startCall } from "../../store/calls";
 import { openPreJoin } from "../calls/PreJoin";
 import { ContactCards } from "./ContactCards";
 import { Popover } from "@mantine/core";
+import { notifications } from "@mantine/notifications";
 import { IconBan, IconBellOff, IconStarFilled } from "@tabler/icons-react";
-import { lazy, memo, Suspense, useMemo, useState } from "react";
+import { createContext, lazy, memo, Suspense, useContext, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { QUICK_REACTIONS } from "../../components/emojiData";
 import { CheckBox } from "../../components/Field";
@@ -20,6 +21,7 @@ import { hueFor } from "../../lib/appearance";
 import { api } from "../../lib/api";
 import { formatTime, isEmojiOnly, mapsUrl } from "../../lib/format";
 import { parseBlocks, parseRich, plainText, type Seg } from "../../lib/richText";
+import { EVERYONE, shownMentions } from "../../lib/mentions";
 import { MarkdownBlocks } from "./Markdown";
 import { useLocale, useLongPress } from "../../lib/hooks";
 import { kindLabel, nameOfOther, quoteIsOurs, systemText } from "../../lib/messageText";
@@ -28,6 +30,7 @@ import type { Mention, Message, QuotedMessage, Reaction } from "../../lib/types"
 import { attempt, react, toggleSelect } from "../../store/actions";
 import { upsertMessage, useApp } from "../../store/app";
 import { BackfillNote, ExpiredMedia, FileCard, ImageGrid, VideoAttachment } from "./Attachments";
+import { openMentionProfile } from "./mentionProfile";
 import { jumpTo, messageActions, openReactionPicker } from "./messageActions";
 import { isExpiredAttachment, isImage, isVideo } from "./uiStore";
 import { VideoNote } from "./VideoNote";
@@ -45,6 +48,40 @@ const LocationMap = lazy(() => import("./maps"));
 // ---------------------------------------------------------------------------
 // pieces
 // ---------------------------------------------------------------------------
+
+/** The group of the message a text belongs to, for opening the profile of a mentioned member. */
+const MentionChat = createContext<string | null>(null);
+
+/** An @mention: it opens that person's profile, from what this device knows. */
+function MentionText({ text, accountId, me }: { text: string; accountId: string; me?: string }) {
+  const chat = useContext(MentionChat);
+  if (accountId === EVERYONE || !chat)
+    return (
+      <span className="mention" data-me={accountId === EVERYONE || accountId === me}>
+        {text}
+      </span>
+    );
+  const open = (e: React.SyntheticEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    openMentionProfile(chat, accountId);
+  };
+  // Not a <button>: a long name must wrap with the text around it.
+  return (
+    <span
+      className="mention mention-link"
+      data-me={accountId === me}
+      role="link"
+      tabIndex={0}
+      onClick={open}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") open(e);
+      }}
+    >
+      {text}
+    </span>
+  );
+}
 
 function Segs({ segs, me }: { segs: Seg[]; me?: string }) {
   return (
@@ -73,9 +110,7 @@ function Segs({ segs, me }: { segs: Seg[]; me?: string }) {
             );
           case "mention":
             return (
-              <span key={i} className="mention" data-me={g.accountId === me}>
-                {g.text}
-              </span>
+              <MentionText key={i} text={g.text} accountId={g.accountId} me={me} />
             );
           case "code":
             return (
@@ -150,9 +185,10 @@ function Spoiler({ children }: { children: React.ReactNode }) {
 }
 
 /** Message text with formatting, Markdown, @mentions and links. */
-function RichText({ text, mentions }: { text: string; mentions?: Mention[] }) {
+function RichText({ m }: { m: Message }) {
   const me = useApp((s) => s.details?.account.account_id);
-  const blocks = useMemo(() => parseBlocks(text, mentions ?? []), [text, mentions]);
+  const { text, mentions, everyone } = m;
+  const blocks = useMemo(() => parseBlocks(text ?? "", shownMentions({ mentions, everyone })), [text, mentions, everyone]);
   // A plain message stays inline text, exactly as before Markdown.
   if (blocks.length === 1 && blocks[0].t === "para") return <Segs segs={blocks[0].segs} me={me} />;
   return <MarkdownBlocks blocks={blocks} inline={(segs) => <Segs segs={segs} me={me} />} />;
@@ -168,6 +204,12 @@ export function InlineRichText({ text, mentions }: { text: string; mentions?: Me
   return <Segs segs={segs} me={me} />;
 }
 
+/** A click on a quote: goes to the original, or says that it is gone. */
+function openQuoted(q: QuotedMessage) {
+  if (q.missing) notifications.show({ message: i18n.t("message.quoteMissing") });
+  else jumpTo(q.id);
+}
+
 /** Quoted message inside a bubble, or above the composer (`mine`: whose message it is, when known). */
 export function QuoteBlock({ q, mine, onClick }: { q: QuotedMessage; mine?: boolean; onClick?: () => void }) {
   const { t } = useTranslation();
@@ -175,7 +217,8 @@ export function QuoteBlock({ q, mine, onClick }: { q: QuotedMessage; mine?: bool
     (s) => mine ?? quoteIsOurs(q, s.messages[q.id], () => [...Object.values(s.contacts), ...Object.values(s.groups).flatMap((g) => g.members.filter((x) => !x.is_me))].some((c) => c.display_name === "You")),
   );
   // Without formatting markers, and never the text of a spoiler.
-  const text = (q.text ? plainText(q.text) : "") || kindLabel(q.kind, t, q.note) || "";
+  const gone = q.missing ? t("message.quoteMissing") : q.deleted ? t("message.deleted") : null;
+  const text = gone ?? ((q.text ? plainText(q.text) : "") || kindLabel(q.kind, t, q.note) || "");
   return (
     <div
       className="reply-block"
@@ -198,7 +241,9 @@ export function QuoteBlock({ q, mine, onClick }: { q: QuotedMessage; mine?: bool
         )}
         {/* No author: a private quote of a message that is not on this device. */}
         {(you || q.sender_name) && <div className="reply-who">{you ? t("common.you") : nameOfOther(q.sender_name, t("common.you"))}</div>}
-        <div className="reply-text">{text}</div>
+        <div className="reply-text" data-gone={gone ? true : undefined}>
+          {text}
+        </div>
       </div>
       {q.thumbnail && <img className="reply-thumb" src={q.thumbnail} alt="" />}
     </div>
@@ -549,7 +594,7 @@ export const MessageRow = memo(function MessageRow({ id, first, group, selecting
     // View-once media: a placeholder, never the media itself (ViewOnceBubble.tsx).
     body = (
       <>
-        {m.reply_to && <QuoteBlock q={m.reply_to} onClick={selecting || m.reply_to.group_id ? undefined : () => jumpTo(m.reply_to!.id)} />}
+        {m.reply_to && <QuoteBlock q={m.reply_to} onClick={selecting || m.reply_to.group_id ? undefined : () => openQuoted(m.reply_to!)} />}
         <ViewOnceBody m={m} selecting={selecting} />
         <div className="bpad">
           <Meta m={m} />
@@ -561,7 +606,7 @@ export const MessageRow = memo(function MessageRow({ id, first, group, selecting
       <>
         {m.reply_to && (
           <div className={media ? "bpad" : undefined}>
-            <QuoteBlock q={m.reply_to} onClick={selecting || m.reply_to.group_id ? undefined : () => jumpTo(m.reply_to!.id)} />
+            <QuoteBlock q={m.reply_to} onClick={selecting || m.reply_to.group_id ? undefined : () => openQuoted(m.reply_to!)} />
           </div>
         )}
         {images.length > 0 && <ImageGrid message={m} attachments={images} locale={i18n.language} />}
@@ -592,7 +637,9 @@ export const MessageRow = memo(function MessageRow({ id, first, group, selecting
           <PollCard message={m} disabled={selecting} canVote={canVote} />
         ) : m.text && (
           <div className={`bubble-text bpad${emojiOnly ? " bubble-text-emoji" : ""}`}>
-            <RichText text={m.text} mentions={m.mentions} />
+            <MentionChat.Provider value={selecting ? null : m.conversation_id}>
+              <RichText m={m} />
+            </MentionChat.Provider>
           </div>
         )}
         {overlayMeta ? (

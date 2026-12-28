@@ -415,6 +415,7 @@
       "title": "Undantag för aviseringar",
       "hint": "Den här chatten är avstängd. Du kan fortfarande aviseras om:",
       "mentions": "Avisera mig för @omnämnanden",
+      "everyone": "Avisera mig för @alla",
       "replies": "Avisera om svar på mina meddelanden",
       "calls": "Ring vid samtal"
     },
@@ -605,7 +606,9 @@
     "backfillAsk": "Begär från mina andra enheter",
     "backfillRequested": "Dina andra enheter har tillfrågats…",
     "backfillUnavailable": "Ingen av dina andra enheter har den här filen.",
-    "sentSilent": "Skickat utan ljud"
+    "sentSilent": "Skickat utan ljud",
+    "quoteMissing": "Det ursprungliga meddelandet är inte längre tillgängligt",
+    "notFound": "Meddelandet hittades inte"
   },
   "lightbox": {
     "zoomIn": "Zooma in",
@@ -1584,7 +1587,11 @@
   },
   "mention": {
     "suggestions": "Nämn en medlem",
-    "unread": "Du blev nämnd"
+    "unread": "Du blev nämnd",
+    "everyone": "alla",
+    "everyoneHint": "Aviserar alla medlemmar",
+    "everyoneWait": "Alla nämndes för en kort stund sedan. Försök igen om {{minutes}} min.",
+    "noProfile": "Den här profilen är inte tillgänglig"
   },
   "format": {
     "bold": "Fet",

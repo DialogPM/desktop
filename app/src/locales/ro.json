@@ -418,6 +418,7 @@
       "title": "Excepții de la notificări",
       "hint": "Această conversație este fără notificări. Poți fi notificat totuși pentru:",
       "mentions": "Notifică-mă pentru @mențiuni",
+      "everyone": "Notifică-mă pentru @toți",
       "replies": "Notifică pentru răspunsuri la mesajele mele",
       "calls": "Sună la apeluri"
     },
@@ -612,7 +613,9 @@
     "backfillAsk": "Cere de la celelalte dispozitive",
     "backfillRequested": "Am întrebat celelalte dispozitive…",
     "backfillUnavailable": "Niciunul dintre celelalte dispozitive nu are acest fișier.",
-    "sentSilent": "Trimis fără sunet"
+    "sentSilent": "Trimis fără sunet",
+    "quoteMissing": "Mesajul original nu mai este disponibil",
+    "notFound": "Mesajul nu a fost găsit"
   },
   "lightbox": {
     "zoomIn": "Mărește",
@@ -1599,7 +1602,11 @@
   },
   "mention": {
     "suggestions": "Menționează un membru",
-    "unread": "Ai fost menționat"
+    "unread": "Ai fost menționat",
+    "everyone": "toți",
+    "everyoneHint": "Notifică toți membrii",
+    "everyoneWait": "Toți au fost menționați de curând. Încearcă din nou peste {{minutes}} min.",
+    "noProfile": "Acest profil nu este disponibil"
   },
   "format": {
     "bold": "Îngroșat",

@@ -2455,6 +2455,7 @@ export const mockBackend: Backend = {
       system: null,
       mentions: req.mentions ?? [],
       mentions_me: false,
+      everyone: req.everyone ?? null,
       pinned_until: null,
       starred: false,
       ...(req.wants_human ? { wants_human: true } : {}),
@@ -2470,6 +2471,11 @@ export const mockBackend: Backend = {
         a.local_path = null;
         a.thumbnail = null;
       }
+    }
+    if (req.everyone) {
+      if (!c.can_mention_everyone) fail("forbidden", "only group admins can mention everyone");
+      if ((c.everyone_wait_until ?? 0) > now) fail("rate_limited", "everyone in this group was mentioned a short time ago");
+      c.everyone_wait_until = now + 10 * 60_000;
     }
     c.draft = null;
     const toBot = c.peer_account_id ? mockBots.get(c.peer_account_id) : undefined;
@@ -2504,6 +2510,7 @@ export const mockBackend: Backend = {
     history.push({ text: m.text ?? "", at: m.edited_at ?? m.sent_at });
     m.text = req.text;
     m.mentions = req.mentions ?? [];
+    m.everyone = req.everyone ?? null;
     m.edited_at = Date.now();
     emitMessage(m);
     refreshConversation(conv(m.conversation_id));

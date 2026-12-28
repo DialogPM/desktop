@@ -77,7 +77,7 @@ export function isProfileForever(until: number): boolean {
   return until >= FOREVER_FROM;
 }
 
-type ConvLike = Pick<Conversation, "kind" | "peer_account_id" | "group_id" | "muted_until" | "notify_mentions" | "notify_replies" | "ring_calls">;
+type ConvLike = Pick<Conversation, "kind" | "peer_account_id" | "group_id" | "muted_until" | "notify_mentions" | "notify_replies" | "notify_everyone" | "ring_calls">;
 
 /** Whether a profile lets a chat through (its messages and calls notify). */
 export function profileAllows(p: NotificationProfile, conv: Pick<Conversation, "kind" | "peer_account_id" | "group_id"> | null | undefined): boolean {
@@ -88,21 +88,23 @@ export function profileAllows(p: NotificationProfile, conv: Pick<Conversation, "
 /**
  * Whether a new incoming message notifies (sound and notification): not during do not disturb;
  * in a muted chat only for its exceptions (@mentions, on unless turned off; replies to our
- * messages, off unless turned on); while a profile is on only from the chats it allows, or
- * when it lets @mentions through.
+ * messages, off unless turned on; mentions of everyone, on unless turned off); while a profile
+ * is on only from the chats it allows, or when it lets @mentions through. A mention of everyone
+ * counts as a mention of us, unless this chat turned it off.
  */
 export function messageNotifies(
   conv: ConvLike | null | undefined,
-  m: Pick<Message, "mentions_me" | "replies_to_me">,
+  m: Pick<Message, "mentions_me" | "replies_to_me" | "everyone_alert">,
   ctx: { dnd: boolean; profile: NotificationProfile | null },
   now = Date.now(),
 ): boolean {
   if (ctx.dnd) return false;
+  const everyone = !!m.everyone_alert && conv?.notify_everyone !== false;
   if (conv && isMuted(conv, now)) {
-    const exception = (conv.notify_mentions !== false && m.mentions_me) || (!!conv.notify_replies && !!m.replies_to_me);
+    const exception = everyone || (conv.notify_mentions !== false && m.mentions_me) || (!!conv.notify_replies && !!m.replies_to_me);
     if (!exception) return false;
   }
-  if (ctx.profile) return profileAllows(ctx.profile, conv) || (ctx.profile.mentions && m.mentions_me);
+  if (ctx.profile) return profileAllows(ctx.profile, conv) || (ctx.profile.mentions && (m.mentions_me || everyone));
   return true;
 }
 

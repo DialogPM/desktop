@@ -415,6 +415,7 @@
       "title": "Exceções de notificações",
       "hint": "Esta conversa está silenciada. Você ainda pode ser notificado sobre:",
       "mentions": "Notificar-me sobre @menções",
+      "everyone": "Notificar-me sobre @todos",
       "replies": "Notificar sobre respostas às minhas mensagens",
       "calls": "Tocar em chamadas"
     },
@@ -605,7 +606,9 @@
     "backfillAsk": "Pedir aos meus outros dispositivos",
     "backfillRequested": "Pedido enviado aos outros dispositivos…",
     "backfillUnavailable": "Nenhum dos seus outros dispositivos tem este ficheiro.",
-    "sentSilent": "Enviada sem som"
+    "sentSilent": "Enviada sem som",
+    "quoteMissing": "A mensagem original não está mais disponível",
+    "notFound": "A mensagem não foi encontrada"
   },
   "lightbox": {
     "zoomIn": "Aumentar zoom",
@@ -1584,7 +1587,11 @@
   },
   "mention": {
     "suggestions": "Mencionar um membro",
-    "unread": "Você foi mencionado"
+    "unread": "Você foi mencionado",
+    "everyone": "todos",
+    "everyoneHint": "Notifica todos os membros",
+    "everyoneWait": "Todos foram mencionados há pouco. Tente novamente em {{minutes}} min.",
+    "noProfile": "Este perfil não está disponível"
   },
   "format": {
     "bold": "Negrito",

@@ -415,6 +415,7 @@
       "title": "Uitzonderingen voor meldingen",
       "hint": "Deze chat is gedempt. Je kunt toch meldingen krijgen voor:",
       "mentions": "Meld me bij @vermeldingen",
+      "everyone": "Meld me bij @iedereen",
       "replies": "Melden bij antwoorden op mijn berichten",
       "calls": "Laten overgaan bij gesprekken"
     },
@@ -605,7 +606,9 @@
     "backfillAsk": "Opvragen bij mijn andere apparaten",
     "backfillRequested": "Je andere apparaten zijn gevraagd…",
     "backfillUnavailable": "Geen van je andere apparaten heeft dit bestand.",
-    "sentSilent": "Verzonden zonder geluid"
+    "sentSilent": "Verzonden zonder geluid",
+    "quoteMissing": "Het oorspronkelijke bericht is niet meer beschikbaar",
+    "notFound": "Het bericht is niet gevonden"
   },
   "lightbox": {
     "zoomIn": "Inzoomen",
@@ -1584,7 +1587,11 @@
   },
   "mention": {
     "suggestions": "Een lid vermelden",
-    "unread": "Je bent vermeld"
+    "unread": "Je bent vermeld",
+    "everyone": "iedereen",
+    "everyoneHint": "Stuurt alle leden een melding",
+    "everyoneWait": "Iedereen is kort geleden vermeld. Probeer het over {{minutes}} min. opnieuw.",
+    "noProfile": "Dit profiel is niet beschikbaar"
   },
   "format": {
     "bold": "Vet",

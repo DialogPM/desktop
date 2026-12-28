@@ -289,6 +289,19 @@ describe("chat export", () => {
     );
   });
 
+  it("says when the original of a reply is gone", () => {
+    const q = { id: "x", sender_name: "Bogdan", kind: "text" as const, text: null, thumbnail: null };
+    const r = buildTranscript(
+      conv(),
+      [msg({ text: "a", reply_to: { ...q, deleted: true } }), msg({ text: "b", reply_to: { ...q, sender_name: "", missing: true } })],
+      t,
+      { withMedia: false, now: NOW },
+    );
+    expect(r.text).toContain("> Bogdan: This message was deleted");
+    expect(r.text).toContain("> The original message is no longer available");
+    expect(r.text).not.toContain("> :");
+  });
+
   it("writes a poll with the votes each option had", () => {
     const poll = {
       question: "Where do we eat?",

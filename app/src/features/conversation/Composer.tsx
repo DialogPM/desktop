@@ -1,5 +1,7 @@
 import { offerFiles, TRANSFERS_AVAILABLE } from "../../store/transfers";
 import { Popover, Tooltip } from "@mantine/core";
+import { notifications } from "@mantine/notifications";
+import type { TFunction } from "i18next";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { EmojiPicker } from "../../components/EmojiPicker";
@@ -8,10 +10,22 @@ import { Icon } from "../../components/Icon";
 import { AdaptiveMenu, ContextMenu } from "../../components/Menus";
 import { api } from "../../lib/api";
 import { useIsMobile, useLocale } from "../../lib/hooks";
-import { collectMentions, filterCandidates, mentionQuery, picksFromMentions, wrapSelection, type MentionPick } from "../../lib/mentions";
+import {
+  collectMentions,
+  EVERYONE,
+  filterCandidates,
+  matchesEveryone,
+  MAX_SUGGESTIONS,
+  mentionQuery,
+  picksFromMentions,
+  shownMentions,
+  splitMentions,
+  wrapSelection,
+  type MentionPick,
+} from "../../lib/mentions";
 import { disappearingLabel, isVideoNote, kindLabel } from "../../lib/messageText";
 import { pickedFromFile, pickFiles, type PickedFile } from "../../lib/platform";
-import type { Conversation, Mention, OutgoingAttachment } from "../../lib/types";
+import type { Conversation, OutgoingAttachment } from "../../lib/types";
 import { scheduleMessage, sendMessage, sendText } from "../../store/actions";
 import { SendLaterDialog } from "./Scheduled";
 import { getApp, setComposing, useApp } from "../../store/app";
@@ -21,7 +35,7 @@ import { LocationPicker } from "./LocationPicker";
 import { CreatePollDialog } from "../polls/CreatePollDialog";
 import { ViewOnceTextDialog } from "./ViewOnceTextDialog";
 import { ViewOnceIcon } from "./ViewOnceViewer";
-import { IconBellOff, IconCameraSelfie, IconChartBar } from "@tabler/icons-react";
+import { IconBellOff, IconCameraSelfie, IconChartBar, IconUsers } from "@tabler/icons-react";
 import { imageAttachment, isImageFile, isVideoFile, rejectTooBig, releasePicked } from "./outgoingMedia";
 import { ShareContactsDialog } from "./ShareContactsDialog";
 import { QuoteBlock } from "./MessageBubble";
@@ -86,7 +100,7 @@ export function Composer({ conv }: { conv: Conversation }) {
       setBeforeEdit(text);
       setBeforeEditPicks(picks);
       setText(editing.text ?? "");
-      setPicks(picksFromMentions(editing.text ?? "", editing.mentions ?? []));
+      setPicks(picksFromMentions(editing.text ?? "", shownMentions(editing)));
     } else {
       setText(beforeEdit);
       setPicks(beforeEditPicks);
@@ -204,20 +218,24 @@ export function Composer({ conv }: { conv: Conversation }) {
     const imgs = editing ? NO_IMAGES : images;
     if (!value && !imgs.length) return;
     if (imgs.length && rejectTooBig(imgs, t, locale)) return;
-    stopTyping();
-    window.clearTimeout(draftTimer.current);
     // Mentions are computed on the untrimmed text, then shifted by the trimmed prefix.
     const lead = text.length - text.trimStart().length;
-    const mentions = collectMentions(text, picks)
-      .map((m) => ({ ...m, start: m.start - lead }))
-      .filter((m) => m.start >= 0 && m.start + m.length <= value.length);
+    const found = splitMentions(
+      collectMentions(text, picks)
+        .map((m) => ({ ...m, start: m.start - lead }))
+        .filter((m) => m.start >= 0 && m.start + m.length <= value.length),
+    );
+    // Too soon after the last mention of everyone: the text stays, to be sent later or changed.
+    if (found.everyone && !editing && everyoneTooSoon(conv, t)) return;
+    stopTyping();
+    window.clearTimeout(draftTimer.current);
     setText("");
     setPicks([]);
     if (editing) setBeforeEdit("");
     if (imgs.length) {
       useComposerImages.getState().clear(conv.id);
-      void sendImages(imgs, value, mentions, silent);
-    } else void sendText(conv.id, value, mentions, silent);
+      void sendImages(imgs, value, found, silent);
+    } else void sendText(conv.id, value, found.mentions, silent, found.everyone);
     if (!editing)
       void api
         .setDraft({ conversation_id: conv.id, draft: null })
@@ -235,15 +253,17 @@ export function Composer({ conv }: { conv: Conversation }) {
     stopTyping();
     window.clearTimeout(draftTimer.current);
     const lead = text.length - text.trimStart().length;
-    const mentions = collectMentions(text, picks)
-      .map((m) => ({ ...m, start: m.start - lead }))
-      .filter((m) => m.start >= 0 && m.start + m.length <= value.length);
+    const found = splitMentions(
+      collectMentions(text, picks)
+        .map((m) => ({ ...m, start: m.start - lead }))
+        .filter((m) => m.start >= 0 && m.start + m.length <= value.length),
+    );
     const attachments: OutgoingAttachment[] = [];
     for (const f of imgs) attachments.push(await imageAttachment(f));
     const s = await scheduleMessage({
       conversation_id: conv.id,
       text: value || undefined,
-      ...(value && mentions.length ? { mentions } : {}),
+      ...(value ? found : {}),
       ...(attachments.length ? { attachments } : {}),
       ...(silent ? { silent } : {}),
       send_at: sendAt,
@@ -282,7 +302,7 @@ export function Composer({ conv }: { conv: Conversation }) {
       };
 
   // One message with all the images, the text as caption (like SendMediaModal).
-  const sendImages = async (files: PickedFile[], caption: string, mentions: Mention[], silent: boolean) => {
+  const sendImages = async (files: PickedFile[], caption: string, found: ReturnType<typeof splitMentions>, silent: boolean) => {
     let sent = false;
     try {
       const attachments: OutgoingAttachment[] = [];
@@ -290,7 +310,7 @@ export function Composer({ conv }: { conv: Conversation }) {
       sent = !!(await sendMessage({
         conversation_id: conv.id,
         text: caption || undefined,
-        ...(caption && mentions.length ? { mentions } : {}),
+        ...(caption ? found : {}),
         attachments,
         ...(silent ? { silent } : {}),
       }));
@@ -342,6 +362,7 @@ export function Composer({ conv }: { conv: Conversation }) {
     const q = mention.query;
     const el = inputRef.current;
     if (!q || !el) return;
+    if (c.accountId === EVERYONE && everyoneTooSoon(conv, t)) return;
     const caret = el.selectionStart ?? text.length;
     const insert = `@${c.name} `;
     const next = text.slice(0, q.start) + insert + text.slice(caret);
@@ -520,14 +541,27 @@ export function Composer({ conv }: { conv: Conversation }) {
                       type="button"
                       role="option"
                       aria-selected={i === mention.active}
+                      aria-disabled={(c.accountId === EVERYONE && !!mention.wait) || undefined}
                       className="mention-option"
                       data-active={i === mention.active}
                       onMouseDown={(e) => e.preventDefault()}
                       onMouseEnter={() => mention.setActive(i)}
                       onClick={() => pickMention(c)}
                     >
-                      <UserAvatar name={c.name} path={c.avatar} seed={c.accountId} size={28} />
-                      <span className="truncate">{c.name}</span>
+                      {c.accountId === EVERYONE ? (
+                        <>
+                          <span className="mention-everyone-icon">
+                            <IconUsers size={16} />
+                          </span>
+                          <span style={{ flex: "none" }}>@{c.name}</span>
+                          <span className="mention-option-hint">{mention.wait ?? t("mention.everyoneHint")}</span>
+                        </>
+                      ) : (
+                        <>
+                          <UserAvatar name={c.name} path={c.avatar} seed={c.accountId} size={28} />
+                          <span className="truncate">{c.name}</span>
+                        </>
+                      )}
                     </button>
                   ))}
                 </div>
@@ -721,6 +755,19 @@ interface Candidate extends MentionPick {
   avatar: string | null;
 }
 
+/** "Try again in 7 min", while everyone in the group was mentioned a short time ago. */
+function everyoneWait(conv: Conversation, t: TFunction): string | null {
+  const left = (conv.everyone_wait_until ?? 0) - Date.now();
+  return left > 0 ? t("mention.everyoneWait", { minutes: Math.ceil(left / 60_000) }) : null;
+}
+
+/** Tells the user when everyone was mentioned too short a time ago to do it again. */
+function everyoneTooSoon(conv: Conversation, t: TFunction): boolean {
+  const wait = everyoneWait(conv, t);
+  if (wait) notifications.show({ message: wait });
+  return !!wait;
+}
+
 /** The @mention suggestion popup state (groups only). */
 function useMentionSuggestions(conv: Conversation, inputRef: React.RefObject<HTMLTextAreaElement | null>) {
   const { t } = useTranslation();
@@ -752,12 +799,19 @@ function useMentionSuggestions(conv: Conversation, inputRef: React.RefObject<HTM
     return [...out.values()].filter((c) => c.name.trim()).sort((a, b) => a.name.localeCompare(b.name));
   }, [group, contacts, conv.id, t]);
 
-  const items = query && query.start !== dismissed ? filterCandidates(candidates, query.query) : [];
+  const open = query && query.start !== dismissed ? query.query : null;
+  const items = open === null ? [] : filterCandidates(candidates, open);
+  // Group admins may mention everyone. Last in the list, so that Enter never picks it by accident.
+  const word = t("mention.everyone");
+  if (open !== null && conv.can_mention_everyone && matchesEveryone(word, open)) {
+    items.splice(MAX_SUGGESTIONS - 1);
+    items.push({ accountId: EVERYONE, name: word, avatar: null });
+  }
 
   const refresh = () => {
     const el = inputRef.current;
     if (el && !el.value) setDismissed(null);
-    if (!el || !candidates.length) return setQuery(null);
+    if (!el || (!candidates.length && !conv.can_mention_everyone)) return setQuery(null);
     const caret = el.selectionStart ?? 0;
     const q = el.selectionStart === el.selectionEnd ? mentionQuery(el.value, caret) : null;
     setQuery((old) => {
@@ -769,6 +823,7 @@ function useMentionSuggestions(conv: Conversation, inputRef: React.RefObject<HTM
   return {
     query,
     items,
+    wait: everyoneWait(conv, t),
     active: Math.min(active, Math.max(0, items.length - 1)),
     setActive,
     move: (d: number) => setActive((a) => (a + d + items.length) % items.length),

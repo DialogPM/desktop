@@ -38,6 +38,20 @@ describe("message notifications", () => {
     expect(messageNotifies(conv({ muted_until: 1 }), plain, off, 2), "mute over").toBe(true);
   });
 
+  it("a mention of everyone counts as a mention of us, unless turned off", () => {
+    const everyone = { mentions_me: false, replies_to_me: false, everyone_alert: true };
+    const muted = group({ muted_until: -1 });
+    expect(messageNotifies(muted, everyone, off)).toBe(true);
+    expect(messageNotifies({ ...muted, notify_everyone: false }, everyone, off)).toBe(false);
+    expect(messageNotifies({ ...muted, notify_everyone: false }, mention, off), "our own mention stays").toBe(true);
+    expect(messageNotifies({ ...muted, notify_mentions: false }, everyone, off), "its own switch").toBe(true);
+    expect(messageNotifies(muted, { ...everyone, everyone_alert: false }, off), "too soon after the last one").toBe(false);
+    expect(messageNotifies(group(), everyone, { dnd: true, profile: null })).toBe(false);
+    expect(messageNotifies(group(), everyone, { dnd: false, profile: profile() })).toBe(true);
+    expect(messageNotifies(group(), everyone, { dnd: false, profile: profile({ mentions: false }) })).toBe(false);
+    expect(messageNotifies(group({ notify_everyone: false }), everyone, { dnd: false, profile: profile() })).toBe(false);
+  });
+
   it("a profile lets only its chats through", () => {
     const ctx = { dnd: false, profile: profile() };
     expect(messageNotifies(conv(), plain, ctx)).toBe(true);

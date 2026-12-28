@@ -1,7 +1,7 @@
 // @mention helpers for the composer: finding the "@query" being typed, and turning the
 // members picked from the suggestions into ranges (UTF-16, "@" included) when sending.
 
-import type { Mention } from "./types";
+import type { Contact, EveryoneMention, GroupInfo, GroupMember, Mention, Message } from "./types";
 
 export interface MentionPick {
   accountId: string;
@@ -10,9 +10,12 @@ export interface MentionPick {
 
 export const MAX_SUGGESTIONS = 8;
 
+/** Stands for "everyone in the group" where an account id is expected; it is never sent. */
+export const EVERYONE = "everyone";
+
 /** The "@query" right before the caret, if the user is typing one. */
 export function mentionQuery(text: string, caret: number): { start: number; query: string } | null {
-  const m = /(^|\s)@([\p{L}\p{N}_.\- ]{0,30})$/u.exec(text.slice(0, caret));
+  const m = /(^|\s)@([\p{L}\p{M}\p{N}_.\- ]{0,30})$/u.exec(text.slice(0, caret));
   if (!m) return null;
   const query = m[2];
   // A space is allowed only inside a name being typed ("@Ana M"), never twice or at the start.
@@ -25,6 +28,12 @@ const fold = (s: string) =>
     .normalize("NFD")
     .replace(/\p{M}/gu, "")
     .toLowerCase();
+
+/** Whether "@query" may be the start of "@everyone", in our language or in English. */
+export function matchesEveryone(word: string, query: string): boolean {
+  const q = fold(query.trim());
+  return [word, "everyone", "all"].some((w) => fold(w).startsWith(q));
+}
 
 /** Candidates whose name (or any word of it) starts with the query. */
 export function filterCandidates<T extends { name: string }>(list: T[], query: string): T[] {
@@ -63,6 +72,32 @@ export function collectMentions(text: string, picks: MentionPick[]): Mention[] {
     }
   }
   return out.sort((a, b) => a.start - b.start);
+}
+
+/**
+ * What a message carries for the ranges of `collectMentions`: the mentions of members, and the
+ * mention of everyone (the first one: a message has at most one).
+ */
+export function splitMentions(ranges: Mention[]): { mentions: Mention[]; everyone?: EveryoneMention } {
+  const mentions = ranges.filter((m) => m.account_id !== EVERYONE);
+  const all = ranges.find((m) => m.account_id === EVERYONE);
+  return all ? { mentions, everyone: { start: all.start, length: all.length } } : { mentions };
+}
+
+/** Every range to highlight in a message's text: its mentions, and the mention of everyone. */
+export function shownMentions(m: Pick<Message, "mentions" | "everyone">): Mention[] {
+  const mentions = m.mentions ?? [];
+  return m.everyone ? [...mentions, { account_id: EVERYONE, ...m.everyone }] : mentions;
+}
+
+/** What we know of a mentioned account, or null when it is neither a member nor a contact. */
+export function knownPerson(group: GroupInfo | undefined, contacts: Record<string, Contact>, accountId: string): { member?: GroupMember; contact?: Contact; firstNames: boolean } | null {
+  const member = group?.members.find((m) => m.account_id === accountId);
+  const firstNames = group?.settings.member_names === "first_name";
+  const contact = contacts[accountId];
+  // First-name groups: someone who is not a member is not told apart as one of our contacts.
+  if (!member && (!contact || firstNames)) return null;
+  return { member, contact, firstNames };
 }
 
 /** The picks behind existing mentions (editing a message keeps its mentions). */

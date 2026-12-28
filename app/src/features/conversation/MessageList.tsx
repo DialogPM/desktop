@@ -1,10 +1,12 @@
 // Virtualized, bottom-anchored message list with upward infinite scroll.
 
 import { Center, Loader } from "@mantine/core";
+import { notifications } from "@mantine/notifications";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Virtuoso, type VirtuosoHandle } from "react-virtuoso";
 import { Icon } from "../../components/Icon";
+import i18n from "../../i18n";
 import { dayKey, formatDaySeparator } from "../../lib/format";
 import { useLocale } from "../../lib/hooks";
 import type { Message } from "../../lib/types";
@@ -154,6 +156,7 @@ export function MessageList({ conversationId, group }: { conversationId: string;
     if (!highlightId) return;
     let cancelled = false;
     const run = async () => {
+      let found = false;
       for (let i = 0; i < 25 && !cancelled; i++) {
         const s = getApp();
         const list = s.convMessages[conversationId];
@@ -162,6 +165,7 @@ export function MessageList({ conversationId, group }: { conversationId: string;
           continue;
         }
         if (list.ids.includes(highlightId)) {
+          found = true;
           // Give React a moment to render the rows of the page that was just loaded.
           await new Promise((r) => setTimeout(r, 60));
           const idx = rowsRef.current.findIndex((r) => r.key === highlightId);
@@ -174,6 +178,8 @@ export function MessageList({ conversationId, group }: { conversationId: string;
         const n = await loadOlder(conversationId);
         if (n === 0 && !getApp().convMessages[conversationId]?.hasMore) break;
       }
+      if (cancelled) return;
+      if (!found) notifications.show({ message: i18n.t("message.notFound") });
       setApp({ highlightId: null });
     };
     void run();

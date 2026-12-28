@@ -421,6 +421,7 @@
       "title": "Wyjątki od powiadomień",
       "hint": "Ten czat jest wyciszony. Nadal możesz otrzymywać powiadomienia o:",
       "mentions": "Powiadamiaj mnie o @wzmiankach",
+      "everyone": "Powiadamiaj mnie o @wszyscy",
       "replies": "Powiadamiaj o odpowiedziach na moje wiadomości",
       "calls": "Dzwoń przy połączeniach"
     },
@@ -619,7 +620,9 @@
     "backfillAsk": "Poproś moje inne urządzenia",
     "backfillRequested": "Zapytano Twoje inne urządzenia…",
     "backfillUnavailable": "Żadne z Twoich innych urządzeń nie ma tego pliku.",
-    "sentSilent": "Wysłano bez dźwięku"
+    "sentSilent": "Wysłano bez dźwięku",
+    "quoteMissing": "Oryginalna wiadomość nie jest już dostępna",
+    "notFound": "Nie znaleziono wiadomości"
   },
   "lightbox": {
     "zoomIn": "Powiększ",
@@ -1614,7 +1617,11 @@
   },
   "mention": {
     "suggestions": "Wspomnij członka",
-    "unread": "Wspomniano cię"
+    "unread": "Wspomniano cię",
+    "everyone": "wszyscy",
+    "everyoneHint": "Powiadamia wszystkich członków",
+    "everyoneWait": "Niedawno wspomniano wszystkich. Spróbuj ponownie za {{minutes}} min.",
+    "noProfile": "Ten profil jest niedostępny"
   },
   "format": {
     "bold": "Pogrubienie",

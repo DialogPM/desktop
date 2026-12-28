@@ -412,6 +412,7 @@
       "title": "Ngoại lệ thông báo",
       "hint": "Cuộc trò chuyện này đã tắt thông báo. Bạn vẫn có thể được thông báo khi:",
       "mentions": "Thông báo cho tôi khi được @nhắc đến",
+      "everyone": "Thông báo cho tôi khi có @mọi người",
       "replies": "Thông báo khi có người trả lời tin nhắn của tôi",
       "calls": "Đổ chuông khi có cuộc gọi"
     },
@@ -598,7 +599,9 @@
     "backfillAsk": "Yêu cầu từ các thiết bị khác của tôi",
     "backfillRequested": "Đã hỏi các thiết bị khác của bạn…",
     "backfillUnavailable": "Không thiết bị nào khác của bạn có tệp này.",
-    "sentSilent": "Đã gửi không kèm âm thanh"
+    "sentSilent": "Đã gửi không kèm âm thanh",
+    "quoteMissing": "Tin nhắn gốc không còn nữa",
+    "notFound": "Không tìm thấy tin nhắn"
   },
   "lightbox": {
     "zoomIn": "Phóng to",
@@ -1569,7 +1572,11 @@
   },
   "mention": {
     "suggestions": "Nhắc đến một thành viên",
-    "unread": "Bạn được nhắc đến"
+    "unread": "Bạn được nhắc đến",
+    "everyone": "mọi người",
+    "everyoneHint": "Thông báo cho tất cả thành viên",
+    "everyoneWait": "Mọi người vừa được nhắc đến cách đây không lâu. Hãy thử lại sau {{minutes}} phút.",
+    "noProfile": "Hồ sơ này không khả dụng"
   },
   "format": {
     "bold": "Đậm",

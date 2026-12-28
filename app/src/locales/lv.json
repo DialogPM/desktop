@@ -418,6 +418,7 @@
       "title": "Paziņojumu izņēmumi",
       "hint": "Šī tērzēšana ir izslēgta. Jūs tomēr varat saņemt paziņojumus par:",
       "mentions": "Paziņot par @pieminējumiem",
+      "everyone": "Paziņot par @visi",
       "replies": "Paziņot par atbildēm uz manām ziņām",
       "calls": "Zvanīt par zvaniem"
     },
@@ -612,7 +613,9 @@
     "backfillAsk": "Pieprasīt no manām citām ierīcēm",
     "backfillRequested": "Tavām citām ierīcēm pajautāts…",
     "backfillUnavailable": "Nevienā no tavām citām ierīcēm šī faila nav.",
-    "sentSilent": "Nosūtīts bez skaņas"
+    "sentSilent": "Nosūtīts bez skaņas",
+    "quoteMissing": "Sākotnējā ziņa vairs nav pieejama",
+    "notFound": "Ziņa netika atrasta"
   },
   "lightbox": {
     "zoomIn": "Tuvināt",
@@ -1599,7 +1602,11 @@
   },
   "mention": {
     "suggestions": "Pieminēt dalībnieku",
-    "unread": "Jūs tikāt pieminēts"
+    "unread": "Jūs tikāt pieminēts",
+    "everyone": "visi",
+    "everyoneHint": "Paziņo visiem dalībniekiem",
+    "everyoneWait": "Visi tika pieminēti pirms neilga laika. Mēģiniet vēlreiz pēc {{minutes}} min.",
+    "noProfile": "Šis profils nav pieejams"
   },
   "format": {
     "bold": "Treknraksts",

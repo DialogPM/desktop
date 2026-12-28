@@ -8,6 +8,7 @@ import { formatDateTime } from "../../lib/format";
 import { useLocale } from "../../lib/hooks";
 import { MediaImg } from "../../components/MediaImg";
 import { resolveMediaSrc } from "../../lib/media";
+import { shownMentions } from "../../lib/mentions";
 import type { PickedFile } from "../../lib/platform";
 import { getApp, useApp } from "../../store/app";
 import { saveAttachment } from "./attachmentActions";
@@ -187,7 +188,7 @@ function LightboxInner() {
         </div>
         {caption && (
           <div className="lightbox-caption">
-            <InlineRichText text={caption} mentions={message.mentions} />
+            <InlineRichText text={caption} mentions={shownMentions(message)} />
           </div>
         )}
       </div>

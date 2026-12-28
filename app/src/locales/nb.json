@@ -415,6 +415,7 @@
       "title": "Unntak for varsler",
       "hint": "Denne chatten er dempet. Du kan fortsatt bli varslet om:",
       "mentions": "Varsle meg om @omtaler",
+      "everyone": "Varsle meg om @alle",
       "replies": "Varsle om svar på meldingene mine",
       "calls": "Ring ved anrop"
     },
@@ -605,7 +606,9 @@
     "backfillAsk": "Be om den fra mine andre enheter",
     "backfillRequested": "De andre enhetene dine er spurt…",
     "backfillUnavailable": "Ingen av de andre enhetene dine har denne filen.",
-    "sentSilent": "Sendt uten lyd"
+    "sentSilent": "Sendt uten lyd",
+    "quoteMissing": "Den opprinnelige meldingen er ikke lenger tilgjengelig",
+    "notFound": "Fant ikke meldingen"
   },
   "lightbox": {
     "zoomIn": "Zoom inn",
@@ -1584,7 +1587,11 @@
   },
   "mention": {
     "suggestions": "Nevn et medlem",
-    "unread": "Du ble nevnt"
+    "unread": "Du ble nevnt",
+    "everyone": "alle",
+    "everyoneHint": "Varsler alle medlemmer",
+    "everyoneWait": "Alle ble nevnt for kort tid siden. Prøv igjen om {{minutes}} min.",
+    "noProfile": "Denne profilen er ikke tilgjengelig"
   },
   "format": {
     "bold": "Fet",

@@ -21,7 +21,7 @@ import { loadNotices } from "./notices";
 import { loadCallLog } from "./callLog";
 import { ensureNotificationPermission } from "../lib/platform";
 import { viewKey } from "../features/sessions/sessionLogic";
-import type { ConversationSettingsPatch, LoggedOutEvent, Mention, Message } from "../lib/types";
+import type { ConversationSettingsPatch, EveryoneMention, LoggedOutEvent, Mention, Message } from "../lib/types";
 import {
   addMessagePage,
   getApp,
@@ -299,17 +299,17 @@ export async function loadOlder(conversationId: string): Promise<number> {
   }
 }
 
-export async function sendText(conversationId: string, text: string, mentions: Mention[] = [], silent = false) {
+export async function sendText(conversationId: string, text: string, mentions: Mention[] = [], silent = false, everyone?: EveryoneMention) {
   const comp = getApp().composing[conversationId];
   if (comp?.editing) {
-    const edited = await attempt(() => api.editMessage({ message_id: comp.editing!.id, text, mentions }));
+    const edited = await attempt(() => api.editMessage({ message_id: comp.editing!.id, text, mentions, ...(everyone ? { everyone } : {}) }));
     if (edited) upsertMessage(edited);
     setComposing(conversationId, { editing: null });
     return;
   }
   const replyTo = comp?.replyTo?.id;
   setComposing(conversationId, { replyTo: null });
-  const m = await attempt(() => api.sendMessage({ conversation_id: conversationId, text, reply_to: replyTo, mentions, ...(silent ? { silent } : {}) }));
+  const m = await attempt(() => api.sendMessage({ conversation_id: conversationId, text, reply_to: replyTo, mentions, ...(everyone ? { everyone } : {}), ...(silent ? { silent } : {}) }));
   if (m) upsertMessage(m);
 }
 

@@ -415,6 +415,7 @@
       "title": "Notification exceptions",
       "hint": "This chat is muted. You can still be notified for:",
       "mentions": "Notify me for @mentions",
+      "everyone": "Notify me for @everyone",
       "replies": "Notify for replies to my messages",
       "calls": "Ring for calls"
     },
@@ -605,7 +606,9 @@
     "backfillAsk": "Request from my other devices",
     "backfillRequested": "Asked your other devices…",
     "backfillUnavailable": "None of your other devices has this file.",
-    "sentSilent": "Sent without sound"
+    "sentSilent": "Sent without sound",
+    "quoteMissing": "The original message is no longer available",
+    "notFound": "The message could not be found"
   },
   "lightbox": {
     "zoomIn": "Zoom in",
@@ -1584,7 +1587,11 @@
   },
   "mention": {
     "suggestions": "Mention a member",
-    "unread": "You were mentioned"
+    "unread": "You were mentioned",
+    "everyone": "everyone",
+    "everyoneHint": "Notify all members",
+    "everyoneWait": "Everyone was mentioned a short time ago. Try again in {{minutes}} min.",
+    "noProfile": "This profile is not available"
   },
   "format": {
     "bold": "Bold",

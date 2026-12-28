@@ -415,6 +415,7 @@
       "title": "Undtagelser for notifikationer",
       "hint": "Denne chat er slået fra. Du kan stadig få notifikationer om:",
       "mentions": "Giv mig notifikation om @omtaler",
+      "everyone": "Giv mig notifikation om @alle",
       "replies": "Giv notifikation om svar på mine beskeder",
       "calls": "Ring ved opkald"
     },
@@ -605,7 +606,9 @@
     "backfillAsk": "Bed mine andre enheder om den",
     "backfillRequested": "Dine andre enheder er blevet spurgt…",
     "backfillUnavailable": "Ingen af dine andre enheder har denne fil.",
-    "sentSilent": "Sendt uden lyd"
+    "sentSilent": "Sendt uden lyd",
+    "quoteMissing": "Den oprindelige besked er ikke længere tilgængelig",
+    "notFound": "Beskeden blev ikke fundet"
   },
   "lightbox": {
     "zoomIn": "Zoom ind",
@@ -1584,7 +1587,11 @@
   },
   "mention": {
     "suggestions": "Nævn et medlem",
-    "unread": "Du blev nævnt"
+    "unread": "Du blev nævnt",
+    "everyone": "alle",
+    "everyoneHint": "Giver alle medlemmer besked",
+    "everyoneWait": "Alle blev nævnt for kort tid siden. Prøv igen om {{minutes}} min.",
+    "noProfile": "Denne profil er ikke tilgængelig"
   },
   "format": {
     "bold": "Fed",

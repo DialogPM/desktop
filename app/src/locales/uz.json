@@ -415,6 +415,7 @@
       "title": "Bildirishnoma istisnolari",
       "hint": "Bu chat ovozsiz qilingan. Quyidagilar uchun baribir bildirishnoma olishingiz mumkin:",
       "mentions": "@eslatmalar uchun menga bildirishnoma yuborish",
+      "everyone": "@hamma uchun menga bildirishnoma yuborish",
       "replies": "Xabarlarimga javoblar uchun bildirishnoma yuborish",
       "calls": "Qoʻngʻiroqlarda jiringlash"
     },
@@ -605,7 +606,9 @@
     "backfillAsk": "Boshqa qurilmalarimdan so‘rash",
     "backfillRequested": "Boshqa qurilmalaringizdan so‘raldi…",
     "backfillUnavailable": "Boshqa qurilmalaringizning hech birida bu fayl yo‘q.",
-    "sentSilent": "Ovozsiz yuborilgan"
+    "sentSilent": "Ovozsiz yuborilgan",
+    "quoteMissing": "Asl xabar endi mavjud emas",
+    "notFound": "Xabar topilmadi"
   },
   "lightbox": {
     "zoomIn": "Kattalashtirish",
@@ -1584,7 +1587,11 @@
   },
   "mention": {
     "suggestions": "Aʼzoni eslatish",
-    "unread": "Sizni eslatishdi"
+    "unread": "Sizni eslatishdi",
+    "everyone": "hamma",
+    "everyoneHint": "Barcha aʼzolarga bildirishnoma yuboradi",
+    "everyoneWait": "Yaqinda hamma eslatilgan. {{minutes}} daqiqadan keyin qayta urinib koʻring.",
+    "noProfile": "Bu profil mavjud emas"
   },
   "format": {
     "bold": "Qalin",

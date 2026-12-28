@@ -533,7 +533,25 @@ export function buildDb(): MockDb {
   push(cAurora, { from: giulia, at: now - 7 * HOUR, text: "New icons 🎨", attachments: [image(1000, 1000)] });
   push(cAurora, { from: "me", at: now - 6 * HOUR, text: "Love them. Shipping on Thursday?", status: "delivered" });
   push(cAurora, { from: andrei, at: now - 55 * MIN, text: "Thursday works for backend 👍" });
+  // Mentions (a member, someone who is not here any more, everyone) and replies whose original
+  // was deleted for everyone, or is not on this device.
+  const range = (text: string, word: string) => ({ start: text.indexOf(word), length: word.length });
+  const ask = "@Giulia Bianchi can you check the icons with @Old Member?";
+  const asked = push(cAurora, { from: david, at: now - 50 * MIN, text: ask });
+  asked.mentions = [
+    { account_id: giulia.account_id, ...range(ask, "@Giulia Bianchi") },
+    { account_id: "acc-gone", ...range(ask, "@Old Member") },
+  ];
+  const all = push(cAurora, { from: david, at: now - 48 * MIN, text: "@everyone the build is frozen until Thursday" });
+  all.everyone = range(all.text!, "@everyone");
+  all.everyone_alert = true;
+  const removed = push(cAurora, { from: sarah, at: now - 46 * MIN, text: "x", deleted: true });
+  const toRemoved = push(cAurora, { from: giulia, at: now - 45 * MIN, text: "Agreed", reply: removed });
+  toRemoved.reply_to!.deleted = true;
+  const toMissing = push(cAurora, { from: andrei, at: now - 44 * MIN, text: "I will take that one", reply: removed });
+  toMissing.reply_to = { id: "msg-gone", sender_name: "", kind: "text", text: null, thumbnail: null, missing: true };
   cAurora.unread_count = 1;
+  cAurora.can_mention_everyone = true;
 
   // --- Sarah: failed message ---------------------------------------------------
   // Someone we found through an alias of theirs.
