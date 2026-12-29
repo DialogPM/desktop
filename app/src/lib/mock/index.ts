@@ -46,6 +46,7 @@ import { discriminatorValid } from "../username";
 import { mergeMediaSettings } from "../mediaSettingsRules";
 import { createAssistantMock } from "./assistant";
 import { createSessionsMock } from "./sessions";
+import { createStoriesMock } from "./stories";
 
 const SESSION_KEY = "chatapp.mock.session";
 
@@ -1142,7 +1143,19 @@ const mockBackup: import("../types").LocalBackupSettings = {
 
 const localUi = new Map<string, string>();
 
+const storiesMock = createStoriesMock({
+  contacts: () => [...data().contacts.values()],
+  send: async (accountId, text) => {
+    const c = await mockBackend.openDirectConversation({ account_id: accountId });
+    return mockBackend.sendMessage({ conversation_id: c.id, text });
+  },
+  emit,
+  fail,
+  latency,
+});
+
 export const mockBackend: Backend = {
+  ...storiesMock,
   ...assistantMock.api,
   ...sessionsMock.api,
   async getState() {
@@ -1693,6 +1706,14 @@ export const mockBackend: Backend = {
   async dismissDeviceAlerts() {
     await latency();
     emit("device_alerts", []);
+  },
+  async phoneMoved() {
+    await latency();
+    return false;
+  },
+  async dismissPhoneMoved() {
+    await latency();
+    emit("phone_moved", false);
   },
   async loginWaitApproval() {
     await latency();

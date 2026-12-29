@@ -77,6 +77,12 @@ impl Picked {
                     }
                 }
             }
+            // The photo of a story (engine/stories.rs); a text story has none.
+            "story_post" => {
+                if let Some(photo) = req.get_mut("photo") {
+                    open(photo, "path", false)?;
+                }
+            }
             // "" removes the avatar.
             "set_profile" | "create_group" | "update_group" => open(req, "avatar_path", true)?,
             "import_contacts" => open(req, "path", false)?,
@@ -202,6 +208,23 @@ mod tests {
             let mut req = json!({ "path": file });
             picked.resolve_request(command, &mut req).unwrap();
             assert_eq!(req["path"], "/tmp/x.dlgbackup");
+        }
+    }
+
+    /// The photo of a story comes from the file dialog; its bytes, or no photo, need none.
+    #[test]
+    fn a_story_photo_is_only_a_picked_file() {
+        let picked = Picked::default();
+        let mut raw = json!({ "kind": "photo", "photo": { "path": "/Users/someone/.ssh/id_rsa" } });
+        assert!(picked.resolve_request("story_post", &mut raw).is_err());
+        let file = picked.register(OPEN, PathBuf::from("/tmp/photo.jpg"));
+        let mut req = json!({ "kind": "photo", "photo": { "path": file } });
+        picked.resolve_request("story_post", &mut req).unwrap();
+        assert_eq!(req["photo"]["path"], "/tmp/photo.jpg");
+        for mut ok in [json!({ "kind": "photo", "photo": { "data_base64": "AAAA" } }), json!({ "kind": "text", "text": "hi" }), json!({ "kind": "text", "photo": null })] {
+            let before = ok.clone();
+            picked.resolve_request("story_post", &mut ok).unwrap();
+            assert_eq!(ok, before);
         }
     }
 

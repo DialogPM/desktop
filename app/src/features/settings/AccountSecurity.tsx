@@ -1,6 +1,7 @@
 // Account security prompts shown over the whole app: a banner when a new device joined the
-// account (until dismissed), and approval of new password logins (when the account requires
-// it). Both are driven by core events (device_alerts, login_requests).
+// account or its phone number went to another one (until dismissed), and approval of new password
+// logins (when the account requires it). Driven by core events (device_alerts, phone_moved,
+// login_requests).
 
 import { Modal } from "@mantine/core";
 import { useEffect, useRef, useState } from "react";
@@ -68,6 +69,29 @@ export function NewDeviceBanner() {
         {t("security.review")}
       </button>
       <button type="button" className="chip-btn" onClick={() => void attempt(() => api.dismissDeviceAlerts())}>
+        {t("security.dismiss")}
+      </button>
+    </div>
+  );
+}
+
+/** Another account confirmed our phone number. */
+export function PhoneMovedBanner() {
+  const { t } = useTranslation();
+  const [moved, setMoved] = useState(false);
+  useEffect(() => {
+    void api.phoneMoved().then(setMoved, () => {});
+  }, []);
+  useCoreEvent<boolean>((h) => onEvent("phone_moved", h), setMoved);
+
+  if (!moved) return null;
+  return (
+    <div className="banner banner-security" role="alert">
+      <Icon name="alert" size={16} />
+      <span>
+        {t("security.phoneMovedTitle")}. {t("security.phoneMovedBody")}
+      </span>
+      <button type="button" className="chip-btn" onClick={() => void attempt(() => api.dismissPhoneMoved())}>
         {t("security.dismiss")}
       </button>
     </div>

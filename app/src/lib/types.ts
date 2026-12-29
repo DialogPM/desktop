@@ -583,6 +583,111 @@ export interface Message {
    * position, null once it ended without the sender leaving the last one. Absent otherwise.
    */
   live_location?: LiveLocationView | null;
+  /** The story this message answers (features/stories). Absent for everything else. */
+  story?: QuotedStory | null;
+}
+
+/** A post that friends see for 24 hours, or everybody for longer: a photo or a text, each with an
+ *  optional link. The optional fields are missing in an older core. */
+export interface Story {
+  id: string;
+  author_id: string;
+  is_me: boolean;
+  kind: "photo" | "text";
+  /** The text of a text story, or the caption of a photo. */
+  text: string;
+  /** "#rrggbb", text stories only. */
+  background: string | null;
+  link: string | null;
+  photo: StoryPhoto | null;
+  created_at: number;
+  expires_at: number;
+  /** Always true on our own. */
+  seen: boolean;
+  liked: boolean;
+  /** Our own only: whether it went out. */
+  state: "sending" | "sent" | "failed" | null;
+  /** Our own only. Of a public one the server's count. */
+  views: number;
+  likes: number;
+  /** Every user of the server sees it, not only the author's contacts. */
+  public?: boolean;
+  /** Not ours, nor a public one. */
+  can_like?: boolean;
+}
+
+export interface StoryPhoto {
+  width: number;
+  height: number;
+  size: number;
+  thumbnail: string | null;
+  /** null until downloaded. */
+  local_path: string | null;
+  download_state: "pending" | "downloading" | "done" | "failed";
+}
+
+export interface StoryAuthor {
+  account_id: string;
+  name: string;
+  avatar_path: string | null;
+  /** Badge label of an official account (checked by the core). */
+  official?: string | null;
+  /** Has a public story now. */
+  public?: boolean;
+  has_new: boolean;
+  /** Oldest first. */
+  stories: Story[];
+}
+
+export interface StoryFeed {
+  /** false: the server has them off, and nothing about them is shown. */
+  supported: boolean;
+  /** We may post stories that every user of the server sees. */
+  can_post_public?: boolean;
+  /** How long such a story may last (seconds, shortest first). */
+  public_durations?: number[];
+  mine: Story[];
+  /** People with a public story first, then those with something new, then the latest. */
+  authors: StoryAuthor[];
+}
+
+export interface StoryPostRequest {
+  kind: "photo" | "text";
+  text?: string;
+  background?: string;
+  link?: string;
+  photo?: { path?: string; data_base64?: string };
+  /** Missing: our contacts, for a day. */
+  audience?: "contacts" | "everyone";
+  /** With "everyone" only: one of StoryFeed.public_durations. */
+  duration_seconds?: number;
+}
+
+export interface StoryViewer {
+  account_id: string;
+  name: string;
+  avatar_path: string | null;
+  viewed_at: number | null;
+  liked: boolean;
+}
+
+export interface StoryViewers {
+  views: number;
+  likes: number;
+  /** false: our read receipts are off, so nobody tells us that they saw it. */
+  receipts: boolean;
+  /** A public story: only the number is known, `viewers` is empty. */
+  count_only?: boolean;
+  viewers: StoryViewer[];
+}
+
+export interface QuotedStory {
+  story_id: string;
+  kind: "photo" | "text";
+  text: string;
+  checked: boolean;
+  /** Still on this device. */
+  available: boolean;
 }
 
 export interface LiveLocationView {
@@ -1786,3 +1891,17 @@ export interface AssistantConvState {
 /** Why an account is reported (POST /v1/report). */
 export const REPORT_REASONS = ["spam", "abuse", "harassment", "illegal", "other"] as const;
 export type ReportReason = (typeof REPORT_REASONS)[number];
+
+/** Why an account is deleted (DELETE /v1/account), in the order shown. */
+export const DELETION_REASONS = [
+  "not_using",
+  "contacts_not_here",
+  "missing_feature",
+  "problems",
+  "too_complicated",
+  "privacy",
+  "second_account",
+  "notifications",
+  "other",
+] as const;
+export type DeletionReason = (typeof DELETION_REASONS)[number];

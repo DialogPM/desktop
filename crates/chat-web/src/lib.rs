@@ -157,6 +157,7 @@ fn tokens(command: &str, req: &Value) -> Vec<String> {
         "send_message" | "schedule_message" => {
             found.extend(req.get("attachments").and_then(Value::as_array).into_iter().flatten().filter_map(|a| a.get("path")));
         }
+        "story_post" => found.extend(req.get("photo").and_then(|p| p.get("path"))),
         _ => found.extend(["avatar_path", "path", "dest_path"].iter().filter_map(|f| req.get(f))),
     }
     let known = |t: &&str| PICKS.with(|p| p.borrow().0.contains_key(*t));
@@ -302,6 +303,12 @@ fn resolve_request(command: &str, req: &mut Value) -> Result<(), JsValue> {
                 for a in atts {
                     open(a, "path", false)?;
                 }
+            }
+        }
+        // The photo of a story (engine/stories.rs); a text story has none.
+        "story_post" => {
+            if let Some(photo) = req.get_mut("photo") {
+                open(photo, "path", false)?;
             }
         }
         "set_profile" | "create_group" | "update_group" => open(req, "avatar_path", true)?,

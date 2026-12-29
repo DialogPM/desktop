@@ -19,6 +19,7 @@ import { useApp } from "../../store/app";
 import { openMyQr } from "../chats/MyQrModal";
 import { TwoStepCard } from "./TwoStepCard";
 import { AliasesCard } from "./AliasesCard";
+import { DeletionReasonStep, type DeletionAnswer } from "./DeletionReasonStep";
 import { UsernameCard } from "./UsernameCard";
 import { CopyButton } from "../../components/CopyButton";
 
@@ -463,12 +464,15 @@ function DeleteAccountForm() {
   const [confirmText, setConfirmText] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [answer, setAnswer] = useState<DeletionAnswer>({ reason: null, comment: "" });
+  const [answered, setAnswered] = useState(false);
   const last4 = number.slice(-4);
+  if (!answered) return <DeletionReasonStep answer={answer} onChange={setAnswer} onContinue={() => setAnswered(true)} />;
   const submit = async () => {
     setBusy(true);
     setError(null);
     try {
-      await api.deleteAccount({ password });
+      await api.deleteAccount({ password, reason: answer.reason, comment: answer.comment.trim() || null });
       modals.closeAll();
       signedOut("account_deleted");
     } catch (e) {

@@ -19,6 +19,10 @@ import type {
   AccountDetails,
   AccountInfo,
   AppState,
+  Story,
+  StoryFeed,
+  StoryPostRequest,
+  StoryViewers,
   Attachment,
   ConnectionState,
   ProxyInput,
@@ -65,6 +69,7 @@ import type {
   ConferenceReminder,
   Recording,
   RecordingRule,
+  DeletionReason,
   ReportReason,
   InvitePreview,
   PublicGroup,
@@ -235,7 +240,7 @@ export const backend = {
   getAccountDetails: () => call<AccountDetails>("get_account_details"),
   changePassword: (req: { old_password: string; new_password: string }) =>
     call<void>("change_password", req),
-  deleteAccount: (req: { password: string }) => call<void>("delete_account", req),
+  deleteAccount: (req: { password: string; reason: DeletionReason | null; comment: string | null }) => call<void>("delete_account", req),
   /** Shows the 24-word recovery phrase again after checking the password. */
   revealMnemonic: (req: { password: string }) => call<string[]>("reveal_mnemonic", req),
   setPrivacy: (req: Partial<PrivacySettings>) => call<PrivacySettings>("set_privacy", req),
@@ -307,6 +312,9 @@ export const backend = {
   /** Devices added to the account since this one joined (event: device_alerts). */
   deviceAlerts: () => call<NewDeviceAlert[]>("device_alerts"),
   dismissDeviceAlerts: () => call<void>("dismiss_device_alerts"),
+  /** Whether to say that another account confirmed our phone number (event: phone_moved). */
+  phoneMoved: () => call<boolean>("phone_moved"),
+  dismissPhoneMoved: () => call<void>("dismiss_phone_moved"),
   // Login approval: `login` fails with "approval_required" when the account requires approval
   // of new logins; then loginWaitApproval resolves once another device approved (errors:
   // "login_denied", "gone" = expired/cancelled). loginCancelApproval aborts the wait.
@@ -337,6 +345,22 @@ export const backend = {
 
   // --- notices from the server operator (signed, checked by the core) ---------
   // An older core does not know these commands: the UI then shows no notices, quietly.
+  /** Whether the server has stories on. */
+  storiesSupported: () => call<boolean>("stories_supported", undefined, true),
+  /** Our stories and our contacts' (event: stories_changed). */
+  storiesFeed: () => call<StoryFeed>("stories_feed", undefined, true),
+  /** Returns at once; whether it went out comes with stories_changed. */
+  storyPost: (req: StoryPostRequest) => call<Story>("story_post", req),
+  storyRetry: (req: { story_id: string }) => call<Story>("story_retry", req),
+  /** Deletes one of ours for everyone. */
+  storyDelete: (req: { story_id: string }) => call<void>("story_delete", req),
+  storyDownload: (req: { story_id: string }) => call<Story>("story_download", req),
+  storyMarkSeen: (req: { story_id: string }) => call<void>("story_mark_seen", req, true),
+  storyLike: (req: { story_id: string; liked: boolean }) => call<Story>("story_like", req),
+  /** Answers with an ordinary message in the chat with its author, quoting the story. */
+  storyReply: (req: { story_id: string; text: string }) => call<Message>("story_reply", req),
+  storyViewers: (req: { story_id: string }) => call<StoryViewers>("story_viewers", req),
+
   /** Every stored notice, newest first, and how many are unread. */
   listNotices: () => call<NoticeList>("list_notices", undefined, true),
   markNoticesRead: () => call<{ unread: number }>("mark_notices_read", undefined, true),
@@ -833,6 +857,7 @@ export interface EventPayloads {
   sessions_changed: { conversation_id: string };
   /** Current list of new-device alerts (empty after dismissing). */
   device_alerts: NewDeviceAlert[];
+  phone_moved: boolean;
   /** Current list of logins waiting for approval. */
   login_requests: LoginRequestInfo[];
   /** Current key transparency alerts (empty after dismissing). */
@@ -861,6 +886,9 @@ export interface EventPayloads {
   update_progress: { downloaded: number; total: number | null };
   /** A notice from the server operator was received and passed the signature check. */
   notice: Notice;
+  /** The stories, their views and likes, or whether the server has them changed. */
+  stories_changed: null;
+  story_liked: { story_id: string; account_id: string; name: string };
   /** The number of unread notices changed (read or deleted here or on another device). */
   notices_changed: { unread: number };
   /** How far the download of a notice's video is (bytes). */

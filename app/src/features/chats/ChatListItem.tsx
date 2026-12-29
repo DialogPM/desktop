@@ -19,6 +19,8 @@ import { viaAliasText } from "../../components/ViaAliasLine";
 import { listActions } from "./dialogs";
 import { isRequest } from "../conversation/requestActions";
 import { disappearingLabel } from "../../lib/messageText";
+import { PeerStoryButton } from "../stories/StoryRing";
+import { usePeerStory } from "../stories/useStoryFeed";
 import { AssistantListPill } from "../assistant/ConversationAssistant";
 
 function useTypingText(conv: Conversation): string | null {
@@ -37,6 +39,7 @@ export const ChatListItem = memo(function ChatListItem({ conv, active }: { conv:
   const verified = useApp((s) => (conv.peer_account_id ? (s.contacts[conv.peer_account_id]?.verified ?? false) : false));
   const official = usePeerOfficial(conv);
   const typing = useTypingText(conv);
+  const story = usePeerStory(conv);
   const [menu, setMenu] = useState<{ x: number; y: number } | null>(null);
   const long = useLongPress((x, y) => setMenu({ x, y }));
   const muted = isMuted(conv);
@@ -105,8 +108,13 @@ export const ChatListItem = memo(function ChatListItem({ conv, active }: { conv:
     );
   }
 
+  const openMenu = (e: React.MouseEvent) => {
+    e.preventDefault();
+    setMenu({ x: e.clientX, y: e.clientY });
+  };
+
   return (
-    <>
+    <div className="chat-row-box">
       <button
         type="button"
         className="chat-row"
@@ -119,13 +127,10 @@ export const ChatListItem = memo(function ChatListItem({ conv, active }: { conv:
           if (e.altKey && !conv.note_to_self) void peekConversation(conv.id);
           else openConversation(conv.id);
         }}
-        onContextMenu={(e) => {
-          e.preventDefault();
-          setMenu({ x: e.clientX, y: e.clientY });
-        }}
+        onContextMenu={openMenu}
         {...long.handlers}
       >
-        <span className="chat-row-avatar">
+        <span className={story === undefined ? "chat-row-avatar" : "chat-row-avatar story-around"} data-new={story}>
           <UserAvatar name={conv.title} path={conv.avatar_path} seed={conv.id} size={50} group={conv.kind === "group"} bot={!!conv.bot} note={!!conv.note_to_self} />
           {conv.disappearing_seconds > 0 && (
             <span className="timer-badge" title={disappearingLabel(conv.disappearing_seconds, t)} aria-label={t("disappearing.title")}>
@@ -213,7 +218,10 @@ export const ChatListItem = memo(function ChatListItem({ conv, active }: { conv:
           )}
         </div>
       </button>
+      {story !== undefined && (
+        <PeerStoryButton conv={conv} fresh={story} onContextMenu={openMenu} onClickCapture={(e) => long.consumeClick() && e.stopPropagation()} {...long.handlers} />
+      )}
       {menu && <ContextMenu position={menu} onClose={() => setMenu(null)} actions={listActions(conv, t)} title={conv.title} />}
-    </>
+    </div>
   );
 });

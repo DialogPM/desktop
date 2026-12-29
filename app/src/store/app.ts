@@ -11,6 +11,7 @@ import { applyDnd } from "../lib/dnd";
 import { applyProfiles, EMPTY_PROFILES } from "../lib/notificationProfiles";
 import { resetNotices } from "./notices";
 import { resetCallLog } from "./callLog";
+import { resetStories } from "./stories";
 import { useVoiceDrafts } from "../features/conversation/uiStore";
 import { messageInView, viewKey } from "../features/sessions/sessionLogic";
 import type {
@@ -30,7 +31,7 @@ import type {
 
 /** "folder:<id>": a chat folder (lib/chatFolders.ts). */
 export type ChatFilter = "all" | "archived" | "requests" | `folder:${string}`;
-export type SidebarView = "chats" | "settings" | "new_chat" | "new_group" | "starred" | "notices" | "calls" | "new_call";
+export type SidebarView = "chats" | "settings" | "new_chat" | "new_group" | "starred" | "notices" | "calls" | "new_call" | "stories";
 export type SettingsSection =
   | "profile"
   | "account"
@@ -288,5 +289,6 @@ export function resetSession() {
   resetChatBackgrounds();
   resetNotices();
   resetCallLog();
+  resetStories();
   useVoiceDrafts.setState({ byConv: {} });
 }

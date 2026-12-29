@@ -23,6 +23,8 @@ import { usePeerOfficial } from "../../store/selectors";
 import { Highlighted } from "../chats/Sidebar";
 import { headerActions } from "../chats/dialogs";
 import { viaAliasText } from "../../components/ViaAliasLine";
+import { PeerStoryButton } from "../stories/StoryRing";
+import { usePeerStory } from "../stories/useStoryFeed";
 import { useSubtitle } from "./subtitle";
 import { AssistantHeaderPill } from "../assistant/ConversationAssistant";
 import { useChatSearch } from "./uiStore";
@@ -109,6 +111,7 @@ export function ChatHeader({ conv }: { conv: Conversation }) {
   const infoOpen = useApp((s) => s.infoOpen);
   const verified = useApp((s) => (conv.peer_account_id ? (s.contacts[conv.peer_account_id]?.verified ?? false) : false));
   const official = usePeerOfficial(conv);
+  const story = usePeerStory(conv);
   const blocked = useApp((s) => (conv.peer_account_id ? (s.contacts[conv.peer_account_id]?.blocked ?? conv.blocked) : conv.blocked));
   const searching = useChatSearch((s) => s.conversationId === conv.id);
   const inOneToOne = useCall((s) => s.call !== null);
@@ -144,9 +147,16 @@ export function ChatHeader({ conv }: { conv: Conversation }) {
         <ChatSearch conv={conv} onClose={() => setSearching(false)} />
       ) : sessions ? (
         <div className="chat-head-main session-head-main">
-          <button type="button" className="session-head-avatar" onClick={() => setApp({ infoOpen: true })} aria-label={t("contact.info")}>
-            <UserAvatar name={conv.title} path={conv.avatar_path} seed={conv.id} size={40} note={!!conv.note_to_self} />
-          </button>
+          {story === undefined ? (
+            <button type="button" className="session-head-avatar" onClick={() => setApp({ infoOpen: true })} aria-label={t("contact.info")}>
+              <UserAvatar name={conv.title} path={conv.avatar_path} seed={conv.id} size={40} note={!!conv.note_to_self} />
+            </button>
+          ) : (
+            <span className="session-head-avatar story-around" data-new={story}>
+              <UserAvatar name={conv.title} path={conv.avatar_path} seed={conv.id} size={40} />
+              <PeerStoryButton conv={conv} fresh={story} />
+            </span>
+          )}
           <div className="session-head-text">
             <button type="button" className="session-head-peer" onClick={() => setApp({ infoOpen: true })} aria-label={t("contact.info")}>
               <span className="session-head-peer-name">{conv.title}</span>
@@ -165,48 +175,53 @@ export function ChatHeader({ conv }: { conv: Conversation }) {
           </div>
         </div>
       ) : (
-        <button
-          type="button"
-          className="chat-head-main"
-          onClick={() => setApp({ infoOpen: true })}
-          aria-label={conv.kind === "group" ? t("group.info") : t("contact.info")}
-        >
-          <UserAvatar name={conv.title} path={conv.avatar_path} seed={conv.id} size={42} group={conv.kind === "group"} bot={!!conv.bot} note={!!conv.note_to_self} />
-          <div style={{ minWidth: 0 }}>
-            <div className="chat-head-name">
-              <span className="truncate">{conv.title}</span>
-              {conv.bot && <BotBadge small />}
-              <OfficialBadge label={official} size={16} />
-              {verified && (
-                <span className="shield-mark" aria-label={t("safety.verified")}>
-                  <Icon name="shield" size={15} />
-                </span>
-              )}
-              {conv.disappearing_seconds > 0 && (
-                <span className="timer-chip" title={t("disappearing.title")} aria-label={`${t("disappearing.title")}: ${disappearingLabel(conv.disappearing_seconds, t)}`}>
-                  <Icon name="timer" size={13} />
-                  {disappearingLabel(conv.disappearing_seconds, t)}
-                </span>
-              )}
-            </div>
-            {conv.bot ? (
-              <div className="chat-head-status bot-handle">@{conv.bot.username}</div>
-            ) : (
-              <div className="chat-head-status" data-accent={sub.accent}>
-                {aliasNote && !(sub.accent && !filler && sub.text === t("presence.typing")) ? (
-                  <>
-                    <bdi className="chat-head-alias" data-via={!!conv.via_alias}>
-                      {aliasNote}
-                    </bdi>
-                    {!filler && ` · ${sub.text}`}
-                  </>
-                ) : (
-                  sub.text
+        <div className="chat-head-peer">
+          <button
+            type="button"
+            className="chat-head-main"
+            onClick={() => setApp({ infoOpen: true })}
+            aria-label={conv.kind === "group" ? t("group.info") : t("contact.info")}
+          >
+            <span className={story === undefined ? "chat-head-avatar" : "chat-head-avatar story-around"} data-new={story}>
+              <UserAvatar name={conv.title} path={conv.avatar_path} seed={conv.id} size={42} group={conv.kind === "group"} bot={!!conv.bot} note={!!conv.note_to_self} />
+            </span>
+            <div style={{ minWidth: 0 }}>
+              <div className="chat-head-name">
+                <span className="truncate">{conv.title}</span>
+                {conv.bot && <BotBadge small />}
+                <OfficialBadge label={official} size={16} />
+                {verified && (
+                  <span className="shield-mark" aria-label={t("safety.verified")}>
+                    <Icon name="shield" size={15} />
+                  </span>
+                )}
+                {conv.disappearing_seconds > 0 && (
+                  <span className="timer-chip" title={t("disappearing.title")} aria-label={`${t("disappearing.title")}: ${disappearingLabel(conv.disappearing_seconds, t)}`}>
+                    <Icon name="timer" size={13} />
+                    {disappearingLabel(conv.disappearing_seconds, t)}
+                  </span>
                 )}
               </div>
-            )}
-          </div>
-        </button>
+              {conv.bot ? (
+                <div className="chat-head-status bot-handle">@{conv.bot.username}</div>
+              ) : (
+                <div className="chat-head-status" data-accent={sub.accent}>
+                  {aliasNote && !(sub.accent && !filler && sub.text === t("presence.typing")) ? (
+                    <>
+                      <bdi className="chat-head-alias" data-via={!!conv.via_alias}>
+                        {aliasNote}
+                      </bdi>
+                      {!filler && ` · ${sub.text}`}
+                    </>
+                  ) : (
+                    sub.text
+                  )}
+                </div>
+              )}
+            </div>
+          </button>
+          {story !== undefined && <PeerStoryButton conv={conv} fresh={story} />}
+        </div>
       )}
       <div className="chat-head-actions">
         {searching ? (

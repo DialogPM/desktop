@@ -25,6 +25,7 @@ import { NewGroupPane } from "./NewGroupPane";
 import { StarredPane } from "./StarredPane";
 import { NoticesPane } from "../notices/NoticesPane";
 import { CallsPane, NewCallPane } from "../calls/CallsPane";
+import { StoriesPane } from "../stories/StoriesPane";
 import { useNotices } from "../../store/notices";
 import { openJoinLink } from "../groups/InviteDialogs";
 import { openConferences, openNewConference } from "../conferences/Conferences";
@@ -48,6 +49,7 @@ export function Sidebar() {
   if (sidebar === "new_group") return <NewGroupPane />;
   if (sidebar === "starred") return <StarredPane />;
   if (sidebar === "notices") return <NoticesPane />;
+  if (sidebar === "stories") return <StoriesPane />;
   if (sidebar === "calls") return <CallsPane />;
   if (sidebar === "new_call") return <NewCallPane />;
   return <ChatsPane />;

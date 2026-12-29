@@ -25,6 +25,18 @@
   border-bottom: 1px solid var(--line);
 }
 
+/* The name and what lies over the avatar next to it (the story button). */
+.chat-head-peer {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  display: flex;
+}
+
+.chat-head-avatar {
+  flex-shrink: 0;
+}
+
 .chat-head-main {
   flex: 1;
   min-width: 0;

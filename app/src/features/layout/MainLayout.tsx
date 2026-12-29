@@ -8,7 +8,7 @@ import { UpdatePrompt } from "./UpdatePrompt";
 import { TwoStepNudge } from "../settings/TwoStepNudge";
 import { LocalPasswordNudge } from "../lock/LocalPasswordNudge";
 import { WeakPasswordNudge } from "../settings/WeakPasswordNudge";
-import { LoginRequestPrompt, NewDeviceBanner, UpdateBanner } from "../settings/AccountSecurity";
+import { LoginRequestPrompt, NewDeviceBanner, PhoneMovedBanner, UpdateBanner } from "../settings/AccountSecurity";
 import { KtAlertBanner } from "../settings/KeyTransparency";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
@@ -29,6 +29,8 @@ import { ConversationView } from "../conversation/ConversationView";
 import { InfoPanel } from "../info/InfoPanel";
 import { SettingsMenu } from "../settings/SettingsMenu";
 import { SettingsPage } from "../settings/SettingsPage";
+import { StoriesEmpty, StoriesMain } from "../stories/StoriesMain";
+import { useStories } from "../../store/stories";
 import { overlayOpen } from "./overlay";
 import { PaneResizer } from "./PaneResizer";
 import { Rail, TabBar } from "./Rail";
@@ -57,6 +59,8 @@ function EmptyMain() {
  */
 function useBackNavigation(mobile: boolean) {
   const depth = useApp(() => navDepth());
+  // What is open in the Stories tab counts too (navDepth reads it).
+  const inStory = useStories((s) => !!s.open || s.composing);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -86,7 +90,7 @@ function useBackNavigation(mobile: boolean) {
     if (mobile && depth > 0 && !(history.state as { chatapp?: boolean } | null)?.chatapp) {
       history.pushState({ chatapp: true }, "");
     }
-  }, [mobile, depth]);
+  }, [mobile, depth, inStory]);
 }
 
 export function MainLayout() {
@@ -97,6 +101,7 @@ export function MainLayout() {
   const infoOpen = useApp((s) => s.infoOpen);
   const sidebar = useApp((s) => s.sidebar);
   const settingsSection = useApp((s) => s.settingsSection);
+  const storyOpen = useStories((s) => !!s.open || s.composing);
   const listWidth = useAppearance((s) => s.listWidth);
   const conversationExists = useApp((s) => (activeId ? !!s.conversations[activeId] : false));
   const active = conversationExists ? activeId : null;
@@ -109,10 +114,11 @@ export function MainLayout() {
     else if (sidebar === "settings") {
       pane = <SettingsMenu />;
       tabbar = true;
-    } else if (sidebar !== "chats") {
+    } else if (sidebar === "stories" && storyOpen) pane = <StoriesMain />;
+    else if (sidebar !== "chats") {
       pane = <Sidebar />;
-      // Notices and calls are tabs.
-      tabbar = sidebar === "notices" || sidebar === "calls";
+      // Notices, calls and stories are tabs.
+      tabbar = sidebar === "notices" || sidebar === "calls" || sidebar === "stories";
     }
     else if (active && infoOpen) pane = <InfoPanel conversationId={active} />;
     else if (active) pane = <ConversationView key={active} conversationId={active} />;
@@ -132,6 +138,17 @@ export function MainLayout() {
         <main className="pane pane-main">
           <SettingsPage section={settingsSection ?? "account"} />
         </main>
+      </>
+    );
+  } else if (sidebar === "stories") {
+    content = (
+      <>
+        <Rail />
+        <aside className="pane pane-list">
+          <Sidebar />
+        </aside>
+        <PaneResizer />
+        <main className="pane pane-main">{storyOpen ? <StoriesMain /> : <StoriesEmpty />}</main>
       </>
     );
   } else {
@@ -159,6 +176,7 @@ export function MainLayout() {
       <ConnectionBanner />
       <KtAlertBanner />
       <NewDeviceBanner />
+      <PhoneMovedBanner />
       <UpdateBanner />
       <LiveLocationBanner />
       <CallBar />

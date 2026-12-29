@@ -26,9 +26,10 @@ import { MarkdownBlocks } from "./Markdown";
 import { useLocale, useLongPress } from "../../lib/hooks";
 import { kindLabel, nameOfOther, quoteIsOurs, systemText } from "../../lib/messageText";
 import { openExternal } from "../../lib/platform";
-import type { Mention, Message, QuotedMessage, Reaction } from "../../lib/types";
+import type { Mention, Message, QuotedMessage, QuotedStory, Reaction } from "../../lib/types";
 import { attempt, react, toggleSelect } from "../../store/actions";
 import { upsertMessage, useApp } from "../../store/app";
+import { openQuotedStory, useStories } from "../../store/stories";
 import { BackfillNote, ExpiredMedia, FileCard, ImageGrid, VideoAttachment } from "./Attachments";
 import { openMentionProfile } from "./mentionProfile";
 import { jumpTo, messageActions, openReactionPicker } from "./messageActions";
@@ -246,6 +247,24 @@ export function QuoteBlock({ q, mine, onClick }: { q: QuotedMessage; mine?: bool
         </div>
       </div>
       {q.thumbnail && <img className="reply-thumb" src={q.thumbnail} alt="" />}
+    </div>
+  );
+}
+
+/** The story a message answered: it opens again while it is still on this device. */
+function StoryQuote({ story, disabled }: { story: QuotedStory; disabled: boolean }) {
+  const { t } = useTranslation();
+  const supported = useStories((s) => s.feed.supported);
+  const open = async () => {
+    if (!(await openQuotedStory(story.story_id))) notifications.show({ color: "gray", message: t("stories.gone") });
+  };
+  return (
+    <div data-story-quote style={story.available ? undefined : { opacity: 0.6 }}>
+      <QuoteBlock
+        q={{ id: story.story_id, sender_name: t("stories.one"), kind: story.kind === "photo" ? "image" : "text", text: story.available ? story.text : t("stories.gone"), thumbnail: null }}
+        mine={false}
+        onClick={story.available && supported && !disabled ? () => void open() : undefined}
+      />
     </div>
   );
 }
@@ -558,7 +577,7 @@ export const MessageRow = memo(function MessageRow({ id, first, group, selecting
   const videos = live.filter(isVideo);
   const voice = m.kind === "voice" ? live[0] : undefined;
   const files = live.filter((a) => !isImage(a) && !isVideo(a) && a !== voice);
-  const emojiOnly = m.kind === "text" && !m.deleted && !m.reply_to && !!m.text && isEmojiOnly(m.text);
+  const emojiOnly = m.kind === "text" && !m.deleted && !m.reply_to && !m.story && !!m.text && isEmojiOnly(m.text);
   const media = !m.deleted && !m.view_once && (images.length > 0 || videos.length > 0 || m.kind === "location");
   // A video message alone is a circle on the chat's background; with anything else to show (or to
   // say about it), the circle sits in an ordinary bubble.
@@ -595,6 +614,7 @@ export const MessageRow = memo(function MessageRow({ id, first, group, selecting
     body = (
       <>
         {m.reply_to && <QuoteBlock q={m.reply_to} onClick={selecting || m.reply_to.group_id ? undefined : () => openQuoted(m.reply_to!)} />}
+        {m.story && <StoryQuote story={m.story} disabled={selecting} />}
         <ViewOnceBody m={m} selecting={selecting} />
         <div className="bpad">
           <Meta m={m} />
@@ -607,6 +627,11 @@ export const MessageRow = memo(function MessageRow({ id, first, group, selecting
         {m.reply_to && (
           <div className={media ? "bpad" : undefined}>
             <QuoteBlock q={m.reply_to} onClick={selecting || m.reply_to.group_id ? undefined : () => openQuoted(m.reply_to!)} />
+          </div>
+        )}
+        {m.story && (
+          <div className={media ? "bpad" : undefined}>
+            <StoryQuote story={m.story} disabled={selecting} />
           </div>
         )}
         {images.length > 0 && <ImageGrid message={m} attachments={images} locale={i18n.language} />}

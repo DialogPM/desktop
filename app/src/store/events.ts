@@ -25,6 +25,7 @@ import { playInChat, playIncoming } from "../lib/sounds";
 import { openConversation, openNotices, reloadConversations } from "./actions";
 import { applyNotice, applyNoticeProgress, applyNoticesUnread, markNoticesRead, useNotices } from "./notices";
 import { applyCallEntriesDeleted, applyCallLogChanged } from "./callLog";
+import { loadStories } from "./stories";
 import { isCallEntryId, missedCallNotification } from "../lib/callLog";
 import { serverName } from "./selectors";
 import type { ConferenceReminder, MissedCallEvent, Notice } from "../lib/types";
@@ -319,6 +320,7 @@ export function startEventBridge(): () => void {
     onEvent("notice", (n) => later(() => onNotice(n))),
     onEvent("notices_changed", (p) => later(() => applyNoticesUnread(p.unread))),
     onEvent("notice_media_progress", (p) => later(() => applyNoticeProgress(p))),
+    onEvent("stories_changed", () => later(() => void loadStories())),
     onEvent("assistant_state", (p) => later(() => applyAssistantState(p))),
     onEvent("assistant_settings", (p) => later(() => applyAssistantSettings(p))),
     onEvent("logged_out", (p) => {

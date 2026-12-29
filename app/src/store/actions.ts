@@ -19,6 +19,7 @@ import { loadDnd } from "../lib/dnd";
 import { loadProfiles } from "../lib/notificationProfiles";
 import { loadNotices } from "./notices";
 import { loadCallLog } from "./callLog";
+import { loadStories, storiesBack, useStories } from "./stories";
 import { ensureNotificationPermission } from "../lib/platform";
 import { viewKey } from "../features/sessions/sessionLogic";
 import type { ConversationSettingsPatch, EveryoneMention, LoggedOutEvent, Mention, Message } from "../lib/types";
@@ -117,6 +118,7 @@ export async function loadSession() {
   void loadHiddenClose();
   void loadNotices();
   void loadCallLog();
+  void loadStories();
   void ensureNotificationPermission();
 }
 
@@ -381,6 +383,10 @@ export async function reloadConversations() {
 export function navDepth(): number {
   const s = getApp();
   if (s.sidebar === "settings") return s.settingsSection === "blocked" ? 3 : s.settingsSection ? 2 : 1;
+  if (s.sidebar === "stories") {
+    const { open, composing } = useStories.getState();
+    return open || composing ? 2 : 1;
+  }
   if (s.sidebar !== "chats") return 1;
   if (s.activeId) return s.infoOpen || s.selection ? 2 : 1;
   return 0;
@@ -399,6 +405,7 @@ export function goBack(): boolean {
     else setApp({ sidebar: "chats", settingsSection: null });
     return true;
   }
+  if (s.sidebar === "stories" && storiesBack()) return true;
   if (s.sidebar === "new_call") {
     setApp({ sidebar: "calls" });
     return true;
