@@ -67,6 +67,10 @@ The app connects to `https://chat.dialog.pm` by default. To build it for another
 CHATAPP_DEFAULT_SERVER=https://chat.example.org pnpm tauri build
 ```
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md); a first pull request asks you to sign the [CLA](CLA.md).
+
 ## License
 
 [GNU Affero General Public License v3.0](LICENSE).
