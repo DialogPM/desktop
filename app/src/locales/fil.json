@@ -537,6 +537,57 @@
     "slideToLock": "I-slide pataas para i-lock",
     "slideToCancel": "I-slide pakaliwa para kanselahin"
   },
+  "voiceText": {
+    "on": "Boses sa text",
+    "onHint": "Basahin ang mga voice message, at magsalita sa halip na mag-type.",
+    "auto": "Gawing text ang mga natanggap na voice message",
+    "autoHint": "Kusang lumalabas ang text sa ilalim ng bawat voice message.",
+    "dictation": "Pagdidikta",
+    "lang": "Default na wika",
+    "langHint": "Ginagamit sa pagdidikta at sa mga natanggap na mensahe.",
+    "others": "Puwedeng i-download",
+    "all": "Tingnan ang lahat ng wika",
+    "isDefault": "Default",
+    "with": "kasama ang {{names}}",
+    "transcribe": "Gawing text",
+    "working": "Ginagawang text…",
+    "otherLang": "Ibang wika",
+    "nothing": "Walang nakilalang pananalita.",
+    "failed": "Hindi magawang text ang mensaheng ito.",
+    "dictateHint": "Magsasalita ka, at kusang masusulat ang text",
+    "spoken": "Sinasalitang wika",
+    "listening": "Nakikinig…",
+    "starting": "Naghahanda…",
+    "discard": "Itapon ang idinikta",
+    "progress": "Dina-download · {{done}} sa {{total}}",
+    "stopDownload": "Ihinto ang pag-download",
+    "downloadFailed": "Hindi natapos ang pag-download. Subukan ulit: magpapatuloy ito kung saan huminto.",
+    "downloadTitle": "I-download ang {{name}}?",
+    "downloadBody": "{{size}}. Pagkatapos nito, gumagana ito kahit walang internet.",
+    "dictationStopped": "Huminto ang pagdidikta. Napanatili ang naisulat.",
+    "licences": "Mga lisensyang open source",
+    "offerTitle": "Basahin ang mga voice message",
+    "offerBody": "Ginagawa itong text ng {{appName}} para mabasa mo kapag hindi ka makapakinig.",
+    "offerRead": "Lumalabas din bilang text ang mga natanggap na voice message",
+    "offerDictate": "Puwede kang magdikta ng mensahe sa halip na mag-type",
+    "offerLang": "Ang wika ng mga mensaheng natatanggap mo",
+    "enable": "I-on ang paggawa ng text",
+    "once": "Isang beses lang ida-download: {{name}} · {{size}}",
+    "downloading": "Dina-download ang {{name}}…",
+    "soon": "Lalabas dito ang text kapag handa na.",
+    "intro": "Ginagawa ito sa computer, gamit ang modelong dina-download para sa bawat wika. Hindi kailanman umaabot sa server ang mga recording.",
+    "here": "Nasa computer na ito",
+    "remove": "Burahin ang {{name}} sa computer na ito",
+    "onDevice": "Ginawang text sa computer",
+    "local": "Ginagawang text sa computer. Hindi ipinapadala kahit saan ang tunog.",
+    "slow": "Hindi available ang boses sa text sa computer na ito: kailangan ng mas mabilis na processor o mas malaking memory.",
+    "noSpace": "Kulang ang espasyo sa computer.",
+    "checking": "Tinitingnan kung sapat ang bilis ng computer…",
+    "offerLocal": "Sa computer ginagawa ang lahat, walang nakakarating sa server",
+    "noDictation": "Hindi sapat ang bilis ng computer na ito para sa pagdidikta.",
+    "speed": "Bilis sa computer na ito: {{full}}× / live {{live}}×",
+    "dictationHint": "Isinusulat ng button na “Pagdidikta” sa tabi ng mikropono ang sinasabi mo."
+  },
   "videoNote": {
     "record": "Mag-record ng video message",
     "send": "Ipadala ang video message",
@@ -964,6 +1015,10 @@
       "importConfirmBody": "Para malaman kung sino ang gumagamit ng {{appName}}, ipinapadala sa server ang mga numero ng telepono sa address book na ito (hindi kailanman ang mga pangalan) bilang SHA-256 hash. Hindi gaanong nakakapagtago ang ganitong hash: mahahanap ng server ang bawat numero sa pagsubok sa lahat ng ito. Inihahambing lang ito sa mga account na piniling mahanap at hindi ito itinatago. Ang mga numerong mukhang valid lang ang ipinapadala, hanggang 3000 bawat araw.",
       "importConfirm": "Ipadala at suriin",
       "importUnchecked": "Hindi nasuri (naabot ang limitasyon): {{count}} na numero."
+    },
+    "voiceText": {
+      "title": "Pagsasalin ng boses sa text",
+      "hint": "Mga voice message bilang text, pagdidikta, mga wika"
     },
     "appearance": {
       "title": "Hitsura",
@@ -2959,5 +3014,21 @@
     "leftDay_other": "mawawala sa loob ng {{count}} na araw",
     "agoDay_one": "{{count}} araw ang nakalipas",
     "agoDay_other": "{{count}} na araw ang nakalipas"
+  },
+  "chatLock": {
+    "locked": "Naka-lock na chat",
+    "lock": "I-lock ang chat",
+    "turnOff": "I-off ang lock ng chat",
+    "title": "I-lock ang chat na ito?",
+    "body": "Magbubukas lang ang chat gamit ang password ng iyong account, o ang iyong fingerprint o mukha sa mga teleponong papayagan mo. Nalalapat din ang lock sa iba mo pang device. Itinatago nito ang chat sa taong gumagamit ng naka-unlock mong device; hindi ito karagdagang encryption.",
+    "hint": "Itinatago nito ang chat sa taong gumagamit ng naka-unlock mong device; hindi ito karagdagang encryption.",
+    "lead": "Ilagay ang password ng iyong account para buksan ang chat na ito.",
+    "unlockTitle": "I-unlock ang chat na ito",
+    "biometricHint": "Buksan din ang mga naka-lock na chat gamit ang fingerprint o mukha na naka-set up sa teleponong ito. Mabubuksan ang mga ito ng sinumang may fingerprint o mukha na nasa telepono."
+  },
+  "spoiler": {
+    "toggle": "Spoiler",
+    "hint": "Takpan hanggang i-tap",
+    "show": "I-tap para makita"
   }
 }

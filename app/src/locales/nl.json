@@ -537,6 +537,57 @@
     "slideToLock": "Schuif omhoog om te vergrendelen",
     "slideToCancel": "Schuif naar links om te annuleren"
   },
+  "voiceText": {
+    "on": "Spraak naar tekst",
+    "onHint": "Lees spraakberichten en spreek in plaats van te typen.",
+    "auto": "Ontvangen spraakberichten transcriberen",
+    "autoHint": "De tekst verschijnt vanzelf onder elk spraakbericht.",
+    "dictation": "Dicteren",
+    "lang": "Standaardtaal",
+    "langHint": "Gebruikt voor dicteren en voor ontvangen berichten.",
+    "others": "Te downloaden",
+    "all": "Alle talen bekijken",
+    "isDefault": "Standaard",
+    "with": "samen met {{names}}",
+    "transcribe": "Transcriberen",
+    "working": "Bezig met transcriberen…",
+    "otherLang": "Andere taal",
+    "nothing": "Er is geen spraak herkend.",
+    "failed": "Dit bericht kon niet worden getranscribeerd.",
+    "dictateHint": "Je spreekt en de tekst schrijft zichzelf",
+    "spoken": "Gesproken taal",
+    "listening": "Luisteren…",
+    "starting": "Voorbereiden…",
+    "discard": "Dictaat weggooien",
+    "progress": "Downloaden · {{done}} van {{total}}",
+    "stopDownload": "Download stoppen",
+    "downloadFailed": "De download is niet voltooid. Probeer het opnieuw: hij gaat verder waar hij stopte.",
+    "downloadTitle": "{{name}} downloaden?",
+    "downloadBody": "{{size}}. Daarna werkt de transcriptie zonder internet.",
+    "dictationStopped": "Het dicteren is gestopt. Wat geschreven was, is bewaard.",
+    "licences": "Opensourcelicenties",
+    "offerTitle": "Lees spraakberichten",
+    "offerBody": "{{appName}} zet ze om in tekst, zodat je ze kunt lezen als je niet kunt luisteren.",
+    "offerRead": "Ontvangen spraakberichten verschijnen ook als tekst",
+    "offerDictate": "Je kunt berichten dicteren in plaats van typen",
+    "offerLang": "De taal van de berichten die je ontvangt",
+    "enable": "Transcriptie inschakelen",
+    "once": "Eenmalige download: {{name}} · {{size}}",
+    "downloading": "{{name}} downloaden…",
+    "soon": "De tekst verschijnt hier zodra die klaar is.",
+    "intro": "De transcriptie gebeurt op de computer, met een model dat per taal wordt gedownload. Opnamen bereiken nooit de server.",
+    "here": "Op deze computer",
+    "remove": "{{name}} van deze computer verwijderen",
+    "onDevice": "Getranscribeerd op de computer",
+    "local": "Getranscribeerd op de computer. Het geluid wordt nergens naartoe gestuurd.",
+    "slow": "Spraaktranscriptie is niet beschikbaar op deze computer: er is een snellere processor of meer geheugen nodig.",
+    "noSpace": "Er is niet genoeg ruimte op de computer.",
+    "checking": "Controleren of de computer snel genoeg is…",
+    "offerLocal": "Alles gebeurt op de computer, niets gaat naar de server",
+    "noDictation": "Deze computer is niet snel genoeg om te dicteren.",
+    "speed": "Snelheid op deze computer: {{full}}× / live {{live}}×",
+    "dictationHint": "De knop ‘Dicteren’ naast de microfoon schrijft op wat je zegt."
+  },
   "videoNote": {
     "record": "Videobericht opnemen",
     "send": "Videobericht verzenden",
@@ -964,6 +1015,10 @@
       "importConfirmBody": "Om te zien wie {{appName}} gebruikt, worden de telefoonnummers uit dit adresboek (nooit de namen) als SHA-256-hashes naar de server gestuurd. Zulke hashes verbergen weinig: de server zou elk nummer kunnen vinden door ze allemaal te proberen. Hij vergelijkt ze alleen met de accounts die vindbaar willen zijn en bewaart ze niet. Alleen geldig ogende nummers worden verstuurd, hooguit 3000 per dag.",
       "importConfirm": "Versturen en controleren",
       "importUnchecked": "Niet gecontroleerd (limiet bereikt): {{count}} nummers."
+    },
+    "voiceText": {
+      "title": "Spraaktranscriptie",
+      "hint": "Spraakberichten als tekst, dicteren, talen"
     },
     "appearance": {
       "title": "Weergave",
@@ -2957,5 +3012,21 @@
     "leftDay_other": "verdwijnt over {{count}} dagen",
     "agoDay_one": "{{count}} dag geleden",
     "agoDay_other": "{{count}} dagen geleden"
+  },
+  "chatLock": {
+    "locked": "Vergrendelde chat",
+    "lock": "Chat vergrendelen",
+    "turnOff": "Chatvergrendeling uitschakelen",
+    "title": "Deze chat vergrendelen?",
+    "body": "De chat gaat alleen open met je accountwachtwoord, of met je vingerafdruk of gezicht op telefoons waar je dat toestaat. De vergrendeling geldt ook op je andere apparaten. Dit verbergt de chat voor iemand die je ontgrendelde apparaat gebruikt; het is geen extra versleuteling.",
+    "hint": "Dit verbergt de chat voor iemand die je ontgrendelde apparaat gebruikt; het is geen extra versleuteling.",
+    "lead": "Voer je accountwachtwoord in om deze chat te openen.",
+    "unlockTitle": "Deze chat ontgrendelen",
+    "biometricHint": "Open ook vergrendelde chats met de vingerafdruk of het gezicht die op deze telefoon zijn ingesteld. Iedereen van wie de vingerafdruk of het gezicht op de telefoon staat, kan ze dan openen."
+  },
+  "spoiler": {
+    "toggle": "Spoiler",
+    "hint": "Bedekken tot erop wordt getikt",
+    "show": "Tik om te tonen"
   }
 }

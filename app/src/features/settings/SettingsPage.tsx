@@ -49,6 +49,9 @@ import { DefaultChatBackground } from "../conversation/ChatBackground";
 import { openDndDialog } from "./dndDialog";
 import { ProxyForm } from "./ProxyForm";
 import { StorageSection } from "./StorageSection";
+import { openLicences } from "./Licences";
+import { VoiceTextSection } from "../voiceText/VoiceTextSection";
+import { VOICE_TEXT } from "../../store/voiceText";
 import { ProfilesSettings } from "./profiles";
 import { maskVoice, recordSample, useVoiceMask, VOICE_MASK_AVAILABLE } from "../../lib/voiceMask";
 import { bytesToBase64, encodeWav } from "../../lib/wav";
@@ -78,6 +81,9 @@ export function SettingsPage({ section }: { section: SettingsSection }) {
       break;
     case "chats":
       body = <ChatsSection />;
+      break;
+    case "voiceText":
+      body = VOICE_TEXT ? <VoiceTextSection /> : null;
       break;
     case "storage":
       body = <StorageSection />;
@@ -1041,6 +1047,17 @@ function AboutSection() {
             <Icon name="external" size={16} />
           </span>
         </button>
+        {VOICE_TEXT && (
+          <button type="button" className="list-card-row" onClick={openLicences}>
+            <span className="ic">
+              <Icon name="file" size={19} />
+            </span>
+            <div className="flex1 list-card-title">{t("voiceText.licences")}</div>
+            <span className="list-card-chev">
+              <Icon name="chevron" size={17} />
+            </span>
+          </button>
+        )}
       </div>
     </>
   );

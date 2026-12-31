@@ -537,6 +537,57 @@
     "slideToLock": "Glissez vers le haut pour verrouiller",
     "slideToCancel": "Glissez vers la gauche pour annuler"
   },
+  "voiceText": {
+    "on": "Voix en texte",
+    "onHint": "Lisez les messages vocaux et parlez au lieu d'écrire.",
+    "auto": "Transcrire les messages vocaux reçus",
+    "autoHint": "Le texte apparaît tout seul sous chaque message vocal.",
+    "dictation": "Dictée",
+    "lang": "Langue par défaut",
+    "langHint": "Utilisée pour la dictée et pour les messages reçus.",
+    "others": "À télécharger",
+    "all": "Voir toutes les langues",
+    "isDefault": "Par défaut",
+    "with": "avec {{names}}",
+    "transcribe": "Transcrire",
+    "working": "Transcription…",
+    "otherLang": "Une autre langue",
+    "nothing": "Aucune parole n'a été reconnue.",
+    "failed": "Ce message n'a pas pu être transcrit.",
+    "dictateHint": "Vous parlez et le texte s'écrit tout seul",
+    "spoken": "Langue parlée",
+    "listening": "J'écoute…",
+    "starting": "Préparation…",
+    "discard": "Abandonner la dictée",
+    "progress": "Téléchargement · {{done}} sur {{total}}",
+    "stopDownload": "Arrêter le téléchargement",
+    "downloadFailed": "Le téléchargement n'est pas terminé. Réessayez : il reprend là où il s'est arrêté.",
+    "downloadTitle": "Télécharger {{name}} ?",
+    "downloadBody": "{{size}}. Ensuite, la transcription fonctionne sans internet.",
+    "dictationStopped": "La dictée s'est arrêtée. Le texte écrit est conservé.",
+    "licences": "Licences open source",
+    "offerTitle": "Lisez les messages vocaux",
+    "offerBody": "{{appName}} les transforme en texte, pour les lire quand vous ne pouvez pas les écouter.",
+    "offerRead": "Les messages vocaux reçus apparaissent aussi en texte",
+    "offerDictate": "Vous pouvez dicter vos messages au lieu de les écrire",
+    "offerLang": "La langue des messages que vous recevez",
+    "enable": "Activer la transcription",
+    "once": "Un seul téléchargement : {{name}} · {{size}}",
+    "downloading": "Téléchargement de {{name}}…",
+    "soon": "Le texte apparaît ici dès qu’il est prêt.",
+    "intro": "La transcription se fait sur l’ordinateur, avec un modèle téléchargé pour chaque langue. Les enregistrements n'arrivent jamais au serveur.",
+    "here": "Sur cet ordinateur",
+    "remove": "Supprimer {{name}} de cet ordinateur",
+    "onDevice": "Transcrit sur l’ordinateur",
+    "local": "Transcrit sur l’ordinateur. Le son n'est envoyé nulle part.",
+    "slow": "La transcription vocale n'est pas disponible sur cet ordinateur : il faut un processeur plus rapide ou plus de mémoire.",
+    "noSpace": "Il n'y a pas assez d'espace sur l’ordinateur.",
+    "checking": "Vérification de la rapidité de l’ordinateur…",
+    "offerLocal": "Tout se fait sur l’ordinateur, rien n’arrive au serveur",
+    "noDictation": "Cet ordinateur n'est pas assez rapide pour la dictée.",
+    "speed": "Vitesse sur cet ordinateur : {{full}}× / en direct {{live}}×",
+    "dictationHint": "Le bouton « Dictée » à côté du micro écrit ce que vous dites."
+  },
   "videoNote": {
     "record": "Enregistrer un message vidéo",
     "send": "Envoyer le message vidéo",
@@ -964,6 +1015,10 @@
       "importConfirmBody": "Pour savoir qui utilise {{appName}}, les numéros de téléphone de ce carnet (jamais les noms) sont envoyés au serveur sous forme de hachages SHA-256. Ces hachages cachent peu : le serveur pourrait retrouver chaque numéro en les essayant tous. Il les compare seulement aux comptes qui ont choisi d'être trouvables et ne les conserve pas. Seuls les numéros qui semblent valides sont envoyés, 3000 par jour au plus.",
       "importConfirm": "Envoyer et vérifier",
       "importUnchecked": "Non vérifiés (limite atteinte) : {{count}} numéros."
+    },
+    "voiceText": {
+      "title": "Transcription vocale",
+      "hint": "Messages vocaux en texte, dictée, langues"
     },
     "appearance": {
       "title": "Apparence",
@@ -2959,5 +3014,21 @@
     "leftDay_other": "disparaît dans {{count}} jours",
     "agoDay_one": "il y a {{count}} jour",
     "agoDay_other": "il y a {{count}} jours"
+  },
+  "chatLock": {
+    "locked": "Discussion verrouillée",
+    "lock": "Verrouiller la discussion",
+    "turnOff": "Désactiver le verrouillage de la discussion",
+    "title": "Verrouiller cette discussion ?",
+    "body": "La discussion ne s'ouvrira qu'avec le mot de passe de votre compte, ou avec votre empreinte ou votre visage sur les téléphones où vous l'autorisez. Le verrouillage s'applique aussi sur vos autres appareils. Il cache la discussion à quelqu'un qui utilise votre appareil déverrouillé ; ce n'est pas un chiffrement supplémentaire.",
+    "hint": "Il cache la discussion à quelqu'un qui utilise votre appareil déverrouillé ; ce n'est pas un chiffrement supplémentaire.",
+    "lead": "Saisissez le mot de passe de votre compte pour ouvrir cette discussion.",
+    "unlockTitle": "Déverrouiller cette discussion",
+    "biometricHint": "Ouvrir aussi les discussions verrouillées avec l'empreinte ou le visage configurés sur ce téléphone. Toute personne dont l'empreinte ou le visage est enregistré sur le téléphone pourra alors les ouvrir."
+  },
+  "spoiler": {
+    "toggle": "Spoiler",
+    "hint": "Masquer jusqu'au toucher",
+    "show": "Touchez pour afficher"
   }
 }

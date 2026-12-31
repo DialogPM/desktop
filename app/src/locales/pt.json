@@ -537,6 +537,57 @@
     "slideToLock": "Deslize para cima para bloquear",
     "slideToCancel": "Deslize para a esquerda para cancelar"
   },
+  "voiceText": {
+    "on": "Voz em texto",
+    "onHint": "Leia as mensagens de voz e fale em vez de digitar.",
+    "auto": "Transcrever as mensagens de voz recebidas",
+    "autoHint": "O texto aparece sozinho abaixo de cada mensagem de voz.",
+    "dictation": "Ditado",
+    "lang": "Idioma padrão",
+    "langHint": "Usado no ditado e nas mensagens recebidas.",
+    "others": "Para baixar",
+    "all": "Ver todos os idiomas",
+    "isDefault": "Padrão",
+    "with": "junto com {{names}}",
+    "transcribe": "Transcrever",
+    "working": "Transcrevendo…",
+    "otherLang": "Outro idioma",
+    "nothing": "Nenhuma fala foi reconhecida.",
+    "failed": "Não foi possível transcrever esta mensagem.",
+    "dictateHint": "Você fala e o texto se escreve sozinho",
+    "spoken": "Idioma falado",
+    "listening": "Ouvindo…",
+    "starting": "Preparando…",
+    "discard": "Descartar o ditado",
+    "progress": "Baixando · {{done}} de {{total}}",
+    "stopDownload": "Parar o download",
+    "downloadFailed": "O download não terminou. Tente de novo: ele continua de onde parou.",
+    "downloadTitle": "Baixar {{name}}?",
+    "downloadBody": "{{size}}. Depois disso, a transcrição funciona sem internet.",
+    "dictationStopped": "O ditado parou. O que foi escrito foi mantido.",
+    "licences": "Licenças de código aberto",
+    "offerTitle": "Leia as mensagens de voz",
+    "offerBody": "O {{appName}} as transforma em texto, para você ler quando não puder ouvir.",
+    "offerRead": "As mensagens de voz recebidas também aparecem como texto",
+    "offerDictate": "Você pode ditar mensagens em vez de escrevê-las",
+    "offerLang": "O idioma das mensagens que você recebe",
+    "enable": "Ativar a transcrição",
+    "once": "Baixado uma única vez: {{name}} · {{size}}",
+    "downloading": "Baixando {{name}}…",
+    "soon": "O texto aparece aqui assim que estiver pronto.",
+    "intro": "A transcrição é feita no computador, com um modelo baixado para cada idioma. As gravações nunca chegam ao servidor.",
+    "here": "Neste computador",
+    "remove": "Excluir {{name}} deste computador",
+    "onDevice": "Transcrito no computador",
+    "local": "Transcrito no computador. O som não é enviado a lugar nenhum.",
+    "slow": "A transcrição de voz não está disponível neste computador: ela precisa de um processador mais rápido ou de mais memória.",
+    "noSpace": "Não há espaço suficiente no computador.",
+    "checking": "Verificando se o computador é rápido o bastante…",
+    "offerLocal": "Tudo acontece no computador, nada chega ao servidor",
+    "noDictation": "Este computador não é rápido o suficiente para o ditado.",
+    "speed": "Velocidade neste computador: {{full}}× / ao vivo {{live}}×",
+    "dictationHint": "O botão “Ditado” ao lado do microfone escreve o que você diz."
+  },
   "videoNote": {
     "record": "Gravar mensagem de vídeo",
     "send": "Enviar mensagem de vídeo",
@@ -964,6 +1015,10 @@
       "importConfirmBody": "Para saber quem usa a {{appName}}, os números de telefone desta agenda (nunca os nomes) são enviados ao servidor como hashes SHA-256. Esses hashes escondem pouco: o servidor poderia descobrir cada número experimentando-os todos. Apenas os compara com as contas que escolheram ser encontráveis e não os guarda. Só são enviados os números que parecem válidos, no máximo 3000 por dia.",
       "importConfirm": "Enviar e verificar",
       "importUnchecked": "Não verificados (limite atingido): {{count}} números."
+    },
+    "voiceText": {
+      "title": "Transcrição de voz",
+      "hint": "Mensagens de voz em texto, ditado, idiomas"
     },
     "appearance": {
       "title": "Aparência",
@@ -2959,5 +3014,21 @@
     "leftDay_other": "desaparece em {{count}} dias",
     "agoDay_one": "há {{count}} dia",
     "agoDay_other": "há {{count}} dias"
+  },
+  "chatLock": {
+    "locked": "Conversa bloqueada",
+    "lock": "Bloquear conversa",
+    "turnOff": "Desativar o bloqueio da conversa",
+    "title": "Bloquear esta conversa?",
+    "body": "A conversa só abrirá com a senha da sua conta, ou com a impressão digital ou o rosto nos telemóveis em que o permitir. O bloqueio também se aplica nos seus outros dispositivos. Esconde a conversa de quem use o seu dispositivo desbloqueado; não é uma encriptação adicional.",
+    "hint": "Esconde a conversa de quem use o seu dispositivo desbloqueado; não é uma encriptação adicional.",
+    "lead": "Digite a senha da sua conta para abrir esta conversa.",
+    "unlockTitle": "Desbloquear esta conversa",
+    "biometricHint": "Abrir também as conversas bloqueadas com a impressão digital ou o rosto configurados neste telemóvel. Qualquer pessoa com a impressão digital ou o rosto registados no telemóvel poderá abri-las."
+  },
+  "spoiler": {
+    "toggle": "Spoiler",
+    "hint": "Tapar até ao toque",
+    "show": "Toque para ver"
   }
 }

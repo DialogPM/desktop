@@ -55,7 +55,15 @@ export const ChatListItem = memo(function ChatListItem({ conv, active }: { conv:
 
   let preview: React.ReactNode = null;
   let lead: React.ReactNode = null;
-  if (typing) {
+  if (conv.locked) {
+    // Neither what was written nor who is writing now.
+    lead = (
+      <span className="chat-row-icon" style={{ color: "var(--faint)" }}>
+        <Icon name="lock" size={14} />
+      </span>
+    );
+    preview = <span data-testid="chat-locked">{t("chatLock.locked")}</span>;
+  } else if (typing) {
     preview = <span className="typing">{typing}</span>;
   } else if (conv.draft && !active) {
     preview = (

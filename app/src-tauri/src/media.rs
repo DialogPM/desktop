@@ -143,13 +143,7 @@ pub async fn read_media(
         }
         return std::fs::read(&p).map(tauri::ipc::Response::new).map_err(|e| e.to_string());
     }
-    // Only the active profile's media directory (and its core to decrypt).
-    let (core, root) = (profiles.core(), profiles.data_dir());
-    // From here on the path that was checked, not the one that was asked for.
-    let path = tauri::async_runtime::spawn_blocking(move || resolve(&root, &path))
-        .await
-        .map_err(|e| e.to_string())?
-        .map_err(|s| format!("forbidden: media unavailable ({s})"))?;
+    let (core, path) = stored(&profiles, path).await?;
     if let (Some(start), Some(end)) = (start, end) {
         if end.saturating_sub(start) > MAX_IPC_MEDIA {
             return Err("payload_too_large: media range is too large".to_string());
@@ -162,6 +156,23 @@ pub async fn read_media(
     }
     let bytes = read_whole(&core, path).await?.ok_or("payload_too_large: media file is too large")?;
     Ok(tauri::ipc::Response::new(bytes))
+}
+
+/// The active profile's core and the file in its media directory that `path` names: from here on
+/// the path that was checked, not the one that was asked for.
+async fn stored(profiles: &crate::profiles::Profiles, path: String) -> Result<(Core, PathBuf), String> {
+    let (core, root) = (profiles.core(), profiles.data_dir());
+    let path = tauri::async_runtime::spawn_blocking(move || resolve(&root, &path))
+        .await
+        .map_err(|e| e.to_string())?
+        .map_err(|s| format!("forbidden: media unavailable ({s})"))?;
+    Ok((core, path))
+}
+
+/// A stored attachment of the active profile, decrypted, for use inside this process (asr.rs).
+pub(crate) async fn read_stored(profiles: &crate::profiles::Profiles, path: String) -> Result<Vec<u8>, String> {
+    let (core, path) = stored(profiles, path).await?;
+    read_whole(&core, path).await?.ok_or_else(|| "payload_too_large: media file is too large".into())
 }
 
 pub fn serve(core: &Core, data_dir: &Path, request: &Request<Vec<u8>>) -> Response<Vec<u8>> {

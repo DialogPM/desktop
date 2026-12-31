@@ -7,6 +7,6 @@
   <key>NSCameraUsageDescription</key>
   <string>Dialog uses the camera for video calls, video messages and to scan QR codes (adding contacts, linking devices, verifying safety numbers).</string>
   <key>NSMicrophoneUsageDescription</key>
-  <string>Dialog uses the microphone for calls, voice messages and video messages.</string>
+  <string>Dialog uses the microphone for calls, voice messages, video messages and dictation.</string>
 </dict>
 </plist>

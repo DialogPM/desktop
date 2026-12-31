@@ -534,6 +534,57 @@
     "slideToLock": "向上滑动以锁定",
     "slideToCancel": "向左滑动以取消"
   },
+  "voiceText": {
+    "on": "语音变文字",
+    "onHint": "阅读语音消息，用说话代替打字。",
+    "auto": "自动转写收到的语音消息",
+    "autoHint": "文字会自动显示在每条语音消息下方。",
+    "dictation": "听写",
+    "lang": "默认语言",
+    "langHint": "用于听写和收到的消息。",
+    "others": "可下载",
+    "all": "查看所有语言",
+    "isDefault": "默认",
+    "with": "同时包含{{names}}",
+    "transcribe": "转为文字",
+    "working": "正在转写…",
+    "otherLang": "其他语言",
+    "nothing": "未识别到语音。",
+    "failed": "无法转写此消息。",
+    "dictateHint": "你说话，文字自动写出",
+    "spoken": "所说的语言",
+    "listening": "正在聆听…",
+    "starting": "正在准备…",
+    "discard": "放弃听写",
+    "progress": "正在下载 · {{done}} / {{total}}",
+    "stopDownload": "停止下载",
+    "downloadFailed": "下载未完成。请重试：将从中断处继续。",
+    "downloadTitle": "下载{{name}}？",
+    "downloadBody": "{{size}}。之后无需联网即可转写。",
+    "dictationStopped": "听写已停止。已写的内容已保留。",
+    "licences": "开源许可",
+    "offerTitle": "阅读语音消息",
+    "offerBody": "{{appName}} 会把语音转为文字，不方便听时也能阅读。",
+    "offerRead": "收到的语音消息也会以文字显示",
+    "offerDictate": "可以口述消息，无需打字",
+    "offerLang": "您收到的消息所用的语言",
+    "enable": "开启语音转文字",
+    "once": "只需下载一次：{{name}} · {{size}}",
+    "downloading": "正在下载{{name}}…",
+    "soon": "文字准备好后会立即显示在这里。",
+    "intro": "转写在电脑上完成，每种语言使用一个下载的模型。录音绝不会传到服务器。",
+    "here": "在此电脑上",
+    "remove": "从此电脑删除{{name}}",
+    "onDevice": "已在电脑上转写",
+    "local": "在电脑上转写。声音不会发送到任何地方。",
+    "slow": "此电脑无法使用语音转文字：需要更快的处理器或更大的内存。",
+    "noSpace": "电脑空间不足。",
+    "checking": "正在检查电脑速度是否足够…",
+    "offerLocal": "一切都在电脑上完成，不会传到服务器",
+    "noDictation": "此电脑的速度不足以进行听写。",
+    "speed": "此电脑上的速度：{{full}}× / 实时 {{live}}×",
+    "dictationHint": "麦克风旁的“听写”按钮会写下你说的话。"
+  },
   "videoNote": {
     "record": "录制视频消息",
     "send": "发送视频消息",
@@ -950,6 +1001,10 @@
       "importConfirmBody": "为了找出谁在使用 {{appName}}，此通讯录中的电话号码（从不包括姓名）会以 SHA-256 哈希的形式发送到服务器。这类哈希几乎无法保密：服务器可以逐一尝试所有号码而得出每个号码。服务器只将其与选择可被找到的账户比对，且不会保存。只发送看起来有效的号码，每天最多 3000 个。",
       "importConfirm": "发送并核对",
       "importUnchecked": "未核对（已达上限）：{{count}} 个号码。"
+    },
+    "voiceText": {
+      "title": "语音转文字",
+      "hint": "语音消息转文字、听写、语言"
     },
     "appearance": {
       "title": "外观",
@@ -2926,5 +2981,21 @@
     "visibleHours_other": "{{count}} 小时内可见",
     "leftDay_other": "{{count}} 天后消失",
     "agoDay_other": "{{count}} 天前"
+  },
+  "chatLock": {
+    "locked": "已锁定的聊天",
+    "lock": "锁定聊天",
+    "turnOff": "关闭聊天锁",
+    "title": "要锁定此聊天吗？",
+    "body": "此聊天只能用你的账户密码打开，或在你允许的手机上用指纹或面容打开。锁定也会在你的其他设备上生效。它可以向使用你已解锁设备的人隐藏此聊天，但不是额外的加密。",
+    "hint": "它可以向使用你已解锁设备的人隐藏此聊天，但不是额外的加密。",
+    "lead": "请输入账户密码以打开此聊天。",
+    "unlockTitle": "解锁此聊天",
+    "biometricHint": "也可以用这部手机上设置的指纹或面容打开已锁定的聊天。凡是指纹或面容已录入这部手机的人都能打开它们。"
+  },
+  "spoiler": {
+    "toggle": "剧透",
+    "hint": "遮住，点按后显示",
+    "show": "点按显示"
   }
 }

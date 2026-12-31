@@ -537,6 +537,57 @@
     "slideToLock": "Dra uppåt för att låsa",
     "slideToCancel": "Dra åt vänster för att avbryta"
   },
+  "voiceText": {
+    "on": "Röst till text",
+    "onHint": "Läs röstmeddelanden och tala i stället för att skriva.",
+    "auto": "Transkribera mottagna röstmeddelanden",
+    "autoHint": "Texten visas av sig själv under varje röstmeddelande.",
+    "dictation": "Diktering",
+    "lang": "Standardspråk",
+    "langHint": "Används för diktering och för mottagna meddelanden.",
+    "others": "Att ladda ner",
+    "all": "Visa alla språk",
+    "isDefault": "Standard",
+    "with": "tillsammans med {{names}}",
+    "transcribe": "Transkribera",
+    "working": "Transkriberar…",
+    "otherLang": "Annat språk",
+    "nothing": "Inget tal kändes igen.",
+    "failed": "Meddelandet kunde inte transkriberas.",
+    "dictateHint": "Du talar och texten skriver sig själv",
+    "spoken": "Talat språk",
+    "listening": "Lyssnar…",
+    "starting": "Förbereder…",
+    "discard": "Kasta dikteringen",
+    "progress": "Laddar ner · {{done}} av {{total}}",
+    "stopDownload": "Stoppa nedladdningen",
+    "downloadFailed": "Nedladdningen blev inte klar. Försök igen: den fortsätter där den slutade.",
+    "downloadTitle": "Ladda ner {{name}}?",
+    "downloadBody": "{{size}}. Därefter fungerar transkriberingen utan internet.",
+    "dictationStopped": "Dikteringen avbröts. Det som skrevs finns kvar.",
+    "licences": "Licenser för öppen källkod",
+    "offerTitle": "Läs röstmeddelanden",
+    "offerBody": "{{appName}} gör om dem till text, så att du kan läsa dem när du inte kan lyssna.",
+    "offerRead": "Mottagna röstmeddelanden visas också som text",
+    "offerDictate": "Du kan diktera meddelanden i stället för att skriva dem",
+    "offerLang": "Språket i meddelandena du får",
+    "enable": "Aktivera transkribering",
+    "once": "Laddas ner en enda gång: {{name}} · {{size}}",
+    "downloading": "Laddar ner {{name}}…",
+    "soon": "Texten visas här så snart den är klar.",
+    "intro": "Transkriberingen görs på datorn, med en modell som laddas ner för varje språk. Inspelningar når aldrig servern.",
+    "here": "På den här datorn",
+    "remove": "Ta bort {{name}} från datorn",
+    "onDevice": "Transkriberat på datorn",
+    "local": "Transkriberas på datorn. Ljudet skickas inte någonstans.",
+    "slow": "Rösttranskribering är inte tillgänglig på den här datorn: den kräver en snabbare processor eller mer minne.",
+    "noSpace": "Det finns inte tillräckligt med utrymme på datorn.",
+    "checking": "Kontrollerar om datorn är tillräckligt snabb…",
+    "offerLocal": "Allt sker på datorn, inget når servern",
+    "noDictation": "Den här datorn är inte tillräckligt snabb för diktering.",
+    "speed": "Hastighet på den här datorn: {{full}}× / direkt {{live}}×",
+    "dictationHint": "Knappen ”Diktering” bredvid mikrofonen skriver det du säger."
+  },
   "videoNote": {
     "record": "Spela in videomeddelande",
     "send": "Skicka videomeddelande",
@@ -964,6 +1015,10 @@
       "importConfirmBody": "För att se vem som använder {{appName}} skickas telefonnumren i den här adressboken (aldrig namnen) till servern som SHA-256-hashar. Sådana hashar döljer inte mycket: servern skulle kunna hitta varje nummer genom att prova alla. Den jämför dem bara med de konton som har valt att vara sökbara och sparar dem inte. Bara nummer som ser giltiga ut skickas, högst 3000 per dag.",
       "importConfirm": "Skicka och kontrollera",
       "importUnchecked": "Inte kontrollerade (gränsen nådd): {{count}} nummer."
+    },
+    "voiceText": {
+      "title": "Rösttranskribering",
+      "hint": "Röstmeddelanden som text, diktering, språk"
     },
     "appearance": {
       "title": "Utseende",
@@ -2959,5 +3014,21 @@
     "leftDay_other": "försvinner om {{count}} dagar",
     "agoDay_one": "{{count}} dag sedan",
     "agoDay_other": "{{count}} dagar sedan"
+  },
+  "chatLock": {
+    "locked": "Låst chatt",
+    "lock": "Lås chatten",
+    "turnOff": "Stäng av chattlåset",
+    "title": "Låsa den här chatten?",
+    "body": "Chatten öppnas bara med ditt kontolösenord, eller med fingeravtryck eller ansikte på telefoner där du tillåter det. Låset gäller även på dina andra enheter. Det döljer chatten för någon som använder din olåsta enhet; det är ingen extra kryptering.",
+    "hint": "Det döljer chatten för någon som använder din olåsta enhet; det är ingen extra kryptering.",
+    "lead": "Ange ditt kontolösenord för att öppna den här chatten.",
+    "unlockTitle": "Lås upp den här chatten",
+    "biometricHint": "Öppna även låsta chattar med fingeravtrycket eller ansiktet som är inställt på den här telefonen. Alla vars fingeravtryck eller ansikte finns på telefonen kan då öppna dem."
+  },
+  "spoiler": {
+    "toggle": "Spoiler",
+    "hint": "Täck över tills någon trycker",
+    "show": "Tryck för att visa"
   }
 }

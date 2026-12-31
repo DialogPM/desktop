@@ -3,7 +3,7 @@
 // This file is the contract with `app/src-tauri/src/commands.rs`.
 
 import type { CallSummary } from "./callStats";
-import { invoke, listen, type UnlistenFn } from "./ipc";
+import { invoke, invokeBytes, listen, type UnlistenFn } from "./ipc";
 import { reportIfMissingCommand } from "./staleBinary";
 import type { UpdateStatus } from "./updater";
 import type {
@@ -146,6 +146,8 @@ export const backend = {
   /** Unlinks this device on the server and wipes all local data. */
   logout: () => call<void>("logout"),
   getConnectionState: () => call<ConnectionState>("get_connection_state"),
+  /** There may be another network now: the open connection is checked, a missing one made at once. */
+  checkConnection: () => call<void>("set_network_available", { available: true }, true),
 
   // --- device linking by QR code (docs/API.md §13) ---------------------------
   // New device shows the code:   linkCreate → show QR → linkWait (resolves when approved).
@@ -760,6 +762,8 @@ export const backend = {
   /** seconds: 86400, 604800 or 2592000; null unpins. */
   pinMessage: (req: { message_id: string; seconds: number | null }) => call<Message>("pin_message", req),
   starMessage: (req: { message_id: string; starred: boolean }) => call<Message>("star_message", req),
+  /** Uncovers the photos and videos of a message sent behind a spoiler, on this device. */
+  revealSpoiler: (req: { message_id: string }) => call<Message>("reveal_spoiler", req),
   pinnedMessages: (req: { conversation_id: string }) => call<Message[]>("pinned_messages", req),
   starredMessages: () => call<Message[]>("starred_messages"),
 
@@ -802,7 +806,60 @@ export const backend = {
   assistantSendSuggestion: (req: { conversation_id: string }) => call<AssistantConvState>("assistant_send_suggestion", req),
   assistantApprove: (req: { conversation_id: string; approval_id: string; approve: boolean }) =>
     call<AssistantConvState>("assistant_approve", req),
+
+  // Speech to text, on this computer (app/src-tauri/src/asr.rs). The desktop app only.
+  asrStatus: () => call<AsrStatus>("asr_status"),
+  /** One at a time; the progress comes with the event "asr". */
+  asrDownload: (req: { id: string }) => call<null>("asr_download", req),
+  asrDownloadStop: (req: { id: string }) => call<null>("asr_download_stop", req),
+  asrDelete: (req: { id: string }) => call<null>("asr_delete", req),
+  /** How many times faster than speech this computer is with a language, and what that is enough for. */
+  asrProbe: (req: { lang: string }) => call<AsrSpeed>("asr_probe", req),
+  /** The text of a stored voice message. */
+  asrTranscribe: (req: { id: string; path: string; lang: string }) => call<string>("asr_transcribe", req),
+  asrCancel: (req: { id: string }) => call<null>("asr_cancel", req),
+  /** Starts a dictation; resolves once it can hear. */
+  asrDictate: (req: { id: string; lang: string }) => call<null>("asr_dictate", req),
+  /** The next piece of the microphone: 16-bit mono samples, sent as bytes. */
+  asrHear: (req: { id: string; rate: number; pcm: Uint8Array }) =>
+    invokeBytes<null>("asr_hear", req.pcm, { "x-dictation": req.id, "x-rate": String(req.rate) }),
+  asrFinish: (req: { id: string }) => call<string>("asr_finish", req),
+  asrDrop: (req: { id: string }) => call<null>("asr_drop", req),
+  asrUnload: () => call<null>("asr_unload"),
+  /** The text kept with a voice message, on this device only. */
+  transcriptGet: (req: { message_id: string }) => call<{ text: string; lang: string } | null>("transcript_get", req),
+  transcriptSet: (req: { message_id: string; text: string; lang: string }) => call<boolean>("transcript_set", req),
 };
+
+/** One download: a few languages that come together. */
+export interface AsrPack {
+  id: string;
+  /** What is downloaded, in bytes. */
+  size: number;
+  installed: boolean;
+  on_disk: number;
+  /** The app's code of each language, and its own name for itself. */
+  langs: { code: string; name: string }[];
+}
+
+export interface AsrStatus {
+  packs: AsrPack[];
+  /** What this computer lacks (memory, a processor instruction); null: nothing. */
+  missing: string | null;
+}
+
+export interface AsrSpeed {
+  full: number;
+  live: number;
+  transcribes: boolean;
+  dictates: boolean;
+}
+
+export type AsrEvent =
+  | { type: "download"; id: string; received: number; total: number }
+  | { type: "progress"; id: string; text: string; part: number }
+  /** `done` stays as it is, `open` may still change. */
+  | { type: "dictation"; id: string; done: string; open: string };
 
 /** Event names emitted by the Rust core. */
 export const EVENTS = {
@@ -822,6 +879,8 @@ export const EVENTS = {
 } as const;
 
 export interface EventPayloads {
+  /** Speech to text: a download, a transcription or a dictation went on. */
+  asr: AsrEvent;
   conversation_updated: Conversation;
   conversation_removed: { conversation_id: string };
   message: MessageEvent;

@@ -6,8 +6,10 @@ import { api } from "../../lib/api";
 import { formatDateTime } from "../../lib/format";
 import { useLocale } from "../../lib/hooks";
 import { MediaImg } from "../../components/MediaImg";
+import { isCovered } from "../../lib/spoiler";
 import type { Message } from "../../lib/types";
 import { FileCard, VideoThumb } from "../conversation/Attachments";
+import { revealSpoiler, SpoilerCover } from "../conversation/SpoilerCover";
 import { useLightbox } from "../conversation/uiStore";
 
 function useMedia(conversationId: string, kind: "media" | "files") {
@@ -22,21 +24,28 @@ function useMedia(conversationId: string, kind: "media" | "files") {
       alive = false;
     };
   }, [conversationId, kind]);
-  return list;
+  const replace = (m: Message) => setList((cur) => cur?.map((x) => (x.id === m.id ? m : x)) ?? null);
+  return { list, replace };
 }
 
 function MediaTab({ conversationId }: { conversationId: string }) {
   const { t } = useTranslation();
-  const list = useMedia(conversationId, "media");
+  const { list, replace } = useMedia(conversationId, "media");
   const open = useLightbox((s) => s.open);
+  const reveal = async (id: string) => {
+    const shown = await revealSpoiler(id);
+    if (shown) replace(shown);
+  };
   if (!list) return <Loader m="xl" />;
   const items = list.flatMap((m) => m.attachments.filter((a) => a.mime.startsWith("image/") || a.mime.startsWith("video/")).map((a, i) => ({ m, a, i })));
   if (!items.length) return <div className="list-empty">{t("info.noMedia")}</div>;
   return (
     <div className="media-grid">
       {items.map(({ m, a, i }) => (
-        <button type="button" key={a.id} onClick={() => a.local_path && a.mime.startsWith("image/") && open(m, i)} aria-label={a.file_name}>
-          {a.mime.startsWith("video/") && a.thumbnail ? (
+        <button type="button" key={a.id} onClick={() => (isCovered(a) ? void reveal(m.id) : a.local_path && a.mime.startsWith("image/") && open(m, i))} aria-label={isCovered(a) ? t("spoiler.show") : a.file_name}>
+          {isCovered(a) ? (
+            <SpoilerCover small />
+          ) : a.mime.startsWith("video/") && a.thumbnail ? (
             <VideoThumb thumbnail={a.thumbnail} />
           ) : a.mime.startsWith("video/") && !a.local_path ? (
             <span style={{ display: "flex", alignItems: "center", justifyContent: "center", height: "100%", color: "var(--muted)" }}>
@@ -54,7 +63,7 @@ function MediaTab({ conversationId }: { conversationId: string }) {
 function FilesTab({ conversationId }: { conversationId: string }) {
   const { t } = useTranslation();
   const locale = useLocale();
-  const list = useMedia(conversationId, "files");
+  const { list } = useMedia(conversationId, "files");
   if (!list) return <Loader m="xl" />;
   if (!list.length) return <div className="list-empty">{t("info.noFiles")}</div>;
   return (

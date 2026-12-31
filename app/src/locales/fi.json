@@ -537,6 +537,57 @@
     "slideToLock": "Lukitse liu'uttamalla ylös",
     "slideToCancel": "Peruuta liu'uttamalla vasemmalle"
   },
+  "voiceText": {
+    "on": "Puhe tekstiksi",
+    "onHint": "Lue ääniviestejä ja puhu kirjoittamisen sijaan.",
+    "auto": "Litteroi vastaanotetut ääniviestit",
+    "autoHint": "Teksti ilmestyy itsestään jokaisen ääniviestin alle.",
+    "dictation": "Sanelu",
+    "lang": "Oletuskieli",
+    "langHint": "Käytetään sanelussa ja vastaanotetuissa viesteissä.",
+    "others": "Ladattavissa",
+    "all": "Näytä kaikki kielet",
+    "isDefault": "Oletus",
+    "with": "mukana {{names}}",
+    "transcribe": "Litteroi",
+    "working": "Litteroidaan…",
+    "otherLang": "Toinen kieli",
+    "nothing": "Puhetta ei tunnistettu.",
+    "failed": "Viestiä ei voitu litteroida.",
+    "dictateHint": "Puhut, ja teksti kirjoittuu itsestään",
+    "spoken": "Puhuttu kieli",
+    "listening": "Kuunnellaan…",
+    "starting": "Valmistellaan…",
+    "discard": "Hylkää sanelu",
+    "progress": "Ladataan · {{done}} / {{total}}",
+    "stopDownload": "Pysäytä lataus",
+    "downloadFailed": "Lataus jäi kesken. Yritä uudelleen: se jatkuu siitä, mihin se jäi.",
+    "downloadTitle": "Ladataanko {{name}}?",
+    "downloadBody": "{{size}}. Sen jälkeen litterointi toimii ilman internetiä.",
+    "dictationStopped": "Sanelu keskeytyi. Kirjoitettu teksti säilyi.",
+    "licences": "Avoimen lähdekoodin lisenssit",
+    "offerTitle": "Lue ääniviestit",
+    "offerBody": "{{appName}} muuttaa ne tekstiksi, jotta voit lukea ne, kun et voi kuunnella.",
+    "offerRead": "Vastaanotetut ääniviestit näkyvät myös tekstinä",
+    "offerDictate": "Voit sanella viestejä kirjoittamisen sijaan",
+    "offerLang": "Saamiesi viestien kieli",
+    "enable": "Ota litterointi käyttöön",
+    "once": "Ladataan vain kerran: {{name}} · {{size}}",
+    "downloading": "Ladataan: {{name}}…",
+    "soon": "Teksti näkyy tässä heti, kun se on valmis.",
+    "intro": "Litterointi tehdään tietokoneella jokaiselle kielelle ladatulla mallilla. Tallenteet eivät koskaan päädy palvelimelle.",
+    "here": "Tällä tietokoneella",
+    "remove": "Poista {{name}} tältä tietokoneelta",
+    "onDevice": "Litteroitu tietokoneella",
+    "local": "Litteroidaan tietokoneella. Ääntä ei lähetetä mihinkään.",
+    "slow": "Puheen litterointi ei ole käytettävissä tällä tietokoneella: se vaatii nopeamman suorittimen tai enemmän muistia.",
+    "noSpace": "Tietokoneella ei ole tarpeeksi tilaa.",
+    "checking": "Tarkistetaan, onko tietokone riittävän nopea…",
+    "offerLocal": "Kaikki tapahtuu tietokoneella, mitään ei mene palvelimelle",
+    "noDictation": "Tämä tietokone ei ole tarpeeksi nopea saneluun.",
+    "speed": "Nopeus tällä tietokoneella: {{full}}× / reaaliaikainen {{live}}×",
+    "dictationHint": "Mikrofonin vieressä oleva ”Sanelu”-painike kirjoittaa sen, mitä sanot."
+  },
   "videoNote": {
     "record": "Tallenna videoviesti",
     "send": "Lähetä videoviesti",
@@ -964,6 +1015,10 @@
       "importConfirmBody": "Jotta nähdään, kuka käyttää {{appName}}ia, tämän osoitekirjan puhelinnumerot (ei koskaan nimiä) lähetetään palvelimelle SHA-256-tiivisteinä. Tällaiset tiivisteet eivät kätke paljoa: palvelin voisi selvittää jokaisen numeron kokeilemalla kaikkia. Se vain vertaa niitä tileihin, jotka ovat sallineet löytämisen, eikä säilytä niitä. Vain kelvollisilta näyttävät numerot lähetetään, enintään 3000 päivässä.",
       "importConfirm": "Lähetä ja tarkista",
       "importUnchecked": "Tarkistamatta (raja täynnä): {{count}} numeroa."
+    },
+    "voiceText": {
+      "title": "Puheen litterointi",
+      "hint": "Ääniviestit tekstinä, sanelu, kielet"
     },
     "appearance": {
       "title": "Ulkoasu",
@@ -2959,5 +3014,21 @@
     "leftDay_other": "katoaa {{count}} päivän kuluttua",
     "agoDay_one": "{{count}} päivä sitten",
     "agoDay_other": "{{count}} päivää sitten"
+  },
+  "chatLock": {
+    "locked": "Lukittu keskustelu",
+    "lock": "Lukitse keskustelu",
+    "turnOff": "Poista keskustelun lukitus käytöstä",
+    "title": "Lukitaanko tämä keskustelu?",
+    "body": "Keskustelu avautuu vain tilisi salasanalla tai sormenjäljellä tai kasvoilla niissä puhelimissa, joissa sallit sen. Lukitus on voimassa myös muilla laitteillasi. Se piilottaa keskustelun lukitsematonta laitettasi käyttävältä; se ei ole ylimääräinen salaus.",
+    "hint": "Se piilottaa keskustelun lukitsematonta laitettasi käyttävältä; se ei ole ylimääräinen salaus.",
+    "lead": "Avaa tämä keskustelu antamalla tilisi salasana.",
+    "unlockTitle": "Avaa tämän keskustelun lukitus",
+    "biometricHint": "Avaa myös lukitut keskustelut tähän puhelimeen määritetyllä sormenjäljellä tai kasvoilla. Kuka tahansa, jonka sormenjälki tai kasvot on tallennettu puhelimeen, voi silloin avata ne."
+  },
+  "spoiler": {
+    "toggle": "Spoileri",
+    "hint": "Peitä, kunnes napautetaan",
+    "show": "Näytä napauttamalla"
   }
 }

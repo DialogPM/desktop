@@ -44,6 +44,9 @@ export const useSendMedia = create<SendMediaState>()((set) => ({
  */
 export interface ComposerImagesState {
   byConv: Record<string, PickedFile[]>;
+  /** Chats whose waiting images go behind a spoiler. */
+  spoiler: Record<string, boolean>;
+  setSpoiler: (conversationId: string, on: boolean) => void;
   add: (conversationId: string, files: PickedFile[]) => void;
   replace: (conversationId: string, old: PickedFile, next: PickedFile) => void;
   remove: (conversationId: string, file: PickedFile) => void;
@@ -52,14 +55,16 @@ export interface ComposerImagesState {
 
 export const useComposerImages = create<ComposerImagesState>()((set) => ({
   byConv: {},
+  spoiler: {},
+  setSpoiler: (id, on) => set((s) => ({ spoiler: { ...s.spoiler, [id]: on } })),
   add: (id, files) => set((s) => ({ byConv: { ...s.byConv, [id]: [...(s.byConv[id] ?? []), ...files] } })),
   replace: (id, old, next) => set((s) => ({ byConv: { ...s.byConv, [id]: (s.byConv[id] ?? []).map((f) => (f === old ? next : f)) } })),
-  remove: (id, file) => set((s) => ({ byConv: { ...s.byConv, [id]: (s.byConv[id] ?? []).filter((f) => f !== file) } })),
+  remove: (id, file) => set((s) => ({ byConv: { ...s.byConv, [id]: (s.byConv[id] ?? []).filter((f) => f !== file) }, ...((s.byConv[id] ?? []).some((f) => f !== file) ? {} : { spoiler: { ...s.spoiler, [id]: false } }) })),
   clear: (id) =>
     set((s) => {
       const byConv = { ...s.byConv };
       delete byConv[id];
-      return { byConv };
+      return { byConv, spoiler: { ...s.spoiler, [id]: false } };
     }),
 }));
 

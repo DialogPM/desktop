@@ -1,5 +1,6 @@
 //! Tauri shell: starts the chat core and exposes it to the web UI as commands and events.
 
+mod asr;
 mod attention;
 mod badge;
 mod clipboard;
@@ -336,10 +337,11 @@ fn create_main_window(app: &tauri::App) -> tauri::Result<()> {
     // calls must keep arriving there (tray.rs).
     let builder = builder.background_throttling(tauri::utils::config::BackgroundThrottlingPolicy::Disabled);
     // A page that starts over (a profile opened or closed, a crash of the UI) has forgotten the
-    // compressed videos it was going to send.
-    let builder = builder.on_page_load(|_, payload| {
+    // compressed videos it was going to send, and the language pack it was downloading.
+    let builder = builder.on_page_load(|webview, payload| {
         if payload.event() == tauri::webview::PageLoadEvent::Started {
             video_shrink::page_started();
+            asr::page_started(webview.app_handle());
         }
     });
     builder.build()?;
@@ -490,6 +492,7 @@ pub fn run() {
             app.manage(links::Links::default());
             app.manage(attention::Clicked::default());
             app.manage(tray::Tray::default());
+            app.manage(asr::Asr::new(app.handle().clone(), &data_dir));
             {
                 use tauri_plugin_deep_link::DeepLinkExt;
                 // An AppImage has no installer to register the scheme.

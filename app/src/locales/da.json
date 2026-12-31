@@ -537,6 +537,57 @@
     "slideToLock": "Skub op for at låse",
     "slideToCancel": "Skub til venstre for at annullere"
   },
+  "voiceText": {
+    "on": "Tale til tekst",
+    "onHint": "Læs talebeskeder, og tal i stedet for at skrive.",
+    "auto": "Transskriber modtagne talebeskeder",
+    "autoHint": "Teksten vises af sig selv under hver talebesked.",
+    "dictation": "Diktering",
+    "lang": "Standardsprog",
+    "langHint": "Bruges til diktering og til modtagne beskeder.",
+    "others": "Kan hentes",
+    "all": "Se alle sprog",
+    "isDefault": "Standard",
+    "with": "sammen med {{names}}",
+    "transcribe": "Transskriber",
+    "working": "Transskriberer…",
+    "otherLang": "Et andet sprog",
+    "nothing": "Der blev ikke genkendt nogen tale.",
+    "failed": "Beskeden kunne ikke transskriberes.",
+    "dictateHint": "Du taler, og teksten skriver sig selv",
+    "spoken": "Talt sprog",
+    "listening": "Lytter…",
+    "starting": "Gør klar…",
+    "discard": "Kassér dikteringen",
+    "progress": "Henter · {{done}} af {{total}}",
+    "stopDownload": "Stop hentningen",
+    "downloadFailed": "Hentningen blev ikke færdig. Prøv igen: den fortsætter, hvor den slap.",
+    "downloadTitle": "Vil du hente {{name}}?",
+    "downloadBody": "{{size}}. Derefter virker transskriptionen uden internet.",
+    "dictationStopped": "Dikteringen stoppede. Det skrevne er bevaret.",
+    "licences": "Open source-licenser",
+    "offerTitle": "Læs talebeskeder",
+    "offerBody": "{{appName}} omdanner dem til tekst, så du kan læse dem, når du ikke kan lytte.",
+    "offerRead": "Modtagne talebeskeder vises også som tekst",
+    "offerDictate": "Du kan diktere beskeder i stedet for at skrive dem",
+    "offerLang": "Sproget i de beskeder, du modtager",
+    "enable": "Slå transskription til",
+    "once": "Hentes kun én gang: {{name}} · {{size}}",
+    "downloading": "Henter {{name}}…",
+    "soon": "Teksten vises her, så snart den er klar.",
+    "intro": "Transskriptionen sker på computeren med en model, der hentes for hvert sprog. Optagelser når aldrig serveren.",
+    "here": "På denne computer",
+    "remove": "Slet {{name}} fra denne computer",
+    "onDevice": "Transskriberet på computeren",
+    "local": "Transskriberes på computeren. Lyden sendes ingen steder hen.",
+    "slow": "Transskription af tale er ikke tilgængelig på denne computer: den kræver en hurtigere processor eller mere hukommelse.",
+    "noSpace": "Der er ikke plads nok på computeren.",
+    "checking": "Tjekker, om computeren er hurtig nok…",
+    "offerLocal": "Alt sker på computeren, intet når serveren",
+    "noDictation": "Denne computer er ikke hurtig nok til diktering.",
+    "speed": "Hastighed på denne computer: {{full}}× / live {{live}}×",
+    "dictationHint": "Knappen “Diktering” ved siden af mikrofonen skriver, hvad du siger."
+  },
   "videoNote": {
     "record": "Optag videobesked",
     "send": "Send videobesked",
@@ -964,6 +1015,10 @@
       "importConfirmBody": "For at finde ud af, hvem der bruger {{appName}}, sendes telefonnumrene i denne adressebog (aldrig navnene) til serveren som SHA-256-hashes. Sådanne hashes skjuler ikke meget: Serveren kunne finde hvert nummer ved at prøve dem alle. Den sammenligner dem kun med de konti, der har valgt at kunne findes, og gemmer dem ikke. Kun numre, der ser gyldige ud, sendes, højst 3000 om dagen.",
       "importConfirm": "Send og tjek",
       "importUnchecked": "Ikke tjekket (grænsen er nået): {{count}} numre."
+    },
+    "voiceText": {
+      "title": "Transskription af tale",
+      "hint": "Talebeskeder som tekst, diktering, sprog"
     },
     "appearance": {
       "title": "Udseende",
@@ -2959,5 +3014,21 @@
     "leftDay_other": "forsvinder om {{count}} dage",
     "agoDay_one": "{{count}} dag siden",
     "agoDay_other": "{{count}} dage siden"
+  },
+  "chatLock": {
+    "locked": "Låst chat",
+    "lock": "Lås chat",
+    "turnOff": "Slå chatlås fra",
+    "title": "Lås denne chat?",
+    "body": "Chatten åbnes kun med adgangskoden til din konto eller med fingeraftryk eller ansigt på telefoner, hvor du tillader det. Låsen gælder også på dine andre enheder. Den skjuler chatten for en person, der bruger din ulåste enhed; det er ikke ekstra kryptering.",
+    "hint": "Den skjuler chatten for en person, der bruger din ulåste enhed; det er ikke ekstra kryptering.",
+    "lead": "Indtast adgangskoden til din konto for at åbne denne chat.",
+    "unlockTitle": "Lås denne chat op",
+    "biometricHint": "Åbn også låste chats med det fingeraftryk eller ansigt, der er sat op på denne telefon. Alle, hvis fingeraftryk eller ansigt ligger på telefonen, kan så åbne dem."
+  },
+  "spoiler": {
+    "toggle": "Spoiler",
+    "hint": "Dæk til, indtil der trykkes",
+    "show": "Tryk for at vise"
   }
 }

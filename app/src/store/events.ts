@@ -1,6 +1,7 @@
 // Subscribes to core events and keeps the store in sync. Also drives desktop
 // notifications and the unread counter in the document title.
 
+import { isChatHidden } from "../lib/chatLock";
 import { BRAND_NAME } from "../brand";
 import { notifications } from "@mantine/notifications";
 import i18n from "../i18n";
@@ -70,7 +71,7 @@ function chatOf(conversationId: string): NotificationChat | undefined {
 
 function markActiveRead() {
   const { activeId, conversations } = getApp();
-  if (activeId && conversations[activeId] && isUnread(conversations[activeId]) && windowFocused()) {
+  if (activeId && conversations[activeId] && isUnread(conversations[activeId]) && !isChatHidden(conversations[activeId]) && windowFocused()) {
     void api.markRead({ conversation_id: activeId }).catch(() => undefined);
   }
 }
@@ -145,10 +146,12 @@ function onNotice(n: Notice) {
 function onConferenceReminder(r: ConferenceReminder) {
   const t = i18n.t.bind(i18n);
   const title = t(r.kind === "start" ? "conference.reminderStart" : "conference.reminderSoon");
+  // A locked chat: that something starts, not what.
+  const locked = !!getApp().conversations[r.conversation_id]?.locked;
   notifications.show({
     color: "teal",
     title,
-    message: r.title,
+    message: locked ? t("chatLock.locked") : r.title,
     autoClose: r.kind === "start" ? false : 20_000,
     style: { cursor: "pointer" },
     onClick: () => {
@@ -161,7 +164,7 @@ function onConferenceReminder(r: ConferenceReminder) {
   if (prefs.sound) playIncoming();
   if (windowFocused() || !prefs.desktop) return;
   // "Notification preview" off: the OS may show it on the lock screen, so no title.
-  if (getAppearance().notifPreview) void showNotification(title, r.title, chatOf(r.conversation_id));
+  if (getAppearance().notifPreview && !locked) void showNotification(title, r.title, chatOf(r.conversation_id));
   else void showNotification(BRAND_NAME, title, chatOf(r.conversation_id));
 }
 
@@ -182,7 +185,7 @@ function onMissedCall(ev: MissedCallEvent) {
       muted: !callNotifies(conv, { dnd: false, profile: activeProfile() }),
       dnd: dndActive(),
       notify: getNotifyPrefs().desktop,
-      preview: getAppearance().notifPreview,
+      preview: getAppearance().notifPreview && !conv?.locked,
       brand: BRAND_NAME,
     },
     i18n.t.bind(i18n),
@@ -206,7 +209,7 @@ export function startEventBridge(): () => void {
       const muted = !messageNotifies(conv, ev.message, { dnd: dndActive(), profile: activeProfile() });
       // With sessions on, a message of another session than the one open is announced like one
       // of another chat and stays unread (features/sessions).
-      const active = s.activeId === ev.conversation_id && messageInView(ev.message, conv);
+      const active = s.activeId === ev.conversation_id && !isChatHidden(conv) && messageInView(ev.message, conv);
       if (active && windowFocused()) {
         void api.markRead({ conversation_id: ev.conversation_id }).catch(() => undefined);
         if (!muted && prefs.soundInChat && !ev.message.silent) playInChat();
@@ -220,7 +223,8 @@ export function startEventBridge(): () => void {
       const t = i18n.t.bind(i18n);
       // "Notification preview" off: neither the content nor who sent it (sender or group name)
       // goes into the notification, which the OS may show on the lock screen or keep in its history.
-      if (!getAppearance().notifPreview) {
+      // A locked chat is announced the same way.
+      if (!getAppearance().notifPreview || conv?.locked) {
         void showNotification(BRAND_NAME, t("notifications.hidden"), chatOf(ev.conversation_id));
         return;
       }
@@ -336,6 +340,12 @@ export function startEventBridge(): () => void {
   window.addEventListener("focus", onFocus);
   document.addEventListener("visibilitychange", onFocus);
 
+  // The system noticed a change of network. "offline" is only a reason to check too: on some
+  // systems it is said while a connection still works.
+  const onNetwork = () => void api.checkConnection().catch(() => undefined);
+  window.addEventListener("online", onNetwork);
+  window.addEventListener("offline", onNetwork);
+
   // Unread count in the document title.
   const updateTitle = () => {
     const convs = Object.values(getApp().conversations);
@@ -357,6 +367,8 @@ export function startEventBridge(): () => void {
     subs.forEach((p) => void p.then((un) => un()));
     window.removeEventListener("focus", onFocus);
     document.removeEventListener("visibilitychange", onFocus);
+    window.removeEventListener("online", onNetwork);
+    window.removeEventListener("offline", onNetwork);
     unsubTitle();
   };
 }

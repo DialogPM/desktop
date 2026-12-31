@@ -32,6 +32,9 @@ function SendMediaInner() {
   const [caption, setCaption] = useState("");
   const [sending, setSending] = useState(false);
   const [viewOnceOn, setViewOnce] = useState(false);
+  // Photos and videos covered until each person reveals them (not files).
+  const [spoilerOn, setSpoiler] = useState(false);
+  const covered = spoilerOn && mode === "media" ? { spoiler: true } : {};
   const [silent, setSilent] = useState(false);
   // HD: this send in high (or standard) quality instead of the media setting.
   const [hd, setHd] = useState(() => useMediaSettings.getState().high_quality);
@@ -51,7 +54,7 @@ function SendMediaInner() {
   }, []);
   const offerCompress = canShrink && mode === "media" && files.some(worthShrinking);
   const hasPhoto = mode === "media" && files.some(isImg);
-  const photo = async (f: PickedFile): Promise<OutgoingAttachment> => ({ ...(await imageAttachment(f)), hd });
+  const photo = async (f: PickedFile): Promise<OutgoingAttachment> => ({ ...(await imageAttachment(f)), hd, ...covered });
   // Image being annotated (index into `files`).
   const [annotating, setAnnotating] = useState<number | null>(null);
   // View once: exactly one photo or video, without a caption.
@@ -70,7 +73,7 @@ function SendMediaInner() {
     // With a frame of it, seen before it is downloaded; a view-once video shows nothing.
     const video = async (f: PickedFile) => {
       const file = copies.get(f) ?? f;
-      return toOutgoingAttachment(file, "video", viewOnce ? {} : await pickedVideoFrame(file));
+      return toOutgoingAttachment(file, "video", { ...(viewOnce ? {} : await pickedVideoFrame(file)), ...covered });
     };
     try {
       if (toShrink.length) {
@@ -228,6 +231,9 @@ function SendMediaInner() {
               {t("composer.sendOriginal")}
             </Button>
           </Group>
+        )}
+        {mode === "media" && (
+          <Checkbox label={t("spoiler.toggle")} description={t("spoiler.hint")} checked={spoilerOn} disabled={sending} onChange={(e) => setSpoiler(e.currentTarget.checked)} />
         )}
         <Checkbox label={t("composer.sendSilent")} checked={silent} onChange={(e) => setSilent(e.currentTarget.checked)} />
         <Group gap="xs" wrap="nowrap" align="flex-end">

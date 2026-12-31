@@ -537,6 +537,57 @@
     "slideToLock": "Qulflash uchun yuqoriga suring",
     "slideToCancel": "Bekor qilish uchun chapga suring"
   },
+  "voiceText": {
+    "on": "Ovozdan matnga",
+    "onHint": "Ovozli xabarlarni o‘qing va yozish o‘rniga gapiring.",
+    "auto": "Qabul qilingan ovozli xabarlarni matnga aylantirish",
+    "autoHint": "Matn har bir ovozli xabar ostida o‘zi paydo bo‘ladi.",
+    "dictation": "Diktant",
+    "lang": "Asosiy til",
+    "langHint": "Diktant va qabul qilingan xabarlar uchun ishlatiladi.",
+    "others": "Yuklab olish uchun",
+    "all": "Barcha tillarni ko‘rish",
+    "isDefault": "Asosiy",
+    "with": "birga keladi: {{names}}",
+    "transcribe": "Matnga aylantirish",
+    "working": "Aylantirilmoqda…",
+    "otherLang": "Boshqa til",
+    "nothing": "Nutq aniqlanmadi.",
+    "failed": "Bu xabarni matnga aylantirib bo‘lmadi.",
+    "dictateHint": "Siz gapirasiz, matn o‘zi yoziladi",
+    "spoken": "Nutq tili",
+    "listening": "Tinglanmoqda…",
+    "starting": "Tayyorlanmoqda…",
+    "discard": "Diktantni bekor qilish",
+    "progress": "Yuklab olinmoqda · {{done}} / {{total}}",
+    "stopDownload": "Yuklab olishni to‘xtatish",
+    "downloadFailed": "Yuklab olish tugamadi. Qayta urinib ko‘ring: to‘xtagan joyidan davom etadi.",
+    "downloadTitle": "{{name}} yuklab olinsinmi?",
+    "downloadBody": "{{size}}. Shundan keyin aylantirish internetsiz ishlaydi.",
+    "dictationStopped": "Diktant to‘xtadi. Yozilgan matn saqlandi.",
+    "licences": "Ochiq kodli litsenziyalar",
+    "offerTitle": "Ovozli xabarlarni oʻqing",
+    "offerBody": "{{appName}} ularni matnga aylantiradi, tinglay olmaganingizda oʻqishingiz mumkin.",
+    "offerRead": "Qabul qilingan ovozli xabarlar matn koʻrinishida ham chiqadi",
+    "offerDictate": "Xabarlarni yozish oʻrniga aytib yozdirishingiz mumkin",
+    "offerLang": "Sizga keladigan xabarlar tili",
+    "enable": "Matnga aylantirishni yoqish",
+    "once": "Faqat bir marta yuklab olinadi: {{name}} · {{size}}",
+    "downloading": "{{name}} yuklab olinmoqda…",
+    "soon": "Matn tayyor boʻlishi bilan shu yerda chiqadi.",
+    "intro": "Aylantirish kompyuterda, har bir til uchun yuklab olingan model yordamida bajariladi. Yozuvlar hech qachon serverga yetib bormaydi.",
+    "here": "Bu kompyuterda",
+    "remove": "{{name}} tilini kompyuterdan o‘chirish",
+    "onDevice": "Kompyuterda matnga aylantirildi",
+    "local": "Kompyuterda matnga aylantiriladi. Ovoz hech qayerga yuborilmaydi.",
+    "slow": "Ovozni matnga aylantirish bu kompyuterda mavjud emas: tezroq protsessor yoki ko‘proq xotira kerak.",
+    "noSpace": "Kompyuterda joy yetarli emas.",
+    "checking": "Kompyuter yetarlicha tezmi, tekshirilmoqda…",
+    "offerLocal": "Hammasi kompyuterda bajariladi, serverga hech narsa yetib bormaydi",
+    "noDictation": "Bu kompyuter diktant uchun yetarlicha tez emas.",
+    "speed": "Bu kompyuterdagi tezlik: {{full}}× / jonli {{live}}×",
+    "dictationHint": "Mikrofon yonidagi “Diktant” tugmasi aytganlaringizni yozadi."
+  },
   "videoNote": {
     "record": "Video xabar yozish",
     "send": "Video xabarni yuborish",
@@ -964,6 +1015,10 @@
       "importConfirmBody": "{{appName}} dan kim foydalanishini topish uchun bu manzillar kitobidagi telefon raqamlari (ismlar hech qachon emas) serverga SHA-256 xeshlari sifatida yuboriladi. Bunday xeshlar koʻp narsani yashirmaydi: server barcha raqamlarni sinab koʻrib, har birini topishi mumkin. U ularni faqat topiladigan boʻlishni tanlagan hisoblar bilan solishtiradi va saqlab qolmaydi. Faqat toʻgʻri koʻrinadigan raqamlar yuboriladi, kuniga koʻpi bilan 3000 ta.",
       "importConfirm": "Yuborish va tekshirish",
       "importUnchecked": "Tekshirilmadi (chegaraga yetildi): {{count}} ta raqam."
+    },
+    "voiceText": {
+      "title": "Ovozni matnga aylantirish",
+      "hint": "Ovozli xabarlar matnda, diktant, tillar"
     },
     "appearance": {
       "title": "Koʻrinish",
@@ -2955,5 +3010,21 @@
     "visibleHours_other": "{{count}} soat koʻrinadi",
     "leftDay_other": "{{count}} kundan keyin yoʻqoladi",
     "agoDay_other": "{{count}} kun oldin"
+  },
+  "chatLock": {
+    "locked": "Qulflangan chat",
+    "lock": "Chatni qulflash",
+    "turnOff": "Chat qulfini o‘chirish",
+    "title": "Bu chat qulflansinmi?",
+    "body": "Chat faqat hisob parolingiz bilan yoki siz ruxsat bergan telefonlarda barmoq izi yoki yuz bilan ochiladi. Qulf boshqa qurilmalaringizda ham amal qiladi. U chatni qulfi ochiq qurilmangizdan foydalanayotgan odamdan yashiradi; bu qo‘shimcha shifrlash emas.",
+    "hint": "U chatni qulfi ochiq qurilmangizdan foydalanayotgan odamdan yashiradi; bu qo‘shimcha shifrlash emas.",
+    "lead": "Bu chatni ochish uchun hisob parolingizni kiriting.",
+    "unlockTitle": "Bu chatni qulfdan chiqarish",
+    "biometricHint": "Qulflangan chatlarni ham shu telefonda sozlangan barmoq izi yoki yuz bilan oching. Barmoq izi yoki yuzi telefonda saqlangan har kim ularni ocha oladi."
+  },
+  "spoiler": {
+    "toggle": "Spoyler",
+    "hint": "Bosilguncha yopib turish",
+    "show": "Ko‘rish uchun bosing"
   }
 }

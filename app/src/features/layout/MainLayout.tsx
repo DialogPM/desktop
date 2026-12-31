@@ -1,3 +1,5 @@
+import { useChatHidden } from "../../lib/chatLock";
+import { ChatLockView } from "../lock/ChatLockView";
 import { BRAND_NAME } from "../../brand";
 import { CallBar } from "../calls/CallBar";
 import { CallFeedbackPrompt } from "../calls/CallFeedbackPrompt";
@@ -105,6 +107,8 @@ export function MainLayout() {
   const listWidth = useAppearance((s) => s.listWidth);
   const conversationExists = useApp((s) => (activeId ? !!s.conversations[activeId] : false));
   const active = conversationExists ? activeId : null;
+  // A locked chat: the password in its place, and nothing of it over the window either.
+  const hidden = useChatHidden(active);
 
   let content;
   let tabbar = false;
@@ -120,6 +124,7 @@ export function MainLayout() {
       // Notices, calls and stories are tabs.
       tabbar = sidebar === "notices" || sidebar === "calls" || sidebar === "stories";
     }
+    else if (active && hidden) pane = <ChatLockView key={active} conversationId={active} />;
     else if (active && infoOpen) pane = <InfoPanel conversationId={active} />;
     else if (active) pane = <ConversationView key={active} conversationId={active} />;
     else {
@@ -160,9 +165,9 @@ export function MainLayout() {
         </aside>
         <PaneResizer />
         <main className="pane pane-main pane-chat">
-          {active ? <ConversationView key={active} conversationId={active} /> : <EmptyMain />}
+          {!active ? <EmptyMain /> : hidden ? <ChatLockView key={active} conversationId={active} /> : <ConversationView key={active} conversationId={active} />}
         </main>
-        {active && infoOpen && (
+        {active && infoOpen && !hidden && (
           <aside className="pane pane-info">
             <InfoPanel conversationId={active} />
           </aside>
@@ -184,8 +189,8 @@ export function MainLayout() {
         {content}
       </div>
       {tabbar && <TabBar />}
-      <Lightbox />
-      <ViewOnceViewer />
+      {!hidden && <Lightbox />}
+      {!hidden && <ViewOnceViewer />}
       <CallScreen />
       <GroupCallScreen />
       <CallFeedbackPrompt />
@@ -195,8 +200,8 @@ export function MainLayout() {
       <LocalPasswordNudge />
       <WeakPasswordNudge />
       <LoginRequestPrompt />
-      <SendMediaModal />
-      <MessageDialogs />
+      {!hidden && <SendMediaModal />}
+      {!hidden && <MessageDialogs />}
     </div>
   );
 }

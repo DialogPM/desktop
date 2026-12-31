@@ -6,10 +6,12 @@ import { api } from "../../lib/api";
 import { isMuted } from "../../lib/format";
 import { disappearingLabel } from "../../lib/messageText";
 import { MediaImg } from "../../components/MediaImg";
+import { isCovered } from "../../lib/spoiler";
 import type { Conversation, Message } from "../../lib/types";
 import { useApp } from "../../store/app";
-import { openDisappearingDialog } from "../chats/dialogs";
+import { openDisappearingDialog, toggleChatLock } from "../chats/dialogs";
 import { VideoThumb } from "../conversation/Attachments";
+import { revealSpoiler, SpoilerCover } from "../conversation/SpoilerCover";
 import { useLightbox } from "../conversation/uiStore";
 import { patchConversation } from "../../store/actions";
 import { toggleMute } from "./infoActions";
@@ -70,6 +72,10 @@ export function MediaSection({ conversationId, onView }: { conversationId: strin
     m.attachments.filter((a) => a.mime.startsWith("image/") || a.mime.startsWith("video/")).map((a, i) => ({ m, a, i })),
   );
   const thumbs = items.slice(0, 3);
+  const reveal = async (id: string) => {
+    const shown = await revealSpoiler(id);
+    if (shown) setMedia((list) => list?.map((m) => (m.id === id ? shown : m)) ?? null);
+  };
 
   return (
     <Sect>
@@ -83,8 +89,10 @@ export function MediaSection({ conversationId, onView }: { conversationId: strin
       {thumbs.length > 0 && (
         <div className="media-thumbs">
           {thumbs.map(({ m, a, i }) => (
-            <button type="button" key={a.id} onClick={() => a.local_path && a.mime.startsWith("image/") && openLightbox(m, i)} aria-label={a.file_name}>
-              {a.mime.startsWith("video/") && a.thumbnail ? (
+            <button type="button" key={a.id} onClick={() => (isCovered(a) ? void reveal(m.id) : a.local_path && a.mime.startsWith("image/") && openLightbox(m, i))} aria-label={isCovered(a) ? t("spoiler.show") : a.file_name}>
+              {isCovered(a) ? (
+                <SpoilerCover small />
+              ) : a.mime.startsWith("video/") && a.thumbnail ? (
                 <VideoThumb thumbnail={a.thumbnail} />
               ) : (
                 (a.local_path || a.thumbnail) && (
@@ -114,6 +122,7 @@ export function ChatToggles({ conv, extra }: { conv: Conversation; extra?: React
         on={muted}
         onToggle={() => toggleMute(conv)}
       />
+      <ToggleRow icon={<Icon name="lock" size={19} />} label={t("chatLock.lock")} sub={t("chatLock.hint")} on={!!conv.locked} onToggle={() => void toggleChatLock(conv)} />
       {!conv.left && (
         <ToggleRow
           icon={<Icon name="clock" size={19} />}

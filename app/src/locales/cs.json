@@ -543,6 +543,57 @@
     "slideToLock": "Posunutím nahoru zamknete",
     "slideToCancel": "Posunutím doleva zrušíte"
   },
+  "voiceText": {
+    "on": "Hlas na text",
+    "onHint": "Čtěte hlasové zprávy a mluvte místo psaní.",
+    "auto": "Přepisovat přijaté hlasové zprávy",
+    "autoHint": "Text se sám objeví pod každou hlasovou zprávou.",
+    "dictation": "Diktování",
+    "lang": "Výchozí jazyk",
+    "langHint": "Používá se pro diktování a pro přijaté zprávy.",
+    "others": "Ke stažení",
+    "all": "Zobrazit všechny jazyky",
+    "isDefault": "Výchozí",
+    "with": "společně s: {{names}}",
+    "transcribe": "Přepsat",
+    "working": "Přepisuje se…",
+    "otherLang": "Jiný jazyk",
+    "nothing": "Nebyla rozpoznána žádná řeč.",
+    "failed": "Tuto zprávu se nepodařilo přepsat.",
+    "dictateHint": "Vy mluvíte a text se píše sám",
+    "spoken": "Mluvený jazyk",
+    "listening": "Poslouchám…",
+    "starting": "Připravuje se…",
+    "discard": "Zahodit diktování",
+    "progress": "Stahování · {{done}} z {{total}}",
+    "stopDownload": "Zastavit stahování",
+    "downloadFailed": "Stahování se nedokončilo. Zkuste to znovu: bude pokračovat tam, kde skončilo.",
+    "downloadTitle": "Stáhnout {{name}}?",
+    "downloadBody": "{{size}}. Potom přepis funguje bez internetu.",
+    "dictationStopped": "Diktování se zastavilo. Napsaný text zůstal zachován.",
+    "licences": "Licence open source",
+    "offerTitle": "Čtěte hlasové zprávy",
+    "offerBody": "{{appName}} je převede na text, abyste si je mohli přečíst, když je nemůžete poslouchat.",
+    "offerRead": "Přijaté hlasové zprávy se zobrazí i jako text",
+    "offerDictate": "Zprávy můžete diktovat místo psaní",
+    "offerLang": "Jazyk zpráv, které dostáváte",
+    "enable": "Zapnout přepis",
+    "once": "Stahuje se jen jednou: {{name}} · {{size}}",
+    "downloading": "Stahování: {{name}}…",
+    "soon": "Text se tu objeví, jakmile bude hotový.",
+    "intro": "Přepis probíhá v počítači pomocí modelu staženého pro každý jazyk. Nahrávky se nikdy nedostanou na server.",
+    "here": "V tomto počítači",
+    "remove": "Smazat {{name}} z tohoto počítače",
+    "onDevice": "Přepsáno v počítači",
+    "local": "Přepisuje se v počítači. Zvuk se nikam neposílá.",
+    "slow": "Přepis hlasu není na tomto počítači dostupný: potřebuje rychlejší procesor nebo více paměti.",
+    "noSpace": "V počítači není dost místa.",
+    "checking": "Zjišťuje se, zda je počítač dost rychlý…",
+    "offerLocal": "Vše probíhá v počítači, na server se nic nedostane",
+    "noDictation": "Tento počítač není na diktování dost rychlý.",
+    "speed": "Rychlost na tomto počítači: {{full}}× / živě {{live}}×",
+    "dictationHint": "Tlačítko „Diktování“ vedle mikrofonu zapisuje, co říkáte."
+  },
   "videoNote": {
     "record": "Nahrát videozprávu",
     "send": "Odeslat videozprávu",
@@ -992,6 +1043,10 @@
       "importConfirmBody": "Aby se zjistilo, kdo používá {{appName}}, odešlou se telefonní čísla z tohoto adresáře (nikdy jména) na server jako hashe SHA-256. Takové hashe toho moc neskryjí: server by mohl každé číslo zjistit vyzkoušením všech. Porovnává je jen s účty, které se rozhodly být dohledatelné, a neukládá je. Odesílají se jen čísla, která vypadají platně, nejvýš 3000 denně.",
       "importConfirm": "Odeslat a ověřit",
       "importUnchecked": "Neověřeno (dosažen limit): {{count}} čísel."
+    },
+    "voiceText": {
+      "title": "Přepis hlasu",
+      "hint": "Hlasové zprávy jako text, diktování, jazyky"
     },
     "appearance": {
       "title": "Vzhled",
@@ -3025,5 +3080,21 @@
     "agoDay_few": "před {{count}} dny",
     "agoDay_many": "před {{count}} dne",
     "agoDay_other": "před {{count}} dny"
+  },
+  "chatLock": {
+    "locked": "Zamčený chat",
+    "lock": "Zamknout chat",
+    "turnOff": "Vypnout zámek chatu",
+    "title": "Zamknout tento chat?",
+    "body": "Chat půjde otevřít jen heslem k účtu, nebo otiskem prstu či obličejem na telefonech, kde to povolíte. Zámek platí i na vašich dalších zařízeních. Skryje chat před někým, kdo používá vaše odemčené zařízení; nejde o další šifrování.",
+    "hint": "Skryje chat před někým, kdo používá vaše odemčené zařízení; nejde o další šifrování.",
+    "lead": "Pro otevření tohoto chatu zadejte heslo k účtu.",
+    "unlockTitle": "Odemknout tento chat",
+    "biometricHint": "Otevírat také zamčené chaty otiskem prstu nebo obličejem nastaveným v tomto telefonu. Otevřít je pak může každý, kdo má v telefonu uložený otisk prstu nebo obličej."
+  },
+  "spoiler": {
+    "toggle": "Spoiler",
+    "hint": "Zakrýt do klepnutí",
+    "show": "Klepnutím zobrazíte"
   }
 }

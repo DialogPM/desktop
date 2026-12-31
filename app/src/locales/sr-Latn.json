@@ -540,6 +540,57 @@
     "slideToLock": "Prevucite nagore za zaključavanje",
     "slideToCancel": "Prevucite levo za otkazivanje"
   },
+  "voiceText": {
+    "on": "Glas u tekst",
+    "onHint": "Čitajte glasovne poruke i govorite umesto da kucate.",
+    "auto": "Transkribuj primljene glasovne poruke",
+    "autoHint": "Tekst se sam pojavljuje ispod svake glasovne poruke.",
+    "dictation": "Diktiranje",
+    "lang": "Podrazumevani jezik",
+    "langHint": "Koristi se za diktiranje i za primljene poruke.",
+    "others": "Za preuzimanje",
+    "all": "Prikaži sve jezike",
+    "isDefault": "Podrazumevano",
+    "with": "zajedno sa: {{names}}",
+    "transcribe": "Transkribuj",
+    "working": "Transkribovanje…",
+    "otherLang": "Drugi jezik",
+    "nothing": "Govor nije prepoznat.",
+    "failed": "Ovu poruku nije moguće transkribovati.",
+    "dictateHint": "Vi govorite, a tekst se sam piše",
+    "spoken": "Govorni jezik",
+    "listening": "Slušam…",
+    "starting": "Priprema…",
+    "discard": "Odbaci diktat",
+    "progress": "Preuzimanje · {{done}} od {{total}}",
+    "stopDownload": "Zaustavi preuzimanje",
+    "downloadFailed": "Preuzimanje nije završeno. Pokušajte ponovo: nastavlja se gde je stalo.",
+    "downloadTitle": "Preuzeti {{name}}?",
+    "downloadBody": "{{size}}. Posle toga transkripcija radi bez interneta.",
+    "dictationStopped": "Diktiranje je zaustavljeno. Napisani tekst je sačuvan.",
+    "licences": "Licence otvorenog koda",
+    "offerTitle": "Čitajte glasovne poruke",
+    "offerBody": "{{appName}} ih pretvara u tekst da biste mogli da ih pročitate kad ne možete da ih slušate.",
+    "offerRead": "Primljene glasovne poruke prikazuju se i kao tekst",
+    "offerDictate": "Poruke možete da diktirate umesto da ih pišete",
+    "offerLang": "Jezik poruka koje primate",
+    "enable": "Uključi transkripciju",
+    "once": "Preuzima se samo jednom: {{name}} · {{size}}",
+    "downloading": "Preuzimanje: {{name}}…",
+    "soon": "Tekst se pojavljuje ovde čim bude spreman.",
+    "intro": "Transkripcija se obavlja na računaru, sa modelom preuzetim za svaki jezik. Snimci nikada ne stižu na server.",
+    "here": "Na ovom računaru",
+    "remove": "Obriši {{name}} sa ovog računara",
+    "onDevice": "Transkribovano na računaru",
+    "local": "Transkribuje se na računaru. Zvuk se nigde ne šalje.",
+    "slow": "Transkripcija glasa nije dostupna na ovom računaru: potreban je brži procesor ili više memorije.",
+    "noSpace": "Na računaru nema dovoljno prostora.",
+    "checking": "Proverava se da li je računar dovoljno brz…",
+    "offerLocal": "Sve se odvija na računaru, ništa ne stiže do servera",
+    "noDictation": "Ovaj računar nije dovoljno brz za diktiranje.",
+    "speed": "Brzina na ovom računaru: {{full}}× / uživo {{live}}×",
+    "dictationHint": "Dugme „Diktiranje“ pored mikrofona zapisuje ono što govorite."
+  },
   "videoNote": {
     "record": "Snimi video-poruku",
     "send": "Pošalji video-poruku",
@@ -978,6 +1029,10 @@
       "importConfirmBody": "Da bi se pronašlo ko koristi {{appName}}, brojevi telefona iz ovog imenika (nikada imena) šalju se serveru kao SHA-256 heševi. Takvi heševi ne skrivaju mnogo: server bi mogao da otkrije svaki broj isprobavanjem svih. On ih samo poredi sa nalozima koji su izabrali da mogu da se pronađu i ne čuva ih. Šalju se samo brojevi koji izgledaju ispravno, najviše 3000 dnevno.",
       "importConfirm": "Pošalji i proveri",
       "importUnchecked": "Nije provereno (dostignuto ograničenje): {{count}} brojeva."
+    },
+    "voiceText": {
+      "title": "Transkripcija glasa",
+      "hint": "Glasovne poruke kao tekst, diktiranje, jezici"
     },
     "appearance": {
       "title": "Izgled",
@@ -2992,5 +3047,21 @@
     "agoDay_one": "pre {{count}} dan",
     "agoDay_few": "pre {{count}} dana",
     "agoDay_other": "pre {{count}} dana"
+  },
+  "chatLock": {
+    "locked": "Zaključano ćaskanje",
+    "lock": "Zaključaj ćaskanje",
+    "turnOff": "Isključi zaključavanje ćaskanja",
+    "title": "Zaključati ovo ćaskanje?",
+    "body": "Ćaskanje će se otvarati samo lozinkom naloga ili otiskom prsta odnosno licem na telefonima na kojima to dozvolite. Zaključavanje važi i na vašim drugim uređajima. Sakriva ćaskanje od nekoga ko koristi vaš otključani uređaj; nije dodatno šifrovanje.",
+    "hint": "Sakriva ćaskanje od nekoga ko koristi vaš otključani uređaj; nije dodatno šifrovanje.",
+    "lead": "Unesite lozinku naloga da biste otvorili ovo ćaskanje.",
+    "unlockTitle": "Otključaj ovo ćaskanje",
+    "biometricHint": "I zaključana ćaskanja otvaraju se otiskom prsta ili licem podešenim na ovom telefonu. Tada može da ih otvori svako čiji su otisak prsta ili lice sačuvani na telefonu."
+  },
+  "spoiler": {
+    "toggle": "Spojler",
+    "hint": "Sakrij do dodira",
+    "show": "Dodirnite za prikaz"
   }
 }

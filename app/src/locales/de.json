@@ -537,6 +537,57 @@
     "slideToLock": "Zum Sperren nach oben schieben",
     "slideToCancel": "Zum Abbrechen nach links schieben"
   },
+  "voiceText": {
+    "on": "Sprache zu Text",
+    "onHint": "Sprachnachrichten lesen und sprechen statt tippen.",
+    "auto": "Empfangene Sprachnachrichten transkribieren",
+    "autoHint": "Der Text erscheint von selbst unter jeder Sprachnachricht.",
+    "dictation": "Diktat",
+    "lang": "Standardsprache",
+    "langHint": "Für das Diktat und für empfangene Nachrichten.",
+    "others": "Zum Herunterladen",
+    "all": "Alle Sprachen anzeigen",
+    "isDefault": "Standard",
+    "with": "zusammen mit {{names}}",
+    "transcribe": "Transkribieren",
+    "working": "Wird transkribiert…",
+    "otherLang": "Andere Sprache",
+    "nothing": "Es wurde keine Sprache erkannt.",
+    "failed": "Diese Nachricht konnte nicht transkribiert werden.",
+    "dictateHint": "Du sprichst, und der Text schreibt sich von selbst",
+    "spoken": "Gesprochene Sprache",
+    "listening": "Ich höre zu…",
+    "starting": "Wird vorbereitet…",
+    "discard": "Diktat verwerfen",
+    "progress": "Wird heruntergeladen · {{done}} von {{total}}",
+    "stopDownload": "Download anhalten",
+    "downloadFailed": "Der Download wurde nicht abgeschlossen. Versuche es erneut: Er wird dort fortgesetzt, wo er aufgehört hat.",
+    "downloadTitle": "{{name}} herunterladen?",
+    "downloadBody": "{{size}}. Danach funktioniert die Transkription ohne Internet.",
+    "dictationStopped": "Das Diktat wurde beendet. Der geschriebene Text bleibt erhalten.",
+    "licences": "Open-Source-Lizenzen",
+    "offerTitle": "Sprachnachrichten lesen",
+    "offerBody": "{{appName}} wandelt sie in Text um, damit du sie lesen kannst, wenn du sie nicht anhören kannst.",
+    "offerRead": "Empfangene Sprachnachrichten erscheinen auch als Text",
+    "offerDictate": "Du kannst Nachrichten diktieren, statt sie zu tippen",
+    "offerLang": "Sprache der Nachrichten, die du erhältst",
+    "enable": "Transkription aktivieren",
+    "once": "Einmaliger Download: {{name}} · {{size}}",
+    "downloading": "{{name}} wird geladen…",
+    "soon": "Der Text erscheint hier, sobald er fertig ist.",
+    "intro": "Die Transkription erfolgt auf dem Computer, mit einem Modell, das für jede Sprache heruntergeladen wird. Aufnahmen erreichen nie den Server.",
+    "here": "Auf diesem Computer",
+    "remove": "{{name}} von diesem Computer löschen",
+    "onDevice": "Auf dem Computer transkribiert",
+    "local": "Wird auf dem Computer transkribiert. Der Ton wird nirgendwohin gesendet.",
+    "slow": "Die Sprachtranskription ist auf diesem Computer nicht verfügbar: Sie braucht einen schnelleren Prozessor oder mehr Speicher.",
+    "noSpace": "Auf dem Computer ist nicht genug Speicherplatz.",
+    "checking": "Es wird geprüft, ob der Computer schnell genug ist…",
+    "offerLocal": "Alles geschieht auf dem Computer, nichts gelangt zum Server",
+    "noDictation": "Dieser Computer ist für das Diktat nicht schnell genug.",
+    "speed": "Geschwindigkeit auf diesem Computer: {{full}}× / live {{live}}×",
+    "dictationHint": "Die Taste „Diktat“ neben dem Mikrofon schreibt, was du sagst."
+  },
   "videoNote": {
     "record": "Videonachricht aufnehmen",
     "send": "Videonachricht senden",
@@ -964,6 +1015,10 @@
       "importConfirmBody": "Um herauszufinden, wer {{appName}} nutzt, werden die Telefonnummern dieses Adressbuchs (nie die Namen) als SHA-256-Hashes an den Server gesendet. Solche Hashes verbergen wenig: Der Server könnte jede Nummer finden, indem er alle durchprobiert. Er vergleicht sie nur mit den Konten, die auffindbar sein wollen, und speichert sie nicht. Gesendet werden nur gültig aussehende Nummern, höchstens 3000 pro Tag.",
       "importConfirm": "Senden und abgleichen",
       "importUnchecked": "Nicht geprüft (Limit erreicht): {{count}} Nummern."
+    },
+    "voiceText": {
+      "title": "Sprachtranskription",
+      "hint": "Sprachnachrichten als Text, Diktat, Sprachen"
     },
     "appearance": {
       "title": "Darstellung",
@@ -2959,5 +3014,21 @@
     "leftDay_other": "verschwindet in {{count}} Tagen",
     "agoDay_one": "vor {{count}} Tag",
     "agoDay_other": "vor {{count}} Tagen"
+  },
+  "chatLock": {
+    "locked": "Gesperrter Chat",
+    "lock": "Chat sperren",
+    "turnOff": "Chat-Sperre ausschalten",
+    "title": "Diesen Chat sperren?",
+    "body": "Der Chat lässt sich nur mit deinem Kontopasswort öffnen oder, auf Telefonen, auf denen du es erlaubst, mit Fingerabdruck oder Gesicht. Die Sperre gilt auch auf deinen anderen Geräten. Sie verbirgt den Chat vor jemandem, der dein entsperrtes Gerät benutzt; sie ist keine zusätzliche Verschlüsselung.",
+    "hint": "Sie verbirgt den Chat vor jemandem, der dein entsperrtes Gerät benutzt; sie ist keine zusätzliche Verschlüsselung.",
+    "lead": "Gib dein Kontopasswort ein, um diesen Chat zu öffnen.",
+    "unlockTitle": "Diesen Chat entsperren",
+    "biometricHint": "Gesperrte Chats auch mit dem Fingerabdruck oder Gesicht öffnen, die auf diesem Telefon eingerichtet sind. Jeder, dessen Fingerabdruck oder Gesicht auf dem Telefon gespeichert ist, kann sie dann öffnen."
+  },
+  "spoiler": {
+    "toggle": "Spoiler",
+    "hint": "Bis zum Antippen verdecken",
+    "show": "Zum Anzeigen tippen"
   }
 }

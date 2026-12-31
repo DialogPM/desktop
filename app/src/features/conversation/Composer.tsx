@@ -23,6 +23,7 @@ import {
   wrapSelection,
   type MentionPick,
 } from "../../lib/mentions";
+import { isCovered } from "../../lib/spoiler";
 import { disappearingLabel, isVideoNote, kindLabel } from "../../lib/messageText";
 import { pickedFromFile, pickFiles, type PickedFile } from "../../lib/platform";
 import type { Conversation, OutgoingAttachment } from "../../lib/types";
@@ -45,6 +46,9 @@ import { VoiceDraftBar, VoiceRecorder } from "./VoiceRecorder";
 import { HandBackButton } from "../assistant/ConversationAssistant";
 import { sessionsOn } from "../sessions/sessionLogic";
 import { commandQuery, matchingCommands } from "../bots/botText";
+import { DictationPanel } from "../voiceText/DictationPanel";
+import { dictationEnded } from "../voiceText/dictationSession";
+import { MicButtons } from "../voiceText/MicButtons";
 
 const TYPING_REFRESH_MS = 3000;
 const TYPING_IDLE_MS = 4000;
@@ -64,10 +68,14 @@ export function Composer({ conv }: { conv: Conversation }) {
   const locale = useLocale();
   // Pasted / dropped images waiting to be sent with the text (chips above the field).
   const images = useComposerImages((s) => s.byConv[conv.id]) ?? NO_IMAGES;
+  // These images go behind a spoiler.
+  const spoiler = useComposerImages((s) => !!s.spoiler[conv.id]);
   const [annotating, setAnnotating] = useState<PickedFile | null>(null);
   const [text, setText] = useState(conv.draft ?? "");
   const [emojiOpen, setEmojiOpen] = useState(false);
-  const [recording, setRecording] = useState<false | "voice" | "video">(false);
+  const [recording, setRecording] = useState<false | "voice" | "video" | "dictation">(false);
+  // What was dictated so far: kept as the draft when the chat is left meanwhile.
+  const dictated = useRef("");
   // A voice or video message recorded and kept to listen to before sending (kept when the chat is left).
   const voiceDraft = useVoiceDrafts((s) => s.byConv[conv.id]);
   const voiceSending = useRef(false);
@@ -165,7 +173,8 @@ export function Composer({ conv }: { conv: Conversation }) {
       window.clearTimeout(draftTimer.current);
       window.clearTimeout(typingTimer.current);
       if (getApp().composing[id]?.editing) return;
-      const draft = latestText.current.trim() ? latestText.current : null;
+      const written = dictated.current || latestText.current;
+      const draft = written.trim() ? written : null;
       void api.setDraft({ conversation_id: id, draft }).catch(() => undefined);
       if (lastTyping.current)
         void api
@@ -212,16 +221,18 @@ export function Composer({ conv }: { conv: Conversation }) {
     if (!value) stopTyping();
   };
 
-  const send = (silent = false) => {
-    const value = text.trim();
+  /** `said`: a dictated text to send instead of what is in the field, which was empty. */
+  const send = (silent = false, said?: string) => {
+    const whole = said ?? text;
+    const value = whole.trim();
     // Editing a message changes its text only; the images wait for the next message.
-    const imgs = editing ? NO_IMAGES : images;
+    const imgs = editing || said ? NO_IMAGES : images;
     if (!value && !imgs.length) return;
     if (imgs.length && rejectTooBig(imgs, t, locale)) return;
     // Mentions are computed on the untrimmed text, then shifted by the trimmed prefix.
-    const lead = text.length - text.trimStart().length;
+    const lead = whole.length - whole.trimStart().length;
     const found = splitMentions(
-      collectMentions(text, picks)
+      collectMentions(whole, picks)
         .map((m) => ({ ...m, start: m.start - lead }))
         .filter((m) => m.start >= 0 && m.start + m.length <= value.length),
     );
@@ -259,7 +270,7 @@ export function Composer({ conv }: { conv: Conversation }) {
         .filter((m) => m.start >= 0 && m.start + m.length <= value.length),
     );
     const attachments: OutgoingAttachment[] = [];
-    for (const f of imgs) attachments.push(await imageAttachment(f));
+    for (const f of imgs) attachments.push({ ...(await imageAttachment(f)), ...(spoiler ? { spoiler } : {}) });
     const s = await scheduleMessage({
       conversation_id: conv.id,
       text: value || undefined,
@@ -306,7 +317,7 @@ export function Composer({ conv }: { conv: Conversation }) {
     let sent = false;
     try {
       const attachments: OutgoingAttachment[] = [];
-      for (const f of files) attachments.push(await imageAttachment(f));
+      for (const f of files) attachments.push({ ...(await imageAttachment(f)), ...(spoiler ? { spoiler } : {}) });
       sent = !!(await sendMessage({
         conversation_id: conv.id,
         text: caption || undefined,
@@ -317,7 +328,10 @@ export function Composer({ conv }: { conv: Conversation }) {
     } finally {
       // Not sent (the error was shown): give the images back to the composer.
       if (sent) files.forEach(releasePicked);
-      else useComposerImages.getState().add(conv.id, files);
+      else {
+        useComposerImages.getState().add(conv.id, files);
+        useComposerImages.getState().setSpoiler(conv.id, spoiler);
+      }
     }
   };
 
@@ -395,6 +409,19 @@ export function Composer({ conv }: { conv: Conversation }) {
       });
   };
 
+  /** Dictation is over: its text is in the message field, to be corrected and sent like any other. */
+  const endDictation = (said: string, sendIt: boolean) => {
+    dictated.current = "";
+    setRecording(false);
+    dictationEnded(said, sendIt, {
+      send: (whole) => send(false, whole),
+      fill: (whole) => {
+        pendingSel.current = [whole.length, whole.length];
+        onChange(whole);
+      },
+    });
+  };
+
   const cancelPanel = () =>
     setComposing(conv.id, { replyTo: null, editing: null });
 
@@ -424,7 +451,8 @@ export function Composer({ conv }: { conv: Conversation }) {
                   kind: replyTo.kind,
                   note: isVideoNote(replyTo),
                   text: replyTo.text ?? replyTo.location?.name ?? null,
-                  thumbnail: replyTo.attachments[0]?.thumbnail ?? null,
+                  spoiler: isCovered(replyTo.attachments[0]),
+                  thumbnail: isCovered(replyTo.attachments[0]) ? null : (replyTo.attachments[0]?.thumbnail ?? null),
                   // Reply privately: the group the quoted message comes from.
                   group_name: replyTo.conversation_id !== conv.id ? (getApp().conversations[replyTo.conversation_id]?.title ?? null) : null,
                 }}
@@ -450,6 +478,18 @@ export function Composer({ conv }: { conv: Conversation }) {
               </button>
             </div>
           ))}
+          <Tooltip label={t("spoiler.hint")} openDelay={400}>
+            <button
+              type="button"
+              className="composer-chip-spoiler"
+              aria-pressed={spoiler}
+              aria-label={t("spoiler.hint")}
+              onClick={() => useComposerImages.getState().setSpoiler(conv.id, !spoiler)}
+            >
+              <Icon name="eyeoff" size={16} />
+              {t("spoiler.toggle")}
+            </button>
+          </Tooltip>
         </div>
       )}
       <div className="composer">
@@ -467,6 +507,14 @@ export function Composer({ conv }: { conv: Conversation }) {
               setRecording(false);
               void sendMessage({ conversation_id: conv.id, attachments: [att] });
             }}
+          />
+        ) : recording === "dictation" ? (
+          <DictationPanel
+            onText={(said) => {
+              dictated.current = said;
+            }}
+            onDone={endDictation}
+            onCancel={() => endDictation("", false)}
           />
         ) : recording ? (
           <VoiceRecorder
@@ -712,11 +760,7 @@ export function Composer({ conv }: { conv: Conversation }) {
                 </button>
               </Tooltip>
             ) : (
-              <Tooltip label={t("voice.record")}>
-                <button type="button" className="composer-send" onClick={() => setRecording("voice")} aria-label={t("voice.record")}>
-                  <Icon name="mic" size={19} />
-                </button>
-              </Tooltip>
+              <MicButtons onVoice={() => setRecording("voice")} onDictate={() => setRecording("dictation")} />
             )}
           </>
         )}

@@ -38,3 +38,16 @@
   border-radius: 18px;
   align-self: center;
 }
+
+/* A locked chat, in the place of its messages (ChatLockView.tsx). */
+.chat-lock {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+
+.chat-lock .lock-card {
+  margin: auto;
+}

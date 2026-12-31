@@ -540,6 +540,57 @@
     "slideToLock": "Velciet augšup, lai fiksētu",
     "slideToCancel": "Velciet pa kreisi, lai atceltu"
   },
+  "voiceText": {
+    "on": "Balss uz tekstu",
+    "onHint": "Lasiet balss ziņas un runājiet, nevis rakstiet.",
+    "auto": "Pārrakstīt saņemtās balss ziņas",
+    "autoHint": "Teksts pats parādās zem katras balss ziņas.",
+    "dictation": "Diktēšana",
+    "lang": "Noklusējuma valoda",
+    "langHint": "Izmanto diktēšanai un saņemtajām ziņām.",
+    "others": "Lejupielādei",
+    "all": "Skatīt visas valodas",
+    "isDefault": "Noklusējums",
+    "with": "kopā ar: {{names}}",
+    "transcribe": "Pārrakstīt",
+    "working": "Pārraksta…",
+    "otherLang": "Cita valoda",
+    "nothing": "Runa netika atpazīta.",
+    "failed": "Šo ziņu neizdevās pārrakstīt.",
+    "dictateHint": "Jūs runājat, un teksts rakstās pats",
+    "spoken": "Runas valoda",
+    "listening": "Klausās…",
+    "starting": "Sagatavo…",
+    "discard": "Atmest diktējumu",
+    "progress": "Lejupielādē · {{done}} no {{total}}",
+    "stopDownload": "Apturēt lejupielādi",
+    "downloadFailed": "Lejupielāde netika pabeigta. Mēģiniet vēlreiz: tā turpināsies no pārtraukuma vietas.",
+    "downloadTitle": "Lejupielādēt: {{name}}?",
+    "downloadBody": "{{size}}. Pēc tam pārrakstīšana darbojas bez interneta.",
+    "dictationStopped": "Diktēšana apstājās. Uzrakstītais ir saglabāts.",
+    "licences": "Atvērtā pirmkoda licences",
+    "offerTitle": "Lasiet balss ziņas",
+    "offerBody": "{{appName}} tās pārvērš tekstā, lai varat tās izlasīt, kad nevarat klausīties.",
+    "offerRead": "Saņemtās balss ziņas redzamas arī kā teksts",
+    "offerDictate": "Ziņas var diktēt, nevis rakstīt",
+    "offerLang": "Saņemto ziņu valoda",
+    "enable": "Ieslēgt pārrakstīšanu",
+    "once": "Lejupielādē tikai vienreiz: {{name}} · {{size}}",
+    "downloading": "Lejupielādē: {{name}}…",
+    "soon": "Teksts parādīsies šeit, tiklīdz būs gatavs.",
+    "intro": "Pārrakstīšana notiek datorā ar katrai valodai lejupielādētu modeli. Ieraksti nekad nenonāk serverī.",
+    "here": "Šajā datorā",
+    "remove": "Dzēst no šī datora: {{name}}",
+    "onDevice": "Pārrakstīts datorā",
+    "local": "Pārraksta datorā. Skaņa netiek nekur sūtīta.",
+    "slow": "Balss pārrakstīšana šajā datorā nav pieejama: vajadzīgs ātrāks procesors vai vairāk atmiņas.",
+    "noSpace": "Datorā nepietiek vietas.",
+    "checking": "Pārbauda, vai dators ir pietiekami ātrs…",
+    "offerLocal": "Viss notiek datorā, nekas nenonāk serverī",
+    "noDictation": "Šis dators nav pietiekami ātrs diktēšanai.",
+    "speed": "Ātrums šajā datorā: {{full}}× / tiešraidē {{live}}×",
+    "dictationHint": "Poga “Diktēšana” blakus mikrofonam pieraksta teikto."
+  },
   "videoNote": {
     "record": "Ierakstīt video ziņu",
     "send": "Sūtīt video ziņu",
@@ -978,6 +1029,10 @@
       "importConfirmBody": "Lai atrastu, kas izmanto {{appName}}, šīs adrešu grāmatas tālruņa numuri (nekad ne vārdi) tiek nosūtīti serverim kā SHA-256 jaucējvērtības. Šādas jaucējvērtības neko daudz neslēpj: serveris varētu atrast katru numuru, izmēģinot tos visus. Tas tos salīdzina tikai ar kontiem, kas izvēlējušies būt atrodami, un tos neglabā. Tiek sūtīti tikai derīgi izskatoši numuri, ne vairāk kā 3000 dienā.",
       "importConfirm": "Nosūtīt un pārbaudīt",
       "importUnchecked": "Nav pārbaudīti (sasniegts limits): {{count}} numuri."
+    },
+    "voiceText": {
+      "title": "Balss pārrakstīšana",
+      "hint": "Balss ziņas kā teksts, diktēšana, valodas"
     },
     "appearance": {
       "title": "Izskats",
@@ -2992,5 +3047,21 @@
     "agoDay_zero": "pirms {{count}} dienām",
     "agoDay_one": "pirms {{count}} dienas",
     "agoDay_other": "pirms {{count}} dienām"
+  },
+  "chatLock": {
+    "locked": "Bloķēta tērzēšana",
+    "lock": "Bloķēt tērzēšanu",
+    "turnOff": "Izslēgt tērzēšanas bloķēšanu",
+    "title": "Vai bloķēt šo tērzēšanu?",
+    "body": "Tērzēšanu varēs atvērt tikai ar konta paroli vai ar pirkstu nospiedumu vai seju tālruņos, kuros to atļausiet. Bloķēšana darbojas arī citās jūsu ierīcēs. Tā paslēpj tērzēšanu no cilvēka, kurš lieto jūsu atbloķēto ierīci; tā nav papildu šifrēšana.",
+    "hint": "Tā paslēpj tērzēšanu no cilvēka, kurš lieto jūsu atbloķēto ierīci; tā nav papildu šifrēšana.",
+    "lead": "Lai atvērtu šo tērzēšanu, ievadiet sava konta paroli.",
+    "unlockTitle": "Atbloķēt šo tērzēšanu",
+    "biometricHint": "Atvērt arī bloķētās tērzēšanas ar šajā tālrunī iestatīto pirkstu nospiedumu vai seju. Tās varēs atvērt ikviens, kura pirkstu nospiedums vai seja ir saglabāta tālrunī."
+  },
+  "spoiler": {
+    "toggle": "Spoileris",
+    "hint": "Aizsegt līdz pieskārienam",
+    "show": "Pieskarieties, lai skatītu"
   }
 }

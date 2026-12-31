@@ -11,10 +11,14 @@ import { PasswordField } from "./Field";
 function PasswordPrompt({
   description,
   confirmLabel,
+  check = (password) => api.verifyPassword({ password }),
+  plain,
   onDone,
 }: {
   description?: string;
   confirmLabel: string;
+  check?: (password: string) => Promise<boolean>;
+  plain?: boolean;
   onDone: (password: string) => void;
 }) {
   const { t } = useTranslation();
@@ -26,7 +30,7 @@ function PasswordPrompt({
     setBusy(true);
     setError(null);
     try {
-      if (await api.verifyPassword({ password })) onDone(password);
+      if (await check(password)) onDone(password);
       else setError(t("password.wrong"));
     } catch (e) {
       setError(errorText(e));
@@ -54,7 +58,7 @@ function PasswordPrompt({
         <button type="button" className="btn btn-secondary" onClick={() => modals.closeAll()}>
           {t("common.cancel")}
         </button>
-        <button type="submit" className="btn btn-danger" disabled={!password || busy}>
+        <button type="submit" className={plain ? "btn btn-primary" : "btn btn-danger"} disabled={!password || busy}>
           {confirmLabel}
         </button>
       </div>
@@ -62,8 +66,9 @@ function PasswordPrompt({
   );
 }
 
-/** Asks for the account password; resolves with it once checked, or null if cancelled. */
-export function askPassword(opts: { title: string; description?: string; confirmLabel: string }): Promise<string | null> {
+/** Asks for the account password; resolves with it once checked, or null if cancelled.
+ *  `check` replaces the plain comparison; `plain`: nothing is destroyed by confirming. */
+export function askPassword(opts: { title: string; description?: string; confirmLabel: string; check?: (password: string) => Promise<boolean>; plain?: boolean }): Promise<string | null> {
   return new Promise((resolve) => {
     let result: string | null = null;
     const id = modals.open({
@@ -74,6 +79,8 @@ export function askPassword(opts: { title: string; description?: string; confirm
         <PasswordPrompt
           description={opts.description}
           confirmLabel={opts.confirmLabel}
+          check={opts.check}
+          plain={opts.plain}
           onDone={(password) => {
             result = password;
             modals.close(id);

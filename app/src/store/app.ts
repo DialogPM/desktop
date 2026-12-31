@@ -40,6 +40,8 @@ export type SettingsSection =
   | "notifications"
   | "devices"
   | "chats"
+  /** Voice messages as text, and dictation (features/voiceText); the desktop app only. */
+  | "voiceText"
   /** Space used on this device (features/settings/StorageSection). */
   | "storage"
   | "appearance"

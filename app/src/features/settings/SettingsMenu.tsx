@@ -24,6 +24,8 @@ const SECTIONS: { key: MenuSection; icon: IconName }[] = [
   { key: "notifications", icon: "bell" },
   { key: "devices", icon: "devices" },
   { key: "chats", icon: "chat" },
+  // Speech is recognized by the native app.
+  ...(IS_WEB ? [] : [{ key: "voiceText" as const, icon: "transcript" as const }]),
   { key: "storage", icon: "download" },
   // A browser gives a page no say in how it connects.
   ...(IS_WEB ? [] : [{ key: "proxy" as const, icon: "server" as const }]),

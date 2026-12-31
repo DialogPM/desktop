@@ -1,6 +1,7 @@
 // In-memory implementation of the `backend` API and events, used in the browser
 // and when VITE_MOCK=1. It simulates latency, delivery/read receipts, typing and replies.
 
+import { isCovered } from "../spoiler";
 import { BRAND_NAME } from "../../brand";
 import type { Backend, EventName, Unlisten } from "../api";
 import type { EventPayloads, GroupCallInfo } from "../backend";
@@ -46,6 +47,7 @@ import { discriminatorValid } from "../username";
 import { mergeMediaSettings } from "../mediaSettingsRules";
 import { createAssistantMock } from "./assistant";
 import { createSessionsMock } from "./sessions";
+import { voiceTextMock } from "./voiceText";
 import { createStoriesMock } from "./stories";
 
 const SESSION_KEY = "chatapp.mock.session";
@@ -734,6 +736,7 @@ function refreshConversation(c: Conversation) {
   const msgs = list(c.id);
   const last = msgs[msgs.length - 1];
   c.last_message = last ? preview(last) : null;
+  if (c.locked && c.last_message) c.last_message = { ...c.last_message, text: null, sender_name: null };
   if (last) c.updated_at = Math.max(c.updated_at, last.sent_at);
   sessionsMock.sync(c);
   emit("conversation_updated", clone(c));
@@ -1158,6 +1161,7 @@ export const mockBackend: Backend = {
   ...storiesMock,
   ...assistantMock.api,
   ...sessionsMock.api,
+  ...voiceTextMock((e) => emit("asr", e)),
   async getState() {
     await latency();
     return {
@@ -1413,6 +1417,7 @@ export const mockBackend: Backend = {
   async getConnectionState() {
     return connection;
   },
+  async checkConnection() {},
 
   // --- account ---------------------------------------------------------------
   async getAccountDetails() {
@@ -2417,6 +2422,8 @@ export const mockBackend: Backend = {
       waveform: a.waveform ?? null,
       thumbnail: (a.kind === "video" && a.thumbnail) || null,
       note: a.kind === "video" && !!a.note && !req.view_once,
+      spoiler: (a.kind === "image" || a.kind === "video") && !a.note && !!a.spoiler,
+      revealed: false,
       local_path: a.data_base64 ? `data:${a.mime};base64,${a.data_base64}` : (a.path ?? null),
       download_state: "done",
       progress: null,
@@ -2462,7 +2469,8 @@ export const mockBackend: Backend = {
             kind: reply.kind,
             text: reply.text ?? reply.location?.name ?? null,
             note: isVideoNote(reply),
-            thumbnail: reply.attachments[0]?.thumbnail ?? (reply.kind === "image" ? (reply.attachments[0]?.local_path ?? null) : null),
+            ...(isCovered(reply.attachments[0]) ? { spoiler: true } : {}),
+            thumbnail: isCovered(reply.attachments[0]) ? null : reply.attachments[0]?.thumbnail ?? (reply.kind === "image" ? (reply.attachments[0]?.local_path ?? null) : null),
           }
         : null,
       reactions: [],
@@ -2629,11 +2637,18 @@ export const mockBackend: Backend = {
     emitMessage(m);
     return clone(m);
   },
+  async revealSpoiler(req) {
+    await latency();
+    const m = findMessage(req.message_id);
+    if (!m.view_once) m.attachments = m.attachments.map((a) => (a.spoiler ? { ...a, revealed: true } : a));
+    emitMessage(m);
+    return clone(m);
+  },
   async pinnedMessages(req) {
     return clone(list(req.conversation_id).filter((m) => m.pinned_until && m.pinned_until > Date.now()));
   },
   async starredMessages() {
-    const all = [...data().messages.values()].flat().filter((m) => m.starred);
+    const all = [...data().messages.values()].flat().filter((m) => m.starred && !data().conversations.get(m.conversation_id)?.locked);
     return clone(all.sort((a, b) => b.sent_at - a.sent_at));
   },
   async pollSend(req) {
@@ -2983,7 +2998,7 @@ export const mockBackend: Backend = {
     const q = req.query.toLowerCase();
     const out: Message[] = [];
     for (const [cid, msgs] of data().messages) {
-      if (req.conversation_id && cid !== req.conversation_id) continue;
+      if (req.conversation_id ? cid !== req.conversation_id : data().conversations.get(cid)?.locked) continue;
       for (const m of msgs) if (!m.deleted && m.text?.toLowerCase().includes(q)) out.push(m);
     }
     return clone(out.sort((a, b) => b.sent_at - a.sent_at).slice(0, req.limit ?? 50));

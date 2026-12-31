@@ -9,6 +9,7 @@ import { useLocale } from "../../lib/hooks";
 import { MediaImg } from "../../components/MediaImg";
 import { resolveMediaSrc } from "../../lib/media";
 import { shownMentions } from "../../lib/mentions";
+import { isCovered } from "../../lib/spoiler";
 import type { PickedFile } from "../../lib/platform";
 import { getApp, useApp } from "../../store/app";
 import { saveAttachment } from "./attachmentActions";
@@ -39,7 +40,7 @@ function LightboxInner() {
   // The image open in the editor (a decrypted copy in memory; the attachment itself is never touched).
   const [editing, setEditing] = useState<PickedFile | null>(null);
 
-  const images = message ? message.attachments.filter((a) => isImage(a) && a.local_path) : [];
+  const images = message ? message.attachments.filter((a) => isImage(a) && a.local_path && !isCovered(a)) : [];
   const current = images[Math.min(index, images.length - 1)];
 
   const go = (d: number) => {

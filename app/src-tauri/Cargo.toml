@@ -15,6 +15,8 @@ tauri-build = { version = "2", features = [] }
 
 [dependencies]
 chat-core = { path = "../../crates/chat-core" }
+# Speech to text for voice messages and dictation (src/asr.rs).
+voice-text = { path = "../../crates/voice-text" }
 # tray-icon: running in the background with the window closed (src/tray.rs).
 tauri = { version = "2", features = ["tray-icon"] }
 tauri-plugin-dialog = "2"
@@ -43,17 +45,20 @@ rodio = { version = "0.22", default-features = false, features = ["playback"] }
 sentry = { version = "0.49.3", default-features = false, features = ["backtrace", "contexts", "panic", "reqwest", "rustls"] }
 rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
 # The system keyring as the core's secret store (src/keystore.rs): only the database key of an
-# account with "remember the password on this computer" on goes there.
+# account with "remember the password on this computer" on goes there. The store of each
+# system is in the target sections below.
+keyring-core = "1.1"
 async-trait = "0.1"
-tokio = { version = "1", features = ["sync"] }
+tokio = { version = "1", features = ["macros", "sync"] }
 
 [features]
 # Serve the bundled frontend (set automatically by `tauri build`).
 custom-protocol = ["tauri/custom-protocol"]
 
 [target.'cfg(target_os = "linux")'.dependencies]
-# Secret Service over D-Bus in pure Rust (zbus): no libdbus needed to build or run.
-keyring = { version = "3", default-features = false, features = ["async-secret-service", "tokio", "crypto-rust"] }
+# Secret Service over D-Bus in pure Rust (zbus): no libdbus needed to build or run. The 1.x line
+# uses the zbus generation (5) that notify-rust uses too.
+zbus-secret-service-keyring-store = { version = "1.0.1", features = ["rt-async-io-crypto-rust"] }
 # Same version Tauri/wry use: enables microphone/camera capture in WebKitGTK.
 webkit2gtk = "2.0"
 # Looks for the tray library before using it (src/tray.rs); the version the tray crate uses.
@@ -69,7 +74,7 @@ user-idle = "0.6"
 
 # Native notifications and the Dock badge permission (src/mac_notify.rs).
 [target.'cfg(target_os = "macos")'.dependencies]
-keyring = { version = "3", default-features = false, features = ["apple-native"] }
+apple-native-keyring-store = { version = "1.0.3", default-features = false, features = ["keychain"] }
 objc2 = "0.6"
 block2 = "0.6"
 objc2-foundation = { version = "0.3", features = ["NSString", "NSUUID", "NSBundle"] }
@@ -78,10 +83,10 @@ objc2-user-notifications = { version = "0.3", default-features = false, features
 [target.'cfg(target_os = "windows")'.dependencies]
 # Notifications that report a click (src/attention.rs); what the notification plugin uses.
 tauri-winrt-notification = "0.8"
-keyring = { version = "3", default-features = false, features = ["windows-native"] }
+windows-native-keyring-store = { version = "1.1", default-features = false }
 # Copied text marked to stay out of clipboard history and cloud sync (src/clipboard.rs).
 arboard = { version = "3.7", default-features = false }
 
 [dev-dependencies]
 tempfile = "3.27.0"
-tokio = { version = "1", features = ["rt", "sync"] }
+tokio = { version = "1", features = ["rt", "sync", "time"] }

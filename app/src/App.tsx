@@ -1,7 +1,9 @@
 import { Center, Loader } from "@mantine/core";
+import { modals } from "@mantine/modals";
 import { useEffect } from "react";
 import { startAppLockWatcher, useAppLock } from "./lib/appLock";
 import { startBackground } from "./lib/background";
+import { startChatLockWatcher } from "./lib/chatLock";
 import { startHiddenCloseWatcher } from "./lib/hiddenClose";
 import { MainLayout } from "./features/layout/MainLayout";
 import { DataLockScreen } from "./features/lock/DataLockScreen";
@@ -27,6 +29,7 @@ export function App() {
   useEffect(() => {
     const stop = startEventBridge();
     const stopLock = startAppLockWatcher(() => useCall.getState().call !== null || inGroupCall());
+    const stopChatLock = startChatLockWatcher(() => modals.closeAll());
     const stopBackground = startBackground(lockAppNow);
     const stopHidden = startHiddenCloseWatcher();
     const stopWipe = startRemoteWipeWatcher();
@@ -36,6 +39,7 @@ export function App() {
     return () => {
       stop();
       stopLock();
+      stopChatLock();
       stopBackground();
       stopHidden();
       stopWipe();

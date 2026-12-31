@@ -30,6 +30,7 @@ import type { Mention, Message, QuotedMessage, QuotedStory, Reaction } from "../
 import { attempt, react, toggleSelect } from "../../store/actions";
 import { upsertMessage, useApp } from "../../store/app";
 import { openQuotedStory, useStories } from "../../store/stories";
+import { SpoilerCover } from "./SpoilerCover";
 import { BackfillNote, ExpiredMedia, FileCard, ImageGrid, VideoAttachment } from "./Attachments";
 import { openMentionProfile } from "./mentionProfile";
 import { jumpTo, messageActions, openReactionPicker } from "./messageActions";
@@ -246,7 +247,12 @@ export function QuoteBlock({ q, mine, onClick }: { q: QuotedMessage; mine?: bool
           {text}
         </div>
       </div>
-      {q.thumbnail && <img className="reply-thumb" src={q.thumbnail} alt="" />}
+      {q.spoiler && (
+        <span className="reply-thumb">
+          <SpoilerCover small />
+        </span>
+      )}
+      {q.thumbnail && !q.spoiler && <img className="reply-thumb" src={q.thumbnail} alt="" />}
     </div>
   );
 }
@@ -638,7 +644,7 @@ export const MessageRow = memo(function MessageRow({ id, first, group, selecting
         {videos.map((a) =>
           a.note ? <VideoNote key={a.id} message={m} a={a} selecting={selecting} /> : <VideoAttachment key={a.id} message={m} a={a} />,
         )}
-        {voice && <VoicePlayer message={m} a={voice} />}
+        {voice && <VoicePlayer message={m} a={voice} selecting={selecting} />}
         {expired.length > 0 && (
           <div className="bpad" style={{ paddingTop: 6 }}>
             <ExpiredMedia attachments={expired} voice={m.kind === "voice"} />

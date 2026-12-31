@@ -461,3 +461,39 @@
   font-size: 13px;
   color: var(--muted);
 }
+
+/* Photos and videos behind a spoiler (SpoilerCover.tsx). */
+.spoiler-tile {
+  border: 0;
+  padding: 0;
+  width: 100%;
+  font: inherit;
+}
+
+.image-tile img.covered {
+  filter: blur(28px);
+  transform: scale(1.4);
+}
+
+.spoiler-cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* On a thumbnail: nothing of the picture is behind it. */
+.spoiler-cover[data-small] {
+  position: static;
+  width: 100%;
+  height: 100%;
+  background: #4a4d52;
+  border-radius: inherit;
+}

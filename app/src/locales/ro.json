@@ -540,6 +540,57 @@
     "slideToLock": "Glisează în sus pentru blocare",
     "slideToCancel": "Glisează la stânga pentru anulare"
   },
+  "voiceText": {
+    "on": "Voce în text",
+    "onHint": "Citești mesajele vocale și vorbești în loc să scrii.",
+    "auto": "Transcrie mesajele vocale primite",
+    "autoHint": "Textul apare singur sub fiecare mesaj vocal.",
+    "dictation": "Dictare",
+    "lang": "Limba implicită",
+    "langHint": "Folosită la dictare și la mesajele primite.",
+    "others": "De descărcat",
+    "all": "Vezi toate limbile",
+    "isDefault": "Implicită",
+    "with": "împreună cu {{names}}",
+    "transcribe": "Transcriere",
+    "working": "Se transcrie…",
+    "otherLang": "Altă limbă",
+    "nothing": "Nu s-a recunoscut nicio vorbire.",
+    "failed": "Mesajul nu a putut fi transcris.",
+    "dictateHint": "Vorbești, iar textul se scrie singur",
+    "spoken": "Limba vorbită",
+    "listening": "Ascult…",
+    "starting": "Se pregătește…",
+    "discard": "Renunță la dictare",
+    "progress": "Se descarcă · {{done}} din {{total}}",
+    "stopDownload": "Oprește descărcarea",
+    "downloadFailed": "Descărcarea nu s-a terminat. Încearcă din nou: continuă de unde a rămas.",
+    "downloadTitle": "Descarci {{name}}?",
+    "downloadBody": "{{size}}. După aceea, transcrierea merge fără internet.",
+    "dictationStopped": "Dictarea s-a oprit. Ce s-a scris a rămas.",
+    "licences": "Licențe open-source",
+    "offerTitle": "Citește mesajele vocale",
+    "offerBody": "{{appName}} le transformă în text, ca să le poți citi când nu le poți asculta.",
+    "offerRead": "Mesajele vocale primite apar și ca text",
+    "offerDictate": "Poți dicta mesaje în loc să le scrii",
+    "offerLang": "Limba în care primești mesaje",
+    "enable": "Activează transcrierea",
+    "once": "Se descarcă o singură dată: {{name}} · {{size}}",
+    "downloading": "Se descarcă {{name}}…",
+    "soon": "Textul apare aici imediat ce e gata.",
+    "intro": "Transcrierea se face pe acest calculator, cu un model descărcat pentru fiecare limbă. Înregistrările nu ajung la server.",
+    "here": "Limbi pe acest calculator",
+    "remove": "Șterge {{name}} de pe acest calculator",
+    "onDevice": "Transcris pe acest calculator",
+    "local": "Se transcrie pe acest calculator. Sunetul nu se trimite nicăieri.",
+    "slow": "Transcrierea vocală nu este disponibilă pe acest calculator: are nevoie de un procesor mai rapid sau de mai multă memorie.",
+    "noSpace": "Nu este destul spațiu pe calculator.",
+    "checking": "Se verifică dacă acest calculator este destul de rapid…",
+    "offerLocal": "Totul se face pe acest calculator, nimic nu ajunge la server",
+    "noDictation": "Calculatorul nu este destul de rapid pentru dictare.",
+    "speed": "Viteza pe acest calculator: {{full}}× / în direct {{live}}×",
+    "dictationHint": "Butonul „Dictare” de lângă microfon scrie ce spui."
+  },
   "videoNote": {
     "record": "Înregistrează mesaj video",
     "send": "Trimite mesajul video",
@@ -978,6 +1029,10 @@
       "importConfirmBody": "Ca să afle cine folosește {{appName}}, numerele de telefon din această agendă (niciodată numele) sunt trimise serverului ca hash-uri SHA-256. Asemenea hash-uri nu ascund mare lucru: serverul ar putea afla fiecare număr încercându-le pe toate. El doar le compară cu conturile care au ales să fie găsibile și nu le păstrează. Se trimit doar numerele care par valide, cel mult 3000 pe zi.",
       "importConfirm": "Trimite și verifică",
       "importUnchecked": "Neverificate (limită atinsă): {{count}} numere."
+    },
+    "voiceText": {
+      "title": "Transcriere vocală",
+      "hint": "Mesaje vocale în text, dictare, limbi"
     },
     "appearance": {
       "title": "Aspect",
@@ -2992,5 +3047,21 @@
     "agoDay_one": "acum o zi",
     "agoDay_few": "acum {{count}} zile",
     "agoDay_other": "acum {{count}} de zile"
+  },
+  "chatLock": {
+    "locked": "Conversație blocată",
+    "lock": "Blochează conversația",
+    "turnOff": "Oprește blocarea conversației",
+    "title": "Blochezi această conversație?",
+    "body": "Conversația se va deschide doar cu parola contului sau cu amprenta ori fața, pe telefoanele unde permiți asta. Blocarea se aplică și pe celelalte dispozitive ale tale. Ascunde conversația de cineva care îți folosește dispozitivul deblocat; nu este o criptare în plus.",
+    "hint": "Ascunde conversația de cineva care îți folosește dispozitivul deblocat; nu este o criptare în plus.",
+    "lead": "Introdu parola contului pentru a deschide conversația.",
+    "unlockTitle": "Deblochează conversația",
+    "biometricHint": "Deschide și conversațiile blocate cu amprenta sau fața configurate pe acest telefon. Oricine are amprenta sau fața înregistrată pe telefon le poate deschide."
+  },
+  "spoiler": {
+    "toggle": "Spoiler",
+    "hint": "Acoperă până la atingere",
+    "show": "Atinge pentru a vedea"
   }
 }

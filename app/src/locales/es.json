@@ -537,6 +537,57 @@
     "slideToLock": "Desliza hacia arriba para bloquear",
     "slideToCancel": "Desliza a la izquierda para cancelar"
   },
+  "voiceText": {
+    "on": "Voz a texto",
+    "onHint": "Lee los mensajes de voz y habla en lugar de escribir.",
+    "auto": "Transcribir los mensajes de voz recibidos",
+    "autoHint": "El texto aparece solo debajo de cada mensaje de voz.",
+    "dictation": "Dictado",
+    "lang": "Idioma predeterminado",
+    "langHint": "Se usa para el dictado y para los mensajes recibidos.",
+    "others": "Para descargar",
+    "all": "Ver todos los idiomas",
+    "isDefault": "Predeterminado",
+    "with": "junto con {{names}}",
+    "transcribe": "Transcribir",
+    "working": "Transcribiendo…",
+    "otherLang": "Otro idioma",
+    "nothing": "No se reconoció ninguna voz.",
+    "failed": "No se pudo transcribir este mensaje.",
+    "dictateHint": "Hablas y el texto se escribe solo",
+    "spoken": "Idioma hablado",
+    "listening": "Escuchando…",
+    "starting": "Preparando…",
+    "discard": "Descartar el dictado",
+    "progress": "Descargando · {{done}} de {{total}}",
+    "stopDownload": "Detener la descarga",
+    "downloadFailed": "La descarga no terminó. Inténtalo de nuevo: continúa donde se quedó.",
+    "downloadTitle": "¿Descargar {{name}}?",
+    "downloadBody": "{{size}}. Después, la transcripción funciona sin internet.",
+    "dictationStopped": "El dictado se detuvo. Lo escrito se ha conservado.",
+    "licences": "Licencias de código abierto",
+    "offerTitle": "Lee los mensajes de voz",
+    "offerBody": "{{appName}} los convierte en texto para que puedas leerlos cuando no puedas escucharlos.",
+    "offerRead": "Los mensajes de voz recibidos también aparecen como texto",
+    "offerDictate": "Puedes dictar mensajes en lugar de escribirlos",
+    "offerLang": "El idioma de los mensajes que recibes",
+    "enable": "Activar la transcripción",
+    "once": "Se descarga una sola vez: {{name}} · {{size}}",
+    "downloading": "Descargando {{name}}…",
+    "soon": "El texto aparece aquí en cuanto esté listo.",
+    "intro": "La transcripción se hace en la computadora, con un modelo descargado para cada idioma. Las grabaciones nunca llegan al servidor.",
+    "here": "En esta computadora",
+    "remove": "Eliminar {{name}} de esta computadora",
+    "onDevice": "Transcrito en la computadora",
+    "local": "Se transcribe en la computadora. El sonido no se envía a ninguna parte.",
+    "slow": "La transcripción de voz no está disponible en esta computadora: necesita un procesador más rápido o más memoria.",
+    "noSpace": "No hay suficiente espacio en la computadora.",
+    "checking": "Comprobando si la computadora es lo bastante rápida…",
+    "offerLocal": "Todo se hace en la computadora, nada llega al servidor",
+    "noDictation": "Esta computadora no es lo bastante rápida para el dictado.",
+    "speed": "Velocidad en esta computadora: {{full}}× / en directo {{live}}×",
+    "dictationHint": "El botón «Dictado» junto al micrófono escribe lo que dices."
+  },
   "videoNote": {
     "record": "Grabar mensaje de video",
     "send": "Enviar mensaje de video",
@@ -964,6 +1015,10 @@
       "importConfirmBody": "Para saber quién usa {{appName}}, los números de teléfono de esta agenda (nunca los nombres) se envían al servidor como hashes SHA-256. Esos hashes ocultan poco: el servidor podría averiguar cada número probándolos todos. Solo los compara con las cuentas que eligieron ser encontrables y no los guarda. Solo se envían los números que parecen válidos, como máximo 3000 al día.",
       "importConfirm": "Enviar y comprobar",
       "importUnchecked": "Sin comprobar (límite alcanzado): {{count}} números."
+    },
+    "voiceText": {
+      "title": "Transcripción de voz",
+      "hint": "Mensajes de voz en texto, dictado, idiomas"
     },
     "appearance": {
       "title": "Apariencia",
@@ -2959,5 +3014,21 @@
     "leftDay_other": "desaparece en {{count}} días",
     "agoDay_one": "hace {{count}} día",
     "agoDay_other": "hace {{count}} días"
+  },
+  "chatLock": {
+    "locked": "Chat bloqueado",
+    "lock": "Bloquear chat",
+    "turnOff": "Desactivar el bloqueo del chat",
+    "title": "¿Bloquear este chat?",
+    "body": "El chat solo se abrirá con la contraseña de tu cuenta, o con tu huella o tu rostro en los teléfonos donde lo permitas. El bloqueo también se aplica en tus otros dispositivos. Oculta el chat a quien use tu dispositivo desbloqueado; no es un cifrado adicional.",
+    "hint": "Oculta el chat a quien use tu dispositivo desbloqueado; no es un cifrado adicional.",
+    "lead": "Introduce la contraseña de tu cuenta para abrir este chat.",
+    "unlockTitle": "Desbloquear este chat",
+    "biometricHint": "Abre también los chats bloqueados con la huella o el rostro configurados en este teléfono. Cualquiera que tenga su huella o su rostro registrados en el teléfono podrá abrirlos."
+  },
+  "spoiler": {
+    "toggle": "Spoiler",
+    "hint": "Cubrir hasta que se toque",
+    "show": "Toca para ver"
   }
 }

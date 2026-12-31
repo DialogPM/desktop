@@ -537,6 +537,57 @@
     "slideToLock": "Kilitlemek için yukarı kaydır",
     "slideToCancel": "İptal etmek için sola kaydır"
   },
+  "voiceText": {
+    "on": "Sesten metne",
+    "onHint": "Sesli mesajları okuyun, yazmak yerine konuşun.",
+    "auto": "Alınan sesli mesajları yazıya dök",
+    "autoHint": "Metin her sesli mesajın altında kendiliğinden görünür.",
+    "dictation": "Dikte",
+    "lang": "Varsayılan dil",
+    "langHint": "Dikte ve alınan mesajlar için kullanılır.",
+    "others": "İndirilebilir",
+    "all": "Tüm dilleri gör",
+    "isDefault": "Varsayılan",
+    "with": "birlikte gelenler: {{names}}",
+    "transcribe": "Yazıya dök",
+    "working": "Yazıya dökülüyor…",
+    "otherLang": "Başka dil",
+    "nothing": "Konuşma algılanmadı.",
+    "failed": "Bu mesaj yazıya dökülemedi.",
+    "dictateHint": "Siz konuşursunuz, metin kendiliğinden yazılır",
+    "spoken": "Konuşulan dil",
+    "listening": "Dinleniyor…",
+    "starting": "Hazırlanıyor…",
+    "discard": "Dikteden vazgeç",
+    "progress": "İndiriliyor · {{done}} / {{total}}",
+    "stopDownload": "İndirmeyi durdur",
+    "downloadFailed": "İndirme tamamlanmadı. Yeniden deneyin: kaldığı yerden devam eder.",
+    "downloadTitle": "{{name}} indirilsin mi?",
+    "downloadBody": "{{size}}. Sonrasında yazıya dökme internetsiz çalışır.",
+    "dictationStopped": "Dikte durdu. Yazılanlar korundu.",
+    "licences": "Açık kaynak lisansları",
+    "offerTitle": "Sesli mesajları okuyun",
+    "offerBody": "{{appName}} onları yazıya döker; dinleyemediğinizde okuyabilirsiniz.",
+    "offerRead": "Alınan sesli mesajlar yazı olarak da görünür",
+    "offerDictate": "Mesajları yazmak yerine dikte edebilirsiniz",
+    "offerLang": "Aldığınız mesajların dili",
+    "enable": "Yazıya dökmeyi aç",
+    "once": "Yalnızca bir kez indirilir: {{name}} · {{size}}",
+    "downloading": "{{name}} indiriliyor…",
+    "soon": "Metin hazır olur olmaz burada görünür.",
+    "intro": "Yazıya dökme, her dil için indirilen bir modelle bilgisayarda yapılır. Kayıtlar asla sunucuya ulaşmaz.",
+    "here": "Bu bilgisayarda",
+    "remove": "{{name}} dilini bu bilgisayardan sil",
+    "onDevice": "Bilgisayarda yazıya döküldü",
+    "local": "Bilgisayarda yazıya dökülür. Ses hiçbir yere gönderilmez.",
+    "slow": "Ses yazıya dökme bu bilgisayarda kullanılamıyor: daha hızlı bir işlemci veya daha fazla bellek gerekir.",
+    "noSpace": "Bilgisayarda yeterli yer yok.",
+    "checking": "Bilgisayarın yeterince hızlı olup olmadığı denetleniyor…",
+    "offerLocal": "Her şey bilgisayarda yapılır, sunucuya hiçbir şey ulaşmaz",
+    "noDictation": "Bu bilgisayar dikte için yeterince hızlı değil.",
+    "speed": "Bu bilgisayardaki hız: {{full}}× / canlı {{live}}×",
+    "dictationHint": "Mikrofonun yanındaki “Dikte” düğmesi söylediklerinizi yazar."
+  },
   "videoNote": {
     "record": "Video mesaj kaydet",
     "send": "Video mesajı gönder",
@@ -964,6 +1015,10 @@
       "importConfirmBody": "{{appName}} kullananları bulmak için bu rehberdeki telefon numaraları (adlar asla) sunucuya SHA-256 özetleri olarak gönderilir. Bu özetler pek bir şey gizlemez: sunucu hepsini deneyerek her numarayı bulabilir. Onları yalnızca bulunabilir olmayı seçen hesaplarla karşılaştırır ve saklamaz. Yalnızca geçerli görünen numaralar gönderilir, günde en fazla 3000.",
       "importConfirm": "Gönder ve kontrol et",
       "importUnchecked": "Kontrol edilmedi (sınıra ulaşıldı): {{count}} numara."
+    },
+    "voiceText": {
+      "title": "Ses yazıya dökme",
+      "hint": "Sesli mesajlar metin olarak, dikte, diller"
     },
     "appearance": {
       "title": "Görünüm",
@@ -2955,5 +3010,21 @@
     "visibleHours_other": "{{count}} saat görünür",
     "leftDay_other": "{{count}} gün içinde kaybolur",
     "agoDay_other": "{{count}} gün önce"
+  },
+  "chatLock": {
+    "locked": "Kilitli sohbet",
+    "lock": "Sohbeti kilitle",
+    "turnOff": "Sohbet kilidini kapat",
+    "title": "Bu sohbet kilitlensin mi?",
+    "body": "Sohbet yalnızca hesap parolanızla ya da izin verdiğiniz telefonlarda parmak iziniz veya yüzünüzle açılır. Kilit diğer cihazlarınızda da geçerlidir. Sohbeti kilidi açık cihazınızı kullanan birinden gizler; ek bir şifreleme değildir.",
+    "hint": "Sohbeti kilidi açık cihazınızı kullanan birinden gizler; ek bir şifreleme değildir.",
+    "lead": "Bu sohbeti açmak için hesap parolanızı girin.",
+    "unlockTitle": "Bu sohbetin kilidini aç",
+    "biometricHint": "Kilitli sohbetleri bu telefonda ayarlı parmak izi veya yüzle de aç. Parmak izi veya yüzü telefonda kayıtlı olan herkes onları açabilir."
+  },
+  "spoiler": {
+    "toggle": "Spoiler",
+    "hint": "Dokunulana kadar gizle",
+    "show": "Göstermek için dokunun"
   }
 }

@@ -534,6 +534,57 @@
     "slideToLock": "Vuốt lên để khóa",
     "slideToCancel": "Vuốt sang trái để hủy"
   },
+  "voiceText": {
+    "on": "Giọng nói thành văn bản",
+    "onHint": "Đọc tin nhắn thoại và nói thay vì gõ.",
+    "auto": "Chuyển tin nhắn thoại nhận được thành văn bản",
+    "autoHint": "Văn bản tự hiện dưới mỗi tin nhắn thoại.",
+    "dictation": "Đọc chính tả",
+    "lang": "Ngôn ngữ mặc định",
+    "langHint": "Dùng khi đọc chính tả và cho tin nhắn nhận được.",
+    "others": "Có thể tải về",
+    "all": "Xem tất cả ngôn ngữ",
+    "isDefault": "Mặc định",
+    "with": "cùng với {{names}}",
+    "transcribe": "Chuyển thành văn bản",
+    "working": "Đang chuyển…",
+    "otherLang": "Ngôn ngữ khác",
+    "nothing": "Không nhận ra lời nói nào.",
+    "failed": "Không thể chuyển tin nhắn này thành văn bản.",
+    "dictateHint": "Bạn nói và văn bản tự viết ra",
+    "spoken": "Ngôn ngữ nói",
+    "listening": "Đang nghe…",
+    "starting": "Đang chuẩn bị…",
+    "discard": "Bỏ phần đọc chính tả",
+    "progress": "Đang tải · {{done}} / {{total}}",
+    "stopDownload": "Dừng tải",
+    "downloadFailed": "Chưa tải xong. Hãy thử lại: việc tải sẽ tiếp tục từ chỗ dừng.",
+    "downloadTitle": "Tải {{name}}?",
+    "downloadBody": "{{size}}. Sau đó tính năng hoạt động không cần internet.",
+    "dictationStopped": "Đọc chính tả đã dừng. Phần đã viết được giữ lại.",
+    "licences": "Giấy phép mã nguồn mở",
+    "offerTitle": "Đọc tin nhắn thoại",
+    "offerBody": "{{appName}} chuyển chúng thành văn bản để bạn đọc khi không thể nghe.",
+    "offerRead": "Tin nhắn thoại nhận được cũng hiện dưới dạng văn bản",
+    "offerDictate": "Bạn có thể đọc để nhập tin nhắn thay vì gõ",
+    "offerLang": "Ngôn ngữ của tin nhắn bạn nhận được",
+    "enable": "Bật chuyển thành văn bản",
+    "once": "Chỉ tải một lần: {{name}} · {{size}}",
+    "downloading": "Đang tải {{name}}…",
+    "soon": "Văn bản hiện ở đây ngay khi sẵn sàng.",
+    "intro": "Việc chuyển đổi diễn ra trên máy tính, với một mô hình được tải cho từng ngôn ngữ. Bản ghi âm không bao giờ đến máy chủ.",
+    "here": "Trên máy tính này",
+    "remove": "Xóa {{name}} khỏi máy tính này",
+    "onDevice": "Đã chuyển trên máy tính",
+    "local": "Chuyển đổi trên máy tính. Âm thanh không được gửi đi đâu.",
+    "slow": "Máy tính này không dùng được tính năng chuyển giọng nói thành văn bản: cần bộ xử lý nhanh hơn hoặc nhiều bộ nhớ hơn.",
+    "noSpace": "Máy tính không đủ dung lượng.",
+    "checking": "Đang kiểm tra xem máy tính có đủ nhanh không…",
+    "offerLocal": "Mọi thứ diễn ra trên máy tính, không có gì gửi đến máy chủ",
+    "noDictation": "Máy tính này không đủ nhanh để đọc chính tả.",
+    "speed": "Tốc độ trên máy tính này: {{full}}× / trực tiếp {{live}}×",
+    "dictationHint": "Nút “Đọc chính tả” cạnh micrô viết lại những gì bạn nói."
+  },
   "videoNote": {
     "record": "Quay tin nhắn video",
     "send": "Gửi tin nhắn video",
@@ -950,6 +1001,10 @@
       "importConfirmBody": "Để biết ai dùng {{appName}}, các số điện thoại trong danh bạ này (không bao giờ có tên) được gửi lên máy chủ dưới dạng hàm băm SHA-256. Hàm băm như vậy không che giấu được nhiều: máy chủ có thể tìm ra từng số bằng cách thử tất cả. Máy chủ chỉ so sánh chúng với các tài khoản đã chọn cho phép tìm thấy và không lưu lại. Chỉ gửi những số trông hợp lệ, tối đa 3000 số mỗi ngày.",
       "importConfirm": "Gửi và kiểm tra",
       "importUnchecked": "Chưa kiểm tra (đã đạt giới hạn): {{count}} số."
+    },
+    "voiceText": {
+      "title": "Chuyển giọng nói thành văn bản",
+      "hint": "Tin nhắn thoại thành văn bản, đọc chính tả, ngôn ngữ"
     },
     "appearance": {
       "title": "Giao diện",
@@ -2926,5 +2981,21 @@
     "visibleHours_other": "Hiển thị trong {{count}} giờ",
     "leftDay_other": "biến mất sau {{count}} ngày",
     "agoDay_other": "{{count}} ngày trước"
+  },
+  "chatLock": {
+    "locked": "Cuộc trò chuyện đã khóa",
+    "lock": "Khóa cuộc trò chuyện",
+    "turnOff": "Tắt khóa cuộc trò chuyện",
+    "title": "Khóa cuộc trò chuyện này?",
+    "body": "Cuộc trò chuyện chỉ mở bằng mật khẩu tài khoản của bạn, hoặc bằng vân tay hay khuôn mặt trên những điện thoại bạn cho phép. Khóa cũng áp dụng trên các thiết bị khác của bạn. Khóa này ẩn cuộc trò chuyện khỏi người đang dùng thiết bị đã mở khóa của bạn; đây không phải là lớp mã hóa bổ sung.",
+    "hint": "Khóa này ẩn cuộc trò chuyện khỏi người đang dùng thiết bị đã mở khóa của bạn; đây không phải là lớp mã hóa bổ sung.",
+    "lead": "Nhập mật khẩu tài khoản để mở cuộc trò chuyện này.",
+    "unlockTitle": "Mở khóa cuộc trò chuyện này",
+    "biometricHint": "Mở cả các cuộc trò chuyện đã khóa bằng vân tay hoặc khuôn mặt đã thiết lập trên điện thoại này. Bất kỳ ai có vân tay hoặc khuôn mặt được lưu trên điện thoại đều có thể mở chúng."
+  },
+  "spoiler": {
+    "toggle": "Spoiler",
+    "hint": "Che cho đến khi chạm",
+    "show": "Chạm để xem"
   }
 }

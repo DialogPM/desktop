@@ -14,6 +14,7 @@ import { isVideoNote, previewText } from "../../lib/messageText";
 import type { MessageInfo, MessageReceipt } from "../../lib/types";
 import { attempt, deleteMessages, notifyOk } from "../../store/actions";
 import { setApp, useApp } from "../../store/app";
+import { askUnlockChat } from "../lock/chatUnlock";
 import { useMessageDialogs } from "./uiStore";
 
 export function MessageDialogs() {
@@ -52,6 +53,8 @@ function ForwardInner({ ids }: { ids: string[] }) {
   const toggle = (id: string) => setTargets((cur) => (cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id]));
 
   const send = async () => {
+    // Writing into a locked chat needs it unlocked, like opening it.
+    if (!(await askUnlockChat(...targets.map((id) => conversations[id])))) return;
     setBusy(true);
     const ok = await attempt(async () => {
       await api.forwardMessages({ message_ids: ids, conversation_ids: targets, ...(silent ? { silent } : {}) });

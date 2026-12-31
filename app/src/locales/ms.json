@@ -534,6 +534,57 @@
     "slideToLock": "Leret ke atas untuk mengunci",
     "slideToCancel": "Leret ke kiri untuk membatalkan"
   },
+  "voiceText": {
+    "on": "Suara kepada teks",
+    "onHint": "Baca mesej suara dan bercakap tanpa perlu menaip.",
+    "auto": "Transkripsikan mesej suara yang diterima",
+    "autoHint": "Teks muncul sendiri di bawah setiap mesej suara.",
+    "dictation": "Imlak",
+    "lang": "Bahasa lalai",
+    "langHint": "Digunakan untuk imlak dan mesej yang diterima.",
+    "others": "Untuk dimuat turun",
+    "all": "Lihat semua bahasa",
+    "isDefault": "Lalai",
+    "with": "bersama {{names}}",
+    "transcribe": "Transkripsikan",
+    "working": "Mentranskripsikan…",
+    "otherLang": "Bahasa lain",
+    "nothing": "Tiada pertuturan dikenal pasti.",
+    "failed": "Mesej ini tidak dapat ditranskripsikan.",
+    "dictateHint": "Anda bercakap dan teks ditulis sendiri",
+    "spoken": "Bahasa pertuturan",
+    "listening": "Mendengar…",
+    "starting": "Bersedia…",
+    "discard": "Buang imlak",
+    "progress": "Memuat turun · {{done}} daripada {{total}}",
+    "stopDownload": "Hentikan muat turun",
+    "downloadFailed": "Muat turun tidak selesai. Cuba lagi: ia bersambung dari tempat ia berhenti.",
+    "downloadTitle": "Muat turun {{name}}?",
+    "downloadBody": "{{size}}. Selepas itu, transkripsi berfungsi tanpa internet.",
+    "dictationStopped": "Imlak terhenti. Teks yang telah ditulis disimpan.",
+    "licences": "Lesen sumber terbuka",
+    "offerTitle": "Baca mesej suara",
+    "offerBody": "{{appName}} menukarnya kepada teks supaya anda boleh membacanya apabila tidak dapat mendengar.",
+    "offerRead": "Mesej suara yang diterima juga dipaparkan sebagai teks",
+    "offerDictate": "Anda boleh mengimlak mesej dan tidak perlu menaip",
+    "offerLang": "Bahasa mesej yang anda terima",
+    "enable": "Hidupkan transkripsi",
+    "once": "Dimuat turun sekali sahaja: {{name}} · {{size}}",
+    "downloading": "Memuat turun {{name}}…",
+    "soon": "Teks muncul di sini sebaik sahaja sedia.",
+    "intro": "Transkripsi dibuat pada komputer, dengan model yang dimuat turun bagi setiap bahasa. Rakaman tidak pernah sampai ke pelayan.",
+    "here": "Pada komputer ini",
+    "remove": "Padam {{name}} daripada komputer ini",
+    "onDevice": "Ditranskripsikan pada komputer",
+    "local": "Ditranskripsikan pada komputer. Bunyi tidak dihantar ke mana-mana.",
+    "slow": "Transkripsi suara tidak tersedia pada komputer ini: ia memerlukan pemproses yang lebih pantas atau lebih banyak memori.",
+    "noSpace": "Ruang pada komputer tidak mencukupi.",
+    "checking": "Menyemak sama ada komputer cukup pantas…",
+    "offerLocal": "Semuanya berlaku pada komputer, tiada apa-apa sampai ke pelayan",
+    "noDictation": "Komputer ini tidak cukup pantas untuk imlak.",
+    "speed": "Kelajuan pada komputer ini: {{full}}× / langsung {{live}}×",
+    "dictationHint": "Butang “Imlak” di sebelah mikrofon menulis apa yang anda sebut."
+  },
   "videoNote": {
     "record": "Rakam mesej video",
     "send": "Hantar mesej video",
@@ -950,6 +1001,10 @@
       "importConfirmBody": "Untuk mencari siapa yang menggunakan {{appName}}, nombor telefon dalam buku alamat ini (bukan nama) dihantar ke pelayan sebagai cincangan SHA-256. Cincangan sebegini tidak banyak menyembunyikan: pelayan boleh menemui setiap nombor dengan mencuba semuanya. Ia hanya membandingkannya dengan akaun yang memilih untuk boleh ditemui dan tidak menyimpannya. Hanya nombor yang kelihatan sah dihantar, paling banyak 3000 sehari.",
       "importConfirm": "Hantar dan semak",
       "importUnchecked": "Tidak disemak (had dicapai): {{count}} nombor."
+    },
+    "voiceText": {
+      "title": "Transkripsi suara",
+      "hint": "Mesej suara sebagai teks, imlak, bahasa"
     },
     "appearance": {
       "title": "Penampilan",
@@ -2926,5 +2981,21 @@
     "visibleHours_other": "Kelihatan selama {{count}} jam",
     "leftDay_other": "hilang dalam {{count}} hari",
     "agoDay_other": "{{count}} hari yang lalu"
+  },
+  "chatLock": {
+    "locked": "Sembang dikunci",
+    "lock": "Kunci sembang",
+    "turnOff": "Matikan kunci sembang",
+    "title": "Kunci sembang ini?",
+    "body": "Sembang hanya akan dibuka dengan kata laluan akaun anda, atau dengan cap jari atau wajah pada telefon yang anda benarkan. Kunci ini turut terpakai pada peranti anda yang lain. Ia menyembunyikan sembang daripada orang yang menggunakan peranti anda yang tidak berkunci; ia bukan penyulitan tambahan.",
+    "hint": "Ia menyembunyikan sembang daripada orang yang menggunakan peranti anda yang tidak berkunci; ia bukan penyulitan tambahan.",
+    "lead": "Masukkan kata laluan akaun anda untuk membuka sembang ini.",
+    "unlockTitle": "Buka kunci sembang ini",
+    "biometricHint": "Buka juga sembang yang dikunci dengan cap jari atau wajah yang ditetapkan pada telefon ini. Sesiapa yang cap jari atau wajahnya didaftarkan pada telefon boleh membukanya."
+  },
+  "spoiler": {
+    "toggle": "Spoiler",
+    "hint": "Tutup sehingga diketik",
+    "show": "Ketik untuk melihat"
   }
 }

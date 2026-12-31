@@ -537,6 +537,57 @@
     "slideToLock": "Telezesha juu ili kufunga",
     "slideToCancel": "Telezesha kushoto ili kughairi"
   },
+  "voiceText": {
+    "on": "Sauti kuwa maandishi",
+    "onHint": "Soma ujumbe wa sauti, na uzungumze badala ya kuandika.",
+    "auto": "Nukuu ujumbe wa sauti uliopokelewa",
+    "autoHint": "Maandishi hujitokeza yenyewe chini ya kila ujumbe wa sauti.",
+    "dictation": "Imla",
+    "lang": "Lugha chaguomsingi",
+    "langHint": "Hutumika kwa imla na kwa ujumbe uliopokelewa.",
+    "others": "Za kupakua",
+    "all": "Tazama lugha zote",
+    "isDefault": "Chaguomsingi",
+    "with": "pamoja na {{names}}",
+    "transcribe": "Nukuu",
+    "working": "Inanukuu…",
+    "otherLang": "Lugha nyingine",
+    "nothing": "Hakuna maneno yaliyotambuliwa.",
+    "failed": "Ujumbe huu haukuweza kunukuliwa.",
+    "dictateHint": "Unazungumza, na maandishi yanajiandika",
+    "spoken": "Lugha inayozungumzwa",
+    "listening": "Inasikiliza…",
+    "starting": "Inaandaa…",
+    "discard": "Tupa imla",
+    "progress": "Inapakua · {{done}} kati ya {{total}}",
+    "stopDownload": "Simamisha upakuaji",
+    "downloadFailed": "Upakuaji haukukamilika. Jaribu tena: utaendelea pale ulipoishia.",
+    "downloadTitle": "Pakua {{name}}?",
+    "downloadBody": "{{size}}. Baada ya hapo unukuzi hufanya kazi bila intaneti.",
+    "dictationStopped": "Imla imesimama. Kilichoandikwa kimehifadhiwa.",
+    "licences": "Leseni za programu huria",
+    "offerTitle": "Soma ujumbe wa sauti",
+    "offerBody": "{{appName}} huugeuza kuwa maandishi ili uweze kuusoma usipoweza kuusikiliza.",
+    "offerRead": "Ujumbe wa sauti uliopokelewa huonekana pia kama maandishi",
+    "offerDictate": "Unaweza kuandika ujumbe kwa imla badala ya kuchapa",
+    "offerLang": "Lugha ya ujumbe unaopokea",
+    "enable": "Washa unukuzi",
+    "once": "Hupakuliwa mara moja tu: {{name}} · {{size}}",
+    "downloading": "Inapakua {{name}}…",
+    "soon": "Maandishi yataonekana hapa mara tu yatakapokuwa tayari.",
+    "intro": "Unukuzi hufanyika kwenye kompyuta, kwa modeli inayopakuliwa kwa kila lugha. Rekodi hazifiki kamwe kwenye seva.",
+    "here": "Kwenye kompyuta hii",
+    "remove": "Futa {{name}} kwenye kompyuta hii",
+    "onDevice": "Imenukuliwa kwenye kompyuta",
+    "local": "Hunukuliwa kwenye kompyuta. Sauti haitumwi popote.",
+    "slow": "Unukuzi wa sauti haupatikani kwenye kompyuta hii: unahitaji kichakataji chenye kasi zaidi au kumbukumbu zaidi.",
+    "noSpace": "Hakuna nafasi ya kutosha kwenye kompyuta.",
+    "checking": "Inakagua kama kompyuta ina kasi ya kutosha…",
+    "offerLocal": "Kila kitu hufanyika kwenye kompyuta, hakuna kinachofika kwenye seva",
+    "noDictation": "Kompyuta hii haina kasi ya kutosha kwa imla.",
+    "speed": "Kasi kwenye kompyuta hii: {{full}}× / moja kwa moja {{live}}×",
+    "dictationHint": "Kitufe cha “Imla” kando ya maikrofoni huandika unachosema."
+  },
   "videoNote": {
     "record": "Rekodi ujumbe wa video",
     "send": "Tuma ujumbe wa video",
@@ -964,6 +1015,10 @@
       "importConfirmBody": "Ili kupata wanaotumia {{appName}}, nambari za simu katika kitabu hiki cha anwani (kamwe si majina) zinatumwa kwa seva kama hashi za SHA-256. Hashi kama hizo hazifichi mengi: seva ingeweza kupata kila nambari kwa kuzijaribu zote. Inazilinganisha tu na akaunti zilizochagua kupatikana na haizihifadhi. Nambari zinazoonekana halali pekee ndizo zinatumwa, zisizozidi 3000 kwa siku.",
       "importConfirm": "Tuma na ukague",
       "importUnchecked": "Hazijakaguliwa (kikomo kimefikiwa): nambari {{count}}."
+    },
+    "voiceText": {
+      "title": "Unukuzi wa sauti",
+      "hint": "Ujumbe wa sauti kama maandishi, imla, lugha"
     },
     "appearance": {
       "title": "Mwonekano",
@@ -2957,5 +3012,21 @@
     "leftDay_other": "itapotea baada ya siku {{count}}",
     "agoDay_one": "siku {{count}} iliyopita",
     "agoDay_other": "siku {{count}} zilizopita"
+  },
+  "chatLock": {
+    "locked": "Gumzo limefungwa",
+    "lock": "Funga gumzo",
+    "turnOff": "Zima kifunga cha gumzo",
+    "title": "Ufunge gumzo hili?",
+    "body": "Gumzo litafunguka tu kwa nenosiri la akaunti yako, au kwa alama ya kidole au uso kwenye simu utakazoruhusu. Kifunga kinatumika pia kwenye vifaa vyako vingine. Huficha gumzo kwa mtu anayetumia kifaa chako kisichofungwa; si usimbaji fiche wa ziada.",
+    "hint": "Huficha gumzo kwa mtu anayetumia kifaa chako kisichofungwa; si usimbaji fiche wa ziada.",
+    "lead": "Weka nenosiri la akaunti yako ili kufungua gumzo hili.",
+    "unlockTitle": "Fungua gumzo hili",
+    "biometricHint": "Fungua pia magumzo yaliyofungwa kwa alama ya kidole au uso uliowekwa kwenye simu hii. Yeyote ambaye alama yake ya kidole au uso wake uko kwenye simu ataweza kuyafungua."
+  },
+  "spoiler": {
+    "toggle": "Spoiler",
+    "hint": "Funika hadi iguswe",
+    "show": "Gusa ili kuona"
   }
 }

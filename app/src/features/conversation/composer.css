@@ -535,3 +535,25 @@
   color: var(--on-accent);
   cursor: pointer;
 }
+
+/* The images above the field go behind a spoiler. */
+.composer-chip-spoiler {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--sunk);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.composer-chip-spoiler[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}

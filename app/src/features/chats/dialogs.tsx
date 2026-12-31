@@ -13,9 +13,11 @@ import { askPassword } from "../../components/PasswordPrompt";
 import i18n from "../../i18n";
 import { api } from "../../lib/api";
 import { useChatBackgrounds } from "../../lib/chatBackground";
+import { keepChatOpen } from "../../lib/chatLock";
 import { isMuted, isUnread } from "../../lib/format";
 import type { Conversation } from "../../lib/types";
 import { attempt, loadMessages, markUnread, notifyOk, openConversation, patchConversation, peekConversation, setBlocked, setReadIncognito } from "../../store/actions";
+import { askUnlockChat } from "../lock/chatUnlock";
 import { openChatBackground } from "../conversation/ChatBackground";
 import { MuteExceptions } from "./MuteExceptions";
 import { getApp, setApp, upsertContact, upsertConversation } from "../../store/app";
@@ -106,6 +108,35 @@ export function openMuteDialog(conv: Conversation) {
 /** A muted chat's exceptions: @mentions, replies to us, calls. */
 export function openMuteExceptions(conv: Conversation) {
   modals.open({ title: i18n.t("chat.exceptions.title"), children: <MuteExceptions conversationId={conv.id} /> });
+}
+
+/** Locks the chat, after saying what that does and what it does not. */
+export function confirmLockChat(conv: Conversation) {
+  modals.openConfirmModal({
+    title: i18n.t("chatLock.title"),
+    children: <Text size="sm">{i18n.t("chatLock.body")}</Text>,
+    labels: { confirm: i18n.t("chatLock.lock"), cancel: i18n.t("common.cancel") },
+    onConfirm: () => {
+      // The chat on screen stays open until it is left.
+      if (getApp().activeId === conv.id && getApp().sidebar !== "settings") keepChatOpen(conv.id);
+      void patchConversation(conv.id, { locked: true });
+    },
+  });
+}
+
+/** Turns the lock on (explained first) or off (only once unlocked). */
+export async function toggleChatLock(conv: Conversation) {
+  if (!conv.locked) confirmLockChat(conv);
+  else if (await askUnlockChat(conv)) await patchConversation(conv.id, { locked: false });
+}
+
+function lockAction(conv: Conversation, t: TFunction): MenuAction {
+  return {
+    key: "lock",
+    label: t(conv.locked ? "chatLock.turnOff" : "chatLock.lock"),
+    icon: <Icon name="lock" size={18} />,
+    onClick: () => void toggleChatLock(conv),
+  };
 }
 
 function incognitoAction(conv: Conversation, t: TFunction): MenuAction {
@@ -286,6 +317,11 @@ function openInfo(conv: Conversation) {
   setApp({ infoOpen: true });
 }
 
+/** An exported chat can be read without any password: a locked one is unlocked first. */
+async function exportOnceUnlocked(conv: Conversation) {
+  if (await askUnlockChat(conv)) openExportChat(conv);
+}
+
 /** Actions for the chat list menu (the arrow on a row, right click, long press). */
 export function listActions(conv: Conversation, t: TFunction): MenuAction[] {
   const muted = isMuted(conv);
@@ -326,6 +362,7 @@ export function listActions(conv: Conversation, t: TFunction): MenuAction[] {
       onClick: () => (muted ? void patchConversation(conv.id, { muted_until: null }) : openMuteDialog(conv)),
     },
     exceptionsAction(conv, muted, t),
+    lockAction(conv, t),
     sessionsAction(conv, t),
     {
       key: "peek",
@@ -370,7 +407,7 @@ export function listActions(conv: Conversation, t: TFunction): MenuAction[] {
       key: "export",
       label: t("chat.export.action"),
       icon: <IconFileExport size={18} />,
-      onClick: () => openExportChat(conv),
+      onClick: () => void exportOnceUnlocked(conv),
     },
     {
       key: "clear",
@@ -431,6 +468,7 @@ export function headerActions(conv: Conversation, t: TFunction, blocked: boolean
       onClick: () => openChatBackground(conv),
     },
     incognitoAction(conv, t),
+    lockAction(conv, t),
     {
       key: "disappearing",
       label: t("disappearing.title"),
@@ -455,7 +493,7 @@ export function headerActions(conv: Conversation, t: TFunction, blocked: boolean
       label: t("chat.export.action"),
       icon: <IconFileExport size={18} />,
       dividerBefore: true,
-      onClick: () => openExportChat(conv),
+      onClick: () => void exportOnceUnlocked(conv),
     },
     {
       // The current session, while sessions are on (features/sessions).

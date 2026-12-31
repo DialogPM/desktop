@@ -537,6 +537,57 @@
     "slideToLock": "Rrëshqit lart për ta kyçur",
     "slideToCancel": "Rrëshqit majtas për ta anuluar"
   },
+  "voiceText": {
+    "on": "Zëri në tekst",
+    "onHint": "Lexoni mesazhet zanore dhe flisni në vend që të shkruani.",
+    "auto": "Transkripto mesazhet zanore të marra",
+    "autoHint": "Teksti shfaqet vetë poshtë çdo mesazhi zanor.",
+    "dictation": "Diktim",
+    "lang": "Gjuha e parazgjedhur",
+    "langHint": "Përdoret për diktimin dhe për mesazhet e marra.",
+    "others": "Për shkarkim",
+    "all": "Shiko të gjitha gjuhët",
+    "isDefault": "E parazgjedhur",
+    "with": "bashkë me {{names}}",
+    "transcribe": "Transkripto",
+    "working": "Po transkriptohet…",
+    "otherLang": "Gjuhë tjetër",
+    "nothing": "Nuk u njoh asnjë e folur.",
+    "failed": "Ky mesazh nuk mund të transkriptohej.",
+    "dictateHint": "Ju flisni dhe teksti shkruhet vetë",
+    "spoken": "Gjuha e folur",
+    "listening": "Po dëgjoj…",
+    "starting": "Po përgatitet…",
+    "discard": "Hiq dorë nga diktimi",
+    "progress": "Po shkarkohet · {{done}} nga {{total}}",
+    "stopDownload": "Ndalo shkarkimin",
+    "downloadFailed": "Shkarkimi nuk përfundoi. Provoni përsëri: vazhdon aty ku u ndal.",
+    "downloadTitle": "Të shkarkohet {{name}}?",
+    "downloadBody": "{{size}}. Pas kësaj, transkriptimi funksionon pa internet.",
+    "dictationStopped": "Diktimi u ndal. Ajo që u shkrua është ruajtur.",
+    "licences": "Licencat me burim të hapur",
+    "offerTitle": "Lexo mesazhet zanore",
+    "offerBody": "{{appName}} i kthen në tekst, që t’i lexosh kur nuk mund t’i dëgjosh.",
+    "offerRead": "Mesazhet zanore të marra shfaqen edhe si tekst",
+    "offerDictate": "Mund t’i diktosh mesazhet në vend që t’i shkruash",
+    "offerLang": "Gjuha e mesazheve që merr",
+    "enable": "Aktivizo transkriptimin",
+    "once": "Shkarkohet vetëm një herë: {{name}} · {{size}}",
+    "downloading": "Po shkarkohet {{name}}…",
+    "soon": "Teksti shfaqet këtu sapo të jetë gati.",
+    "intro": "Transkriptimi bëhet në kompjuter, me një model të shkarkuar për çdo gjuhë. Regjistrimet nuk arrijnë kurrë te serveri.",
+    "here": "Në këtë kompjuter",
+    "remove": "Fshi {{name}} nga ky kompjuter",
+    "onDevice": "Transkriptuar në kompjuter",
+    "local": "Transkriptohet në kompjuter. Zëri nuk dërgohet askund.",
+    "slow": "Transkriptimi i zërit nuk është i disponueshëm në këtë kompjuter: duhet një procesor më i shpejtë ose më shumë memorie.",
+    "noSpace": "Nuk ka hapësirë të mjaftueshme në kompjuter.",
+    "checking": "Po kontrollohet nëse kompjuteri është mjaft i shpejtë…",
+    "offerLocal": "Gjithçka bëhet në kompjuter, asgjë nuk arrin te serveri",
+    "noDictation": "Ky kompjuter nuk është mjaftueshëm i shpejtë për diktim.",
+    "speed": "Shpejtësia në këtë kompjuter: {{full}}× / drejtpërdrejt {{live}}×",
+    "dictationHint": "Butoni “Diktim” pranë mikrofonit shkruan atë që thoni."
+  },
   "videoNote": {
     "record": "Regjistro mesazh video",
     "send": "Dërgo mesazhin video",
@@ -964,6 +1015,10 @@
       "importConfirmBody": "Për të gjetur kush përdor {{appName}}, numrat e telefonit në këtë libër adresash (kurrë emrat) i dërgohen serverit si hash SHA-256. Hash-et e tilla nuk fshehin shumë: serveri mund ta gjejë çdo numër duke i provuar të gjithë. Ai i krahason vetëm me llogaritë që kanë zgjedhur të jenë të gjetshme dhe nuk i mban. Dërgohen vetëm numrat që duken të vlefshëm, deri në 3000 në ditë.",
       "importConfirm": "Dërgo dhe kontrollo",
       "importUnchecked": "Të pakontrolluar (u arrit kufiri): {{count}} numra."
+    },
+    "voiceText": {
+      "title": "Transkriptimi i zërit",
+      "hint": "Mesazhet zanore si tekst, diktim, gjuhë"
     },
     "appearance": {
       "title": "Pamja",
@@ -2957,5 +3012,21 @@
     "leftDay_other": "zhduket për {{count}} ditë",
     "agoDay_one": "para {{count}} dite",
     "agoDay_other": "para {{count}} ditësh"
+  },
+  "chatLock": {
+    "locked": "Bisedë e kyçur",
+    "lock": "Kyç bisedën",
+    "turnOff": "Çaktivizo kyçjen e bisedës",
+    "title": "Të kyçet kjo bisedë?",
+    "body": "Biseda do të hapet vetëm me fjalëkalimin e llogarisë, ose me gjurmën e gishtit a fytyrën në telefonat ku e lejon. Kyçja vlen edhe në pajisjet e tua të tjera. E fsheh bisedën nga dikush që përdor pajisjen tënde të shkyçur; nuk është enkriptim shtesë.",
+    "hint": "E fsheh bisedën nga dikush që përdor pajisjen tënde të shkyçur; nuk është enkriptim shtesë.",
+    "lead": "Fut fjalëkalimin e llogarisë për të hapur këtë bisedë.",
+    "unlockTitle": "Shkyç këtë bisedë",
+    "biometricHint": "Hapi edhe bisedat e kyçura me gjurmën e gishtit ose fytyrën e vendosur në këtë telefon. Kushdo që e ka gjurmën e gishtit ose fytyrën të regjistruar në telefon mund t'i hapë."
+  },
+  "spoiler": {
+    "toggle": "Spoiler",
+    "hint": "Mbuloje derisa të preket",
+    "show": "Prek për ta parë"
   }
 }

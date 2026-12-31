@@ -277,6 +277,9 @@ export interface Conversation {
   /** Marked as unread by hand: show it as unread (a dot, no number) even with `unread_count` 0,
    *  until `markRead`. Absent with an older core. */
   marked_unread?: boolean;
+  /** Locked (engine/chat_lock.rs): it opens only after the account password is given, and
+   *  `last_message` says nothing about what was written. Absent with an older core. */
+  locked?: boolean;
 }
 
 /** A message scheduled to be sent later, kept on the device that scheduled it. */
@@ -348,6 +351,10 @@ export interface Attachment {
   /** A video message: a clip recorded in the chat, shown round (lib/videoNote.ts). A message is
    *  one when its first attachment is. Absent from older cores. */
   note?: boolean;
+  /** Sent behind a spoiler: covered until it is revealed (lib/spoiler.ts). Absent from older cores. */
+  spoiler?: boolean;
+  /** The spoiler was opened on this device. */
+  revealed?: boolean;
   /** Set (ms) when the media retention erased it: show a placeholder, offer no actions. */
   expired_at?: number | null;
   /** Asked of our other devices (request_attachment_from_devices): waiting, or none had it. */
@@ -437,6 +444,8 @@ export interface QuotedMessage {
   thumbnail: string | null;
   /** The quoted message is a video message (Attachment.note). */
   note?: boolean;
+  /** The quoted media is behind a spoiler not opened here: `thumbnail` is then null. */
+  spoiler?: boolean;
   /** Reply privately: the quoted message was written in this group (absent from older cores). */
   group_id?: string | null;
   /** That group's name, only while we are a member and have the message there. */
@@ -1389,6 +1398,8 @@ export interface OutgoingAttachment {
   thumbnail?: string;
   /** Videos: a video message, shown round (not on view-once media). */
   note?: boolean;
+  /** Photos and videos: covered until each person reveals it. */
+  spoiler?: boolean;
 }
 
 export interface SendMessageRequest {
@@ -1426,6 +1437,8 @@ export interface ConversationSettingsPatch {
   notify_everyone?: boolean;
   /** null = back to the default. */
   ring_calls?: boolean | null;
+  /** The chat opens only after unlocking (lib/chatLock.ts). */
+  locked?: boolean;
 }
 
 export interface CreateGroupRequest {

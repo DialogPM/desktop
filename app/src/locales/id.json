@@ -534,6 +534,57 @@
     "slideToLock": "Geser ke atas untuk mengunci",
     "slideToCancel": "Geser ke kiri untuk membatalkan"
   },
+  "voiceText": {
+    "on": "Suara ke teks",
+    "onHint": "Baca pesan suara, dan bicara alih-alih mengetik.",
+    "auto": "Transkripsikan pesan suara yang diterima",
+    "autoHint": "Teks muncul sendiri di bawah setiap pesan suara.",
+    "dictation": "Dikte",
+    "lang": "Bahasa bawaan",
+    "langHint": "Digunakan untuk dikte dan pesan yang diterima.",
+    "others": "Untuk diunduh",
+    "all": "Lihat semua bahasa",
+    "isDefault": "Bawaan",
+    "with": "bersama {{names}}",
+    "transcribe": "Transkripsikan",
+    "working": "Mentranskripsikan…",
+    "otherLang": "Bahasa lain",
+    "nothing": "Tidak ada ucapan yang dikenali.",
+    "failed": "Pesan ini tidak dapat ditranskripsikan.",
+    "dictateHint": "Anda bicara dan teks tertulis sendiri",
+    "spoken": "Bahasa lisan",
+    "listening": "Mendengarkan…",
+    "starting": "Menyiapkan…",
+    "discard": "Buang dikte",
+    "progress": "Mengunduh · {{done}} dari {{total}}",
+    "stopDownload": "Hentikan unduhan",
+    "downloadFailed": "Unduhan belum selesai. Coba lagi: akan dilanjutkan dari titik terakhir.",
+    "downloadTitle": "Unduh {{name}}?",
+    "downloadBody": "{{size}}. Setelah itu transkripsi berfungsi tanpa internet.",
+    "dictationStopped": "Dikte berhenti. Yang sudah tertulis disimpan.",
+    "licences": "Lisensi sumber terbuka",
+    "offerTitle": "Baca pesan suara",
+    "offerBody": "{{appName}} mengubahnya menjadi teks agar bisa dibaca saat Anda tidak bisa mendengarkan.",
+    "offerRead": "Pesan suara yang diterima juga tampil sebagai teks",
+    "offerDictate": "Anda bisa mendikte pesan alih-alih mengetiknya",
+    "offerLang": "Bahasa pesan yang Anda terima",
+    "enable": "Aktifkan transkripsi",
+    "once": "Diunduh sekali saja: {{name}} · {{size}}",
+    "downloading": "Mengunduh {{name}}…",
+    "soon": "Teks muncul di sini begitu siap.",
+    "intro": "Transkripsi dilakukan di komputer, dengan model yang diunduh untuk setiap bahasa. Rekaman tidak pernah sampai ke server.",
+    "here": "Di komputer ini",
+    "remove": "Hapus {{name}} dari komputer ini",
+    "onDevice": "Ditranskripsikan di komputer",
+    "local": "Ditranskripsikan di komputer. Suara tidak dikirim ke mana pun.",
+    "slow": "Transkripsi suara tidak tersedia di komputer ini: perlu prosesor yang lebih cepat atau memori yang lebih besar.",
+    "noSpace": "Ruang di komputer tidak cukup.",
+    "checking": "Memeriksa apakah komputer cukup cepat…",
+    "offerLocal": "Semua dilakukan di komputer, tidak ada yang sampai ke server",
+    "noDictation": "Komputer ini tidak cukup cepat untuk dikte.",
+    "speed": "Kecepatan di komputer ini: {{full}}× / langsung {{live}}×",
+    "dictationHint": "Tombol “Dikte” di sebelah mikrofon menuliskan yang Anda ucapkan."
+  },
   "videoNote": {
     "record": "Rekam pesan video",
     "send": "Kirim pesan video",
@@ -950,6 +1001,10 @@
       "importConfirmBody": "Untuk mengetahui siapa yang memakai {{appName}}, nomor telepon di buku alamat ini (tidak pernah namanya) dikirim ke server sebagai hash SHA-256. Hash seperti itu tidak banyak menyembunyikan: server bisa menemukan setiap nomor dengan mencoba semuanya. Server hanya membandingkannya dengan akun yang memilih bisa ditemukan dan tidak menyimpannya. Hanya nomor yang tampak valid yang dikirim, paling banyak 3000 per hari.",
       "importConfirm": "Kirim dan periksa",
       "importUnchecked": "Tidak diperiksa (batas tercapai): {{count}} nomor."
+    },
+    "voiceText": {
+      "title": "Transkripsi suara",
+      "hint": "Pesan suara jadi teks, dikte, bahasa"
     },
     "appearance": {
       "title": "Tampilan",
@@ -2926,5 +2981,21 @@
     "visibleHours_other": "Terlihat selama {{count}} jam",
     "leftDay_other": "hilang dalam {{count}} hari",
     "agoDay_other": "{{count}} hari lalu"
+  },
+  "chatLock": {
+    "locked": "Obrolan terkunci",
+    "lock": "Kunci obrolan",
+    "turnOff": "Matikan kunci obrolan",
+    "title": "Kunci obrolan ini?",
+    "body": "Obrolan hanya akan terbuka dengan kata sandi akun Anda, atau dengan sidik jari atau wajah di ponsel yang Anda izinkan. Kunci ini juga berlaku di perangkat Anda yang lain. Ini menyembunyikan obrolan dari orang yang memakai perangkat Anda yang tidak terkunci; ini bukan enkripsi tambahan.",
+    "hint": "Ini menyembunyikan obrolan dari orang yang memakai perangkat Anda yang tidak terkunci; ini bukan enkripsi tambahan.",
+    "lead": "Masukkan kata sandi akun Anda untuk membuka obrolan ini.",
+    "unlockTitle": "Buka kunci obrolan ini",
+    "biometricHint": "Buka juga obrolan terkunci dengan sidik jari atau wajah yang disiapkan di ponsel ini. Siapa pun yang sidik jari atau wajahnya terdaftar di ponsel dapat membukanya."
+  },
+  "spoiler": {
+    "toggle": "Spoiler",
+    "hint": "Tutupi sampai diketuk",
+    "show": "Ketuk untuk melihat"
   }
 }

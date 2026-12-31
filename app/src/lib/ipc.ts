@@ -18,6 +18,12 @@ export function invoke<T>(cmd: string, args?: Record<string, unknown>): Promise<
   return tauriInvoke<T>(cmd, args);
 }
 
+/** A command that takes raw bytes as its body, and the rest of what it needs in headers. The
+ *  desktop app only: the web client's core has none. */
+export function invokeBytes<T>(cmd: string, bytes: Uint8Array, headers: Record<string, string>): Promise<T> {
+  return tauriInvoke<T>(cmd, bytes, { headers });
+}
+
 export function listen<T>(event: string, handler: (e: { payload: T }) => void): Promise<UnlistenFn> {
   if (IS_WEB) return loadWeb().then((m) => m.webListen<T>(event, (payload) => handler({ payload })));
   return tauriListen<T>(event, handler);

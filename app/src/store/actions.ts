@@ -1,5 +1,6 @@
 // High level actions: call the core and update the store.
 
+import { isChatHidden } from "../lib/chatLock";
 import { connectionEventCount } from "./events";
 import { notifications } from "@mantine/notifications";
 import i18n from "../i18n";
@@ -162,8 +163,14 @@ export function openConversation(id: string | null) {
     void api.setReadIncognito({ conversation_id: left, on: false }).catch(() => undefined);
   }
   setApp({ activeId: id, infoOpen: false, selection: null, highlightId: null });
-  if (!id) return;
+  if (id) enterConversation(id);
+}
+
+/** Loads the chat that opened and marks it read; a locked one waits until it is unlocked. */
+export function enterConversation(id: string) {
+  const s = getApp();
   const c = s.conversations[id];
+  if (isChatHidden(c)) return;
   if (!s.convMessages[id]?.loaded) void loadMessages(id);
   if (c && isUnread(c)) void api.markRead({ conversation_id: id }).catch(() => undefined);
   if (c?.kind === "direct" && c.peer_account_id) {
@@ -207,7 +214,7 @@ export async function setReadIncognito(id: string, on: boolean) {
   if (peekedId === id) peekedId = null;
   const c = getApp().conversations[id];
   if (c) upsertConversation({ ...c, read_incognito: on });
-  if (!on && getApp().activeId === id) void api.markRead({ conversation_id: id }).catch(() => undefined);
+  if (!on && getApp().activeId === id && !isChatHidden(c)) void api.markRead({ conversation_id: id }).catch(() => undefined);
 }
 
 export function openSettings(section: SettingsSection | null = null) {

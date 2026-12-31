@@ -537,6 +537,57 @@
     "slideToLock": "Slide up to lock",
     "slideToCancel": "Slide left to cancel"
   },
+  "voiceText": {
+    "on": "Voice to text",
+    "onHint": "Read voice messages, and speak instead of typing.",
+    "auto": "Transcribe received voice messages",
+    "autoHint": "The text appears by itself under each voice message.",
+    "dictation": "Dictation",
+    "lang": "Default language",
+    "langHint": "Used for dictation and for received messages.",
+    "others": "To download",
+    "all": "See all languages",
+    "isDefault": "Default",
+    "with": "together with {{names}}",
+    "transcribe": "Transcribe",
+    "working": "Transcribing…",
+    "otherLang": "Another language",
+    "nothing": "No speech was recognized.",
+    "failed": "This message could not be transcribed.",
+    "dictateHint": "You speak, and the text writes itself",
+    "spoken": "Spoken language",
+    "listening": "Listening…",
+    "starting": "Getting ready…",
+    "discard": "Discard the dictation",
+    "progress": "Downloading · {{done}} of {{total}}",
+    "stopDownload": "Stop the download",
+    "downloadFailed": "The download did not finish. Try again: it continues from where it stopped.",
+    "downloadTitle": "Download {{name}}?",
+    "downloadBody": "{{size}}. After that, transcription works without internet.",
+    "dictationStopped": "Dictation stopped. What was written is kept.",
+    "licences": "Open-source licences",
+    "offerTitle": "Read voice messages",
+    "offerBody": "{{appName}} turns them into text, so you can read them when you can't listen.",
+    "offerRead": "Received voice messages also appear as text",
+    "offerDictate": "You can dictate messages instead of typing them",
+    "offerLang": "The language of the messages you receive",
+    "enable": "Turn on transcription",
+    "once": "One-time download: {{name}} · {{size}}",
+    "downloading": "Downloading {{name}}…",
+    "soon": "The text appears here as soon as it is ready.",
+    "intro": "Transcription happens on this computer, with a model downloaded for each language. Recordings never reach the server.",
+    "here": "On this computer",
+    "remove": "Delete {{name}} from this computer",
+    "onDevice": "Transcribed on this computer",
+    "local": "Transcribed on this computer. The sound is not sent anywhere.",
+    "slow": "Voice transcription is not available on this computer: it needs a faster processor or more memory.",
+    "noSpace": "There is not enough space on this computer.",
+    "checking": "Checking whether this computer is fast enough…",
+    "offerLocal": "Everything happens on this computer, nothing reaches the server",
+    "noDictation": "This computer is not fast enough for dictation.",
+    "speed": "Speed on this computer: {{full}}× / live {{live}}×",
+    "dictationHint": "The “Dictation” button next to the microphone writes what you say."
+  },
   "videoNote": {
     "record": "Record video message",
     "send": "Send video message",
@@ -964,6 +1015,10 @@
       "importConfirmBody": "To find who uses {{appName}}, the phone numbers in this address book (never the names) are sent to the server as SHA-256 hashes. Such hashes do not hide much: the server could find each number by trying them all. It only compares them with the accounts that chose to be findable and does not keep them. Only numbers that look valid are sent, at most 3000 a day.",
       "importConfirm": "Send and check",
       "importUnchecked": "Not checked (limit reached): {{count}} numbers."
+    },
+    "voiceText": {
+      "title": "Voice transcription",
+      "hint": "Voice messages as text, dictation, languages"
     },
     "appearance": {
       "title": "Appearance",
@@ -2959,5 +3014,21 @@
     "leftDay_other": "disappears in {{count}} days",
     "agoDay_one": "{{count}} day ago",
     "agoDay_other": "{{count}} days ago"
+  },
+  "chatLock": {
+    "locked": "Locked chat",
+    "lock": "Lock chat",
+    "turnOff": "Turn off chat lock",
+    "title": "Lock this chat?",
+    "body": "The chat will open only with your account password, or with your fingerprint or face on phones where you allow it. The lock also applies on your other devices. It hides the chat from someone using your unlocked device; it is not additional encryption.",
+    "hint": "It hides the chat from someone using your unlocked device; it is not additional encryption.",
+    "lead": "Enter your account password to open this chat.",
+    "unlockTitle": "Unlock this chat",
+    "biometricHint": "Also open locked chats with the fingerprint or face set up on this phone. Anyone whose fingerprint or face is on the phone can then open them."
+  },
+  "spoiler": {
+    "toggle": "Spoiler",
+    "hint": "Cover until tapped",
+    "show": "Tap to show"
   }
 }

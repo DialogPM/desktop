@@ -33,11 +33,13 @@ export const isEditableImage = (a: Attachment) => isImage(a) && !/^image\/(gif|s
  */
 export async function sendEditedImage(original: Message, edited: PickedFile, caption: string, t: TFunction, locale: string): Promise<boolean> {
   if (rejectTooBig([edited], t, locale)) return false;
+  // A copy of media behind a spoiler goes behind one too.
+  const spoiler = original.attachments.some((a) => a.spoiler) ? { spoiler: true } : {};
   const sent = await attempt(async () =>
     api.sendMessage({
       conversation_id: original.conversation_id,
       text: caption || undefined,
-      attachments: [await imageAttachment(edited)],
+      attachments: [{ ...(await imageAttachment(edited)), ...spoiler }],
       reply_to: original.id,
     }),
   );

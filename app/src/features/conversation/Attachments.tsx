@@ -8,8 +8,10 @@ import { useLocale } from "../../lib/hooks";
 import { MediaImg } from "../../components/MediaImg";
 import { resolveMediaSrc, useMediaSrc } from "../../lib/media";
 import { keepVideoFrame } from "../../lib/videoFrame";
+import { isCovered } from "../../lib/spoiler";
 import type { Attachment, Message } from "../../lib/types";
 import { downloadAttachment, requestFromDevices, saveAttachment } from "./attachmentActions";
+import { CoveredTile } from "./SpoilerCover";
 import { useLightbox } from "./uiStore";
 
 export function DownloadBadge({ a, onClick }: { a: Attachment; onClick: () => void }) {
@@ -87,11 +89,13 @@ export function ImageGrid({ message, attachments, locale }: { message: Message; 
     <div className="image-grid" data-count={count}>
       {shown.map((a, i) => {
         const src = a.local_path;
+        const shape = single && ratio ? { aspectRatio: String(Math.max(0.6, Math.min(1.9, ratio))) } : undefined;
+        if (isCovered(a)) return <CoveredTile key={a.id} message={message} thumbnail={a.thumbnail} style={shape} />;
         return (
           <div
             key={a.id}
             className="image-tile"
-            style={single && ratio ? { aspectRatio: String(Math.max(0.6, Math.min(1.9, ratio))) } : undefined}
+            style={shape}
             onClick={(e) => {
               e.stopPropagation();
               if (src) open(message, i);
@@ -117,12 +121,23 @@ export function ImageGrid({ message, attachments, locale }: { message: Message; 
   );
 }
 
+/** A video; one behind a spoiler is neither read nor shown until it is revealed. */
+export function VideoAttachment({ message, a }: { message: Message; a: Attachment }) {
+  if (!isCovered(a)) return <VideoPlayer message={message} a={a} />;
+  const ratio = a.width && a.height ? a.width / a.height : 1.6;
+  return (
+    <div className="image-grid" data-count="1">
+      <CoveredTile message={message} thumbnail={a.thumbnail} style={{ aspectRatio: String(Math.max(0.6, Math.min(1.9, ratio))) }} />
+    </div>
+  );
+}
+
 /**
  * A video: a frame of it (its thumbnail) until it is played, so that the file is read only then.
  * One on this device without a frame (from before videos were sent with one) is loaded at once,
  * and a frame is kept for the next time.
  */
-export function VideoAttachment({ message, a }: { message: Message; a: Attachment }) {
+function VideoPlayer({ message, a }: { message: Message; a: Attachment }) {
   const { t } = useTranslation();
   const locale = useLocale();
   // The file in the player. It stays there when the frame taken from it arrives.

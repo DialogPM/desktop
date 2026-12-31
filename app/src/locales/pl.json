@@ -543,6 +543,57 @@
     "slideToLock": "Przesuń w górę, aby zablokować",
     "slideToCancel": "Przesuń w lewo, aby anulować"
   },
+  "voiceText": {
+    "on": "Głos na tekst",
+    "onHint": "Czytaj wiadomości głosowe i mów zamiast pisać.",
+    "auto": "Transkrybuj odebrane wiadomości głosowe",
+    "autoHint": "Tekst pojawia się sam pod każdą wiadomością głosową.",
+    "dictation": "Dyktowanie",
+    "lang": "Język domyślny",
+    "langHint": "Używany przy dyktowaniu i w odebranych wiadomościach.",
+    "others": "Do pobrania",
+    "all": "Zobacz wszystkie języki",
+    "isDefault": "Domyślny",
+    "with": "razem z: {{names}}",
+    "transcribe": "Transkrybuj",
+    "working": "Transkrybowanie…",
+    "otherLang": "Inny język",
+    "nothing": "Nie rozpoznano mowy.",
+    "failed": "Nie udało się przepisać tej wiadomości.",
+    "dictateHint": "Mówisz, a tekst pisze się sam",
+    "spoken": "Język mówiony",
+    "listening": "Słucham…",
+    "starting": "Przygotowywanie…",
+    "discard": "Odrzuć dyktowanie",
+    "progress": "Pobieranie · {{done}} z {{total}}",
+    "stopDownload": "Zatrzymaj pobieranie",
+    "downloadFailed": "Pobieranie nie zostało ukończone. Spróbuj ponownie: będzie kontynuowane od miejsca przerwania.",
+    "downloadTitle": "Pobrać {{name}}?",
+    "downloadBody": "{{size}}. Potem transkrypcja działa bez internetu.",
+    "dictationStopped": "Dyktowanie zostało przerwane. Zapisany tekst pozostał.",
+    "licences": "Licencje open source",
+    "offerTitle": "Czytaj wiadomości głosowe",
+    "offerBody": "{{appName}} zamienia je w tekst, aby można było je przeczytać, gdy nie da się ich odsłuchać.",
+    "offerRead": "Odebrane wiadomości głosowe pojawiają się też jako tekst",
+    "offerDictate": "Możesz dyktować wiadomości zamiast je pisać",
+    "offerLang": "Język otrzymywanych wiadomości",
+    "enable": "Włącz transkrypcję",
+    "once": "Pobierane tylko raz: {{name}} · {{size}}",
+    "downloading": "Pobieranie: {{name}}…",
+    "soon": "Tekst pojawi się tutaj, gdy tylko będzie gotowy.",
+    "intro": "Transkrypcja odbywa się na komputerze, z modelem pobranym dla każdego języka. Nagrania nigdy nie trafiają na serwer.",
+    "here": "Na tym komputerze",
+    "remove": "Usuń {{name}} z tego komputera",
+    "onDevice": "Przepisano na komputerze",
+    "local": "Przepisywane na komputerze. Dźwięk nie jest nigdzie wysyłany.",
+    "slow": "Transkrypcja głosu nie jest dostępna na tym komputerze: potrzebuje szybszego procesora lub więcej pamięci.",
+    "noSpace": "Na komputerze brakuje miejsca.",
+    "checking": "Sprawdzanie, czy komputer jest wystarczająco szybki…",
+    "offerLocal": "Wszystko odbywa się na komputerze, nic nie trafia na serwer",
+    "noDictation": "Ten komputer nie jest wystarczająco szybki do dyktowania.",
+    "speed": "Szybkość na tym komputerze: {{full}}× / na żywo {{live}}×",
+    "dictationHint": "Przycisk „Dyktowanie” obok mikrofonu zapisuje to, co mówisz."
+  },
   "videoNote": {
     "record": "Nagraj wiadomość wideo",
     "send": "Wyślij wiadomość wideo",
@@ -992,6 +1043,10 @@
       "importConfirmBody": "Aby sprawdzić, kto używa {{appName}}, numery telefonów z tej książki adresowej (nigdy nazwy) są wysyłane na serwer jako skróty SHA-256. Takie skróty niewiele ukrywają: serwer mógłby odnaleźć każdy numer, próbując wszystkich. Porównuje je tylko z kontami, które zgodziły się być wyszukiwane, i ich nie przechowuje. Wysyłane są tylko numery wyglądające na prawidłowe, najwyżej 3000 dziennie.",
       "importConfirm": "Wyślij i sprawdź",
       "importUnchecked": "Niesprawdzone (osiągnięto limit): {{count}} numerów."
+    },
+    "voiceText": {
+      "title": "Transkrypcja głosu",
+      "hint": "Wiadomości głosowe jako tekst, dyktowanie, języki"
     },
     "appearance": {
       "title": "Wygląd",
@@ -3025,5 +3080,21 @@
     "agoDay_few": "{{count}} dni temu",
     "agoDay_many": "{{count}} dni temu",
     "agoDay_other": "{{count}} dnia temu"
+  },
+  "chatLock": {
+    "locked": "Zablokowany czat",
+    "lock": "Zablokuj czat",
+    "turnOff": "Wyłącz blokadę czatu",
+    "title": "Zablokować ten czat?",
+    "body": "Czat otworzy się tylko po podaniu hasła do konta albo odciskiem palca lub twarzą na telefonach, na których na to pozwolisz. Blokada działa też na innych Twoich urządzeniach. Ukrywa czat przed kimś, kto używa Twojego odblokowanego urządzenia; nie jest to dodatkowe szyfrowanie.",
+    "hint": "Ukrywa czat przed kimś, kto używa Twojego odblokowanego urządzenia; nie jest to dodatkowe szyfrowanie.",
+    "lead": "Wpisz hasło do konta, aby otworzyć ten czat.",
+    "unlockTitle": "Odblokuj ten czat",
+    "biometricHint": "Otwieraj także zablokowane czaty odciskiem palca lub twarzą skonfigurowanymi na tym telefonie. Każdy, czyj odcisk palca lub twarz są zapisane w telefonie, będzie mógł je otworzyć."
+  },
+  "spoiler": {
+    "toggle": "Spoiler",
+    "hint": "Zasłoń do dotknięcia",
+    "show": "Dotknij, aby pokazać"
   }
 }

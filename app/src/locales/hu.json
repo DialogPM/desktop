@@ -537,6 +537,57 @@
     "slideToLock": "Csúsztasd felfelé a zároláshoz",
     "slideToCancel": "Csúsztasd balra a megszakításhoz"
   },
+  "voiceText": {
+    "on": "Hangból szöveg",
+    "onHint": "Olvassa el a hangüzeneteket, és beszéljen gépelés helyett.",
+    "auto": "A kapott hangüzenetek átírása",
+    "autoHint": "A szöveg magától megjelenik minden hangüzenet alatt.",
+    "dictation": "Diktálás",
+    "lang": "Alapértelmezett nyelv",
+    "langHint": "Diktáláshoz és a kapott üzenetekhez.",
+    "others": "Letölthető",
+    "all": "Az összes nyelv",
+    "isDefault": "Alapértelmezett",
+    "with": "ezekkel együtt: {{names}}",
+    "transcribe": "Átírás",
+    "working": "Átírás folyamatban…",
+    "otherLang": "Másik nyelv",
+    "nothing": "Nem ismerhető fel beszéd.",
+    "failed": "Ezt az üzenetet nem sikerült átírni.",
+    "dictateHint": "Ön beszél, a szöveg magától íródik",
+    "spoken": "Beszélt nyelv",
+    "listening": "Hallgatom…",
+    "starting": "Előkészítés…",
+    "discard": "Diktálás elvetése",
+    "progress": "Letöltés · {{done}} / {{total}}",
+    "stopDownload": "Letöltés leállítása",
+    "downloadFailed": "A letöltés nem fejeződött be. Próbálja újra: onnan folytatódik, ahol abbamaradt.",
+    "downloadTitle": "Letölti: {{name}}?",
+    "downloadBody": "{{size}}. Ezután az átírás internet nélkül is működik.",
+    "dictationStopped": "A diktálás leállt. A leírt szöveg megmaradt.",
+    "licences": "Nyílt forráskódú licencek",
+    "offerTitle": "Olvassa el a hangüzeneteket",
+    "offerBody": "A(z) {{appName}} szöveggé alakítja őket, hogy elolvashassa, amikor nem tudja meghallgatni.",
+    "offerRead": "A kapott hangüzenetek szövegként is megjelennek",
+    "offerDictate": "Gépelés helyett diktálhatja is az üzeneteket",
+    "offerLang": "A kapott üzenetek nyelve",
+    "enable": "Átírás bekapcsolása",
+    "once": "Csak egyszer kell letölteni: {{name}} · {{size}}",
+    "downloading": "Letöltés: {{name}}…",
+    "soon": "A szöveg itt jelenik meg, amint elkészül.",
+    "intro": "Az átírás a számítógépen történik, nyelvenként letöltött modellel. A felvételek soha nem jutnak el a kiszolgálóra.",
+    "here": "Ezen a számítógépen",
+    "remove": "{{name}} törlése erről a számítógépről",
+    "onDevice": "A számítógépen átírva",
+    "local": "Az átírás a számítógépen történik. A hang sehová nem kerül elküldésre.",
+    "slow": "A hang átírása ezen a számítógépen nem érhető el: gyorsabb processzor vagy több memória kell hozzá.",
+    "noSpace": "Nincs elég hely a számítógépen.",
+    "checking": "Annak ellenőrzése, hogy elég gyors-e a számítógép…",
+    "offerLocal": "Minden a számítógépen történik, semmi sem jut el a szerverre",
+    "noDictation": "Ez a számítógép nem elég gyors a diktáláshoz.",
+    "speed": "Sebesség ezen a számítógépen: {{full}}× / élőben {{live}}×",
+    "dictationHint": "A mikrofon melletti „Diktálás” gomb leírja, amit mond."
+  },
   "videoNote": {
     "record": "Videóüzenet felvétele",
     "send": "Videóüzenet küldése",
@@ -964,6 +1015,10 @@
       "importConfirmBody": "Hogy kiderüljön, ki használja ezt: {{appName}}, a címjegyzék telefonszámait (a neveket soha) SHA-256 hash-ként elküldjük a szervernek. Az ilyen hash nem sokat rejt el: a szerver az összes szám kipróbálásával mindegyiket kitalálhatná. A szerver csak a megtalálhatóságot választó fiókokkal veti össze őket, és nem őrzi meg. Csak az érvényesnek tűnő számokat küldjük el, naponta legfeljebb 3000-et.",
       "importConfirm": "Küldés és ellenőrzés",
       "importUnchecked": "Nem ellenőrzött (elérted a korlátot): {{count}} szám."
+    },
+    "voiceText": {
+      "title": "Hang átírása",
+      "hint": "Hangüzenetek szövegként, diktálás, nyelvek"
     },
     "appearance": {
       "title": "Megjelenés",
@@ -2955,5 +3010,21 @@
     "visibleHours_other": "{{count}} óráig látható",
     "leftDay_other": "{{count}} nap múlva eltűnik",
     "agoDay_other": "{{count}} napja"
+  },
+  "chatLock": {
+    "locked": "Zárolt csevegés",
+    "lock": "Csevegés zárolása",
+    "turnOff": "Csevegészár kikapcsolása",
+    "title": "Zárolod ezt a csevegést?",
+    "body": "A csevegés csak a fiókod jelszavával nyílik meg, vagy ujjlenyomattal, illetve arccal azokon a telefonokon, ahol ezt engedélyezed. A zár a többi eszközödön is érvényes. Elrejti a csevegést az elől, aki a feloldott eszközödet használja; nem további titkosítás.",
+    "hint": "Elrejti a csevegést az elől, aki a feloldott eszközödet használja; nem további titkosítás.",
+    "lead": "A csevegés megnyitásához írd be a fiókod jelszavát.",
+    "unlockTitle": "Csevegés feloldása",
+    "biometricHint": "A zárolt csevegések megnyitása is a telefonon beállított ujjlenyomattal vagy arccal. Bárki megnyithatja őket, akinek az ujjlenyomata vagy az arca rögzítve van a telefonon."
+  },
+  "spoiler": {
+    "toggle": "Spoiler",
+    "hint": "Eltakarás koppintásig",
+    "show": "Koppints a megjelenítéshez"
   }
 }
