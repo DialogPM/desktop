@@ -47,6 +47,7 @@ import { discriminatorValid } from "../username";
 import { mergeMediaSettings } from "../mediaSettingsRules";
 import { createAssistantMock } from "./assistant";
 import { createSessionsMock } from "./sessions";
+import { translateMock } from "./translate";
 import { voiceTextMock } from "./voiceText";
 import { createStoriesMock } from "./stories";
 
@@ -1162,6 +1163,7 @@ export const mockBackend: Backend = {
   ...assistantMock.api,
   ...sessionsMock.api,
   ...voiceTextMock((e) => emit("asr", e)),
+  ...translateMock((e) => emit("mt", e)),
   async getState() {
     await latency();
     return {

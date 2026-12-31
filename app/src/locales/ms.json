@@ -585,6 +585,40 @@
     "speed": "Kelajuan pada komputer ini: {{full}}× / langsung {{live}}×",
     "dictationHint": "Butang “Imlak” di sebelah mikrofon menulis apa yang anda sebut."
   },
+  "translate": {
+    "do": "Terjemah",
+    "original": "Tunjukkan asal",
+    "done": "Diterjemah",
+    "working": "Menterjemah…",
+    "getting": "Memuat turun bahasa…",
+    "numbers": "nombor mungkin berbeza",
+    "failed": "Mesej ini tidak dapat diterjemah.",
+    "unknown": "Bahasa mesej ini tidak dikenali.",
+    "tooLong": "Mesej ini terlalu panjang untuk diterjemah.",
+    "slow": "Terjemahan tidak tersedia pada komputer ini: ia memerlukan pemproses yang lebih pantas atau lebih banyak memori.",
+    "label": "Terjemah ke {{lang}}. Tekan lama untuk tetapan.",
+    "labelDone": "Diterjemah daripada {{lang}}. Tunjukkan yang asal. Tekan lama untuk tetapan.",
+    "ask": "Sentiasa terjemah daripada {{lang}}?",
+    "autoLine": "{{lang}} diterjemah secara automatik",
+    "auto": "Terjemah mesej yang diterima secara automatik",
+    "autoHint": "Mesej dalam bahasa lain terus dipaparkan dalam bahasa anda. Yang asal hanya satu klik jauhnya.",
+    "onlyFrom": "Sekarang hanya daripada: {{langs}}",
+    "to": "Terjemah ke",
+    "toHint": "Bahasa yang anda baca.",
+    "skip": "Jangan terjemah daripada",
+    "yours": "bahasa anda",
+    "add": "Tambah bahasa yang anda faham",
+    "chat": "Dalam perbualan dengan {{name}}",
+    "group": "Dalam kumpulan {{name}}",
+    "same": "Seperti di tempat lain",
+    "always": "Sentiasa terjemah",
+    "never": "Jangan terjemah",
+    "all": "Semua tetapan terjemahan",
+    "button": "Tunjukkan “Terjemah” di bawah mesej",
+    "buttonHint": "Butang kecil di bawah mesej dalam bahasa lain, apabila tidak diterjemah secara automatik.",
+    "downloaded": "Bahasa yang dimuat turun",
+    "note": "Komputer anda yang menterjemah. Mesej tidak sampai ke pelayan dan kekal disulitkan."
+  },
   "videoNote": {
     "record": "Rakam mesej video",
     "send": "Hantar mesej video",
@@ -1005,6 +1039,10 @@
     "voiceText": {
       "title": "Transkripsi suara",
       "hint": "Mesej suara sebagai teks, imlak, bahasa"
+    },
+    "translate": {
+      "title": "Terjemahan",
+      "hint": "Mesej yang diterima dalam bahasa lain"
     },
     "appearance": {
       "title": "Penampilan",

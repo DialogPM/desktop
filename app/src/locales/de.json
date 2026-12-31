@@ -588,6 +588,40 @@
     "speed": "Geschwindigkeit auf diesem Computer: {{full}}× / live {{live}}×",
     "dictationHint": "Die Taste „Diktat“ neben dem Mikrofon schreibt, was du sagst."
   },
+  "translate": {
+    "do": "Übersetzen",
+    "original": "Original anzeigen",
+    "done": "Übersetzt",
+    "working": "Wird übersetzt…",
+    "getting": "Sprache wird geladen…",
+    "numbers": "Zahlen können abweichen",
+    "failed": "Diese Nachricht konnte nicht übersetzt werden.",
+    "unknown": "Die Sprache dieser Nachricht wurde nicht erkannt.",
+    "tooLong": "Diese Nachricht ist zu lang zum Übersetzen.",
+    "slow": "Die Übersetzung ist auf diesem Computer nicht verfügbar: Sie braucht einen schnelleren Prozessor oder mehr Speicher.",
+    "label": "Übersetzen (Zielsprache: {{lang}}). Für Einstellungen gedrückt halten.",
+    "labelDone": "Übersetzt (Originalsprache: {{lang}}). Original anzeigen. Für Einstellungen gedrückt halten.",
+    "ask": "Immer aus dieser Sprache übersetzen ({{lang}})?",
+    "autoLine": "{{lang}} wird automatisch übersetzt",
+    "auto": "Empfangene Nachrichten automatisch übersetzen",
+    "autoHint": "Nachrichten in anderen Sprachen erscheinen direkt in deiner. Das Original ist einen Klick entfernt.",
+    "onlyFrom": "Zurzeit nur aus: {{langs}}",
+    "to": "Übersetzen in",
+    "toHint": "Die Sprache, in der du liest.",
+    "skip": "Nicht übersetzen aus",
+    "yours": "deine Sprache",
+    "add": "Sprache hinzufügen, die du verstehst",
+    "chat": "Im Chat mit {{name}}",
+    "group": "In der Gruppe {{name}}",
+    "same": "Wie überall",
+    "always": "Immer übersetzen",
+    "never": "Nicht übersetzen",
+    "all": "Alle Übersetzungseinstellungen",
+    "button": "„Übersetzen“ unter Nachrichten anzeigen",
+    "buttonHint": "Eine kleine Taste unter Nachrichten in einer anderen Sprache, wenn sie nicht automatisch übersetzt werden.",
+    "downloaded": "Geladene Sprachen",
+    "note": "Dein Computer übersetzt selbst. Nachrichten gelangen nicht zum Server und bleiben verschlüsselt."
+  },
   "videoNote": {
     "record": "Videonachricht aufnehmen",
     "send": "Videonachricht senden",
@@ -1019,6 +1053,10 @@
     "voiceText": {
       "title": "Sprachtranskription",
       "hint": "Sprachnachrichten als Text, Diktat, Sprachen"
+    },
+    "translate": {
+      "title": "Übersetzung",
+      "hint": "Empfangene Nachrichten in einer anderen Sprache"
     },
     "appearance": {
       "title": "Darstellung",

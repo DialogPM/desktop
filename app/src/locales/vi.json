@@ -585,6 +585,40 @@
     "speed": "Tốc độ trên máy tính này: {{full}}× / trực tiếp {{live}}×",
     "dictationHint": "Nút “Đọc chính tả” cạnh micrô viết lại những gì bạn nói."
   },
+  "translate": {
+    "do": "Dịch",
+    "original": "Xem bản gốc",
+    "done": "Đã dịch",
+    "working": "Đang dịch…",
+    "getting": "Đang tải ngôn ngữ…",
+    "numbers": "con số có thể khác",
+    "failed": "Không thể dịch tin nhắn này.",
+    "unknown": "Không nhận ra ngôn ngữ của tin nhắn này.",
+    "tooLong": "Tin nhắn này quá dài để dịch.",
+    "slow": "Máy tính này không dùng được tính năng dịch: cần bộ xử lý nhanh hơn hoặc nhiều bộ nhớ hơn.",
+    "label": "Dịch sang {{lang}}. Nhấn giữ để mở cài đặt.",
+    "labelDone": "Đã dịch từ {{lang}}. Xem bản gốc. Nhấn giữ để mở cài đặt.",
+    "ask": "Luôn dịch từ {{lang}}?",
+    "autoLine": "{{lang}} được dịch tự động",
+    "auto": "Tự động dịch tin nhắn nhận được",
+    "autoHint": "Tin nhắn bằng ngôn ngữ khác hiện ngay bằng ngôn ngữ của bạn. Bản gốc chỉ cách một lần nhấp.",
+    "onlyFrom": "Hiện chỉ từ: {{langs}}",
+    "to": "Dịch sang",
+    "toHint": "Ngôn ngữ bạn đọc.",
+    "skip": "Không dịch từ",
+    "yours": "ngôn ngữ của bạn",
+    "add": "Thêm ngôn ngữ bạn hiểu",
+    "chat": "Trong cuộc trò chuyện với {{name}}",
+    "group": "Trong nhóm {{name}}",
+    "same": "Như mọi nơi",
+    "always": "Luôn dịch",
+    "never": "Không dịch",
+    "all": "Tất cả cài đặt dịch",
+    "button": "Hiện nút “Dịch” dưới tin nhắn",
+    "buttonHint": "Nút nhỏ dưới tin nhắn bằng ngôn ngữ khác, khi chúng không được dịch tự động.",
+    "downloaded": "Ngôn ngữ đã tải",
+    "note": "Máy tính của bạn tự dịch. Tin nhắn không đến máy chủ và vẫn được mã hóa."
+  },
   "videoNote": {
     "record": "Quay tin nhắn video",
     "send": "Gửi tin nhắn video",
@@ -1005,6 +1039,10 @@
     "voiceText": {
       "title": "Chuyển giọng nói thành văn bản",
       "hint": "Tin nhắn thoại thành văn bản, đọc chính tả, ngôn ngữ"
+    },
+    "translate": {
+      "title": "Dịch",
+      "hint": "Tin nhắn nhận được bằng ngôn ngữ khác"
     },
     "appearance": {
       "title": "Giao diện",

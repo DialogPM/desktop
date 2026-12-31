@@ -10,6 +10,7 @@ import { useIsMobile } from "../../lib/hooks";
 import { IS_WEB } from "../../lib/ipc";
 import { openSettings } from "../../store/actions";
 import { useApp, type SettingsSection } from "../../store/app";
+import { ensureTranslate, isPossible, useTranslate } from "../../store/translate";
 import { confirmRemoveProfile, switchAccount } from "./logoutDialog";
 import { openInviteFriends } from "../chats/InviteFriends";
 import { openShortcuts } from "../layout/ShortcutsDialog";
@@ -24,8 +25,8 @@ const SECTIONS: { key: MenuSection; icon: IconName }[] = [
   { key: "notifications", icon: "bell" },
   { key: "devices", icon: "devices" },
   { key: "chats", icon: "chat" },
-  // Speech is recognized by the native app.
-  ...(IS_WEB ? [] : [{ key: "voiceText" as const, icon: "transcript" as const }]),
+  // Speech is recognized, and messages are translated, by the native app.
+  ...(IS_WEB ? [] : [{ key: "voiceText" as const, icon: "transcript" as const }, { key: "translate" as const, icon: "translate" as const }]),
   { key: "storage", icon: "download" },
   // A browser gives a page no say in how it connects.
   ...(IS_WEB ? [] : [{ key: "proxy" as const, icon: "server" as const }]),
@@ -60,6 +61,9 @@ export function SettingsMenu() {
   const section = useApp((s) => s.settingsSection);
   const devices = useDeviceCount();
   const username = useApp((s) => s.details?.username);
+  // Not on a computer that cannot translate at all.
+  const translates = useTranslate(isPossible);
+  useEffect(ensureTranslate, []);
   // The blocked list is a sub-page of Privacy.
   const current = mobile ? null : section === "blocked" ? "privacy" : (section ?? "account");
 
@@ -88,7 +92,7 @@ export function SettingsMenu() {
             <Icon name="chevron" size={18} />
           </span>
         </button>
-        {SECTIONS.map(({ key, icon }) => (
+        {SECTIONS.filter((s) => s.key !== "translate" || translates).map(({ key, icon }) => (
           <button type="button" key={key} className="set-item" data-active={current === key} onClick={() => openSettings(key)}>
             <span className="set-item-icon">
               <Icon name={icon} size={19} />

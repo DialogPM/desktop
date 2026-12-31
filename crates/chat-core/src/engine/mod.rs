@@ -72,6 +72,7 @@ mod scheduled;
 mod send;
 pub mod storage;
 pub mod transcripts;
+pub mod translations;
 pub mod trust;
 mod vault;
 pub mod view_once;

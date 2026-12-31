@@ -591,6 +591,40 @@
     "speed": "Velocità su questo computer: {{full}}× / dal vivo {{live}}×",
     "dictationHint": "Il pulsante “Dettatura” accanto al microfono scrive ciò che dici."
   },
+  "translate": {
+    "do": "Traduci",
+    "original": "Mostra l'originale",
+    "done": "Tradotto",
+    "working": "Traduzione in corso…",
+    "getting": "Download della lingua…",
+    "numbers": "i numeri possono differire",
+    "failed": "Non è stato possibile tradurre il messaggio.",
+    "unknown": "La lingua del messaggio non è stata riconosciuta.",
+    "tooLong": "Il messaggio è troppo lungo per essere tradotto.",
+    "slow": "La traduzione non è disponibile su questo computer: serve un processore più veloce o più memoria.",
+    "label": "Traduci in {{lang}}. Tieni premuto per le impostazioni.",
+    "labelDone": "Tradotto da: {{lang}}. Mostra l'originale. Tieni premuto per le impostazioni.",
+    "ask": "Tradurre sempre da questa lingua ({{lang}})?",
+    "autoLine": "{{lang}}: traduzione automatica",
+    "auto": "Traduci automaticamente i messaggi ricevuti",
+    "autoHint": "I messaggi in altre lingue appaiono direttamente nella tua. L'originale resta a un clic.",
+    "onlyFrom": "Ora solo da: {{langs}}",
+    "to": "Traduci in",
+    "toHint": "La lingua in cui leggi.",
+    "skip": "Non tradurre da",
+    "yours": "la tua lingua",
+    "add": "Aggiungi una lingua che capisci",
+    "chat": "Nella chat con {{name}}",
+    "group": "Nel gruppo {{name}}",
+    "same": "Come ovunque",
+    "always": "Traduci sempre",
+    "never": "Non tradurre",
+    "all": "Tutte le impostazioni di traduzione",
+    "button": "Mostra «Traduci» sotto i messaggi",
+    "buttonHint": "Un piccolo pulsante sotto i messaggi in un'altra lingua, quando non vengono tradotti automaticamente.",
+    "downloaded": "Lingue scaricate",
+    "note": "La traduzione la fa il tuo computer. I messaggi non arrivano al server e restano cifrati."
+  },
   "videoNote": {
     "record": "Registra messaggio video",
     "send": "Invia messaggio video",
@@ -1031,6 +1065,10 @@
     "voiceText": {
       "title": "Trascrizione vocale",
       "hint": "Messaggi vocali in testo, dettatura, lingue"
+    },
+    "translate": {
+      "title": "Traduzione",
+      "hint": "Messaggi ricevuti in un'altra lingua"
     },
     "appearance": {
       "title": "Aspetto",

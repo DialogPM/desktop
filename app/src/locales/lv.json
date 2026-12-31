@@ -591,6 +591,40 @@
     "speed": "Ātrums šajā datorā: {{full}}× / tiešraidē {{live}}×",
     "dictationHint": "Poga “Diktēšana” blakus mikrofonam pieraksta teikto."
   },
+  "translate": {
+    "do": "Tulkot",
+    "original": "Rādīt oriģinālu",
+    "done": "Pārtulkots",
+    "working": "Tulko…",
+    "getting": "Lejupielādē valodu…",
+    "numbers": "skaitļi var atšķirties",
+    "failed": "Šo ziņu neizdevās iztulkot.",
+    "unknown": "Šīs ziņas valoda netika atpazīta.",
+    "tooLong": "Šī ziņa ir pārāk gara, lai to tulkotu.",
+    "slow": "Tulkošana šajā datorā nav pieejama: vajadzīgs ātrāks procesors vai vairāk atmiņas.",
+    "label": "Tulkot (mērķvaloda: {{lang}}). Turiet, lai atvērtu iestatījumus.",
+    "labelDone": "Pārtulkots (oriģinālvaloda: {{lang}}). Rādīt oriģinālu. Turiet, lai atvērtu iestatījumus.",
+    "ask": "Vai vienmēr tulkot šo valodu ({{lang}})?",
+    "autoLine": "{{lang}}: tulko automātiski",
+    "auto": "Automātiski tulkot saņemtās ziņas",
+    "autoHint": "Ziņas citās valodās uzreiz redzamas jūsu valodā. Oriģināls ir viena klikšķa attālumā.",
+    "onlyFrom": "Tagad tikai: {{langs}}",
+    "to": "Tulkot uz",
+    "toHint": "Valoda, kurā lasāt.",
+    "skip": "Netulkot no",
+    "yours": "jūsu valoda",
+    "add": "Pievienot valodu, ko saprotat",
+    "chat": "Sarunā: {{name}}",
+    "group": "Grupā {{name}}",
+    "same": "Kā visur",
+    "always": "Vienmēr tulkot",
+    "never": "Netulkot",
+    "all": "Visi tulkošanas iestatījumi",
+    "button": "Rādīt “Tulkot” zem ziņām",
+    "buttonHint": "Maza poga zem ziņām citā valodā, kad tās netiek tulkotas automātiski.",
+    "downloaded": "Lejupielādētās valodas",
+    "note": "Tulko jūsu dators. Ziņas nenonāk serverī un paliek šifrētas."
+  },
   "videoNote": {
     "record": "Ierakstīt video ziņu",
     "send": "Sūtīt video ziņu",
@@ -1033,6 +1067,10 @@
     "voiceText": {
       "title": "Balss pārrakstīšana",
       "hint": "Balss ziņas kā teksts, diktēšana, valodas"
+    },
+    "translate": {
+      "title": "Tulkojums",
+      "hint": "Saņemtās ziņas citā valodā"
     },
     "appearance": {
       "title": "Izskats",

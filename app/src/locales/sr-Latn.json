@@ -591,6 +591,40 @@
     "speed": "Brzina na ovom računaru: {{full}}× / uživo {{live}}×",
     "dictationHint": "Dugme „Diktiranje“ pored mikrofona zapisuje ono što govorite."
   },
+  "translate": {
+    "do": "Prevedi",
+    "original": "Prikaži original",
+    "done": "Prevedeno",
+    "working": "Prevodi se…",
+    "getting": "Preuzima se jezik…",
+    "numbers": "brojevi se mogu razlikovati",
+    "failed": "Ovu poruku nije moguće prevesti.",
+    "unknown": "Jezik ove poruke nije prepoznat.",
+    "tooLong": "Ova poruka je predugačka za prevod.",
+    "slow": "Prevod nije dostupan na ovom računaru: potreban je brži procesor ili više memorije.",
+    "label": "Prevedi (ciljni jezik: {{lang}}). Pritisnite i zadržite za podešavanja.",
+    "labelDone": "Prevedeno (izvorni jezik: {{lang}}). Prikaži original. Pritisnite i zadržite za podešavanja.",
+    "ask": "Uvek prevoditi ovaj jezik ({{lang}})?",
+    "autoLine": "{{lang}}: prevodi se automatski",
+    "auto": "Automatski prevodi primljene poruke",
+    "autoHint": "Poruke na drugim jezicima prikazuju se odmah na vašem. Original je na jedan klik.",
+    "onlyFrom": "Trenutno samo: {{langs}}",
+    "to": "Prevedi na",
+    "toHint": "Jezik na kom čitate.",
+    "skip": "Ne prevodi sa",
+    "yours": "vaš jezik",
+    "add": "Dodajte jezik koji razumete",
+    "chat": "U razgovoru: {{name}}",
+    "group": "U grupi {{name}}",
+    "same": "Kao svuda",
+    "always": "Uvek prevodi",
+    "never": "Ne prevodi",
+    "all": "Sva podešavanja prevoda",
+    "button": "Prikaži „Prevedi“ ispod poruka",
+    "buttonHint": "Malo dugme ispod poruka na drugom jeziku kada se ne prevode automatski.",
+    "downloaded": "Preuzeti jezici",
+    "note": "Prevodi vaš računar. Poruke ne stižu do servera i ostaju šifrovane."
+  },
   "videoNote": {
     "record": "Snimi video-poruku",
     "send": "Pošalji video-poruku",
@@ -1033,6 +1067,10 @@
     "voiceText": {
       "title": "Transkripcija glasa",
       "hint": "Glasovne poruke kao tekst, diktiranje, jezici"
+    },
+    "translate": {
+      "title": "Prevod",
+      "hint": "Primljene poruke na drugom jeziku"
     },
     "appearance": {
       "title": "Izgled",

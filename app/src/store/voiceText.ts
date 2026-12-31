@@ -17,6 +17,7 @@ import i18n from "../i18n";
 import { api, onEvent, parseError } from "../lib/api";
 import type { AsrPack } from "../lib/backend";
 import { IS_WEB } from "../lib/ipc";
+import { wholeOnScreen } from "../lib/onScreen";
 import type { Attachment, Message } from "../lib/types";
 
 /** Whether this build of the app has the feature at all. */
@@ -293,7 +294,7 @@ export function stopDownload() {
 async function test(code: string): Promise<VoiceTextResult> {
   set({ testing: true });
   try {
-    const r = await measure(code);
+    const r = await wholeOnScreen(() => api.asrProbe({ lang: code }));
     const verdict = r.dictates
       ? BOTH
       : // Voice messages worked before: another try, for dictation, does not take them away.
@@ -308,38 +309,6 @@ async function test(code: string): Promise<VoiceTextResult> {
     return "failed";
   } finally {
     set({ testing: false });
-  }
-}
-
-const onScreen = () => typeof document === "undefined" || !document.hidden;
-
-/** One test with the window on screen from its start to its end; any other is thrown away, also if
- *  it failed, and made again once the window is back. */
-async function measure(lang: string) {
-  for (;;) {
-    if (!onScreen()) {
-      await new Promise<void>((back) => {
-        const look = () => {
-          if (!onScreen()) return;
-          document.removeEventListener("visibilitychange", look);
-          back();
-        };
-        document.addEventListener("visibilitychange", look);
-      });
-    }
-    let left = false;
-    const leave = () => {
-      left ||= !onScreen();
-    };
-    if (typeof document !== "undefined") document.addEventListener("visibilitychange", leave);
-    try {
-      const r = await api.asrProbe({ lang });
-      if (!left) return r;
-    } catch (e) {
-      if (!left) throw e;
-    } finally {
-      if (typeof document !== "undefined") document.removeEventListener("visibilitychange", leave);
-    }
   }
 }
 

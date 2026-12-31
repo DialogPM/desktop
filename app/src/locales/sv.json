@@ -588,6 +588,40 @@
     "speed": "Hastighet på den här datorn: {{full}}× / direkt {{live}}×",
     "dictationHint": "Knappen ”Diktering” bredvid mikrofonen skriver det du säger."
   },
+  "translate": {
+    "do": "Översätt",
+    "original": "Visa original",
+    "done": "Översatt",
+    "working": "Översätter…",
+    "getting": "Laddar ner språket…",
+    "numbers": "siffror kan skilja sig",
+    "failed": "Meddelandet kunde inte översättas.",
+    "unknown": "Meddelandets språk kändes inte igen.",
+    "tooLong": "Meddelandet är för långt för att översättas.",
+    "slow": "Översättning är inte tillgänglig på den här datorn: den kräver en snabbare processor eller mer minne.",
+    "label": "Översätt till {{lang}}. Håll intryckt för inställningar.",
+    "labelDone": "Översatt från {{lang}}. Visa originalet. Håll intryckt för inställningar.",
+    "ask": "Alltid översätta från {{lang}}?",
+    "autoLine": "{{lang}} översätts automatiskt",
+    "auto": "Översätt mottagna meddelanden automatiskt",
+    "autoHint": "Meddelanden på andra språk visas direkt på ditt. Originalet är ett klick bort.",
+    "onlyFrom": "Nu bara från: {{langs}}",
+    "to": "Översätt till",
+    "toHint": "Språket du läser på.",
+    "skip": "Översätt inte från",
+    "yours": "ditt språk",
+    "add": "Lägg till ett språk du förstår",
+    "chat": "I chatten med {{name}}",
+    "group": "I gruppen {{name}}",
+    "same": "Som överallt",
+    "always": "Översätt alltid",
+    "never": "Översätt inte",
+    "all": "Alla översättningsinställningar",
+    "button": "Visa ”Översätt” under meddelanden",
+    "buttonHint": "En liten knapp under meddelanden på andra språk, när de inte översätts automatiskt.",
+    "downloaded": "Nedladdade språk",
+    "note": "Din dator gör översättningen. Meddelanden når inte servern och förblir krypterade."
+  },
   "videoNote": {
     "record": "Spela in videomeddelande",
     "send": "Skicka videomeddelande",
@@ -1019,6 +1053,10 @@
     "voiceText": {
       "title": "Rösttranskribering",
       "hint": "Röstmeddelanden som text, diktering, språk"
+    },
+    "translate": {
+      "title": "Översättning",
+      "hint": "Mottagna meddelanden på ett annat språk"
     },
     "appearance": {
       "title": "Utseende",

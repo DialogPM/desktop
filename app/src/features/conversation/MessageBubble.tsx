@@ -44,6 +44,7 @@ import { openJoinLink } from "../groups/InviteDialogs";
 import { isInviteLink } from "../../lib/inviteLinks";
 import { AssistantChips, AssistantLabel, AssistantNotice, AssistantSystemRow } from "../assistant/ConversationAssistant";
 import { isAssistantSystem } from "../assistant/logic";
+import { TranslateLine, useShownTranslation } from "../translate/TranslateLine";
 
 const LocationMap = lazy(() => import("./maps"));
 
@@ -186,11 +187,15 @@ function Spoiler({ children }: { children: React.ReactNode }) {
   );
 }
 
-/** Message text with formatting, Markdown, @mentions and links. */
+/** Message text with formatting, Markdown, @mentions and links; or its translation, the same way. */
 function RichText({ m }: { m: Message }) {
   const me = useApp((s) => s.details?.account.account_id);
   const { text, mentions, everyone } = m;
-  const blocks = useMemo(() => parseBlocks(text ?? "", shownMentions({ mentions, everyone })), [text, mentions, everyone]);
+  const translated = useShownTranslation(m);
+  const blocks = useMemo(
+    () => (translated ? parseBlocks(translated.text, translated.mentions) : parseBlocks(text ?? "", shownMentions({ mentions, everyone }))),
+    [translated, text, mentions, everyone],
+  );
   // A plain message stays inline text, exactly as before Markdown.
   if (blocks.length === 1 && blocks[0].t === "para") return <Segs segs={blocks[0].segs} me={me} />;
   return <MarkdownBlocks blocks={blocks} inline={(segs) => <Segs segs={segs} me={me} />} />;
@@ -677,7 +682,14 @@ export const MessageRow = memo(function MessageRow({ id, first, group, selecting
           <Meta m={m} overlay />
         ) : (
           <div className="bpad">
-            <Meta m={m} />
+            {/* What a voice message says has the button with it (VoiceTranscript.tsx). */}
+            {m.kind === "voice" ? (
+              <Meta m={m} />
+            ) : (
+              <TranslateLine message={m} disabled={selecting}>
+                <Meta m={m} />
+              </TranslateLine>
+            )}
           </div>
         )}
         {m.buttons && m.buttons.length > 0 && <BotButtons message={m} disabled={selecting} />}

@@ -16,6 +16,7 @@ import { BackgroundPicture } from "./ChatBackground";
 import { MessageRow } from "./MessageBubble";
 import { AgentWorkingRow } from "../agent/AgentWorkingRow";
 import { useWorkingStatus } from "../agent/useWorkingStatus";
+import { TranslateFooter, useTranslateFooter } from "../translate/TranslateLine";
 
 type Row =
   | { type: "e2e"; key: string }
@@ -115,17 +116,18 @@ export function MessageList({ conversationId, group }: { conversationId: string;
   }, [conversationId]);
   const [flash, setFlash] = useState<string | null>(null);
 
-  // The footer (typing bubble, an agent's working row) appearing or going away changes the
+  // The footer (typing bubble, an agent's working row, a word about translation) appearing or going away changes the
   // list's height without a new row: keep the list at the bottom when it was there.
   const working = useWorkingStatus(conversationId) !== null;
   const typingCount = useApp((s) => Object.keys(s.typing[conversationId] ?? {}).length);
+  const translateFooter = useTranslateFooter(conversationId);
   useEffect(() => {
     if (!scroller || !stickRef.current) return;
     const frame = window.requestAnimationFrame(() => {
       scroller.scrollTop = scroller.scrollHeight;
     });
     return () => window.cancelAnimationFrame(frame);
-  }, [scroller, working, typingCount]);
+  }, [scroller, working, typingCount, translateFooter]);
 
   const ids = cm?.ids;
   const complete = !!cm?.loaded && !cm.hasMore;
@@ -228,7 +230,12 @@ export function MessageList({ conversationId, group }: { conversationId: string;
             ) : (
               <div style={{ height: 8 }} />
             ),
-          Footer: () => <TypingFooter conversationId={conversationId} />,
+          Footer: () => (
+            <>
+              <TranslateFooter conversationId={conversationId} />
+              <TypingFooter conversationId={conversationId} />
+            </>
+          ),
         }}
         itemContent={(_, row) => {
           if (row.type === "e2e") {

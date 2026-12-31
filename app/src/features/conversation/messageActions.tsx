@@ -14,6 +14,7 @@ import { copyText } from "../../lib/platform";
 import type { Message } from "../../lib/types";
 import { attempt, notifyOk, react, replyPrivately, toggleSelect } from "../../store/actions";
 import { getApp, setApp, setComposing, upsertMessage } from "../../store/app";
+import { ask, canAsk, shownOf, toggle, translatableOf, useTranslate } from "../../store/translate";
 import { saveAttachment } from "./attachmentActions";
 import { EditHistoryList } from "./EditHistory";
 import { isExpiredAttachment, useMessageDialogs } from "./uiStore";
@@ -91,6 +92,9 @@ export function messageActions(m: Message, t: TFunction): MenuAction[] {
   const viewOnce = !!m.view_once;
   // Media erased by the retention period: nothing to forward or save (the core refuses too).
   const mediaExpired = m.attachments.some(isExpiredAttachment);
+  // What is copied is what is on screen: the message, or its translation.
+  const translation = useTranslate.getState();
+  const translated = shownOf(translation, m);
   const saveable = viewOnce || mediaExpired ? undefined : m.attachments.find((a) => a.local_path);
   return [
     {
@@ -125,7 +129,17 @@ export function messageActions(m: Message, t: TFunction): MenuAction[] {
       label: t("message.copy"),
       icon: <Icon name="copy" size={18} />,
       hidden: m.deleted || viewOnce || !m.text,
-      onClick: () => void copyText(m.text ?? "").then((ok) => ok && notifyOk(t("common.copied"))),
+      onClick: () => void copyText(translated?.text ?? m.text ?? "").then((ok) => ok && notifyOk(t("common.copied"))),
+    },
+    {
+      key: "translate",
+      label: translated ? t("translate.original") : t("translate.do"),
+      icon: <Icon name="translate" size={18} />,
+      hidden: !canAsk(translation, m),
+      onClick: () => {
+        const text = translatableOf(m);
+        if (text) void (translated ? toggle(text) : ask(text));
+      },
     },
     {
       key: "forward",

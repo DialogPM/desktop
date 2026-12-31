@@ -55,6 +55,12 @@ impl Listener for Events {
     fn dictation(&self, id: &str, live: &Live) {
         self.emit(json!({ "type": "dictation", "id": id, "done": live.done, "open": live.open }));
     }
+
+    fn working(&self, on: bool) {
+        if let Some(mt) = self.0.try_state::<crate::mt::Mt>() {
+            mt.hold(on);
+        }
+    }
 }
 
 impl Asr {
@@ -65,6 +71,11 @@ impl Asr {
 
     fn with_listener(data_dir: &Path, listener: Arc<dyn Listener>) -> Self {
         Self { dir: data_dir.join("voice-packs"), engine: Engine::new(listener), download: Mutex::default(), hearing: Mutex::default() }
+    }
+
+    /// Translation (crate::mt) is about to load its models: the one for speech leaves the memory.
+    pub fn make_room(&self) {
+        self.engine.unload();
     }
 
     fn downloads(&self) -> MutexGuard<'_, Option<(String, Arc<Notify>)>> {

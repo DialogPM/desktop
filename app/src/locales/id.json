@@ -585,6 +585,40 @@
     "speed": "Kecepatan di komputer ini: {{full}}× / langsung {{live}}×",
     "dictationHint": "Tombol “Dikte” di sebelah mikrofon menuliskan yang Anda ucapkan."
   },
+  "translate": {
+    "do": "Terjemahkan",
+    "original": "Tampilkan asli",
+    "done": "Diterjemahkan",
+    "working": "Menerjemahkan…",
+    "getting": "Mengunduh bahasa…",
+    "numbers": "angka mungkin berbeda",
+    "failed": "Pesan ini tidak dapat diterjemahkan.",
+    "unknown": "Bahasa pesan ini tidak dikenali.",
+    "tooLong": "Pesan ini terlalu panjang untuk diterjemahkan.",
+    "slow": "Terjemahan tidak tersedia di komputer ini: perlu prosesor yang lebih cepat atau memori yang lebih besar.",
+    "label": "Terjemahkan ke {{lang}}. Tekan lama untuk pengaturan.",
+    "labelDone": "Diterjemahkan dari {{lang}}. Tampilkan aslinya. Tekan lama untuk pengaturan.",
+    "ask": "Selalu terjemahkan dari {{lang}}?",
+    "autoLine": "{{lang}} diterjemahkan otomatis",
+    "auto": "Terjemahkan pesan masuk secara otomatis",
+    "autoHint": "Pesan dalam bahasa lain langsung tampil dalam bahasa Anda. Aslinya tetap satu klik jauhnya.",
+    "onlyFrom": "Sekarang hanya dari: {{langs}}",
+    "to": "Terjemahkan ke",
+    "toHint": "Bahasa yang Anda baca.",
+    "skip": "Jangan terjemahkan dari",
+    "yours": "bahasa Anda",
+    "add": "Tambahkan bahasa yang Anda pahami",
+    "chat": "Dalam percakapan dengan {{name}}",
+    "group": "Di grup {{name}}",
+    "same": "Seperti di mana pun",
+    "always": "Selalu terjemahkan",
+    "never": "Jangan terjemahkan",
+    "all": "Semua pengaturan terjemahan",
+    "button": "Tampilkan “Terjemahkan” di bawah pesan",
+    "buttonHint": "Tombol kecil di bawah pesan dalam bahasa lain, saat tidak diterjemahkan otomatis.",
+    "downloaded": "Bahasa yang diunduh",
+    "note": "Komputer Anda yang menerjemahkan. Pesan tidak sampai ke server dan tetap terenkripsi."
+  },
   "videoNote": {
     "record": "Rekam pesan video",
     "send": "Kirim pesan video",
@@ -1005,6 +1039,10 @@
     "voiceText": {
       "title": "Transkripsi suara",
       "hint": "Pesan suara jadi teks, dikte, bahasa"
+    },
+    "translate": {
+      "title": "Terjemahan",
+      "hint": "Pesan yang diterima dalam bahasa lain"
     },
     "appearance": {
       "title": "Tampilan",

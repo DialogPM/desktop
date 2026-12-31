@@ -594,6 +594,40 @@
     "speed": "Szybkość na tym komputerze: {{full}}× / na żywo {{live}}×",
     "dictationHint": "Przycisk „Dyktowanie” obok mikrofonu zapisuje to, co mówisz."
   },
+  "translate": {
+    "do": "Przetłumacz",
+    "original": "Pokaż oryginał",
+    "done": "Przetłumaczono",
+    "working": "Tłumaczenie…",
+    "getting": "Pobieranie języka…",
+    "numbers": "liczby mogą się różnić",
+    "failed": "Nie udało się przetłumaczyć tej wiadomości.",
+    "unknown": "Nie rozpoznano języka tej wiadomości.",
+    "tooLong": "Ta wiadomość jest za długa, by ją przetłumaczyć.",
+    "slow": "Tłumaczenie nie jest dostępne na tym komputerze: potrzebuje szybszego procesora lub więcej pamięci.",
+    "label": "Przetłumacz (język: {{lang}}). Przytrzymaj, aby otworzyć ustawienia.",
+    "labelDone": "Przetłumaczono (język oryginału: {{lang}}). Pokaż oryginał. Przytrzymaj, aby otworzyć ustawienia.",
+    "ask": "Zawsze tłumaczyć ten język ({{lang}})?",
+    "autoLine": "{{lang}}: tłumaczenie automatyczne",
+    "auto": "Automatycznie tłumacz otrzymane wiadomości",
+    "autoHint": "Wiadomości w innych językach pojawiają się od razu w Twoim. Oryginał jest o jedno kliknięcie dalej.",
+    "onlyFrom": "Teraz tylko: {{langs}}",
+    "to": "Tłumacz na",
+    "toHint": "Język, w którym czytasz.",
+    "skip": "Nie tłumacz z",
+    "yours": "Twój język",
+    "add": "Dodaj język, który rozumiesz",
+    "chat": "W rozmowie z: {{name}}",
+    "group": "W grupie {{name}}",
+    "same": "Jak wszędzie",
+    "always": "Zawsze tłumacz",
+    "never": "Nie tłumacz",
+    "all": "Wszystkie ustawienia tłumaczenia",
+    "button": "Pokazuj „Przetłumacz” pod wiadomościami",
+    "buttonHint": "Mały przycisk pod wiadomościami w innym języku, gdy nie są tłumaczone automatycznie.",
+    "downloaded": "Pobrane języki",
+    "note": "Tłumaczy Twój komputer. Wiadomości nie trafiają na serwer i pozostają zaszyfrowane."
+  },
   "videoNote": {
     "record": "Nagraj wiadomość wideo",
     "send": "Wyślij wiadomość wideo",
@@ -1047,6 +1081,10 @@
     "voiceText": {
       "title": "Transkrypcja głosu",
       "hint": "Wiadomości głosowe jako tekst, dyktowanie, języki"
+    },
+    "translate": {
+      "title": "Tłumaczenie",
+      "hint": "Wiadomości otrzymane w innym języku"
     },
     "appearance": {
       "title": "Wygląd",

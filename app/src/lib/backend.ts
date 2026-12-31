@@ -829,6 +829,24 @@ export const backend = {
   /** The text kept with a voice message, on this device only. */
   transcriptGet: (req: { message_id: string }) => call<{ text: string; lang: string } | null>("transcript_get", req),
   transcriptSet: (req: { message_id: string; text: string; lang: string }) => call<boolean>("transcript_set", req),
+
+  // Translation of received messages, on this computer (app/src-tauri/src/mt.rs). The desktop app only.
+  mtStatus: () => call<MtStatus>("mt_status"),
+  mtPair: (req: MtPair) => call<MtPairStatus>("mt_pair", req),
+  /** One at a time; the progress comes with the event "mt". */
+  mtDownload: (req: MtPair) => call<null>("mt_download", req),
+  mtDownloadStop: () => call<null>("mt_download_stop"),
+  mtDelete: (req: { lang: string }) => call<null>("mt_delete", req),
+  /** Whether this computer translates fast enough, tried with languages that are here. */
+  mtProbe: (req: MtPair) => call<{ seconds: number; ok: boolean }>("mt_probe", req),
+  /** The language of a text. `before`: what the same person wrote just before it; `own`: what the user reads. */
+  mtDetect: (req: { text: string; mentions: TextRange[]; before: string[]; own: string[]; to: string }) =>
+    call<{ offer: string | null; guess: string | null }>("mt_detect", req),
+  mtTranslate: (req: MtPair & { id: string; text: string; mentions: TextRange[] }) => call<MtText>("mt_translate", req),
+  mtCancel: (req: { id: string }) => call<null>("mt_cancel", req),
+  /** The translation kept with a message, on this device only; it belongs to the text `source`. */
+  translationGet: (req: { message_id: string; source: string; to: string }) => call<KeptTranslation | null>("translation_get", req),
+  translationSet: (req: { message_id: string; source: string; translation: KeptTranslation }) => call<boolean>("translation_set", req),
 };
 
 /** One download: a few languages that come together. */
@@ -861,6 +879,38 @@ export type AsrEvent =
   /** `done` stays as it is, `open` may still change. */
   | { type: "dictation"; id: string; done: string; open: string };
 
+export interface MtPair {
+  from: string;
+  to: string;
+}
+
+export interface MtStatus {
+  /** What this computer lacks (memory, a processor instruction); null: nothing. */
+  missing: string | null;
+  /** Every language there is; `on_disk`: 0 when it is not here. */
+  langs: { code: string; on_disk: number }[];
+}
+
+export interface MtPairStatus {
+  status: "unavailable" | "download" | "installed";
+  /** What is left to download. */
+  bytes?: number;
+}
+
+/** Start and length in a text, in UTF-16 units. */
+export type TextRange = [number, number];
+
+export interface MtText {
+  text: string;
+  numbers_differ: boolean;
+  /** Where the mentions are now, in their order; one that got lost has no length. */
+  mentions: TextRange[];
+}
+
+export type KeptTranslation = MtText & MtPair;
+
+export type MtEvent = MtPair & { type: "download"; received: number; total: number };
+
 /** Event names emitted by the Rust core. */
 export const EVENTS = {
   conversationUpdated: "conversation_updated", // payload: Conversation
@@ -881,6 +931,8 @@ export const EVENTS = {
 export interface EventPayloads {
   /** Speech to text: a download, a transcription or a dictation went on. */
   asr: AsrEvent;
+  /** Translation: a language is being downloaded. */
+  mt: MtEvent;
   conversation_updated: Conversation;
   conversation_removed: { conversation_id: string };
   message: MessageEvent;

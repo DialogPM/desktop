@@ -12,6 +12,7 @@ mod links;
 mod mac_notify;
 mod commands;
 mod media;
+mod mt;
 mod picked;
 mod profiles;
 mod quarantine;
@@ -342,6 +343,7 @@ fn create_main_window(app: &tauri::App) -> tauri::Result<()> {
         if payload.event() == tauri::webview::PageLoadEvent::Started {
             video_shrink::page_started();
             asr::page_started(webview.app_handle());
+            mt::page_started(webview.app_handle());
         }
     });
     builder.build()?;
@@ -493,6 +495,7 @@ pub fn run() {
             app.manage(attention::Clicked::default());
             app.manage(tray::Tray::default());
             app.manage(asr::Asr::new(app.handle().clone(), &data_dir));
+            app.manage(mt::Mt::new(&data_dir));
             {
                 use tauri_plugin_deep_link::DeepLinkExt;
                 // An AppImage has no installer to register the scheme.

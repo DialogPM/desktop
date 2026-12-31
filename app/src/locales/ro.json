@@ -591,6 +591,40 @@
     "speed": "Viteza pe acest calculator: {{full}}× / în direct {{live}}×",
     "dictationHint": "Butonul „Dictare” de lângă microfon scrie ce spui."
   },
+  "translate": {
+    "do": "Tradu",
+    "original": "Arată originalul",
+    "done": "Tradus",
+    "working": "Se traduce…",
+    "getting": "Se descarcă limba…",
+    "numbers": "cifrele pot diferi",
+    "failed": "Mesajul nu a putut fi tradus.",
+    "unknown": "Limba mesajului nu a fost recunoscută.",
+    "tooLong": "Mesajul este prea lung pentru a fi tradus.",
+    "slow": "Traducerea nu este disponibilă pe acest calculator: are nevoie de un procesor mai rapid sau de mai multă memorie.",
+    "label": "Tradu în {{lang}}. Ține apăsat pentru setări.",
+    "labelDone": "Tradus din {{lang}}. Arată originalul. Ține apăsat pentru setări.",
+    "ask": "Traduci mereu din {{lang}}?",
+    "autoLine": "Din {{lang}} se traduce automat",
+    "auto": "Tradu automat mesajele primite",
+    "autoHint": "Mesajele în altă limbă apar direct în limba ta. Originalul rămâne la un clic.",
+    "onlyFrom": "Acum doar din: {{langs}}",
+    "to": "Tradu în",
+    "toHint": "Limba în care citești.",
+    "skip": "Nu traduce din",
+    "yours": "limba ta",
+    "add": "Adaugă o limbă pe care o înțelegi",
+    "chat": "În conversația cu {{name}}",
+    "group": "În grupul {{name}}",
+    "same": "Ca peste tot",
+    "always": "Tradu mereu",
+    "never": "Nu traduce",
+    "all": "Toate setările de traducere",
+    "button": "Arată „Tradu” sub mesaje",
+    "buttonHint": "Un buton mic sub mesajele în altă limbă, când nu se traduc automat.",
+    "downloaded": "Limbi descărcate",
+    "note": "Traducerea o face calculatorul tău. Mesajele nu ajung la server și rămân criptate."
+  },
   "videoNote": {
     "record": "Înregistrează mesaj video",
     "send": "Trimite mesajul video",
@@ -1033,6 +1067,10 @@
     "voiceText": {
       "title": "Transcriere vocală",
       "hint": "Mesaje vocale în text, dictare, limbi"
+    },
+    "translate": {
+      "title": "Traducere",
+      "hint": "Mesaje primite în altă limbă"
     },
     "appearance": {
       "title": "Aspect",

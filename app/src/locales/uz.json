@@ -588,6 +588,40 @@
     "speed": "Bu kompyuterdagi tezlik: {{full}}× / jonli {{live}}×",
     "dictationHint": "Mikrofon yonidagi “Diktant” tugmasi aytganlaringizni yozadi."
   },
+  "translate": {
+    "do": "Tarjima qilish",
+    "original": "Asl matnni ko‘rsatish",
+    "done": "Tarjima qilindi",
+    "working": "Tarjima qilinmoqda…",
+    "getting": "Til yuklab olinmoqda…",
+    "numbers": "raqamlar farq qilishi mumkin",
+    "failed": "Bu xabarni tarjima qilib bo‘lmadi.",
+    "unknown": "Bu xabarning tili aniqlanmadi.",
+    "tooLong": "Bu xabar tarjima uchun juda uzun.",
+    "slow": "Tarjima bu kompyuterda mavjud emas: tezroq protsessor yoki ko‘proq xotira kerak.",
+    "label": "Tarjima qilish (til: {{lang}}). Sozlamalar uchun bosib turing.",
+    "labelDone": "Tarjima qilindi (asl tili: {{lang}}). Asl matnni ko‘rsatish. Sozlamalar uchun bosib turing.",
+    "ask": "Bu til doim tarjima qilinsinmi ({{lang}})?",
+    "autoLine": "{{lang}}: avtomatik tarjima qilinadi",
+    "auto": "Olingan xabarlarni avtomatik tarjima qilish",
+    "autoHint": "Boshqa tillardagi xabarlar darhol sizning tilingizda ko‘rinadi. Asl matn bir bosishda ochiladi.",
+    "onlyFrom": "Hozir faqat: {{langs}}",
+    "to": "Tarjima tili",
+    "toHint": "Siz o‘qiydigan til.",
+    "skip": "Tarjima qilinmaydigan tillar",
+    "yours": "sizning tilingiz",
+    "add": "Siz tushunadigan tilni qo‘shish",
+    "chat": "{{name}} bilan suhbatda",
+    "group": "{{name}} guruhida",
+    "same": "Hamma joydagidek",
+    "always": "Doim tarjima qilish",
+    "never": "Tarjima qilmaslik",
+    "all": "Barcha tarjima sozlamalari",
+    "button": "Xabarlar ostida “Tarjima qilish”ni ko‘rsatish",
+    "buttonHint": "Boshqa tildagi xabarlar avtomatik tarjima qilinmaganda, ular ostidagi kichik tugma.",
+    "downloaded": "Yuklab olingan tillar",
+    "note": "Tarjimani kompyuteringiz bajaradi. Xabarlar serverga yetib bormaydi va shifrlangan holda qoladi."
+  },
   "videoNote": {
     "record": "Video xabar yozish",
     "send": "Video xabarni yuborish",
@@ -1019,6 +1053,10 @@
     "voiceText": {
       "title": "Ovozni matnga aylantirish",
       "hint": "Ovozli xabarlar matnda, diktant, tillar"
+    },
+    "translate": {
+      "title": "Tarjima",
+      "hint": "Boshqa tilda kelgan xabarlar"
     },
     "appearance": {
       "title": "Koʻrinish",

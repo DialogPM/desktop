@@ -21,6 +21,7 @@ import { loadProfiles } from "../lib/notificationProfiles";
 import { loadNotices } from "./notices";
 import { loadCallLog } from "./callLog";
 import { loadStories, storiesBack, useStories } from "./stories";
+import { loadTranslateChats } from "./translate";
 import { ensureNotificationPermission } from "../lib/platform";
 import { viewKey } from "../features/sessions/sessionLogic";
 import type { ConversationSettingsPatch, EveryoneMention, LoggedOutEvent, Mention, Message } from "../lib/types";
@@ -114,6 +115,7 @@ export async function loadSession() {
   void loadMediaRetention();
   void loadMediaSettings();
   void loadChatBackgrounds(conversations.map((c) => c.id));
+  void loadTranslateChats();
   void loadDefaultTimer();
   void loadChatFolders();
   void loadHiddenClose();

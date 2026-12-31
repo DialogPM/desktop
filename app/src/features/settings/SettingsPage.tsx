@@ -52,6 +52,8 @@ import { StorageSection } from "./StorageSection";
 import { openLicences } from "./Licences";
 import { VoiceTextSection } from "../voiceText/VoiceTextSection";
 import { VOICE_TEXT } from "../../store/voiceText";
+import { TranslateSection } from "../translate/TranslateSection";
+import { TRANSLATE } from "../../store/translate";
 import { ProfilesSettings } from "./profiles";
 import { maskVoice, recordSample, useVoiceMask, VOICE_MASK_AVAILABLE } from "../../lib/voiceMask";
 import { bytesToBase64, encodeWav } from "../../lib/wav";
@@ -84,6 +86,9 @@ export function SettingsPage({ section }: { section: SettingsSection }) {
       break;
     case "voiceText":
       body = VOICE_TEXT ? <VoiceTextSection /> : null;
+      break;
+    case "translate":
+      body = TRANSLATE ? <TranslateSection /> : null;
       break;
     case "storage":
       body = <StorageSection />;

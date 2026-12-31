@@ -17,6 +17,8 @@ tauri-build = { version = "2", features = [] }
 chat-core = { path = "../../crates/chat-core" }
 # Speech to text for voice messages and dictation (src/asr.rs).
 voice-text = { path = "../../crates/voice-text" }
+# Translation of received messages (src/mt.rs).
+translate-text = { path = "../../crates/translate-text" }
 # tray-icon: running in the background with the window closed (src/tray.rs).
 tauri = { version = "2", features = ["tray-icon"] }
 tauri-plugin-dialog = "2"

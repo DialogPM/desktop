@@ -14,12 +14,14 @@ import {
   langName,
   recallTranscript,
   takeWaiting,
+  setVoiceTextPrefs,
   transcribe,
   useVoiceText,
   VOICE_TEXT,
   waitFor,
 } from "../../store/voiceText";
 import { downloadAttachment } from "../conversation/attachmentActions";
+import { TranslateLine, useShownTranslation } from "../translate/TranslateLine";
 import { openEnableVoiceText } from "./EnableDialog";
 import { SpokenLangMenu } from "./SpokenLangMenu";
 
@@ -88,6 +90,7 @@ export function TranscriptSection({ message, a, disabled }: { message: Message; 
   const auto = useVoiceText((s) => s.prefs.auto);
   const now = useVoiceText((s) => s.transcripts[id]);
   const lang = useVoiceText((s) => (now ? langName(s, now.lang) : ""));
+  const translated = useShownTranslation(message);
   const [open, setOpen] = useState(true);
   // Its text was asked for before the recording was on this computer.
   const wanted = useRef(false);
@@ -123,6 +126,8 @@ export function TranscriptSection({ message, a, disabled }: { message: Message; 
     (inLang?: string) => {
       startedAlone.current = false;
       setOpen(true);
+      // The language chosen for one message is the one of the next ones too.
+      if (inLang) setVoiceTextPrefs({ lang: inLang });
       void transcribe({ id }, { local_path: path }, inLang);
     },
     [id, path],
@@ -153,8 +158,9 @@ export function TranscriptSection({ message, a, disabled }: { message: Message; 
       {body && open && (
         <>
           <div className="voice-text-body" data-plain={!!now?.text || undefined} dir="auto">
-            {body}
+            {translated?.text ?? body}
           </div>
+          {!running && <TranslateLine message={message} disabled={disabled} />}
           {!running && (
             <div className="voice-text-foot">
               <Icon name="monitor" size={13} />

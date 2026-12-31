@@ -588,6 +588,40 @@
     "speed": "Velocidad en esta computadora: {{full}}× / en directo {{live}}×",
     "dictationHint": "El botón «Dictado» junto al micrófono escribe lo que dices."
   },
+  "translate": {
+    "do": "Traducir",
+    "original": "Ver original",
+    "done": "Traducido",
+    "working": "Traduciendo…",
+    "getting": "Descargando el idioma…",
+    "numbers": "las cifras pueden variar",
+    "failed": "No se pudo traducir este mensaje.",
+    "unknown": "No se reconoció el idioma de este mensaje.",
+    "tooLong": "Este mensaje es demasiado largo para traducirlo.",
+    "slow": "La traducción no está disponible en esta computadora: necesita un procesador más rápido o más memoria.",
+    "label": "Traducir al {{lang}}. Mantén pulsado para ver los ajustes.",
+    "labelDone": "Traducido del {{lang}}. Ver el original. Mantén pulsado para ver los ajustes.",
+    "ask": "¿Traducir siempre del {{lang}}?",
+    "autoLine": "{{lang}}: se traduce automáticamente",
+    "auto": "Traducir automáticamente los mensajes recibidos",
+    "autoHint": "Los mensajes en otros idiomas aparecen directamente en el tuyo. El original queda a un clic.",
+    "onlyFrom": "Ahora solo de: {{langs}}",
+    "to": "Traducir a",
+    "toHint": "El idioma en el que lees.",
+    "skip": "No traducir de",
+    "yours": "tu idioma",
+    "add": "Añadir un idioma que entiendes",
+    "chat": "En el chat con {{name}}",
+    "group": "En el grupo {{name}}",
+    "same": "Como en todas partes",
+    "always": "Traducir siempre",
+    "never": "No traducir",
+    "all": "Todos los ajustes de traducción",
+    "button": "Mostrar «Traducir» bajo los mensajes",
+    "buttonHint": "Un botón pequeño bajo los mensajes en otro idioma, cuando no se traducen automáticamente.",
+    "downloaded": "Idiomas descargados",
+    "note": "La traducción la hace tu computadora. Los mensajes no llegan al servidor y siguen cifrados."
+  },
   "videoNote": {
     "record": "Grabar mensaje de video",
     "send": "Enviar mensaje de video",
@@ -1019,6 +1053,10 @@
     "voiceText": {
       "title": "Transcripción de voz",
       "hint": "Mensajes de voz en texto, dictado, idiomas"
+    },
+    "translate": {
+      "title": "Traducción",
+      "hint": "Mensajes recibidos en otro idioma"
     },
     "appearance": {
       "title": "Apariencia",

@@ -588,6 +588,40 @@
     "speed": "Speed on this computer: {{full}}× / live {{live}}×",
     "dictationHint": "The “Dictation” button next to the microphone writes what you say."
   },
+  "translate": {
+    "do": "Translate",
+    "original": "Show original",
+    "done": "Translated",
+    "working": "Translating…",
+    "getting": "Downloading the language…",
+    "numbers": "numbers may differ",
+    "failed": "This message could not be translated.",
+    "unknown": "The language of this message was not recognized.",
+    "tooLong": "This message is too long to translate.",
+    "slow": "Translation is not available on this computer: it needs a faster processor or more memory.",
+    "label": "Translate to {{lang}}. Press and hold for settings.",
+    "labelDone": "Translated from {{lang}}. Show the original. Press and hold for settings.",
+    "ask": "Always translate from {{lang}}?",
+    "autoLine": "{{lang}} is translated automatically",
+    "auto": "Translate received messages automatically",
+    "autoHint": "Messages in other languages appear directly in yours. The original stays one click away.",
+    "onlyFrom": "Now only from: {{langs}}",
+    "to": "Translate to",
+    "toHint": "The language you read.",
+    "skip": "Don't translate from",
+    "yours": "your language",
+    "add": "Add a language you understand",
+    "chat": "In the conversation with {{name}}",
+    "group": "In the group {{name}}",
+    "same": "Like everywhere",
+    "always": "Always translate",
+    "never": "Don't translate",
+    "all": "All translation settings",
+    "button": "Show “Translate” under messages",
+    "buttonHint": "A small button under messages in another language, when they are not translated automatically.",
+    "downloaded": "Downloaded languages",
+    "note": "Your computer does the translation. Messages do not reach the server and stay encrypted."
+  },
   "videoNote": {
     "record": "Record video message",
     "send": "Send video message",
@@ -1019,6 +1053,10 @@
     "voiceText": {
       "title": "Voice transcription",
       "hint": "Voice messages as text, dictation, languages"
+    },
+    "translate": {
+      "title": "Translation",
+      "hint": "Messages received in another language"
     },
     "appearance": {
       "title": "Appearance",

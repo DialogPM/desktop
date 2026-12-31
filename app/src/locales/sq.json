@@ -588,6 +588,40 @@
     "speed": "Shpejtësia në këtë kompjuter: {{full}}× / drejtpërdrejt {{live}}×",
     "dictationHint": "Butoni “Diktim” pranë mikrofonit shkruan atë që thoni."
   },
+  "translate": {
+    "do": "Përkthe",
+    "original": "Shfaq origjinalin",
+    "done": "I përkthyer",
+    "working": "Po përkthehet…",
+    "getting": "Po shkarkohet gjuha…",
+    "numbers": "numrat mund të ndryshojnë",
+    "failed": "Ky mesazh nuk mund të përkthehej.",
+    "unknown": "Gjuha e këtij mesazhi nuk u njoh.",
+    "tooLong": "Ky mesazh është tepër i gjatë për t'u përkthyer.",
+    "slow": "Përkthimi nuk është i disponueshëm në këtë kompjuter: duhet një procesor më i shpejtë ose më shumë memorie.",
+    "label": "Përkthe në {{lang}}. Mbaje shtypur për cilësimet.",
+    "labelDone": "I përkthyer nga {{lang}}. Shfaq origjinalin. Mbaje shtypur për cilësimet.",
+    "ask": "Të përkthehet gjithmonë kjo gjuhë ({{lang}})?",
+    "autoLine": "{{lang}}: përkthehet automatikisht",
+    "auto": "Përkthe automatikisht mesazhet e marra",
+    "autoHint": "Mesazhet në gjuhë të tjera shfaqen drejtpërdrejt në tënden. Origjinali mbetet një klikim larg.",
+    "onlyFrom": "Tani vetëm nga: {{langs}}",
+    "to": "Përkthe në",
+    "toHint": "Gjuha në të cilën lexon.",
+    "skip": "Mos përkthe nga",
+    "yours": "gjuha jote",
+    "add": "Shto një gjuhë që e kupton",
+    "chat": "Në bisedën me {{name}}",
+    "group": "Në grupin {{name}}",
+    "same": "Si kudo",
+    "always": "Përkthe gjithmonë",
+    "never": "Mos përkthe",
+    "all": "Të gjitha cilësimet e përkthimit",
+    "button": "Shfaq «Përkthe» poshtë mesazheve",
+    "buttonHint": "Një buton i vogël poshtë mesazheve në gjuhë tjetër, kur nuk përkthehen automatikisht.",
+    "downloaded": "Gjuhët e shkarkuara",
+    "note": "Përkthimin e bën kompjuteri yt. Mesazhet nuk arrijnë te serveri dhe mbeten të koduara."
+  },
   "videoNote": {
     "record": "Regjistro mesazh video",
     "send": "Dërgo mesazhin video",
@@ -1019,6 +1053,10 @@
     "voiceText": {
       "title": "Transkriptimi i zërit",
       "hint": "Mesazhet zanore si tekst, diktim, gjuhë"
+    },
+    "translate": {
+      "title": "Përkthimi",
+      "hint": "Mesazhe të marra në gjuhë tjetër"
     },
     "appearance": {
       "title": "Pamja",

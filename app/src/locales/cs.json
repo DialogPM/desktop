@@ -594,6 +594,40 @@
     "speed": "Rychlost na tomto počítači: {{full}}× / živě {{live}}×",
     "dictationHint": "Tlačítko „Diktování“ vedle mikrofonu zapisuje, co říkáte."
   },
+  "translate": {
+    "do": "Přeložit",
+    "original": "Zobrazit originál",
+    "done": "Přeloženo",
+    "working": "Překládá se…",
+    "getting": "Stahuje se jazyk…",
+    "numbers": "čísla se mohou lišit",
+    "failed": "Tuto zprávu se nepodařilo přeložit.",
+    "unknown": "Jazyk této zprávy se nepodařilo rozpoznat.",
+    "tooLong": "Tato zpráva je na překlad příliš dlouhá.",
+    "slow": "Překlad není na tomto počítači dostupný: potřebuje rychlejší procesor nebo více paměti.",
+    "label": "Přeložit (cílový jazyk: {{lang}}). Podržením otevřete nastavení.",
+    "labelDone": "Přeloženo (původní jazyk: {{lang}}). Zobrazit originál. Podržením otevřete nastavení.",
+    "ask": "Překládat tento jazyk vždy ({{lang}})?",
+    "autoLine": "{{lang}}: překládá se automaticky",
+    "auto": "Automaticky překládat přijaté zprávy",
+    "autoHint": "Zprávy v jiných jazycích se zobrazí rovnou ve vašem. Originál zůstává na jedno kliknutí.",
+    "onlyFrom": "Teď jen: {{langs}}",
+    "to": "Překládat do",
+    "toHint": "Jazyk, ve kterém čtete.",
+    "skip": "Nepřekládat z",
+    "yours": "váš jazyk",
+    "add": "Přidat jazyk, kterému rozumíte",
+    "chat": "V konverzaci: {{name}}",
+    "group": "Ve skupině {{name}}",
+    "same": "Jako všude",
+    "always": "Vždy překládat",
+    "never": "Nepřekládat",
+    "all": "Všechna nastavení překladu",
+    "button": "Zobrazovat „Přeložit“ pod zprávami",
+    "buttonHint": "Malé tlačítko pod zprávami v jiném jazyce, když se nepřekládají automaticky.",
+    "downloaded": "Stažené jazyky",
+    "note": "Překládá váš počítač. Zprávy se nedostanou na server a zůstávají šifrované."
+  },
   "videoNote": {
     "record": "Nahrát videozprávu",
     "send": "Odeslat videozprávu",
@@ -1047,6 +1081,10 @@
     "voiceText": {
       "title": "Přepis hlasu",
       "hint": "Hlasové zprávy jako text, diktování, jazyky"
+    },
+    "translate": {
+      "title": "Překlad",
+      "hint": "Přijaté zprávy v jiném jazyce"
     },
     "appearance": {
       "title": "Vzhled",

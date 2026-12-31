@@ -594,6 +594,40 @@
     "speed": "Rýchlosť na tomto počítači: {{full}}× / naživo {{live}}×",
     "dictationHint": "Tlačidlo „Diktovanie“ vedľa mikrofónu zapisuje, čo hovoríte."
   },
+  "translate": {
+    "do": "Preložiť",
+    "original": "Zobraziť originál",
+    "done": "Preložené",
+    "working": "Prekladá sa…",
+    "getting": "Sťahuje sa jazyk…",
+    "numbers": "čísla sa môžu líšiť",
+    "failed": "Túto správu sa nepodarilo preložiť.",
+    "unknown": "Jazyk tejto správy sa nepodarilo rozpoznať.",
+    "tooLong": "Táto správa je na preklad príliš dlhá.",
+    "slow": "Preklad nie je v tomto počítači dostupný: potrebuje rýchlejší procesor alebo viac pamäte.",
+    "label": "Preložiť (cieľový jazyk: {{lang}}). Podržaním otvoríte nastavenia.",
+    "labelDone": "Preložené (pôvodný jazyk: {{lang}}). Zobraziť originál. Podržaním otvoríte nastavenia.",
+    "ask": "Prekladať tento jazyk vždy ({{lang}})?",
+    "autoLine": "{{lang}}: prekladá sa automaticky",
+    "auto": "Automaticky prekladať prijaté správy",
+    "autoHint": "Správy v iných jazykoch sa zobrazia rovno vo vašom. Originál je na jedno kliknutie.",
+    "onlyFrom": "Teraz len: {{langs}}",
+    "to": "Prekladať do",
+    "toHint": "Jazyk, v ktorom čítate.",
+    "skip": "Neprekladať z",
+    "yours": "váš jazyk",
+    "add": "Pridať jazyk, ktorému rozumiete",
+    "chat": "V konverzácii: {{name}}",
+    "group": "V skupine {{name}}",
+    "same": "Ako všade",
+    "always": "Vždy prekladať",
+    "never": "Neprekladať",
+    "all": "Všetky nastavenia prekladu",
+    "button": "Zobrazovať „Preložiť“ pod správami",
+    "buttonHint": "Malé tlačidlo pod správami v inom jazyku, keď sa neprekladajú automaticky.",
+    "downloaded": "Stiahnuté jazyky",
+    "note": "Prekladá váš počítač. Správy sa nedostanú na server a zostávajú šifrované."
+  },
   "videoNote": {
     "record": "Nahrať videosprávu",
     "send": "Odoslať videosprávu",
@@ -1047,6 +1081,10 @@
     "voiceText": {
       "title": "Prepis hlasu",
       "hint": "Hlasové správy ako text, diktovanie, jazyky"
+    },
+    "translate": {
+      "title": "Preklad",
+      "hint": "Prijaté správy v inom jazyku"
     },
     "appearance": {
       "title": "Vzhľad",

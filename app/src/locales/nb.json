@@ -588,6 +588,40 @@
     "speed": "Hastighet på denne datamaskinen: {{full}}× / direkte {{live}}×",
     "dictationHint": "Knappen «Diktering» ved siden av mikrofonen skriver det du sier."
   },
+  "translate": {
+    "do": "Oversett",
+    "original": "Vis original",
+    "done": "Oversatt",
+    "working": "Oversetter…",
+    "getting": "Laster ned språket…",
+    "numbers": "tall kan avvike",
+    "failed": "Meldingen kunne ikke oversettes.",
+    "unknown": "Språket i meldingen ble ikke gjenkjent.",
+    "tooLong": "Meldingen er for lang til å oversettes.",
+    "slow": "Oversettelse er ikke tilgjengelig på denne datamaskinen: den krever en raskere prosessor eller mer minne.",
+    "label": "Oversett til {{lang}}. Hold inne for innstillinger.",
+    "labelDone": "Oversatt fra {{lang}}. Vis originalen. Hold inne for innstillinger.",
+    "ask": "Oversette alltid fra {{lang}}?",
+    "autoLine": "{{lang}} oversettes automatisk",
+    "auto": "Oversett mottatte meldinger automatisk",
+    "autoHint": "Meldinger på andre språk vises direkte på ditt. Originalen er ett klikk unna.",
+    "onlyFrom": "Nå bare fra: {{langs}}",
+    "to": "Oversett til",
+    "toHint": "Språket du leser på.",
+    "skip": "Ikke oversett fra",
+    "yours": "ditt språk",
+    "add": "Legg til et språk du forstår",
+    "chat": "I samtalen med {{name}}",
+    "group": "I gruppen {{name}}",
+    "same": "Som overalt",
+    "always": "Oversett alltid",
+    "never": "Ikke oversett",
+    "all": "Alle innstillinger for oversettelse",
+    "button": "Vis «Oversett» under meldinger",
+    "buttonHint": "En liten knapp under meldinger på andre språk, når de ikke oversettes automatisk.",
+    "downloaded": "Nedlastede språk",
+    "note": "Datamaskinen din oversetter. Meldinger når ikke serveren og forblir krypterte."
+  },
   "videoNote": {
     "record": "Spill inn videomelding",
     "send": "Send videomelding",
@@ -1019,6 +1053,10 @@
     "voiceText": {
       "title": "Transkribering av tale",
       "hint": "Talemeldinger som tekst, diktering, språk"
+    },
+    "translate": {
+      "title": "Oversettelse",
+      "hint": "Mottatte meldinger på et annet språk"
     },
     "appearance": {
       "title": "Utseende",

@@ -28,7 +28,7 @@ export function useNow(intervalMs = 30_000): number {
  * Long press for touch devices. Returns pointer handlers; `onLongPress` gets the
  * pointer position. Mouse input is ignored (right click is used on desktop).
  */
-export function useLongPress(onLongPress: (x: number, y: number) => void, ms = 450) {
+export function useLongPress(onLongPress: (x: number, y: number) => void, ms = 450, mouse = false) {
   const timer = useRef<number | null>(null);
   const start = useRef<{ x: number; y: number } | null>(null);
   const fired = useRef(false);
@@ -41,7 +41,7 @@ export function useLongPress(onLongPress: (x: number, y: number) => void, ms = 4
 
   const onPointerDown = useCallback(
     (e: React.PointerEvent) => {
-      if (e.pointerType === "mouse") return;
+      if (e.pointerType === "mouse" && !(mouse && e.button === 0)) return;
       fired.current = false;
       start.current = { x: e.clientX, y: e.clientY };
       const { clientX, clientY } = e;
@@ -51,7 +51,7 @@ export function useLongPress(onLongPress: (x: number, y: number) => void, ms = 4
         onLongPress(clientX, clientY);
       }, ms);
     },
-    [ms, onLongPress],
+    [ms, mouse, onLongPress],
   );
 
   const onPointerMove = useCallback(

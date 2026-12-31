@@ -588,6 +588,40 @@
     "speed": "Kasi kwenye kompyuta hii: {{full}}× / moja kwa moja {{live}}×",
     "dictationHint": "Kitufe cha “Imla” kando ya maikrofoni huandika unachosema."
   },
+  "translate": {
+    "do": "Tafsiri",
+    "original": "Onyesha asili",
+    "done": "Imetafsiriwa",
+    "working": "Inatafsiri…",
+    "getting": "Inapakua lugha…",
+    "numbers": "nambari zinaweza kutofautiana",
+    "failed": "Ujumbe huu haukuweza kutafsiriwa.",
+    "unknown": "Lugha ya ujumbe huu haikutambuliwa.",
+    "tooLong": "Ujumbe huu ni mrefu mno kutafsiriwa.",
+    "slow": "Tafsiri haipatikani kwenye kompyuta hii: inahitaji kichakataji chenye kasi zaidi au kumbukumbu zaidi.",
+    "label": "Tafsiri kwa {{lang}}. Bonyeza kwa muda kufungua mipangilio.",
+    "labelDone": "Imetafsiriwa kutoka {{lang}}. Onyesha asili. Bonyeza kwa muda kufungua mipangilio.",
+    "ask": "Tafsiri kutoka {{lang}} kila mara?",
+    "autoLine": "{{lang}} inatafsiriwa kiotomatiki",
+    "auto": "Tafsiri kiotomatiki ujumbe unaopokea",
+    "autoHint": "Ujumbe wa lugha nyingine huonekana moja kwa moja kwa lugha yako. Asili inabaki mbofyo mmoja tu.",
+    "onlyFrom": "Sasa kutoka: {{langs}} pekee",
+    "to": "Tafsiri kwa",
+    "toHint": "Lugha unayosoma.",
+    "skip": "Usitafsiri kutoka",
+    "yours": "lugha yako",
+    "add": "Ongeza lugha unayoielewa",
+    "chat": "Katika mazungumzo na {{name}}",
+    "group": "Katika kikundi {{name}}",
+    "same": "Kama kila mahali",
+    "always": "Tafsiri kila mara",
+    "never": "Usitafsiri",
+    "all": "Mipangilio yote ya tafsiri",
+    "button": "Onyesha “Tafsiri” chini ya ujumbe",
+    "buttonHint": "Kitufe kidogo chini ya ujumbe wa lugha nyingine, usipotafsiriwa kiotomatiki.",
+    "downloaded": "Lugha zilizopakuliwa",
+    "note": "Kompyuta yako ndiyo inayotafsiri. Ujumbe haufiki kwenye seva na unabaki umesimbwa."
+  },
   "videoNote": {
     "record": "Rekodi ujumbe wa video",
     "send": "Tuma ujumbe wa video",
@@ -1019,6 +1053,10 @@
     "voiceText": {
       "title": "Unukuzi wa sauti",
       "hint": "Ujumbe wa sauti kama maandishi, imla, lugha"
+    },
+    "translate": {
+      "title": "Tafsiri",
+      "hint": "Ujumbe uliopokelewa kwa lugha nyingine"
     },
     "appearance": {
       "title": "Mwonekano",

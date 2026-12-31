@@ -588,6 +588,40 @@
     "speed": "Nopeus tällä tietokoneella: {{full}}× / reaaliaikainen {{live}}×",
     "dictationHint": "Mikrofonin vieressä oleva ”Sanelu”-painike kirjoittaa sen, mitä sanot."
   },
+  "translate": {
+    "do": "Käännä",
+    "original": "Näytä alkuperäinen",
+    "done": "Käännetty",
+    "working": "Käännetään…",
+    "getting": "Ladataan kieltä…",
+    "numbers": "luvut voivat poiketa",
+    "failed": "Viestiä ei voitu kääntää.",
+    "unknown": "Viestin kieltä ei tunnistettu.",
+    "tooLong": "Viesti on liian pitkä käännettäväksi.",
+    "slow": "Käännös ei ole käytettävissä tällä tietokoneella: se vaatii nopeamman suorittimen tai enemmän muistia.",
+    "label": "Käännä (kohdekieli: {{lang}}). Avaa asetukset painamalla pitkään.",
+    "labelDone": "Käännetty (alkukieli: {{lang}}). Näytä alkuperäinen. Avaa asetukset painamalla pitkään.",
+    "ask": "Käännetäänkö tämä kieli aina ({{lang}})?",
+    "autoLine": "{{lang}}: käännetään automaattisesti",
+    "auto": "Käännä vastaanotetut viestit automaattisesti",
+    "autoHint": "Muunkieliset viestit näkyvät suoraan omalla kielelläsi. Alkuperäinen on yhden napsautuksen päässä.",
+    "onlyFrom": "Nyt vain: {{langs}}",
+    "to": "Kohdekieli",
+    "toHint": "Kieli, jolla luet.",
+    "skip": "Älä käännä näitä",
+    "yours": "oma kielesi",
+    "add": "Lisää kieli, jota ymmärrät",
+    "chat": "Keskustelussa: {{name}}",
+    "group": "Ryhmässä: {{name}}",
+    "same": "Kuten muualla",
+    "always": "Käännä aina",
+    "never": "Älä käännä",
+    "all": "Kaikki käännösasetukset",
+    "button": "Näytä ”Käännä” viestien alla",
+    "buttonHint": "Pieni painike muunkielisten viestien alla, kun niitä ei käännetä automaattisesti.",
+    "downloaded": "Ladatut kielet",
+    "note": "Käännöksen tekee tietokoneesi. Viestit eivät päädy palvelimelle ja pysyvät salattuina."
+  },
   "videoNote": {
     "record": "Tallenna videoviesti",
     "send": "Lähetä videoviesti",
@@ -1019,6 +1053,10 @@
     "voiceText": {
       "title": "Puheen litterointi",
       "hint": "Ääniviestit tekstinä, sanelu, kielet"
+    },
+    "translate": {
+      "title": "Käännös",
+      "hint": "Muunkieliset saapuneet viestit"
     },
     "appearance": {
       "title": "Ulkoasu",

@@ -588,6 +588,40 @@
     "speed": "Snelheid op deze computer: {{full}}× / live {{live}}×",
     "dictationHint": "De knop ‘Dicteren’ naast de microfoon schrijft op wat je zegt."
   },
+  "translate": {
+    "do": "Vertalen",
+    "original": "Origineel tonen",
+    "done": "Vertaald",
+    "working": "Vertalen…",
+    "getting": "Taal downloaden…",
+    "numbers": "cijfers kunnen afwijken",
+    "failed": "Dit bericht kon niet worden vertaald.",
+    "unknown": "De taal van dit bericht is niet herkend.",
+    "tooLong": "Dit bericht is te lang om te vertalen.",
+    "slow": "Vertaling is niet beschikbaar op deze computer: er is een snellere processor of meer geheugen nodig.",
+    "label": "Vertalen naar {{lang}}. Houd ingedrukt voor instellingen.",
+    "labelDone": "Vertaald uit {{lang}}. Origineel tonen. Houd ingedrukt voor instellingen.",
+    "ask": "Altijd vertalen uit {{lang}}?",
+    "autoLine": "{{lang}} wordt automatisch vertaald",
+    "auto": "Ontvangen berichten automatisch vertalen",
+    "autoHint": "Berichten in andere talen verschijnen meteen in jouw taal. Het origineel is één klik verwijderd.",
+    "onlyFrom": "Nu alleen uit: {{langs}}",
+    "to": "Vertalen naar",
+    "toHint": "De taal waarin je leest.",
+    "skip": "Niet vertalen uit",
+    "yours": "jouw taal",
+    "add": "Een taal toevoegen die je begrijpt",
+    "chat": "In het gesprek met {{name}}",
+    "group": "In de groep {{name}}",
+    "same": "Zoals overal",
+    "always": "Altijd vertalen",
+    "never": "Niet vertalen",
+    "all": "Alle vertaalinstellingen",
+    "button": "‘Vertalen’ onder berichten tonen",
+    "buttonHint": "Een kleine knop onder berichten in een andere taal, als ze niet automatisch worden vertaald.",
+    "downloaded": "Gedownloade talen",
+    "note": "Je computer doet de vertaling. Berichten komen niet bij de server en blijven versleuteld."
+  },
   "videoNote": {
     "record": "Videobericht opnemen",
     "send": "Videobericht verzenden",
@@ -1019,6 +1053,10 @@
     "voiceText": {
       "title": "Spraaktranscriptie",
       "hint": "Spraakberichten als tekst, dicteren, talen"
+    },
+    "translate": {
+      "title": "Vertaling",
+      "hint": "Ontvangen berichten in een andere taal"
     },
     "appearance": {
       "title": "Weergave",

@@ -588,6 +588,40 @@
     "speed": "Hastighed på denne computer: {{full}}× / live {{live}}×",
     "dictationHint": "Knappen “Diktering” ved siden af mikrofonen skriver, hvad du siger."
   },
+  "translate": {
+    "do": "Oversæt",
+    "original": "Vis original",
+    "done": "Oversat",
+    "working": "Oversætter…",
+    "getting": "Henter sproget…",
+    "numbers": "tal kan afvige",
+    "failed": "Beskeden kunne ikke oversættes.",
+    "unknown": "Beskedens sprog blev ikke genkendt.",
+    "tooLong": "Beskeden er for lang til at blive oversat.",
+    "slow": "Oversættelse er ikke tilgængelig på denne computer: den kræver en hurtigere processor eller mere hukommelse.",
+    "label": "Oversæt til {{lang}}. Hold nede for indstillinger.",
+    "labelDone": "Oversat fra {{lang}}. Vis originalen. Hold nede for indstillinger.",
+    "ask": "Oversæt altid fra {{lang}}?",
+    "autoLine": "{{lang}} oversættes automatisk",
+    "auto": "Oversæt modtagne beskeder automatisk",
+    "autoHint": "Beskeder på andre sprog vises direkte på dit. Originalen er ét klik væk.",
+    "onlyFrom": "Nu kun fra: {{langs}}",
+    "to": "Oversæt til",
+    "toHint": "Sproget, du læser på.",
+    "skip": "Oversæt ikke fra",
+    "yours": "dit sprog",
+    "add": "Tilføj et sprog, du forstår",
+    "chat": "I samtalen med {{name}}",
+    "group": "I gruppen {{name}}",
+    "same": "Som alle steder",
+    "always": "Oversæt altid",
+    "never": "Oversæt ikke",
+    "all": "Alle indstillinger for oversættelse",
+    "button": "Vis »Oversæt« under beskeder",
+    "buttonHint": "En lille knap under beskeder på andre sprog, når de ikke oversættes automatisk.",
+    "downloaded": "Hentede sprog",
+    "note": "Din computer oversætter. Beskeder når ikke serveren og forbliver krypterede."
+  },
   "videoNote": {
     "record": "Optag videobesked",
     "send": "Send videobesked",
@@ -1019,6 +1053,10 @@
     "voiceText": {
       "title": "Transskription af tale",
       "hint": "Talebeskeder som tekst, diktering, sprog"
+    },
+    "translate": {
+      "title": "Oversættelse",
+      "hint": "Modtagne beskeder på et andet sprog"
     },
     "appearance": {
       "title": "Udseende",

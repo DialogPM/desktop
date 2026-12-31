@@ -35,4 +35,5 @@
 @import "../features/chats/chats-late.css";
 @import "../features/conversation/markdown.css";
 @import "../features/voiceText/voiceText.css";
+@import "../features/translate/translate.css";
 @import "../components/crash.css";

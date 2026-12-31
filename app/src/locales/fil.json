@@ -588,6 +588,40 @@
     "speed": "Bilis sa computer na ito: {{full}}× / live {{live}}×",
     "dictationHint": "Isinusulat ng button na “Pagdidikta” sa tabi ng mikropono ang sinasabi mo."
   },
+  "translate": {
+    "do": "Isalin",
+    "original": "Ipakita ang orihinal",
+    "done": "Isinalin",
+    "working": "Isinasalin…",
+    "getting": "Dina-download ang wika…",
+    "numbers": "maaaring magkaiba ang mga numero",
+    "failed": "Hindi maisalin ang mensaheng ito.",
+    "unknown": "Hindi nakilala ang wika ng mensaheng ito.",
+    "tooLong": "Masyadong mahaba ang mensaheng ito para isalin.",
+    "slow": "Hindi available ang pagsasalin sa computer na ito: kailangan ng mas mabilis na processor o mas malaking memory.",
+    "label": "Isalin sa {{lang}}. Pindutin nang matagal para sa mga setting.",
+    "labelDone": "Isinalin mula sa {{lang}}. Ipakita ang orihinal. Pindutin nang matagal para sa mga setting.",
+    "ask": "Laging isalin mula sa {{lang}}?",
+    "autoLine": "Awtomatikong isinasalin ang {{lang}}",
+    "auto": "Awtomatikong isalin ang mga natanggap na mensahe",
+    "autoHint": "Lumalabas agad sa wika mo ang mga mensahe sa ibang wika. Isang click lang ang orihinal.",
+    "onlyFrom": "Ngayon ay mula lang sa: {{langs}}",
+    "to": "Isalin sa",
+    "toHint": "Ang wikang binabasa mo.",
+    "skip": "Huwag isalin mula sa",
+    "yours": "wika mo",
+    "add": "Magdagdag ng wikang naiintindihan mo",
+    "chat": "Sa pakikipag-usap kay {{name}}",
+    "group": "Sa grupong {{name}}",
+    "same": "Gaya ng sa lahat",
+    "always": "Laging isalin",
+    "never": "Huwag isalin",
+    "all": "Lahat ng setting ng pagsasalin",
+    "button": "Ipakita ang “Isalin” sa ilalim ng mga mensahe",
+    "buttonHint": "Maliit na button sa ilalim ng mga mensahe sa ibang wika, kapag hindi awtomatikong isinasalin.",
+    "downloaded": "Mga na-download na wika",
+    "note": "Ang computer mo ang nagsasalin. Hindi umaabot sa server ang mga mensahe at nananatiling naka-encrypt."
+  },
   "videoNote": {
     "record": "Mag-record ng video message",
     "send": "Ipadala ang video message",
@@ -1019,6 +1053,10 @@
     "voiceText": {
       "title": "Pagsasalin ng boses sa text",
       "hint": "Mga voice message bilang text, pagdidikta, mga wika"
+    },
+    "translate": {
+      "title": "Pagsasalin",
+      "hint": "Mga natanggap na mensahe sa ibang wika"
     },
     "appearance": {
       "title": "Hitsura",

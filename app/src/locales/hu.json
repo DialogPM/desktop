@@ -588,6 +588,40 @@
     "speed": "Sebesség ezen a számítógépen: {{full}}× / élőben {{live}}×",
     "dictationHint": "A mikrofon melletti „Diktálás” gomb leírja, amit mond."
   },
+  "translate": {
+    "do": "Fordítás",
+    "original": "Eredeti megjelenítése",
+    "done": "Lefordítva",
+    "working": "Fordítás…",
+    "getting": "Nyelv letöltése…",
+    "numbers": "a számok eltérhetnek",
+    "failed": "Ezt az üzenetet nem sikerült lefordítani.",
+    "unknown": "Az üzenet nyelve nem ismerhető fel.",
+    "tooLong": "Ez az üzenet túl hosszú a fordításhoz.",
+    "slow": "A fordítás ezen a számítógépen nem érhető el: gyorsabb processzor vagy több memória kell hozzá.",
+    "label": "Fordítás (célnyelv: {{lang}}). Tartsa nyomva a beállításokhoz.",
+    "labelDone": "Lefordítva (eredeti nyelv: {{lang}}). Eredeti megjelenítése. Tartsa nyomva a beállításokhoz.",
+    "ask": "Mindig lefordítsuk ezt a nyelvet ({{lang}})?",
+    "autoLine": "{{lang}}: automatikus fordítás",
+    "auto": "A kapott üzenetek automatikus fordítása",
+    "autoHint": "A más nyelvű üzenetek rögtön az Ön nyelvén jelennek meg. Az eredeti egy kattintásra van.",
+    "onlyFrom": "Most csak ezekből: {{langs}}",
+    "to": "Fordítás erre a nyelvre",
+    "toHint": "A nyelv, amelyen olvas.",
+    "skip": "Ne fordítson ezekből",
+    "yours": "az Ön nyelve",
+    "add": "Adjon hozzá egy nyelvet, amelyet ért",
+    "chat": "Ebben a beszélgetésben: {{name}}",
+    "group": "Ebben a csoportban: {{name}}",
+    "same": "Mint mindenhol",
+    "always": "Mindig fordítson",
+    "never": "Ne fordítson",
+    "all": "Minden fordítási beállítás",
+    "button": "„Fordítás” megjelenítése az üzenetek alatt",
+    "buttonHint": "Kis gomb a más nyelvű üzenetek alatt, amikor nem fordítja le őket automatikusan.",
+    "downloaded": "Letöltött nyelvek",
+    "note": "A fordítást az Ön számítógépe végzi. Az üzenetek nem jutnak el a kiszolgálóra, és titkosítva maradnak."
+  },
   "videoNote": {
     "record": "Videóüzenet felvétele",
     "send": "Videóüzenet küldése",
@@ -1019,6 +1053,10 @@
     "voiceText": {
       "title": "Hang átírása",
       "hint": "Hangüzenetek szövegként, diktálás, nyelvek"
+    },
+    "translate": {
+      "title": "Fordítás",
+      "hint": "Más nyelven kapott üzenetek"
     },
     "appearance": {
       "title": "Megjelenés",

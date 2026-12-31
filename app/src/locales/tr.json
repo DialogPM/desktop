@@ -588,6 +588,40 @@
     "speed": "Bu bilgisayardaki hız: {{full}}× / canlı {{live}}×",
     "dictationHint": "Mikrofonun yanındaki “Dikte” düğmesi söylediklerinizi yazar."
   },
+  "translate": {
+    "do": "Çevir",
+    "original": "Orijinali göster",
+    "done": "Çevrildi",
+    "working": "Çevriliyor…",
+    "getting": "Dil indiriliyor…",
+    "numbers": "sayılar farklı olabilir",
+    "failed": "Bu mesaj çevrilemedi.",
+    "unknown": "Bu mesajın dili tanınamadı.",
+    "tooLong": "Bu mesaj çevrilemeyecek kadar uzun.",
+    "slow": "Çeviri bu bilgisayarda kullanılamıyor: daha hızlı bir işlemci veya daha fazla bellek gerekir.",
+    "label": "Çevir (hedef dil: {{lang}}). Ayarlar için basılı tutun.",
+    "labelDone": "Çevrildi (özgün dil: {{lang}}). Orijinali göster. Ayarlar için basılı tutun.",
+    "ask": "Bu dil hep çevrilsin mi ({{lang}})?",
+    "autoLine": "{{lang}} otomatik çevriliyor",
+    "auto": "Gelen mesajları otomatik çevir",
+    "autoHint": "Başka dillerdeki mesajlar doğrudan sizin dilinizde görünür. Orijinali bir tık uzakta kalır.",
+    "onlyFrom": "Şimdilik yalnızca: {{langs}}",
+    "to": "Hedef dil",
+    "toHint": "Okuduğunuz dil.",
+    "skip": "Çevrilmeyecek diller",
+    "yours": "sizin diliniz",
+    "add": "Anladığınız bir dil ekleyin",
+    "chat": "{{name}} ile sohbette",
+    "group": "{{name}} grubunda",
+    "same": "Her yerdeki gibi",
+    "always": "Her zaman çevir",
+    "never": "Çevirme",
+    "all": "Tüm çeviri ayarları",
+    "button": "Mesajların altında “Çevir”i göster",
+    "buttonHint": "Otomatik çevrilmediklerinde, başka dildeki mesajların altında küçük bir düğme.",
+    "downloaded": "İndirilen diller",
+    "note": "Çeviriyi bilgisayarınız yapar. Mesajlar sunucuya ulaşmaz ve şifreli kalır."
+  },
   "videoNote": {
     "record": "Video mesaj kaydet",
     "send": "Video mesajı gönder",
@@ -1019,6 +1053,10 @@
     "voiceText": {
       "title": "Ses yazıya dökme",
       "hint": "Sesli mesajlar metin olarak, dikte, diller"
+    },
+    "translate": {
+      "title": "Çeviri",
+      "hint": "Başka bir dilde gelen mesajlar"
     },
     "appearance": {
       "title": "Görünüm",

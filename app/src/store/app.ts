@@ -12,6 +12,7 @@ import { applyProfiles, EMPTY_PROFILES } from "../lib/notificationProfiles";
 import { resetNotices } from "./notices";
 import { resetCallLog } from "./callLog";
 import { resetStories } from "./stories";
+import { leaveAccount } from "./translate";
 import { useVoiceDrafts } from "../features/conversation/uiStore";
 import { messageInView, viewKey } from "../features/sessions/sessionLogic";
 import type {
@@ -42,6 +43,8 @@ export type SettingsSection =
   | "chats"
   /** Voice messages as text, and dictation (features/voiceText); the desktop app only. */
   | "voiceText"
+  /** Translation of received messages (features/translate); the desktop app only. */
+  | "translate"
   /** Space used on this device (features/settings/StorageSection). */
   | "storage"
   | "appearance"
@@ -289,6 +292,7 @@ export function resetSession() {
   applyAutoAnswer(DEFAULT_AUTO_ANSWER);
   applyMediaSettings(DEFAULT_MEDIA_SETTINGS);
   resetChatBackgrounds();
+  leaveAccount();
   resetNotices();
   resetCallLog();
   resetStories();
