@@ -1,0 +1,518 @@
+/* Voice messages as text, and dictation (features/voiceText). In a bubble the colours are those of
+   its quotes and links, which every theme defines for both sides. */
+
+.voice[data-wide] {
+  width: 380px;
+}
+
+.voice[data-wide] .waveform {
+  justify-content: space-between;
+}
+
+.voice-text-offer {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 9px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: var(--reply-bg, var(--sunk));
+  color: var(--link, var(--accent-text));
+}
+
+.voice-text-offer:hover:not(:disabled),
+.voice-text-btn:hover {
+  filter: brightness(0.96);
+}
+
+.voice-text,
+.voice-text-loading {
+  width: 380px;
+  max-width: 100%;
+  margin-top: 8px;
+}
+
+.voice-text-loading {
+  box-sizing: border-box;
+  padding: 8px 10px 9px;
+  border-radius: 9px;
+  background: var(--reply-bg, var(--sunk));
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.voice-text-loading-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--link, var(--accent-text));
+}
+
+.voice-text-loading-head .mono {
+  font-size: 11.5px;
+}
+
+.voice-text-bar {
+  height: 4px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.voice-text-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--link, var(--accent));
+  transition: width 0.2s linear;
+}
+
+.list-card .voice-text-bar {
+  height: 5px;
+  margin-top: 7px;
+}
+
+.voice-text-soon {
+  font-size: 11.5px;
+  color: var(--meta, var(--muted));
+}
+
+.voice-text-btn {
+  width: 100%;
+  min-height: 32px;
+  border: 0;
+  border-radius: 8px;
+  padding: 5px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: start;
+  cursor: pointer;
+  background: var(--reply-bg, var(--sunk));
+  color: var(--link, var(--accent-text));
+}
+
+.voice-text-part {
+  font-size: 11.5px;
+}
+
+.voice-text-chev {
+  margin-inline-start: auto;
+  display: flex;
+  transform: rotate(90deg);
+  transition: transform 0.15s;
+}
+
+.voice-text-chev[data-open] {
+  transform: rotate(-90deg);
+}
+
+.voice-text-body {
+  padding: 8px 4px 0;
+  font-size: 14.5px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+  color: var(--meta, var(--muted));
+}
+
+.voice-text-body[data-plain] {
+  color: inherit;
+}
+
+.voice-text-foot {
+  margin: 8px 4px 0;
+  padding-top: 6px;
+  border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--meta, var(--muted));
+}
+
+.voice-text-link {
+  border: 0;
+  padding: 0;
+  margin-inline-start: 4px;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--link, var(--accent-text));
+}
+
+.voice-text-link:hover {
+  text-decoration: underline;
+}
+
+.voice-text-usual {
+  margin-inline-start: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* The dialog that turns it on. */
+
+.voice-text-dialog {
+  padding: 24px 28px;
+}
+
+.voice-text-dialog-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.voice-text-dialog-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.voice-text-dialog h2 {
+  margin: 14px 0 6px;
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.25;
+}
+
+.voice-text-dialog p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.voice-text-dialog ul {
+  list-style: none;
+  margin: 18px 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.voice-text-dialog li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14.5px;
+}
+
+.voice-text-dialog-tile {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--sunk);
+  color: var(--accent-text);
+}
+
+.voice-text-once {
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.voice-text-dialog-actions {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.voice-text-dialog-actions .btn {
+  height: 46px;
+  font-size: 14.5px;
+}
+
+/* The message field. */
+
+.composer-dictate {
+  height: 44px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: min(var(--r-input), 22px);
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.composer-dictate:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* No room for words beside a narrow field. */
+@media (max-width: 767px) {
+  .composer-dictate {
+    padding: 0 13px;
+  }
+
+  .composer-dictate span {
+    display: none;
+  }
+}
+
+.dictation {
+  container-type: inline-size;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dictation-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+}
+
+.dictation-dot {
+  width: 9px;
+  height: 9px;
+  margin: 4px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--faint);
+}
+
+.dictation-dot[data-on] {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.dictation-state {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dictation-time {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.dictation-wave {
+  width: 150px;
+  height: 22px;
+  flex-shrink: 1;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+}
+
+.dictation-wave i {
+  width: 3px;
+  flex-shrink: 0;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.dictation-local {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+.dictation-local svg {
+  flex-shrink: 0;
+}
+
+.dictation-lang {
+  height: 34px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: min(var(--r-input), 17px);
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.dictation-main {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.dictation-x {
+  background: var(--sunk);
+}
+
+.dictation-text {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  min-height: 68px;
+  max-height: 176px;
+  overflow-y: auto;
+  padding: 11px 16px;
+  border-radius: 12px;
+  background: var(--sunk);
+  font-size: 15px;
+  line-height: 22px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.dictation-open {
+  color: var(--faint);
+}
+
+.dictation-caret {
+  display: inline-block;
+  width: 2px;
+  height: 17px;
+  margin-inline-start: 2px;
+  vertical-align: -3px;
+  background: var(--accent);
+  animation: pulse 1.2s infinite;
+}
+
+.dictation-stop {
+  height: 44px;
+  flex-shrink: 0;
+  font-size: 14px;
+}
+
+/* A narrow chat: the note is behind the icon. */
+@container (max-width: 700px) {
+  .dictation-local span {
+    display: none;
+  }
+}
+
+@container (max-width: 420px) {
+  .dictation-stop {
+    padding: 0 14px;
+    font-size: 0;
+  }
+}
+
+/* Settings. */
+
+.voice-text-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--r-card);
+  font-size: 13.5px;
+  line-height: 1.45;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+.voice-text-notice svg {
+  flex-shrink: 0;
+}
+
+.voice-text-notice[data-tone="muted"] {
+  background: var(--sunk);
+  color: var(--ink);
+}
+
+.voice-text-speed {
+  margin: -6px 16px 0;
+}
+
+.voice-text-check {
+  display: flex;
+  color: var(--accent);
+}
+
+.list-card-row.voice-text-all {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--accent-text);
+}
+
+.list-card-row .chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.licences section + section {
+  margin-top: 20px;
+}
+
+.licences h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.licences p {
+  margin: 4px 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.licences .link-btn {
+  display: block;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+.licences summary {
+  margin-top: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.licences pre {
+  max-height: 320px;
+  overflow: auto;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--sunk);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  white-space: pre-wrap;
+}
