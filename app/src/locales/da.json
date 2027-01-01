@@ -591,6 +591,8 @@
   "translate": {
     "do": "Oversæt",
     "original": "Vis original",
+    "into": "Oversæt til…",
+    "intoThis": "Oversæt denne besked til…",
     "done": "Oversat",
     "working": "Oversætter…",
     "getting": "Henter sproget…",

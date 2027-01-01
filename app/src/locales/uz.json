@@ -591,6 +591,8 @@
   "translate": {
     "do": "Tarjima qilish",
     "original": "Asl matnni ko‘rsatish",
+    "into": "Boshqa tilga tarjima qilish…",
+    "intoThis": "Bu xabarni boshqa tilga tarjima qilish…",
     "done": "Tarjima qilindi",
     "working": "Tarjima qilinmoqda…",
     "getting": "Til yuklab olinmoqda…",

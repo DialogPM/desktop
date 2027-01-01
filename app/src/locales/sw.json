@@ -591,6 +591,8 @@
   "translate": {
     "do": "Tafsiri",
     "original": "Onyesha asili",
+    "into": "Tafsiri kwa…",
+    "intoThis": "Tafsiri ujumbe huu kwa…",
     "done": "Imetafsiriwa",
     "working": "Inatafsiri…",
     "getting": "Inapakua lugha…",

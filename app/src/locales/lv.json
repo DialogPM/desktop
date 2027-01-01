@@ -594,6 +594,8 @@
   "translate": {
     "do": "Tulkot",
     "original": "Rādīt oriģinālu",
+    "into": "Tulkot uz…",
+    "intoThis": "Tulkot šo ziņu uz…",
     "done": "Pārtulkots",
     "working": "Tulko…",
     "getting": "Lejupielādē valodu…",

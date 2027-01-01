@@ -591,6 +591,8 @@
   "translate": {
     "do": "Käännä",
     "original": "Näytä alkuperäinen",
+    "into": "Käännä kielelle…",
+    "intoThis": "Käännä tämä viesti kielelle…",
     "done": "Käännetty",
     "working": "Käännetään…",
     "getting": "Ladataan kieltä…",

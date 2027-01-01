@@ -25,20 +25,21 @@ const api = vi.hoisted(() => ({
   mtDownloadStop: vi.fn(async () => null),
   mtDelete: vi.fn(async ({ lang: l }: { lang: string }) => void side.here.delete(l)),
   mtProbe: vi.fn(async () => ({ seconds: side.ok ? 0.1 : 9, ok: side.ok })),
-  mtDetect: vi.fn(async ({ text, before, own }: { text: string; before: string[]; own: string[] }) => {
+  mtDetect: vi.fn(async ({ text, before, own, to, picked }: { text: string; before: string[]; own: string[]; to: string; picked?: boolean }) => {
     const found = /^(\w\w): /.exec([text, ...before].find((t) => /^\w\w: /.test(t)) ?? "")?.[1] ?? null;
     const guess = found && !own.includes(found) ? found : null;
+    if (picked) return { offer: null, guess: found === to ? null : found };
     return { offer: text.endsWith("?!") ? null : guess, guess };
   }),
-  mtTranslate: vi.fn(async ({ text, mentions }: { id: string; text: string; mentions: TextRange[] }) => ({
-    text: `ro< ${text}`,
+  mtTranslate: vi.fn(async ({ text, to, mentions }: { id: string; to: string; text: string; mentions: TextRange[] }) => ({
+    text: `${to}< ${text}`,
     numbers_differ: text.includes("7"),
     mentions: mentions.map(([s, n]): TextRange => [s + 4, n]),
   })),
   mtCancel: vi.fn(async () => null),
-  translationGet: vi.fn(async ({ message_id, source, to }: { message_id: string; source: string; to: string }) => {
+  translationGet: vi.fn(async ({ message_id, source, to }: { message_id: string; source: string; to?: string }) => {
     const k = side.kept.get(message_id);
-    return k?.source === source && k.translation.to === to ? k.translation : null;
+    return k?.source === source && (to ? k.translation.to === to : k.translation.picked) ? k.translation : null;
   }),
   translationSet: vi.fn(async (r: { message_id: string; source: string; translation: KeptTranslation }) => !!side.kept.set(r.message_id, r)),
   localUiGet: vi.fn(async ({ key }: { key: string }) => side.ui.get(key) ?? null),
@@ -371,6 +372,134 @@ describe("a click", () => {
     app.convMessages = {};
     await v.ask(of(unknown));
     expect(v.translationOf(s(), of(unknown))?.note).toBe("translate.unknown");
+  });
+});
+
+describe("into another language", () => {
+  const hasPick = (m: Message) => v.canPick(s(), m);
+
+  it("a message without a button is translated in place, and back; the default stays", async () => {
+    const m = message("1", "ro: bună ziua");
+    await look(m);
+    expect([button(m), hasPick(m), hasPick(message("2", "en: mine", { outgoing: true })), hasPick(message("3", null))]).toEqual([false, true, false, false]);
+    await v.pick(of(m), "en");
+    expect([shown(m), button(m)]).toEqual(["en< ro: bună ziua", true]);
+    expect(v.translationOf(s(), of(m))).toMatchObject({ from: "ro", to: "en", picked: true });
+    expect([v.targetOf(s()), s().prefs.to, s().prefs.skip, v.questionIn(s(), "c1")]).toEqual(["ro", null, [], null]);
+    await click(m);
+    expect([shown(m), button(m)]).toEqual([m.text, true]);
+    await click(m);
+    expect(shown(m)).toBe("en< ro: bună ziua");
+    expect(api.mtTranslate).toHaveBeenCalledTimes(1);
+  });
+
+  it("is remembered with the message; the default one never shows in its place", async () => {
+    const [a, b] = [message("1", "ro: bună ziua"), message("2", "en: hello")];
+    await look(a);
+    await look(b);
+    await click(b);
+    await v.pick(of(a), "en");
+    await v.pick(of(b), "de");
+    expect(shown(b)).toBe("de< en: hello");
+    await start();
+    for (const m of [a, b]) await look(m);
+    expect([shown(a), button(a), shown(b)]).toEqual([a.text, true, b.text]);
+    await click(a);
+    await click(b);
+    expect([shown(a), shown(b)]).toEqual(["en< ro: bună ziua", "de< en: hello"]);
+    expect(api.mtTranslate).toHaveBeenCalledTimes(3);
+    // Back to the default one.
+    await v.pick(of(b), "ro");
+    expect(shown(b)).toBe("ro< en: hello");
+  });
+
+  it("a translation kept as the default one is not taken for a picked one", async () => {
+    const m = message("1", "en: hello");
+    await look(m);
+    await click(m);
+    v.setTarget("de");
+    await look(m);
+    expect(v.translationOf(s(), of(m))).toBeUndefined();
+    await click(m);
+    expect(shown(m)).toBe("de< en: hello");
+  });
+
+  it("comes before what happens by itself after a restart; “Stop” takes it back", async () => {
+    const m = message("1", "en: hello");
+    await v.pick(of(m), "de");
+    await start();
+    v.setAuto(true);
+    await Promise.all([look(m), look(m)]);
+    expect(shown(m)).toBe("de< en: hello");
+    expect(api.mtTranslate).toHaveBeenCalledTimes(1);
+    v.stopAuto("c1", "en");
+    expect(shown(m)).toBe(m.text);
+  });
+
+  it("says so when the message is in that language already, or in an unknown one", async () => {
+    const [a, b] = [message("1", "hm"), message("2", "ro: bună ziua")];
+    for (const m of [a, b]) {
+      await v.pick(of(m), "ro");
+      expect(v.translationOf(s(), of(m))).toMatchObject({ state: "failed", note: "translate.unknown" });
+      expect([shown(m), button(m)]).toEqual([m.text, true]);
+    }
+    expect(api.mtTranslate).not.toHaveBeenCalled();
+  });
+
+  it("gets the language first; a failed download is repeated for the same language", async () => {
+    const m = message("1", "de: guten Tag");
+    await look(m);
+    api.mtDownload.mockRejectedValueOnce("network: x");
+    await v.pick(of(m), "en");
+    expect(v.translationOf(s(), of(m))?.note).toBe("voiceText.downloadFailed");
+    await click(m);
+    expect(shown(m)).toBe("en< de: guten Tag");
+    expect(api.mtDownload.mock.calls.map(([r]) => r)).toEqual([{ from: "de", to: "en" }, { from: "de", to: "en" }]);
+  });
+
+  it("takes the place of a translation that is going on", async () => {
+    let done = (_: { text: string; numbers_differ: boolean; mentions: TextRange[] }) => undefined as void;
+    api.mtTranslate.mockImplementationOnce(() => new Promise((r) => (done = r)));
+    const m = message("1", "en: hello");
+    await look(m);
+    await click(m);
+    await v.pick(of(m), "de");
+    expect(api.mtCancel).toHaveBeenCalledWith({ id: api.mtTranslate.mock.calls[0][0].id });
+    done({ text: "late", numbers_differ: false, mentions: [] });
+    await settle();
+    expect([shown(m), side.kept.get("1")?.translation.to]).toEqual(["de< en: hello", "de"]);
+  });
+
+  it("the default language and those picked last come first, also after a restart", async () => {
+    const m = message("1", "en: hello");
+    for (const l of ["de", "hu", "it", "ro", "de", "xx"]) await v.pick(of(m), l);
+    await start();
+    expect([s().prefs.recent, v.firstPicks(s())]).toEqual([["de", "ro", "it"], ["ro", "de", "it"]]);
+  });
+
+  it("is there without a default language; not in the web client or on a computer that cannot translate", async () => {
+    lang.language = "sw";
+    const m = message("1", "en: hello");
+    expect([v.canAsk(s(), m), hasPick(m)]).toEqual([false, true]);
+    await v.pick(of(m), "de");
+    expect([shown(m), button(m)]).toEqual(["de< en: hello", true]);
+    side.missing = "memory";
+    await v.loadTranslate();
+    expect(hasPick(m)).toBe(false);
+    side.missing = null;
+    web.IS_WEB = true;
+    await start();
+    v.useTranslate.setState({ loaded: true, langs: { de: 1 } });
+    expect(hasPick(m)).toBe(false);
+  });
+
+  it("works for the words of a voice message", async () => {
+    const m = message("1", null, { kind: "voice" });
+    expect(hasPick(m)).toBe(false);
+    voice.transcripts["1"] = { state: "done", text: "en: hello" };
+    expect(hasPick(m)).toBe(true);
+    await v.pick(of(m), "de");
+    expect(shown(m)).toBe("de< en: hello");
   });
 });
 

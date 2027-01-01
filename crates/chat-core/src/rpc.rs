@@ -381,9 +381,10 @@ pub struct TranscriptReq {
 #[derive(Deserialize)]
 pub struct TranslationGetReq {
     message_id: String,
-    /// The text of the message, and the language it should be in.
+    /// The text of the message, and the language it should be in; none: one picked for this message.
     source: String,
-    to: String,
+    #[serde(default)]
+    to: Option<String>,
 }
 #[derive(Deserialize)]
 pub struct TranslationSetReq {
@@ -861,7 +862,7 @@ rpc_table! {
     transcript_get(req: MessageIdReq) -> Option<Transcript> => |i| i.transcript(&req.message_id);
     transcript_set(req: TranscriptReq) -> bool => |i| i.set_transcript(&req.message_id, &req.transcript);
     // The translation of a received message, made on this device (engine/translations.rs).
-    translation_get(req: TranslationGetReq) -> Option<Translation> => |i| i.translation(&req.message_id, &req.source, &req.to);
+    translation_get(req: TranslationGetReq) -> Option<Translation> => |i| i.translation(&req.message_id, &req.source, req.to.as_deref());
     translation_set(req: TranslationSetReq) -> bool => |i| i.set_translation(&req.message_id, &req.source, req.translation);
     // "For me": here and on our own other devices (engine/wipe.rs).
     delete_conversation(req: ConvReq) -> () => |i| i.clear_conversation_for_me(&req.conversation_id, true);

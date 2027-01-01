@@ -8,6 +8,7 @@ import i18n from "../../i18n";
 import { openSettings } from "../../store/actions";
 import { useApp } from "../../store/app";
 import { ask, setChat, useTranslate, type ChatTranslation, type Translatable } from "../../store/translate";
+import { openTranslateInto } from "./TranslateInto";
 import { AutoTranslateRow, Choice, OwnLanguagesRow, TargetRow, ValueRow } from "./rows";
 
 const MODAL_ID = "translate-quick";
@@ -70,6 +71,21 @@ export function TranslateDialog({ text, onClose }: { text: Translatable; onClose
             ))}
           </ValueRow>
         )}
+      </div>
+      <div className="list-card translate-card translate-this">
+        <button
+          type="button"
+          className="list-card-row translate-value-row"
+          onClick={() => {
+            onClose();
+            openTranslateInto(text);
+          }}
+        >
+          <div className="flex1 list-card-title">{t("translate.intoThis")}</div>
+          <span className="translate-value">
+            <Icon name="chevron" size={16} />
+          </span>
+        </button>
       </div>
       <button
         type="button"

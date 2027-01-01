@@ -11,6 +11,9 @@
 // (`translateRule`). The first translation from a language is followed by that question, once
 // (`questionIn`).
 //
+// For a single message the user can pick another language to translate into, whatever language the
+// message is in (`pick`). That changes nothing for the others, and is remembered with the message.
+//
 // It is not offered on a computer that lacks what the engine needs, or that a short test, run with
 // the first language, found too slow. The web client has none of it.
 //
@@ -52,6 +55,8 @@ export interface TranslatePrefs {
   off: string[];
   /** Languages the question was asked for. */
   asked: string[];
+  /** The languages last picked for a single message, the latest first. */
+  recent: string[];
   /** The button under messages. */
   button: boolean;
   /** The result of the speed test; "": not tested. "below <version>": too slow, until the next version. */
@@ -62,7 +67,7 @@ const slowHere = () => `below ${__APP_VERSION__}`;
 
 const KEY = "chatapp-translate";
 const CHATS_KEY = "translate_chats";
-const DEFAULTS: TranslatePrefs = { auto: false, to: null, skip: [], always: [], off: [], asked: [], button: true, speed: "" };
+const DEFAULTS: TranslatePrefs = { auto: false, to: null, skip: [], always: [], off: [], asked: [], recent: [], button: true, speed: "" };
 
 function loadPrefs(): TranslatePrefs {
   try {
@@ -107,6 +112,9 @@ export interface Translation {
   /** The text it belongs to: an edited message has another one. */
   source: string;
   from: string;
+  to: string;
+  /** The user chose `to` for this text alone. */
+  picked: boolean;
   text: string;
   mentions: Mention[];
   numbersDiffer: boolean;
@@ -231,8 +239,9 @@ export function translationOf(s: TranslateState, t: Translatable | null): Transl
 
 /** Whether a text gets the button. */
 export function offers(s: TranslateState, t: Translatable | null): boolean {
-  if (!t || !isAble(s)) return false;
+  if (!t || !isCapable(s)) return false;
   if (translationOf(s, t)) return true;
+  if (!isAble(s)) return false;
   const judged = s.judged[t.id];
   if (judged?.source !== t.text || !judged.offer) return false;
   const rule = ruleOf(s, t.chat, judged.offer);
@@ -241,6 +250,15 @@ export function offers(s: TranslateState, t: Translatable | null): boolean {
 
 /** Whether the menu of a message has "Translate". */
 export const canAsk = (s: TranslateState, m: Message) => isAble(s) && translatableOf(m) !== null;
+
+/** Whether it has "Translate into…", which needs no language to translate into by default. */
+export const canPick = (s: TranslateState, m: Message) => isCapable(s) && translatableOf(m) !== null;
+
+/** The languages to offer first for a single message: the default one and those picked last. */
+export const firstPicks = (s: Pick<TranslateState, "prefs" | "langs">): string[] => {
+  const to = targetOf(s);
+  return [...new Set([...(to ? [to] : []), ...s.prefs.recent])].filter((l) => l in s.langs);
+};
 
 /** What a message shows in place of its own text; undefined: that text. */
 export function shownOf(s: TranslateState, m: Message | undefined): Translation | undefined {
@@ -388,6 +406,9 @@ export function ensureTranslate() {
   if (TRANSLATE && !get().loaded) void loadTranslate();
 }
 
+/** By message: the answer to whether a language was picked for it before, asked once. */
+const remembered = new Map<string, { source: string; answer: Promise<void> }>();
+
 /** Gives up a translation that is not finished. */
 function drop(id: string) {
   const mine = tries.get(id);
@@ -398,12 +419,14 @@ function drop(id: string) {
 function forget(id: string) {
   drop(id);
   queue.delete(id);
+  remembered.delete(id);
   set((s) => (id in s.translations || id in s.judged ? { translations: without(s.translations, id), judged: without(s.judged, id) } : s));
 }
 
 function dropTranslations() {
   for (const id of [...tries.keys()]) drop(id);
   queue.clear();
+  remembered.clear();
   set({ translations: {} });
 }
 
@@ -532,13 +555,34 @@ function before(t: Translatable): string[] {
   return out;
 }
 
+/** Brings back the translation into a language that was picked for this text before the app was
+ *  started: it has its button again, and is shown where messages are translated by themselves. */
+function remember(t: Translatable, auto: () => boolean): Promise<void> {
+  const known = remembered.get(t.id);
+  if (known?.source === t.text) return known.answer;
+  const mine = account;
+  const answer: Promise<void> = api.translationGet({ message_id: t.id, source: t.text }).then(
+    (kept) => {
+      // Not when the user asked for something else meanwhile.
+      if (!kept?.picked || mine !== account || remembered.get(t.id)?.answer !== answer || gaveUp.has(t.id) || translationOf(get(), t)) return;
+      const alone = auto();
+      put(t.id, finished(t, kept, { shown: alone, alone }));
+    },
+    () => undefined,
+  );
+  remembered.set(t.id, { source: t.text, answer });
+  return answer;
+}
+
 /** A text came on screen, or the settings changed while it is there: finds out its language, and
  *  translates it if that is to happen by itself. */
 export async function look(t: Translatable) {
-  if (!isAble(get())) return;
+  if (!isCapable(get())) return;
   const lang = (await judge(t))?.offer;
+  const auto = () => !!lang && ruleOf(get(), t.chat, lang) === "auto";
+  await remember(t, auto);
   const s = get();
-  if (!lang || ruleOf(s, t.chat, lang) !== "auto" || gaveUp.has(t.id) || translationOf(s, t)) return;
+  if (!lang || !auto() || gaveUp.has(t.id) || translationOf(s, t)) return;
   queue.set(t.id, { t, lang });
   void run();
 }
@@ -552,10 +596,12 @@ function put(id: string, t: Translation | null) {
   set((s) => ({ translations: t ? { ...s.translations, [id]: t } : without(s.translations, id) }));
 }
 
-const made = (t: Translatable, state: Translation["state"], from: string, more: Partial<Translation> = {}): Translation => ({
+const made = (t: Translatable, state: Translation["state"], from: string, to: string, more: Partial<Translation> = {}): Translation => ({
   state,
   source: t.text,
   from,
+  to,
+  picked: false,
   text: "",
   mentions: [],
   numbersDiffer: false,
@@ -564,15 +610,34 @@ const made = (t: Translatable, state: Translation["state"], from: string, more: 
   ...more,
 });
 
-/** The button or the menu: translates, goes back to the original, or stops what is going on. */
-export async function toggle(t: Translatable) {
-  const now = translationOf(get(), t);
-  if (!now || now.state === "failed") return request(t);
-  if (now.state === "done") return put(t.id, { ...now, shown: !now.shown });
+const finished = (t: Translatable, kept: KeptTranslation, more: Partial<Translation>): Translation =>
+  made(t, "done", kept.from, kept.to, {
+    picked: !!kept.picked,
+    text: kept.text,
+    numbersDiffer: kept.numbers_differ,
+    mentions: t.mentions.flatMap((m, i) => {
+      const at = kept.mentions[i];
+      return at?.[1] ? [{ account_id: m.account_id, start: at[0], length: at[1] }] : [];
+    }),
+    ...more,
+  });
+
+/** Ends what is going on with a text. */
+function stop(t: Translatable) {
+  const was = translationOf(get(), t)?.state;
   drop(t.id);
   put(t.id, null);
   // Another message may wait for the same language.
-  if (now.state === "loading" && !Object.values(get().translations).some((o) => o.state === "loading")) stopLangDownload();
+  if (was === "loading" && !Object.values(get().translations).some((o) => o.state === "loading")) stopLangDownload();
+}
+
+/** The button or the menu: translates, goes back to the original, or stops what is going on. */
+export async function toggle(t: Translatable) {
+  const now = translationOf(get(), t);
+  if (now?.state === "failed" && now.picked) return pick(t, now.to);
+  if (!now || now.state === "failed") return request(t);
+  if (now.state === "done") return put(t.id, { ...now, shown: !now.shown });
+  stop(t);
 }
 
 /** The user wants this text translated now, whatever the rules say. */
@@ -582,15 +647,40 @@ export async function ask(t: Translatable) {
   if (now.state === "done" && !now.shown) put(t.id, { ...now, shown: true });
 }
 
+/** The user wants this one text in the language `to`, whatever language it is in. The default and
+ *  what happens with other messages stay as they are. */
+export async function pick(t: Translatable, to: string) {
+  const s = get();
+  if (!isCapable(s) || !(to in s.langs)) return;
+  setPrefs({ recent: [to, ...s.prefs.recent.filter((l) => l !== to)].slice(0, 3) });
+  const now = translationOf(s, t);
+  if (now?.to === to && now.state === "done" && now.picked) return put(t.id, { ...now, shown: true });
+  if (now?.state === "loading" || now?.state === "working") stop(t);
+  // Not by itself at the same time.
+  queue.delete(t.id);
+  gaveUp.add(t.id);
+  let from: string | null;
+  try {
+    const { offer, guess } = await api.mtDetect({ text: t.text, mentions: ranges(t.mentions), before: before(t), own: [], to, picked: true });
+    from = offer ?? guess;
+  } catch (e) {
+    console.warn("translation", parseError(e).code);
+    return put(t.id, made(t, "failed", "", to, { picked: true, note: "translate.failed" }));
+  }
+  if (!from) return put(t.id, made(t, "failed", "", to, { picked: true, note: "translate.unknown" }));
+  await translate(t, from, to, { picked: true });
+}
+
 async function request(t: Translatable) {
-  if (!isAble(get())) return;
+  const to = targetOf(get());
+  if (!to || !isAble(get())) return;
   // Not by itself at the same time.
   queue.delete(t.id);
   gaveUp.add(t.id);
   const judged = await judge(t);
   const from = judged?.offer ?? judged?.guess;
-  if (!from) return put(t.id, made(t, "failed", "", { note: judged ? "translate.unknown" : "translate.failed" }));
-  if (await translate(t, from, false)) maybeAsk(t.chat, from);
+  if (!from) return put(t.id, made(t, "failed", "", to, { note: judged ? "translate.unknown" : "translate.failed" }));
+  if (await translate(t, from, to)) maybeAsk(t.chat, from);
 }
 
 /** After the first translation from a language, once: whether to do that always. */
@@ -602,9 +692,8 @@ function maybeAsk(chat: string, lang: string) {
 }
 
 /** True when the translation is there. */
-async function translate(t: Translatable, from: string, alone: boolean): Promise<boolean> {
-  const to = targetOf(get());
-  if (!to) return false;
+async function translate(t: Translatable, from: string, to: string, how: { alone?: boolean; picked?: boolean } = {}): Promise<boolean> {
+  const { alone = false, picked = false } = how;
   const mine = `${t.id}#${++tried}`;
   drop(t.id);
   tries.set(t.id, mine);
@@ -614,10 +703,10 @@ async function translate(t: Translatable, from: string, alone: boolean): Promise
     if (!wanted()) return false;
     tries.delete(t.id);
     if (alone) gaveUp.add(t.id);
-    put(t.id, alone || note === STOPPED ? null : made(t, "failed", from, { note }));
+    put(t.id, alone || note === STOPPED ? null : made(t, "failed", from, to, { picked, note }));
     return false;
   };
-  put(t.id, made(t, alone ? "working" : "loading", from, { alone }));
+  put(t.id, made(t, alone ? "working" : "loading", from, to, { alone, picked }));
   try {
     let kept: KeptTranslation | null = await api.translationGet({ message_id: t.id, source: t.text, to }).catch(() => null);
     if (!wanted()) return false;
@@ -625,26 +714,20 @@ async function translate(t: Translatable, from: string, alone: boolean): Promise
       const wrong = await prepare(wanted, from, to, !alone);
       if (wrong !== null) return fail(wrong);
       if (!wanted()) return false;
-      put(t.id, made(t, "working", from, { alone }));
+      put(t.id, made(t, "working", from, to, { alone, picked }));
       const text = await api.mtTranslate({ id: mine, from, to, text: t.text, mentions: ranges(t.mentions) });
       // The message was deleted meanwhile, or this was stopped.
       if (!wanted()) return false;
-      kept = { ...text, from, to };
+      kept = { ...text, from, to, picked };
+      quiet(api.translationSet({ message_id: t.id, source: t.text, translation: kept }));
+    } else if (picked && !kept.picked) {
+      // Made before as the default one; from now on it is this message's own.
+      kept = { ...kept, picked };
       quiet(api.translationSet({ message_id: t.id, source: t.text, translation: kept }));
     }
-    const { text, mentions: places, numbers_differ: numbersDiffer } = kept;
     tries.delete(t.id);
-    put(
-      t.id,
-      made(t, "done", kept.from, {
-        text,
-        numbersDiffer,
-        // Unless that was turned off in the meantime.
-        shown: !alone || ruleOf(get(), t.chat, from) === "auto",
-        alone,
-        mentions: t.mentions.flatMap((m, i) => (places[i]?.[1] ? [{ account_id: m.account_id, start: places[i][0], length: places[i][1] }] : [])),
-      }),
-    );
+    // By itself: unless that was turned off in the meantime.
+    put(t.id, finished(t, kept, { shown: !alone || ruleOf(get(), t.chat, from) === "auto", alone }));
     if (alone && t.at >= (get().alone[t.chat]?.at ?? 0)) set((s) => ({ alone: { ...s.alone, [t.chat]: { at: t.at, lang: from } } }));
     return true;
   } catch (e) {
@@ -663,7 +746,8 @@ async function run() {
       const { t, lang } = [...queue.values()].reduce((a, b) => (b.t.at > a.t.at ? b : a));
       queue.delete(t.id);
       const s = get();
-      if (!translationOf(s, t) && !gaveUp.has(t.id) && ruleOf(s, t.chat, lang) === "auto") await translate(t, lang, true);
+      const to = targetOf(s);
+      if (to && !translationOf(s, t) && !gaveUp.has(t.id) && ruleOf(s, t.chat, lang) === "auto") await translate(t, lang, to, { alone: true });
     }
   } finally {
     running = false;

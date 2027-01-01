@@ -588,6 +588,8 @@
   "translate": {
     "do": "翻訳",
     "original": "原文を表示",
+    "into": "翻訳先を選択…",
+    "intoThis": "このメッセージの翻訳先を選択…",
     "done": "翻訳済み",
     "working": "翻訳中…",
     "getting": "言語をダウンロード中…",

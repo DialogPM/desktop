@@ -591,6 +591,8 @@
   "translate": {
     "do": "Përkthe",
     "original": "Shfaq origjinalin",
+    "into": "Përkthe në…",
+    "intoThis": "Përkthe këtë mesazh në…",
     "done": "I përkthyer",
     "working": "Po përkthehet…",
     "getting": "Po shkarkohet gjuha…",

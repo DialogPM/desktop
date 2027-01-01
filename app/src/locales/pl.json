@@ -597,6 +597,8 @@
   "translate": {
     "do": "Przetłumacz",
     "original": "Pokaż oryginał",
+    "into": "Przetłumacz na…",
+    "intoThis": "Przetłumacz tę wiadomość na…",
     "done": "Przetłumaczono",
     "working": "Tłumaczenie…",
     "getting": "Pobieranie języka…",

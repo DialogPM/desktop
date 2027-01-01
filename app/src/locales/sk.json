@@ -597,6 +597,8 @@
   "translate": {
     "do": "Preložiť",
     "original": "Zobraziť originál",
+    "into": "Preložiť do…",
+    "intoThis": "Preložiť túto správu do…",
     "done": "Preložené",
     "working": "Prekladá sa…",
     "getting": "Sťahuje sa jazyk…",

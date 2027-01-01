@@ -588,6 +588,8 @@
   "translate": {
     "do": "Terjemahkan",
     "original": "Tampilkan asli",
+    "into": "Terjemahkan ke…",
+    "intoThis": "Terjemahkan pesan ini ke…",
     "done": "Diterjemahkan",
     "working": "Menerjemahkan…",
     "getting": "Mengunduh bahasa…",

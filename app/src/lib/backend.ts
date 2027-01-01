@@ -839,13 +839,15 @@ export const backend = {
   mtDelete: (req: { lang: string }) => call<null>("mt_delete", req),
   /** Whether this computer translates fast enough, tried with languages that are here. */
   mtProbe: (req: MtPair) => call<{ seconds: number; ok: boolean }>("mt_probe", req),
-  /** The language of a text. `before`: what the same person wrote just before it; `own`: what the user reads. */
-  mtDetect: (req: { text: string; mentions: TextRange[]; before: string[]; own: string[]; to: string }) =>
+  /** The language of a text. `before`: what the same person wrote just before it; `own`: what the
+   *  user reads; `picked`: `to` was chosen for this text, which may be in any other language. */
+  mtDetect: (req: { text: string; mentions: TextRange[]; before: string[]; own: string[]; to: string; picked?: boolean }) =>
     call<{ offer: string | null; guess: string | null }>("mt_detect", req),
   mtTranslate: (req: MtPair & { id: string; text: string; mentions: TextRange[] }) => call<MtText>("mt_translate", req),
   mtCancel: (req: { id: string }) => call<null>("mt_cancel", req),
-  /** The translation kept with a message, on this device only; it belongs to the text `source`. */
-  translationGet: (req: { message_id: string; source: string; to: string }) => call<KeptTranslation | null>("translation_get", req),
+  /** The translation kept with a message, on this device only; it belongs to the text `source`.
+   *  Without `to`: the one into a language chosen for this message alone. */
+  translationGet: (req: { message_id: string; source: string; to?: string }) => call<KeptTranslation | null>("translation_get", req),
   translationSet: (req: { message_id: string; source: string; translation: KeptTranslation }) => call<boolean>("translation_set", req),
 };
 
@@ -907,7 +909,8 @@ export interface MtText {
   mentions: TextRange[];
 }
 
-export type KeptTranslation = MtText & MtPair;
+/** `picked`: the user chose the language for this message alone. */
+export type KeptTranslation = MtText & MtPair & { picked?: boolean };
 
 export type MtEvent = MtPair & { type: "download"; received: number; total: number };
 

@@ -588,6 +588,8 @@
   "translate": {
     "do": "翻譯",
     "original": "顯示原文",
+    "into": "翻譯成…",
+    "intoThis": "將此訊息翻譯成…",
     "done": "已翻譯",
     "working": "正在翻譯…",
     "getting": "正在下載語言…",

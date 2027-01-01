@@ -588,6 +588,8 @@
   "translate": {
     "do": "Dịch",
     "original": "Xem bản gốc",
+    "into": "Dịch sang…",
+    "intoThis": "Dịch tin nhắn này sang…",
     "done": "Đã dịch",
     "working": "Đang dịch…",
     "getting": "Đang tải ngôn ngữ…",

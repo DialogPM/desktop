@@ -591,6 +591,8 @@
   "translate": {
     "do": "Fordítás",
     "original": "Eredeti megjelenítése",
+    "into": "Fordítás más nyelvre…",
+    "intoThis": "Az üzenet fordítása más nyelvre…",
     "done": "Lefordítva",
     "working": "Fordítás…",
     "getting": "Nyelv letöltése…",

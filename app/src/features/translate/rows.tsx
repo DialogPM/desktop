@@ -62,7 +62,8 @@ export function Choice({ on, title, onPick }: { on: boolean; title: string; onPi
   );
 }
 
-function useLanguages(): string[] {
+/** Every language there is, by its name. */
+export function useLanguages(): string[] {
   const locale = useLocale();
   const langs = useTranslate((s) => s.langs);
   return Object.keys(langs).sort((a, b) => languageTitle(a).localeCompare(languageTitle(b), locale));

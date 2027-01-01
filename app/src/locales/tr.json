@@ -591,6 +591,8 @@
   "translate": {
     "do": "Çevir",
     "original": "Orijinali göster",
+    "into": "Şu dile çevir…",
+    "intoThis": "Bu mesajı şu dile çevir…",
     "done": "Çevrildi",
     "working": "Çevriliyor…",
     "getting": "Dil indiriliyor…",

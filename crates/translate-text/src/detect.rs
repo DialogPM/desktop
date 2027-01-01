@@ -139,6 +139,14 @@ pub fn guess(scores: &Scores, own: &[String], to: &str) -> Option<(String, f64)>
     (p >= 0.05 && packs::legs(lang, to).is_some()).then(|| (lang.to_string(), p))
 }
 
+/// The language to translate from when the user picked the one to translate into for this text:
+/// any other may be it, also one the user reads. None when the text is surely in the picked
+/// language already, or when nothing speaks for another one.
+pub fn source(scores: &Scores, to: &str) -> Option<(String, f64)> {
+    let there = best(scores, |_| true).is_some_and(|(l, p)| same(l, to) && p >= SURE);
+    if there { None } else { guess(scores, &[], to) }
+}
+
 /// A message of at most this many words that could not be told alone is judged once more,
 /// together with the ones before it.
 pub const FEW_WORDS: usize = 5;
@@ -265,6 +273,19 @@ mod tests {
         assert_eq!(guess(&s, &own(&["ro", "it"]), "ro").unwrap().0, "en");
         assert_eq!(guess(&scores(&[("ro", 0.99), ("it", 0.01)]), &own(&["ro"]), "ro"), None);
         assert_eq!(guess(&scores(&[("sl", 0.9), ("hr", 0.1)]), &own(&["ro"]), "ro"), None);
+    }
+
+    #[test]
+    fn when_the_user_picks_the_language_any_other_one_may_be_the_source() {
+        let from = |v: &[(&str, f64)], to: &str| source(&scores(v), to).map(|(l, _)| l);
+        assert_eq!(from(&[("en", 0.97), ("de", 0.03)], "ro").as_deref(), Some("en"));
+        assert_eq!(from(&[("it", 0.5), ("ro", 0.3), ("es", 0.2)], "it").as_deref(), Some("ro"));
+        // It is in the picked language already, or in the other script of it.
+        assert_eq!(from(&[("en", 0.85), ("de", 0.15)], "en"), None);
+        assert_eq!(from(&[("zh", 0.9), ("ja", 0.1)], "zh-Hant"), None);
+        // Nothing to go by, or a language without models.
+        assert_eq!(from(&[], "ro"), None);
+        assert_eq!(from(&[("sl", 0.9), ("hr", 0.1)], "ro"), None);
     }
 
     #[test]

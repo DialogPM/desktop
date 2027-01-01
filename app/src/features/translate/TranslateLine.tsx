@@ -99,7 +99,7 @@ export function TranslateButton({ text }: { text: Translatable }) {
   else if (now?.state === "failed") says = t(now.note ?? "translate.failed");
   else if (on) says = now.numbersDiffer ? `${t("translate.done")} · ${t("translate.numbers")}` : t("translate.done");
 
-  let label = on ? t("translate.labelDone", { lang: languageName(now.from) }) : t("translate.label", { lang: languageName(target ?? "") });
+  let label = on ? t("translate.labelDone", { lang: languageName(now.from) }) : t("translate.label", { lang: languageName(now?.to ?? target ?? "") });
   if (busy && says) label = `${says} ${t("common.cancel")}`;
   else if (now?.state === "failed" || (on && now.numbersDiffer)) label = `${says}. ${label}`.replace("..", ".");
 

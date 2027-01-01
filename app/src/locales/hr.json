@@ -594,6 +594,8 @@
   "translate": {
     "do": "Prevedi",
     "original": "Prikaži izvornik",
+    "into": "Prevedi na…",
+    "intoThis": "Prevedi ovu poruku na…",
     "done": "Prevedeno",
     "working": "Prevodi se…",
     "getting": "Preuzima se jezik…",

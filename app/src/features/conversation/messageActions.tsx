@@ -14,7 +14,8 @@ import { copyText } from "../../lib/platform";
 import type { Message } from "../../lib/types";
 import { attempt, notifyOk, react, replyPrivately, toggleSelect } from "../../store/actions";
 import { getApp, setApp, setComposing, upsertMessage } from "../../store/app";
-import { ask, canAsk, shownOf, toggle, translatableOf, useTranslate } from "../../store/translate";
+import { ask, canAsk, canPick, shownOf, toggle, translatableOf, useTranslate } from "../../store/translate";
+import { openTranslateInto } from "../translate/TranslateInto";
 import { saveAttachment } from "./attachmentActions";
 import { EditHistoryList } from "./EditHistory";
 import { isExpiredAttachment, useMessageDialogs } from "./uiStore";
@@ -135,10 +136,21 @@ export function messageActions(m: Message, t: TFunction): MenuAction[] {
       key: "translate",
       label: translated ? t("translate.original") : t("translate.do"),
       icon: <Icon name="translate" size={18} />,
-      hidden: !canAsk(translation, m),
+      hidden: !translated && !canAsk(translation, m),
       onClick: () => {
         const text = translatableOf(m);
         if (text) void (translated ? toggle(text) : ask(text));
+      },
+    },
+    {
+      key: "translateInto",
+      label: t("translate.into"),
+      icon: <Icon name="translate" size={18} />,
+      // Also where there is no button: the message may be in a language the user reads.
+      hidden: !canPick(translation, m),
+      onClick: () => {
+        const text = translatableOf(m);
+        if (text) openTranslateInto(text);
       },
     },
     {

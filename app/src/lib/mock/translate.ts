@@ -63,11 +63,11 @@ export function translateMock(emit: (e: MtEvent) => void): Api {
       await wait(500);
       return { seconds: 0.01, ok: true };
     },
-    async mtDetect({ text, own }) {
+    async mtDetect({ text, own, to, picked }) {
       const [best] = Object.entries(WORDS)
         .map(([code, re]) => ({ code, n: text.match(re)?.length ?? 0 }))
         .sort((a, b) => b.n - a.n);
-      const guess = best.n > 0 && !own.includes(best.code) ? best.code : null;
+      const guess = best.n > 0 && !own.includes(best.code) && !(picked && best.code === to) ? best.code : null;
       return { offer: best.n > 1 ? guess : null, guess };
     },
     async mtTranslate({ text, to, mentions }) {
@@ -78,7 +78,7 @@ export function translateMock(emit: (e: MtEvent) => void): Api {
     mtCancel: async () => null,
     async translationGet({ message_id, source, to }) {
       const k = kept.get(message_id);
-      return k?.source === source && k.translation.to === to ? k.translation : null;
+      return k?.source === source && (to ? k.translation.to === to : k.translation.picked) ? k.translation : null;
     },
     async translationSet({ message_id, source, translation }) {
       kept.set(message_id, { source, translation });

@@ -591,6 +591,8 @@
   "translate": {
     "do": "Isalin",
     "original": "Ipakita ang orihinal",
+    "into": "Isalin sa…",
+    "intoThis": "Isalin ang mensaheng ito sa…",
     "done": "Isinalin",
     "working": "Isinasalin…",
     "getting": "Dina-download ang wika…",

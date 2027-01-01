@@ -60,7 +60,7 @@ const message = (more: Partial<Message> = {}) => ({ id: "m1", conversation_id: "
 const prefs = (p: object) => v.useTranslate.setState((s) => ({ prefs: { ...s.prefs, ...p } }));
 const translated = (more: object = {}) =>
   v.useTranslate.setState({
-    translations: { m1: { state: "done", source: "Hallo", from: "de", text: "Hello", mentions: [], numbersDiffer: false, shown: true, alone: false, ...more } },
+    translations: { m1: { state: "done", source: "Hallo", from: "de", to: "en", picked: false, text: "Hello", mentions: [], numbersDiffer: false, shown: true, alone: false, ...more } },
   });
 const row = (m = message()) => html(line.TranslateLine, { message: m, children: createElement("i", null, "12:30") });
 
@@ -230,6 +230,36 @@ describe("the menu of a message", () => {
   });
 });
 
+describe("into another language", () => {
+  const list = async () => html((await import("./TranslateInto")).TranslateInto, { text: v.translatableOf(message())!, onClose: () => undefined });
+  const names = (h: string) => [...h.matchAll(/class="flex1">([^<]+)<\/span>/g)].map((m) => m[1]);
+
+  it("is in the menu of a message that has no button, and opens the languages", async () => {
+    const { messageActions } = await import("../conversation/messageActions");
+    const of = (m: Message) => messageActions({ attachments: [], reactions: [], ...m } as Message, words as never).find((a) => a.key === "translateInto")!;
+    v.useTranslate.setState({ judged: {} });
+    expect(row()).not.toContain("translate-btn");
+    expect(of(message())).toMatchObject({ label: "translate.into", hidden: false });
+    expect([of(message({ outgoing: true })).hidden, of(message({ text: null })).hidden]).toEqual([true, true]);
+    of(message()).onClick();
+    expect(modals.open.mock.calls[0][0]).toMatchObject({ "aria-label": "translate.intoThis", withCloseButton: false });
+  });
+
+  it("the default language and the recent ones first, then the others by name; the one shown is marked", async () => {
+    prefs({ recent: ["ro"] });
+    expect(names(await list())).toEqual(["English", "Romanian", "German", "Hungarian"]);
+    expect(await list()).toMatch(/>English<\/span><span[^>]*>translate\.yours/);
+    expect(await list()).not.toContain('aria-checked="true"');
+    translated({ to: "hu", picked: true });
+    expect(await list()).toMatch(/aria-checked="true"[^>]*>(?:(?!<button).)*Hungarian/);
+  });
+
+  it("the button names the language of this message", () => {
+    translated({ to: "hu", picked: true, shown: false });
+    expect(row()).toContain('aria-label="translate.label Hungarian"');
+  });
+});
+
 describe("the settings", () => {
   it("the quick ones: the switch, both languages, this chat, and the way to all of them", async () => {
     const { TranslateDialog } = await import("./TranslateDialog");
@@ -240,6 +270,7 @@ describe("the settings", () => {
     expect(h).toMatch(/role="switch" aria-checked="false"/);
     expect(h).toContain("English, Romanian");
     expect(h).toMatch(/translate\.chat Ana.*translate\.never/);
+    expect(h).toContain("translate.intoThis");
     expect(h).toContain("translate.all");
     expect(show("g1")).toMatch(/translate\.group Munte.*translate\.same/);
   });

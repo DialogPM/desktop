@@ -157,6 +157,9 @@ pub struct DetectReq {
     /// The languages the user reads.
     own: Vec<String>,
     to: String,
+    /// The user picked `to` for this message: it is translated from whatever else it may be in.
+    #[serde(default)]
+    picked: bool,
 }
 
 #[derive(Deserialize)]
@@ -206,7 +209,8 @@ fn language_of(req: &DetectReq) -> Result<Detected, String> {
             offer = detect::offer_leaning(&detector.scores(&wide), message::count(&wide), &lean, &req.own, &req.to);
         }
     }
-    Ok(Detected { offer: offer.map(|(l, _)| l), guess: detect::guess(&scores, &req.own, &req.to).map(|(l, _)| l) })
+    let guess = if req.picked { detect::source(&scores, &req.to) } else { detect::guess(&scores, &req.own, &req.to) };
+    Ok(Detected { offer: offer.map(|(l, _)| l), guess: guess.map(|(l, _)| l) })
 }
 
 /// What this computer lacks (`missing`; null: nothing), and the languages with the space each takes.
@@ -316,7 +320,7 @@ mod tests {
     fn the_language_of_a_message() {
         let ask = |text: &str, mentions: Vec<[usize; 2]>, before: &[&str]| {
             let before = before.iter().map(|t| t.to_string()).collect();
-            language_of(&DetectReq { text: text.into(), mentions, before, own: vec!["ro".into()], to: "ro".into() }).unwrap()
+            language_of(&DetectReq { text: text.into(), mentions, before, own: vec!["ro".into()], to: "ro".into(), picked: false }).unwrap()
         };
         let en = Detected { offer: Some("en".into()), guess: Some("en".into()) };
         assert_eq!(ask("👍 Ana, are you coming with us tomorrow?", vec![[3, 3]], &[]), en);
@@ -333,6 +337,19 @@ mod tests {
         for text in ["sunt pe drum acum", "bine, ne vedem acolo", "da, sigur că vin"] {
             assert_eq!(ask(text, vec![], &earlier).offer, None, "{text}");
         }
+    }
+
+    #[test]
+    fn the_language_of_a_message_to_translate_into_a_picked_one() {
+        let from = |text: &str, to: &str| {
+            let d = language_of(&DetectReq { text: text.into(), mentions: vec![], before: vec![], own: vec![], to: to.into(), picked: true }).unwrap();
+            d.offer.or(d.guess)
+        };
+        let en = "Are we still meeting tomorrow at the station?";
+        assert_eq!(from(en, "ro").as_deref(), Some("en"));
+        assert_eq!(from("Good idea", "ro").as_deref(), Some("en"));
+        assert_eq!(from(en, "en"), None);
+        assert_eq!(from("👍", "ro"), None);
     }
 
     #[test]
@@ -357,7 +374,7 @@ mod tests {
         .into_iter()
         .enumerate()
         {
-            let req = DetectReq { text: text.into(), mentions: vec![], before: vec![], own: vec!["ro".into()], to: "ro".into() };
+            let req = DetectReq { text: text.into(), mentions: vec![], before: vec![], own: vec!["ro".into()], to: "ro".into(), picked: false };
             assert_eq!(language_of(&req).unwrap().offer.as_deref(), Some(from));
             let clock = std::time::Instant::now();
             let t = mt.translate(&TranslateReq { id: n.to_string(), from: from.into(), to: "ro".into(), text: text.into(), mentions: vec![] }).await.unwrap();

@@ -591,6 +591,8 @@
   "translate": {
     "do": "Vertalen",
     "original": "Origineel tonen",
+    "into": "Vertalen naar…",
+    "intoThis": "Dit bericht vertalen naar…",
     "done": "Vertaald",
     "working": "Vertalen…",
     "getting": "Taal downloaden…",

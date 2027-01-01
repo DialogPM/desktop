@@ -211,6 +211,30 @@
   overflow-y: auto;
 }
 
+/* One message into another language. */
+
+.translate-this {
+  margin-top: 10px;
+}
+
+.translate-into-list {
+  max-height: min(400px, calc(100dvh - 170px));
+  margin-inline: -8px;
+  overflow-y: auto;
+}
+
+.translate-into-group + .translate-into-group {
+  margin-top: 6px;
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+}
+
+.translate-into .option-row {
+  min-height: 40px;
+  padding: 8px;
+  text-align: start;
+}
+
 .translate-all {
   margin: 12px auto 0;
   min-height: 34px;
