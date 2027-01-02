@@ -53,6 +53,8 @@ import {
 } from "../../store/groupCalls";
 import { openCallChat, useCallView } from "../../store/callView";
 import { StreamVideo } from "./CallScreen";
+import { GroupCapturePrivacy } from "./CapturePrivacy";
+import { CaptureRequest, RecordingConsent } from "./ConferenceConsent";
 import { PipButton } from "./PipButton";
 import { usePictureInPicture } from "./usePictureInPicture";
 import { useElapsed } from "./callStatus";
@@ -378,8 +380,9 @@ export function GroupCallScreen() {
   const call = useGroupCall((s) => s.call);
   const elapsed = useElapsed(call?.joinedAt ?? null);
   const minimized = useCallView((s) => s.minimized);
-  // The first other person's video on screen (GROUP_PIP_VIDEO).
-  const pip = usePictureInPicture(GROUP_PIP_VIDEO, !!call && call.phase !== "incoming" && !minimized && anyPeerVideo(call));
+  // The first other person's video on screen (GROUP_PIP_VIDEO). Not of a call without captures:
+  // the system draws that window, the app cannot keep it out of them.
+  const pip = usePictureInPicture(GROUP_PIP_VIDEO, !!call && call.phase !== "incoming" && !minimized && !call.privacy.protected && anyPeerVideo(call));
   const [page, setPage] = useState(0);
   // Large calls: which videos are on screen now, and how tall (the media server sends only those).
   const view = useMemo(() => (call ? largeCallView(call, page, minimized) : null), [call, page, minimized]);
@@ -429,6 +432,8 @@ export function GroupCallScreen() {
             ? `${formatDuration(elapsed)} · ${t("groupCall.participants", { count, max: call.maxParticipants })}`
             : t("call.connecting")}
         </div>
+        <GroupCapturePrivacy call={call} />
+        <CaptureRequest call={call} />
         <RecordingBar call={call} />
         <LobbyRequests conversationId={call.conversationId} />
         <RaisedHands call={call} />
@@ -554,6 +559,7 @@ export function GroupCallScreen() {
           <span>{t("groupCall.leave")}</span>
         </button>
       </div>
+      <RecordingConsent call={call} />
     </div>
   );
 }

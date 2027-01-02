@@ -1050,7 +1050,9 @@
       "importConfirmTitle": "Kontrollera de här telefonnumren med servern?",
       "importConfirmBody": "För att se vem som använder {{appName}} skickas telefonnumren i den här adressboken (aldrig namnen) till servern som SHA-256-hashar. Sådana hashar döljer inte mycket: servern skulle kunna hitta varje nummer genom att prova alla. Den jämför dem bara med de konton som har valt att vara sökbara och sparar dem inte. Bara nummer som ser giltiga ut skickas, högst 3000 per dag.",
       "importConfirm": "Skicka och kontrollera",
-      "importUnchecked": "Inte kontrollerade (gränsen nådd): {{count}} nummer."
+      "importUnchecked": "Inte kontrollerade (gränsen nådd): {{count}} nummer.",
+      "enterSends": "Enter skickar meddelandet",
+      "enterSendsHint": "När det är av börjar Enter en ny rad och {{key}} skickar meddelandet."
     },
     "voiceText": {
       "title": "Rösttranskribering",
@@ -1238,7 +1240,9 @@
       "from_everyone": "Alla",
       "from_accepted": "Bara godkända chattar",
       "fromHint_everyone": "En ny person kan ringa dig upp till 3 gånger innan du godkänner chatten.",
-      "fromHint_accepted": "Bara dina kontakter och chattar du har godkänt ringer. Andra får veta att de behöver ditt tillstånd; du ser ett missat samtal."
+      "fromHint_accepted": "Bara dina kontakter och chattar du har godkänt ringer. Andra får veta att de behöver ditt tillstånd; du ser ett missat samtal.",
+      "noCapture": "Be alltid om samtal utan skärmbilder",
+      "noCaptureHint": "Samtal syns inte i skärmbilder och skärminspelningar."
     },
     "bots": {
       "title": "Bottar",
@@ -1492,6 +1496,16 @@
       "callLater": "Ring mig senare",
       "own": "Eget meddelande",
       "send": "Avvisa och skicka"
+    },
+    "noCapture": {
+      "button": "Inga skärmbilder",
+      "blocked": "Skärmbilder är blockerade i det här samtalet",
+      "peerCannot": "Enheten som {{name}} använder kan inte blockera skärmbilder",
+      "devicesCannot": "Enheter som inte kan blockera skärmbilder: {{n}}",
+      "asked": "Arrangören har tillfrågats",
+      "wants": "{{name}} ber om en konferens utan skärmbilder",
+      "declined": "Arrangören avvisade en konferens utan skärmbilder",
+      "allow": "Tillåt"
     }
   },
   "kt": {
@@ -2161,6 +2175,9 @@
     "tile": "Spelar in",
     "banner": "spelas in",
     "peerStarted": "{{name}} började spela in det här samtalet.",
+    "wants": "{{name}} vill spela in den här konferensen",
+    "agree": "Godkänn",
+    "left": "Du lämnade konferensen eftersom du inte godkände inspelningen",
     "noticeStarted": "⏺ Jag började spela in den här konferensen.",
     "noticeStopped": "⏹ Jag slutade spela in den här konferensen.",
     "unsupported": "Den här datorn kan inte spela in samtal.",
@@ -3053,7 +3070,9 @@
     "leftDay_one": "försvinner om {{count}} dag",
     "leftDay_other": "försvinner om {{count}} dagar",
     "agoDay_one": "{{count}} dag sedan",
-    "agoDay_other": "{{count}} dagar sedan"
+    "agoDay_other": "{{count}} dagar sedan",
+    "soundOn": "Slå på ljudet",
+    "soundOff": "Stäng av ljudet"
   },
   "chatLock": {
     "locked": "Låst chatt",

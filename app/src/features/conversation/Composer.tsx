@@ -8,7 +8,8 @@ import { EmojiPicker } from "../../components/EmojiPicker";
 import { UserAvatar } from "../../components/UserAvatar";
 import { Icon } from "../../components/Icon";
 import { AdaptiveMenu, ContextMenu } from "../../components/Menus";
-import { api } from "../../lib/api";
+import { api, IS_TAURI } from "../../lib/api";
+import { pressSends, useEnterSends } from "../../lib/enterKey";
 import { useIsMobile, useLocale } from "../../lib/hooks";
 import {
   collectMentions,
@@ -60,6 +61,7 @@ const NO_IMAGES: PickedFile[] = [];
 export function Composer({ conv }: { conv: Conversation }) {
   const { t } = useTranslation();
   const mobile = useIsMobile();
+  const enterSends = useEnterSends((s) => s.enterSends);
   const comp = useApp((s) => s.composing[conv.id]);
   const typingEnabled = useApp(
     (s) => s.details?.privacy.typing_indicators ?? true,
@@ -686,7 +688,7 @@ export function Composer({ conv }: { conv: Conversation }) {
                       return;
                     }
                   }
-                  if (e.key === "Enter" && !e.shiftKey && !mobile && !e.nativeEvent.isComposing) {
+                  if (!e.nativeEvent.isComposing && pressSends(e, enterSends, mobile && !IS_TAURI)) {
                     e.preventDefault();
                     send();
                   } else if (e.key === "Escape" && emojiOpen) {

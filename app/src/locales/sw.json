@@ -1050,7 +1050,9 @@
       "importConfirmTitle": "Ungependa kukagua nambari hizi za simu na seva?",
       "importConfirmBody": "Ili kupata wanaotumia {{appName}}, nambari za simu katika kitabu hiki cha anwani (kamwe si majina) zinatumwa kwa seva kama hashi za SHA-256. Hashi kama hizo hazifichi mengi: seva ingeweza kupata kila nambari kwa kuzijaribu zote. Inazilinganisha tu na akaunti zilizochagua kupatikana na haizihifadhi. Nambari zinazoonekana halali pekee ndizo zinatumwa, zisizozidi 3000 kwa siku.",
       "importConfirm": "Tuma na ukague",
-      "importUnchecked": "Hazijakaguliwa (kikomo kimefikiwa): nambari {{count}}."
+      "importUnchecked": "Hazijakaguliwa (kikomo kimefikiwa): nambari {{count}}.",
+      "enterSends": "Enter hutuma ujumbe",
+      "enterSendsHint": "Ikizimwa, Enter huanza mstari mpya na {{key}} hutuma ujumbe."
     },
     "voiceText": {
       "title": "Unukuzi wa sauti",
@@ -1238,7 +1240,9 @@
       "from_everyone": "Kila mtu",
       "from_accepted": "Mazungumzo yaliyokubaliwa tu",
       "fromHint_everyone": "Mtu mpya anaweza kukupigia simu hadi mara 3 kabla hujakubali mazungumzo yake.",
-      "fromHint_accepted": "Hulia simu za anwani zako na mazungumzo uliyokubali tu. Wengine huambiwa wanahitaji ruhusa yako; wewe unaona simu ambayo hukujibu."
+      "fromHint_accepted": "Hulia simu za anwani zako na mazungumzo uliyokubali tu. Wengine huambiwa wanahitaji ruhusa yako; wewe unaona simu ambayo hukujibu.",
+      "noCapture": "Omba kila mara simu bila picha za skrini",
+      "noCaptureHint": "Simu hazionekani kwenye picha wala rekodi za skrini."
     },
     "bots": {
       "title": "Boti",
@@ -1492,6 +1496,16 @@
       "callLater": "Nipigie baadaye",
       "own": "Ujumbe wako",
       "send": "Kataa na utume"
+    },
+    "noCapture": {
+      "button": "Bila picha za skrini",
+      "blocked": "Picha za skrini zimezuiwa katika simu hii",
+      "peerCannot": "Kifaa cha {{name}} hakiwezi kuzuia picha za skrini",
+      "devicesCannot": "Vifaa visivyoweza kuzuia picha za skrini: {{n}}",
+      "asked": "Mratibu ameulizwa",
+      "wants": "{{name}} anaomba mkutano bila picha za skrini",
+      "declined": "Mratibu amekataa mkutano bila picha za skrini",
+      "allow": "Ruhusu"
     }
   },
   "kt": {
@@ -2161,6 +2175,9 @@
     "tile": "Inarekodi",
     "banner": "inarekodiwa",
     "peerStarted": "{{name}} ameanza kurekodi simu hii.",
+    "wants": "{{name}} anataka kurekodi mkutano huu",
+    "agree": "Kubali",
+    "left": "Umeondoka kwenye mkutano kwa sababu hukukubali kurekodiwa",
     "noticeStarted": "⏺ Nimeanza kurekodi mkutano huu.",
     "noticeStopped": "⏹ Nimeacha kurekodi mkutano huu.",
     "unsupported": "Kompyuta hii haiwezi kurekodi simu.",
@@ -3051,7 +3068,9 @@
     "leftDay_one": "itapotea baada ya siku {{count}}",
     "leftDay_other": "itapotea baada ya siku {{count}}",
     "agoDay_one": "siku {{count}} iliyopita",
-    "agoDay_other": "siku {{count}} zilizopita"
+    "agoDay_other": "siku {{count}} zilizopita",
+    "soundOn": "Washa sauti",
+    "soundOff": "Zima sauti"
   },
   "chatLock": {
     "locked": "Gumzo limefungwa",

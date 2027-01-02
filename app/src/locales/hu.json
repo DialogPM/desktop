@@ -1050,7 +1050,9 @@
       "importConfirmTitle": "Ellenőrzöd ezeket a telefonszámokat a szerverrel?",
       "importConfirmBody": "Hogy kiderüljön, ki használja ezt: {{appName}}, a címjegyzék telefonszámait (a neveket soha) SHA-256 hash-ként elküldjük a szervernek. Az ilyen hash nem sokat rejt el: a szerver az összes szám kipróbálásával mindegyiket kitalálhatná. A szerver csak a megtalálhatóságot választó fiókokkal veti össze őket, és nem őrzi meg. Csak az érvényesnek tűnő számokat küldjük el, naponta legfeljebb 3000-et.",
       "importConfirm": "Küldés és ellenőrzés",
-      "importUnchecked": "Nem ellenőrzött (elérted a korlátot): {{count}} szám."
+      "importUnchecked": "Nem ellenőrzött (elérted a korlátot): {{count}} szám.",
+      "enterSends": "Az Enter elküldi az üzenetet",
+      "enterSendsHint": "Kikapcsolva az Enter új sort kezd, a(z) {{key}} pedig elküldi az üzenetet."
     },
     "voiceText": {
       "title": "Hang átírása",
@@ -1238,7 +1240,9 @@
       "from_everyone": "Mindenki",
       "from_accepted": "Csak elfogadott csevegések",
       "fromHint_everyone": "Egy új ember legfeljebb 3-szor hívhat, mielőtt elfogadod a csevegését.",
-      "fromHint_accepted": "Csak a névjegyeid és az általad elfogadott csevegések csörögnek. A többiek megtudják, hogy az engedélyedre van szükségük; te nem fogadott hívást látsz."
+      "fromHint_accepted": "Csak a névjegyeid és az általad elfogadott csevegések csörögnek. A többiek megtudják, hogy az engedélyedre van szükségük; te nem fogadott hívást látsz.",
+      "noCapture": "Mindig képernyőkép nélküli hívást kérek",
+      "noCaptureHint": "A hívások nem látszanak képernyőképeken és képernyőfelvételeken."
     },
     "bots": {
       "title": "Botok",
@@ -1492,6 +1496,16 @@
       "callLater": "Hívj később",
       "own": "Saját üzenet",
       "send": "Elutasítás és küldés"
+    },
+    "noCapture": {
+      "button": "Nincs képernyőkép",
+      "blocked": "A képernyőképek le vannak tiltva ebben a hívásban",
+      "peerCannot": "{{name}} eszköze nem tudja letiltani a képernyőképeket",
+      "devicesCannot": "Eszközök, amelyek nem tudják letiltani a képernyőképeket: {{n}}",
+      "asked": "A szervező megkapta a kérést",
+      "wants": "{{name}} képernyőkép nélküli konferenciát kér",
+      "declined": "A szervező elutasította a képernyőkép nélküli konferenciát",
+      "allow": "Engedélyezés"
     }
   },
   "kt": {
@@ -2161,6 +2175,9 @@
     "tile": "Rögzítés",
     "banner": "rögzítés folyamatban",
     "peerStarted": "{{name}} elkezdte rögzíteni ezt a hívást.",
+    "wants": "{{name}} rögzíteni szeretné ezt a konferenciát",
+    "agree": "Elfogadom",
+    "left": "Kiléptél a konferenciából, mert nem fogadtad el a rögzítést",
     "noticeStarted": "⏺ Elkezdtem rögzíteni ezt a konferenciát.",
     "noticeStopped": "⏹ Befejeztem a konferencia rögzítését.",
     "unsupported": "Ez a számítógép nem tud hívásokat rögzíteni.",
@@ -3049,7 +3066,9 @@
     "hours_other": "{{count}} óra",
     "visibleHours_other": "{{count}} óráig látható",
     "leftDay_other": "{{count}} nap múlva eltűnik",
-    "agoDay_other": "{{count}} napja"
+    "agoDay_other": "{{count}} napja",
+    "soundOn": "Hang bekapcsolása",
+    "soundOff": "Hang kikapcsolása"
   },
   "chatLock": {
     "locked": "Zárolt csevegés",

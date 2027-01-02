@@ -36,4 +36,6 @@ useCall.subscribe((s, prev) => {
 });
 useGroupCall.subscribe((s, prev) => {
   if (s.call?.callId !== prev.call?.callId) showCallScreen();
+  // So is whether we agree to be recorded.
+  else if (s.call?.consentTo.length && !prev.call?.consentTo.length) showCallScreen();
 });

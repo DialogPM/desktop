@@ -45,7 +45,7 @@ describe("call statistics", () => {
     d.addReading(reading({ rtt: 0.3, jitter: 0.03, lost: 10, received: 290 }));
     const s = d.summary(95_400, "dropped", { downs: 2, deepest: 2, reducedMs: 12_400 });
     expect(s).toMatchObject({
-      v: 2,
+      v: 3,
       duration_s: 95,
       rtt_p50: 100,
       rtt_p90: 300,
@@ -84,7 +84,7 @@ describe("call statistics", () => {
         { id: "V", type: "inbound-rtp", kind: "video", freezeCount: 1, totalFreezesDuration: 0.5 },
       ]),
     );
-    expect(r).toEqual({
+    expect(r).toMatchObject({
       rtt: 0.08,
       jitter: 0.012,
       lost: 3,
@@ -148,7 +148,7 @@ describe("call statistics", () => {
     d.connected(t0 + 12_000);
     const s = d.summary(30_000, "local", undefined, { model: "Mac", os: "macOS" });
     expect(s).toMatchObject({
-      v: 2,
+      v: 3,
       role: "caller",
       ring_ms: 4000,
       setup_ms: 5200,
@@ -189,6 +189,39 @@ describe("call statistics", () => {
     for (const k of ["setup_ms", "ring_ms", "ice_ms", "reconnects", "path", "relay_proto", "local_cand", "remote_cand", "net", "net_changed", "device", "os"]) {
       expect(k in s, k).toBe(false);
     }
+  });
+
+  it("the steps of the setup, and what the picture and the sound were made with", () => {
+    const at = (n: number, limited: string, width = 640) =>
+      readStats(
+        report([
+          { id: "O", type: "outbound-rtp", kind: "video", encoderImplementation: "OpenH264", framesPerSecond: 14.6, frameWidth: width, frameHeight: 360, qualityLimitationReason: limited },
+          { id: "V", type: "inbound-rtp", kind: "video", decoderImplementation: "libvpx <1>", framesPerSecond: 24, frameWidth: 854, frameHeight: 480 },
+          { id: "A", type: "inbound-rtp", kind: "audio", packetsReceived: 50 * n, totalSamplesReceived: 48_000 * n, concealedSamples: 1000 * n, silentConcealedSamples: 40 * n },
+          { id: "R", type: "remote-inbound-rtp", kind: "audio", fractionLost: 0.02 * n },
+        ]),
+      );
+    const d = new CallDiagnostics();
+    d.started("callee", 1000);
+    d.waitedForServers(3);
+    d.waitedForMedia(420);
+    d.candidate(1600);
+    d.candidate(1900);
+    d.answered(1610);
+    d.iceUp(1850);
+    d.iceUp(9000);
+    d.addReading(at(1, "cpu"));
+    d.addReading(at(2, "bandwidth"));
+    d.addReading(at(3, "cpu"));
+    d.addReading(at(4, "none", 320));
+    const s = d.summary(8000, "local");
+    expect(s).toMatchObject({ ice_fetch_ms: 3, media_ms: 420, first_cand_ms: 600, answer_ms: 610, ice_up_ms: 850 });
+    expect(s).toMatchObject({ limited_cpu: 50, limited_net: 25, encoder: "OpenH264", decoder: "libvpx 1" });
+    // The pictures: the last ones.
+    expect(s).toMatchObject({ sent_fps: 15, sent_w: 320, sent_h: 360, recv_fps: 24, recv_w: 854, recv_h: 480 });
+    expect(s).toMatchObject({ concealed: 2, loss_out_p50: 4, loss_out_p90: 8 });
+    // More fields than this are not sent (crates/chat-core/src/engine/calls.rs).
+    expect(Object.keys(s).length).toBeLessThanOrEqual(60);
   });
 
   it("model and system names keep only plain characters", () => {

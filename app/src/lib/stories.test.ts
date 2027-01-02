@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { authorOf, canLike, darkInk, firstPost, ME, newAuthors, publicDurations, step, storyAgo, storyBackground, storyDuration, storyDurationLabel, storyKind, storyLeft, storyLink, storySections, storyVisibleFor, visibleFeed, withStory } from "./stories";
+import { authorOf, canLike, darkInk, firstPost, ME, newAuthors, publicDurations, step, storyAgo, storyBackground, storyDuration, storyDurationLabel, storyKind, storyLeft, storyLink, storySections, storyVisibleFor, videoProgress, visibleFeed, withStory } from "./stories";
 import type { Story, StoryFeed } from "./types";
 
 const NOW = 1_800_000_000_000;
@@ -120,6 +120,7 @@ describe("texts and colours", () => {
   it("names the kind and the times", () => {
     expect(storyKind({ kind: "photo", link: "https://example.org" }).icon).toBe("link");
     expect(storyKind({ kind: "photo", link: null }).label).toBe("kinds.photo");
+    expect(storyKind({ kind: "video", link: null })).toEqual({ icon: "video", label: "kinds.video" });
     expect(storyAgo(NOW + 5000, NOW).key).toBe("stories.agoNow");
     expect(storyAgo(NOW - 12 * 60_000, NOW)).toEqual({ key: "stories.agoMin", count: 12 });
     expect(storyAgo(NOW - 5 * HOUR, NOW)).toEqual({ key: "stories.agoHour", count: 5 });
@@ -129,5 +130,20 @@ describe("texts and colours", () => {
     expect(storyLeft(NOW + 167 * HOUR, NOW)).toEqual({ key: "stories.leftDay", count: 6 });
     expect(storyAgo(NOW - 25 * HOUR, NOW)).toEqual({ key: "stories.agoDay", count: 1 });
     expect(storyLeft(NOW + 1000, NOW)).toEqual({ key: "stories.leftMin", count: 1 });
+  });
+});
+
+describe("the bar of a video", () => {
+  it("is as long as the video", () => {
+    expect(videoProgress(0, 8)).toBe(0);
+    expect(videoProgress(2, 8)).toBe(0.25);
+    expect(videoProgress(8.02, 8)).toBe(1);
+  });
+
+  it("ends at the limit when the file is longer, or its length is not known", () => {
+    expect(videoProgress(15.5, 600)).toBe(0.5);
+    expect(videoProgress(31, 600)).toBe(1);
+    expect(videoProgress(15.5, Number.NaN)).toBe(0.5);
+    expect(videoProgress(15.5, Number.POSITIVE_INFINITY)).toBe(0.5);
   });
 });

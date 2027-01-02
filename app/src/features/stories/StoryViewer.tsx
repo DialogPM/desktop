@@ -1,6 +1,7 @@
 // The open story: a card on a dark stage, like the call screens. Posts follow each other by
 // themselves, first one author's, then the next one's. The bar stands still while the pointer is
-// on the card, a reply is being written, the photo is not here yet, or something covers it.
+// on the card, a reply is being written, the photo is not here yet, or something covers it. A
+// video lasts as long as it plays, with the pointer on it too.
 
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
 import { useTranslation } from "react-i18next";
@@ -15,7 +16,7 @@ import { api } from "../../lib/api";
 import { useIsMobile } from "../../lib/hooks";
 import { useMediaSrc } from "../../lib/media";
 import { openExternal } from "../../lib/platform";
-import { canLike, darkInk, ME, postsOf, step, storyBackground, storyDuration, storyLink, storyTextSize } from "../../lib/stories";
+import { canLike, darkInk, ME, postsOf, step, storyBackground, storyDuration, storyKind, storyLink, storyTextSize } from "../../lib/stories";
 import type { Story } from "../../lib/types";
 import { attempt, notifyOk } from "../../store/actions";
 import { upsertMessage, useApp } from "../../store/app";
@@ -24,10 +25,14 @@ import { confirmReportSpam } from "../chats/dialogs";
 import { overlayOpen } from "../layout/overlay";
 import { Counts, openStoryViewers } from "./StoryViewers";
 import { PublicMark } from "./StoryRing";
+import { StoryVideoPage } from "./StoryVideoPage";
 import { useStoryFeed, useStoryTimes } from "./useStoryFeed";
 
 /** A press longer than this holds the story instead of turning the page. */
 const HOLD_MS = 300;
+
+/** The sound of the videos is off; kept until the app is closed. */
+let silent = false;
 
 function go(dir: 1 | -1) {
   const { open } = useStories.getState();
@@ -53,6 +58,7 @@ export function StoryViewer({ open }: { open: OpenStory }) {
   const [hover, setHover] = useState(false);
   const [held, setHeld] = useState(false);
   const [replying, setReplying] = useState(false);
+  const [muted, setMuted] = useState(silent);
   /** The photo on screen, by story id. */
   const [drawn, setDrawn] = useState<string | null>(null);
   const bar = useRef<HTMLSpanElement>(null);
@@ -73,6 +79,16 @@ export function StoryViewer({ open }: { open: OpenStory }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once per post, not at each new copy of it
   }, [id]);
 
+  // The next one is fetched while this one is watched, so that nobody waits between them.
+  const here = !!post && (!post.photo || !!post.photo.local_path);
+  useEffect(() => {
+    const at = useStories.getState().open;
+    const next = here && at ? step(shownStories(), at.order, at, 1) : null;
+    const story = next && postsOf(shownStories(), next.author).find((s) => s.id === next.storyId);
+    if (story) void downloadStory(story);
+  }, [id, here]);
+
+  const video = post?.kind === "video";
   const ready = !!post && (post.kind === "text" || drawn === post.id);
   const paused = !ready || hover || held || replying;
   const pausedRef = useRef(paused);
@@ -82,7 +98,8 @@ export function StoryViewer({ open }: { open: OpenStory }) {
   const duration = storyDuration(post?.text ?? "");
 
   useEffect(() => {
-    if (!id) return;
+    // The bar of a video follows its player.
+    if (!id || video) return;
     let frame = 0;
     let last = performance.now();
     let elapsed = 0;
@@ -97,7 +114,16 @@ export function StoryViewer({ open }: { open: OpenStory }) {
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [id, duration]);
+  }, [id, duration, video]);
+
+  const onVideoProgress = useCallback((part: number) => {
+    if (bar.current) bar.current.style.width = `${part * 100}%`;
+  }, []);
+  const onVideoEnd = useCallback(() => go(1), []);
+  const sound = (on: boolean) => {
+    silent = !on;
+    setMuted(!on);
+  };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -158,10 +184,16 @@ export function StoryViewer({ open }: { open: OpenStory }) {
           onPointerLeave={() => setHeld(false)}
         >
           <div className="story-page" onPointerDown={onPointerDown} onPointerUp={onPointerUp} onPointerCancel={() => setHeld(false)}>
-            {post.kind === "photo" ? <StoryPhotoPage post={post} onReady={setDrawn} /> : <StoryTextPage post={post} />}
+            {post.kind === "video" ? (
+              <StoryVideoPage key={post.id} post={post} paused={held || replying} muted={muted} onMuted={setMuted} onProgress={onVideoProgress} onEnd={onVideoEnd} />
+            ) : post.kind === "photo" ? (
+              <StoryPhotoPage post={post} onReady={setDrawn} />
+            ) : (
+              <StoryTextPage post={post} />
+            )}
           </div>
           <div className="story-shade" data-at="top" />
-          {post.kind === "photo" && <div className="story-shade" data-at="bottom" />}
+          {post.kind !== "text" && <div className="story-shade" data-at="bottom" />}
           <div className="story-bars" role="img" aria-label={`${index + 1} / ${posts.length}`}>
             {posts.map((p, i) => (
               <span key={p.id}>
@@ -181,6 +213,11 @@ export function StoryViewer({ open }: { open: OpenStory }) {
                 {ago(post)} · {left(post)}
               </div>
             </div>
+            {video && (
+              <button type="button" className="story-tool" onClick={() => sound(muted)} title={t(muted ? "stories.soundOn" : "stories.soundOff")} aria-label={t(muted ? "stories.soundOn" : "stories.soundOff")}>
+                <Icon name={muted ? "speakeroff" : "speaker"} size={20} />
+              </button>
+            )}
             <AdaptiveMenu
               target={
                 <button type="button" className="story-tool" aria-label={t("common.more")}>
@@ -204,7 +241,7 @@ export function StoryViewer({ open }: { open: OpenStory }) {
                 </span>
               </button>
             )}
-            {post.kind === "photo" && post.text && <p className="story-caption" dir="auto">{post.text}</p>}
+            {post.kind !== "text" && post.text && <p className="story-caption" dir="auto">{post.text}</p>}
           </div>
         </div>
         {!mobile && <Round icon="chevron" size={48} label={t("common.next")} className="story-next" onClick={() => go(1)} />}
@@ -230,7 +267,7 @@ function confirmDelete(post: Story, t: TFunction) {
     title: t("stories.deleteTitle"),
     children: (
       <Text size="sm" c="dimmed" lineClamp={2}>
-        {post.text || t("kinds.photo")}
+        {post.text || t(storyKind({ kind: post.kind, link: null }).label)}
       </Text>
     ),
     labels: { confirm: t("message.delete"), cancel: t("common.cancel") },

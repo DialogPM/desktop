@@ -1,0 +1,32 @@
+/* "X wants to record this conference" over a group call's screen (ConferenceConsent.tsx). */
+.gcall-consent {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.gcall-consent-card {
+  max-width: min(420px, 100%);
+  padding: 20px;
+  border-radius: 18px;
+  background: rgb(20, 24, 30);
+  color: #fff;
+  font-size: 16px;
+  text-align: center;
+}
+
+.gcall-consent-card p {
+  margin: 0 0 18px;
+  overflow-wrap: anywhere;
+}
+
+.gcall-consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}

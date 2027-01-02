@@ -1036,7 +1036,9 @@
       "importConfirmTitle": "要通过服务器核对这些电话号码吗？",
       "importConfirmBody": "为了找出谁在使用 {{appName}}，此通讯录中的电话号码（从不包括姓名）会以 SHA-256 哈希的形式发送到服务器。这类哈希几乎无法保密：服务器可以逐一尝试所有号码而得出每个号码。服务器只将其与选择可被找到的账户比对，且不会保存。只发送看起来有效的号码，每天最多 3000 个。",
       "importConfirm": "发送并核对",
-      "importUnchecked": "未核对（已达上限）：{{count}} 个号码。"
+      "importUnchecked": "未核对（已达上限）：{{count}} 个号码。",
+      "enterSends": "按 Enter 发送消息",
+      "enterSendsHint": "关闭后，Enter 换行，{{key}} 发送消息。"
     },
     "voiceText": {
       "title": "语音转文字",
@@ -1223,7 +1225,9 @@
       "from_everyone": "所有人",
       "from_accepted": "仅已接受的聊天",
       "fromHint_everyone": "新的人在你接受其聊天之前，最多可以给你打 3 次电话。",
-      "fromHint_accepted": "只有你的联系人和你已接受的聊天会响铃。其他人会被告知需要你的许可；你会看到一个未接来电。"
+      "fromHint_accepted": "只有你的联系人和你已接受的聊天会响铃。其他人会被告知需要你的许可；你会看到一个未接来电。",
+      "noCapture": "始终请求禁止截屏的通话",
+      "noCaptureHint": "通话不会出现在截屏和录屏中。"
     },
     "bots": {
       "title": "机器人",
@@ -1477,6 +1481,16 @@
       "callLater": "请晚点打给我",
       "own": "自定义消息",
       "send": "拒接并发送"
+    },
+    "noCapture": {
+      "button": "禁止截屏",
+      "blocked": "此通话已禁止截屏",
+      "peerCannot": "{{name}} 的设备无法禁止截屏",
+      "devicesCannot": "无法禁止截屏的设备：{{n}}",
+      "asked": "已询问组织者",
+      "wants": "{{name}} 请求召开禁止截屏的会议",
+      "declined": "组织者拒绝了禁止截屏的会议",
+      "allow": "允许"
     }
   },
   "kt": {
@@ -2141,6 +2155,9 @@
     "tile": "录制中",
     "banner": "正在录制",
     "peerStarted": "{{name}} 开始录制此通话。",
+    "wants": "{{name}} 想要录制此会议",
+    "agree": "同意",
+    "left": "由于你未同意录制，已离开会议",
     "noticeStarted": "⏺ 我开始录制此会议。",
     "noticeStopped": "⏹ 我停止了录制此会议。",
     "unsupported": "这台电脑无法录制通话。",
@@ -3020,7 +3037,9 @@
     "hours_other": "{{count}} 小时",
     "visibleHours_other": "{{count}} 小时内可见",
     "leftDay_other": "{{count}} 天后消失",
-    "agoDay_other": "{{count}} 天前"
+    "agoDay_other": "{{count}} 天前",
+    "soundOn": "打开声音",
+    "soundOff": "关闭声音"
   },
   "chatLock": {
     "locked": "已锁定的聊天",

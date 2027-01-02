@@ -1050,7 +1050,9 @@
       "importConfirmTitle": "Sjekke disse telefonnumrene mot serveren?",
       "importConfirmBody": "For å finne ut hvem som bruker {{appName}}, sendes telefonnumrene i denne adresseboken (aldri navnene) til serveren som SHA-256-hasher. Slike hasher skjuler ikke mye: serveren kunne funnet hvert nummer ved å prøve alle. Den sammenligner dem bare med kontoene som har valgt å være søkbare, og lagrer dem ikke. Bare numre som ser gyldige ut, sendes, maksimalt 3000 per dag.",
       "importConfirm": "Send og sjekk",
-      "importUnchecked": "Ikke sjekket (grensen er nådd): {{count}} numre."
+      "importUnchecked": "Ikke sjekket (grensen er nådd): {{count}} numre.",
+      "enterSends": "Enter sender meldingen",
+      "enterSendsHint": "Når dette er av, starter Enter en ny linje, og {{key}} sender meldingen."
     },
     "voiceText": {
       "title": "Transkribering av tale",
@@ -1238,7 +1240,9 @@
       "from_everyone": "Alle",
       "from_accepted": "Bare godtatte samtaler",
       "fromHint_everyone": "En ny person kan ringe deg opptil 3 ganger før du godtar samtalen.",
-      "fromHint_accepted": "Bare kontaktene dine og samtaler du har godtatt, ringer. Andre får beskjed om at de trenger tillatelsen din; du ser et tapt anrop."
+      "fromHint_accepted": "Bare kontaktene dine og samtaler du har godtatt, ringer. Andre får beskjed om at de trenger tillatelsen din; du ser et tapt anrop.",
+      "noCapture": "Be alltid om samtaler uten skjermbilder",
+      "noCaptureHint": "Samtaler vises ikke i skjermbilder og skjermopptak."
     },
     "bots": {
       "title": "Boter",
@@ -1492,6 +1496,16 @@
       "callLater": "Ring meg senere",
       "own": "Din egen melding",
       "send": "Avvis og send"
+    },
+    "noCapture": {
+      "button": "Ingen skjermbilder",
+      "blocked": "Skjermbilder er blokkert i denne samtalen",
+      "peerCannot": "Enheten til {{name}} kan ikke blokkere skjermbilder",
+      "devicesCannot": "Enheter som ikke kan blokkere skjermbilder: {{n}}",
+      "asked": "Arrangøren er spurt",
+      "wants": "{{name}} ber om en konferanse uten skjermbilder",
+      "declined": "Arrangøren avviste en konferanse uten skjermbilder",
+      "allow": "Tillat"
     }
   },
   "kt": {
@@ -2161,6 +2175,9 @@
     "tile": "Opptak",
     "banner": "tas opp",
     "peerStarted": "{{name}} begynte å ta opp dette anropet.",
+    "wants": "{{name}} vil ta opp denne konferansen",
+    "agree": "Godta",
+    "left": "Du forlot konferansen fordi du ikke godtok opptaket",
     "noticeStarted": "⏺ Jeg har begynt å ta opp denne konferansen.",
     "noticeStopped": "⏹ Jeg har sluttet å ta opp denne konferansen.",
     "unsupported": "Denne datamaskinen kan ikke ta opp anrop.",
@@ -3053,7 +3070,9 @@
     "leftDay_one": "forsvinner om {{count}} dag",
     "leftDay_other": "forsvinner om {{count}} dager",
     "agoDay_one": "for {{count}} dag siden",
-    "agoDay_other": "for {{count}} dager siden"
+    "agoDay_other": "for {{count}} dager siden",
+    "soundOn": "Slå på lyden",
+    "soundOff": "Slå av lyden"
   },
   "chatLock": {
     "locked": "Låst chat",

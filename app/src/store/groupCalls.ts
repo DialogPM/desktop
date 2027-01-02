@@ -43,6 +43,15 @@
 // The screen tells the media server which videos it shows and how large
 // (`setGroupVisibleTiles`): only those are sent, each in the layer the tile needs. An app that
 // cannot encrypt frames does not join a large call.
+//
+// Calls without captures (lib/callPrivacy.ts, `protectGroupCall`): anyone in the call asks, and
+// every device that can keeps the call out of screenshots and recordings until it ends. Who can,
+// and that it was asked, comes with the core's participant list, so also to who joins later. Our
+// own recording of a conference stops, and none starts. In a conference the organiser decides:
+// everyone else's request goes to them (`captureRequests`, `answerCaptureRequest`).
+// Who records a conference has only the people who agreed: while we have not (`consentTo`), our
+// microphone, camera and screen send nothing, and the core leaves the call after a while. A one-to-one call without captures that
+// continues here brings that along.
 
 import { BRAND_NAME } from "../brand";
 import { notifications } from "@mantine/notifications";
@@ -50,9 +59,11 @@ import { create } from "zustand";
 import i18n from "../i18n";
 import { api, parseError } from "../lib/api";
 import { getAppearance } from "../lib/appearance";
-import type { GroupCallInfo, GroupCallKeyEvent, GroupCallPairKind, GroupCallParticipant, GroupCallSignalEvent } from "../lib/backend";
+import type { GroupCallInfo, GroupCallKeyEvent, GroupCallPairKind, GroupCallParticipant, GroupCallPrivacyRequest, GroupCallSignalEvent } from "../lib/backend";
 import { FrameCrypto, frameEncryptionSupported } from "../lib/frameCrypto";
 import { SfuLink } from "../lib/sfuLink";
+import { alwaysAsk, groupPrivacyOf, isProtected, NO_GROUP_PRIVACY, saysNoCapture, type GroupPrivacy } from "../lib/callPrivacy";
+import { holdScreenProtection } from "../lib/screenProtection";
 import { CALL_CAPS, peerSupportsCamera } from "../lib/callCamera";
 import { cleanCandidate, cleanReaction, isSingleEmoji, MAX_REMOTE_ICE, validSdp } from "../lib/callChecks";
 import { burstOk, clearReactions, LOWER_HAND_AFTER_MS, nextSpeaker, showReaction, SpeakingTracker } from "../lib/callReactions";
@@ -149,6 +160,14 @@ export interface GroupCallUi {
   recorders: { key: string; accountId: string; name: string; me: boolean }[];
   /** The conference's rule (null: an ordinary group call, nobody records). */
   recordingRule: RecordingRule | null;
+  /** Whether the call is kept out of captures, and who cannot. */
+  privacy: GroupPrivacy;
+  /** People who ask us, the conference's organiser, to keep it out of captures. */
+  captureRequests: { accountId: string; name: string }[];
+  /** Names of those who record and wait for us to agree. */
+  consentTo: string[];
+  /** Peers our recording has (they agreed). */
+  recorded: string[];
   /** The rule lets us record. */
   canRecord: boolean;
   /** Our own recording in progress. */
@@ -247,6 +266,10 @@ interface Session {
   quality: number;
   stopSound: (() => void) | null;
   ended: boolean;
+  /** Ends the window's protection of a call without captures. */
+  unprotect: (() => void) | null;
+  /** The core was asked, as we entered, for a call without captures. */
+  asked: boolean;
   fx: CallVoiceFx;
   /** Our recording of this call, while it runs. */
   rec: { mix: CallMix; writer: PartWriter; conversationId: string } | null;
@@ -697,6 +720,8 @@ function cleanup() {
   });
   s.screen = null;
   session = null;
+  s.unprotect?.();
+  s.unprotect = null;
   clearReactions();
   useGroupCall.setState({ call: null });
 }
@@ -717,6 +742,8 @@ function newSession(conversationId: string, callId: string): Session {
     quality: 0,
     stopSound: null,
     ended: false,
+    unprotect: null,
+    asked: false,
     rec: null,
     reactionTimes: [],
     speakers: new SpeakingTracker(),
@@ -755,6 +782,10 @@ function uiFor(info: GroupCallInfo, phase: GroupCallUi["phase"]): GroupCallUi {
     joinedAt: null,
     maxParticipants: info.max_participants,
     recorders: recordersOf(info),
+    privacy: privacyOf(NO_GROUP_PRIVACY, info),
+    captureRequests: [],
+    consentTo: [],
+    recorded: [],
     recordingRule: info.recording_rule ?? null,
     canRecord: info.can_record ?? false,
     recording: null,
@@ -787,6 +818,124 @@ export function recordersOf(info: GroupCallInfo): GroupCallUi["recorders"] {
     .map((p) => ({ key: keyOf(p.account_id, p.device_id), accountId: p.account_id, me: p.me, name: peerName(p.account_id, info.conversation_id).name }));
 }
 
+const privacyOf = (now: GroupPrivacy, info: GroupCallInfo) => groupPrivacyOf(now, info, (id) => peerName(id, info.conversation_id).name);
+
+/** Where the call stands with captures. Once it is kept out of them, the window stays protected
+ *  until the call ends, whatever "Block screenshots" says, and our recording stops. */
+function setPrivacy(privacy: GroupPrivacy) {
+  const s = session;
+  if (!s || !useGroupCall.getState().call) return;
+  setCall({ privacy });
+  if (!privacy.protected) {
+    // "Always ask" in a conference: held while we entered, but it is the organiser's to say.
+    s.unprotect?.();
+    s.unprotect = null;
+    return;
+  }
+  s.unprotect ??= holdScreenProtection();
+  if (s.rec) void stopGroupRecording();
+}
+
+function applyPrivacy(info: GroupCallInfo) {
+  const call = useGroupCall.getState().call;
+  if (call) setPrivacy(privacyOf(call.privacy, info));
+}
+
+/** Entering a call: "always ask", or what the one-to-one call that continues here was. */
+function bringPrivacy(moving?: boolean) {
+  const call = useGroupCall.getState().call;
+  if (!call) return;
+  const from = moving ? useCall.getState().call?.privacy : undefined;
+  const askedByMe = call.privacy.askedByMe || alwaysAsk() || (from?.asked_by_me ?? false);
+  setPrivacy({ ...call.privacy, askedByMe, protected: call.privacy.protected || askedByMe || (!!from && isProtected(from)) });
+}
+
+/** What the core is told as we enter: what is asked by then. */
+function privacyRequest(): GroupCallPrivacyRequest {
+  const p = useGroupCall.getState().call?.privacy;
+  const ask = p?.askedByMe ?? false;
+  if (session) session.asked = ask;
+  return { can: saysNoCapture(p?.protected ?? false), ask, carry: p?.protected ?? false, consent: true };
+}
+
+/** Asks that the call is kept out of captures by everyone in it (a conference: asks its
+ *  organiser, unless that is us). */
+export function protectGroupCall() {
+  const s = session;
+  const call = useGroupCall.getState().call;
+  if (!s || !call || s.ended || call.phase === "incoming" || call.privacy.askedByMe) return;
+  if (call.phase === "active" && !call.privacy.decides) {
+    if (call.privacy.asking) return;
+    setPrivacy({ ...call.privacy, asking: true });
+    callAction(s, "protect", { on: true }).catch((e: unknown) => {
+      console.warn("group call: ask the organiser", e);
+      const now = useGroupCall.getState().call?.privacy;
+      if (session !== s || !now) return;
+      setPrivacy({ ...now, asking: false });
+      // They said no a moment ago.
+      notifications.show({ message: i18n.t(parseError(e).code === "rate_limited" ? "call.noCapture.declined" : "errors.title") });
+    });
+    return;
+  }
+  setPrivacy({ ...call.privacy, protected: true, askedByMe: true });
+  // While we are still entering, `enter` tells the core.
+  if (call.phase === "active") sendProtect(s);
+}
+
+function sendProtect(s: Session) {
+  callAction(s, "protect", { on: true }).catch((e: unknown) => console.warn("group call: protect", e));
+}
+
+/** The organiser's answer to a participant who asks for a conference without captures. */
+export function answerCaptureRequest(accountId: string, allow: boolean) {
+  const s = session;
+  if (!s || s.ended) return;
+  if (allow) return protectGroupCall();
+  callAction(s, "protect", { decline: true }, accountId).catch((e: unknown) => {
+    console.warn("group call: decline", e);
+    notifications.show({ color: "red", message: i18n.t("errors.title") });
+  });
+}
+
+/** We agree to be recorded: the core tells whoever records, and our microphone is back. */
+export function agreeToRecording() {
+  const s = session;
+  if (!s || s.ended) return;
+  callAction(s, "consent", { agree: true }).catch((e: unknown) => {
+    console.warn("group call: agree", e);
+    notifications.show({ color: "red", message: i18n.t("errors.title") });
+  });
+}
+
+/** Our microphone, camera and screen send what the buttons say, and nothing while someone
+ *  records and we have not agreed. */
+function syncTracks(s: Session) {
+  const call = useGroupCall.getState().call;
+  if (!call || session !== s) return;
+  const held = call.consentTo.length > 0;
+  s.stream?.getAudioTracks().forEach((t) => (t.enabled = !held && !call.muted));
+  s.stream?.getVideoTracks().forEach((t) => (t.enabled = !held && call.cameraOn));
+  s.screen?.getTracks().forEach((t) => (t.enabled = !held));
+}
+
+/** Recordings that wait for us, requests that wait for us, and who agreed to ours. */
+function applyConsent(info: GroupCallInfo) {
+  const s = session;
+  const call = useGroupCall.getState().call;
+  if (!s || !call) return;
+  const nameOf = (id: string) => peerName(id, info.conversation_id).name || i18n.t("common.someone");
+  const consentTo = (info.consent_to ?? []).map(nameOf);
+  setCall({
+    consentTo,
+    captureRequests: (info.capture_requests ?? []).map((accountId) => ({ accountId, name: nameOf(accountId) })),
+    recorded: info.participants.filter((p) => p.recorded).map((p) => keyOf(p.account_id, p.device_id)),
+  });
+  syncTracks(s);
+  if (consentTo.length > 0 && call.consentTo.length === 0 && !document.hasFocus()) {
+    void showNotification(getAppearance().notifPreview ? call.title : BRAND_NAME, i18n.t("recording.wants", { name: consentTo[0] }));
+  }
+}
+
 /** Keeps "who records" current and says once when someone else starts. */
 function applyRecorders(info: GroupCallInfo) {
   const call = useGroupCall.getState().call;
@@ -800,7 +949,8 @@ function applyRecorders(info: GroupCallInfo) {
   setCall({ recorders: next, canRecord, recordingRule });
   if (call.phase !== "active") return;
   for (const r of next) {
-    if (!r.me && !before.has(r.key)) {
+    // Who waits for us to agree is asked about on the call screen.
+    if (!r.me && !before.has(r.key) && !info.consent_to?.includes(r.accountId)) {
       notifications.show({ color: "red", autoClose: 8000, message: i18n.t("recording.peerStarted", { name: r.name }) });
     }
   }
@@ -955,6 +1105,11 @@ async function enter(s: Session, conversationId: string, video: boolean, join: (
     recordingRule: info.recording_rule ?? null,
     canRecord: info.can_record ?? false,
   });
+  // Asked while the core was letting us in.
+  if (useGroupCall.getState().call?.privacy.askedByMe && !s.asked) sendProtect(s);
+  applyPrivacy(info);
+  // Before anyone hears us.
+  applyConsent(info);
   useGroupCall.setState((st) => ({ ongoing: { ...st.ongoing, [conversationId]: info } }));
   s.heartbeat = window.setInterval(() => {
     void api.groupCallHeartbeat({ conversation_id: conversationId }).catch(() => undefined);
@@ -1291,7 +1446,8 @@ export async function startGroupCall(conversationId: string, opts: { video?: boo
       "joining",
     ),
   });
-  await enter(s, conversationId, video, () => api.groupCallStart({ conversation_id: conversationId, video, sfu }), opts.muted);
+  bringPrivacy(opts.moving);
+  await enter(s, conversationId, video, () => api.groupCallStart({ conversation_id: conversationId, video, sfu, privacy: privacyRequest() }), opts.muted);
 }
 
 /** Joins the call in progress in a group conversation (from the banner or the ring screen). */
@@ -1320,11 +1476,12 @@ export async function joinGroupCall(conversationId: string, opts: { video?: bool
   else session = newSession(conversationId, info.call_id);
   const s = session!;
   useGroupCall.setState({ call: { ...uiFor(info, "joining"), video: info.video } });
+  bringPrivacy(opts.moving);
   await enter(
     s,
     conversationId,
     video,
-    () => api.groupCallJoin({ conversation_id: conversationId, call_id: info.call_id, video, sfu_capable: frameEncryptionSupported() }),
+    () => api.groupCallJoin({ conversation_id: conversationId, call_id: info.call_id, video, sfu_capable: frameEncryptionSupported(), privacy: privacyRequest() }),
     opts.muted,
   );
 }
@@ -1354,8 +1511,8 @@ export function toggleGroupMute() {
   const call = useGroupCall.getState().call;
   if (!call || !session?.stream) return;
   const muted = !call.muted;
-  session.stream.getAudioTracks().forEach((t) => (t.enabled = !muted));
   setCall({ muted, speaking: false });
+  syncTracks(session);
 }
 
 /** Switches our voice effect for everyone in the call. */
@@ -1402,6 +1559,7 @@ async function startGroupCamera() {
   // back to it.
   s.stream.addTrack(track);
   setCall({ cameraStarting: false, cameraOn: true, localStream: s.stream });
+  syncTracks(s);
   if (s.sfu) {
     if (!s.screen) await s.sfu.link?.video.replaceTrack(track).catch((e: unknown) => console.warn("sfu: camera", e));
     announceAll(s, { camera: true });
@@ -1426,8 +1584,8 @@ export function toggleGroupCamera() {
   }
   if (!call || !track || !session) return;
   const cameraOn = !call.cameraOn;
-  track.enabled = cameraOn;
   setCall({ cameraOn });
+  syncTracks(session);
   announceAll(session, { camera: cameraOn });
 }
 
@@ -1444,7 +1602,7 @@ export async function switchGroupMicrophone(deviceId: string | null, remember = 
   }
   // Saved once it works (a device that cannot be opened is not kept as the choice).
   if (remember && !swapped.fellBack) useDevicePrefs.getState().setPref("mic", deviceId);
-  swapped.next.enabled = !useGroupCall.getState().call?.muted;
+  syncTracks(s);
   try {
     // Every pair's audio sender gets the new microphone (or its processed track).
     await s.fx.micChanged();
@@ -1469,6 +1627,7 @@ export async function switchGroupCamera(deviceId: string | null, remember = true
   }
   // Saved once it works (a device that cannot be opened is not kept as the choice).
   if (remember && !swapped.fellBack) useDevicePrefs.getState().setPref("camera", deviceId);
+  syncTracks(s);
   if (!s.screen && swapped.prev && s.sfu?.link?.video.track === swapped.prev) {
     await s.sfu.link.video.replaceTrack(swapped.next).catch((e: unknown) => console.warn("sfu: new camera", e));
   }
@@ -1608,6 +1767,7 @@ export async function startGroupScreenShare(sound = false) {
     if (!extra || extra.readyState === "ended") notifications.show({ message: i18n.t("call.noScreenSound") });
   }
   setCall({ screenOn: true });
+  syncTracks(s);
   if (s.sfu) {
     await s.sfu.link?.video.replaceTrack(track).catch((e: unknown) => console.warn("sfu: screen", e));
     announceAll(s, { screen: true });
@@ -1649,7 +1809,7 @@ export async function stopGroupScreenShare() {
 
 // --- recording (conferences) ------------------------------------------------------------------
 
-/** Everyone in the call as the recording sees them. */
+/** Us and everyone in the call who agreed, as the recording sees them. */
 function recordingSources(s: Session): RecordingSource[] {
   const call = useGroupCall.getState().call;
   if (!call || !s.stream) return [];
@@ -1666,6 +1826,7 @@ function recordingSources(s: Session): RecordingSource[] {
     },
   ];
   for (const p of Object.values(call.peers)) {
+    if (!call.recorded.includes(p.key)) continue;
     const tag = s.sfu ? [...s.sfu.byTag.entries()].find(([, k]) => k === p.key)?.[0] : undefined;
     const voice = (tag !== undefined ? s.sfu?.audios.get(tag) : s.pairs.get(p.key)?.audio)?.srcObject;
     const hasVideo = !!p.stream && p.stream.getVideoTracks().length > 0 && (p.cameraOn || p.screenOn);
@@ -1763,6 +1924,8 @@ export async function startGroupRecording(mode: RecordingMode) {
     }
     s.rec = { mix: made, writer, conversationId };
     setCall({ recording: { mode, startedAt: Date.now() }, recordingBusy: false });
+    // Someone asked for a call without captures while it was starting.
+    if (useGroupCall.getState().call?.privacy.protected) void stopGroupRecording();
   } catch (e) {
     console.warn("recording could not start", e);
     mix?.close();
@@ -1812,6 +1975,7 @@ export function handleGroupCall(info: GroupCallInfo) {
     if (call.phase === "incoming") {
       // Answered or declined on another device, the ring timed out, or everyone left.
       if (info.ended || !info.ringing || info.call_id !== call.callId) cleanup();
+      else applyPrivacy(info);
       return;
     }
     if (call.phase === "active" && session && info.call_id !== session.callId && !info.ended) {
@@ -1822,9 +1986,11 @@ export function handleGroupCall(info: GroupCallInfo) {
       return;
     }
     if (call.phase === "active") {
+      if (info.call_id === session?.callId) applyConsent(info);
       syncParticipants(info);
       applyHands(info);
     }
+    if (info.call_id === useGroupCall.getState().call?.callId) applyPrivacy(info);
     applyRecorders(info);
     return;
   }
@@ -1833,6 +1999,7 @@ export function handleGroupCall(info: GroupCallInfo) {
   session = newSession(info.conversation_id, info.call_id);
   const s = session;
   useGroupCall.setState({ call: uiFor(info, "incoming") });
+  applyPrivacy(info);
   s.stopSound = startRingtone();
   if (!document.hasFocus()) {
     const title = getApp().conversations[info.conversation_id]?.title ?? "";
@@ -1936,6 +2103,25 @@ export async function handleGroupCallSignal(ev: GroupCallSignalEvent) {
       if (emoji && call.peers[key]) showReaction(key, emoji);
       return;
     }
+    case "protect": {
+      if (ev.data?.declined === true) {
+        notifications.show({ message: i18n.t("call.noCapture.declined") });
+        return;
+      }
+      const captured = ev.data?.captured;
+      if ((captured !== "screenshot" && captured !== "recording") || ev.account_id === s.me.accountId) return;
+      notifications.show({ message: i18n.t(`system.${captured}`, { actor: peerName(ev.account_id, s.conversationId).name || i18n.t("common.someone") }) });
+      return;
+    }
+    case "consent": {
+      // We did not agree to a recording in time: the core has left the call.
+      if (ev.data?.left !== true || ev.account_id !== s.me.accountId) return;
+      notifications.show({ autoClose: 10_000, message: i18n.t("recording.left") });
+      const conversationId = s.conversationId;
+      cleanup();
+      callMoveLeft(conversationId);
+      return;
+    }
     case "mute": {
       // Asked to mute: we do (nothing can unmute us) and say who asked.
       const peer = call.peers[key];
@@ -1967,7 +2153,7 @@ export async function handleGroupCallSignal(ev: GroupCallSignalEvent) {
 // --- hands, reactions, moderation, layout -----------------------------------------------------
 
 /** A signal of ours to the whole call (not to one pair). */
-function callAction(s: Session, kind: "hand" | "react" | "remove", data: unknown, accountId?: string) {
+function callAction(s: Session, kind: "hand" | "react" | "remove" | "protect" | "consent", data: unknown, accountId?: string) {
   return api.groupCallSignal({
     conversation_id: s.conversationId,
     call_id: s.callId,

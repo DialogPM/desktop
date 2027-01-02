@@ -8,9 +8,11 @@ import { create } from "zustand";
 import i18n from "../i18n";
 import { api } from "./api";
 import { callsFromOf } from "./newPeople";
-import type { CallSettings, RelayPolicy } from "./types";
+import type { CallRules, CallSettings, RelayPolicy } from "./types";
 
-export const DEFAULT_CALL_SETTINGS: CallSettings = { allow_calls: true, relay_only: false, low_data: "mobile", calls_from: "everyone", relay_strangers: false, relay_policy: "user" };
+export const DEFAULT_CALL_RULES: CallRules = { prepare_ringing: true, early_candidates: true, no_capture: true };
+
+export const DEFAULT_CALL_SETTINGS: CallSettings = { allow_calls: true, relay_only: false, low_data: "mobile", calls_from: "everyone", relay_strangers: false, relay_policy: "user", rules: DEFAULT_CALL_RULES };
 
 export const useCallSettings = create<CallSettings>(() => ({ ...DEFAULT_CALL_SETTINGS }));
 
@@ -25,8 +27,17 @@ export function applyCallSettings(s: CallSettings) {
     calls_from: callsFromOf(s),
     relay_strangers: s.relay_strangers === true,
     relay_policy: relayPolicyOf(s),
+    rules: callRulesOf(s),
   });
 }
+
+/** The server's rules for calls: on unless it says off (an older core or server does not say). */
+export function callRulesOf(s: Pick<CallSettings, "rules">): CallRules {
+  const r = s.rules;
+  return { prepare_ringing: r?.prepare_ringing !== false, early_candidates: r?.early_candidates !== false, no_capture: r?.no_capture !== false };
+}
+
+export const callRules = (): CallRules => callRulesOf(useCallSettings.getState());
 
 /** The server's relay policy; missing (an older core) or unknown = the user decides. */
 export function relayPolicyOf(s: Pick<CallSettings, "relay_policy">): RelayPolicy {

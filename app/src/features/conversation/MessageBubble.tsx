@@ -29,6 +29,7 @@ import { openExternal } from "../../lib/platform";
 import type { Mention, Message, QuotedMessage, QuotedStory, Reaction } from "../../lib/types";
 import { attempt, react, toggleSelect } from "../../store/actions";
 import { upsertMessage, useApp } from "../../store/app";
+import { authorOf, postsOf } from "../../lib/stories";
 import { openQuotedStory, useStories } from "../../store/stories";
 import { SpoilerCover } from "./SpoilerCover";
 import { BackfillNote, ExpiredMedia, FileCard, ImageGrid, VideoAttachment } from "./Attachments";
@@ -266,13 +267,15 @@ export function QuoteBlock({ q, mine, onClick }: { q: QuotedMessage; mine?: bool
 function StoryQuote({ story, disabled }: { story: QuotedStory; disabled: boolean }) {
   const { t } = useTranslation();
   const supported = useStories((s) => s.feed.supported);
+  // Its picture, while it is here: the message itself carries none.
+  const picture = useStories((s) => postsOf(s.feed, authorOf(s.feed, story.story_id) ?? "").find((p) => p.id === story.story_id)?.photo?.thumbnail ?? null);
   const open = async () => {
     if (!(await openQuotedStory(story.story_id))) notifications.show({ color: "gray", message: t("stories.gone") });
   };
   return (
     <div data-story-quote style={story.available ? undefined : { opacity: 0.6 }}>
       <QuoteBlock
-        q={{ id: story.story_id, sender_name: t("stories.one"), kind: story.kind === "photo" ? "image" : "text", text: story.available ? story.text : t("stories.gone"), thumbnail: null }}
+        q={{ id: story.story_id, sender_name: t("stories.one"), kind: story.kind === "photo" ? "image" : story.kind, text: story.available ? story.text : t("stories.gone"), thumbnail: story.available ? picture : null }}
         mine={false}
         onClick={story.available && supported && !disabled ? () => void open() : undefined}
       />

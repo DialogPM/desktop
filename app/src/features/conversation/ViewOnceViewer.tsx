@@ -23,8 +23,7 @@ import { useTranslation } from "react-i18next";
 import { Icon } from "../../components/Icon";
 import { formatDuration } from "../../lib/format";
 import type { Attachment } from "../../lib/types";
-import { setWindowContentProtected } from "../../lib/platform";
-import { useScreenProtection } from "../../lib/screenProtection";
+import { holdScreenProtection } from "../../lib/screenProtection";
 import { useViewOnce } from "./viewOnceStore";
 import { Waveform } from "./VoicePlayer";
 
@@ -43,12 +42,7 @@ function ViewOnceViewerInner() {
   const left = useCountdown(visibleFor, close);
 
   // Screen protection for the viewer's lifetime, then back to the user's setting.
-  useEffect(() => {
-    void setWindowContentProtected(true);
-    return () => {
-      void setWindowContentProtected(useScreenProtection.getState().enabled);
-    };
-  }, []);
+  useEffect(() => holdScreenProtection(), []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

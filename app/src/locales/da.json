@@ -1050,7 +1050,9 @@
       "importConfirmTitle": "Vil du tjekke disse telefonnumre med serveren?",
       "importConfirmBody": "For at finde ud af, hvem der bruger {{appName}}, sendes telefonnumrene i denne adressebog (aldrig navnene) til serveren som SHA-256-hashes. Sådanne hashes skjuler ikke meget: Serveren kunne finde hvert nummer ved at prøve dem alle. Den sammenligner dem kun med de konti, der har valgt at kunne findes, og gemmer dem ikke. Kun numre, der ser gyldige ud, sendes, højst 3000 om dagen.",
       "importConfirm": "Send og tjek",
-      "importUnchecked": "Ikke tjekket (grænsen er nået): {{count}} numre."
+      "importUnchecked": "Ikke tjekket (grænsen er nået): {{count}} numre.",
+      "enterSends": "Enter sender beskeden",
+      "enterSendsHint": "Når det er slået fra, starter Enter en ny linje, og {{key}} sender beskeden."
     },
     "voiceText": {
       "title": "Transskription af tale",
@@ -1238,7 +1240,9 @@
       "from_everyone": "Alle",
       "from_accepted": "Kun godkendte chats",
       "fromHint_everyone": "En ny person kan ringe til dig op til 3 gange, før du godkender chatten.",
-      "fromHint_accepted": "Kun dine kontakter og chats, du har godkendt, ringer. Andre får besked om, at de skal have din tilladelse; du ser et ubesvaret opkald."
+      "fromHint_accepted": "Kun dine kontakter og chats, du har godkendt, ringer. Andre får besked om, at de skal have din tilladelse; du ser et ubesvaret opkald.",
+      "noCapture": "Bed altid om opkald uden skærmbilleder",
+      "noCaptureHint": "Opkald vises ikke i skærmbilleder og skærmoptagelser."
     },
     "bots": {
       "title": "Bots",
@@ -1492,6 +1496,16 @@
       "callLater": "Ring til mig senere",
       "own": "Din egen besked",
       "send": "Afvis og send"
+    },
+    "noCapture": {
+      "button": "Ingen skærmbilleder",
+      "blocked": "Skærmbilleder er blokeret i dette opkald",
+      "peerCannot": "Enheden, som {{name}} bruger, kan ikke blokere skærmbilleder",
+      "devicesCannot": "Enheder, der ikke kan blokere skærmbilleder: {{n}}",
+      "asked": "Arrangøren er blevet spurgt",
+      "wants": "{{name}} beder om en konference uden skærmbilleder",
+      "declined": "Arrangøren afviste en konference uden skærmbilleder",
+      "allow": "Tillad"
     }
   },
   "kt": {
@@ -2161,6 +2175,9 @@
     "tile": "Optager",
     "banner": "optages",
     "peerStarted": "{{name}} begyndte at optage dette opkald.",
+    "wants": "{{name}} vil optage denne konference",
+    "agree": "Accepter",
+    "left": "Du forlod konferencen, fordi du ikke accepterede optagelsen",
     "noticeStarted": "⏺ Jeg er begyndt at optage denne konference.",
     "noticeStopped": "⏹ Jeg er holdt op med at optage denne konference.",
     "unsupported": "Denne computer kan ikke optage opkald.",
@@ -3053,7 +3070,9 @@
     "leftDay_one": "forsvinder om {{count}} dag",
     "leftDay_other": "forsvinder om {{count}} dage",
     "agoDay_one": "{{count}} dag siden",
-    "agoDay_other": "{{count}} dage siden"
+    "agoDay_other": "{{count}} dage siden",
+    "soundOn": "Slå lyden til",
+    "soundOff": "Slå lyden fra"
   },
   "chatLock": {
     "locked": "Låst chat",

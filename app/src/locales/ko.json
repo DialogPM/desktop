@@ -1036,7 +1036,9 @@
       "importConfirmTitle": "이 전화번호들을 서버에서 확인할까요?",
       "importConfirmBody": "{{appName}} 사용자를 찾기 위해 이 주소록의 전화번호(이름은 절대 아님)가 SHA-256 해시로 서버에 전송됩니다. 이런 해시는 거의 아무것도 숨기지 못합니다. 서버는 모든 번호를 대입해 각 번호를 알아낼 수 있습니다. 서버는 찾을 수 있도록 설정한 계정과 비교만 하고 보관하지 않습니다. 유효해 보이는 번호만 하루 최대 3000개까지 전송됩니다.",
       "importConfirm": "전송 후 확인",
-      "importUnchecked": "확인되지 않음(한도 도달): {{count}}개 번호."
+      "importUnchecked": "확인되지 않음(한도 도달): {{count}}개 번호.",
+      "enterSends": "Enter로 메시지 보내기",
+      "enterSendsHint": "끄면 Enter는 줄을 바꾸고 {{key}}로 메시지를 보냅니다."
     },
     "voiceText": {
       "title": "음성 텍스트 변환",
@@ -1223,7 +1225,9 @@
       "from_everyone": "모두",
       "from_accepted": "수락한 채팅만",
       "fromHint_everyone": "새로운 사람은 내가 채팅을 수락하기 전까지 최대 3번 전화할 수 있습니다.",
-      "fromHint_accepted": "내 연락처와 수락한 채팅만 벨이 울립니다. 다른 사람에게는 내 허락이 필요하다고 알려지고, 나에게는 부재중 전화가 표시됩니다."
+      "fromHint_accepted": "내 연락처와 수락한 채팅만 벨이 울립니다. 다른 사람에게는 내 허락이 필요하다고 알려지고, 나에게는 부재중 전화가 표시됩니다.",
+      "noCapture": "항상 캡처 없는 통화 요청",
+      "noCaptureHint": "통화가 스크린샷과 화면 녹화에 나타나지 않습니다."
     },
     "bots": {
       "title": "봇",
@@ -1477,6 +1481,16 @@
       "callLater": "나중에 전화해 주세요",
       "own": "직접 입력",
       "send": "거절하고 보내기"
+    },
+    "noCapture": {
+      "button": "캡처 금지",
+      "blocked": "이 통화에서는 화면 캡처가 차단됩니다",
+      "peerCannot": "{{name}} 님의 기기는 화면 캡처를 차단할 수 없습니다",
+      "devicesCannot": "화면 캡처를 차단할 수 없는 기기: {{n}}",
+      "asked": "주최자에게 요청했습니다",
+      "wants": "{{name}} 님이 캡처 금지 회의를 요청합니다",
+      "declined": "주최자가 캡처 금지 회의를 거절했습니다",
+      "allow": "허용"
     }
   },
   "kt": {
@@ -2141,6 +2155,9 @@
     "tile": "녹화 중",
     "banner": "녹화 중",
     "peerStarted": "{{name}} 님이 이 통화 녹화를 시작했습니다.",
+    "wants": "{{name}} 님이 이 회의를 녹화하려고 합니다",
+    "agree": "동의",
+    "left": "녹화에 동의하지 않아 회의에서 나왔습니다",
     "noticeStarted": "⏺ 이 회의 녹화를 시작했습니다.",
     "noticeStopped": "⏹ 이 회의 녹화를 중지했습니다.",
     "unsupported": "이 컴퓨터에서는 통화를 녹화할 수 없습니다.",
@@ -3020,7 +3037,9 @@
     "hours_other": "{{count}}시간",
     "visibleHours_other": "{{count}}시간 동안 표시",
     "leftDay_other": "{{count}}일 후 사라짐",
-    "agoDay_other": "{{count}}일 전"
+    "agoDay_other": "{{count}}일 전",
+    "soundOn": "소리 켜기",
+    "soundOff": "소리 끄기"
   },
   "chatLock": {
     "locked": "잠긴 채팅",

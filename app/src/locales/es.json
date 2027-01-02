@@ -1050,7 +1050,9 @@
       "importConfirmTitle": "¿Comprobar estos números de teléfono con el servidor?",
       "importConfirmBody": "Para saber quién usa {{appName}}, los números de teléfono de esta agenda (nunca los nombres) se envían al servidor como hashes SHA-256. Esos hashes ocultan poco: el servidor podría averiguar cada número probándolos todos. Solo los compara con las cuentas que eligieron ser encontrables y no los guarda. Solo se envían los números que parecen válidos, como máximo 3000 al día.",
       "importConfirm": "Enviar y comprobar",
-      "importUnchecked": "Sin comprobar (límite alcanzado): {{count}} números."
+      "importUnchecked": "Sin comprobar (límite alcanzado): {{count}} números.",
+      "enterSends": "Intro envía el mensaje",
+      "enterSendsHint": "Si está desactivado, Intro inserta una línea nueva y {{key}} envía el mensaje."
     },
     "voiceText": {
       "title": "Transcripción de voz",
@@ -1238,7 +1240,9 @@
       "from_everyone": "Todos",
       "from_accepted": "Solo chats aceptados",
       "fromHint_everyone": "Alguien nuevo puede llamarte hasta 3 veces antes de que aceptes su chat.",
-      "fromHint_accepted": "Solo suenan tus contactos y los chats que aceptaste. A los demás se les indica que necesitan tu permiso; tú ves una llamada perdida."
+      "fromHint_accepted": "Solo suenan tus contactos y los chats que aceptaste. A los demás se les indica que necesitan tu permiso; tú ves una llamada perdida.",
+      "noCapture": "Pedir siempre llamadas sin capturas",
+      "noCaptureHint": "Las llamadas no aparecen en capturas ni grabaciones de pantalla."
     },
     "bots": {
       "title": "Bots",
@@ -1492,6 +1496,16 @@
       "callLater": "Llámame más tarde",
       "own": "Tu propio mensaje",
       "send": "Rechazar y enviar"
+    },
+    "noCapture": {
+      "button": "Sin capturas",
+      "blocked": "Las capturas están bloqueadas en esta llamada",
+      "peerCannot": "El dispositivo de {{name}} no puede bloquear las capturas",
+      "devicesCannot": "Dispositivos que no pueden bloquear las capturas: {{n}}",
+      "asked": "Se ha preguntado al organizador",
+      "wants": "{{name}} pide una conferencia sin capturas",
+      "declined": "El organizador rechazó una conferencia sin capturas",
+      "allow": "Permitir"
     }
   },
   "kt": {
@@ -2161,6 +2175,9 @@
     "tile": "Grabando",
     "banner": "se está grabando",
     "peerStarted": "{{name}} empezó a grabar esta llamada.",
+    "wants": "{{name}} quiere grabar esta conferencia",
+    "agree": "Aceptar",
+    "left": "Saliste de la conferencia porque no aceptaste la grabación",
     "noticeStarted": "⏺ Empecé a grabar esta conferencia.",
     "noticeStopped": "⏹ Detuve la grabación de esta conferencia.",
     "unsupported": "Este ordenador no puede grabar llamadas.",
@@ -3053,7 +3070,9 @@
     "leftDay_one": "desaparece en {{count}} día",
     "leftDay_other": "desaparece en {{count}} días",
     "agoDay_one": "hace {{count}} día",
-    "agoDay_other": "hace {{count}} días"
+    "agoDay_other": "hace {{count}} días",
+    "soundOn": "Activar sonido",
+    "soundOff": "Desactivar sonido"
   },
   "chatLock": {
     "locked": "Chat bloqueado",

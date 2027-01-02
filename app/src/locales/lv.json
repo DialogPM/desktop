@@ -1064,7 +1064,9 @@
       "importConfirmTitle": "Pārbaudīt šos tālruņa numurus serverī?",
       "importConfirmBody": "Lai atrastu, kas izmanto {{appName}}, šīs adrešu grāmatas tālruņa numuri (nekad ne vārdi) tiek nosūtīti serverim kā SHA-256 jaucējvērtības. Šādas jaucējvērtības neko daudz neslēpj: serveris varētu atrast katru numuru, izmēģinot tos visus. Tas tos salīdzina tikai ar kontiem, kas izvēlējušies būt atrodami, un tos neglabā. Tiek sūtīti tikai derīgi izskatoši numuri, ne vairāk kā 3000 dienā.",
       "importConfirm": "Nosūtīt un pārbaudīt",
-      "importUnchecked": "Nav pārbaudīti (sasniegts limits): {{count}} numuri."
+      "importUnchecked": "Nav pārbaudīti (sasniegts limits): {{count}} numuri.",
+      "enterSends": "Enter nosūta ziņu",
+      "enterSendsHint": "Kad izslēgts, Enter sāk jaunu rindu, bet {{key}} nosūta ziņu."
     },
     "voiceText": {
       "title": "Balss pārrakstīšana",
@@ -1253,7 +1255,9 @@
       "from_everyone": "Visi",
       "from_accepted": "Tikai pieņemtās tērzēšanas",
       "fromHint_everyone": "Jauns cilvēks var tev piezvanīt līdz 3 reizēm, pirms pieņem viņa tērzēšanu.",
-      "fromHint_accepted": "Zvana tikai tavi kontakti un tevis pieņemtās tērzēšanas. Pārējiem paziņo, ka vajadzīga tava atļauja; tu redzi neatbildētu zvanu."
+      "fromHint_accepted": "Zvana tikai tavi kontakti un tevis pieņemtās tērzēšanas. Pārējiem paziņo, ka vajadzīga tava atļauja; tu redzi neatbildētu zvanu.",
+      "noCapture": "Vienmēr lūgt zvanus bez ekrānuzņēmumiem",
+      "noCaptureHint": "Zvani neparādās ekrānuzņēmumos un ekrāna ierakstos."
     },
     "bots": {
       "title": "Boti",
@@ -1507,6 +1511,16 @@
       "callLater": "Piezvani man vēlāk",
       "own": "Sava ziņa",
       "send": "Noraidīt un nosūtīt"
+    },
+    "noCapture": {
+      "button": "Bez uzņēmumiem",
+      "blocked": "Šajā zvanā ekrānuzņēmumi ir bloķēti",
+      "peerCannot": "{{name}} ierīce nevar bloķēt ekrānuzņēmumus",
+      "devicesCannot": "Ierīces, kas nevar bloķēt ekrānuzņēmumus: {{n}}",
+      "asked": "Organizatoram ir pajautāts",
+      "wants": "{{name}} lūdz konferenci bez uzņēmumiem",
+      "declined": "Organizators noraidīja konferenci bez uzņēmumiem",
+      "allow": "Atļaut"
     }
   },
   "kt": {
@@ -2181,6 +2195,9 @@
     "tile": "Ieraksta",
     "banner": "tiek ierakstīts",
     "peerStarted": "{{name}} sāka ierakstīt šo zvanu.",
+    "wants": "{{name}} vēlas ierakstīt šo konferenci",
+    "agree": "Piekrītu",
+    "left": "Jūs izgājāt no konferences, jo nepiekritāt ierakstīšanai",
     "noticeStarted": "⏺ Es sāku ierakstīt šo konferenci.",
     "noticeStopped": "⏹ Es pārtraucu ierakstīt šo konferenci.",
     "unsupported": "Šis dators nevar ierakstīt zvanus.",
@@ -3086,7 +3103,9 @@
     "leftDay_other": "pazudīs pēc {{count}} dienām",
     "agoDay_zero": "pirms {{count}} dienām",
     "agoDay_one": "pirms {{count}} dienas",
-    "agoDay_other": "pirms {{count}} dienām"
+    "agoDay_other": "pirms {{count}} dienām",
+    "soundOn": "Ieslēgt skaņu",
+    "soundOff": "Izslēgt skaņu"
   },
   "chatLock": {
     "locked": "Bloķēta tērzēšana",

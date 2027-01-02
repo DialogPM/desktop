@@ -1050,7 +1050,9 @@
       "importConfirmTitle": "Bu telefon numaraları sunucuyla kontrol edilsin mi?",
       "importConfirmBody": "{{appName}} kullananları bulmak için bu rehberdeki telefon numaraları (adlar asla) sunucuya SHA-256 özetleri olarak gönderilir. Bu özetler pek bir şey gizlemez: sunucu hepsini deneyerek her numarayı bulabilir. Onları yalnızca bulunabilir olmayı seçen hesaplarla karşılaştırır ve saklamaz. Yalnızca geçerli görünen numaralar gönderilir, günde en fazla 3000.",
       "importConfirm": "Gönder ve kontrol et",
-      "importUnchecked": "Kontrol edilmedi (sınıra ulaşıldı): {{count}} numara."
+      "importUnchecked": "Kontrol edilmedi (sınıra ulaşıldı): {{count}} numara.",
+      "enterSends": "Enter mesajı gönderir",
+      "enterSendsHint": "Kapalıyken Enter yeni satıra geçer, {{key}} mesajı gönderir."
     },
     "voiceText": {
       "title": "Ses yazıya dökme",
@@ -1238,7 +1240,9 @@
       "from_everyone": "Herkes",
       "from_accepted": "Yalnızca kabul edilen sohbetler",
       "fromHint_everyone": "Yeni biri, sohbetini kabul etmeden önce seni en fazla 3 kez arayabilir.",
-      "fromHint_accepted": "Yalnızca kişilerin ve kabul ettiğin sohbetler çalar. Diğerlerine iznine ihtiyaç duydukları bildirilir; sen cevapsız bir arama görürsün."
+      "fromHint_accepted": "Yalnızca kişilerin ve kabul ettiğin sohbetler çalar. Diğerlerine iznine ihtiyaç duydukları bildirilir; sen cevapsız bir arama görürsün.",
+      "noCapture": "Her zaman ekran görüntüsüz arama iste",
+      "noCaptureHint": "Aramalar ekran görüntülerinde ve kayıtlarında görünmez."
     },
     "bots": {
       "title": "Botlar",
@@ -1492,6 +1496,16 @@
       "callLater": "Beni sonra ara",
       "own": "Kendi mesajınız",
       "send": "Reddet ve gönder"
+    },
+    "noCapture": {
+      "button": "Ekran kaydı yok",
+      "blocked": "Bu aramada ekran görüntüsü ve kaydı engellendi",
+      "peerCannot": "{{name}} adlı kişinin cihazı ekran görüntülerini engelleyemiyor",
+      "devicesCannot": "Ekran görüntülerini engelleyemeyen cihazlar: {{n}}",
+      "asked": "Organizatöre soruldu",
+      "wants": "{{name}} ekran kaydı olmayan bir konferans istiyor",
+      "declined": "Organizatör ekran kaydı olmayan konferansı reddetti",
+      "allow": "İzin ver"
     }
   },
   "kt": {
@@ -2161,6 +2175,9 @@
     "tile": "Kayıt",
     "banner": "kaydediliyor",
     "peerStarted": "{{name}} bu görüşmeyi kaydetmeye başladı.",
+    "wants": "{{name}} bu konferansı kaydetmek istiyor",
+    "agree": "Kabul et",
+    "left": "Kaydı kabul etmediğiniz için konferanstan ayrıldınız",
     "noticeStarted": "⏺ Bu konferansı kaydetmeye başladım.",
     "noticeStopped": "⏹ Bu konferansı kaydetmeyi durdurdum.",
     "unsupported": "Bu bilgisayar görüşmeleri kaydedemez.",
@@ -3049,7 +3066,9 @@
     "hours_other": "{{count}} saat",
     "visibleHours_other": "{{count}} saat görünür",
     "leftDay_other": "{{count}} gün içinde kaybolur",
-    "agoDay_other": "{{count}} gün önce"
+    "agoDay_other": "{{count}} gün önce",
+    "soundOn": "Sesi aç",
+    "soundOff": "Sesi kapat"
   },
   "chatLock": {
     "locked": "Kilitli sohbet",

@@ -3215,6 +3215,9 @@ export const mockBackend: Backend = {
   async getIceServers() {
     return { ice_servers: [], ttl: 0 };
   },
+  async prepareIceServers() {
+    return { ice_servers: [], ttl: 0 };
+  },
   // The call log, from the call entries of the chats (as the core does).
   async callLog(req) {
     await latency();

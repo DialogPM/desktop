@@ -596,18 +596,19 @@ export interface Message {
   story?: QuotedStory | null;
 }
 
-/** A post that friends see for 24 hours, or everybody for longer: a photo or a text, each with an
- *  optional link. The optional fields are missing in an older core. */
+/** A post that friends see for 24 hours, or everybody for longer: a photo, a short video or a text, each
+ *  with an optional link. The optional fields are missing in an older core. */
 export interface Story {
   id: string;
   author_id: string;
   is_me: boolean;
-  kind: "photo" | "text";
-  /** The text of a text story, or the caption of a photo. */
+  kind: "photo" | "video" | "text";
+  /** The text of a text story, or the caption of a photo or video. */
   text: string;
   /** "#rrggbb", text stories only. */
   background: string | null;
   link: string | null;
+  /** The photo, or the video of a video story. */
   photo: StoryPhoto | null;
   created_at: number;
   expires_at: number;
@@ -629,6 +630,9 @@ export interface StoryPhoto {
   width: number;
   height: number;
   size: number;
+  /** Of a video (ms); missing on a photo and in an older core. */
+  duration_ms?: number | null;
+  /** A still frame of a video. */
   thumbnail: string | null;
   /** null until downloaded. */
   local_path: string | null;
@@ -660,6 +664,7 @@ export interface StoryFeed {
   authors: StoryAuthor[];
 }
 
+/** Videos are posted from the phone only. */
 export interface StoryPostRequest {
   kind: "photo" | "text";
   text?: string;
@@ -692,7 +697,7 @@ export interface StoryViewers {
 
 export interface QuotedStory {
   story_id: string;
-  kind: "photo" | "text";
+  kind: "photo" | "video" | "text";
   text: string;
   checked: boolean;
   /** Still on this device. */
@@ -1088,6 +1093,19 @@ export interface CallSettings {
    *  also when absent: an older core), ignores it so that calls connect directly when they can
    *  ("direct"), or relays every call ("relay"). */
   relay_policy?: RelayPolicy;
+  /** Nor these: how the server's operator wants calls to be set up. Absent from an older core. */
+  rules?: Partial<CallRules>;
+}
+
+/** The server's rules for calls (the core's engine/call_rules.rs, which also applies the time to
+ *  agree to a recording and passes on the phone models that this computer does not need). */
+export interface CallRules {
+  /** A call that rings here gets its connection ready before it is answered. */
+  prepare_ringing: boolean;
+  /** Our candidates go out while the other side rings. */
+  early_candidates: boolean;
+  /** Calls without captures are offered; off, someone else's request still counts. */
+  no_capture: boolean;
 }
 
 export type RelayPolicy = "user" | "direct" | "relay";

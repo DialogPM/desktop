@@ -232,6 +232,8 @@ export interface Quality {
   outBitrate: number | null;
   /** The connection in use goes through a TURN relay (either end). */
   relayed: boolean;
+  /** The processor holds back the video we send. */
+  cpuLimited: boolean;
 }
 
 /** Turns successive getStats() samples into a smoothed quality reading. */
@@ -254,6 +256,7 @@ export class QualityMeter {
     let pairId: string | null = null;
     const relayIds = new Set<string>();
     let pairEnds: string[] = [];
+    let cpuLimited = false;
     stats.forEach((r) => {
       if (r.type === "transport" && r.selectedCandidatePairId) pairId = r.selectedCandidatePairId;
       if ((r.type === "local-candidate" || r.type === "remote-candidate") && r.candidateType === "relay") relayIds.add(r.id);
@@ -265,6 +268,8 @@ export class QualityMeter {
       } else if (r.type === "remote-inbound-rtp" && r.kind === "audio") {
         outLoss = Math.max(outLoss, r.fractionLost ?? 0);
         if (typeof r.roundTripTime === "number") rtt = r.roundTripTime;
+      } else if (r.type === "outbound-rtp" && r.kind === "video") {
+        if (r.qualityLimitationReason === "cpu") cpuLimited = true;
       } else if (r.type === "candidate-pair" && (r.id === pairId || (!pairId && r.nominated && r.state === "succeeded"))) {
         if (typeof r.currentRoundTripTime === "number") rtt = r.currentRoundTripTime;
         if (typeof r.availableOutgoingBitrate === "number") outBitrate = r.availableOutgoingBitrate;
@@ -287,7 +292,7 @@ export class QualityMeter {
     let who: Quality["who"] = null;
     if (outLoss > 0.03 && outLoss >= inLoss * 1.5) who = "me";
     else if (inLoss > 0.03) who = "peer";
-    return { level: this.level, who, outBitrate, relayed: pairEnds.some((id) => relayIds.has(id)) };
+    return { level: this.level, who, outBitrate, relayed: pairEnds.some((id) => relayIds.has(id)), cpuLimited };
   }
 }
 

@@ -1050,7 +1050,9 @@
       "importConfirmTitle": "Deze telefoonnummers met de server controleren?",
       "importConfirmBody": "Om te zien wie {{appName}} gebruikt, worden de telefoonnummers uit dit adresboek (nooit de namen) als SHA-256-hashes naar de server gestuurd. Zulke hashes verbergen weinig: de server zou elk nummer kunnen vinden door ze allemaal te proberen. Hij vergelijkt ze alleen met de accounts die vindbaar willen zijn en bewaart ze niet. Alleen geldig ogende nummers worden verstuurd, hooguit 3000 per dag.",
       "importConfirm": "Versturen en controleren",
-      "importUnchecked": "Niet gecontroleerd (limiet bereikt): {{count}} nummers."
+      "importUnchecked": "Niet gecontroleerd (limiet bereikt): {{count}} nummers.",
+      "enterSends": "Enter verstuurt het bericht",
+      "enterSendsHint": "Als dit uit staat, begint Enter een nieuwe regel en verstuurt {{key}} het bericht."
     },
     "voiceText": {
       "title": "Spraaktranscriptie",
@@ -1238,7 +1240,9 @@
       "from_everyone": "Iedereen",
       "from_accepted": "Alleen geaccepteerde chats",
       "fromHint_everyone": "Iemand nieuw kan je tot 3 keer bellen voordat je de chat accepteert.",
-      "fromHint_accepted": "Alleen je contacten en chats die je accepteerde gaan over. Anderen horen dat ze je toestemming nodig hebben; jij ziet een gemiste oproep."
+      "fromHint_accepted": "Alleen je contacten en chats die je accepteerde gaan over. Anderen horen dat ze je toestemming nodig hebben; jij ziet een gemiste oproep.",
+      "noCapture": "Altijd om gesprekken zonder schermopnamen vragen",
+      "noCaptureHint": "Gesprekken blijven buiten schermafbeeldingen en schermopnamen."
     },
     "bots": {
       "title": "Bots",
@@ -1492,6 +1496,16 @@
       "callLater": "Bel me later",
       "own": "Je eigen bericht",
       "send": "Weigeren en verzenden"
+    },
+    "noCapture": {
+      "button": "Geen opnamen",
+      "blocked": "Schermopnamen zijn geblokkeerd in dit gesprek",
+      "peerCannot": "Het apparaat van {{name}} kan schermopnamen niet blokkeren",
+      "devicesCannot": "Apparaten die schermopnamen niet kunnen blokkeren: {{n}}",
+      "asked": "De organisator is gevraagd",
+      "wants": "{{name}} vraagt om een conferentie zonder opnamen",
+      "declined": "De organisator heeft een conferentie zonder opnamen geweigerd",
+      "allow": "Toestaan"
     }
   },
   "kt": {
@@ -2161,6 +2175,9 @@
     "tile": "Opname",
     "banner": "wordt opgenomen",
     "peerStarted": "{{name}} is dit gesprek gaan opnemen.",
+    "wants": "{{name}} wil deze conferentie opnemen",
+    "agree": "Akkoord",
+    "left": "Je hebt de conferentie verlaten omdat je niet akkoord ging met de opname",
     "noticeStarted": "⏺ Ik ben deze conferentie gaan opnemen.",
     "noticeStopped": "⏹ Ik ben gestopt met het opnemen van deze conferentie.",
     "unsupported": "Deze computer kan geen gesprekken opnemen.",
@@ -3051,7 +3068,9 @@
     "leftDay_one": "verdwijnt over {{count}} dag",
     "leftDay_other": "verdwijnt over {{count}} dagen",
     "agoDay_one": "{{count}} dag geleden",
-    "agoDay_other": "{{count}} dagen geleden"
+    "agoDay_other": "{{count}} dagen geleden",
+    "soundOn": "Geluid aanzetten",
+    "soundOff": "Geluid uitzetten"
   },
   "chatLock": {
     "locked": "Vergrendelde chat",

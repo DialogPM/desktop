@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "../../components/Icon";
 import { formatBytes } from "../../lib/format";
+import { IS_TAURI } from "../../lib/api";
+import { pressSends, useEnterSends } from "../../lib/enterKey";
 import { useIsMobile, useLocale } from "../../lib/hooks";
 import { useMediaSettings } from "../../lib/mediaSettings";
 import { pickFiles, toOutgoingAttachment, type PickedFile } from "../../lib/platform";
@@ -28,6 +30,7 @@ function SendMediaInner() {
   const { t } = useTranslation();
   const locale = useLocale();
   const mobile = useIsMobile();
+  const enterSends = useEnterSends((s) => s.enterSends);
   const { conversationId, files, mode, close, setFiles } = useSendMedia();
   const [caption, setCaption] = useState("");
   const [sending, setSending] = useState(false);
@@ -288,7 +291,7 @@ function SendMediaInner() {
             data-autofocus
             onChange={(e) => setCaption(e.currentTarget.value)}
             onKeyDown={(e) => {
-              if (e.key === "Enter" && !e.shiftKey && !mobile) {
+              if (!e.nativeEvent.isComposing && pressSends(e, enterSends, mobile && !IS_TAURI)) {
                 e.preventDefault();
                 void send();
               }

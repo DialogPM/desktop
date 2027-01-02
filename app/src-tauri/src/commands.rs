@@ -219,6 +219,7 @@ forward!(
     call_log_delete,
     call_log_clear,
     get_ice_servers,
+    prepare_ice_servers,
     call_feedback,
     group_call_start,
     group_call_join,

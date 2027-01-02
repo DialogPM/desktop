@@ -23,6 +23,7 @@ import { OptionsDialog } from "../../components/OptionsDialog";
 import { useIsMobile } from "../../lib/hooks";
 import { openExternal, pickedPath, pickFiles } from "../../lib/platform";
 import type { PrivacySettings } from "../../lib/types";
+import { useCallPrivacyPrefs } from "../../lib/callPrivacy";
 import { useScreenProtection } from "../../lib/screenProtection";
 import { checkForUpdate, installUpdate, startUpdater, useUpdater } from "../../lib/updater";
 import { attempt, errorText, goBack, notifyOk, openSettings } from "../../store/actions";
@@ -39,7 +40,7 @@ import { AssistantSection } from "../assistant/AssistantSection";
 import { useNotifyPrefs } from "../../lib/notifyPrefs";
 import { ensureNotificationPermission, notificationPermission, showNotification } from "../../lib/platform";
 import { playIncoming } from "../../lib/sounds";
-import { callsRelayOnly, relayPolicyOf, setCallSettings, useCallSettings } from "../../lib/callSettings";
+import { callRulesOf, callsRelayOnly, relayPolicyOf, setCallSettings, useCallSettings } from "../../lib/callSettings";
 import { CALLS_FROM, MESSAGES_FROM, callsFromOf, messagesFromOf } from "../../lib/newPeople";
 import { runMediaCheck, setMediaRetention, useMediaRetention } from "../../lib/mediaRetention";
 import { setDefaultTimer, useDefaultTimer } from "../../lib/defaultTimer";
@@ -643,6 +644,9 @@ function CallsPrivacy() {
   const callsFrom = useCallSettings((s) => callsFromOf(s));
   const denoise = useCallAudioPrefs((s) => s.denoise);
   const setDenoise = useCallAudioPrefs((s) => s.setDenoise);
+  const noCapture = useCallPrivacyPrefs((s) => s.always);
+  const setNoCapture = useCallPrivacyPrefs((s) => s.setAlways);
+  const noCaptureOffered = useCallSettings((s) => callRulesOf(s).no_capture);
   return (
     <>
       <div className="sub-label" style={{ marginTop: 8 }}>
@@ -659,6 +663,7 @@ function CallsPrivacy() {
           onToggle={() => void attempt(() => setCallSettings({ relay_only: !relay }))}
         />
         {VOICE_MASK_AVAILABLE && <PrivacyRow label={t("voiceFx.denoiseSetting")} sub={t("voiceFx.denoiseHint")} on={denoise} onToggle={() => setDenoise(!denoise)} />}
+        {noCaptureOffered && <PrivacyRow label={t("settings.calls.noCapture")} sub={t("settings.calls.noCaptureHint")} on={noCapture} onToggle={() => setNoCapture(!noCapture)} />}
       </div>
       <div className="sub-label" style={{ marginTop: 8 }}>
         {t("settings.calls.from")}

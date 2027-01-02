@@ -1050,7 +1050,9 @@
       "importConfirmTitle": "Vérifier ces numéros de téléphone avec le serveur ?",
       "importConfirmBody": "Pour savoir qui utilise {{appName}}, les numéros de téléphone de ce carnet (jamais les noms) sont envoyés au serveur sous forme de hachages SHA-256. Ces hachages cachent peu : le serveur pourrait retrouver chaque numéro en les essayant tous. Il les compare seulement aux comptes qui ont choisi d'être trouvables et ne les conserve pas. Seuls les numéros qui semblent valides sont envoyés, 3000 par jour au plus.",
       "importConfirm": "Envoyer et vérifier",
-      "importUnchecked": "Non vérifiés (limite atteinte) : {{count}} numéros."
+      "importUnchecked": "Non vérifiés (limite atteinte) : {{count}} numéros.",
+      "enterSends": "Entrée envoie le message",
+      "enterSendsHint": "Si désactivé, Entrée passe à la ligne et {{key}} envoie le message."
     },
     "voiceText": {
       "title": "Transcription vocale",
@@ -1238,7 +1240,9 @@
       "from_everyone": "Tout le monde",
       "from_accepted": "Discussions acceptées uniquement",
       "fromHint_everyone": "Une nouvelle personne peut vous appeler jusqu'à 3 fois avant que vous acceptiez sa discussion.",
-      "fromHint_accepted": "Seuls vos contacts et les discussions que vous avez acceptées sonnent. Les autres apprennent qu'il leur faut votre permission ; vous voyez un appel manqué."
+      "fromHint_accepted": "Seuls vos contacts et les discussions que vous avez acceptées sonnent. Les autres apprennent qu'il leur faut votre permission ; vous voyez un appel manqué.",
+      "noCapture": "Toujours demander des appels sans captures",
+      "noCaptureHint": "Les appels n'apparaissent pas dans les captures ni les enregistrements d'écran."
     },
     "bots": {
       "title": "Bots",
@@ -1492,6 +1496,16 @@
       "callLater": "Appelez-moi plus tard",
       "own": "Votre message",
       "send": "Refuser et envoyer"
+    },
+    "noCapture": {
+      "button": "Sans captures",
+      "blocked": "Les captures sont bloquées pendant cet appel",
+      "peerCannot": "L'appareil de {{name}} ne peut pas bloquer les captures",
+      "devicesCannot": "Appareils qui ne peuvent pas bloquer les captures : {{n}}",
+      "asked": "La demande a été envoyée à l’organisateur",
+      "wants": "{{name}} demande une conférence sans captures",
+      "declined": "L’organisateur a refusé une conférence sans captures",
+      "allow": "Autoriser"
     }
   },
   "kt": {
@@ -2161,6 +2175,9 @@
     "tile": "Enregistrement",
     "banner": "en cours d’enregistrement",
     "peerStarted": "{{name}} a commencé à enregistrer cet appel.",
+    "wants": "{{name}} souhaite enregistrer cette conférence",
+    "agree": "Accepter",
+    "left": "Vous avez quitté la conférence, car vous n’avez pas accepté l’enregistrement",
     "noticeStarted": "⏺ J’ai commencé à enregistrer cette conférence.",
     "noticeStopped": "⏹ J’ai arrêté d’enregistrer cette conférence.",
     "unsupported": "Cet ordinateur ne peut pas enregistrer les appels.",
@@ -3053,7 +3070,9 @@
     "leftDay_one": "disparaît dans {{count}} jour",
     "leftDay_other": "disparaît dans {{count}} jours",
     "agoDay_one": "il y a {{count}} jour",
-    "agoDay_other": "il y a {{count}} jours"
+    "agoDay_other": "il y a {{count}} jours",
+    "soundOn": "Activer le son",
+    "soundOff": "Couper le son"
   },
   "chatLock": {
     "locked": "Discussion verrouillée",

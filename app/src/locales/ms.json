@@ -1036,7 +1036,9 @@
       "importConfirmTitle": "Semak nombor telefon ini dengan pelayan?",
       "importConfirmBody": "Untuk mencari siapa yang menggunakan {{appName}}, nombor telefon dalam buku alamat ini (bukan nama) dihantar ke pelayan sebagai cincangan SHA-256. Cincangan sebegini tidak banyak menyembunyikan: pelayan boleh menemui setiap nombor dengan mencuba semuanya. Ia hanya membandingkannya dengan akaun yang memilih untuk boleh ditemui dan tidak menyimpannya. Hanya nombor yang kelihatan sah dihantar, paling banyak 3000 sehari.",
       "importConfirm": "Hantar dan semak",
-      "importUnchecked": "Tidak disemak (had dicapai): {{count}} nombor."
+      "importUnchecked": "Tidak disemak (had dicapai): {{count}} nombor.",
+      "enterSends": "Enter menghantar mesej",
+      "enterSendsHint": "Apabila dimatikan, Enter memulakan baris baharu dan {{key}} menghantar mesej."
     },
     "voiceText": {
       "title": "Transkripsi suara",
@@ -1223,7 +1225,9 @@
       "from_everyone": "Semua orang",
       "from_accepted": "Sembang yang diterima sahaja",
       "fromHint_everyone": "Orang baharu boleh menghubungi anda sehingga 3 kali sebelum anda menerima sembang mereka.",
-      "fromHint_accepted": "Hanya kenalan anda dan sembang yang anda terima akan berdering. Orang lain dimaklumkan bahawa mereka perlukan kebenaran anda; anda nampak panggilan tidak berjawab."
+      "fromHint_accepted": "Hanya kenalan anda dan sembang yang anda terima akan berdering. Orang lain dimaklumkan bahawa mereka perlukan kebenaran anda; anda nampak panggilan tidak berjawab.",
+      "noCapture": "Sentiasa minta panggilan tanpa tangkapan skrin",
+      "noCaptureHint": "Panggilan tidak muncul dalam tangkapan dan rakaman skrin."
     },
     "bots": {
       "title": "Bot",
@@ -1477,6 +1481,16 @@
       "callLater": "Telefon saya nanti",
       "own": "Mesej anda sendiri",
       "send": "Tolak dan hantar"
+    },
+    "noCapture": {
+      "button": "Tiada tangkapan",
+      "blocked": "Tangkapan skrin disekat dalam panggilan ini",
+      "peerCannot": "Peranti {{name}} tidak dapat menyekat tangkapan skrin",
+      "devicesCannot": "Peranti yang tidak dapat menyekat tangkapan skrin: {{n}}",
+      "asked": "Penganjur telah ditanya",
+      "wants": "{{name}} meminta persidangan tanpa tangkapan",
+      "declined": "Penganjur menolak persidangan tanpa tangkapan",
+      "allow": "Benarkan"
     }
   },
   "kt": {
@@ -2141,6 +2155,9 @@
     "tile": "Merakam",
     "banner": "sedang dirakam",
     "peerStarted": "{{name}} mula merakam panggilan ini.",
+    "wants": "{{name}} mahu merakam persidangan ini",
+    "agree": "Setuju",
+    "left": "Anda keluar dari persidangan kerana tidak bersetuju dengan rakaman",
     "noticeStarted": "⏺ Saya mula merakam persidangan ini.",
     "noticeStopped": "⏹ Saya berhenti merakam persidangan ini.",
     "unsupported": "Komputer ini tidak dapat merakam panggilan.",
@@ -3020,7 +3037,9 @@
     "hours_other": "{{count}} jam",
     "visibleHours_other": "Kelihatan selama {{count}} jam",
     "leftDay_other": "hilang dalam {{count}} hari",
-    "agoDay_other": "{{count}} hari yang lalu"
+    "agoDay_other": "{{count}} hari yang lalu",
+    "soundOn": "Hidupkan bunyi",
+    "soundOff": "Matikan bunyi"
   },
   "chatLock": {
     "locked": "Sembang dikunci",

@@ -561,6 +561,9 @@ export const backend = {
   fileTransferStatus: (req: { transfer_id: string; status: "offered" | "active" | "done" | "declined" | "cancelled" | "failed"; device?: number | null }) =>
     call<void>("file_transfer_status", req),
   getIceServers: () => call<{ ice_servers: RTCIceServer[]; ttl: number }>("get_ice_servers"),
+  /** The same servers, asked ahead of a call that may never happen (one that still rings): the
+   *  server counts nothing. */
+  prepareIceServers: () => call<{ ice_servers: RTCIceServer[]; ttl: number }>("prepare_ice_servers"),
   /**
    * How a call was (store/callFeedback.ts): 1-5 stars and, for a low rating, what went wrong
    * (cut, echo, silent, delay, noise, frozen, blurry, dropped, slow). Anonymous: nothing about
@@ -573,9 +576,9 @@ export const backend = {
   // --- group calls (full mesh; signaling only, see crates/chat-core/src/engine/group_calls.rs) ---
   /** Starts a call in a group conversation and rings the members (joins the running call if there is one). */
   /** `sfu`: a large call through the media server, if the server has one. */
-  groupCallStart: (req: { conversation_id: string; video: boolean; sfu?: boolean }) => call<GroupCallInfo>("group_call_start", req),
+  groupCallStart: (req: { conversation_id: string; video: boolean; sfu?: boolean; privacy?: GroupCallPrivacyRequest }) => call<GroupCallInfo>("group_call_start", req),
   /** `sfu_capable`: this app encrypts frames (lib/frameCrypto.ts); needed for large calls. */
-  groupCallJoin: (req: { conversation_id: string; call_id: string; video: boolean; sfu_capable?: boolean }) =>
+  groupCallJoin: (req: { conversation_id: string; call_id: string; video: boolean; sfu_capable?: boolean; privacy?: GroupCallPrivacyRequest }) =>
     call<GroupCallInfo>("group_call_join", req),
   /** Large calls: the media server's address, an admission token and our stream tag. */
   groupCallSfu: (req: { conversation_id: string }) => call<GroupCallSfuAccess>("group_call_sfu", req),
@@ -1037,7 +1040,7 @@ export interface IdentityConflictEvent {
 /** "renegotiate": a new offer from either side of a call in progress (its media changed, e.g. a
  *  screen shared in a voice call); "screen": a request to share the screen, or its refusal. */
 /** "react": an emoji reaction during the call (`{emoji}`), to the device of the call. */
-export type CallSignalKind = "offer" | "answer" | "ice" | "ringing" | "hangup" | "busy" | "media" | "reoffer" | "renegotiate" | "screen" | "move" | "react";
+export type CallSignalKind = "offer" | "answer" | "ice" | "ringing" | "hangup" | "busy" | "media" | "reoffer" | "renegotiate" | "screen" | "move" | "react" | "protect";
 
 export interface CallSignalRequest {
   /** Peer account (ignored with to_own_devices). */
@@ -1078,6 +1081,10 @@ export interface GroupCallParticipant {
   recording?: boolean;
   /** Its hand is raised, since (ms, this device's clock; orders the queue). */
   hand?: number | null;
+  /** It can keep the call out of captures; null until its presence said. */
+  no_capture?: boolean | null;
+  /** While we record: our recording has it (its user agreed, or its app is from before asking). */
+  recorded?: boolean;
   /** Large calls: its stream tag on the media server (the stream id of its tracks). */
   tag?: string;
   /** Large calls: its app cannot take part (needs an update). */
@@ -1105,6 +1112,26 @@ export interface GroupCallSfuAccess {
   tag: string;
 }
 
+/** Where a group call stands with captures (the core's engine/group_calls.rs). */
+export interface GroupCallPrivacy {
+  /** Someone in the call asked: it stays out of captures until it ends. */
+  protected: boolean;
+  asked_by_me: boolean;
+  /** We asked the conference's organiser, who has not answered yet. */
+  asking?: boolean;
+  /** Asking turns it on (always, outside conferences); else it goes to the organiser. */
+  decides?: boolean;
+}
+
+/** What this device says about captures as it enters a group call. `carry`: it comes from a
+ *  one-to-one call that was kept out of them; `consent`: this app asks before we are recorded. */
+export interface GroupCallPrivacyRequest {
+  can: boolean;
+  ask: boolean;
+  carry: boolean;
+  consent: boolean;
+}
+
 export interface GroupCallInfo {
   group_id: string;
   conversation_id: string;
@@ -1124,6 +1151,11 @@ export interface GroupCallInfo {
   recording_rule?: RecordingRule | null;
   /** The rule lets this account record. */
   can_record?: boolean;
+  privacy?: GroupCallPrivacy;
+  /** People who ask us, who decide in this conference, to keep it out of captures. */
+  capture_requests?: string[];
+  /** People who record and wait for us to agree; until then nothing of ours is sent. */
+  consent_to?: string[];
   /** We are a group admin: we may remove someone from the call. */
   can_remove?: boolean;
   /** A group admin removed us from this call: no joining it again. */
@@ -1137,8 +1169,10 @@ export interface GroupCallInfo {
 /** "mute": asks that device to mute its microphone. */
 export type GroupCallPairKind = "offer" | "answer" | "ice" | "hangup" | "media" | "mute";
 /** To the whole call: "hand" (`{up}`), "react" (`{emoji}`), "remove" (a group admin removes
- *  `account_id` from the call). */
-export type GroupCallKind = "hand" | "react" | "remove";
+ *  `account_id` from the call), "protect" (`{on: true}` keeps the call out of captures, or asks
+ *  the conference's organiser; `{decline: true}` answers `account_id`), "consent" (`{agree: true}`
+ *  to being recorded). */
+export type GroupCallKind = "hand" | "react" | "remove" | "protect" | "consent";
 
 export interface GroupCallSignalRequest {
   conversation_id: string;
@@ -1155,8 +1189,9 @@ export interface GroupCallSignalEvent {
   call_id: string;
   account_id: string;
   device_id: number;
-  /** Also "react" (`{emoji}`) and "remove" (`{account_id}` was removed by the sender). */
-  kind: GroupCallPairKind | "react" | "remove";
+  /** Also "react" (`{emoji}`), "remove" (`{account_id}` was removed by the sender) and "protect"
+   *  (`{captured}`: a capture was seen on the sender's device). */
+  kind: GroupCallPairKind | "react" | "remove" | "protect" | "consent";
   data: Record<string, unknown> | null;
   relay: boolean;
 }
@@ -1171,6 +1206,14 @@ export interface FileTransferSignalEvent {
   transfer_id: string;
   kind: FileTransferSignalKind | "file_offer";
   data: Record<string, unknown> | null;
+}
+
+/** Where a one-to-one call stands with captures (the core's engine/call_privacy.rs). */
+export interface CallPrivacy {
+  asked_by_me: boolean;
+  asked_by_peer: boolean;
+  /** The peer's device can keep the call out of captures; null until it said. */
+  peer_can: boolean | null;
 }
 
 export interface CallSignalEvent {
@@ -1189,6 +1232,8 @@ export interface CallSignalEvent {
   auto_answer?: boolean;
   /** With `auto_answer`: answer with the camera (false: the microphone only, even a video call). */
   auto_answer_video?: boolean;
+  /** With "offer", "answer" and "protect" (absent from an older core). */
+  privacy?: CallPrivacy | null;
 }
 
 /** A message could not be sent (yet); `final` means it is now marked as failed. */

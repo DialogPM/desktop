@@ -1064,7 +1064,9 @@
       "importConfirmTitle": "Provjeriti ove brojeve telefona s poslužiteljem?",
       "importConfirmBody": "Kako bi se pronašlo tko koristi {{appName}}, brojevi telefona iz ovog adresara (nikada imena) šalju se poslužitelju kao SHA-256 sažeci. Takvi sažeci ne skrivaju mnogo: poslužitelj bi mogao pronaći svaki broj isprobavajući sve. On ih samo uspoređuje s računima koji su odabrali da ih se može pronaći i ne čuva ih. Šalju se samo brojevi koji izgledaju valjano, najviše 3000 dnevno.",
       "importConfirm": "Pošalji i provjeri",
-      "importUnchecked": "Nije provjereno (dosegnuto ograničenje): {{count}} brojeva."
+      "importUnchecked": "Nije provjereno (dosegnuto ograničenje): {{count}} brojeva.",
+      "enterSends": "Enter šalje poruku",
+      "enterSendsHint": "Kad je isključeno, Enter započinje novi redak, a {{key}} šalje poruku."
     },
     "voiceText": {
       "title": "Transkripcija glasa",
@@ -1253,7 +1255,9 @@
       "from_everyone": "Svi",
       "from_accepted": "Samo prihvaćeni razgovori",
       "fromHint_everyone": "Nova osoba može te nazvati najviše 3 puta prije nego što prihvatiš njezin razgovor.",
-      "fromHint_accepted": "Zvone samo tvoji kontakti i razgovori koje si prihvatio. Ostali saznaju da im treba tvoje dopuštenje; ti vidiš propušteni poziv."
+      "fromHint_accepted": "Zvone samo tvoji kontakti i razgovori koje si prihvatio. Ostali saznaju da im treba tvoje dopuštenje; ti vidiš propušteni poziv.",
+      "noCapture": "Uvijek traži pozive bez snimki zaslona",
+      "noCaptureHint": "Pozivi se ne pojavljuju na snimkama zaslona ni u videozapisima zaslona."
     },
     "bots": {
       "title": "Botovi",
@@ -1507,6 +1511,16 @@
       "callLater": "Nazovi me kasnije",
       "own": "Vlastita poruka",
       "send": "Odbij i pošalji"
+    },
+    "noCapture": {
+      "button": "Bez snimki",
+      "blocked": "Snimke zaslona blokirane su u ovom pozivu",
+      "peerCannot": "Uređaj korisnika {{name}} ne može blokirati snimke zaslona",
+      "devicesCannot": "Uređaji koji ne mogu blokirati snimke zaslona: {{n}}",
+      "asked": "Organizator je upitan",
+      "wants": "{{name}} traži konferenciju bez snimki",
+      "declined": "Organizator je odbio konferenciju bez snimki",
+      "allow": "Dopusti"
     }
   },
   "kt": {
@@ -2181,6 +2195,9 @@
     "tile": "Snimanje",
     "banner": "snima se",
     "peerStarted": "{{name}} je započeo/la snimanje ovog poziva.",
+    "wants": "{{name}} želi snimiti ovu konferenciju",
+    "agree": "Slažem se",
+    "left": "Napustili ste konferenciju jer niste pristali na snimanje",
     "noticeStarted": "⏺ Započeo/la sam snimanje ove konferencije.",
     "noticeStopped": "⏹ Zaustavio/la sam snimanje ove konferencije.",
     "unsupported": "Ovo računalo ne može snimati pozive.",
@@ -3086,7 +3103,9 @@
     "leftDay_other": "nestaje za {{count}} dana",
     "agoDay_one": "prije {{count}} dan",
     "agoDay_few": "prije {{count}} dana",
-    "agoDay_other": "prije {{count}} dana"
+    "agoDay_other": "prije {{count}} dana",
+    "soundOn": "Uključi zvuk",
+    "soundOff": "Isključi zvuk"
   },
   "chatLock": {
     "locked": "Zaključan razgovor",

@@ -1050,7 +1050,9 @@
       "importConfirmTitle": "Tarkistetaanko nämä puhelinnumerot palvelimelta?",
       "importConfirmBody": "Jotta nähdään, kuka käyttää {{appName}}ia, tämän osoitekirjan puhelinnumerot (ei koskaan nimiä) lähetetään palvelimelle SHA-256-tiivisteinä. Tällaiset tiivisteet eivät kätke paljoa: palvelin voisi selvittää jokaisen numeron kokeilemalla kaikkia. Se vain vertaa niitä tileihin, jotka ovat sallineet löytämisen, eikä säilytä niitä. Vain kelvollisilta näyttävät numerot lähetetään, enintään 3000 päivässä.",
       "importConfirm": "Lähetä ja tarkista",
-      "importUnchecked": "Tarkistamatta (raja täynnä): {{count}} numeroa."
+      "importUnchecked": "Tarkistamatta (raja täynnä): {{count}} numeroa.",
+      "enterSends": "Enter lähettää viestin",
+      "enterSendsHint": "Kun pois päältä, Enter aloittaa uuden rivin ja {{key}} lähettää viestin."
     },
     "voiceText": {
       "title": "Puheen litterointi",
@@ -1238,7 +1240,9 @@
       "from_everyone": "Kaikki",
       "from_accepted": "Vain hyväksytyt keskustelut",
       "fromHint_everyone": "Uusi ihminen voi soittaa sinulle enintään 3 kertaa ennen kuin hyväksyt hänen keskustelunsa.",
-      "fromHint_accepted": "Vain yhteystietosi ja hyväksymäsi keskustelut soivat. Muille kerrotaan, että he tarvitsevat lupasi; sinä näet vastaamattoman puhelun."
+      "fromHint_accepted": "Vain yhteystietosi ja hyväksymäsi keskustelut soivat. Muille kerrotaan, että he tarvitsevat lupasi; sinä näet vastaamattoman puhelun.",
+      "noCapture": "Pyydä aina puheluita ilman kuvakaappauksia",
+      "noCaptureHint": "Puhelut eivät näy kuvakaappauksissa eivätkä näytön tallenteissa."
     },
     "bots": {
       "title": "Botit",
@@ -1492,6 +1496,16 @@
       "callLater": "Soita minulle myöhemmin",
       "own": "Oma viesti",
       "send": "Hylkää ja lähetä"
+    },
+    "noCapture": {
+      "button": "Ei kaappauksia",
+      "blocked": "Kuvakaappaukset on estetty tässä puhelussa",
+      "peerCannot": "Käyttäjän {{name}} laite ei voi estää kuvakaappauksia",
+      "devicesCannot": "Laitteet, jotka eivät voi estää kuvakaappauksia: {{n}}",
+      "asked": "Järjestäjältä on kysytty",
+      "wants": "{{name}} pyytää konferenssia ilman kaappauksia",
+      "declined": "Järjestäjä hylkäsi konferenssin ilman kaappauksia",
+      "allow": "Salli"
     }
   },
   "kt": {
@@ -2161,6 +2175,9 @@
     "tile": "Tallennetaan",
     "banner": "tallennetaan",
     "peerStarted": "{{name}} aloitti tämän puhelun tallentamisen.",
+    "wants": "{{name}} haluaa tallentaa tämän konferenssin",
+    "agree": "Hyväksy",
+    "left": "Poistuit konferenssista, koska et hyväksynyt tallennusta",
     "noticeStarted": "⏺ Aloitin tämän konferenssin tallentamisen.",
     "noticeStopped": "⏹ Lopetin tämän konferenssin tallentamisen.",
     "unsupported": "Tämä tietokone ei voi tallentaa puheluita.",
@@ -3053,7 +3070,9 @@
     "leftDay_one": "katoaa {{count}} päivän kuluttua",
     "leftDay_other": "katoaa {{count}} päivän kuluttua",
     "agoDay_one": "{{count}} päivä sitten",
-    "agoDay_other": "{{count}} päivää sitten"
+    "agoDay_other": "{{count}} päivää sitten",
+    "soundOn": "Ääni päälle",
+    "soundOff": "Ääni pois"
   },
   "chatLock": {
     "locked": "Lukittu keskustelu",

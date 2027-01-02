@@ -959,7 +959,9 @@ rpc_table! {
     call_log_mark_seen() -> crate::engine::CallLogState => |i| i.call_log_mark_seen();
     call_log_delete(req: crate::engine::CallLogDeleteRequest) -> () => |i| i.call_log_delete(req);
     call_log_clear() -> () => |i| i.call_log_clear();
+    // The STUN / TURN servers of calls (engine/ice_servers.rs).
     get_ice_servers() -> Value => |i| i.get_ice_servers().await;
+    prepare_ice_servers() -> Value => |i| i.prepare_ice_servers().await;
     // Direct file transfers (engine/file_transfers.rs).
     file_transfer_offer(req: crate::engine::file_transfers::TransferOfferRequest) -> crate::engine::file_transfers::TransferOffered => |i| i.file_transfer_offer(req).await;
     file_transfer_signal(req: crate::engine::file_transfers::TransferSignalRequest) -> () => |i| i.file_transfer_signal(req).await;

@@ -43,6 +43,21 @@ describe("the end of a pause read back at startup", () => {
     expect(stored.has(KEY)).toBe(false);
   });
 
+  it("stays protected during a pause while something on screen needs it", async () => {
+    const { useScreenProtection, holdScreenProtection } = await load("0");
+    const { setWindowContentProtected } = await import("./platform");
+    const last = () => vi.mocked(setWindowContentProtected).mock.lastCall?.[0];
+    const release = holdScreenProtection();
+    useScreenProtection.getState().pause();
+    expect(last()).toBe(true);
+    const second = holdScreenProtection();
+    second();
+    second();
+    expect(last()).toBe(true);
+    release();
+    expect(last()).toBe(false);
+  });
+
   it("is protected after the end, and with a value that is not a time", async () => {
     expect((await load(String(NOW - 1))).useScreenProtection.getState().enabled).toBe(true);
     vi.resetModules();

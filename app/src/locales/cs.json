@@ -1078,7 +1078,9 @@
       "importConfirmTitle": "Ověřit tato telefonní čísla na serveru?",
       "importConfirmBody": "Aby se zjistilo, kdo používá {{appName}}, odešlou se telefonní čísla z tohoto adresáře (nikdy jména) na server jako hashe SHA-256. Takové hashe toho moc neskryjí: server by mohl každé číslo zjistit vyzkoušením všech. Porovnává je jen s účty, které se rozhodly být dohledatelné, a neukládá je. Odesílají se jen čísla, která vypadají platně, nejvýš 3000 denně.",
       "importConfirm": "Odeslat a ověřit",
-      "importUnchecked": "Neověřeno (dosažen limit): {{count}} čísel."
+      "importUnchecked": "Neověřeno (dosažen limit): {{count}} čísel.",
+      "enterSends": "Enter odešle zprávu",
+      "enterSendsHint": "Když je vypnuto, Enter začne nový řádek a {{key}} odešle zprávu."
     },
     "voiceText": {
       "title": "Přepis hlasu",
@@ -1268,7 +1270,9 @@
       "from_everyone": "Všichni",
       "from_accepted": "Jen přijaté chaty",
       "fromHint_everyone": "Nový člověk ti může zavolat až 3krát, než přijmeš jeho chat.",
-      "fromHint_accepted": "Zvoní jen tvé kontakty a chaty, které jsi přijal. Ostatní se dozví, že potřebují tvé svolení; ty uvidíš zmeškaný hovor."
+      "fromHint_accepted": "Zvoní jen tvé kontakty a chaty, které jsi přijal. Ostatní se dozví, že potřebují tvé svolení; ty uvidíš zmeškaný hovor.",
+      "noCapture": "Vždy žádat o hovory bez snímků obrazovky",
+      "noCaptureHint": "Hovory se neobjeví na snímcích ani záznamech obrazovky."
     },
     "bots": {
       "title": "Boti",
@@ -1522,6 +1526,16 @@
       "callLater": "Zavolejte mi později",
       "own": "Vlastní zpráva",
       "send": "Odmítnout a odeslat"
+    },
+    "noCapture": {
+      "button": "Bez snímků",
+      "blocked": "Snímky obrazovky jsou v tomto hovoru blokované",
+      "peerCannot": "Zařízení uživatele {{name}} nedokáže blokovat snímky obrazovky",
+      "devicesCannot": "Zařízení, která nedokážou blokovat snímky obrazovky: {{n}}",
+      "asked": "Organizátor byl požádán",
+      "wants": "{{name}} žádá o konferenci bez snímků",
+      "declined": "Organizátor odmítl konferenci bez snímků",
+      "allow": "Povolit"
     }
   },
   "kt": {
@@ -2201,6 +2215,9 @@
     "tile": "Nahrávání",
     "banner": "nahrává se",
     "peerStarted": "{{name}} začíná nahrávat tento hovor.",
+    "wants": "{{name}} chce nahrát tuto konferenci",
+    "agree": "Souhlasím",
+    "left": "Konferenci jste opustili, protože jste nesouhlasili s nahráváním",
     "noticeStarted": "⏺ Začal(a) jsem nahrávat tuto konferenci.",
     "noticeStopped": "⏹ Přestal(a) jsem nahrávat tuto konferenci.",
     "unsupported": "Tento počítač nemůže nahrávat hovory.",
@@ -3119,7 +3136,9 @@
     "agoDay_one": "před {{count}} dnem",
     "agoDay_few": "před {{count}} dny",
     "agoDay_many": "před {{count}} dne",
-    "agoDay_other": "před {{count}} dny"
+    "agoDay_other": "před {{count}} dny",
+    "soundOn": "Zapnout zvuk",
+    "soundOff": "Vypnout zvuk"
   },
   "chatLock": {
     "locked": "Zamčený chat",

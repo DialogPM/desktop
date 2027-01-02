@@ -1036,7 +1036,9 @@
       "importConfirmTitle": "Kiểm tra các số điện thoại này với máy chủ?",
       "importConfirmBody": "Để biết ai dùng {{appName}}, các số điện thoại trong danh bạ này (không bao giờ có tên) được gửi lên máy chủ dưới dạng hàm băm SHA-256. Hàm băm như vậy không che giấu được nhiều: máy chủ có thể tìm ra từng số bằng cách thử tất cả. Máy chủ chỉ so sánh chúng với các tài khoản đã chọn cho phép tìm thấy và không lưu lại. Chỉ gửi những số trông hợp lệ, tối đa 3000 số mỗi ngày.",
       "importConfirm": "Gửi và kiểm tra",
-      "importUnchecked": "Chưa kiểm tra (đã đạt giới hạn): {{count}} số."
+      "importUnchecked": "Chưa kiểm tra (đã đạt giới hạn): {{count}} số.",
+      "enterSends": "Enter gửi tin nhắn",
+      "enterSendsHint": "Khi tắt, Enter xuống dòng và {{key}} gửi tin nhắn."
     },
     "voiceText": {
       "title": "Chuyển giọng nói thành văn bản",
@@ -1223,7 +1225,9 @@
       "from_everyone": "Mọi người",
       "from_accepted": "Chỉ cuộc trò chuyện đã chấp nhận",
       "fromHint_everyone": "Người mới có thể gọi cho bạn tối đa 3 lần trước khi bạn chấp nhận cuộc trò chuyện của họ.",
-      "fromHint_accepted": "Chỉ danh bạ của bạn và các cuộc trò chuyện bạn đã chấp nhận mới đổ chuông. Người khác được báo là cần bạn cho phép; bạn thấy một cuộc gọi nhỡ."
+      "fromHint_accepted": "Chỉ danh bạ của bạn và các cuộc trò chuyện bạn đã chấp nhận mới đổ chuông. Người khác được báo là cần bạn cho phép; bạn thấy một cuộc gọi nhỡ.",
+      "noCapture": "Luôn yêu cầu cuộc gọi không chụp màn hình",
+      "noCaptureHint": "Cuộc gọi không xuất hiện trong ảnh chụp và bản ghi màn hình."
     },
     "bots": {
       "title": "Bot",
@@ -1477,6 +1481,16 @@
       "callLater": "Gọi lại cho tôi sau nhé",
       "own": "Tin nhắn của bạn",
       "send": "Từ chối và gửi"
+    },
+    "noCapture": {
+      "button": "Không chụp màn hình",
+      "blocked": "Chụp màn hình bị chặn trong cuộc gọi này",
+      "peerCannot": "Thiết bị của {{name}} không thể chặn chụp màn hình",
+      "devicesCannot": "Số thiết bị không thể chặn chụp màn hình: {{n}}",
+      "asked": "Đã hỏi người tổ chức",
+      "wants": "{{name}} đề nghị hội nghị không chụp màn hình",
+      "declined": "Người tổ chức đã từ chối hội nghị không chụp màn hình",
+      "allow": "Cho phép"
     }
   },
   "kt": {
@@ -2141,6 +2155,9 @@
     "tile": "Đang ghi",
     "banner": "đang được ghi",
     "peerStarted": "{{name}} đã bắt đầu ghi cuộc gọi này.",
+    "wants": "{{name}} muốn ghi hội nghị này",
+    "agree": "Đồng ý",
+    "left": "Bạn đã rời hội nghị vì không đồng ý với việc ghi",
     "noticeStarted": "⏺ Tôi đã bắt đầu ghi hội nghị này.",
     "noticeStopped": "⏹ Tôi đã dừng ghi hội nghị này.",
     "unsupported": "Máy tính này không thể ghi cuộc gọi.",
@@ -3020,7 +3037,9 @@
     "hours_other": "{{count}} giờ",
     "visibleHours_other": "Hiển thị trong {{count}} giờ",
     "leftDay_other": "biến mất sau {{count}} ngày",
-    "agoDay_other": "{{count}} ngày trước"
+    "agoDay_other": "{{count}} ngày trước",
+    "soundOn": "Bật âm thanh",
+    "soundOff": "Tắt âm thanh"
   },
   "chatLock": {
     "locked": "Cuộc trò chuyện đã khóa",

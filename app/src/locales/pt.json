@@ -1050,7 +1050,9 @@
       "importConfirmTitle": "Verificar estes números de telefone com o servidor?",
       "importConfirmBody": "Para saber quem usa a {{appName}}, os números de telefone desta agenda (nunca os nomes) são enviados ao servidor como hashes SHA-256. Esses hashes escondem pouco: o servidor poderia descobrir cada número experimentando-os todos. Apenas os compara com as contas que escolheram ser encontráveis e não os guarda. Só são enviados os números que parecem válidos, no máximo 3000 por dia.",
       "importConfirm": "Enviar e verificar",
-      "importUnchecked": "Não verificados (limite atingido): {{count}} números."
+      "importUnchecked": "Não verificados (limite atingido): {{count}} números.",
+      "enterSends": "Enter envia a mensagem",
+      "enterSendsHint": "Quando desativado, Enter começa uma nova linha e {{key}} envia a mensagem."
     },
     "voiceText": {
       "title": "Transcrição de voz",
@@ -1238,7 +1240,9 @@
       "from_everyone": "Todos",
       "from_accepted": "Só conversas aceitas",
       "fromHint_everyone": "Alguém novo pode ligar para você até 3 vezes antes de você aceitar a conversa.",
-      "fromHint_accepted": "Só tocam seus contatos e as conversas que você aceitou. Os outros ficam sabendo que precisam da sua permissão; você vê uma chamada perdida."
+      "fromHint_accepted": "Só tocam seus contatos e as conversas que você aceitou. Os outros ficam sabendo que precisam da sua permissão; você vê uma chamada perdida.",
+      "noCapture": "Pedir sempre chamadas sem capturas",
+      "noCaptureHint": "As chamadas ficam fora das capturas e gravações de tela."
     },
     "bots": {
       "title": "Bots",
@@ -1492,6 +1496,16 @@
       "callLater": "Ligue-me mais tarde",
       "own": "A sua mensagem",
       "send": "Recusar e enviar"
+    },
+    "noCapture": {
+      "button": "Sem capturas",
+      "blocked": "As capturas estão bloqueadas nesta chamada",
+      "peerCannot": "O dispositivo de {{name}} não consegue bloquear capturas",
+      "devicesCannot": "Dispositivos que não conseguem bloquear capturas: {{n}}",
+      "asked": "O pedido foi enviado ao organizador",
+      "wants": "{{name}} pede uma conferência sem capturas",
+      "declined": "O organizador recusou uma conferência sem capturas",
+      "allow": "Permitir"
     }
   },
   "kt": {
@@ -2161,6 +2175,9 @@
     "tile": "Gravando",
     "banner": "sendo gravada",
     "peerStarted": "{{name}} começou a gravar esta chamada.",
+    "wants": "{{name}} quer gravar esta conferência",
+    "agree": "Concordar",
+    "left": "Você saiu da conferência porque não concordou com a gravação",
     "noticeStarted": "⏺ Comecei a gravar esta conferência.",
     "noticeStopped": "⏹ Parei de gravar esta conferência.",
     "unsupported": "Este computador não pode gravar chamadas.",
@@ -3053,7 +3070,9 @@
     "leftDay_one": "desaparece em {{count}} dia",
     "leftDay_other": "desaparece em {{count}} dias",
     "agoDay_one": "há {{count}} dia",
-    "agoDay_other": "há {{count}} dias"
+    "agoDay_other": "há {{count}} dias",
+    "soundOn": "Ativar som",
+    "soundOff": "Desativar som"
   },
   "chatLock": {
     "locked": "Conversa bloqueada",

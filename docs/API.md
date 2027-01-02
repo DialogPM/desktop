@@ -38,6 +38,7 @@ Conventions
   "registration_enabled": true,
   "phone_verification_enabled": true,
   "phone_confirm_enabled": false,
+  "call_stats_version": 3,
   "phone_confirm_number": null,
   "stories_enabled": false,
   "public_stories": false,
@@ -47,6 +48,8 @@ Conventions
   "max_devices": 6,
   "calls_relay_strangers": false,
   "calls_relay_policy": "user",
+  "call_rules": {"prepare_ringing": true, "early_candidates": true, "video_models": [], "echo_models": [],
+                 "no_capture": true, "consent_seconds": 30},
   "defaults": {"call_show_caller": true, "call_system_history": true},
   "kt_public_key": "base64 (32-byte Ed25519 key)",
   "client_versions": {
@@ -68,6 +71,9 @@ stories are on: the server has public stories, and takes the note that an accoun
 "Public stories" and "Story reports"). `phone_confirm_enabled` and `phone_confirm_number` (server-rs): a phone
 number can be confirmed by a code sent from it to that number (§2, "Confirmation by inbound
 message"); the number is `null` while it is off. All absent on an older server: apps offer neither.
+
+`call_stats_version` (server-rs): the newest layout of the call statistics that
+`POST /v1/calls/feedback` takes (§16). Absent on an older server: 2.
 
 `client_versions` (server-rs) is what the operator announces in the admin settings, per platform
 (`desktop`, `android`, `ios`), as plain `major.minor.patch` versions; the object, a platform or
@@ -98,6 +104,32 @@ An absent key (an older server) or an unknown value means `user`. Apps read the 
 they connect. The user's stored setting is not changed: it counts again when the policy goes back
 to `user`, and direct file transfers (section 16) always follow it. Apps from before this setting
 ignore the key and keep respecting the user's choice.
+
+`call_rules` (server-rs) says how the apps behave in calls, chosen by the operator in the admin
+settings. Always present, with every key:
+
+- `prepare_ringing` (default `true`): a device that is called opens its connection while it rings;
+  when `false`, only once the call is answered.
+- `early_candidates` (default `true`): the caller's ICE candidates are sent while it rings, to
+  people whose chat is accepted; when `false`, they are held until the answer.
+- `video_models` (default empty): `[{"model": "SM-A12*", "no_vp9": true, "start": "480"}]`, phones
+  that send simpler video. `model` is Android's `Build.MODEL` or the iOS machine identifier, whole
+  or its beginning followed by `*`, compared without regard to case. `no_vp9`: VP9 is not used.
+  `start`: the largest picture the camera is opened at, `"720"`, `"480"` or `"360"`; `null` leaves
+  it to the app. Every matching entry counts, and an entry only takes away from what the app would
+  do by itself.
+- `echo_models` (default empty): models, written the same way, of the Android phones that cancel
+  echo and noise in the app rather than in the phone's hardware. It takes effect at the app's next
+  start if calls were already used in this one.
+- `no_capture` (default `true`): the apps offer calls without captures. When `false`, the button
+  and the setting are hidden and the capability is not announced; a call already protected stays
+  so, and a request from the other side is still honoured.
+- `consent_seconds` (default 30, 10..120): how long a participant of a conference has to agree to a
+  recording before leaving it.
+
+Apps read it each time they connect and every 15 minutes while connected, and keep the last value.
+An absent key (an older server) or a value that cannot be read means the default. Desktop and web
+apps ignore `video_models` and `echo_models`.
 
 `defaults` (server-rs) holds the defaults of per-device settings of the apps, chosen by the
 operator in the admin settings; an app follows a default until its user changes that setting on
@@ -975,15 +1007,20 @@ is deleted by the background job. Absent: `CHATAPP_MESSAGE_TTL_DAYS`. An older s
 
 ### Stories (client side, informative)
 
-A photo or a text, each with an optional link, that the author's contacts see for 24 hours; rules in
+A photo, a short video or a text, each with an optional link, that the author's contacts see for 24 hours; rules in
 crates/chat-core/src/engine/stories.rs. End-to-end encrypted content like the above, sent pairwise
 (sealed where a message would be), never to a group; the server has no endpoint for it. Those of
 "Public stories" below are something else: public content, kept by the server.
 
-* `{"t":"story","a":"post","id","kind":"photo"|"text","text"?,"background"?,"link"?,"photo"?,"created_at"}`:
+* `{"t":"story","a":"post","id","kind":"photo"|"text"|"video","text"?,"background"?,"link"?,"photo"?,"created_at"}`:
   a new story. `text` is the text or the caption (up to 500 characters), `background` is `#rrggbb`
   (text only), `link` an http or https address without a user name in it (up to 2 048), `photo` an
   attachment pointer as in a message, the same for everyone (uploaded once, `ttl_seconds` 86400).
+  Of a `video` story `photo` is the pointer of the video: pointer `kind` `video`, `duration_ms` (at most
+  30 seconds; a receiver takes up to one more), `width`, `height` and `thumbnail`, a still frame shown
+  until the video is there; at most 24 MiB, MP4 or MOV. The receiver measures the file itself once it is
+  downloaded and drops one that is no video or is longer. Apps from before videos do not know the story's
+  kind and drop it whole, so none of them takes a video for a photo.
   The envelope's `timestamp` is another one for each account it goes to (apps up to 1.0.39 and desktop
   0.2.35: `created_at` for all), the same when that copy is sent again; a `resend_request` names it.
   `"audience": [account ids]` is only in the copy for the author's own other devices.
@@ -1071,7 +1108,8 @@ ordinary direct message with `DataMessage.story`, as for other stories.
 ### Story reports (server-rs)
 
 `POST /v1/stories/posted` `{"kind": "text" | "photo" | "link"}` → **204**: the logged-in account has just
-posted a story for its contacts (`link`: a text story that is only a link). The operator sees how much
+posted a story for its contacts (`link`: a text story that is only a link; a video is reported as `photo`,
+because the server knows no other kind). The operator sees how much
 stories are used and by whom (docs/ADMIN-API.md, "Stories"). Nothing else can be sent: another field is
 `400`, so neither the content nor the number of people it went to is ever there. Kept 90 days. `403` while
 stories are off. The server stores the day (UTC), not the time. A client sends it 5 to 60 minutes after the
@@ -1087,8 +1125,10 @@ closes first). Public stories are recorded by their own endpoint.
   `StoryAuthor`: `{"account_id", "name", "avatar_path", "official", "public", "has_new", "stories"}`
   (`official`: the operator's label or null; `public`: has a public story now). A `Story` has `"public"`
   and `"can_like"`; of one's own public story `views` is the server's count and `likes` is 0.
-* `story_post` `{"kind", "text"?, "background"?, "link"?, "photo"?, "audience"?, "duration_seconds"?}` →
-  `Story`. `audience`: `"contacts"` (default) or `"everyone"`. `duration_seconds`: for everyone 3 600 to
+* `story_post` `{"kind", "text"?, "background"?, "link"?, "photo"?, "video"?, "audience"?, "duration_seconds"?}` →
+  `Story`. `video`: `{"path" | "data_base64", "width"?, "height"?, "thumbnail"?}`, for contacts only (the
+  server takes no public video); its length is read from the file, and a longer or larger one is
+  `invalid_input`. `Story.photo` of a video has `duration_ms`. `audience`: `"contacts"` (default) or `"everyone"`. `duration_seconds`: for everyone 3 600 to
   the server's most (default 86 400); for contacts only 86 400. `forbidden` when the account may not.
 * `story_delete`, `story_retry`, `story_mark_seen`, `story_download`, `story_reply`: the same for both.
   `story_like` refuses a public story (`invalid_input`).
@@ -1667,12 +1707,22 @@ and the same on all of the account's devices (vault settings record):
   group invitations keep their own rule. Records from older apps carry neither field: the
   defaults.
 
-`GET /v1/calls/ice` (auth) → `{ "ice_servers": [RTCIceServer...], "ttl": 43200 }`. TURN
+`GET /v1/calls/ice` (auth) → `{ "ice_servers": [RTCIceServer...], "ttl": 43200, "counted": true }`. TURN
 entries carry short-lived coturn REST credentials (see server/README.md). Empty when the
 server has no TURN/STUN configured. A `turn:` URL configured without a transport is returned
 twice, `?transport=udp` then `?transport=tcp`; with `CHATAPP_TURN_TLS_PORT` every TURN host is
 also returned as `turns:<host>:<port>?transport=tcp` (networks that block UDP or let only HTTPS
 out). One credential covers all of them.
+
+An app asks when it starts or accepts a call or joins a group call, and the request counts one
+call session in the day's totals (`call_sessions`, docs/ADMIN-API.md). `?count=0` asks ahead of a
+call that may never happen (one that still rings): nothing is counted and the answer says
+`"counted": false`. `POST /v1/calls/session` (auth, no body needed) → 204 counts a session of an
+app that still had the list; 240 an hour per account. Which account it was is not kept. Servers
+from before `counted` have no `/v1/calls/session` and count every request for the list.
+
+The core keeps the list in memory for half of `ttl` (at most 12 hours), for one account on one
+server, until that account signs out (crates/chat-core/src/engine/ice_servers.rs).
 
 `POST /v1/calls/sfu` (auth) `{ "room": "<32 lower-case hex>" }` → `{ "url": "https://sfu.example",
 "token": "v1.<room>.<expiry>.<nonce>.<mac>", "expires_at": <unix seconds> }`. An admission token
@@ -1723,6 +1773,23 @@ With `"v": 2` these optional fields, about how the connection was made, are acce
 | `device` | 1..64 characters, only letters, digits, space and `-_.,()/+` (the device model, `Pixel 8`) |
 | `os` | 1..32 characters, the same characters (`Android 14`, `macOS 15.2`) |
 
+With `"v": 3` (servers whose `GET /v1/info` says `call_stats_version` 3 or more; with a lower `v`
+they are refused) also these optional fields, about the steps of the setup and what the picture
+and the sound were made with:
+
+| field | value |
+|---|---|
+| `ice_fetch_ms`, `media_ms` | 0..600000: how long the call waited for the list of servers, and for the microphone and camera |
+| `first_cand_ms`, `answer_ms`, `ice_up_ms` | 0..600000, from the start of the call on this side: to the first local candidate, to the answer (received by the caller, sent by the callee), to the network path being up |
+| `limited_cpu`, `limited_net` | 0..100: share of the readings (%) in which the video sent was held back by the processor, by the bandwidth |
+| `encoder`, `decoder` | 1..64 characters, the same characters as `device`: names of the video encoder and decoder |
+| `sent_fps`, `recv_fps` | 0..1000: frames per second of the video sent and received, at the end |
+| `sent_w`, `sent_h`, `recv_w`, `recv_h` | 0..16384: its width and height |
+| `concealed` | 0..100: received sound made up to fill gaps (%) |
+| `loss_out_p50`, `loss_out_p90` | 0..100: % of sent audio packets lost, as the other side reported (`loss_*` are the received ones) |
+
+The core takes these fields out (`v` 2) for a server that does not say it knows them.
+
 Anything else in them is refused (400). They are not counted in the totals.
 
 **Reports of bad calls.** A rating of 3 stars or less that came with `stats` is also kept as
@@ -1738,7 +1805,8 @@ no report.
 
 Client commands (core): `call_signal`, `record_call` (call history entry in the
 conversation, system event `call` with value `{"status", "duration_ms"}`, plus `"dropped": true`
-for an answered call whose connection was lost), `get_ice_servers`,
+for an answered call whose connection was lost), `get_ice_servers`, `prepare_ice_servers` (the
+same list asked ahead of a call: nothing is counted),
 `call_feedback`;
 event `call_signal`. An offer older than 60 s on arrival is recorded as a missed call instead
 of ringing.

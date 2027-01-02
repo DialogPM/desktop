@@ -1064,7 +1064,9 @@
       "importConfirmTitle": "Verifici aceste numere de telefon cu serverul?",
       "importConfirmBody": "Ca să afle cine folosește {{appName}}, numerele de telefon din această agendă (niciodată numele) sunt trimise serverului ca hash-uri SHA-256. Asemenea hash-uri nu ascund mare lucru: serverul ar putea afla fiecare număr încercându-le pe toate. El doar le compară cu conturile care au ales să fie găsibile și nu le păstrează. Se trimit doar numerele care par valide, cel mult 3000 pe zi.",
       "importConfirm": "Trimite și verifică",
-      "importUnchecked": "Neverificate (limită atinsă): {{count}} numere."
+      "importUnchecked": "Neverificate (limită atinsă): {{count}} numere.",
+      "enterSends": "Enter trimite mesajul",
+      "enterSendsHint": "Când e oprit, Enter face rând nou, iar {{key}} trimite mesajul."
     },
     "voiceText": {
       "title": "Transcriere vocală",
@@ -1253,7 +1255,9 @@
       "from_everyone": "Toată lumea",
       "from_accepted": "Doar conversațiile acceptate",
       "fromHint_everyone": "Cineva nou te poate suna de cel mult 3 ori până îi accepți conversația.",
-      "fromHint_accepted": "Sună doar contactele tale și conversațiile pe care le-ai acceptat. Ceilalți află că au nevoie de permisiunea ta; tu vezi un apel pierdut."
+      "fromHint_accepted": "Sună doar contactele tale și conversațiile pe care le-ai acceptat. Ceilalți află că au nevoie de permisiunea ta; tu vezi un apel pierdut.",
+      "noCapture": "Cere mereu apeluri fără capturi",
+      "noCaptureHint": "Apelurile rămân în afara capturilor și înregistrărilor de ecran."
     },
     "bots": {
       "title": "Boți",
@@ -1507,6 +1511,16 @@
       "callLater": "Sună-mă mai târziu",
       "own": "Mesajul tău",
       "send": "Respinge și trimite"
+    },
+    "noCapture": {
+      "button": "Fără capturi",
+      "blocked": "Capturile sunt blocate în acest apel",
+      "peerCannot": "Dispozitivul lui {{name}} nu poate bloca capturile",
+      "devicesCannot": "Dispozitive care nu pot bloca capturile: {{n}}",
+      "asked": "Organizatorul a fost întrebat",
+      "wants": "{{name}} cere o conferință fără capturi",
+      "declined": "Organizatorul a refuzat o conferință fără capturi",
+      "allow": "Permite"
     }
   },
   "kt": {
@@ -2181,6 +2195,9 @@
     "tile": "Înregistrează",
     "banner": "se înregistrează",
     "peerStarted": "{{name}} a început să înregistreze apelul.",
+    "wants": "{{name}} vrea să înregistreze conferința",
+    "agree": "Sunt de acord",
+    "left": "Ai ieșit din conferință pentru că nu ai acceptat înregistrarea",
     "noticeStarted": "⏺ Am început să înregistrez această conferință.",
     "noticeStopped": "⏹ Am oprit înregistrarea conferinței.",
     "unsupported": "Acest calculator nu poate înregistra apeluri.",
@@ -3086,7 +3103,9 @@
     "leftDay_other": "dispare în {{count}} de zile",
     "agoDay_one": "acum o zi",
     "agoDay_few": "acum {{count}} zile",
-    "agoDay_other": "acum {{count}} de zile"
+    "agoDay_other": "acum {{count}} de zile",
+    "soundOn": "Pornește sunetul",
+    "soundOff": "Oprește sunetul"
   },
   "chatLock": {
     "locked": "Conversație blocată",

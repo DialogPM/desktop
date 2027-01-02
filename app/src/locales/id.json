@@ -1036,7 +1036,9 @@
       "importConfirmTitle": "Periksa nomor telepon ini dengan server?",
       "importConfirmBody": "Untuk mengetahui siapa yang memakai {{appName}}, nomor telepon di buku alamat ini (tidak pernah namanya) dikirim ke server sebagai hash SHA-256. Hash seperti itu tidak banyak menyembunyikan: server bisa menemukan setiap nomor dengan mencoba semuanya. Server hanya membandingkannya dengan akun yang memilih bisa ditemukan dan tidak menyimpannya. Hanya nomor yang tampak valid yang dikirim, paling banyak 3000 per hari.",
       "importConfirm": "Kirim dan periksa",
-      "importUnchecked": "Tidak diperiksa (batas tercapai): {{count}} nomor."
+      "importUnchecked": "Tidak diperiksa (batas tercapai): {{count}} nomor.",
+      "enterSends": "Enter mengirim pesan",
+      "enterSendsHint": "Jika mati, Enter membuat baris baru dan {{key}} mengirim pesan."
     },
     "voiceText": {
       "title": "Transkripsi suara",
@@ -1223,7 +1225,9 @@
       "from_everyone": "Semua orang",
       "from_accepted": "Hanya chat yang diterima",
       "fromHint_everyone": "Orang baru bisa menelepon Anda hingga 3 kali sebelum Anda menerima chat mereka.",
-      "fromHint_accepted": "Hanya kontak Anda dan chat yang Anda terima yang berdering. Yang lain diberi tahu bahwa mereka perlu izin Anda; Anda melihat panggilan tak terjawab."
+      "fromHint_accepted": "Hanya kontak Anda dan chat yang Anda terima yang berdering. Yang lain diberi tahu bahwa mereka perlu izin Anda; Anda melihat panggilan tak terjawab.",
+      "noCapture": "Selalu minta panggilan tanpa tangkapan layar",
+      "noCaptureHint": "Panggilan tidak muncul di tangkapan dan rekaman layar."
     },
     "bots": {
       "title": "Bot",
@@ -1477,6 +1481,16 @@
       "callLater": "Telepon saya nanti",
       "own": "Pesan Anda sendiri",
       "send": "Tolak dan kirim"
+    },
+    "noCapture": {
+      "button": "Tanpa tangkapan",
+      "blocked": "Tangkapan layar diblokir dalam panggilan ini",
+      "peerCannot": "Perangkat {{name}} tidak dapat memblokir tangkapan layar",
+      "devicesCannot": "Perangkat yang tidak dapat memblokir tangkapan layar: {{n}}",
+      "asked": "Penyelenggara sudah ditanya",
+      "wants": "{{name}} meminta konferensi tanpa tangkapan",
+      "declined": "Penyelenggara menolak konferensi tanpa tangkapan",
+      "allow": "Izinkan"
     }
   },
   "kt": {
@@ -2141,6 +2155,9 @@
     "tile": "Merekam",
     "banner": "sedang direkam",
     "peerStarted": "{{name}} mulai merekam panggilan ini.",
+    "wants": "{{name}} ingin merekam konferensi ini",
+    "agree": "Setuju",
+    "left": "Anda keluar dari konferensi karena tidak menyetujui perekaman",
     "noticeStarted": "⏺ Saya mulai merekam konferensi ini.",
     "noticeStopped": "⏹ Saya berhenti merekam konferensi ini.",
     "unsupported": "Komputer ini tidak dapat merekam panggilan.",
@@ -3020,7 +3037,9 @@
     "hours_other": "{{count}} jam",
     "visibleHours_other": "Terlihat selama {{count}} jam",
     "leftDay_other": "hilang dalam {{count}} hari",
-    "agoDay_other": "{{count}} hari lalu"
+    "agoDay_other": "{{count}} hari lalu",
+    "soundOn": "Nyalakan suara",
+    "soundOff": "Matikan suara"
   },
   "chatLock": {
     "locked": "Obrolan terkunci",

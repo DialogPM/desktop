@@ -29,6 +29,11 @@
 // one-to-one call only once its pair with the other is connected in the group call, so the
 // voice does not drop; if that does not happen in time the group call is left and this call goes
 // on. Only with a peer that announced "group" in `caps`: an older version would drop the "move".
+//
+// Calls without captures (lib/callPrivacy.ts, `protectCall`): either side asks, in its offer /
+// answer (`protect: true`, the setting) or with "protect" `{on: true}`, and both keep the call out
+// of screenshots and recordings until it ends. `caps` says "no_capture" where the device can.
+// When a person is added, the group call it continues as is kept out of them too.
 
 import { BRAND_NAME } from "../brand";
 import { notifications } from "@mantine/notifications";
@@ -36,22 +41,25 @@ import { create } from "zustand";
 import i18n from "../i18n";
 import { api } from "../lib/api";
 import { getAppearance } from "../lib/appearance";
-import type { CallRecordStatus, CallSignalEvent, CallSignalKind } from "../lib/backend";
+import type { CallPrivacy, CallRecordStatus, CallSignalEvent, CallSignalKind } from "../lib/backend";
 import { CALL_CAPS, callGroupName, cameraPlan, moveTarget, peerSupportsCamera, peerSupportsGroup } from "../lib/callCamera";
+import { alwaysAsk, CAPTURE_CAP, isProtected, mergePrivacy, NO_PRIVACY, saysNoCapture } from "../lib/callPrivacy";
 import { cleanCandidate, cleanReaction, isSingleEmoji, MAX_REMOTE_ICE, validSdp } from "../lib/callChecks";
 import { burstOk, clearReactions, showReaction } from "../lib/callReactions";
-import { blockedByCallSettings, lowData, relayCandidate, relayOnly, relayStrangers } from "../lib/callSettings";
+import { blockedByCallSettings, callRules, lowData, relayCandidate, relayOnly, relayStrangers } from "../lib/callSettings";
 import { autoAnswerBringForward, autoAnswerWindow, showNotification } from "../lib/platform";
 import { playAutoAnswered, startRingback, startRingtone } from "../lib/sounds";
+import { holdScreenProtection } from "../lib/screenProtection";
 import { displayOptions, usableSound } from "../lib/screenSound";
 import { audioSenders, CallVoiceFx, useCallAudioPrefs, type VoiceEffect } from "../lib/voiceFx";
 import { CallDiagnostics, networkKind, thisComputer, type CallDevice, type CallEnd, type CallRole } from "../lib/callStats";
 import { AudioBitrate, onCellular, peerBitrateCap, prioritizeAudio, QualityMeter, tuned, VIDEO_MIN_BITRATE, videoBudget, type Quality, type SenderCaps } from "../lib/callAudio";
-import { preferVideoCodecs, VideoAdapter } from "../lib/callVideo";
+import { canOpenAhead, holdLocalIce, resendEarlyIce } from "../lib/callSetup";
+import { cameraConstraints, preferVideoCodecs, VideoAdapter } from "../lib/callVideo";
 import { applySpeaker, onDeviceChange, openDevice, refreshDevices, replaceDeviceTrack, speakerAfterChange, trackDeviceGone, useDevicePrefs, watchDevices, withDevice, type MediaDeviceEntry } from "../lib/mediaDevices";
 import { getApp, upsertConversation } from "./app";
 import { callFinished } from "./callFeedback";
-import { inGroupCall, joinGroupCall, leaveGroupCall, refreshGroupCall, startGroupCall, useGroupCall } from "./groupCalls";
+import { inGroupCall, joinGroupCall, leaveGroupCall, protectGroupCall, refreshGroupCall, startGroupCall, useGroupCall } from "./groupCalls";
 
 /** Unanswered calls stop ringing after this long. */
 const RING_TIMEOUT_MS = 45_000;
@@ -118,6 +126,8 @@ export interface CallState {
   peerCanGroup: boolean;
   /** The call is being moved into a group call (a person was added). */
   moving: boolean;
+  /** Whether the call is kept out of captures (lib/callPrivacy.ts). */
+  privacy: CallPrivacy;
   /** We are sharing our screen (its video replaces the camera's on the wire). */
   screenOn: boolean;
   /** The peer's video is its screen, not its camera. */
@@ -177,8 +187,16 @@ interface Session {
   relay: boolean;
   /** Our relay-only setting: never fall back to a direct connection. */
   relayStrict: boolean;
-  /** Local candidates waiting to be sent (caller: until the answer names the device). */
+  /** Local candidates waiting to be sent (lib/callSetup.ts holdLocalIce). */
   localIce: RTCIceCandidateInit[];
+  /** Caller: our candidates may go out while it rings (the peer's chat was accepted before this
+   *  call), and our first offer is out. */
+  accepted: boolean;
+  offerSent: boolean;
+  /** Caller: the candidates sent to every device while it rang (lib/callSetup.ts resendEarlyIce). */
+  earlyIce: RTCIceCandidateInit[];
+  /** Ringing: the peer connection opened ahead of the answer (prepareAnswer). */
+  prepared: Promise<Prepared | null> | null;
   iceTimer: number;
   ringTimer: number;
   disconnectTimer: number;
@@ -215,6 +233,10 @@ interface Session {
   move: { conversationId: string; timer: number } | null;
   /** The output the peer's voice plays on (null: the system's default). */
   speaker: string | null;
+  /** Our offer asked for a call without captures (otherwise the peer is told when it answers). */
+  askedInOffer: boolean;
+  /** Ends the window's protection of a call without captures. */
+  unprotect: (() => void) | null;
 }
 
 let session: Session | null = null;
@@ -240,6 +262,10 @@ function newSession(callId: string): Session {
     relay: false,
     relayStrict: false,
     localIce: [],
+    accepted: false,
+    offerSent: false,
+    earlyIce: [],
+    prepared: null,
     iceTimer: 0,
     ringTimer: 0,
     disconnectTimer: 0,
@@ -267,6 +293,8 @@ function newSession(callId: string): Session {
     askTimer: 0,
     move: null,
     speaker,
+    askedInOffer: false,
+    unprotect: null,
   };
   return s;
 }
@@ -305,7 +333,7 @@ export async function iceServers(): Promise<RTCIceServer[]> {
 }
 
 export const AUDIO: MediaTrackConstraints = { echoCancellation: true, noiseSuppression: true, autoGainControl: true };
-export const VIDEO: MediaTrackConstraints = { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 }, facingMode: "user" };
+export const VIDEO: MediaTrackConstraints = cameraConstraints();
 
 /** The chosen microphone / camera (lib/mediaDevices.ts) was not there: the default is used. */
 export function deviceFallbackNotice() {
@@ -350,10 +378,12 @@ export async function localMedia(video: boolean): Promise<MediaStream | null> {
 function flushLocalIce() {
   const s = session;
   if (!s || s.localIce.length === 0) return;
-  // The caller waits for the answer: until then it does not know which device to talk to.
-  const call = useCall.getState().call;
-  if (call?.direction === "out" && s.peerDevice === null) return;
+  // Until the answer the caller does not know which device to talk to: all of them, or none.
+  const outgoing = useCall.getState().call?.direction === "out";
+  const peerKnown = s.peerDevice !== null;
+  if (holdLocalIce({ outgoing, peerKnown, accepted: s.accepted, offerSent: s.offerSent })) return;
   const candidates = s.localIce.splice(0);
+  if (outgoing && !peerKnown) s.earlyIce.push(...candidates);
   void signal("ice", { candidates });
 }
 
@@ -369,30 +399,70 @@ function relayUnavailable(s: Session, servers: RTCIceServer[]): boolean {
   return true;
 }
 
-function createPeerConnection(servers: RTCIceServer[], stream: MediaStream): RTCPeerConnection {
-  const s = session!;
+/** A peer connection opened while the call rings, and the policy it was opened with. */
+interface Prepared {
+  pc: RTCPeerConnection;
+  policy: RTCIceTransportPolicy;
+}
+
+/** While an incoming call rings: the servers, and the peer connection with our own candidates
+ *  gathering (lib/callSetup.ts says what waits for the answer). No microphone, no camera, and the
+ *  offer is not set yet. Null when it cannot be done: the answer then does all of it. */
+async function prepareAnswer(s: Session): Promise<Prepared | null> {
+  try {
+    const servers = (await api.prepareIceServers()).ice_servers;
+    if (!(await canOpenAhead()) || session !== s || s.ended) return null;
+    // Refused when answered (relayUnavailable), with its message.
+    if ((s.relay || s.relayStrict) && !hasTurn(servers)) return null;
+    const policy = icePolicy(s, servers);
+    return { pc: openPeerConnection(s, servers, policy, true), policy };
+  } catch (e) {
+    console.warn("call: preparing the answer", e);
+    return null;
+  }
+}
+
+function icePolicy(s: Session, servers: RTCIceServer[]): RTCIceTransportPolicy {
   // Every call with our relay-only setting on, and, while the server relays the calls with
   // strangers (its setting, off by default), calls with someone who is not our contact (a
   // message request, someone we have not added), go through the relay only, so the peer
   // cannot learn our IP address. Without a TURN server such calls
   // are refused before getting here (relayUnavailable); the core also drops any non-relay
   // candidate we would send (crates/chat-core/src/engine/calls.rs).
-  let iceTransportPolicy: RTCIceTransportPolicy = "all";
   if (s.relay || s.relayStrict) {
-    if (hasTurn(servers)) iceTransportPolicy = "relay";
-    else console.warn("call: relay-only requested but no TURN server is configured; connecting directly");
+    if (hasTurn(servers)) return "relay";
+    console.warn("call: relay-only requested but no TURN server is configured; connecting directly");
   }
-  const pc = new RTCPeerConnection({ iceServers: servers, iceTransportPolicy });
+  return "all";
+}
+
+async function createPeerConnection(servers: RTCIceServer[], stream: MediaStream): Promise<RTCPeerConnection> {
+  const s = session!;
+  const policy = icePolicy(s, servers);
+  const ready = await s.prepared;
+  s.prepared = null;
+  if (ready && ready.policy !== policy) ready.pc.close();
+  const pc = ready?.policy === policy ? ready.pc : openPeerConnection(s, servers, policy);
   for (const track of stream.getTracks()) pc.addTrack(track.kind === "audio" ? s.fx.outgoing(track) : track, stream);
   // A video call without our own camera still receives the peer's video.
   if (useCall.getState().call?.video && stream.getVideoTracks().length === 0) {
     pc.addTransceiver("video", { direction: "recvonly" });
   }
+  return pc;
+}
+
+/** `ahead`: candidates are gathered before there is a description (they come out with it). */
+function openPeerConnection(s: Session, servers: RTCIceServer[], iceTransportPolicy: RTCIceTransportPolicy, ahead = false): RTCPeerConnection {
+  const pc = new RTCPeerConnection({ iceServers: servers, iceTransportPolicy, ...(ahead ? { iceCandidatePoolSize: 1 } : {}) });
+  pc.oniceconnectionstatechange = () => {
+    if (pc.iceConnectionState === "connected" || pc.iceConnectionState === "completed") s.diag.iceUp(Date.now());
+  };
   pc.onicecandidate = (e) => {
     if (!e.candidate || session !== s) return;
     const c = e.candidate.toJSON();
     // Defense in depth: with the relay policy WebRTC gathers nothing else.
     if (iceTransportPolicy === "relay" && !relayCandidate(c)) return;
+    s.diag.candidate(Date.now());
     s.localIce.push(c);
     window.clearTimeout(s.iceTimer);
     s.iceTimer = window.setTimeout(flushLocalIce, ICE_BATCH_MS);
@@ -601,6 +671,8 @@ function cleanup() {
     t.stop();
   });
   s.pc?.close();
+  // Never answered here: declined, not taken in time, or taken by another of our devices.
+  void s.prepared?.then((ready) => ready?.pc.close());
   s.audio.srcObject = null;
   // The window goes back to how it was before the call put it in full screen.
   if (s.fullscreen) autoAnswerWindow(false);
@@ -609,6 +681,38 @@ function cleanup() {
   // A call moving into a group call keeps what floats there.
   if (!inGroupCall()) clearReactions();
   useCall.setState({ call: null });
+  s.unprotect?.();
+  s.unprotect = null;
+}
+
+// --- calls without captures ---------------------------------------------------------------
+
+const callCaps = () => {
+  const privacy = useCall.getState().call?.privacy;
+  return saysNoCapture(!!privacy && isProtected(privacy)) ? [...CALL_CAPS, CAPTURE_CAP] : CALL_CAPS;
+};
+/** For our offer / answer: "always ask" is on, or it was asked while the call was set up. */
+const askNow = () => (useCall.getState().call?.privacy.asked_by_me ? { protect: true } : {});
+
+/** Where the call stands now; from the first request on the window stays protected until the
+ *  call ends, whatever "Block screenshots" says. */
+function setPrivacy(next: CallPrivacy | null | undefined) {
+  const call = useCall.getState().call;
+  if (!call || !session) return;
+  const privacy = mergePrivacy(call.privacy, next);
+  set({ privacy });
+  if (isProtected(privacy)) session.unprotect ??= holdScreenProtection();
+}
+
+/** Asks that the call is kept out of captures on both sides. Before the answer the peer's device
+ *  is unknown: it is told once it answers. */
+export function protectCall() {
+  const call = useCall.getState().call;
+  if (!call || !session || call.phase === "incoming" || call.privacy.asked_by_me) return;
+  setPrivacy({ ...call.privacy, asked_by_me: true });
+  if (session.peerDevice !== null && inProgress(call)) void signal("protect", { on: true });
+  // Asked while the call is moving into a group call: there too.
+  if (call.moving) protectGroupCall();
 }
 
 /** Our recent reactions, for the same limit the core applies (lib/callReactions.ts). */
@@ -632,6 +736,15 @@ function noteSetup(s: Session, role: CallRole) {
   void thisComputer().then((d) => {
     s.device = d;
   });
+}
+
+async function timed<T>(what: Promise<T>, note: (ms: number) => void): Promise<T> {
+  const from = Date.now();
+  try {
+    return await what;
+  } finally {
+    note(Date.now() - from);
+  }
 }
 
 /** Ends the current call, records it in the conversation and optionally tells the peer.
@@ -693,6 +806,9 @@ export async function startCall(conversationId: string, opts: { video?: boolean 
   const s = session;
   s.relay = strangerPeer(conv);
   s.relayStrict = relayOnly();
+  // As it was before this call: the offer itself accepts the chat (lib/callSetup.ts).
+  // The server's operator can have the candidates wait for the answer in every call.
+  s.accepted = conv.accepted === true && callRules().early_candidates;
   useCall.setState({
     call: {
       callId,
@@ -719,6 +835,7 @@ export async function startCall(conversationId: string, opts: { video?: boolean 
       cameraStarting: false,
       peerCanGroup: false,
       moving: false,
+      privacy: { ...NO_PRIVACY, asked_by_me: alwaysAsk() },
       screenOn: false,
       remoteScreenOn: false,
       screenRequest: false,
@@ -730,8 +847,9 @@ export async function startCall(conversationId: string, opts: { video?: boolean 
       connectedAt: null,
     },
   });
+  setPrivacy(null);
   noteSetup(s, "caller");
-  const stream = await localMedia(video);
+  const stream = await timed(localMedia(video), (ms) => s.diag.waitedForMedia(ms));
   if (session !== s) {
     stream?.getTracks().forEach((t) => t.stop());
     return;
@@ -744,19 +862,27 @@ export async function startCall(conversationId: string, opts: { video?: boolean 
   // The noise reduction setting applies from the start (before the peer connection exists).
   if (useCallAudioPrefs.getState().denoise) await setVoiceEffect({ denoise: true });
   set({ localStream: stream, cameraOn: hasCamera(stream) });
-  const servers = await iceServers();
+  const servers = await timed(iceServers(), (ms) => s.diag.waitedForServers(ms));
   if (session !== s) return;
   if (relayUnavailable(s, servers)) {
     cleanup();
     return;
   }
-  const pc = createPeerConnection(servers, stream);
+  const pc = await createPeerConnection(servers, stream);
+  if (session !== s) {
+    pc.close();
+    return;
+  }
   s.pc = pc;
   preferVideoCodecs(pc);
   const offer = tuned(await pc.createOffer());
   await pc.setLocalDescription(offer);
   if (session !== s) return;
-  await signal("offer", { sdp: offer.sdp, video, caps: CALL_CAPS });
+  const asked = askNow();
+  s.askedInOffer = "protect" in asked;
+  await signal("offer", { sdp: offer.sdp, video, caps: callCaps(), ...asked });
+  s.offerSent = true;
+  if (session === s) flushLocalIce();
   s.stopSound = startRingback();
   s.ringTimer = window.setTimeout(() => void endCall("missed", true, "timeout"), RING_TIMEOUT_MS);
 }
@@ -769,7 +895,8 @@ export async function acceptCall() {
   stopSound();
   window.clearTimeout(s.ringTimer);
   set({ phase: "connecting" });
-  const stream = await localMedia(call.video && s.answerCamera);
+  if (alwaysAsk()) setPrivacy({ ...call.privacy, asked_by_me: true });
+  const stream = await timed(localMedia(call.video && s.answerCamera), (ms) => s.diag.waitedForMedia(ms));
   if (session !== s) {
     stream?.getTracks().forEach((t) => t.stop());
     return;
@@ -782,20 +909,24 @@ export async function acceptCall() {
   // The noise reduction setting applies from the start (before the peer connection exists).
   if (useCallAudioPrefs.getState().denoise) await setVoiceEffect({ denoise: true });
   set({ localStream: stream, cameraOn: hasCamera(stream) });
-  const servers = await iceServers();
+  const servers = await timed(iceServers(), (ms) => s.diag.waitedForServers(ms));
   if (session !== s) return;
   if (relayUnavailable(s, servers)) {
     await endCall("failed", true, "relay_unavailable");
     return;
   }
-  const pc = createPeerConnection(servers, stream);
+  const pc = await createPeerConnection(servers, stream);
+  if (session !== s) {
+    pc.close();
+    return;
+  }
   s.pc = pc;
   await pc.setRemoteDescription({ type: "offer", sdp: s.offerSdp });
   preferVideoCodecs(pc);
   const answer = tuned(await pc.createAnswer());
   await pc.setLocalDescription(answer);
   if (session !== s) return;
-  await signal("answer", { sdp: answer.sdp, caps: CALL_CAPS });
+  await signal("answer", { sdp: answer.sdp, caps: callCaps(), ...askNow() });
   s.diag.answered(Date.now());
   if (call.video && !hasCamera(stream)) void signal("media", { camera: false });
   // Our other devices stop ringing.
@@ -1391,6 +1522,7 @@ export async function handleCallSignal(ev: CallSignalEvent) {
           cameraStarting: false,
           peerCanGroup: peerSupportsGroup(ev.data),
           moving: false,
+          privacy: NO_PRIVACY,
           screenOn: false,
           remoteScreenOn: false,
           screenRequest: false,
@@ -1402,6 +1534,7 @@ export async function handleCallSignal(ev: CallSignalEvent) {
           connectedAt: null,
         },
       });
+      setPrivacy(ev.privacy);
       void signal("ringing");
       if (auto) {
         // No ringtone and no notification: the call is answered at once through the same path
@@ -1423,6 +1556,7 @@ export async function handleCallSignal(ev: CallSignalEvent) {
         await acceptCall();
         return;
       }
+      if (callRules().prepare_ringing) ns.prepared = prepareAnswer(ns);
       ns.stopSound = startRingtone();
       ns.ringTimer = window.setTimeout(() => void endCall("missed", false), RING_TIMEOUT_MS);
       if (!document.hasFocus()) {
@@ -1474,10 +1608,15 @@ export async function handleCallSignal(ev: CallSignalEvent) {
       const sdp = sdpOf(ev.data);
       if (!sdp || !s.pc) return;
       s.peerDevice = ev.device_id;
+      if (resendEarlyIce(s.earlyIce.length)) s.localIce.unshift(...s.earlyIce);
+      s.earlyIce = [];
       s.diag.answered(Date.now());
       stopSound();
       window.clearTimeout(s.ringTimer);
       set({ phase: "connecting", peerCanCamera: peerSupportsCamera(ev.data), peerCanGroup: peerSupportsGroup(ev.data) });
+      setPrivacy(ev.privacy);
+      // Asked while the call was ringing.
+      if (current.privacy.asked_by_me && !s.askedInOffer) void signal("protect", { on: true });
       if (current.video && !useCall.getState().call?.cameraOn) void signal("media", { camera: false });
       await s.pc.setRemoteDescription({ type: "answer", sdp });
       await applyRemoteIce();
@@ -1565,6 +1704,15 @@ export async function handleCallSignal(ev: CallSignalEvent) {
           window.clearTimeout(s.askTimer);
           set({ screenAsked: false });
         }
+      }
+      return;
+    }
+    case "protect": {
+      if (!current || !s || ev.device_id !== s.peerDevice) return;
+      setPrivacy(ev.privacy);
+      const captured = ev.data?.captured;
+      if (captured === "screenshot" || captured === "recording") {
+        notifications.show({ message: i18n.t(`system.${captured}`, { actor: current.peerName }) });
       }
       return;
     }

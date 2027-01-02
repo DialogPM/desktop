@@ -1050,7 +1050,9 @@
       "importConfirmTitle": "Diese Telefonnummern mit dem Server abgleichen?",
       "importConfirmBody": "Um herauszufinden, wer {{appName}} nutzt, werden die Telefonnummern dieses Adressbuchs (nie die Namen) als SHA-256-Hashes an den Server gesendet. Solche Hashes verbergen wenig: Der Server könnte jede Nummer finden, indem er alle durchprobiert. Er vergleicht sie nur mit den Konten, die auffindbar sein wollen, und speichert sie nicht. Gesendet werden nur gültig aussehende Nummern, höchstens 3000 pro Tag.",
       "importConfirm": "Senden und abgleichen",
-      "importUnchecked": "Nicht geprüft (Limit erreicht): {{count}} Nummern."
+      "importUnchecked": "Nicht geprüft (Limit erreicht): {{count}} Nummern.",
+      "enterSends": "Enter sendet die Nachricht",
+      "enterSendsHint": "Wenn aus, beginnt Enter eine neue Zeile und {{key}} sendet die Nachricht."
     },
     "voiceText": {
       "title": "Sprachtranskription",
@@ -1238,7 +1240,9 @@
       "from_everyone": "Alle",
       "from_accepted": "Nur angenommene Chats",
       "fromHint_everyone": "Neue Personen können dich bis zu 3-mal anrufen, bevor du ihren Chat annimmst.",
-      "fromHint_accepted": "Nur deine Kontakte und angenommene Chats klingeln. Andere erfahren, dass sie deine Erlaubnis brauchen; du siehst einen verpassten Anruf."
+      "fromHint_accepted": "Nur deine Kontakte und angenommene Chats klingeln. Andere erfahren, dass sie deine Erlaubnis brauchen; du siehst einen verpassten Anruf.",
+      "noCapture": "Immer Anrufe ohne Bildschirmaufnahmen anfragen",
+      "noCaptureHint": "Anrufe erscheinen nicht in Screenshots und Bildschirmaufnahmen."
     },
     "bots": {
       "title": "Bots",
@@ -1492,6 +1496,16 @@
       "callLater": "Ruf mich später an",
       "own": "Eigene Nachricht",
       "send": "Ablehnen und senden"
+    },
+    "noCapture": {
+      "button": "Keine Aufnahmen",
+      "blocked": "Bildschirmaufnahmen sind in diesem Anruf blockiert",
+      "peerCannot": "Das Gerät von {{name}} kann Bildschirmaufnahmen nicht blockieren",
+      "devicesCannot": "Geräte, die Bildschirmaufnahmen nicht blockieren können: {{n}}",
+      "asked": "Der Organisator wurde gefragt",
+      "wants": "{{name}} bittet um eine Konferenz ohne Aufnahmen",
+      "declined": "Der Organisator hat eine Konferenz ohne Aufnahmen abgelehnt",
+      "allow": "Erlauben"
     }
   },
   "kt": {
@@ -2161,6 +2175,9 @@
     "tile": "Aufzeichnung",
     "banner": "wird aufgezeichnet",
     "peerStarted": "{{name}} hat die Aufzeichnung dieses Anrufs gestartet.",
+    "wants": "{{name}} möchte diese Konferenz aufzeichnen",
+    "agree": "Zustimmen",
+    "left": "Du hast die Konferenz verlassen, weil du der Aufzeichnung nicht zugestimmt hast",
     "noticeStarted": "⏺ Ich habe die Aufzeichnung dieser Konferenz gestartet.",
     "noticeStopped": "⏹ Ich habe die Aufzeichnung dieser Konferenz beendet.",
     "unsupported": "Dieser Computer kann keine Anrufe aufzeichnen.",
@@ -3053,7 +3070,9 @@
     "leftDay_one": "verschwindet in {{count}} Tag",
     "leftDay_other": "verschwindet in {{count}} Tagen",
     "agoDay_one": "vor {{count}} Tag",
-    "agoDay_other": "vor {{count}} Tagen"
+    "agoDay_other": "vor {{count}} Tagen",
+    "soundOn": "Ton einschalten",
+    "soundOff": "Ton ausschalten"
   },
   "chatLock": {
     "locked": "Gesperrter Chat",

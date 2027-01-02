@@ -11,6 +11,7 @@ import { Icon } from "../../components/Icon";
 import { ContactPicker } from "../chats/ContactPicker";
 import { ConvOfficialBadge } from "../chats/ConvOfficialBadge";
 import { UserAvatar } from "../../components/UserAvatar";
+import { isProtected } from "../../lib/callPrivacy";
 import { videoLayout } from "../../lib/callCamera";
 import {
   ADD_MAX,
@@ -34,6 +35,7 @@ import {
 } from "../../store/calls";
 import { openCallChat, useCallView } from "../../store/callView";
 import { statusText, useElapsed } from "./callStatus";
+import { CapturePrivacy } from "./CapturePrivacy";
 import { DeviceButton, SwitchCameraButton } from "./DeviceButton";
 import { DeclineWithMessage } from "./DeclineWithMessage";
 import { ScreenShareButton } from "./ScreenShareButton";
@@ -321,7 +323,8 @@ function VideoCall({ call, elapsed }: { call: CallState; elapsed: number }) {
   // The peer's video is its screen (shown whole, never cropped) or its camera.
   const remoteScreen = remoteTracks && call.remoteScreenOn;
   const remoteVideo = remoteTracks && !remoteScreen && call.remoteCameraOn;
-  const pip = usePictureInPicture(".call-video .call-remote", (remoteScreen || remoteVideo) && call.phase !== "incoming");
+  // The system's floating window is not ours to keep out of captures.
+  const pip = usePictureInPicture(".call-video .call-remote", (remoteScreen || remoteVideo) && call.phase !== "incoming" && !isProtected(call.privacy));
   return (
     <div className="call-screen call-video" role="dialog" aria-modal="true" aria-label={t("call.videoTitle")}>
       {remoteScreen ? (
@@ -357,6 +360,7 @@ function VideoCall({ call, elapsed }: { call: CallState; elapsed: number }) {
         <div className="call-status" data-active={call.phase === "active"}>
           {statusText(call, elapsed, t)}
         </div>
+        <CapturePrivacy call={call} />
         <QualityNotice call={call} />
         <ScreenStatus call={call} />
       </div>
@@ -415,6 +419,7 @@ export function CallScreen() {
         <div className="call-status" data-active={call.phase === "active"}>
           {statusText(call, elapsed, t)}
         </div>
+        <CapturePrivacy call={call} />
         <QualityNotice call={call} />
         <ScreenStatus call={call} />
         <ScreenRequest call={call} />

@@ -1,4 +1,4 @@
-// Stories in the mock backend: a text and a photo from two contacts, two public ones from an
+// Stories in the mock backend: a text, a photo and a video from two contacts, two public ones from an
 // official account that is no contact, and whatever is posted here. With "?stories=public" in the
 // address this account may post public stories itself.
 
@@ -7,6 +7,7 @@ import type { EventPayloads } from "../backend";
 import type { Contact, Message, Story, StoryAuthor, StoryFeed } from "../types";
 import { STORY_BACKGROUNDS } from "../stories";
 import { newId } from "./data";
+import { SAMPLE_VIDEO, SAMPLE_VIDEO_POSTER } from "./sampleVideo";
 
 const HOUR = 3_600_000;
 const PICTURE = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 16"><rect width="9" height="16" fill="#7fb4d8"/><path d="M0 16V9l3-3 3 4 3-2v8z" fill="#3e6b4f"/></svg>')}`;
@@ -88,7 +89,10 @@ export function createStoriesMock(d: StoriesMockDeps): StoriesApi {
         story(id, 3, { text: "Up at six, and it was worth it.", kind: "photo", background: null, photo: picture(PICTURE) }),
         story(id, 1, { text: "The route, for whoever asks", link: "https://example.org/route" }),
       ]),
-      ...of(b, (id) => [story(id, 5, { text: "Good morning!", background: STORY_BACKGROUNDS[2] })]),
+      ...of(b, (id) => [
+        story(id, 5, { text: "Good morning!", background: STORY_BACKGROUNDS[2] }),
+        story(id, 4, { text: "On the way", kind: "video", background: null, photo: { ...picture(SAMPLE_VIDEO)!, width: 480, height: 270, duration_ms: 4000, thumbnail: SAMPLE_VIDEO_POSTER } }),
+      ]),
     ];
     return authors;
   }

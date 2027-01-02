@@ -3,9 +3,10 @@
 // the moments of the call's setup (store/calls.ts). Held in memory only (store/callFeedback.ts
 // keeps the last call's for Settings → Calls → "Call statistics"); sent only when "Include
 // technical call statistics" is ticked in the rating of the call. No identifier and no address
-// is ever part of it: numbers, the codecs' names, how long the call took to connect, the types
-// of the connection's ends (never their addresses), the type of network, the kind of computer
-// and its system, and how the call ended.
+// is ever part of it: numbers, the codecs' names, how long the call took to connect and each step
+// of that, the types of the connection's ends (never their addresses), the type of network, the
+// names of the video encoder and decoder, the size of the pictures, the kind of computer and its
+// system, and how the call ended.
 // The mobile app builds the same summary (mobile/lib/state/call_stats.dart).
 
 import type { VideoAdaptation } from "./callVideo";
@@ -54,8 +55,8 @@ export interface CallDevice {
 
 /** The summary (also the `stats` of a rating, see server-rs/src/api/calls.rs CallStats). */
 export interface CallSummary {
-  /** Layout 2 (the core sends layout 1 to a server from before it). */
-  v: 2;
+  /** Layout 3 (the core takes out what the server does not know). */
+  v: 3;
   /** Connected time (s). */
   duration_s: number;
   /** Round trip (ms): median and 90th percentile; null without a reading. */
@@ -102,6 +103,32 @@ export interface CallSummary {
   net_changed?: boolean;
   device?: string;
   os?: string;
+  // Layout 3: each one only when known.
+  /** How long the call waited for the list of servers, and for the microphone and camera (ms). */
+  ice_fetch_ms?: number;
+  media_ms?: number;
+  /** From the start of the call on this side (ms): to our first candidate, to the answer, to a
+   *  network path being up. */
+  first_cand_ms?: number;
+  answer_ms?: number;
+  ice_up_ms?: number;
+  /** Readings in which the processor / the bandwidth held back the video we sent (%). */
+  limited_cpu?: number;
+  limited_net?: number;
+  encoder?: string;
+  decoder?: string;
+  /** The video sent and received at the end. */
+  sent_fps?: number;
+  sent_w?: number;
+  sent_h?: number;
+  recv_fps?: number;
+  recv_w?: number;
+  recv_h?: number;
+  /** Received sound made up to fill gaps (%). */
+  concealed?: number;
+  /** Audio packets we sent that were lost (%), as the peer reported. */
+  loss_out_p50?: number;
+  loss_out_p90?: number;
 }
 
 /** Codecs a summary may name (the server accepts exactly these). */
@@ -131,6 +158,18 @@ const round = (v: number | null, digits = 0): number | null => {
 /** At most this many readings are kept (one every 2 s: over an hour); then every other one. */
 const MAX_SAMPLES = 2_000;
 
+/** The video sent or received: frames per second and size. */
+export interface CallPicture {
+  fps: number | null;
+  width: number;
+  height: number;
+}
+
+function pictureOf(r: { framesPerSecond?: number; frameWidth?: number; frameHeight?: number }): CallPicture | null {
+  if (!r.frameWidth || !r.frameHeight) return null;
+  return { fps: typeof r.framesPerSecond === "number" ? r.framesPerSecond : null, width: r.frameWidth, height: r.frameHeight };
+}
+
 /** A reading of getStats() as the diagnostics need it (exported for the tests). */
 export interface StatsReading {
   /** Round trip (s). */
@@ -150,6 +189,17 @@ export interface StatsReading {
   localCandidate: CandidateType | null;
   remoteCandidate: CandidateType | null;
   relayProtocol: RelayProtocol | null;
+  /** Share of our audio packets the peer lost since its last report (0..1). */
+  outLoss?: number | null;
+  /** Received sound made up to fill gaps, and all of it (samples, cumulative). */
+  concealed?: number;
+  samples?: number;
+  /** What holds back the video we send (cpu, bandwidth, none, other); null: we send none. */
+  limitedBy?: string | null;
+  encoder?: string | null;
+  decoder?: string | null;
+  sent?: CallPicture | null;
+  got?: CallPicture | null;
 }
 
 /** Picks what the diagnostics keep out of a getStats() report. */
@@ -168,6 +218,8 @@ export function readStats(stats: RTCStatsReport): StatsReading {
     remoteCandidate: null,
     relayProtocol: null,
   };
+  let made = 0;
+  let samples = 0;
   let pairId: string | null = null;
   const candidates = new Map<string, string>();
   const relayProtocols = new Map<string, unknown>();
@@ -185,14 +237,24 @@ export function readStats(stats: RTCStatsReport): StatsReading {
       out.received += r.packetsReceived ?? 0;
       if (typeof r.jitter === "number") out.jitter = Math.max(out.jitter ?? 0, r.jitter);
       out.audioCodec ??= codecName(codecs.get(r.codecId));
+      // Silence made up between words is no gap.
+      made += Math.max(0, (r.concealedSamples ?? 0) - (r.silentConcealedSamples ?? 0));
+      samples += r.totalSamplesReceived ?? 0;
     } else if (r.type === "inbound-rtp" && r.kind === "video") {
       out.freezes += r.freezeCount ?? 0;
       out.freezeSeconds += r.totalFreezesDuration ?? 0;
       inVideo ??= codecName(codecs.get(r.codecId));
+      out.decoder ??= statsLabel(r.decoderImplementation, 64);
+      out.got ??= pictureOf(r);
     } else if (r.type === "outbound-rtp" && r.kind === "video") {
       out.videoCodec ??= codecName(codecs.get(r.codecId));
-    } else if (r.type === "remote-inbound-rtp" && r.kind === "audio" && out.rtt === null) {
-      if (typeof r.roundTripTime === "number") out.rtt = r.roundTripTime;
+      out.encoder ??= statsLabel(r.encoderImplementation, 64);
+      out.sent ??= pictureOf(r);
+      // A camera that is off keeps its sender, with no picture.
+      if (out.sent) out.limitedBy ??= r.qualityLimitationReason ?? null;
+    } else if (r.type === "remote-inbound-rtp" && r.kind === "audio") {
+      if (out.rtt === null && typeof r.roundTripTime === "number") out.rtt = r.roundTripTime;
+      if (typeof r.fractionLost === "number") out.outLoss ??= r.fractionLost;
     } else if (r.type === "candidate-pair" && (r.id === pairId || (!pairId && r.nominated && r.state === "succeeded"))) {
       if (typeof r.currentRoundTripTime === "number") out.rtt = r.currentRoundTripTime;
       const ends = [candidates.get(r.localCandidateId), candidates.get(r.remoteCandidateId)];
@@ -205,6 +267,8 @@ export function readStats(stats: RTCStatsReport): StatsReading {
   // The codec we send is the one negotiated by our order (lib/callVideo.ts); without our
   // video, the one we receive.
   out.videoCodec ??= inVideo;
+  out.concealed = made;
+  out.samples = samples;
   return out;
 }
 
@@ -213,6 +277,7 @@ export class CallDiagnostics {
   private rtt: number[] = [];
   private jitter: number[] = [];
   private loss: number[] = [];
+  private outLoss: number[] = [];
   private lost = 0;
   private received = 0;
   private freezes = 0;
@@ -236,6 +301,41 @@ export class CallDiagnostics {
   private reconnects = 0;
   private net: NetworkKind | null = null;
   private netChanged = false;
+  private iceFetchMs: number | null = null;
+  private mediaMs: number | null = null;
+  private firstCandMs: number | null = null;
+  private iceUpMs: number | null = null;
+  private videoReadings = 0;
+  private byCpu = 0;
+  private byNet = 0;
+  private concealed = 0;
+  private samples = 0;
+  private encoder: string | null = null;
+  private decoder: string | null = null;
+  private sent: CallPicture | null = null;
+  private got: CallPicture | null = null;
+
+  /** How long the call waited for the list of servers, and for the microphone and camera (ms). */
+  waitedForServers(ms: number): void {
+    this.iceFetchMs ??= clampMs(ms);
+  }
+  waitedForMedia(ms: number): void {
+    this.mediaMs ??= clampMs(ms);
+  }
+
+  /** Our first candidate came at `at`. The first only, like the next one. */
+  candidate(at: number): void {
+    this.firstCandMs ??= this.sinceStart(at);
+  }
+
+  /** A network path to the peer was up at `at` (the media's keys come after it). */
+  iceUp(at: number): void {
+    this.iceUpMs ??= this.sinceStart(at);
+  }
+
+  private sinceStart(at: number): number | null {
+    return this.startAt === null ? null : clampMs(at - this.startAt);
+  }
 
   /** The call starts on this side at `at` (ms): placed (caller) or answer clicked (callee). */
   started(role: CallRole, at: number): void {
@@ -291,6 +391,18 @@ export class CallDiagnostics {
     // Cumulative counters: a restarted connection may start them over, keep the largest.
     this.freezes = Math.max(this.freezes, r.freezes);
     this.freezeSeconds = Math.max(this.freezeSeconds, r.freezeSeconds);
+    this.concealed = Math.max(this.concealed, r.concealed ?? 0);
+    this.samples = Math.max(this.samples, r.samples ?? 0);
+    if (typeof r.outLoss === "number") this.outLoss.push(Math.min(100, Math.max(0, r.outLoss * 100)));
+    if (r.limitedBy) {
+      this.videoReadings++;
+      if (r.limitedBy === "cpu") this.byCpu++;
+      if (r.limitedBy === "bandwidth") this.byNet++;
+    }
+    this.encoder = r.encoder ?? this.encoder;
+    this.decoder = r.decoder ?? this.decoder;
+    this.sent = r.sent ?? this.sent;
+    this.got = r.got ?? this.got;
     if (r.relayed !== null) this.relayed = r.relayed || this.relayed === true;
     this.audioCodec = r.audioCodec ?? this.audioCodec;
     this.videoCodec = r.videoCodec ?? this.videoCodec;
@@ -299,7 +411,7 @@ export class CallDiagnostics {
       this.remoteCandidate = r.remoteCandidate;
       this.relayProtocol = r.relayProtocol;
     }
-    for (const list of [this.rtt, this.jitter, this.loss]) {
+    for (const list of [this.rtt, this.jitter, this.loss, this.outLoss]) {
       if (list.length > MAX_SAMPLES) list.splice(0, list.length, ...list.filter((_, i) => i % 2 === 0));
     }
   }
@@ -308,7 +420,7 @@ export class CallDiagnostics {
    *  kind of computer and its system. */
   summary(connectedMs: number, end: CallEnd, video?: VideoAdaptation, device?: CallDevice): CallSummary {
     const s: CallSummary = {
-      v: 2,
+      v: 3,
       duration_s: Math.round(Math.max(0, connectedMs) / 1000),
       rtt_p50: round(percentile(this.rtt, 0.5)),
       rtt_p90: round(percentile(this.rtt, 0.9)),
@@ -346,6 +458,34 @@ export class CallDiagnostics {
     const os = statsLabel(device?.os, 32);
     if (model) s.device = model;
     if (os) s.os = os;
+    if (this.iceFetchMs !== null) s.ice_fetch_ms = this.iceFetchMs;
+    if (this.mediaMs !== null) s.media_ms = this.mediaMs;
+    if (this.firstCandMs !== null) s.first_cand_ms = this.firstCandMs;
+    const answer = this.answerAt === null ? null : this.sinceStart(this.answerAt);
+    if (answer !== null) s.answer_ms = answer;
+    if (this.iceUpMs !== null) s.ice_up_ms = this.iceUpMs;
+    if (this.videoReadings > 0) {
+      s.limited_cpu = Math.round((this.byCpu / this.videoReadings) * 100);
+      s.limited_net = Math.round((this.byNet / this.videoReadings) * 100);
+    }
+    if (this.encoder) s.encoder = this.encoder;
+    if (this.decoder) s.decoder = this.decoder;
+    const side = (v: number) => Math.min(16_384, v);
+    if (this.sent) {
+      if (this.sent.fps !== null) s.sent_fps = Math.min(1000, Math.round(this.sent.fps));
+      s.sent_w = side(this.sent.width);
+      s.sent_h = side(this.sent.height);
+    }
+    if (this.got) {
+      if (this.got.fps !== null) s.recv_fps = Math.min(1000, Math.round(this.got.fps));
+      s.recv_w = side(this.got.width);
+      s.recv_h = side(this.got.height);
+    }
+    if (this.samples > 0) s.concealed = round(Math.min(100, (this.concealed / this.samples) * 100), 2) ?? 0;
+    if (this.outLoss.length > 0) {
+      s.loss_out_p50 = round(percentile(this.outLoss, 0.5), 2) ?? 0;
+      s.loss_out_p90 = round(percentile(this.outLoss, 0.9), 2) ?? 0;
+    }
     return s;
   }
 }

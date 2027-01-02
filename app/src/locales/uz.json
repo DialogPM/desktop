@@ -1050,7 +1050,9 @@
       "importConfirmTitle": "Bu telefon raqamlari server bilan tekshirilsinmi?",
       "importConfirmBody": "{{appName}} dan kim foydalanishini topish uchun bu manzillar kitobidagi telefon raqamlari (ismlar hech qachon emas) serverga SHA-256 xeshlari sifatida yuboriladi. Bunday xeshlar koʻp narsani yashirmaydi: server barcha raqamlarni sinab koʻrib, har birini topishi mumkin. U ularni faqat topiladigan boʻlishni tanlagan hisoblar bilan solishtiradi va saqlab qolmaydi. Faqat toʻgʻri koʻrinadigan raqamlar yuboriladi, kuniga koʻpi bilan 3000 ta.",
       "importConfirm": "Yuborish va tekshirish",
-      "importUnchecked": "Tekshirilmadi (chegaraga yetildi): {{count}} ta raqam."
+      "importUnchecked": "Tekshirilmadi (chegaraga yetildi): {{count}} ta raqam.",
+      "enterSends": "Enter xabarni yuboradi",
+      "enterSendsHint": "O‘chirilganda Enter yangi qator boshlaydi, {{key}} esa xabarni yuboradi."
     },
     "voiceText": {
       "title": "Ovozni matnga aylantirish",
@@ -1238,7 +1240,9 @@
       "from_everyone": "Hamma",
       "from_accepted": "Faqat qabul qilingan chatlar",
       "fromHint_everyone": "Yangi odam siz uning chatini qabul qilguningizcha ko‘pi bilan 3 marta qo‘ng‘iroq qila oladi.",
-      "fromHint_accepted": "Faqat kontaktlaringiz va qabul qilgan chatlaringiz jiringlaydi. Boshqalarga ruxsatingiz kerakligi aytiladi; siz javobsiz qo‘ng‘iroqni ko‘rasiz."
+      "fromHint_accepted": "Faqat kontaktlaringiz va qabul qilgan chatlaringiz jiringlaydi. Boshqalarga ruxsatingiz kerakligi aytiladi; siz javobsiz qo‘ng‘iroqni ko‘rasiz.",
+      "noCapture": "Doim skrinshotsiz qoʻngʻiroq soʻralsin",
+      "noCaptureHint": "Qoʻngʻiroqlar skrinshot va ekran yozuvlarida koʻrinmaydi."
     },
     "bots": {
       "title": "Botlar",
@@ -1492,6 +1496,16 @@
       "callLater": "Keyinroq qo‘ng‘iroq qiling",
       "own": "O‘z xabaringiz",
       "send": "Rad etish va yuborish"
+    },
+    "noCapture": {
+      "button": "Skrinshotsiz",
+      "blocked": "Bu qoʻngʻiroqda skrinshotlar bloklangan",
+      "peerCannot": "{{name}} qurilmasi skrinshotlarni bloklay olmaydi",
+      "devicesCannot": "Skrinshotlarni bloklay olmaydigan qurilmalar: {{n}}",
+      "asked": "Tashkilotchidan soʻraldi",
+      "wants": "{{name}} skrinshotsiz konferensiya soʻramoqda",
+      "declined": "Tashkilotchi skrinshotsiz konferensiyani rad etdi",
+      "allow": "Ruxsat berish"
     }
   },
   "kt": {
@@ -2161,6 +2175,9 @@
     "tile": "Yozilmoqda",
     "banner": "yozib olinmoqda",
     "peerStarted": "{{name}} bu qoʻngʻiroqni yozib olishni boshladi.",
+    "wants": "{{name}} bu konferensiyani yozib olmoqchi",
+    "agree": "Roziman",
+    "left": "Yozib olishga rozi boʻlmaganingiz uchun konferensiyadan chiqdingiz",
     "noticeStarted": "⏺ Men bu konferensiyani yozib olishni boshladim.",
     "noticeStopped": "⏹ Men bu konferensiyani yozib olishni toʻxtatdim.",
     "unsupported": "Bu kompyuter qoʻngʻiroqlarni yozib ola olmaydi.",
@@ -3049,7 +3066,9 @@
     "hours_other": "{{count}} soat",
     "visibleHours_other": "{{count}} soat koʻrinadi",
     "leftDay_other": "{{count}} kundan keyin yoʻqoladi",
-    "agoDay_other": "{{count}} kun oldin"
+    "agoDay_other": "{{count}} kun oldin",
+    "soundOn": "Ovozni yoqish",
+    "soundOff": "Ovozni o‘chirish"
   },
   "chatLock": {
     "locked": "Qulflangan chat",

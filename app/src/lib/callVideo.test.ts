@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { validSdp } from "./callChecks";
-import { CAMERA_STEPS, denied, isScreenTrack, platformOf, tuneVideoSdp, VideoAdapter, videoCodecOrder, videoEncoding, type CodecLike } from "./callVideo";
+import { cameraConstraints, CAMERA_STEPS, captureStepOf, denied, isScreenTrack, platformOf, tuneVideoSdp, VideoAdapter, videoCodecOrder, videoEncoding, type CodecLike } from "./callVideo";
 
 const c = (mime: string, fmtp?: string): CodecLike => ({ mimeType: `video/${mime}`, clockRate: 90000, sdpFmtpLine: fmtp });
 
@@ -123,12 +123,12 @@ describe("VideoAdapter", () => {
   const big = 2_000_000;
 
   it("steps down on a bad reading, after two weak ones, and when the bandwidth is short", () => {
-    const a = new VideoAdapter();
+    const a = new VideoAdapter(0);
     expect(a.update({ level: "bad", outBitrate: null }, big, 0)).toBe(1);
     expect(a.update(poor, big, 2_000)).toBe(1);
     expect(a.update(poor, big, 4_000)).toBe(2);
     expect(a.reduced).toBe(true);
-    const b = new VideoAdapter();
+    const b = new VideoAdapter(0);
     b.update({ level: "good", outBitrate: 300_000 }, big, 0);
     expect(b.update({ level: "good", outBitrate: 300_000 }, big, 2_000)).toBe(1);
     expect(b.update({ level: "good", outBitrate: 300_000 }, big, 4_000)).toBe(1);
@@ -136,7 +136,7 @@ describe("VideoAdapter", () => {
   });
 
   it("goes back up one step at a time, with hysteresis", () => {
-    const a = new VideoAdapter();
+    const a = new VideoAdapter(0);
     a.update({ level: "bad", outBitrate: null }, big, 0);
     a.update({ level: "bad", outBitrate: null }, big, 2_000);
     expect(a.step).toBe(2);
@@ -155,14 +155,14 @@ describe("VideoAdapter", () => {
   });
 
   it("does not go up when the bandwidth has no room for the step above", () => {
-    const a = new VideoAdapter();
+    const a = new VideoAdapter(0);
     a.update({ level: "bad", outBitrate: null }, big, 0);
     for (let t = 2_000; t < 60_000; t += 2_000) a.update({ level: "good", outBitrate: CAMERA_STEPS[0].need }, big, t);
     expect(a.step).toBe(1);
   });
 
   it("'use less data' caps the step without counting as reduced", () => {
-    const a = new VideoAdapter();
+    const a = new VideoAdapter(0);
     expect(a.update(good, 268_000, 0)).toBe(2);
     expect(a.reduced).toBe(false);
     expect(a.downs).toBe(0);
@@ -173,7 +173,7 @@ describe("VideoAdapter", () => {
   });
 
   it("idle time (camera off) is not counted", () => {
-    const a = new VideoAdapter();
+    const a = new VideoAdapter(0);
     a.update({ level: "bad", outBitrate: null }, big, 0);
     a.idle();
     a.update(good, big, 100_000);
@@ -181,11 +181,77 @@ describe("VideoAdapter", () => {
   });
 });
 
+describe("VideoAdapter and the processor", () => {
+  const good = { level: "good" as const, outBitrate: 2_000_000 };
+  const big = 2_000_000;
+  let t = 0;
+  const read = (a: VideoAdapter, cpuLimited: boolean) => a.update({ ...good, cpuLimited }, big, (t += 2_000));
+  const down = (a: VideoAdapter) => [read(a, true), read(a, true), read(a, true)];
+  /** Readings without it until the step changes; how long that took. */
+  const waitUp = (a: VideoAdapter) => {
+    const from = t;
+    const step = a.step;
+    while (a.step === step && t - from < 600_000) read(a, false);
+    return t - from;
+  };
+
+  it("steps down after three readings in a row, not as a weak connection", () => {
+    const a = new VideoAdapter(0);
+    expect([read(a, true), read(a, true), read(a, false)]).toEqual([0, 0, 0]);
+    expect(down(a)).toEqual([0, 0, 1]);
+    expect([a.reduced, a.downs]).toEqual([false, 0]);
+    for (let i = 0; i < 20; i++) read(a, true);
+    expect(a.step).toBe(2);
+  });
+
+  it("goes back up after a while, twice as long when that was too early", () => {
+    const a = new VideoAdapter(0);
+    down(a);
+    expect(waitUp(a)).toBe(VideoAdapter.CPU_UP_MS + 2_000);
+    down(a);
+    expect(waitUp(a)).toBe(VideoAdapter.CPU_UP_MS * 2 + 2_000);
+    for (let i = 0; i < 6; i++) {
+      down(a);
+      waitUp(a);
+    }
+    down(a);
+    expect(waitUp(a)).toBe(VideoAdapter.CPU_UP_MAX_MS + 2_000);
+    expect(a.step).toBe(0);
+  });
+
+  it("a smaller camera starts at its own step and goes back to it", () => {
+    const a = new VideoAdapter(1);
+    expect(read(a, false)).toBe(1);
+    expect(down(a)).toEqual([1, 1, 2]);
+    waitUp(a);
+    expect(a.step).toBe(1);
+    const weak = new VideoAdapter(1);
+    expect(weak.update({ level: "bad", outBitrate: null }, big, 0)).toBe(2);
+    for (let at = 2_000; at < 60_000; at += 2_000) weak.update(good, big, at);
+    expect([weak.step, weak.reduced]).toEqual([1, false]);
+  });
+});
+
+describe("the camera's size", () => {
+  it("is smaller where there is little memory or processor", () => {
+    expect([captureStepOf(8, 8), captureStepOf(undefined, undefined), captureStepOf(4, 4)]).toEqual([0, 0, 0]);
+    expect([captureStepOf(2, 8), captureStepOf(undefined, 2), captureStepOf(1, 4)]).toEqual([1, 1, 2]);
+    expect(cameraConstraints(0)).toMatchObject({ width: { ideal: 1280 }, frameRate: { ideal: 30 } });
+    expect(cameraConstraints(1)).toMatchObject({ height: { ideal: 480 }, frameRate: { ideal: 24 } });
+  });
+});
+
 describe("videoEncoding", () => {
+  it("counts from the size of the camera, not of a screen", () => {
+    expect(videoEncoding(0, false, 1)).toMatchObject({ scaleResolutionDownBy: 1, maxFramerate: 24 });
+    expect(videoEncoding(3, false, 2)).toMatchObject({ scaleResolutionDownBy: 2, maxFramerate: 10 });
+    expect(videoEncoding(1, true, 1)).toMatchObject({ scaleResolutionDownBy: 1, maxFramerate: 15 });
+  });
+
   it("a screen keeps its resolution, a camera scales down", () => {
-    expect(videoEncoding(2, true)).toEqual({ scaleResolutionDownBy: 1, maxFramerate: 5, degradationPreference: "maintain-resolution" });
-    expect(videoEncoding(2, false)).toEqual({ scaleResolutionDownBy: 2, maxFramerate: 15, degradationPreference: "balanced" });
-    expect(videoEncoding(9, false).scaleResolutionDownBy).toBe(4);
+    expect(videoEncoding(2, true, 0)).toEqual({ scaleResolutionDownBy: 1, maxFramerate: 5, degradationPreference: "maintain-resolution" });
+    expect(videoEncoding(2, false, 0)).toEqual({ scaleResolutionDownBy: 2, maxFramerate: 15, degradationPreference: "balanced" });
+    expect(videoEncoding(9, false, 0).scaleResolutionDownBy).toBe(4);
   });
 
   it("tells a screen track by its content hint", () => {

@@ -104,7 +104,18 @@ export function step(feed: StoryFeed, order: string[], at: StoryPosition, dir: 1
   return null;
 }
 
-/** How long a post stays on screen (ms): longer for a longer text. */
+/** A video is over after this many seconds, whatever its file says: 30, and the second by which the
+ *  core lets a received one run over. */
+export const STORY_VIDEO_MAX = 31;
+
+/** How much of a video was played, 0 to 1, from its player's position and length (seconds). The
+ *  length is not a number until it is known. */
+export function videoProgress(at: number, length: number): number {
+  const all = length > 0 ? Math.min(length, STORY_VIDEO_MAX) : STORY_VIDEO_MAX;
+  return Math.min(1, Math.max(0, at / all));
+}
+
+/** How long a photo or a text stays on screen (ms): longer for a longer text. */
 export function storyDuration(text: string): number {
   return Math.min(12_000, 5000 + [...text].length * 40);
 }
@@ -141,11 +152,12 @@ export function darkInk(background: string): boolean {
   return 0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255) > 160;
 }
 
-export type StoryKindLabel = "stories.link" | "kinds.photo" | "annotate.text";
+export type StoryKindLabel = "stories.link" | "kinds.photo" | "kinds.video" | "annotate.text";
 
 /** What a post is, for the list. */
-export function storyKind(s: Pick<Story, "kind" | "link">): { icon: "link" | "image" | "text"; label: StoryKindLabel } {
+export function storyKind(s: Pick<Story, "kind" | "link">): { icon: "link" | "image" | "video" | "text"; label: StoryKindLabel } {
   if (s.link) return { icon: "link", label: "stories.link" };
+  if (s.kind === "video") return { icon: "video", label: "kinds.video" };
   return s.kind === "photo" ? { icon: "image", label: "kinds.photo" } : { icon: "text", label: "annotate.text" };
 }
 

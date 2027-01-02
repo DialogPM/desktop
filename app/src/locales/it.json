@@ -1062,7 +1062,9 @@
       "importConfirmTitle": "Verificare questi numeri di telefono con il server?",
       "importConfirmBody": "Per scoprire chi usa {{appName}}, i numeri di telefono di questa rubrica (mai i nomi) vengono inviati al server come hash SHA-256. Questi hash nascondono poco: il server potrebbe risalire a ogni numero provandoli tutti. Li confronta solo con gli account che hanno scelto di essere trovabili e non li conserva. Si inviano solo i numeri che sembrano validi, al massimo 3000 al giorno.",
       "importConfirm": "Invia e verifica",
-      "importUnchecked": "Non verificati (limite raggiunto): {{count}} numeri."
+      "importUnchecked": "Non verificati (limite raggiunto): {{count}} numeri.",
+      "enterSends": "Invio manda il messaggio",
+      "enterSendsHint": "Se disattivato, Invio va a capo e {{key}} manda il messaggio."
     },
     "voiceText": {
       "title": "Trascrizione vocale",
@@ -1250,7 +1252,9 @@
       "from_everyone": "Tutti",
       "from_accepted": "Solo chat accettate",
       "fromHint_everyone": "Una persona nuova può chiamarti fino a 3 volte prima che tu accetti la sua chat.",
-      "fromHint_accepted": "Squillano solo i tuoi contatti e le chat che hai accettato. Gli altri vengono avvisati che serve il tuo permesso; tu vedi una chiamata persa."
+      "fromHint_accepted": "Squillano solo i tuoi contatti e le chat che hai accettato. Gli altri vengono avvisati che serve il tuo permesso; tu vedi una chiamata persa.",
+      "noCapture": "Chiedi sempre chiamate senza screenshot",
+      "noCaptureHint": "Le chiamate restano fuori da screenshot e registrazioni dello schermo."
     },
     "bots": {
       "title": "Bot",
@@ -1504,6 +1508,16 @@
       "callLater": "Chiamami più tardi",
       "own": "Il tuo messaggio",
       "send": "Rifiuta e invia"
+    },
+    "noCapture": {
+      "button": "Niente screenshot",
+      "blocked": "Gli screenshot sono bloccati in questa chiamata",
+      "peerCannot": "Il dispositivo di {{name}} non può bloccare gli screenshot",
+      "devicesCannot": "Dispositivi che non possono bloccare gli screenshot: {{n}}",
+      "asked": "Richiesta inviata all’organizzatore",
+      "wants": "{{name}} chiede una conferenza senza screenshot",
+      "declined": "L’organizzatore ha rifiutato una conferenza senza screenshot",
+      "allow": "Consenti"
     }
   },
   "kt": {
@@ -2173,6 +2187,9 @@
     "tile": "Registrazione",
     "banner": "in registrazione",
     "peerStarted": "{{name}} ha iniziato a registrare questa chiamata.",
+    "wants": "{{name}} vuole registrare questa conferenza",
+    "agree": "Accetto",
+    "left": "Sei uscito dalla conferenza perché non hai accettato la registrazione",
     "noticeStarted": "⏺ Ho iniziato a registrare questa conferenza.",
     "noticeStopped": "⏹ Ho interrotto la registrazione di questa conferenza.",
     "unsupported": "Questo computer non può registrare le chiamate.",
@@ -3074,7 +3091,9 @@
     "leftDay_one": "scompare tra {{count}} giorno",
     "leftDay_other": "scompare tra {{count}} giorni",
     "agoDay_one": "{{count}} giorno fa",
-    "agoDay_other": "{{count}} giorni fa"
+    "agoDay_other": "{{count}} giorni fa",
+    "soundOn": "Attiva audio",
+    "soundOff": "Disattiva audio"
   },
   "chatLock": {
     "locked": "Chat bloccata",

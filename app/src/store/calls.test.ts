@@ -12,10 +12,19 @@ const CALL = "call-1";
 
 const api = vi.hoisted(() => ({
   callSignal: vi.fn(() => Promise.resolve()),
+  groupForCall: vi.fn(() => Promise.resolve({ id: "conv-g", group_id: "g" })),
   recordCall: vi.fn((req: { status: string }) => Promise.resolve(req)),
 }));
 
-vi.mock("../lib/api", () => ({ api }));
+vi.mock("../lib/api", () => ({ api, IS_TAURI: true }));
+vi.mock("../lib/ipc", () => ({ IS_WEB: false }));
+const screen = vi.hoisted(() => ({ holds: 0 }));
+vi.mock("../lib/screenProtection", () => ({
+  holdScreenProtection: () => {
+    screen.holds++;
+    return () => void screen.holds--;
+  },
+}));
 vi.mock("../i18n", () => ({ default: { t: (k: string) => k } }));
 vi.mock("@mantine/notifications", () => ({ notifications: { show: vi.fn() } }));
 const appearance = vi.hoisted(() => ({ notifPreview: false, autoAnswerFullscreen: false }));
@@ -24,7 +33,8 @@ const platform = vi.hoisted(() => ({ showNotification: vi.fn(() => Promise.resol
 vi.mock("../lib/platform", () => platform);
 const sounds = vi.hoisted(() => ({ startRingtone: vi.fn(() => () => undefined), startRingback: () => () => undefined, playAutoAnswered: vi.fn() }));
 vi.mock("../lib/sounds", () => sounds);
-vi.mock("../lib/callSettings", () => ({ blockedByCallSettings: () => false, lowData: () => "mobile", relayCandidate: () => true, relayOnly: () => false, relayStrangers: () => false }));
+const rules = vi.hoisted(() => ({ no_capture: true }));
+vi.mock("../lib/callSettings", () => ({ callRules: () => ({ prepare_ringing: true, early_candidates: true, ...rules }), blockedByCallSettings: () => false, lowData: () => "mobile", relayCandidate: () => true, relayOnly: () => false, relayStrangers: () => false }));
 vi.mock("../lib/callChecks", () => ({ validSdp: () => true, cleanCandidate: () => null, MAX_REMOTE_ICE: 100 }));
 vi.mock("../lib/voiceFx", () => ({
   audioSenders: () => [],
@@ -46,13 +56,15 @@ vi.mock("./app", () => ({
   upsertConversation: vi.fn(),
 }));
 vi.mock("./callFeedback", () => ({ callFinished: vi.fn() }));
+const group = vi.hoisted(() => ({ call: null as unknown, startGroupCall: vi.fn(), protectGroupCall: vi.fn() }));
 vi.mock("./groupCalls", () => ({
   inGroupCall: () => false,
+  protectGroupCall: group.protectGroupCall,
   joinGroupCall: vi.fn(),
   leaveGroupCall: vi.fn(),
   refreshGroupCall: vi.fn(),
-  startGroupCall: vi.fn(),
-  useGroupCall: { getState: () => ({ call: null }), subscribe: () => () => undefined },
+  startGroupCall: group.startGroupCall,
+  useGroupCall: { getState: () => ({ call: group.call }), subscribe: () => () => undefined },
 }));
 
 type Calls = typeof import("./calls");
@@ -296,5 +308,171 @@ describe("auto-answer", () => {
     expect(calls.useCall.getState().call).toBeNull();
     expect(platform.autoAnswerWindow).not.toHaveBeenCalled();
     expect(platform.autoAnswerBringForward).not.toHaveBeenCalled();
+  });
+});
+
+// Calls without captures: asked by either side, enforced here until the call ends. `privacy` is
+// what the core says with each signal (engine/call_privacy.rs).
+describe("calls without captures", () => {
+  const MAC = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15";
+  const LINUX = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/605.1.15";
+  let notify: { show: ReturnType<typeof vi.fn> };
+
+  const sent = (kind: string) => (api.callSignal.mock.calls as unknown as [{ kind: string; data: Record<string, unknown> }][]).filter(([r]) => r.kind === kind).map(([r]) => r.data);
+  const privacy = (asked_by_me: boolean, asked_by_peer: boolean, peer_can: boolean | null) => ({ asked_by_me, asked_by_peer, peer_can });
+  const now = () => calls.useCall.getState().call?.privacy;
+  const always = async () => (await import("../lib/callPrivacy")).useCallPrivacyPrefs.setState({ always: true });
+
+  async function start(ua = MAC) {
+    const track = { kind: "audio", stop: () => undefined };
+    const stream = { getTracks: () => [track], getAudioTracks: () => [track], getVideoTracks: () => [] };
+    vi.stubGlobal("navigator", { userAgent: ua, mediaDevices: { getUserMedia: () => Promise.resolve(stream) } });
+    vi.stubGlobal(
+      "RTCPeerConnection",
+      class {
+        addTrack() {}
+        getTransceivers() {
+          return [];
+        }
+        createOffer() {
+          return Promise.resolve({ type: "offer", sdp: "" });
+        }
+        createAnswer() {
+          return Promise.resolve({ type: "answer", sdp: "" });
+        }
+        setLocalDescription() {
+          return Promise.resolve();
+        }
+        setRemoteDescription() {
+          return Promise.resolve();
+        }
+        close() {}
+      },
+    );
+    notify = (await import("@mantine/notifications")).notifications as unknown as typeof notify;
+    notify.show.mockClear();
+    screen.holds = 0;
+    rules.no_capture = true;
+  }
+
+  const answered = async (extra: Partial<CallSignalEvent>) => {
+    await calls.startCall("conv-out");
+    const call_id = calls.useCall.getState().call!.callId;
+    await calls.handleCallSignal(ev("answer", PEER, { call_id, device_id: 2, data: { sdp: "answer" }, ...extra }));
+    return call_id;
+  };
+
+  it("macOS says it can keep the call out of captures, Linux does not", async () => {
+    await start(MAC);
+    await calls.startCall("conv-out");
+    expect(sent("offer")[0].caps).toContain("no_capture");
+    expect(sent("offer")[0]).not.toHaveProperty("protect");
+    await calls.hangUp();
+    api.callSignal.mockClear();
+    await start(LINUX);
+    await calls.startCall("conv-out");
+    expect(sent("offer")[0].caps).not.toContain("no_capture");
+  });
+
+  it("asking during the call tells the peer once and protects the window until the end", async () => {
+    await start();
+    await answered({ privacy: privacy(false, false, true) });
+    expect(screen.holds).toBe(0);
+    calls.protectCall();
+    calls.protectCall();
+    expect(sent("protect")).toEqual([{ on: true }]);
+    expect(now()).toEqual(privacy(true, false, true));
+    expect(screen.holds).toBe(1);
+    await calls.hangUp();
+    expect(screen.holds).toBe(0);
+  });
+
+  it("asked while it rings, the peer is told when it answers", async () => {
+    await start();
+    await calls.startCall("conv-out");
+    calls.protectCall();
+    expect(sent("protect")).toEqual([]);
+    const call_id = calls.useCall.getState().call!.callId;
+    await calls.handleCallSignal(ev("answer", PEER, { call_id, device_id: 2, data: { sdp: "answer" }, privacy: privacy(false, false, false) }));
+    expect(sent("protect")).toEqual([{ on: true }]);
+    expect(now()).toEqual(privacy(true, false, false));
+  });
+
+  it("the peer's request protects this window, and nothing it sends later takes it back", async () => {
+    await start();
+    const call_id = await answered({ privacy: privacy(false, false, true) });
+    const from = (extra: Partial<CallSignalEvent>) => calls.handleCallSignal(ev("protect", PEER, { call_id, device_id: 2, ...extra }));
+    await from({ device_id: 9, data: { on: true }, privacy: privacy(false, true, true) });
+    expect(screen.holds).toBe(0);
+    await from({ data: { on: true }, privacy: privacy(false, true, true) });
+    await from({ data: { on: true }, privacy: privacy(false, false, true) });
+    expect(now()).toEqual(privacy(false, true, true));
+    expect(screen.holds).toBe(1);
+    // The indicator says it: no notice.
+    expect(notify.show).not.toHaveBeenCalled();
+    await from({ data: { captured: "screenshot" }, privacy: privacy(false, true, true) });
+    expect(notify.show).toHaveBeenCalledWith({ message: "system.screenshot" });
+    await calls.handleCallSignal(ev("hangup", PEER, { call_id, device_id: 2 }));
+    expect(screen.holds).toBe(0);
+  });
+
+  it("takes another person in: the call moves, and what is asked meanwhile reaches the group call", async () => {
+    await start();
+    await answered({ data: { sdp: "answer", caps: ["group", "no_capture"] }, privacy: privacy(false, true, true) });
+    calls.useCall.setState((s) => ({ call: { ...s.call!, phase: "active" } }));
+    group.startGroupCall.mockImplementation(() => {
+      group.call = { conversationId: "conv-g", phase: "active", callId: "g-1" };
+      return Promise.resolve();
+    });
+    await calls.addToCall(["bob"]);
+    expect(group.startGroupCall).toHaveBeenCalledWith("conv-g", { video: false, moving: true });
+    expect(sent("move")).toEqual([{ group_id: "g", call_id: "g-1" }]);
+    calls.protectCall();
+    expect(group.protectGroupCall).toHaveBeenCalledTimes(1);
+    group.call = null;
+    await calls.hangUp();
+    expect(screen.holds).toBe(0);
+  });
+
+  it("turned off by the server: not said, not asked for by the setting, and still kept when the peer asks", async () => {
+    await start();
+    await always();
+    rules.no_capture = false;
+    const call_id = await answered({ privacy: privacy(false, false, true) });
+    expect(sent("offer")[0].caps).not.toContain("no_capture");
+    expect(sent("offer")[0]).not.toHaveProperty("protect");
+    expect(screen.holds).toBe(0);
+    await calls.handleCallSignal(ev("protect", PEER, { call_id, device_id: 2, data: { on: true }, privacy: privacy(false, true, true) }));
+    expect(screen.holds).toBe(1);
+    await calls.hangUp();
+    // Asked for in the offer: the answer says that we can.
+    await calls.handleCallSignal(ev("offer", PEER, { data: { sdp: "offer" }, privacy: privacy(false, true, true) }));
+    await calls.acceptCall();
+    expect(sent("answer")[0].caps).toContain("no_capture");
+    expect(sent("answer")[0]).not.toHaveProperty("protect");
+    expect(screen.holds).toBe(1);
+  });
+
+  it("turned off during a call that is one: it stays one", async () => {
+    await start();
+    await answered({ privacy: privacy(false, false, true) });
+    calls.protectCall();
+    rules.no_capture = false;
+    calls.useCall.setState((s) => ({ call: { ...s.call!, muted: true } }));
+    expect([now()?.asked_by_me, screen.holds]).toEqual([true, 1]);
+  });
+
+  it("the setting asks in the offer and in the answer", async () => {
+    await start();
+    await always();
+    await answered({ privacy: privacy(true, false, true) });
+    expect(sent("offer")[0].protect).toBe(true);
+    expect(sent("protect")).toEqual([]);
+    await calls.hangUp();
+    await calls.handleCallSignal(ev("offer", PEER, { data: { sdp: "offer" }, privacy: privacy(false, false, true) }));
+    expect(now()).toEqual(privacy(false, false, true));
+    await calls.acceptCall();
+    expect(sent("answer")[0].protect).toBe(true);
+    expect(screen.holds).toBe(1);
   });
 });

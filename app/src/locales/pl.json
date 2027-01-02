@@ -1078,7 +1078,9 @@
       "importConfirmTitle": "Sprawdzić te numery telefonów na serwerze?",
       "importConfirmBody": "Aby sprawdzić, kto używa {{appName}}, numery telefonów z tej książki adresowej (nigdy nazwy) są wysyłane na serwer jako skróty SHA-256. Takie skróty niewiele ukrywają: serwer mógłby odnaleźć każdy numer, próbując wszystkich. Porównuje je tylko z kontami, które zgodziły się być wyszukiwane, i ich nie przechowuje. Wysyłane są tylko numery wyglądające na prawidłowe, najwyżej 3000 dziennie.",
       "importConfirm": "Wyślij i sprawdź",
-      "importUnchecked": "Niesprawdzone (osiągnięto limit): {{count}} numerów."
+      "importUnchecked": "Niesprawdzone (osiągnięto limit): {{count}} numerów.",
+      "enterSends": "Enter wysyła wiadomość",
+      "enterSendsHint": "Gdy wyłączone, Enter zaczyna nowy wiersz, a {{key}} wysyła wiadomość."
     },
     "voiceText": {
       "title": "Transkrypcja głosu",
@@ -1268,7 +1270,9 @@
       "from_everyone": "Wszyscy",
       "from_accepted": "Tylko zaakceptowane czaty",
       "fromHint_everyone": "Nowa osoba może zadzwonić do Ciebie maksymalnie 3 razy, zanim zaakceptujesz jej czat.",
-      "fromHint_accepted": "Dzwonią tylko Twoje kontakty i zaakceptowane czaty. Inni dowiadują się, że potrzebują Twojej zgody; Ty widzisz nieodebrane połączenie."
+      "fromHint_accepted": "Dzwonią tylko Twoje kontakty i zaakceptowane czaty. Inni dowiadują się, że potrzebują Twojej zgody; Ty widzisz nieodebrane połączenie.",
+      "noCapture": "Zawsze proś o rozmowy bez zrzutów ekranu",
+      "noCaptureHint": "Rozmowy nie pojawiają się na zrzutach ani nagraniach ekranu."
     },
     "bots": {
       "title": "Boty",
@@ -1522,6 +1526,16 @@
       "callLater": "Zadzwoń później",
       "own": "Własna wiadomość",
       "send": "Odrzuć i wyślij"
+    },
+    "noCapture": {
+      "button": "Bez zrzutów",
+      "blocked": "Zrzuty ekranu są zablokowane w tej rozmowie",
+      "peerCannot": "Urządzenie użytkownika {{name}} nie może blokować zrzutów ekranu",
+      "devicesCannot": "Urządzenia, które nie mogą blokować zrzutów ekranu: {{n}}",
+      "asked": "Zapytano organizatora",
+      "wants": "{{name}} prosi o konferencję bez zrzutów",
+      "declined": "Organizator odrzucił konferencję bez zrzutów",
+      "allow": "Zezwól"
     }
   },
   "kt": {
@@ -2201,6 +2215,9 @@
     "tile": "Nagrywanie",
     "banner": "trwa nagrywanie",
     "peerStarted": "{{name}} zaczął(-ęła) nagrywać tę rozmowę.",
+    "wants": "{{name}} chce nagrać tę konferencję",
+    "agree": "Zgadzam się",
+    "left": "Opuszczono konferencję z powodu braku zgody na nagrywanie",
     "noticeStarted": "⏺ Zacząłem nagrywać tę konferencję.",
     "noticeStopped": "⏹ Przestałem nagrywać tę konferencję.",
     "unsupported": "Ten komputer nie może nagrywać rozmów.",
@@ -3119,7 +3136,9 @@
     "agoDay_one": "{{count}} dzień temu",
     "agoDay_few": "{{count}} dni temu",
     "agoDay_many": "{{count}} dni temu",
-    "agoDay_other": "{{count}} dnia temu"
+    "agoDay_other": "{{count}} dnia temu",
+    "soundOn": "Włącz dźwięk",
+    "soundOff": "Wyłącz dźwięk"
   },
   "chatLock": {
     "locked": "Zablokowany czat",

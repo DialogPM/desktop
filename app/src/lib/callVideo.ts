@@ -181,12 +181,30 @@ export const CAMERA_STEPS: VideoStep[] = [
 /** A shared screen keeps its resolution (text must stay readable) and loses frames instead. */
 export const SCREEN_FPS = [15, 10, 5, 2];
 
-/** How a video sender is set at a step (encodings[0] and the degradation preference). */
-export function videoEncoding(step: number, screen: boolean): { scaleResolutionDownBy: number; maxFramerate: number; degradationPreference: RTCDegradationPreferenceLike } {
+/** The step this device's camera is opened at: 720p30, or smaller where the browser says it has
+ *  little memory (a cheap phone or tablet with the web client; desktop web views have more, or do
+ *  not say) or only two processor threads. The steps above it do not exist there. */
+export function captureStepOf(memoryGb: number | undefined, threads: number | undefined): number {
+  if (memoryGb !== undefined && memoryGb <= 1) return 2;
+  return (memoryGb !== undefined && memoryGb <= 2) || (threads !== undefined && threads <= 2) ? 1 : 0;
+}
+
+export const CAPTURE_STEP =
+  typeof navigator === "undefined" ? 0 : captureStepOf((navigator as Navigator & { deviceMemory?: number }).deviceMemory, navigator.hardwareConcurrency || undefined);
+
+/** The camera as getUserMedia is asked for it. */
+export function cameraConstraints(step = CAPTURE_STEP): MediaTrackConstraints {
+  const [width, height, frameRate] = [[1280, 720, 30], [854, 480, 24], [640, 360, 15]][step];
+  return { width: { ideal: width }, height: { ideal: height }, frameRate: { ideal: frameRate }, facingMode: "user" };
+}
+
+/** How a video sender is set at a step (encodings[0] and the degradation preference). The camera's
+ *  picture is already smaller by the step of `capture`; a screen is captured whole everywhere. */
+export function videoEncoding(step: number, screen: boolean, capture = CAPTURE_STEP): { scaleResolutionDownBy: number; maxFramerate: number; degradationPreference: RTCDegradationPreferenceLike } {
   const i = Math.max(0, Math.min(CAMERA_STEPS.length - 1, step));
   return screen
-    ? { scaleResolutionDownBy: 1, maxFramerate: SCREEN_FPS[i], degradationPreference: "maintain-resolution" }
-    : { scaleResolutionDownBy: CAMERA_STEPS[i].scale, maxFramerate: CAMERA_STEPS[i].fps, degradationPreference: "balanced" };
+    ? { scaleResolutionDownBy: 1, maxFramerate: SCREEN_FPS[Math.max(0, i - capture)], degradationPreference: "maintain-resolution" }
+    : { scaleResolutionDownBy: CAMERA_STEPS[Math.max(i, capture)].scale / CAMERA_STEPS[capture].scale, maxFramerate: CAMERA_STEPS[Math.max(i, capture)].fps, degradationPreference: "balanced" };
 }
 
 export type RTCDegradationPreferenceLike = "balanced" | "maintain-framerate" | "maintain-resolution";
@@ -212,15 +230,29 @@ export interface VideoAdaptation {
  *  - up one step only after UP_MS of good readings with room for the step above (25% more
  *    than it needs), and never within HOLD_MS of the last step down (no seesaw);
  *  - never above what "use less data for calls" / the relay leave for video (`budget`): that
- *    floor is a setting, not the connection, and does not count as reduced. */
+ *    floor is a setting, not the connection, and does not count as reduced; nor above the step
+ *    the camera was opened at.
+ *  Apart from that, the processor: down one step after CPU_READINGS readings in a row in which it
+ *  held the encoder back (never to the last step: the engine makes the picture smaller by itself
+ *  too), up one after CPU_UP_MS without any. When a step up brings it back within that time, the
+ *  next one waits twice as long, up to CPU_UP_MAX_MS. */
 export class VideoAdapter implements VideoAdaptation {
   static readonly UP_MS = 10_000;
   static readonly HOLD_MS = 15_000;
+  static readonly CPU_READINGS = 3;
+  static readonly CPU_UP_MS = 30_000;
+  static readonly CPU_UP_MAX_MS = 240_000;
   static readonly LAST = CAMERA_STEPS.length - 1;
   /** Step from the connection (0: full quality). */
   net = 0;
   /** Step from the bandwidth cap (settings, relay). */
   floor = 0;
+  /** Step from the processor. */
+  cpu = 0;
+  private cpuHigh = 0;
+  private cpuWait = VideoAdapter.CPU_UP_MS;
+  private cpuFreeSince: number | null = null;
+  private cpuUpAt = -Infinity;
   downs = 0;
   deepest = 0;
   reducedMs = 0;
@@ -229,14 +261,17 @@ export class VideoAdapter implements VideoAdaptation {
   private lastDown = -Infinity;
   private lastAt: number | null = null;
 
+  /** `base`: the step the camera is opened at. */
+  constructor(readonly base = CAPTURE_STEP) {}
+
   /** The step to send at. */
   get step(): number {
-    return Math.max(this.net, this.floor);
+    return Math.max(this.base, this.net, this.floor, this.cpu);
   }
 
   /** Reduced because of the connection (the notice shows). */
   get reduced(): boolean {
-    return this.net > this.floor;
+    return this.net > Math.max(this.base, this.floor);
   }
 
   /** Nothing lower to step down to: next is stopping the camera. */
@@ -249,14 +284,39 @@ export class VideoAdapter implements VideoAdaptation {
     this.lastAt = null;
     this.weak = 0;
     this.goodSince = null;
+    this.cpuHigh = 0;
+    this.cpuFreeSince = null;
+  }
+
+  private updateCpu(limited: boolean, now: number): void {
+    if (limited) {
+      this.cpuFreeSince = null;
+      if (++this.cpuHigh < VideoAdapter.CPU_READINGS) return;
+      this.cpuHigh = 0;
+      if (this.step >= VideoAdapter.LAST - 1) return;
+      const again = now - this.cpuUpAt < this.cpuWait;
+      this.cpuWait = again ? Math.min(this.cpuWait * 2, VideoAdapter.CPU_UP_MAX_MS) : VideoAdapter.CPU_UP_MS;
+      this.cpuUpAt = -Infinity;
+      this.cpu = this.step + 1;
+      return;
+    }
+    this.cpuHigh = 0;
+    if (this.cpu === 0) return;
+    this.cpuFreeSince ??= now;
+    if (now - this.cpuFreeSince < this.cpuWait) return;
+    // A step the camera does not have is no step up.
+    this.cpu = this.cpu - 1 > this.base ? this.cpu - 1 : 0;
+    this.cpuUpAt = now;
+    this.cpuFreeSince = now;
   }
 
   /** One reading. `budget`: bits/s the caps leave for this video sender. Returns the step. */
-  update(q: Pick<Quality, "level" | "outBitrate">, budget: number, now = Date.now()): number {
+  update(q: Pick<Quality, "level" | "outBitrate"> & { cpuLimited?: boolean }, budget: number, now = Date.now()): number {
     if (this.lastAt !== null && this.reduced) this.reducedMs += Math.max(0, now - this.lastAt);
     this.lastAt = now;
     this.floor = CAMERA_STEPS.findIndex((s) => s.need <= budget);
     if (this.floor < 0) this.floor = VideoAdapter.LAST;
+    this.updateCpu(q.cpuLimited === true, now);
     const need = CAMERA_STEPS[this.step].need;
     const short = q.outBitrate !== null && q.outBitrate < need;
     if (q.level === "bad" || ((q.level === "poor" || short) && ++this.weak >= 2)) {
@@ -275,7 +335,7 @@ export class VideoAdapter implements VideoAdaptation {
     if (this.net > 0 && q.level === "good" && (q.outBitrate === null || q.outBitrate >= above)) {
       this.goodSince ??= now;
       if (now - this.goodSince >= VideoAdapter.UP_MS && now - this.lastDown >= VideoAdapter.HOLD_MS) {
-        this.net--;
+        this.net = this.net - 1 > this.base ? this.net - 1 : 0;
         this.goodSince = now;
       }
     } else {

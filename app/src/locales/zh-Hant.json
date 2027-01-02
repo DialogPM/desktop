@@ -1036,7 +1036,9 @@
       "importConfirmTitle": "要經伺服器核對這些電話號碼嗎？",
       "importConfirmBody": "為了找出誰在使用 {{appName}}，此通訊錄中的電話號碼（永不包括姓名）會以 SHA-256 雜湊值傳送到伺服器。這類雜湊值隱藏不了多少：伺服器可以逐一嘗試所有號碼而找出每個號碼。伺服器只會將它們與選擇可被找到的帳戶比對，並不會保存。只會傳送看似有效的號碼，每天最多 3000 個。",
       "importConfirm": "傳送並核對",
-      "importUnchecked": "未核對（已達上限）：{{count}} 個號碼。"
+      "importUnchecked": "未核對（已達上限）：{{count}} 個號碼。",
+      "enterSends": "按 Enter 傳送訊息",
+      "enterSendsHint": "關閉後，Enter 換行，{{key}} 傳送訊息。"
     },
     "voiceText": {
       "title": "語音轉文字",
@@ -1223,7 +1225,9 @@
       "from_everyone": "所有人",
       "from_accepted": "僅限已接受的聊天",
       "fromHint_everyone": "新的人在你接受其聊天之前，最多可以打給你 3 次。",
-      "fromHint_accepted": "只有你的聯絡人和你已接受的聊天會響鈴。其他人會被告知需要你的許可；你會看到一通未接來電。"
+      "fromHint_accepted": "只有你的聯絡人和你已接受的聊天會響鈴。其他人會被告知需要你的許可；你會看到一通未接來電。",
+      "noCapture": "一律要求禁止截圖的通話",
+      "noCaptureHint": "通話不會出現在截圖和螢幕錄影中。"
     },
     "bots": {
       "title": "機械人",
@@ -1477,6 +1481,16 @@
       "callLater": "請晚點打給我",
       "own": "自訂訊息",
       "send": "拒接並傳送"
+    },
+    "noCapture": {
+      "button": "禁止截圖",
+      "blocked": "此通話已阻止截圖",
+      "peerCannot": "{{name}} 的裝置無法阻止截圖",
+      "devicesCannot": "無法阻止截圖的裝置：{{n}}",
+      "asked": "已詢問主辦人",
+      "wants": "{{name}} 要求召開禁止截圖的會議",
+      "declined": "主辦人拒絕了禁止截圖的會議",
+      "allow": "允許"
     }
   },
   "kt": {
@@ -2141,6 +2155,9 @@
     "tile": "錄製中",
     "banner": "正在錄製",
     "peerStarted": "{{name}} 開始錄製此通話。",
+    "wants": "{{name}} 想要錄製此會議",
+    "agree": "同意",
+    "left": "由於你未同意錄製，已離開會議",
     "noticeStarted": "⏺ 我開始錄製此會議。",
     "noticeStopped": "⏹ 我停止錄製此會議。",
     "unsupported": "此電腦無法錄製通話。",
@@ -3020,7 +3037,9 @@
     "hours_other": "{{count}} 小時",
     "visibleHours_other": "{{count}} 小時內可見",
     "leftDay_other": "{{count}} 天後消失",
-    "agoDay_other": "{{count}} 天前"
+    "agoDay_other": "{{count}} 天前",
+    "soundOn": "開啟聲音",
+    "soundOff": "關閉聲音"
   },
   "chatLock": {
     "locked": "已鎖定的聊天",

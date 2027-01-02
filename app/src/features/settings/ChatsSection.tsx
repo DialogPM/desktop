@@ -6,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { ToggleRow } from "../../components/Field";
 import { Icon } from "../../components/Icon";
 import { api } from "../../lib/api";
+import { sendShortcutLabel, setEnterSends, useEnterSends } from "../../lib/enterKey";
 import { pickedPath, pickFiles } from "../../lib/platform";
 import type { ContactImportResult } from "../../lib/types";
 import { attempt, reloadContacts } from "../../store/actions";
@@ -41,6 +42,7 @@ export function confirmContactImport(): Promise<boolean> {
 export function ChatsSection() {
   const { t } = useTranslation();
   const backup = useApp((s) => s.details?.backup_enabled ?? false);
+  const enterSends = useEnterSends((s) => s.enterSends);
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<ContactImportResult | null>(null);
 
@@ -69,6 +71,15 @@ export function ChatsSection() {
   return (
     <>
       <FoldersSettings />
+      <div className="list-card" style={{ marginTop: 8 }}>
+        <ToggleRow
+          icon={<Icon name="send" size={19} />}
+          label={t("settings.chats.enterSends")}
+          sub={t("settings.chats.enterSendsHint", { key: sendShortcutLabel() })}
+          on={enterSends}
+          onToggle={() => setEnterSends(!enterSends)}
+        />
+      </div>
       <div className="sub-label" style={{ marginTop: 8 }}>
         {t("settings.chats.backup")}
       </div>

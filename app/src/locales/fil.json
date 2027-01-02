@@ -1050,7 +1050,9 @@
       "importConfirmTitle": "Suriin ang mga numero ng teleponong ito sa server?",
       "importConfirmBody": "Para malaman kung sino ang gumagamit ng {{appName}}, ipinapadala sa server ang mga numero ng telepono sa address book na ito (hindi kailanman ang mga pangalan) bilang SHA-256 hash. Hindi gaanong nakakapagtago ang ganitong hash: mahahanap ng server ang bawat numero sa pagsubok sa lahat ng ito. Inihahambing lang ito sa mga account na piniling mahanap at hindi ito itinatago. Ang mga numerong mukhang valid lang ang ipinapadala, hanggang 3000 bawat araw.",
       "importConfirm": "Ipadala at suriin",
-      "importUnchecked": "Hindi nasuri (naabot ang limitasyon): {{count}} na numero."
+      "importUnchecked": "Hindi nasuri (naabot ang limitasyon): {{count}} na numero.",
+      "enterSends": "Ipinapadala ng Enter ang mensahe",
+      "enterSendsHint": "Kapag naka-off, nagsisimula ang Enter ng bagong linya at ipinapadala ng {{key}} ang mensahe."
     },
     "voiceText": {
       "title": "Pagsasalin ng boses sa text",
@@ -1238,7 +1240,9 @@
       "from_everyone": "Lahat",
       "from_accepted": "Mga tinanggap na chat lang",
       "fromHint_everyone": "Puwedeng tumawag sa iyo ang bagong tao nang hanggang 3 beses bago mo tanggapin ang chat niya.",
-      "fromHint_accepted": "Ang mga contact mo at mga chat na tinanggap mo lang ang nagri-ring. Sinasabihan ang iba na kailangan nila ng pahintulot mo; makakakita ka ng missed call."
+      "fromHint_accepted": "Ang mga contact mo at mga chat na tinanggap mo lang ang nagri-ring. Sinasabihan ang iba na kailangan nila ng pahintulot mo; makakakita ka ng missed call.",
+      "noCapture": "Palaging humiling ng mga tawag na walang capture",
+      "noCaptureHint": "Hindi lumalabas ang mga tawag sa mga screenshot at screen recording."
     },
     "bots": {
       "title": "Mga Bot",
@@ -1492,6 +1496,16 @@
       "callLater": "Tawagan mo ako mamaya",
       "own": "Sarili mong mensahe",
       "send": "Tanggihan at ipadala"
+    },
+    "noCapture": {
+      "button": "Walang capture",
+      "blocked": "Naka-block ang pag-capture ng screen sa tawag na ito",
+      "peerCannot": "Hindi kayang i-block ng device ni {{name}} ang pag-capture ng screen",
+      "devicesCannot": "Mga device na hindi kayang mag-block ng pag-capture ng screen: {{n}}",
+      "asked": "Natanong na ang organizer",
+      "wants": "Humihiling si {{name}} ng kumperensyang walang capture",
+      "declined": "Tinanggihan ng organizer ang kumperensyang walang capture",
+      "allow": "Payagan"
     }
   },
   "kt": {
@@ -2161,6 +2175,9 @@
     "tile": "Nagre-record",
     "banner": "nire-record",
     "peerStarted": "Sinimulang i-record ni {{name}} ang tawag na ito.",
+    "wants": "Gustong i-record ni {{name}} ang kumperensyang ito",
+    "agree": "Sumasang-ayon",
+    "left": "Umalis ka sa kumperensya dahil hindi ka sumang-ayon sa pag-record",
     "noticeStarted": "⏺ Sinimulan kong i-record ang kumperensyang ito.",
     "noticeStopped": "⏹ Inihinto ko ang pag-record sa kumperensyang ito.",
     "unsupported": "Hindi makakapag-record ng mga tawag ang computer na ito.",
@@ -3053,7 +3070,9 @@
     "leftDay_one": "mawawala sa loob ng {{count}} araw",
     "leftDay_other": "mawawala sa loob ng {{count}} na araw",
     "agoDay_one": "{{count}} araw ang nakalipas",
-    "agoDay_other": "{{count}} na araw ang nakalipas"
+    "agoDay_other": "{{count}} na araw ang nakalipas",
+    "soundOn": "I-on ang tunog",
+    "soundOff": "I-off ang tunog"
   },
   "chatLock": {
     "locked": "Naka-lock na chat",

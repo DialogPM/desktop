@@ -1050,7 +1050,9 @@
       "importConfirmTitle": "Check these phone numbers with the server?",
       "importConfirmBody": "To find who uses {{appName}}, the phone numbers in this address book (never the names) are sent to the server as SHA-256 hashes. Such hashes do not hide much: the server could find each number by trying them all. It only compares them with the accounts that chose to be findable and does not keep them. Only numbers that look valid are sent, at most 3000 a day.",
       "importConfirm": "Send and check",
-      "importUnchecked": "Not checked (limit reached): {{count}} numbers."
+      "importUnchecked": "Not checked (limit reached): {{count}} numbers.",
+      "enterSends": "Enter sends the message",
+      "enterSendsHint": "When off, Enter starts a new line and {{key}} sends the message."
     },
     "voiceText": {
       "title": "Voice transcription",
@@ -1238,7 +1240,9 @@
       "from_everyone": "Everyone",
       "from_accepted": "Accepted chats only",
       "fromHint_everyone": "Someone new can call you up to 3 times before you accept their chat.",
-      "fromHint_accepted": "Only your contacts and the chats you accepted ring. Others are told they need your permission; you see a missed call."
+      "fromHint_accepted": "Only your contacts and the chats you accepted ring. Others are told they need your permission; you see a missed call.",
+      "noCapture": "Always ask for calls without captures",
+      "noCaptureHint": "Calls stay out of screenshots and screen recordings."
     },
     "bots": {
       "title": "Bots",
@@ -1492,6 +1496,16 @@
       "callLater": "Call me later",
       "own": "Your own message",
       "send": "Decline and send"
+    },
+    "noCapture": {
+      "button": "No captures",
+      "blocked": "Captures are blocked in this call",
+      "peerCannot": "{{name}}'s device cannot block captures",
+      "devicesCannot": "Devices that cannot block captures: {{n}}",
+      "asked": "The organiser was asked",
+      "wants": "{{name}} asks for a conference without captures",
+      "declined": "The organiser declined a conference without captures",
+      "allow": "Allow"
     }
   },
   "kt": {
@@ -2161,6 +2175,9 @@
     "tile": "Recording",
     "banner": "being recorded",
     "peerStarted": "{{name}} started recording this call.",
+    "wants": "{{name}} wants to record this conference",
+    "agree": "Agree",
+    "left": "You left the conference because you did not agree to the recording",
     "noticeStarted": "⏺ I started recording this conference.",
     "noticeStopped": "⏹ I stopped recording this conference.",
     "unsupported": "This computer cannot record calls.",
@@ -3053,7 +3070,9 @@
     "leftDay_one": "disappears in {{count}} day",
     "leftDay_other": "disappears in {{count}} days",
     "agoDay_one": "{{count}} day ago",
-    "agoDay_other": "{{count}} days ago"
+    "agoDay_other": "{{count}} days ago",
+    "soundOn": "Turn sound on",
+    "soundOff": "Turn sound off"
   },
   "chatLock": {
     "locked": "Locked chat",

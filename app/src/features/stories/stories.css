@@ -392,6 +392,18 @@
   object-fit: contain;
 }
 
+.story-problem {
+  position: relative;
+  max-width: 80%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  font-weight: 600;
+  color: #fff;
+}
+
 .story-wait {
   position: relative;
   width: 30px;
